@@ -1150,6 +1150,15 @@
       "kind": "reserve",
       "stories": 0,
       "cost_usd": 16.0324
+    },
+    {
+      "run_id": "local-20261128T173100Z-30108",
+      "date": "2026-11-28",
+      "runner": "local",
+      "kind": "actual",
+      "stories": 17,
+      "cost_usd": 4.740892014999999,
+      "news": 1
     }
   ]
 }
