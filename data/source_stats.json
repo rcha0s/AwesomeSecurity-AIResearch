@@ -28,11 +28,11 @@
     "curated": 4
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 41,
+    "ingested": 43,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
-    "ingested": 2,
+    "ingested": 4,
     "curated": 0
   },
   "newsletter:https-www-latent-space-feed": {
@@ -96,7 +96,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 26,
+    "ingested": 27,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -112,7 +112,7 @@
     "curated": 1
   },
   "rss:https-huggingface-co-blog-feed-xml": {
-    "ingested": 12,
+    "ingested": 13,
     "curated": 1
   },
   "rss:https-labs-watchtowr-com-rss": {
@@ -148,7 +148,7 @@
     "curated": 0
   },
   "rss:https-safedep-io-rss-xml": {
-    "ingested": 10,
+    "ingested": 11,
     "curated": 1
   },
   "rss:https-securitylabs-datadoghq-com-rss-feed-xml": {
@@ -160,7 +160,7 @@
     "curated": 0
   },
   "rss:https-simonwillison-net-atom-everything": {
-    "ingested": 26,
+    "ingested": 28,
     "curated": 6
   },
   "rss:https-snyk-io-blog-feed": {
@@ -196,15 +196,19 @@
     "curated": 0
   },
   "rss:https-www-chainguard-dev-unchained-rss-xml": {
-    "ingested": 12,
+    "ingested": 13,
     "curated": 1
   },
   "rss:https-www-darkreading-com-rss-xml": {
     "ingested": 2,
     "curated": 0
   },
-  "rss:https-www-debevoisedatablog-com-feed": {
+  "rss:https-www-dbreunig-com-feed-xml": {
     "ingested": 1,
+    "curated": 0
+  },
+  "rss:https-www-debevoisedatablog-com-feed": {
+    "ingested": 2,
     "curated": 0
   },
   "rss:https-www-imperva-com-blog-feed": {
@@ -240,7 +244,7 @@
     "curated": 0
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
-    "ingested": 17,
+    "ingested": 18,
     "curated": 1
   },
   "rss:https-www-wired-com-feed-category-security-lates": {
