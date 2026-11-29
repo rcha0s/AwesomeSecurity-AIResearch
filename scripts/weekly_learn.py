@@ -204,10 +204,17 @@ def select(cands: list[dict], state: dict, cfg: dict, now: str) -> list[dict]:
     `carry_weeks` times, keep the best `max`, never more than half Watch."""
     this_week = week_id(now)
     shown = prior_weeks(state, this_week)
+    # A marked item whose paper later enters the pools gets a new (pool) id: match it by URL too.
+    marked_urls = {
+        c.normalize_url(str(info.get("url") or ""))
+        for item_id, info in state["items"].items()
+        if item_id in state["marks"] and isinstance(info, dict)
+    }
     kept = [
         i
         for i in cands
         if i["row"]["id"] not in state["marks"]
+        and c.normalize_url(i["row"]["url"]) not in marked_urls
         and shown.get(i["row"]["id"], 0) < cfg["carry_weeks"]
     ]
     out: list[dict] = []
@@ -228,7 +235,8 @@ def remember(state: dict, picks: list[dict], now: str) -> dict:
     state["weeks"][week] = {"generated": now, "ids": [i["row"]["id"] for i in picks]}
     for item in picks:
         row = item["row"]
-        state["items"].setdefault(row["id"], {"first_week": week})
+        if not isinstance(state["items"].get(row["id"]), dict):
+            state["items"][row["id"]] = {"first_week": week}
         state["items"][row["id"]].update(
             {"title": row["title"], "url": row["url"], "tier": item["tier"]}
         )
@@ -394,7 +402,7 @@ def cmd_write(dry_run: bool) -> int:
 def cmd_mark(item_id: str, status: str, note: str) -> int:
     state = load_state()
     if item_id not in state["items"] and item_id not in {
-        i for rec in state["weeks"].values() for i in rec.get("ids") or []
+        i for rec in state["weeks"].values() if isinstance(rec, dict) for i in rec.get("ids") or []
     }:
         print(f"weekly_learn: no listed item with id {item_id!r}", file=sys.stderr)
         return 1

@@ -73,7 +73,9 @@ def known_keys(texts: list[str]) -> tuple[set[str], set[str]]:
     for text in texts:
         ids.update(m.group(1) for m in ARXIV_ID.finditer(text))
         urls.update(
-            c.normalize_url(u) for u in re.findall(r'https?://[^"\s\\]+', text) if len(u) < 300
+            c.normalize_url(u.rstrip(")],.;:'"))
+            for u in re.findall(r'https?://[^"\s\\]+', text)
+            if len(u) < 300
         )
     return ids, urls
 
@@ -118,6 +120,18 @@ def _item_id(url: str) -> str:
     return "gap-" + hashlib.sha1(url.encode()).hexdigest()[:12]
 
 
+SAFE_URL = re.compile(r"https?://[^\s\"<>`]+")
+
+
+def plain(text: str) -> str:
+    """Third-party text made inert for a markdown line: no URLs, brackets, angle brackets,
+    backticks or backslashes, so an arXiv or Hacker News title cannot add a live link or
+    HTML to a file that is merged unseen."""
+    text = re.sub(r"https?://\S+", "", str(text or ""))
+    text = re.sub(r"[\[\]()<>`\\]", " ", text)
+    return " ".join(text.split())
+
+
 def _hits(text: str, terms: list[str]) -> int:
     low = text.lower()
     return sum(1 for t in terms if t.lower() in low)
@@ -139,14 +153,14 @@ def from_arxiv(entries: list[dict], terms: list[str], cutoff: str) -> list[dict]
         out.append(
             {
                 "id": _item_id(url),
-                "title": " ".join(e["title"].split()),
+                "title": plain(e["title"]),
                 "url": url,
                 "source": "arXiv",
                 "date": day,
                 "why": (
                     "accepted at a venue (per the authors)" if venue else "preprint, no review yet"
                 ),
-                "snippet": c.clean_summary(e.get("summary", ""), 220),
+                "snippet": plain(c.clean_summary(e.get("summary", ""), 220)),
                 "score": (3 if venue else 0) + _hits(blob, terms),
             }
         )
@@ -156,11 +170,11 @@ def from_arxiv(entries: list[dict], terms: list[str], cutoff: str) -> list[dict]
 def from_hn(hits: list[dict], terms: list[str], cutoff: str) -> list[dict]:
     out = []
     for h in hits:
-        title = (h.get("title") or "").strip()
+        title = plain(h.get("title"))
         oid = h.get("objectID")
         url = h.get("url") or (hn.HN_ITEM + str(oid) if oid else "")
         day = (h.get("created_at") or "")[:10]
-        if not (title and url.startswith("http") and day and day >= cutoff):
+        if not (title and SAFE_URL.fullmatch(url) and day and day >= cutoff):
             continue
         if not _hits(title, terms):  # Algolia matches the body too: the title must be on topic
             continue
@@ -223,4 +237,4 @@ def sweep(
         if arxiv_id(i["url"]) not in ids and c.normalize_url(i["url"]) not in urls
     ]
     fresh.sort(key=lambda i: (i["score"], i["date"]), reverse=True)
-    return fresh[: g["gap_max"]], notes
+    return fresh, notes  # all of them: the caller cuts to gap_max after marks and carry-over

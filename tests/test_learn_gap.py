@@ -70,12 +70,57 @@ def test_ranking_prefers_venue_accepted_papers_and_more_hits():
     assert items[0]["url"].endswith("2611.00002") and "accepted" in items[0]["why"]
 
 
-def test_the_cap_is_gap_max():
+def test_the_sweep_returns_every_fresh_candidate_and_the_caller_cuts_after_marks():
+    """Cutting to gap_max inside the sweep starved the lane once the top 10 were skipped."""
     rows = [
         ax(f"Prompt injection {n}", link=f"http://arxiv.org/abs/2611.{n:05d}v1") for n in range(30)
     ]
     items, _ = sweep(rows, cfg={"gap_max": 4})
-    assert len(items) == 4
+    assert len(items) == 30
+    cfg = {**wl.settings({}), "gap_max": 4}
+    state = wl.empty_state()
+    first = wl.select([wl.gap_item(i) for i in items], state, {**cfg, "max": 4}, NOW)
+    assert len(first) == 4
+    state["marks"] = {i["row"]["id"]: {"status": "skip"} for i in first}
+    second = wl.select([wl.gap_item(i) for i in items], state, {**cfg, "max": 4}, NOW)
+    assert len(second) == 4 and not {i["row"]["id"] for i in second} & set(state["marks"])
+
+
+def test_hostile_titles_and_snippets_are_made_inert():
+    nasty = ax(
+        "Cool [click](https://evil.example/x) <img src=x onerror=1> prompt injection",
+        summary="See [here](https://evil.example/pay) now `code` \\ prompt injection jailbreak",
+    )
+    items, _ = sweep([nasty])
+    text = items[0]["title"] + items[0]["snippet"]
+    assert not any(ch in text for ch in "[]()<>`\\") and "evil.example" not in text
+
+
+def test_an_hn_url_must_be_a_clean_http_url():
+    bad = hn("MCP leak", url='https://x.io/a"b<c>')
+    worse = hn("MCP leak two", url="httpx://x.io/a", oid="2")
+    assert sweep([], [bad, worse])[0] == []
+
+
+def test_known_keys_strips_trailing_prose_punctuation():
+    _, urls = lg.known_keys(["see (https://example.com/a/b), and https://example.com/c."])
+    assert lg.c.normalize_url("https://example.com/a/b") in urls
+    assert lg.c.normalize_url("https://example.com/c") in urls
+
+
+def test_a_marked_item_is_excluded_by_url_when_the_paper_enters_the_pools():
+    state = wl.empty_state()
+    state["items"]["gap-1"] = {
+        "title": "t",
+        "url": "https://arxiv.org/abs/2611.1",
+        "first_week": "x",
+    }
+    state["marks"]["gap-1"] = {"status": "skip"}
+    pooled = wl.gap_item(
+        {"id": "pool-id", "title": "t", "url": "https://arxiv.org/abs/2611.1", "source": "arXiv",
+         "date": "2026-11-25", "why": "w", "snippet": "s", "score": 1}  # fmt: skip
+    )
+    assert wl.select([pooled], state, wl.settings({}), NOW) == []
 
 
 def test_a_hung_source_cannot_run_past_the_time_cap():
