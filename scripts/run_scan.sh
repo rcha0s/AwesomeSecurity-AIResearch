@@ -167,6 +167,26 @@ ledger_append() {
   return 1
 }
 
+# Close the open `scan-failure` issue once a daily scan has finished (never a backfill chunk).
+scan_recovered() {
+  [[ -z "$BACKFILL" ]] || return 0
+  scripts/scan_recovered.sh "$RUNNER" | tee -a "$LOG" || log "recovery WARN: scan-failure issue not closed"
+}
+
+# True when today's daily scan PR exists for this runner, open or merged. The day was
+# scanned even if its `done` ledger row never landed (the append runs after the PR opens):
+# without this, the next hourly tick ran a paid catch-up that force-pushed over the open
+# PR. A closed-unmerged PR does not count (the day still needs a scan). An unreadable
+# answer is "no": a GitHub blip must not stop every scan, and the ledger rules still apply.
+scan_pr_today() {
+  local repo branch n
+  repo="$(repo_slug)" || return 1
+  branch="claude/scan-$(date -u +%Y-%m-%d)-$RUNNER"
+  n="$(gh api "repos/$repo/pulls?state=all&head=${repo%%/*}:$branch" \
+    --jq 'map(select(.state == "open" or .merged_at != null)) | length' 2>/dev/null)" || return 1
+  [[ "$n" =~ ^[0-9]+$ && "$n" != 0 ]]
+}
+
 # The spend check alone (exit 0 go, 3 skip, else error).
 guard() {
   local repeat=() rc=0
@@ -175,6 +195,11 @@ guard() {
   ledger_fetch || return 1
   budget check --runner "$RUNNER" ${repeat[@]+"${repeat[@]}"} \
     ${BACKFILL_ARGS[@]+"${BACKFILL_ARGS[@]}"} | tee -a "$LOG" || rc=$?
+  # Asked only when the ledger says GO, so a finished day costs no GitHub call.
+  if [[ "$rc" == 0 && -z "$BACKFILL" && "${SCAN_ALLOW_REPEAT:-}" != 1 ]] && scan_pr_today; then
+    log "budget: SKIP: today's scan PR already exists for the $RUNNER runner (open or merged)"
+    return 3
+  fi
   return "$rc"
 }
 
@@ -292,6 +317,7 @@ phase_post() {
   if [[ -z "$changes" ]]; then
     log "SCAN_RESULT: no changes; no PR"
     ledger_append "$run_id" done --run-id "$run_id" --stories "$stories"
+    scan_recovered # a finished no-change scan is also the end of the outage
     return 0
   fi
   # A second vendor's shadow read on what this run would publish. Mac only
@@ -344,6 +370,8 @@ phase_post() {
   body+="$(spend_line)"
   scripts/ensure_pr.sh "$branch" "chore: $kind ($RUNNER, $what)" "$body" | tee -a "$LOG"
   ledger_append "$run_id" done --run-id "$run_id" --stories "$stories"
+  # The day's scan reached its PR: the outage the `scan-failure` issue tracks is over.
+  scan_recovered
 }
 
 # Phase 3 evals (ISC-22..26). data/evals/ is reset to main's copy first, so a

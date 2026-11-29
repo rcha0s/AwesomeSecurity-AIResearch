@@ -187,6 +187,85 @@ card shows the finding's own `actionable` step as "Try this." and why it is ther
 briefs, held and unverified entries never show, nothing is topped up, and Biggest, top
 stories and Efficiency leave its picks out. The README teaser shows the same picks. Tune it in `config.yaml` only.
 
+## The weekly learn-and-try list (`learning.weekly`, ISA F13)
+
+The lane above is a hard filter for three items. `scripts/weekly_learn.py` is the wider weekly
+sweep (Rohan, 2026-11-29: "everything that has happened this week in AI security/research
+that should be added into learnings ... to learn about or upskill/experiment on"). Once a
+week the Mac wrapper (`run_scan_local.sh`, beside the digest, soft-fail) writes
+`docs/learn-weekly.md` and the state `data/learning_weekly.json`, so the scan PR carries
+them. It is **code only: no model call and no spend**. Every title, link, step and lesson
+is a pool row's own field or a public API's own answer, so it cannot invent a source. Its
+only network use is the gap sweep below.
+
+- **Pool:** verified rows of the last `days` (7) in `ai-security` and `ai-research` (or any
+  topic when a `learning.goals` entry matches), one per story, no patch notices (`kind`
+  `advisory`), news briefs included.
+- **Tiers:** *Try* links the work itself (a `proof_hosts` link or a measured result) and has a
+  step; *Understand* has a step or lessons but nothing to run; *Watch* is a brief with
+  neither. Ranked by goals matched, proof, independent parties, then composite. At most
+  `max` (12), and never more than half Watch.
+- **It iterates through the state file.** `python scripts/weekly_learn.py mark <id> tried|skip|queued
+  [--note ...]`: tried and skipped never come back, queued ones sit in their own
+  Queued section (kept after the row ages out), and an unmarked item is shown for
+  `carry_weeks` (2) weeks and then drops, so next week's list is new items. Marks are
+  committed like any data change (a PR), which is the friction a later version could remove.
+- `--due` is true on `weekday` (6 = Sunday; env `LEARN_WEEKDAY` overrides, `any` runs daily),
+  and on the Monday to Wednesday after it when no list was written for 9 days or more, so a
+  Sunday whose scan was skipped or failed is made up that week. Bounded on purpose: the
+  runner sees state only after a scan PR merges, so an unbounded catch-up would open a
+  second PR every day while one waits for a human. An empty or unreadable state is never due
+  off the weekday. `--dry-run` prints the list and writes nothing.
+- **The gap sweep (`scripts/learn_gap.py`)** is the part that goes past what the daily scan
+  ingested ("everything that happened this week"). It pulls three dated, keyless public
+  searches for the last `days`, one query per `gap_terms` term: arXiv (cs.CR, cs.AI, cs.LG,
+  cs.CL), Hacker News (Algolia, at least `gap_hn_min_points` points) and Google News RSS
+  (vendor advisories, news and newsletter posts on sites no registered feed covers). It keeps
+  what names a term in the title (arXiv: or two terms in the abstract; news: and an AI word,
+  so phone "jailbreaks" drop out), and drops every URL or arXiv id the pools, the archive or
+  the story ledger hold, and any news title that is near-identical to a held title (a Google
+  News link is a redirect, so the URL cannot be matched). What is left is shown under "Not in
+  the pipeline yet": unvetted candidates to read, at most `gap_max` (16), best-first within
+  each kind of source and round-robin across them, so one chatty source cannot fill the lane.
+  A hard time cap (`gap_time_cap_s`, 150) stops new requests, so a hung source cannot stall
+  the scan. About 35 requests a week, about a minute. A failed source is a one-line note,
+  never an error; `learning.weekly.gap_sweep: false` turns the sweep off and `gap_news: false`
+  the news source. Generic web search was tried first and could not enumerate a week's items
+  at all (2026-11-29).
+- **Weekly roundups (`gap_roundups`)** are the fourth source and the one that closed most of
+  the measured gap below. A person who reads the week's AI-security news has already picked
+  out the items; the sweep reads the newest `gap_roundup_max_posts` (2) posts of each
+  configured roundup feed inside the window (Hackaday "This Week in Security", Help Net
+  Security "Week in review"), takes every paragraph that links out and names both an AI word
+  and a security word, and lists it with the publisher's own link, so the URL dedupe against
+  the pools works (unlike a Google News redirect). Add a roundup as `{name, feed, title_re}`
+  (`own_links: true` when it links its own articles); a feed needs a category or main feed
+  that carries the post (Hackaday's tag feed lagged a week; Help Net's main feed holds only
+  about three days, so by a Monday catch-up run last Sunday's review may be gone, and the
+  sweep names any roundup with no post in the window). Safety: a post is fetched only when
+  its URL is https on the feed's own site (and after redirects), feedparser is given bytes,
+  the page is parsed with a linear HTML parser, Google and social links are skipped, and a
+  URL with control, bidi or backslash characters or over 400 characters is refused. Two of 17 live items were already
+  held and were dropped by URL. Limits: it reads only the roundups listed; a roundup whose
+  page is not `<p>` paragraphs gives nothing (SecurityWeek's "In Other News" gave one junk
+  blurb and was left out); a post that no listed roundup, arXiv, Hacker News or Google News
+  surfaces is still missed.
+- **Measured coverage gap (2026-11-29), so it is not retried blindly.** One extended model
+  web search for the week of Nov 23-29 named seven items; the pipeline already held one (the
+  malicious `agent-framework` PyPI versions, Nov 17, outside the 7-day window) and the first
+  three sources found none of the rest: a Meta agent that exfiltrated memories through a
+  malicious page (a Hackaday roundup item, from NebuSec), a Claude Desktop Dispatch extension
+  flaw, Ox Security's MCP "Plug and Pray" study, a Roo Code allowlist-bypass CVE, Lakera's
+  memory-injection research. Eight more Google News queries with a looser "AI word plus
+  security word" title filter added two items and a pile of webinars and listicles, and none
+  of the five, so that change was dropped. The Hackaday roundup alone held the Meta agent item
+  and three other AI-security stories that no source had found, which is why roundups were
+  added. Still not found by any source: the Dispatch flaw, "Plug and Pray", the Roo Code CVE
+  and Lakera (they were in no roundup this week). Closing that needs a weekly model pass
+  (cost not measured: ask Rohan).
+- Not built, on purpose: a model pass that writes a 1 to 3 hour experiment for each Try item
+  (a weekly Sonnet session, cost not yet measured: ask Rohan first).
+
 ## Findings vs claims (two different questions)
 
 The pools answer **"what was published lately"** — a rolling feed that ages out after
@@ -456,7 +535,11 @@ One entrypoint, two runners (the Mac's is the one in use; the cloud routine is p
 (`.claude/skills/daily-scan/SKILL.md`), which wraps `scripts/run_scan.sh`:
 `pre` (budget guard, then every ingestor, then the batch cut) → LLM analysis →
 `post` (story cap, render, spend record, PR on `claude/scan-<date>-<runner>`). A
-failed run opens or comments on the `scan-failure` issue (`scripts/scan_alert.sh`).
+failed run opens or comments on the `scan-failure` issue (`scripts/scan_alert.sh`), and
+the next scan that opens its PR comments on it and closes it (`scripts/scan_recovered.sh`),
+so "open" means "failing now". The guard also skips a day whose scan PR is already open
+or merged for the runner: the `done` ledger row is written after the PR opens, and when
+that write failed the next tick ran a paid catch-up that force-pushed over the open PR.
 
 - **Batch:** the session's budget is sized for `limits.max_stories_per_run` stories,
   so `scripts/select_batch.py` leaves only `max_stories_per_run + batch_margin`
@@ -985,3 +1068,10 @@ change, or a change would delete/relicense existing curated findings.
 - Keep functions <40 lines, named constants in `config.yaml`, PEP 8 + type hints.
 - X ingestion is the one local-only lane (#57): `scripts/ingest_x_list.py`, below.
   It never runs in CI or the cloud, and nothing else in the repo reads X.
+- `common.normalize_url` is the de-duplication key and strips the query and fragment,
+  except `v=` on `youtube.com/watch` and `id=` on `news.ycombinator.com/item`, where the
+  query is the page (`IDENTITY_QUERY`). Add a host there only when its query names the page.
+- Taxonomy `excluded_terms` match as whole words, a plural `s`/`es` allowed
+  (`taxonomy.excluded_term_hit`, the one matcher: prefilter and the recall eval, so the
+  curator, Reddit and X lanes too). `tutor` no longer drops "tutorial"; add `tutoring` and
+  other forms as their own terms.
