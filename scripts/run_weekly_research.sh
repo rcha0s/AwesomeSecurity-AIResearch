@@ -34,29 +34,34 @@ STEP_S=240
 step() { perl -e 'alarm shift; exec @ARGV' "$STEP_S" "$@"; }
 step_py() { step "$PYTHON" scripts/learn_research.py "$@"; }
 
-read -r enabled max_usd max_turns wall_s model < <("$PYTHON" scripts/weekly_learn.py --research-config 2>>"$LOG") || {
+read -r enabled max_usd max_turns wall_s model total_s < <("$PYTHON" scripts/weekly_learn.py --research-config 2>>"$LOG") || {
   say "cannot read the research config; skipped"
   exit 0
 }
 [[ "$enabled" == 1 ]] || { say "disabled (learning.weekly.research.enabled)"; exit 0; }
-[[ "$max_usd" =~ ^[0-9]+(\.[0-9]+)?$ && "$max_turns" =~ ^[0-9]+$ && "$wall_s" =~ ^[0-9]+$ ]] ||
+[[ "$max_usd" =~ ^[0-9]+(\.[0-9]+)?$ && "$max_turns" =~ ^[0-9]+$ && "$wall_s" =~ ^[0-9]+$ && "$total_s" =~ ^[0-9]+$ ]] ||
   { say "bad research limits; skipped"; exit 0; }
 [[ "$model" =~ ^[A-Za-z0-9._-]+$ ]] || { say "bad research model name; skipped"; exit 0; }
 PASSES=()
 while IFS= read -r pass_line; do PASSES+=("$pass_line"); done < <("$PYTHON" scripts/weekly_learn.py --research-passes 2>>"$LOG")
 (( ${#PASSES[@]} > 0 )) || { say "no research passes configured; skipped"; exit 0; }
 
-# One pass per list cycle (Sunday through its Monday-Wednesday catch-up; learn_research.py
-# `cycle`), tracked OUTSIDE the worktree because the worktree is reset every run.
-#   * done marker: written only after a session that ran cleanly had its items merged and
-#     saved. A retry the same day (analysis-empty) then restores those saved items instead of
-#     starting a second $3 session or losing the first one's results.
-#   * attempts: a pass that did not finish (an instant auth or network failure, a merge that
-#     failed) may be retried, at most twice per cycle, so a failure cannot repeat all week.
+# Progress is kept per pass, OUTSIDE the worktree (which is reset every run), per list cycle
+# (Sunday through its Monday-Wednesday catch-up; learn_research.py `cycle`):
+#   * a pass counts as done when its session ended cleanly and its items were merged; the
+#     record after each successful merge is saved beside it. A retry (the same day's
+#     analysis-empty rerun, or a catch-up day) restores that record, skips the finished
+#     passes and runs only the rest, adding to the record.
+#   * the cycle is done when every pass is: then nothing runs again until the next cycle.
+#   * attempts: at most two per cycle, so a pass that fails every time cannot repeat all week.
+#   * a total wall clock across passes: no new pass starts after it, so `post` is never pushed
+#     past a known limit; the passes it skipped run on a retry.
 cycle="$(step_py cycle 2>>"$LOG")" || cycle=""
 [[ "$cycle" =~ ^[0-9]{4}-W[0-9]{2}$ ]] || { say "cannot compute the cycle; skipped"; exit 0; }
 MARK="${RESEARCH_MARK:-$HOME/.local/share/awesomesec-runner/research-cycle}"
 SAVED="$MARK.state.json"
+SAVEDC="$MARK.state.cycle"
+DONEP="$MARK.passes"
 TRIES="$MARK.tries"
 if [[ "$(cat "$MARK" 2>/dev/null)" == "$cycle" ]]; then
   if [[ -s "$SAVED" ]] && cp "$SAVED" data/learning_research.json 2>/dev/null; then
@@ -71,22 +76,41 @@ tc=""; tn=0
 [[ "$tc" == "$cycle" && "$tn" =~ ^[0-9]+$ ]] || tn=0
 if (( tn >= 2 )); then say "two attempts already made for $cycle; skipped"; exit 0; fi
 mkdir -p "$(dirname "$MARK")" 2>/dev/null || true
+(( tn > 0 )) || : >"$DONEP" 2>/dev/null || true  # a new cycle starts with no finished passes
 echo "$cycle $((tn + 1))" >"$TRIES" 2>/dev/null || say "cannot write $TRIES (ignored)"
 wall_s="${RESEARCH_WALL_S:-$wall_s}"
+total_s="${RESEARCH_TOTAL_S:-$total_s}"
+
+# A retry gets the earlier attempt's record back; passes add to it instead of replacing it.
+have_record=0
+if [[ "$(cat "$SAVEDC" 2>/dev/null)" == "$cycle" && -s "$SAVED" ]] && cp "$SAVED" data/learning_research.json 2>/dev/null; then
+  have_record=1
+  say "restored the earlier attempt's items for $cycle"
+fi
+pass_done() { grep -qxF "$cycle $1" "$DONEP" 2>/dev/null; }
 
 today="$(date -u +%F)"
 since="$(date -u -v-7d +%F 2>/dev/null || date -u -d '7 days ago' +%F)"
 OUT="$(mktemp)"
 trap 'rm -f "$OUT"' EXIT
 
-all_ok=1
-idx=0
+all_done=1
+started=$SECONDS
 for line in "${PASSES[@]}"; do
   pname="${line%%$'\t'*}"
   pfocus="${line#*$'\t'}"
   if [[ ! "$pname" =~ ^[a-z0-9-]{1,30}$ || -z "$pfocus" || "$pfocus" == "$line" ]]; then
     say "bad pass definition; skipped"
-    all_ok=0
+    all_done=0
+    continue
+  fi
+  if pass_done "$pname"; then
+    say "pass $pname already done for $cycle; skipped"
+    continue
+  fi
+  if (( SECONDS - started > total_s )); then
+    say "total time cap (${total_s}s) reached before pass $pname; it may run on a retry"
+    all_done=0
     continue
   fi
   rm -f "$RESEARCH_STAGE"
@@ -99,7 +123,7 @@ for line in "${PASSES[@]}"; do
     'source scripts/scan_containment.sh; RESEARCH_EXEC=1 contained_research_claude "$@"' _ \
     "$PROMPT" .claude/skills/weekly-research/SKILL.md "$max_usd" "$max_turns" "$model" \
     >"$OUT" 2>>"$LOG" </dev/null || rc=$?
-  [[ "$rc" == 0 ]] || { say "pass $pname ended with rc $rc (a partial stage is still checked)"; all_ok=0; }
+  [[ "$rc" == 0 ]] || say "pass $pname ended with rc $rc (a partial stage is still checked)"
   # Keep the session's JSON result (cost, turns, permission denials, its closing line) beside
   # the log: without it an empty pass cannot be told from a blocked one. data/_scan* is ignored.
   cp "$OUT" "data/_scan_research_result.$pname.json" 2>/dev/null || true
@@ -110,23 +134,31 @@ for line in "${PASSES[@]}"; do
   cost_args=()
   [[ "$cost" =~ ^[0-9]+(\.[0-9]+)?$ ]] && cost_args=(--cost "$cost")
   acc=()
-  (( idx > 0 )) && acc=(--accumulate)  # the first pass starts the cycle's record, the rest add
+  # Add to the record only when there is one: restored from an earlier attempt, or merged by
+  # a pass of this run. Otherwise this pass starts it (and replaces any stale copy).
+  (( have_record == 1 )) && acc=(--accumulate)
 
   step_py merge ${cost_args[@]+"${cost_args[@]}"} ${acc[@]+"${acc[@]}"} --model "$model" 2>>"$LOG" | tee -a "$LOG"
   merge_rc="${PIPESTATUS[0]}"
   if [[ "$merge_rc" != 0 ]]; then
     say "pass $pname merge failed (rc $merge_rc)"
-    all_ok=0
+    all_done=0
+    continue
   fi
-  idx=$((idx + 1))
+  have_record=1
+  # The merged record is kept outside the worktree after every successful merge.
+  cp data/learning_research.json "$SAVED" 2>/dev/null && echo "$cycle" >"$SAVEDC" 2>/dev/null ||
+    say "cannot save the record beside $MARK (ignored)"
+  if [[ "$rc" == 0 ]]; then
+    echo "$cycle $pname" >>"$DONEP" 2>/dev/null || say "cannot record pass $pname as done (ignored)"
+  else
+    all_done=0  # its items are kept, but it did not finish cleanly: it may run again
+  fi
 done
 
-if [[ "$all_ok" == 1 ]]; then
-  # Every pass ran cleanly and was merged: the cycle is done. Keep its items outside the
-  # worktree so a same-day retry restores them (see the top of this block).
-  echo "$cycle" >"$MARK" 2>/dev/null && cp data/learning_research.json "$SAVED" 2>/dev/null ||
-    say "cannot record the done marker $MARK (ignored)"
+if [[ "$all_done" == 1 ]]; then
+  echo "$cycle" >"$MARK" 2>/dev/null || say "cannot record the done marker $MARK (ignored)"
 else
-  say "a pass did not finish cleanly; this cycle may retry (attempt $((tn + 1)) of 2)"
+  say "not every pass finished; this cycle may retry the rest (attempt $((tn + 1)) of 2)"
 fi
 exit 0

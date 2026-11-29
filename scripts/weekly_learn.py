@@ -88,6 +88,7 @@ DEFAULTS = {
         "max_usd": 1.5,
         "max_turns": 40,
         "wall_s": 900,
+        "total_s": 2700,  # no new pass starts after this many seconds across the passes
         "model": "claude-sonnet-5-5",
         # One session per pass, each with its own brief (Rohan, 2026-11-29, after a recall
         # check: one session's 14 to 30 pages held 1 of 8 hand-checked in-window items). The
@@ -139,6 +140,7 @@ def settings(learning: dict) -> dict:
         "max_usd": max(0.0, float(res["max_usd"])),
         "max_turns": int(res["max_turns"]),
         "wall_s": int(res["wall_s"]),
+        "total_s": int(res["total_s"]),
         "model": str(res["model"]),
         "passes": _passes(res.get("passes")),
     }
@@ -150,9 +152,13 @@ def _passes(raw: object) -> list[dict]:
     digits and hyphens, a focus collapsed to one line of at most 700 characters. Anything else
     is dropped, and no valid pass at all falls back to the defaults."""
     out = []
+    seen: set[str] = set()
     for p in raw if isinstance(raw, list) else []:
         if not isinstance(p, dict) or not PASS_NAME.fullmatch(str(p.get("name", ""))):
             continue
+        if str(p["name"]) in seen:
+            continue  # a repeated name would overwrite the first pass's result file
+        seen.add(str(p["name"]))
         focus = " ".join(str(p.get("focus", "")).split())[:700]
         if focus:
             out.append({"name": str(p["name"]), "focus": focus})
@@ -638,7 +644,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.research_config:
         r = settings(c.load_config().learning)["research"]
-        print(int(r["enabled"]), r["max_usd"], r["max_turns"], r["wall_s"], r["model"])
+        print(
+            int(r["enabled"]), r["max_usd"], r["max_turns"], r["wall_s"], r["model"], r["total_s"]
+        )
         return 0
     if args.due:
         return 0 if is_due(settings(c.load_config().learning), state=load_state()) else 1

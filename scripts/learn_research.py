@@ -383,14 +383,21 @@ def combine(
     if not prev:
         return items, dropped, proposed, cost
     before = [t for t in map(trusted_item, prev.get("items") or []) if t]
-    total = dict(prev.get("dropped") if isinstance(prev.get("dropped"), dict) else {})
+    old = prev.get("dropped") if isinstance(prev.get("dropped"), dict) else {}
+    total = {str(k)[:80]: v for k, v in old.items() if isinstance(v, int) and v >= 0}
     for why, n in dropped.items():
         total[why] = total.get(why, 0) + n
-    costs = [x for x in (prev.get("cost_usd"), cost) if isinstance(x, int | float)]
+    costs = [
+        x
+        for x in (prev.get("cost_usd"), cost)
+        if isinstance(x, int | float) and not isinstance(x, bool)
+    ]
+    before_proposed = prev.get("proposed")
     return (
         before + items,
         total,
-        proposed + int(prev.get("proposed") or 0),
+        proposed
+        + (before_proposed if isinstance(before_proposed, int) and before_proposed >= 0 else 0),
         round(sum(costs), 4) if costs else None,
     )
 

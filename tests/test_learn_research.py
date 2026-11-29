@@ -685,3 +685,62 @@ def test_the_runner_runs_each_pass_with_its_own_focus(tmp_path):
     log = (tmp_path / "log").read_text()
     assert log.count("starting:") == 3 and "pass incidents starting" in log
     assert (tmp_path / "data/_scan_research_result.standards.json").exists()
+
+
+# ============================================ PR #227 audit: per-pass progress and total time cap
+def test_a_retry_runs_only_the_pass_that_failed_and_adds_to_the_record(tmp_path):
+    """A pass that fails in the middle must not make the retry pay for the finished ones again,
+    and the retry adds to the restored record instead of replacing it."""
+    body = (
+        'n=$(cat "$PWD/count" 2>/dev/null || echo 0); n=$((n+1)); echo $n > "$PWD/count"\n'
+        'echo "args: $*" >> "$SCAN_LOG.args"\necho ran >> ran\n'
+        '[ "$n" = 2 ] && exit 3\n'
+        "echo '{\"total_cost_usd\": 0.1}'\n"
+    )
+    env = _sandbox(tmp_path, body)
+    assert _run(tmp_path, env).returncode == 0  # attempt 1: passes 1 and 3 finish, 2 fails
+    state = tmp_path / "data/learning_research.json"
+    state.unlink()  # the retry's reset worktree
+    assert _run(tmp_path, env).returncode == 0  # attempt 2: only the failed pass runs
+    assert (tmp_path / "ran").read_text().split() == ["ran"] * 4
+    args = (tmp_path / "log.args").read_text()
+    assert args.count('This pass is "research"') == 2  # the failed one, twice
+    assert (
+        args.count('This pass is "incidents"') == 1 and args.count('This pass is "standards"') == 1
+    )
+    week = next(iter(json.loads(state.read_text())["weeks"].values()))
+    assert week["cost_usd"] == 0.3  # 0.1 + 0.1 from attempt 1, 0.1 added by the retry
+    done = (tmp_path / ".local/share/awesomesec-runner/research-cycle").read_text().strip()
+    assert done.startswith("20")  # every pass done: the cycle marker is written
+    assert _run(tmp_path, env).returncode == 0
+    assert (tmp_path / "ran").read_text().split() == ["ran"] * 4  # nothing runs again
+
+
+def test_no_new_pass_starts_after_the_total_time_cap_and_a_retry_runs_the_rest(tmp_path):
+    env = _sandbox(tmp_path, "sleep 2\necho ran >> ran\necho '{\"total_cost_usd\": 0.1}'\n")
+    capped = {**env, "RESEARCH_TOTAL_S": "1"}
+    assert _run(tmp_path, capped).returncode == 0
+    assert (tmp_path / "ran").read_text().split() == ["ran"]  # one pass, then the cap
+    assert "total time cap (1s) reached before pass" in (tmp_path / "log").read_text()
+    (tmp_path / "data/learning_research.json").unlink()
+    assert _run(tmp_path, env).returncode == 0  # the retry has the default total: the other two
+    assert (tmp_path / "ran").read_text().split() == ["ran"] * 3
+
+
+def test_a_pass_name_is_used_once_and_combine_survives_a_tampered_record():
+    twice = [
+        {"name": "a", "focus": "one"},
+        {"name": "a", "focus": "two"},
+        {"name": "b", "focus": "x"},
+    ]
+    got = wl.settings({"weekly": {"research": {"passes": twice}}})["research"]["passes"]
+    assert [p["name"] for p in got] == ["a", "b"] and got[0]["focus"] == "one"
+    tampered = {
+        "items": [],
+        "dropped": {"x": "lots", "y": -3, "ok": 2},
+        "proposed": "many",
+        "cost_usd": True,
+    }
+    items, dropped, proposed, cost = lr.combine(tampered, [], {"ok": 1}, 4, 0.5)
+    assert dropped == {"ok": 3} and proposed == 4 and cost == 0.5 and items == []
+    assert wl.settings({})["research"]["total_s"] == 2700

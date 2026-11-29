@@ -319,10 +319,17 @@ only network use is the gap sweep below.
   pages. So `learning.weekly.research.passes` (defaults in `weekly_learn.DEFAULTS`:
   incidents, research, standards, at most 4, each `{name, focus}`) runs one session per pass,
   each with its own brief in the prompt and its own caps (`max_usd` $1.50, 40 turns, 900 s).
-  Cost about $0.40 a pass, so about $1.50 a week (measured $1.48 for the first run), at most $4.50. The first pass starts the
-  cycle's record and each later one is merged with `--accumulate` (same code checks; an item
-  already kept by an earlier pass is a duplicate). The done marker is written only when every
-  pass ran cleanly and merged. Recall is still a sample: re-measure against any hand-checked
+  Cost $0.30 to $0.60 a pass, about $1.50 a week (measured $1.48 for the first run), at most
+  $4.50 an attempt. The first pass starts the cycle's record and later ones are merged with
+  `--accumulate` (same code checks; an item an earlier pass kept is a duplicate), but only when
+  a record exists from this run or a restore. **Progress is per pass**, kept outside the
+  worktree: a pass is done when its session ended cleanly and its items merged, and the record
+  is saved after every successful merge. A retry (the same day's analysis-empty rerun or a
+  catch-up day, at most two attempts a cycle) restores the record, skips finished passes and
+  runs the rest; the cycle is done when every pass is. `total_s` (2,700 s) stops new passes
+  from starting, so `post` is never pushed past a known limit. Later passes cannot see earlier
+  passes' items (the session cannot read data staging files), so they may re-propose them;
+  code drops the duplicates. Recall is still a sample: re-measure against any hand-checked
   list before trusting a number.
 - Not built: a model pass over the pipeline's own Try items to write a longer experiment.
 
