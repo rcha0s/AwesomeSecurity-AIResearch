@@ -13,6 +13,43 @@ def test_normalize_url_strips_query_fragment_trailing():
     assert c.normalize_url("  https://a.com/x/  ") == "https://a.com/x"
 
 
+def test_normalize_url_keeps_identity_query_on_watch_and_item_pages_only():
+    # The query IS the page on these two; stripping it made every video one URL.
+    a = c.normalize_url("https://www.youtube.com/watch?v=AbC_123xyz&utm_source=x&t=9s#c")
+    b = c.normalize_url("https://youtube.com/watch?v=Other_vid01")
+    assert a == "https://www.youtube.com/watch?v=AbC_123xyz"  # id keeps its case
+    assert a != b
+    assert c.normalize_url("https://m.youtube.com/watch?v=AbC_123xyz") != a  # host text differs
+    assert c.normalize_url("https://news.ycombinator.com/item?id=42&p=2") == (
+        "https://news.ycombinator.com/item?id=42"
+    )
+    # everywhere else (and on the same hosts' other pages) the query stays stripped
+    assert c.normalize_url("https://a.com/watch?v=1") == "https://a.com/watch"
+    assert c.normalize_url("https://www.youtube.com/channel?v=1") == (
+        "https://www.youtube.com/channel"
+    )
+    assert c.normalize_url("https://www.youtube.com/watch") == "https://www.youtube.com/watch"
+    assert c.normalize_url("https://news.ycombinator.com/item?id=") == (
+        "https://news.ycombinator.com/item"
+    )
+
+
+def test_two_youtube_videos_both_stage(sandbox):
+    """The YouTube lane closed after one entry: every watch URL was one URL."""
+    one = {
+        "id": "y1",
+        "title": "Agent hijacking walkthrough",
+        "source_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+    }
+    two = {
+        "id": "y2",
+        "title": "Sandbox escape deep dive",
+        "source_url": "https://www.youtube.com/watch?v=bbbbbbbbbbb",
+    }
+    assert len(c.add_candidates([one, two])) == 2
+    assert c.add_candidates([one]) == []  # the same video is still a duplicate
+
+
 def test_make_id_is_deterministic_and_slugged():
     a = c.make_id("MCP Tool Poisoning!", "http://x/a")
     b = c.make_id("MCP Tool Poisoning!", "http://x/a")

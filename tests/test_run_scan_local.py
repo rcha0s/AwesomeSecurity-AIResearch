@@ -161,7 +161,7 @@ def test_a_session_with_no_analysis_fails_without_a_pr_and_logs_why(scan_repo, t
     assert rows == [("reserve", 0, 2.0), ("actual", 0, 0.42)]  # no done row, no fake count
     assert sessions(tmp_path) == 1  # $0.42 is not below retry_max_usd: no retry
     calls = gh_calls(env)
-    assert "Daily scan failing (local, analysis-empty)" in calls and "/pulls" not in calls
+    assert "Daily scan failing (local, analysis-empty)" in calls and "pulls -f title=" not in calls
     assert "I stopped" not in calls  # the session's words stay out of public issues
     log = (work / "data/_scan.log").read_text()
     assert "session result (subtype=success, turns=7):" in log
@@ -187,7 +187,7 @@ def test_a_cheap_analysis_empty_day_gets_exactly_one_retry(scan_repo, tmp_path):
     assert attempts(origin) == EMPTY + EMPTY
     run_ids = [r["run_id"] for r in ledger_rows(origin) if r["kind"] == "reserve"]
     assert run_ids[1] == run_ids[0] + "-retry"
-    assert "/pulls" not in gh_calls(env)
+    assert "pulls -f title=" not in gh_calls(env)
     # The same day again (launchd, or by hand): the ledger blocks a third session.
     res, _ = run_local(work, env, tmp_path)
     assert res.returncode == 0 and "skip" in res.stdout
