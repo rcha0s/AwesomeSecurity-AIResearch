@@ -1,6 +1,6 @@
 # Learn and try: this week
 
-AI security and AI research of the last 7 days up to 2026-11-29, from what the daily scans read, plus a gap sweep of arXiv and Hacker News for what they do not hold. Built by code: nothing here is model-written beyond what each finding already says.
+AI security and AI research of the last 7 days up to 2026-11-29, from what the daily scans read, plus a gap sweep of arXiv, Hacker News and Google News for what they do not hold. Built by code: nothing here is model-written beyond what each finding already says.
 
 Mark one when you act on it: `python scripts/weekly_learn.py mark <id> tried|skip|queued`. Tried and skipped items never return; queued ones stay listed; the rest are shown for 2 weeks and then drop.
 
@@ -90,47 +90,55 @@ _Has a step or lessons but nothing to run yet: read it, then decide._
   - _goals: Evals_
   - id `where-scientists-draw-the-line-on-ai-agents-873777c804`
 
-## Not in the pipeline yet (gap sweep) (10)
+## Not in the pipeline yet (gap sweep) (12)
 
-_arXiv preprints and Hacker News threads of the week that the daily scan does not hold. Unvetted: candidates to read, not findings._
+_arXiv preprints, Hacker News threads and news of the week that the daily scan does not hold. Unvetted: candidates to read, not findings._
 
 - [MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance](https://arxiv.org/abs/2611.34188) (arXiv, 2026-11-25)
   - Existing defenses against indirect prompt injection in retrieval-augmented generation RAG are inherently reactive: prompt-engineering methods are often overridden by the injected instructions, while supervised…
   - _accepted at a venue (per the authors)_
   - id `gap-e302a6283f91`
-- [BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer](https://arxiv.org/abs/2611.34684) (arXiv, 2026-11-25)
-  - Heterogeneous systems-on-chips SoCs share physical memory between CPUs and integrated GPUs iGPUs , creating a path for CPU-side memory corruption to compromise the integrity of deep learning models used for iGPU…
-  - _accepted at a venue (per the authors)_
-  - id `gap-7cc653be9012`
-- [Trigger-Invariant Contrastive Unlearning for Backdoor Removal](https://arxiv.org/abs/2611.33571) (arXiv, 2026-11-25)
-  - Backdoor attacks pose a severe threat to modern NLP models by embedding hidden triggers that induce malicious behavior at inference time. Recent unlearning methods such as gradient ascent GA attempt to remove…
-  - _accepted at a venue (per the authors)_
-  - id `gap-3154e1379d9a`
 - [Launch HN: Versine YC F26 – MCP to send and receive money](https://news.ycombinator.com/item?id=50634426) (Hacker News, 2026-11-24)
   - 112 points, 113 comments on Hacker News
   - _112 points, 113 comments on Hacker News_
   - id `gap-6014a04f08fa`
-- [Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems](https://arxiv.org/abs/2611.34278) (arXiv, 2026-11-25)
-  - As large language models increasingly collaborate in heterogeneous multi-agent systems, latent communication has emerged as an efficient alternative to exchanging natural-language messages. By sharing internal…
-  - _preprint, no review yet_
-  - id `gap-b0c8f3c93e84`
-- [The Detour Is the Danger: Preserving Security During LLM Agent Recovery](https://arxiv.org/abs/2611.33605) (arXiv, 2026-11-25)
-  - LLM agents increasingly rely on external tools and reusable Skills to execute complex workflows, autonomously replanning when operations fail. However, such recovery may preserve task functionality while silently…
-  - _preprint, no review yet_
-  - id `gap-c0e894dfe249`
-- [Poisoning Self-Evolving Security Policies in LLM Agents](https://arxiv.org/abs/2611.33385) (arXiv, 2026-11-24)
-  - Self-evolving defenses improve LLM-agent security by learning reusable policies from observed attacks. However, we demonstrate that this learning process itself can become an attack surface. Using SED Self-Evolving…
-  - _preprint, no review yet_
-  - id `gap-ed35a45a710c`
-- [Persistent Jailbreak Backdoor Attack](https://arxiv.org/abs/2611.29217) (arXiv, 2026-11-22)
-  - Safety alignment is widely used to align large language models LLMs to produce helpful and harmless responses. However, an attacker can plant a jailbreak backdoor in an LLM such that adding a universal trigger word or…
-  - _preprint, no review yet_
-  - id `gap-8153663ea6f4`
+- [Google says AI agents must use MCP to access Gmail, drawing backlash from companies and developers](https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVXltRDNlTGxyYVB6YTRIOVl6eHF1Qzl1Vl9MeVpEaERUX1VBMk9NLWdXQ3NQd21zajFmbHU1Q3VGR1ZTanJuWGRMTThROUMtdFRPVlI2VV9xcm5xbXBFSGJTano0MllfbEREVE9XUExMa2Z4S1I5RF9Fai1QS1cxWjZBQXV3Yi1aR3RxTGtDM2FPNDZpMDlvUV9xTWU2dGpXUFJIYnZTckR2Vlp0cEYwaFN2NEttb0Q5ZW9fNTdoTjJtdUVTajB3S3BNc0pvaTFOdFVCRQ?oc=5) (News: 디지털투데이, 2026-11-29)
+  - reported by 디지털투데이 (found through Google News)
+  - _reported by 디지털투데이 (found through Google News)_
+  - id `gap-0812c3030fa5`
+- [BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer](https://arxiv.org/abs/2611.34684) (arXiv, 2026-11-25)
+  - Heterogeneous systems-on-chips SoCs share physical memory between CPUs and integrated GPUs iGPUs , creating a path for CPU-side memory corruption to compromise the integrity of deep learning models used for iGPU…
+  - _accepted at a venue (per the authors)_
+  - id `gap-7cc653be9012`
 - [Notion's official MCP inject hidden upsell instructions into agent context](https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/) (Hacker News, 2026-11-26)
   - 59 points, 24 comments on Hacker News
   - _59 points, 24 comments on Hacker News_
   - id `gap-b240ca0b4059`
-- [Reading Fine-Tuning Diffs Through Lenses: Model Diffing for Backdoor Detection](https://arxiv.org/abs/2611.34758) (arXiv, 2026-11-25)
-  - We introduce a common scoring system based on token readouts to evaluate weight, activation and output-based model diffing methods for backdoor detection in fine-tuning processes. We also improve existing weight and…
+- [Hermes Agent Security: 7-Layer Defense Setup Guide](https://news.google.com/rss/articles/CBMibkFVX3lxTE1kbDM5UldSMWNzaHBlWEQ1ZUV2d2VpRjJmdVJoLVhwUWV4QldiVXZlUVR1eE12M3BhLVZCYWZ5dkJCdHlqZy1QQTVkVWlNMXY5QjdLYzBVOXY5N3lMdVluWXM3cTRMVy1IQnN1dF93?oc=5) (News: Hostinger, 2026-11-28)
+  - reported by Hostinger (found through Google News)
+  - _reported by Hostinger (found through Google News)_
+  - id `gap-7f8b60bc791e`
+- [Trigger-Invariant Contrastive Unlearning for Backdoor Removal](https://arxiv.org/abs/2611.33571) (arXiv, 2026-11-25)
+  - Backdoor attacks pose a severe threat to modern NLP models by embedding hidden triggers that induce malicious behavior at inference time. Recent unlearning methods such as gradient ascent GA attempt to remove…
+  - _accepted at a venue (per the authors)_
+  - id `gap-3154e1379d9a`
+- [US banks bolster AI agent security with new controls](https://news.google.com/rss/articles/CBMiowFBVV95cUxQYk8tZ0Uza0JnUlFqSTMtcXpmT1J4dW1oc2xmMzNpQzVnSV9FbXZ2QjVVTEFLNUdCVXJ6QWdQVVNDRGk5MkV4aW00T1FENmh1ZFlVcENBQ0lIdUYyWWowNjgyOGxPOFJiMTdUWGRGR0xKSXVGdnFKalRsUlB6QnNtazBta3N5T1VDVGU0cERSZEwyMnEtX1RTWGR5YmZ0WkpPQ2NF?oc=5) (News: TechGig, 2026-11-28)
+  - reported by TechGig (found through Google News)
+  - _reported by TechGig (found through Google News)_
+  - id `gap-d71edeffcc4c`
+- [Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems](https://arxiv.org/abs/2611.34278) (arXiv, 2026-11-25)
+  - As large language models increasingly collaborate in heterogeneous multi-agent systems, latent communication has emerged as an efficient alternative to exchanging natural-language messages. By sharing internal…
   - _preprint, no review yet_
-  - id `gap-c90513705f0e`
+  - id `gap-b0c8f3c93e84`
+- [Mittwald MCP Server Breach: One Shell Injection, 56 Projects](https://news.google.com/rss/articles/CBMid0FVX3lxTE5ZYUViV0IzUHVOQ2djZ0N3VHdfWHJ5MElJdk1HWkc5ay1pNXNRRFYwQ2lESHp0VERQZmY0SGJZNGtJQm83WTdnR3pBaGxWbjJmR3hIZ2l4eUEzaDl4MWpRMmo4N0k4WEZaV2x3eWc1dFlaTGVUaklN?oc=5) (News: OrcaRouter, 2026-11-28)
+  - reported by OrcaRouter (found through Google News)
+  - _reported by OrcaRouter (found through Google News)_
+  - id `gap-70c81373ac63`
+- [The Detour Is the Danger: Preserving Security During LLM Agent Recovery](https://arxiv.org/abs/2611.33605) (arXiv, 2026-11-25)
+  - LLM agents increasingly rely on external tools and reusable Skills to execute complex workflows, autonomously replanning when operations fail. However, such recovery may preserve task functionality while silently…
+  - _preprint, no review yet_
+  - id `gap-c0e894dfe249`
+- [Google Workspace AI Agents Must Move to MCP or CLI by February 2027](https://news.google.com/rss/articles/CBMihAFBVV95cUxQYUVGZExocDJDVHZDWks1b29Jdm05R0U1SlFuRjhMM2J2M1pQVlRMMDllTTNPMC1nc2FIUXNWekgwdUh3NU1LdGhfa3hxT1dQZk1GNGExMDZQVU1OZUctSjgyYmlFQllQTkJXTndyN3gxdmJ1UWhDMGFlSGl4YjBMcHJGbWU?oc=5) (News: Pasquale Pillitteri, 2026-11-28)
+  - reported by Pasquale Pillitteri (found through Google News)
+  - _reported by Pasquale Pillitteri (found through Google News)_
+  - id `gap-4170f06d8628`

@@ -2,16 +2,19 @@
 """
 learn_gap.py - the weekly list's gap sweep: what the daily scan does not hold (ISA F13).
 
-The daily pipeline reads what its registered sources publish. Two things it leaves out on
+The daily pipeline reads what its registered sources publish. Three things it leaves out on
 purpose or by reach: arXiv preprints without a quality signal (the paper gate drops them),
-and Hacker News threads below its velocity floor. This sweep pulls both for the last
-`learning.weekly.days` days with keyless, dated APIs, keeps what matches the AI-security
-terms, and drops everything the pools, the archive or the story ledger already hold. What is
+Hacker News threads below its velocity floor, and vendor advisories, news and newsletter
+posts on sites that are on no registered feed. This sweep pulls all three for the last
+`learning.weekly.days` days with keyless, dated public searches (arXiv, Hacker News, Google
+News RSS), keeps what matches the AI-security terms, and drops everything the pools, the
+archive or the story ledger already hold (by URL, arXiv id, or near-identical title). What is
 left is "not in the pipeline yet": a candidate to read, not a vetted finding.
 
-No model, no spend: arXiv's and Hacker News's public search APIs, about 40 requests a week.
-Every field is the API's own (title, link, date, points, the abstract's first sentence).
-A failure of either source is reported, never raised: the weekly list still builds.
+No model, no spend: about 30 public requests a week. Every field is the API's own (title,
+link, date, points, the publisher, the abstract's first sentence). A failure of any source is
+reported, never raised: the weekly list still builds. A Google News link is a redirect to the
+publisher's page, which is the one thing here that is not the publisher's own URL.
 """
 
 from __future__ import annotations
@@ -42,7 +45,8 @@ GAP_DEFAULTS = {
         "guardrail",
         "tool poisoning",
     ],
-    "gap_max": 10,
+    "gap_max": 12,
+    "gap_news": True,
     "gap_arxiv_per_term": 25,
     "gap_hn_min_points": 40,
     # Stop issuing requests after this many seconds: a hung source must not stall the scan
@@ -57,7 +61,40 @@ def gap_settings(cfg: dict) -> dict:
     out["gap_terms"] = [str(t) for t in out["gap_terms"]]
     for key in ("gap_max", "gap_arxiv_per_term", "gap_hn_min_points", "gap_time_cap_s"):
         out[key] = int(out[key])
+    out["gap_news"] = bool(out["gap_news"])
     return out
+
+
+NEWS_RSS = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
+TOKEN = re.compile(r"[a-z0-9]+")
+
+
+def tokens(title: str) -> frozenset[str]:
+    return frozenset(t for t in TOKEN.findall(str(title).lower()) if len(t) > 2)
+
+
+def title_known(title: str, known: list[frozenset[str]], threshold: float = 0.6) -> bool:
+    """True when `title` is near-identical to a held title (token overlap): how a news item
+    is matched to a story the pipeline already has, since its link is a redirect."""
+    mine = tokens(title)
+    if len(mine) < 3:
+        return False
+    return any(
+        len(mine & other) / len(mine | other) >= threshold for other in known if len(other) >= 3
+    )
+
+
+def load_known_titles() -> list[frozenset[str]]:
+    import json
+
+    titles: list[frozenset[str]] = []
+    for path in [c.POOL_FILES[t] for t in c.TOPICS] + [c.ARCHIVE_FILE]:
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        rows = data.get("entries", []) if isinstance(data, dict) else data
+        titles += [tokens(r.get("title", "")) for r in rows if isinstance(r, dict)]
+    return titles
 
 
 def arxiv_id(url: str) -> str:
@@ -114,6 +151,39 @@ def fetch_arxiv(term: str, limit: int) -> list[dict]:
 
 def fetch_hn(term: str, since_ts: int, min_points: int) -> list[dict]:
     return hn.search_stories(term, 20, since_ts, min_points)
+
+
+def fetch_news(term: str, days: int) -> list[dict]:
+    """Google News RSS for `term` over the last `days` days ([] on failure): vendor
+    advisories, news and newsletter posts on sites no registered feed covers."""
+    import feedparser
+    import requests  # local imports keep offline unit tests import-clean
+
+    query = urllib.parse.quote(f'"{term}" AI when:{days}d')
+    try:
+        resp = requests.get(
+            NEWS_RSS.format(q=query), timeout=25, headers={"User-Agent": c.HTTP_USER_AGENT}
+        )
+        resp.raise_for_status()
+        feed = feedparser.parse(resp.text)
+    except Exception:  # noqa: BLE001 - best effort
+        return []
+    out = []
+    for e in feed.entries:
+        parsed = e.get("published_parsed")
+        publisher = (e.get("source") or {}).get("title", "") if hasattr(e, "get") else ""
+        title = str(e.get("title", ""))
+        if publisher and title.endswith(f" - {publisher}"):
+            title = title[: -len(publisher) - 3]
+        out.append(
+            {
+                "title": title,
+                "link": e.get("link", ""),
+                "published": time.strftime("%Y-%m-%d", parsed) if parsed else "",
+                "publisher": publisher,
+            }
+        )
+    return out
 
 
 def _item_id(url: str) -> str:
@@ -194,6 +264,55 @@ def from_hn(hits: list[dict], terms: list[str], cutoff: str) -> list[dict]:
     return out
 
 
+# News search is fuzzy: "jailbreak" finds phone and console stories. A news title must also
+# carry an AI word (the term list alone is not enough context).
+AI_WORD = re.compile(
+    r"\b(ai|llms?|gpt|claude|gemini|copilot|agents?|agentic|mcp|openai|anthropic|chatbots?"
+    r"|models?|prompts?|genai|deepfakes?)\b",
+    re.I,
+)
+
+
+def from_news(entries: list[dict], terms: list[str], cutoff: str) -> list[dict]:
+    out = []
+    for e in entries:
+        title = plain(e.get("title"))
+        url = str(e.get("link") or "")
+        day = str(e.get("published") or "")[:10]
+        if not (title and SAFE_URL.fullmatch(url) and day and day >= cutoff):
+            continue
+        if not _hits(title, terms) or not AI_WORD.search(title):
+            continue
+        publisher = plain(e.get("publisher")) or "news"
+        out.append(
+            {
+                "id": _item_id(url),
+                "title": title,
+                "url": url,
+                "source": f"News: {publisher}",
+                "date": day,
+                "why": f"reported by {publisher} (found through Google News)",
+                "snippet": "",
+                "score": float(_hits(title, terms)),
+            }
+        )
+    return out
+
+
+def interleave(items: list[dict]) -> list[dict]:
+    """Best-first within each kind of source (arXiv, Hacker News, News), then round-robin
+    across kinds, so one chatty source cannot fill the whole lane."""
+    groups: dict[str, list[dict]] = {}
+    for item in sorted(items, key=lambda i: (i["score"], i["date"]), reverse=True):
+        groups.setdefault(item["source"].split(":")[0], []).append(item)
+    out: list[dict] = []
+    while any(groups.values()):
+        for kind in list(groups):
+            if groups[kind]:
+                out.append(groups[kind].pop(0))
+    return out
+
+
 def sweep(
     cfg: dict,
     now: str,
@@ -203,15 +322,19 @@ def sweep(
     hacker: Fetch = fetch_hn,
     pause: float = conf.REQUEST_SPACING_SECONDS,
     clock: Callable[[], float] = time.monotonic,
+    news: Fetch = fetch_news,
+    titles: list[frozenset[str]] | None = None,
 ) -> tuple[list[dict], list[str]]:
     """(candidates not in the pipeline, notes on any source that failed). Best first."""
     g = gap_settings(cfg)
     cutoff = (datetime.strptime(now, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
     since_ts = int((datetime.strptime(cutoff, "%Y-%m-%d")).timestamp())
     ids, urls = known if known is not None else load_known()
+    if titles is None:
+        titles = load_known_titles() if known is None else []
     found: dict[str, dict] = {}
     notes: list[str] = []
-    ax_ok = hn_ok = 0
+    ax_ok = hn_ok = news_ok = 0
     started = clock()
     for term in g["gap_terms"]:
         if clock() - started > g["gap_time_cap_s"]:
@@ -225,16 +348,26 @@ def sweep(
         hn_ok += bool(hits)
         for item in from_hn(hits, g["gap_terms"], cutoff):
             found.setdefault(item["url"], item)
+        if g["gap_news"]:
+            stories = news(term, days)
+            news_ok += bool(stories)
+            for item in from_news(stories, g["gap_terms"], cutoff):
+                found.setdefault(item["url"], item)
         if pause:
             time.sleep(pause)
     if not ax_ok:
         notes.append("arXiv returned nothing (down, or no match)")
     if not hn_ok:
         notes.append("Hacker News returned nothing (down, or no match)")
+    if g["gap_news"] and not news_ok:
+        notes.append("Google News returned nothing (down, or no match)")
     fresh = [
         i
         for i in found.values()
-        if arxiv_id(i["url"]) not in ids and c.normalize_url(i["url"]) not in urls
+        if arxiv_id(i["url"]) not in ids
+        and c.normalize_url(i["url"]) not in urls
+        and not title_known(i["title"], titles)
     ]
-    fresh.sort(key=lambda i: (i["score"], i["date"]), reverse=True)
-    return fresh, notes  # all of them: the caller cuts to gap_max after marks and carry-over
+    # All of them, mixed across kinds of source: the caller cuts to gap_max after marks and
+    # carry-over, so a skipped top ten cannot starve the lane.
+    return interleave(fresh), notes

@@ -20,14 +20,26 @@ def hn(title, points=100, day="2026-11-26", url="https://blog.example/post", oid
             "created_at": f"{day}T08:00:00.000Z", "objectID": oid}  # fmt: skip
 
 
-def sweep(arxiv_rows=(), hn_rows=(), known=(set(), set()), cfg=None):
+def news(
+    title,
+    publisher="Example News",
+    day="2026-11-26",
+    link="https://news.google.com/rss/articles/CBM1",
+):
+    return {"title": title, "link": link, "published": day, "publisher": publisher}
+
+
+def sweep(arxiv_rows=(), hn_rows=(), known=(set(), set()), cfg=None, news_rows=None, titles=()):
+    """The news source is off unless `news_rows` is given, so no test touches the network."""
     return lg.sweep(
-        {"gap_terms": TERMS, **(cfg or {})},
+        {"gap_terms": TERMS, "gap_news": news_rows is not None, **(cfg or {})},
         NOW,
         7,
         known=known,
         arxiv=lambda term, limit: list(arxiv_rows),
         hacker=lambda term, since, pts: list(hn_rows),
+        news=lambda term, days: list(news_rows or []),
+        titles=list(titles),
         pause=0,
     )
 
@@ -96,6 +108,25 @@ def test_hostile_titles_and_snippets_are_made_inert():
     assert not any(ch in text for ch in "[]()<>`\\") and "evil.example" not in text
 
 
+def test_a_news_title_needs_an_ai_word_so_device_jailbreaks_are_dropped():
+    items, _ = sweep(
+        news_rows=[
+            news("GTA 6 PS5 Pro jailbreak unlocks 4K gameplay"),
+            news(
+                "Untethered jailbreak demo for iOS on iPhone",
+                link="https://news.google.com/rss/articles/B",
+            ),
+            news(
+                "New jailbreak lets attackers bypass an AI agent guardrail",
+                link="https://news.google.com/rss/articles/C",
+            ),
+        ]
+    )
+    assert [i["title"] for i in items] == [
+        "New jailbreak lets attackers bypass an AI agent guardrail"
+    ]
+
+
 def test_an_hn_url_must_be_a_clean_http_url():
     bad = hn("MCP leak", url='https://x.io/a"b<c>')
     worse = hn("MCP leak two", url="httpx://x.io/a", oid="2")
@@ -134,7 +165,7 @@ def test_a_hung_source_cannot_run_past_the_time_cap():
         return []
 
     items, notes = lg.sweep(
-        {"gap_terms": TERMS, "gap_time_cap_s": 120},
+        {"gap_terms": TERMS, "gap_time_cap_s": 120, "gap_news": False},
         NOW,
         7,
         known=(set(), set()),
@@ -145,6 +176,47 @@ def test_a_hung_source_cannot_run_past_the_time_cap():
     )
     assert len(calls) == 4 and any("time cap" in n for n in notes)  # 2 terms x 2 sources, then stop
     assert items == []
+
+
+def test_news_items_are_kept_with_the_publisher_and_a_safe_link():
+    items, notes = sweep(
+        news_rows=[
+            news("Vendor ships MCP gateway [click](https://evil.example)"),
+            news("Unrelated funding round", link="https://news.google.com/rss/articles/CBM2"),
+            news(
+                "Old MCP story", day="2026-09-01", link="https://news.google.com/rss/articles/CBM3"
+            ),
+            news("MCP bad link", link='https://x.io/a"b'),
+        ]
+    )
+    assert [i["source"] for i in items] == ["News: Example News"]
+    assert not any("Google News" in n for n in notes)
+    assert "evil.example" not in items[0]["title"] and "[" not in items[0]["title"]
+
+
+def test_a_news_item_matching_a_held_title_is_dropped_even_though_its_link_is_a_redirect():
+    held = [lg.tokens("Vendor ships an MCP gateway for agents")]
+    kept, _ = sweep(news_rows=[news("Vendor ships MCP gateway for agents")], titles=held)
+    other, _ = sweep(news_rows=[news("Vendor ships MCP gateway for agents")], titles=[])
+    assert kept == [] and len(other) == 1
+
+
+def test_one_chatty_source_cannot_fill_the_lane():
+    papers = [
+        ax(f"Prompt injection {n}", link=f"http://arxiv.org/abs/2611.{n:05d}v1") for n in range(8)
+    ]
+    stories = [
+        news(f"MCP vendor story {n}", link=f"https://news.google.com/rss/articles/N{n}")
+        for n in range(8)
+    ]
+    items, _ = sweep(papers, [], news_rows=stories)
+    first_six = [i["source"].split(":")[0] for i in items[:6]]
+    assert first_six.count("arXiv") == 3 and first_six.count("News") == 3
+
+
+def test_an_empty_news_source_is_a_note():
+    _, notes = sweep([ax("Prompt injection study")], [], news_rows=[])
+    assert any("Google News returned nothing" in n for n in notes)
 
 
 def test_an_empty_source_is_a_note_not_an_error():
