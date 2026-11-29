@@ -103,8 +103,13 @@ def is_due(
     state: dict | None = None,
 ) -> bool:
     """True on the weekly weekday (0 = Monday); env LEARN_WEEKDAY is 0-6 or `any`.
-    With `state`, also true when no list was written in the last 8 days, so a Sunday on which
-    the scan was skipped or failed is made up the next day instead of losing the week."""
+    With `state`, also true on the one to three days after the weekday when no list was
+    written for 9 days or more, so a Sunday whose scan was skipped or failed is made up on
+    Monday to Wednesday instead of losing the week. Bounded on purpose: the runner sees the
+    state only once a scan PR has merged, so an unbounded catch-up would re-run (and open a
+    second PR) every day while a PR waits for a human. 9 days, not 8: a normal Sunday list
+    whose PR has not merged yet must not fire again on the Monday after the next Sunday.
+    An empty or unreadable state is not due off the weekday."""
     raw = os.environ.get("LEARN_WEEKDAY", "") if override is None else override
     if raw.strip().lower() == "any":
         return True
@@ -115,7 +120,8 @@ def is_due(
     if state is None:
         return False
     last = latest_generated(state)
-    return last is None or (now.replace(tzinfo=None) - last).days >= 8
+    behind = (now.weekday() - want) % 7  # days since the weekday
+    return last is not None and 1 <= behind <= 3 and (now.replace(tzinfo=None) - last).days >= 9
 
 
 def week_id(now: str) -> str:

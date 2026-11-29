@@ -211,9 +211,11 @@ only network use is the gap sweep below.
   `carry_weeks` (2) weeks and then drops, so next week's list is new items. Marks are
   committed like any data change (a PR), which is the friction a later version could remove.
 - `--due` is true on `weekday` (6 = Sunday; env `LEARN_WEEKDAY` overrides, `any` runs daily),
-  and on any day when no list was written in the last 8 days, so a Sunday whose scan was
-  skipped or failed is made up the next day (an empty state is due at once); `--dry-run`
-  prints the list and writes nothing.
+  and on the Monday to Wednesday after it when no list was written for 9 days or more, so a
+  Sunday whose scan was skipped or failed is made up that week. Bounded on purpose: the
+  runner sees state only after a scan PR merges, so an unbounded catch-up would open a
+  second PR every day while one waits for a human. An empty or unreadable state is never due
+  off the weekday. `--dry-run` prints the list and writes nothing.
 - **The gap sweep (`scripts/learn_gap.py`)** is the part that goes past what the daily scan
   ingested ("everything that happened this week"). It pulls three dated, keyless public
   searches for the last `days`, one query per `gap_terms` term: arXiv (cs.CR, cs.AI, cs.LG,

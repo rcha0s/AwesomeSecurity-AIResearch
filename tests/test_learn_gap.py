@@ -174,7 +174,8 @@ def test_a_hung_source_cannot_run_past_the_time_cap():
         pause=0,
         clock=lambda: clock_now[0],
     )
-    assert len(calls) == 4 and any("time cap" in n for n in notes)  # 2 terms x 2 sources, then stop
+    # The cap is checked before every request: arXiv, HN, arXiv (at 100 s), then 150 s > 120.
+    assert len(calls) == 3 and sum("time cap" in n for n in notes) == 1
     assert items == []
 
 
@@ -199,6 +200,33 @@ def test_a_news_item_matching_a_held_title_is_dropped_even_though_its_link_is_a_
     kept, _ = sweep(news_rows=[news("Vendor ships MCP gateway for agents")], titles=held)
     other, _ = sweep(news_rows=[news("Vendor ships MCP gateway for agents")], titles=[])
     assert kept == [] and len(other) == 1
+
+
+def test_templated_titles_are_different_stories_and_only_news_is_matched_by_title():
+    """'CISA adds <vendor> flaw to KEV' overlaps 0.6 but is another CVE (review #2)."""
+    held = [lg.tokens("CISA adds Ivanti flaw to KEV exploited list")]
+    assert not lg.title_known("CISA adds Fortinet FortiWeb flaw to KEV exploited list", held)
+    short = [lg.tokens("Prompt injection agents survey")]
+    assert not lg.title_known("Prompt injection agents", short)  # under 4 tokens: never matched
+    # an arXiv or HN title equal to a held title is NOT dropped by title: id/URL do that job
+    items, _ = sweep(
+        [ax("Prompt injection in Claude Code agents")],
+        titles=[lg.tokens("Prompt injection in Claude Code agents")],
+    )
+    assert len(items) == 1
+
+
+def test_bare_domains_www_hosts_and_emails_are_stripped_from_third_party_text():
+    out = lg.plain("Reported by www.evil.example/login or a@b.co and evil.io/x **bold** ok")
+    assert "evil" not in out and "@" not in out and "www" not in out and "ok" in out
+
+
+def test_a_corrupt_pool_file_does_not_lose_the_sweep(tmp_path, monkeypatch):
+    bad = tmp_path / "pool.json"
+    bad.write_text("not json")
+    monkeypatch.setattr(lg.c, "POOL_FILES", {t: bad for t in lg.c.TOPICS})
+    monkeypatch.setattr(lg.c, "ARCHIVE_FILE", tmp_path / "missing.json")
+    assert lg.load_known_titles() == []
 
 
 def test_one_chatty_source_cannot_fill_the_lane():

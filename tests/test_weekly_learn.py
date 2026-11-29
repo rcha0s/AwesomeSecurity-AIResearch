@@ -186,16 +186,29 @@ def test_is_due_follows_the_weekday_and_the_override(monkeypatch):
     assert wl.is_due(CFG, monday, override="0") and wl.is_due(CFG, monday, override="any")
 
 
-def test_a_skipped_weekday_is_made_up_the_next_day(monkeypatch):
-    """A Sunday scan that was skipped or failed must not cost the week (review L5)."""
+def test_a_skipped_weekday_is_made_up_within_three_days_and_not_otherwise(monkeypatch):
+    """A Sunday scan that was skipped or failed must not cost the week (review L5), but the
+    catch-up is bounded: the runner sees state only after a scan PR merges, so an unbounded
+    one would open a second PR a day while a PR waits for a human."""
     monkeypatch.delenv("LEARN_WEEKDAY", raising=False)
     monday = datetime(2026, 11, 30, tzinfo=UTC)
+    thursday = datetime(2026, 12, 3, tzinfo=UTC)
     fresh = {"weeks": {"2026-W48": {"generated": "2026-11-29"}}}
     stale = {"weeks": {"2026-W46": {"generated": "2026-11-15"}}}
     assert not wl.is_due(CFG, monday, state=fresh)  # written yesterday: not due on Monday
-    assert wl.is_due(CFG, monday, state=stale)  # nothing for 15 days: due now
-    assert wl.is_due(CFG, monday, state=wl.empty_state())  # the first list is not made to wait
+    assert wl.is_due(CFG, monday, state=stale)  # nothing for 15 days: made up on Monday
+    assert not wl.is_due(CFG, thursday, state=stale)  # more than 3 days past: wait for Sunday
+    assert not wl.is_due(CFG, monday, state=wl.empty_state())  # empty or unreadable: never off-day
     assert not wl.is_due(CFG, monday)  # without state the weekday rule alone applies
+
+
+def test_a_normal_sundays_list_whose_pr_has_not_merged_does_not_fire_again_on_monday(monkeypatch):
+    """State is read from main: Sunday D wrote the list, Sunday D+7's PR is still open, so on
+    Monday D+8 main's state is 8 days old. That must not open a second PR."""
+    monkeypatch.delenv("LEARN_WEEKDAY", raising=False)
+    monday_after_next_sunday = datetime(2026, 12, 7, tzinfo=UTC)
+    state = {"weeks": {"2026-W48": {"generated": "2026-11-29"}}}  # 8 days before that Monday
+    assert not wl.is_due(CFG, monday_after_next_sunday, state=state)
 
 
 def _run_hook(tmp_path, due_rc, run_rc=0, backfill="", out="LIST MESSAGE"):

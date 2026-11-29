@@ -73,25 +73,37 @@ def tokens(title: str) -> frozenset[str]:
     return frozenset(t for t in TOKEN.findall(str(title).lower()) if len(t) > 2)
 
 
-def title_known(title: str, known: list[frozenset[str]], threshold: float = 0.6) -> bool:
+TITLE_MIN_TOKENS = 4  # shorter titles overlap by chance ("CISA adds X flaw to KEV exploited")
+TITLE_THRESHOLD = 0.75
+
+
+def title_known(
+    title: str, known: list[frozenset[str]], threshold: float = TITLE_THRESHOLD
+) -> bool:
     """True when `title` is near-identical to a held title (token overlap): how a news item
-    is matched to a story the pipeline already has, since its link is a redirect."""
+    is matched to a story the pipeline already has, since its link is a redirect. Used for
+    news only; arXiv and Hacker News items are matched by id and URL. Strict on purpose:
+    templated titles ("CISA adds <vendor> flaw to KEV") are different stories at 0.6."""
     mine = tokens(title)
-    if len(mine) < 3:
+    if len(mine) < TITLE_MIN_TOKENS:
         return False
     return any(
-        len(mine & other) / len(mine | other) >= threshold for other in known if len(other) >= 3
+        len(mine & other) / len(mine | other) >= threshold
+        for other in known
+        if len(other) >= TITLE_MIN_TOKENS
     )
 
 
 def load_known_titles() -> list[frozenset[str]]:
+    """Token sets of every held title; an unreadable file is skipped, not fatal."""
     import json
 
     titles: list[frozenset[str]] = []
     for path in [c.POOL_FILES[t] for t in c.TOPICS] + [c.ARCHIVE_FILE]:
-        if not path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
             continue
-        data = json.loads(path.read_text(encoding="utf-8"))
         rows = data.get("entries", []) if isinstance(data, dict) else data
         titles += [tokens(r.get("title", "")) for r in rows if isinstance(r, dict)]
     return titles
@@ -198,6 +210,14 @@ def plain(text: str) -> str:
     backticks or backslashes, so an arXiv or Hacker News title cannot add a live link or
     HTML to a file that is merged unseen."""
     text = re.sub(r"https?://\S+", "", str(text or ""))
+    # Bare domains, www. hosts and e-mail addresses are auto-linked by GitHub's markdown.
+    text = re.sub(r"\S+@\S+\.\S+|\bwww\.\S+", "", text)
+    text = re.sub(
+        r"\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|co|ai|dev|app|xyz|info|gov|edu|me|ly|sh)\b\S*",
+        "",
+        text,
+        flags=re.I,
+    )
     text = re.sub(r"[\[\]()<>`\\]", " ", text)
     return " ".join(text.split())
 
@@ -336,19 +356,32 @@ def sweep(
     notes: list[str] = []
     ax_ok = hn_ok = news_ok = 0
     started = clock()
-    for term in g["gap_terms"]:
-        if clock() - started > g["gap_time_cap_s"]:
+
+    def capped(term: str) -> bool:
+        """Checked before every request, not once per term: a term started just under the
+        cap would otherwise add three more requests of up to 25 to 45 s each."""
+        if clock() - started <= g["gap_time_cap_s"]:
+            return False
+        if not any("time cap" in n for n in notes):
             notes.append(f"stopped at the {g['gap_time_cap_s']} s time cap, before {term!r}")
+        return True
+
+    for term in g["gap_terms"]:
+        if capped(term):
             break
         entries = arxiv(term, g["gap_arxiv_per_term"])
         ax_ok += bool(entries)
         for item in from_arxiv(entries, g["gap_terms"], cutoff):
             found.setdefault(item["url"], item)
+        if capped(term):
+            break
         hits = hacker(term, since_ts, g["gap_hn_min_points"])
         hn_ok += bool(hits)
         for item in from_hn(hits, g["gap_terms"], cutoff):
             found.setdefault(item["url"], item)
         if g["gap_news"]:
+            if capped(term):
+                break
             stories = news(term, days)
             news_ok += bool(stories)
             for item in from_news(stories, g["gap_terms"], cutoff):
@@ -366,7 +399,7 @@ def sweep(
         for i in found.values()
         if arxiv_id(i["url"]) not in ids
         and c.normalize_url(i["url"]) not in urls
-        and not title_known(i["title"], titles)
+        and not (i["source"].startswith("News:") and title_known(i["title"], titles))
     ]
     # All of them, mixed across kinds of source: the caller cuts to gap_max after marks and
     # carry-over, so a skipped top ten cannot starve the lane.
