@@ -234,6 +234,19 @@ only network use is the gap sweep below.
   surfaces, a private newsletter) is still missed, and a Google News link opens the
   publisher's page through Google's redirect. Generic web search was tried first and could
   not enumerate a week's items at all (2026-11-29).
+- **Measured coverage gap (2026-11-29), so it is not retried blindly.** One extended model
+  web search for the week of Nov 23-29 named seven items; the pipeline already held one (the
+  malicious `agent-framework` PyPI versions, Nov 17, outside the 7-day window) and the gap
+  sweep found none of the rest: a Meta agent that exfiltrated memories through a malicious
+  page (a Hackaday "This Week in Security" item, from NebuSec), a Claude Desktop Dispatch
+  extension flaw, Ox Security's MCP "Plug and Pray" study, a Roo Code allowlist-bypass CVE,
+  Lakera's memory-injection research. Eight more Google News queries (agent hijacking, memory
+  injection, MCP server vulnerability, ...) with a looser "AI word plus security word"
+  title filter added two items and a pile of webinars and listicles, and none of the five, so
+  that change was dropped. The free keyless net has saturated; what it misses sits inside
+  roundup posts (Hackaday, SecurityWeek, Help Net Security) and vendor pages that only a
+  reader finds. Closing it means a weekly model pass that reads roundups (cost not measured:
+  ask Rohan) or registering those roundups as curators like tl;dr sec (a larger build).
 - Not built, on purpose: a model pass that writes a 1 to 3 hour experiment for each Try item
   (a weekly Sonnet session, cost not yet measured: ask Rohan first).
 
