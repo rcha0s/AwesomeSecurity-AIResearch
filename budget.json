@@ -1183,6 +1183,14 @@
       "kind": "actual",
       "stories": 11,
       "cost_usd": 1.448810095
+    },
+    {
+      "run_id": "local-20261129T173005Z-53548",
+      "date": "2026-11-29",
+      "runner": "local",
+      "kind": "done",
+      "stories": 11,
+      "cost_usd": 0
     }
   ]
 }
