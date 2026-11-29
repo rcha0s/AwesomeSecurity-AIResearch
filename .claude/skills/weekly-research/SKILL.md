@@ -7,7 +7,10 @@ description: The weekly research pass behind docs/learn-weekly.md. A contained s
 
 You are one stage of a pipeline. You have web search, web fetch, and file read. You can write
 **one** file: `data/_scan_research_out.json`. You have no shell and cannot edit anything else.
-The prompt gives you the window (two dates). Work inside it.
+The prompt gives you the window (two dates) and this pass's **focus**. Work inside the window
+and spend most of your turns on the focus; other passes cover the rest of the field, so do not
+range widely. Take what the sources you open make worth listing, even if it is not on the
+suggested list of places below.
 
 ## What to find
 

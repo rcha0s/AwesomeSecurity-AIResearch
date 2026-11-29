@@ -375,6 +375,33 @@ def load_state(path: Path | None = None) -> dict:
     return data
 
 
+def combine(
+    prev: dict | None, items: list[dict], dropped: dict[str, int], proposed: int, cost: float | None
+) -> tuple[list[dict], dict[str, int], int, float | None]:
+    """Fold one pass into the week's record (`merge --accumulate`): items joined (earlier first),
+    drop counts and proposals summed, costs summed (unknown only if every pass's was)."""
+    if not prev:
+        return items, dropped, proposed, cost
+    before = [t for t in map(trusted_item, prev.get("items") or []) if t]
+    old = prev.get("dropped") if isinstance(prev.get("dropped"), dict) else {}
+    total = {str(k)[:80]: v for k, v in old.items() if isinstance(v, int) and v >= 0}
+    for why, n in dropped.items():
+        total[why] = total.get(why, 0) + n
+    costs = [
+        x
+        for x in (prev.get("cost_usd"), cost)
+        if isinstance(x, int | float) and not isinstance(x, bool)
+    ]
+    before_proposed = prev.get("proposed")
+    return (
+        before + items,
+        total,
+        proposed
+        + (before_proposed if isinstance(before_proposed, int) and before_proposed >= 0 else 0),
+        round(sum(costs), 4) if costs else None,
+    )
+
+
 def record(
     state: dict, now: str, items: list[dict], dropped: dict[str, int], proposed: int,
     cost: float | None, model: str,
@@ -468,6 +495,11 @@ def main(argv: list[str] | None = None) -> int:
     mg.add_argument("--cost", type=float, default=None, help="the session's measured USD cost")
     mg.add_argument("--model", default="")
     mg.add_argument("--days", type=int, default=7)
+    mg.add_argument(
+        "--accumulate",
+        action="store_true",
+        help="add to this cycle's record (a later pass) instead of replacing it",
+    )
     sub.add_parser("show", help="print this week's recorded items")
     co = sub.add_parser("cost-of", help="print total_cost_usd from a `claude -p` JSON result")
     co.add_argument("file")
@@ -490,10 +522,17 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"meta": meta, "items": items}, indent=2))
         return 0
     raw = load_stage()
-    items, dropped = merge(raw, now, args.days)
-    save_atomic(
-        STATE_FILE, record(load_state(), now, items, dropped, len(raw), args.cost, args.model)
-    )
+    state = load_state()
+    prev = state["weeks"].get(week_id(now)) if args.accumulate else None
+    held = [t for t in map(trusted_item, (prev or {}).get("items") or []) if t]
+    ids, urls = lg.load_known()
+    known = (ids, urls | {c.normalize_url(i["url"]) for i in held})
+    titles = lg.load_known_titles() + [lg.tokens(i["title"]) for i in held]
+    items, dropped = merge(raw, now, args.days, known=known, titles=titles)
+    items, dropped, proposed, cost = combine(prev, items, dropped, len(raw), args.cost)
+    save_atomic(STATE_FILE, record(state, now, items, dropped, proposed, cost, args.model))
+    args.cost = cost
+    raw = [None] * proposed  # the printed count below is the cycle's
     cost = "unknown" if args.cost is None else f"${args.cost:.2f}"
     print(
         f"research pass: {len(items)} verified of {len(raw)} proposed (cost {cost}); dropped {dropped}"

@@ -119,8 +119,9 @@ focus:
 # spends nothing. `research` is the one weekly model pass (scripts/run_weekly_research.sh,
 # the weekly-research skill; approved by Rohan 2026-11-29): one contained Sonnet session with
 # web read tools searches the week, and code keeps an item only if the session's quote is on
-# the page code fetches itself. Hard caps: `max_usd`, `max_turns`, `wall_s`. Its measured
-# cost is printed under the list. `enabled: false` turns it off.
+# the page code fetches itself. One session per pass (`passes` in weekly_learn.DEFAULTS:
+# incidents, research, standards; Rohan, 2026-11-29, after a recall check), each with its own
+# hard caps `max_usd`, `max_turns`, `wall_s`. The measured cost is printed under the list. `enabled: false` turns it off.
 learning:
   weekly:
     days: 7
@@ -128,7 +129,7 @@ learning:
     carry_weeks: 2
     weekday: 6
     topics: [ai-security, ai-research]
-    research: {enabled: true, max_usd: 3.0, max_turns: 40, wall_s: 1200, model: claude-sonnet-5-5}
+    research: {enabled: true, max_usd: 1.5, max_turns: 40, wall_s: 900, model: claude-sonnet-5-5}
   days: 14
   max: 3
   min_pointers: 1

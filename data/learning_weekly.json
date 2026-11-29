@@ -16,25 +16,35 @@
         "inside-agentic-offensive-frameworks-intent-ids-09f606d944",
         "hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a",
         "where-scientists-draw-the-line-on-ai-agents-873777c804",
-        "res-ade3122cc9bd",
-        "res-bce74bce6678",
-        "res-9b531e94180b",
-        "res-d03a4b25546f",
-        "res-d503225d5fa3",
-        "res-f62ca0879191",
-        "res-e302a6283f91",
-        "res-6f784865c53c",
-        "gap-c717d04d5f55",
-        "gap-6014a04f08fa",
+        "res-bdba96d745bb",
+        "res-828a0b1d1d12",
+        "res-62401e0e429c",
+        "res-bcc830dee66a",
+        "res-8cef2333e97f",
+        "res-a0a4ffbd142b",
+        "res-472ff4d2ac31",
+        "res-f4b893f6bafe",
+        "res-ed35a45a710c",
+        "res-9ae0e0dfb2f1",
+        "res-8dc0be5fba85",
+        "res-c0e894dfe249",
+        "res-d0b87a53ea57",
+        "res-ecb645f9f78c",
+        "res-c717d04d5f55",
+        "res-0a9fc17104da",
+        "gap-ade3122cc9bd",
+        "gap-e302a6283f91",
+        "gap-abb9f28457f6",
         "gap-c32e6768edae",
         "gap-d305226424f3",
         "gap-0ad755f2681c",
         "gap-7cc653be9012",
-        "gap-b240ca0b4059",
+        "gap-6014a04f08fa",
         "gap-8e8b96f1ade6",
+        "gap-d03a4b25546f",
         "gap-298956751301",
         "gap-3154e1379d9a",
-        "gap-abb9f28457f6",
+        "gap-b240ca0b4059",
         "gap-861df69d686c",
         "gap-0046531a682f"
       ]
@@ -338,7 +348,7 @@
     },
     "gap-abb9f28457f6": {
       "first_week": "2026-W48",
-      "title": "Trojanmaxxing: One-shotting VLM backdoors with weight-space programming",
+      "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
       "url": "https://arxiv.org/abs/2611.27425",
       "tier": "gap"
     },
@@ -347,6 +357,102 @@
       "title": "How Tool Calling Works in AI Agents: Schemas, Calls, MCP",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE13UkRiU0N5ekVoLVlTekU3QXZGX3pPSncwM1k1UWdWa0dZWlJ0NUdTOE1hTmdKODBNWXZ2VzdZRGlFMVkwNkNBdTdGc05KNUszc2RCTFZFMlFpdmpqOE04QjlVSkxSaEs3X0VaMjcyUDItQkE?oc=5",
       "tier": "gap"
+    },
+    "res-bdba96d745bb": {
+      "first_week": "2026-W48",
+      "title": "Swiss NCSC confirms AI agents breached four of five targeted organisations",
+      "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+      "tier": "research"
+    },
+    "res-828a0b1d1d12": {
+      "first_week": "2026-W48",
+      "title": "WebSec Benchmark: every search API fed AI coding agents malicious results",
+      "url": "https://thehackernews.com/expert-insights/2026/11/ai-coding-agents-are-getting-malicious.html",
+      "tier": "research"
+    },
+    "res-62401e0e429c": {
+      "first_week": "2026-W48",
+      "title": "Microsoft: China and North Korea state hackers adopt ARTEX AI pentest framework",
+      "url": "https://www.helpnetsecurity.com/2026/11/27/artex-ai-pentest-framework-china-north-korea-state-hackers/",
+      "tier": "research"
+    },
+    "res-bcc830dee66a": {
+      "first_week": "2026-W48",
+      "title": "Hackaday: tests of AI routers show seeded secrets stolen and reused",
+      "url": "https://hackaday.com/2026/11/27/this-week-in-security-federal-breaches-leaky-ai-routers-phpaftershell-bluetooth-trailer-brakes/",
+      "tier": "research"
+    },
+    "res-8cef2333e97f": {
+      "first_week": "2026-W48",
+      "title": "VulnCheck: attackers exploit CVEs to harvest AI provider and coding-agent keys",
+      "url": "https://vulncheck.com/blog/credential-harvesting",
+      "tier": "research"
+    },
+    "res-a0a4ffbd142b": {
+      "first_week": "2026-W48",
+      "title": "OX Security: 542,207 components show AI agents can be steered by tool and skill text",
+      "url": "https://www.ox.security/blog/plug-and-pray-your-ai-agents-are-taking-orders-from-strangers/",
+      "tier": "research"
+    },
+    "res-472ff4d2ac31": {
+      "first_week": "2026-W48",
+      "title": "Wiz: explosive growth in successful agentic attacks on cloud environments",
+      "url": "https://wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks",
+      "tier": "research"
+    },
+    "res-f4b893f6bafe": {
+      "first_week": "2026-W48",
+      "title": "FlashProve-Next: zero-knowledge proofs that an LLM API ran the advertised model",
+      "url": "https://arxiv.org/abs/2611.33741",
+      "tier": "research"
+    },
+    "res-ed35a45a710c": {
+      "first_week": "2026-W48",
+      "title": "Poisoning self-evolving security policies in LLM agents",
+      "url": "https://arxiv.org/abs/2611.33385",
+      "tier": "research"
+    },
+    "res-9ae0e0dfb2f1": {
+      "first_week": "2026-W48",
+      "title": "AgentLens: graph-guided security auditing finds 44 confirmed agent vulnerabilities",
+      "url": "https://arxiv.org/abs/2611.34380",
+      "tier": "research"
+    },
+    "res-8dc0be5fba85": {
+      "first_week": "2026-W48",
+      "title": "Fresh Keys, Stale Secrets: numeric leakage across linked LLM prompts",
+      "url": "https://arxiv.org/abs/2611.32864",
+      "tier": "research"
+    },
+    "res-c0e894dfe249": {
+      "first_week": "2026-W48",
+      "title": "The Detour Is the Danger: agents drop security checks when recovering from failures",
+      "url": "https://arxiv.org/abs/2611.33605",
+      "tier": "research"
+    },
+    "res-d0b87a53ea57": {
+      "first_week": "2026-W48",
+      "title": "Anthropic launches Claude Ship with a policy-file approval agent for pull requests",
+      "url": "https://www.helpnetsecurity.com/2026/11/24/anthropic-claude-ship-beta/",
+      "tier": "research"
+    },
+    "res-ecb645f9f78c": {
+      "first_week": "2026-W48",
+      "title": "NIST opens comment on SP 2400-801, practices for evaluating uplift from superintelligence systems",
+      "url": "https://www.nist.gov/news-events/news/2026/11/towards-best-practices-evaluating-si-driven-uplift",
+      "tier": "research"
+    },
+    "res-c717d04d5f55": {
+      "first_week": "2026-W48",
+      "title": "Elastic Security 9.6 ships 143 detection rules for AI agents and LLM platforms",
+      "url": "https://www.helpnetsecurity.com/2026/11/24/elastic-security-9-6-features/",
+      "tier": "research"
+    },
+    "res-0a9fc17104da": {
+      "first_week": "2026-W48",
+      "title": "MCP turns two: enterprise-managed authorization is stable, token binding and agent identity in progress",
+      "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/",
+      "tier": "research"
     }
   }
 }
