@@ -3,6 +3,7 @@ state that makes it iterate, rendering, and the wrapper wiring. No network, no m
 
 from __future__ import annotations
 
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -183,6 +184,81 @@ def test_is_due_follows_the_weekday_and_the_override(monkeypatch):
     monkeypatch.delenv("LEARN_WEEKDAY", raising=False)
     assert wl.is_due(CFG, sunday) and not wl.is_due(CFG, monday)
     assert wl.is_due(CFG, monday, override="0") and wl.is_due(CFG, monday, override="any")
+
+
+def test_a_skipped_weekday_is_made_up_within_three_days_and_not_otherwise(monkeypatch):
+    """A Sunday scan that was skipped or failed must not cost the week (review L5), but the
+    catch-up is bounded: the runner sees state only after a scan PR merges, so an unbounded
+    one would open a second PR a day while a PR waits for a human."""
+    monkeypatch.delenv("LEARN_WEEKDAY", raising=False)
+    monday = datetime(2026, 11, 30, tzinfo=UTC)
+    thursday = datetime(2026, 12, 3, tzinfo=UTC)
+    fresh = {"weeks": {"2026-W48": {"generated": "2026-11-29"}}}
+    stale = {"weeks": {"2026-W46": {"generated": "2026-11-15"}}}
+    assert not wl.is_due(CFG, monday, state=fresh)  # written yesterday: not due on Monday
+    assert wl.is_due(CFG, monday, state=stale)  # nothing for 15 days: made up on Monday
+    assert not wl.is_due(CFG, thursday, state=stale)  # more than 3 days past: wait for Sunday
+    assert not wl.is_due(CFG, monday, state=wl.empty_state())  # empty or unreadable: never off-day
+    assert not wl.is_due(CFG, monday)  # without state the weekday rule alone applies
+
+
+def test_a_normal_sundays_list_whose_pr_has_not_merged_does_not_fire_again_on_monday(monkeypatch):
+    """State is read from main: Sunday D wrote the list, Sunday D+7's PR is still open, so on
+    Monday D+8 main's state is 8 days old. That must not open a second PR."""
+    monkeypatch.delenv("LEARN_WEEKDAY", raising=False)
+    monday_after_next_sunday = datetime(2026, 12, 7, tzinfo=UTC)
+    state = {"weeks": {"2026-W48": {"generated": "2026-11-29"}}}  # 8 days before that Monday
+    assert not wl.is_due(CFG, monday_after_next_sunday, state=state)
+
+
+def _run_hook(tmp_path, due_rc, run_rc=0, backfill="", out="LIST MESSAGE"):
+    """Run the real weekly_learn() function from run_scan_local.sh against a stub script."""
+    import subprocess
+
+    root = Path(__file__).resolve().parent.parent
+    text = (root / "scripts/run_scan_local.sh").read_text()
+    func = text[
+        text.index("weekly_learn() {") : text.index("\n}\n", text.index("weekly_learn() {")) + 3
+    ]
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts/weekly_learn.py").write_text(
+        "import sys\n"
+        f"sys.exit({due_rc}) if '--due' in sys.argv else (print({out!r}), sys.exit({run_rc}))\n"
+    )
+    # run_scan_local.sh runs under `set -Eeuo pipefail`: the hook must behave under it
+    script = f'set -Eeuo pipefail\nDIGEST_MSG="digest."\nBACKFILL="{backfill}"\nLOG={tmp_path}/log\n{func}\nweekly_learn\necho "[$DIGEST_MSG]"\n'
+    res = subprocess.run(
+        ["/bin/bash", "-c", script],
+        cwd=tmp_path,
+        env={"PATH": "/usr/bin:/bin", "PYTHON": sys.executable},
+        capture_output=True,
+        text=True,
+    )
+    return res.stdout.strip(), (tmp_path / "log").read_text() if (tmp_path / "log").exists() else ""
+
+
+def test_the_wrapper_hook_adds_its_message_only_when_due(tmp_path):
+    out, _ = _run_hook(tmp_path, due_rc=0)
+    assert out.endswith("[digest. LIST MESSAGE]")
+
+
+def test_the_wrapper_hook_is_silent_when_not_due_and_loud_when_it_crashes(tmp_path):
+    (tmp_path / "a").mkdir()
+    out, log = _run_hook(tmp_path / "a", due_rc=1)
+    assert out.endswith("[digest.]") and "crashed" not in log + out
+    (tmp_path / "b").mkdir()
+    out, log = _run_hook(tmp_path / "b", due_rc=2)
+    assert out.endswith("[digest.]") and "weekly learn --due crashed (rc 2" in out + log
+
+
+def test_a_failing_list_build_is_logged_and_never_stops_the_scan(tmp_path):
+    out, log = _run_hook(tmp_path, due_rc=0, run_rc=3)
+    assert "weekly learn list failed (ignored)" in out + log
+
+
+def test_the_wrapper_hook_never_runs_for_a_backfill_chunk(tmp_path):
+    out, _ = _run_hook(tmp_path, due_rc=0, backfill="2026-09-09..2026-09-16")
+    assert out.endswith("[digest.]")
 
 
 def test_week_id_is_iso():

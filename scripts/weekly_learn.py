@@ -15,7 +15,7 @@ is verified and not a patch notice, in three tiers.
               step to take: something to run or build this week
   Understand  has a step or lessons but nothing to run yet: read it, then decide
   Watch       an AI-topic news brief with no proof link yet: keep an eye on it
-  Gap         arXiv preprints and Hacker News threads of the week the pipeline does not
+  Gap         arXiv preprints, Hacker News threads and news of the week the pipeline does not
               hold (unvetted candidates to read; learn_gap.py)
 
 Items are ranked by goals matched (config.yaml `learning.goals`), proof, independent
@@ -61,7 +61,7 @@ TIER_HINTS = {
     "try": "Links the work itself and has a step to take: something to run or build.",
     "understand": "Has a step or lessons but nothing to run yet: read it, then decide.",
     "watch": "News with no proof link yet: keep an eye on it.",
-    "gap": "arXiv preprints and Hacker News threads of the week that the daily scan does not "
+    "gap": "arXiv preprints, Hacker News threads and news of the week that the daily scan does not "
     "hold. Unvetted: candidates to read, not findings.",
 }
 DEFAULTS = {
@@ -85,13 +85,43 @@ def settings(learning: dict) -> dict:
     return cfg
 
 
-def is_due(cfg: dict, today: datetime | None = None, override: str | None = None) -> bool:
-    """True on the weekly weekday (0 = Monday); env LEARN_WEEKDAY is 0-6 or `any`."""
+def latest_generated(state: dict) -> datetime | None:
+    """The newest `generated` date in the state, or None for a state that has none."""
+    days = []
+    for rec in state.get("weeks", {}).values():
+        try:
+            days.append(datetime.strptime(str((rec or {}).get("generated")), "%Y-%m-%d"))
+        except (ValueError, AttributeError):
+            continue
+    return max(days, default=None)
+
+
+def is_due(
+    cfg: dict,
+    today: datetime | None = None,
+    override: str | None = None,
+    state: dict | None = None,
+) -> bool:
+    """True on the weekly weekday (0 = Monday); env LEARN_WEEKDAY is 0-6 or `any`.
+    With `state`, also true on the one to three days after the weekday when no list was
+    written for 9 days or more, so a Sunday whose scan was skipped or failed is made up on
+    Monday to Wednesday instead of losing the week. Bounded on purpose: the runner sees the
+    state only once a scan PR has merged, so an unbounded catch-up would re-run (and open a
+    second PR) every day while a PR waits for a human. 9 days, not 8: a normal Sunday list
+    whose PR has not merged yet must not fire again on the Monday after the next Sunday.
+    An empty or unreadable state is not due off the weekday."""
     raw = os.environ.get("LEARN_WEEKDAY", "") if override is None else override
     if raw.strip().lower() == "any":
         return True
     want = int(raw) if raw.strip().isdigit() else cfg["weekday"]
-    return (today or datetime.now(UTC)).weekday() == want
+    now = today or datetime.now(UTC)
+    if now.weekday() == want:
+        return True
+    if state is None:
+        return False
+    last = latest_generated(state)
+    behind = (now.weekday() - want) % 7  # days since the weekday
+    return last is not None and 1 <= behind <= 3 and (now.replace(tzinfo=None) - last).days >= 9
 
 
 def week_id(now: str) -> str:
@@ -324,7 +354,7 @@ def render(picks: list[dict], state: dict, cfg: dict, now: str, notes: list[str]
         "# Learn and try: this week",
         "",
         f"AI security and AI research of the last {cfg['days']} days up to {now}, from what the "
-        "daily scans read, plus a gap sweep of arXiv and Hacker News for what they do not hold. "
+        "daily scans read, plus a gap sweep of arXiv, Hacker News and Google News for what they do not hold. "
         "Built by code: nothing here is model-written beyond what each finding already says.",
         "",
         "Mark one when you act on it: `python scripts/weekly_learn.py mark <id> tried|skip|queued`. "
@@ -429,7 +459,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "mark":
         return cmd_mark(args.id, args.status, args.note)
     if args.due:
-        return 0 if is_due(settings(c.load_config().learning)) else 1
+        return 0 if is_due(settings(c.load_config().learning), state=load_state()) else 1
     return cmd_write(args.dry_run)
 
 

@@ -210,22 +210,30 @@ only network use is the gap sweep below.
   Queued section (kept after the row ages out), and an unmarked item is shown for
   `carry_weeks` (2) weeks and then drops, so next week's list is new items. Marks are
   committed like any data change (a PR), which is the friction a later version could remove.
-- `--due` is true on `weekday` (6 = Sunday; env `LEARN_WEEKDAY` overrides, `any` runs daily);
-  `--dry-run` prints the list and writes nothing.
+- `--due` is true on `weekday` (6 = Sunday; env `LEARN_WEEKDAY` overrides, `any` runs daily),
+  and on the Monday to Wednesday after it when no list was written for 9 days or more, so a
+  Sunday whose scan was skipped or failed is made up that week. Bounded on purpose: the
+  runner sees state only after a scan PR merges, so an unbounded catch-up would open a
+  second PR every day while one waits for a human. An empty or unreadable state is never due
+  off the weekday. `--dry-run` prints the list and writes nothing.
 - **The gap sweep (`scripts/learn_gap.py`)** is the part that goes past what the daily scan
-  ingested ("everything that happened this week"). It pulls two dated, keyless public APIs
-  for the last `days`: arXiv (cs.CR, cs.AI, cs.LG, cs.CL, one query per `gap_terms` term) and
-  Hacker News (Algolia, at least `gap_hn_min_points` points), keeps what names a term in
-  the title (arXiv: or two terms in the abstract), and drops every URL or arXiv id the pools,
-  the archive or the story ledger already hold. What is left is shown under "Not in the
-  pipeline yet": unvetted candidates to read, at most `gap_max` (10), ranked by venue
-  acceptance claimed by the authors, term hits and points. A hard time cap
-  (`gap_time_cap_s`, 120) stops new requests, so a hung source cannot stall the scan
-  (each request can wait 30 to 45 s). About 40 requests a week, about
-  a minute. A failed source is a one-line note, never an error. `learning.weekly.gap_sweep:
-  false` turns it off. It sees only what these two sources carry: a blog post that is on
-  neither (a vendor advisory, a newsletter) is still missed, and generic web search was
-  tried first and could not enumerate a week's items at all (2026-11-29).
+  ingested ("everything that happened this week"). It pulls three dated, keyless public
+  searches for the last `days`, one query per `gap_terms` term: arXiv (cs.CR, cs.AI, cs.LG,
+  cs.CL), Hacker News (Algolia, at least `gap_hn_min_points` points) and Google News RSS
+  (vendor advisories, news and newsletter posts on sites no registered feed covers). It keeps
+  what names a term in the title (arXiv: or two terms in the abstract; news: and an AI word,
+  so phone "jailbreaks" drop out), and drops every URL or arXiv id the pools, the archive or
+  the story ledger hold, and any news title that is near-identical to a held title (a Google
+  News link is a redirect, so the URL cannot be matched). What is left is shown under "Not in
+  the pipeline yet": unvetted candidates to read, at most `gap_max` (12), best-first within
+  each kind of source and round-robin across them, so one chatty source cannot fill the lane.
+  A hard time cap (`gap_time_cap_s`, 120) stops new requests, so a hung source cannot stall
+  the scan. About 30 requests a week, about a minute. A failed source is a one-line note,
+  never an error; `learning.weekly.gap_sweep: false` turns the sweep off and `gap_news: false`
+  the news source. Limits: a post on none of the three (a vendor page that no news search
+  surfaces, a private newsletter) is still missed, and a Google News link opens the
+  publisher's page through Google's redirect. Generic web search was tried first and could
+  not enumerate a week's items at all (2026-11-29).
 - Not built, on purpose: a model pass that writes a 1 to 3 hour experiment for each Try item
   (a weekly Sonnet session, cost not yet measured: ask Rohan first).
 
