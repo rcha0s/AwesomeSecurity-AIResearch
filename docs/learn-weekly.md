@@ -1,6 +1,6 @@
 # Learn and try: this week
 
-AI security and AI research of the last 7 days up to 2026-11-29, from what the daily scans read. Built by code from pool fields: nothing here is model-written beyond what each finding already says.
+AI security and AI research of the last 7 days up to 2026-11-29, from what the daily scans read, plus a gap sweep of arXiv and Hacker News for what they do not hold. Built by code: nothing here is model-written beyond what each finding already says.
 
 Mark one when you act on it: `python scripts/weekly_learn.py mark <id> tried|skip|queued`. Tried and skipped items never return; queued ones stay listed; the rest are shown for 2 weeks and then drop.
 
@@ -89,3 +89,48 @@ _Has a step or lessons but nothing to run yet: read it, then decide._
   - Learn: Proposed coding-agent evals would check access scope, not just working code.
   - _goals: Evals_
   - id `where-scientists-draw-the-line-on-ai-agents-873777c804`
+
+## Not in the pipeline yet (gap sweep) (10)
+
+_arXiv preprints and Hacker News threads of the week that the daily scan does not hold. Unvetted: candidates to read, not findings._
+
+- [MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance](https://arxiv.org/abs/2611.34188) (arXiv, 2026-11-25)
+  - Existing defenses against indirect prompt injection in retrieval-augmented generation (RAG) are inherently reactive: prompt-engineering methods are often overridden by the injected instructions, while supervised…
+  - _accepted at a venue (per the authors)_
+  - id `gap-e302a6283f91`
+- [BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer](https://arxiv.org/abs/2611.34684) (arXiv, 2026-11-25)
+  - Heterogeneous systems-on-chips (SoCs) share physical memory between CPUs and integrated GPUs (iGPUs), creating a path for CPU-side memory corruption to compromise the integrity of deep learning models used for iGPU…
+  - _accepted at a venue (per the authors)_
+  - id `gap-7cc653be9012`
+- [Trigger-Invariant Contrastive Unlearning for Backdoor Removal](https://arxiv.org/abs/2611.33571) (arXiv, 2026-11-25)
+  - Backdoor attacks pose a severe threat to modern NLP models by embedding hidden triggers that induce malicious behavior at inference time. Recent unlearning methods such as gradient ascent (GA) attempt to remove…
+  - _accepted at a venue (per the authors)_
+  - id `gap-3154e1379d9a`
+- [Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems](https://arxiv.org/abs/2611.34278) (arXiv, 2026-11-25)
+  - As large language models increasingly collaborate in heterogeneous multi-agent systems, latent communication has emerged as an efficient alternative to exchanging natural-language messages. By sharing internal…
+  - _preprint, no review yet_
+  - id `gap-b0c8f3c93e84`
+- [The Detour Is the Danger: Preserving Security During LLM Agent Recovery](https://arxiv.org/abs/2611.33605) (arXiv, 2026-11-25)
+  - LLM agents increasingly rely on external tools and reusable Skills to execute complex workflows, autonomously replanning when operations fail. However, such recovery may preserve task functionality while silently…
+  - _preprint, no review yet_
+  - id `gap-c0e894dfe249`
+- [Poisoning Self-Evolving Security Policies in LLM Agents](https://arxiv.org/abs/2611.33385) (arXiv, 2026-11-24)
+  - Self-evolving defenses improve LLM-agent security by learning reusable policies from observed attacks. However, we demonstrate that this learning process itself can become an attack surface. Using SED (Self-Evolving…
+  - _preprint, no review yet_
+  - id `gap-ed35a45a710c`
+- [Persistent Jailbreak Backdoor Attack](https://arxiv.org/abs/2611.29217) (arXiv, 2026-11-22)
+  - Safety alignment is widely used to align large language models (LLMs) to produce helpful and harmless responses. However, an attacker can plant a jailbreak backdoor in an LLM such that adding a universal trigger word or…
+  - _preprint, no review yet_
+  - id `gap-8153663ea6f4`
+- [Notion's official MCP inject hidden upsell instructions into agent context](https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/) (Hacker News, 2026-11-26)
+  - 59 points, 24 comments on Hacker News
+  - _59 points, 24 comments on Hacker News_
+  - id `gap-b240ca0b4059`
+- [Reading Fine-Tuning Diffs Through Lenses: Model Diffing for Backdoor Detection](https://arxiv.org/abs/2611.34758) (arXiv, 2026-11-25)
+  - We introduce a common scoring system based on token readouts to evaluate weight, activation and output-based model diffing methods for backdoor detection in fine-tuning processes. We also improve existing weight and…
+  - _preprint, no review yet_
+  - id `gap-c90513705f0e`
+- [FlipVLA: Backdoor Attacks on Vision-Language-Action(VLA) Models Only Through Bit Flips](https://arxiv.org/abs/2611.33810) (arXiv, 2026-11-25)
+  - Vision-language-action (VLA) models generate robot actions from visual observations and language instructions in real-world environments, making malicious model tampering a potential threat to physical safety. We study…
+  - _preprint, no review yet_
+  - id `gap-e25b076155bf`

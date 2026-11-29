@@ -1,0 +1,116 @@
+"""The weekly list's gap sweep (scripts/learn_gap.py): what it keeps, what it drops, and that
+a failing source never breaks the weekly build. Offline: the fetchers are injected."""
+
+from __future__ import annotations
+
+import learn_gap as lg
+import weekly_learn as wl
+
+NOW = "2026-11-29"
+TERMS = ["prompt injection", "jailbreak", "MCP"]
+
+
+def ax(title, day="2026-11-25", link="http://arxiv.org/abs/2611.12345v2", comment="", summary=""):
+    return {"title": title, "published": f"{day}T10:00:00Z", "link": link,
+            "comment": comment, "summary": summary}  # fmt: skip
+
+
+def hn(title, points=100, day="2026-11-26", url="https://blog.example/post", oid="1"):
+    return {"title": title, "points": points, "num_comments": 12, "url": url,
+            "created_at": f"{day}T08:00:00.000Z", "objectID": oid}  # fmt: skip
+
+
+def sweep(arxiv_rows=(), hn_rows=(), known=(set(), set()), cfg=None):
+    return lg.sweep(
+        {"gap_terms": TERMS, **(cfg or {})},
+        NOW,
+        7,
+        known=known,
+        arxiv=lambda term, limit: list(arxiv_rows),
+        hacker=lambda term, since, pts: list(hn_rows),
+        pause=0,
+    )
+
+
+def test_an_on_topic_arxiv_paper_in_the_window_is_kept_with_its_version_stripped():
+    items, notes = sweep([ax("A new prompt injection defense")], [hn("MCP servers leak tokens")])
+    urls = {i["url"] for i in items}
+    assert "https://arxiv.org/abs/2611.12345" in urls and notes == []
+
+
+def test_off_topic_old_and_known_items_are_dropped():
+    rows = [
+        ax("A music tool", summary="mentions an agent"),  # no term in title, <2 in abstract
+        ax("Old prompt injection paper", day="2026-10-01"),
+        ax("Known jailbreak paper", link="http://arxiv.org/abs/2611.99999v1"),
+    ]
+    items, _ = sweep(rows, [hn("A Vim manual", points=400), hn("Old MCP post", day="2026-09-01")],
+                     known=({"2611.99999"}, set()))  # fmt: skip
+    assert items == []
+
+
+def test_a_known_url_is_dropped_by_its_normalized_form():
+    known = (set(), {lg.c.normalize_url("https://blog.example/post")})
+    items, _ = sweep(
+        [], [hn("MCP servers leak tokens", url="https://blog.example/post/?utm=x")], known
+    )
+    assert items == []
+
+
+def test_ranking_prefers_venue_accepted_papers_and_more_hits():
+    rows = [
+        ax("Prompt injection and jailbreak study", link="http://arxiv.org/abs/2611.00001v1"),
+        ax(
+            "MCP prompt injection",
+            link="http://arxiv.org/abs/2611.00002v1",
+            comment="Accepted at USENIX",
+        ),
+    ]
+    items, _ = sweep(rows)
+    assert items[0]["url"].endswith("2611.00002") and "accepted" in items[0]["why"]
+
+
+def test_the_cap_is_gap_max():
+    rows = [
+        ax(f"Prompt injection {n}", link=f"http://arxiv.org/abs/2611.{n:05d}v1") for n in range(30)
+    ]
+    items, _ = sweep(rows, cfg={"gap_max": 4})
+    assert len(items) == 4
+
+
+def test_an_empty_source_is_a_note_not_an_error():
+    items, notes = sweep([], [])
+    assert items == [] and len(notes) == 2 and all("returned nothing" in n for n in notes)
+
+
+def test_known_keys_reads_ids_and_urls_from_raw_json():
+    ids, urls = lg.known_keys(
+        ['{"u": "https://arxiv.org/abs/2611.11111v1", "v": "https://x.io/a/"}']
+    )
+    assert "2611.11111" in ids and lg.c.normalize_url("https://x.io/a") in urls
+
+
+def test_the_weekly_build_survives_a_broken_sweep(monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("network down")
+
+    monkeypatch.setattr(wl.learn_gap, "sweep", boom)
+    picks, notes = wl.gap_picks(wl.settings({}), wl.empty_state(), NOW)
+    assert picks == [] and notes == ["sweep failed (RuntimeError)"]
+
+
+def test_gap_items_are_marked_carried_and_rendered_like_any_item(monkeypatch):
+    found = [{"id": "gap-1", "title": "A [bad] title", "url": "https://arxiv.org/abs/2611.1",
+              "source": "arXiv", "date": "2026-11-25", "why": "preprint, no review yet",
+              "snippet": "The first sentence.", "score": 3}]  # fmt: skip
+    monkeypatch.setattr(wl.learn_gap, "sweep", lambda cfg, now, days: (found, []))
+    state = wl.empty_state()
+    picks, _ = wl.gap_picks(wl.settings({}), state, NOW)
+    text = wl.render(picks, wl.remember(state, picks, NOW), wl.settings({}), NOW)
+    assert "## Not in the pipeline yet (gap sweep) (1)" in text and "A (bad) title" in text
+    state["marks"]["gap-1"] = {"status": "skip"}
+    assert wl.gap_picks(wl.settings({}), state, NOW)[0] == []  # a skipped one never returns
+
+
+def test_the_sweep_can_be_turned_off():
+    assert wl.gap_picks({**wl.settings({}), "gap_sweep": False}, wl.empty_state(), NOW) == ([], [])

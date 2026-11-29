@@ -194,8 +194,9 @@ sweep (Rohan, 2026-11-29: "everything that has happened this week in AI security
 that should be added into learnings ... to learn about or upskill/experiment on"). Once a
 week the Mac wrapper (`run_scan_local.sh`, beside the digest, soft-fail) writes
 `docs/learn-weekly.md` and the state `data/learning_weekly.json`, so the scan PR carries
-them. It is **code only: no model call, no network, no spend**. Every title, link, step and
-lesson is a pool row's own field, so it cannot invent a source.
+them. It is **code only: no model call and no spend**. Every title, link, step and lesson
+is a pool row's own field or a public API's own answer, so it cannot invent a source. Its
+only network use is the gap sweep below.
 
 - **Pool:** verified rows of the last `days` (7) in `ai-security` and `ai-research` (or any
   topic when a `learning.goals` entry matches), one per story, no patch notices (`kind`
@@ -211,9 +212,20 @@ lesson is a pool row's own field, so it cannot invent a source.
   committed like any data change (a PR), which is the friction a later version could remove.
 - `--due` is true on `weekday` (6 = Sunday; env `LEARN_WEEKDAY` overrides, `any` runs daily);
   `--dry-run` prints the list and writes nothing.
+- **The gap sweep (`scripts/learn_gap.py`)** is the part that goes past what the daily scan
+  ingested ("everything that happened this week"). It pulls two dated, keyless public APIs
+  for the last `days`: arXiv (cs.CR, cs.AI, cs.LG, cs.CL, one query per `gap_terms` term) and
+  Hacker News (Algolia, at least `gap_hn_min_points` points), keeps what names a term in
+  the title (arXiv: or two terms in the abstract), and drops every URL or arXiv id the pools,
+  the archive or the story ledger already hold. What is left is shown under "Not in the
+  pipeline yet": unvetted candidates to read, at most `gap_max` (10), ranked by venue
+  acceptance claimed by the authors, term hits and points. About 40 requests a week, about
+  a minute. A failed source is a one-line note, never an error. `learning.weekly.gap_sweep:
+  false` turns it off. It sees only what these two sources carry: a blog post that is on
+  neither (a vendor advisory, a newsletter) is still missed, and generic web search was
+  tried first and could not enumerate a week's items at all (2026-11-29).
 - Not built, on purpose: a model pass that writes a 1 to 3 hour experiment for each Try item
-  (a weekly Sonnet session, cost not yet measured: ask Rohan first), and a gap sweep of
-  sources the daily scan misses.
+  (a weekly Sonnet session, cost not yet measured: ask Rohan first).
 
 ## Findings vs claims (two different questions)
 

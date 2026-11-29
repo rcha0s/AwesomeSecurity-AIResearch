@@ -15,7 +15,17 @@
         "openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd",
         "inside-agentic-offensive-frameworks-intent-ids-09f606d944",
         "hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a",
-        "where-scientists-draw-the-line-on-ai-agents-873777c804"
+        "where-scientists-draw-the-line-on-ai-agents-873777c804",
+        "gap-e302a6283f91",
+        "gap-7cc653be9012",
+        "gap-3154e1379d9a",
+        "gap-b0c8f3c93e84",
+        "gap-c0e894dfe249",
+        "gap-ed35a45a710c",
+        "gap-8153663ea6f4",
+        "gap-b240ca0b4059",
+        "gap-c90513705f0e",
+        "gap-e25b076155bf"
       ]
     }
   },
@@ -92,6 +102,66 @@
       "title": "Ai2 interviews 17 US scientists on what they want from research agents",
       "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
       "tier": "understand"
+    },
+    "gap-e302a6283f91": {
+      "first_week": "2026-W48",
+      "title": "MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance",
+      "url": "https://arxiv.org/abs/2611.34188",
+      "tier": "gap"
+    },
+    "gap-7cc653be9012": {
+      "first_week": "2026-W48",
+      "title": "BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer",
+      "url": "https://arxiv.org/abs/2611.34684",
+      "tier": "gap"
+    },
+    "gap-3154e1379d9a": {
+      "first_week": "2026-W48",
+      "title": "Trigger-Invariant Contrastive Unlearning for Backdoor Removal",
+      "url": "https://arxiv.org/abs/2611.33571",
+      "tier": "gap"
+    },
+    "gap-b0c8f3c93e84": {
+      "first_week": "2026-W48",
+      "title": "Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems",
+      "url": "https://arxiv.org/abs/2611.34278",
+      "tier": "gap"
+    },
+    "gap-c0e894dfe249": {
+      "first_week": "2026-W48",
+      "title": "The Detour Is the Danger: Preserving Security During LLM Agent Recovery",
+      "url": "https://arxiv.org/abs/2611.33605",
+      "tier": "gap"
+    },
+    "gap-ed35a45a710c": {
+      "first_week": "2026-W48",
+      "title": "Poisoning Self-Evolving Security Policies in LLM Agents",
+      "url": "https://arxiv.org/abs/2611.33385",
+      "tier": "gap"
+    },
+    "gap-8153663ea6f4": {
+      "first_week": "2026-W48",
+      "title": "Persistent Jailbreak Backdoor Attack",
+      "url": "https://arxiv.org/abs/2611.29217",
+      "tier": "gap"
+    },
+    "gap-b240ca0b4059": {
+      "first_week": "2026-W48",
+      "title": "Notion's official MCP inject hidden upsell instructions into agent context",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/",
+      "tier": "gap"
+    },
+    "gap-c90513705f0e": {
+      "first_week": "2026-W48",
+      "title": "Reading Fine-Tuning Diffs Through Lenses: Model Diffing for Backdoor Detection",
+      "url": "https://arxiv.org/abs/2611.34758",
+      "tier": "gap"
+    },
+    "gap-e25b076155bf": {
+      "first_week": "2026-W48",
+      "title": "FlipVLA: Backdoor Attacks on Vision-Language-Action(VLA) Models Only Through Bit Flips",
+      "url": "https://arxiv.org/abs/2611.33810",
+      "tier": "gap"
     }
   }
 }

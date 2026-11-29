@@ -2,9 +2,11 @@
 """
 weekly_learn.py - the week's "learn and try" list, built from what the daily scans already read.
 
-Writes docs/learn-weekly.md and keeps data/learning_weekly.json. No model call and no
-network: every title, link, step and lesson is a pool row's own field, so the list costs
-nothing per week and cannot invent a source. Where the "What to learn" lane (briefing.py)
+Writes docs/learn-weekly.md and keeps data/learning_weekly.json. No model call: every title,
+link, step and lesson is a pool row's own field or a public API's own answer, so the list
+costs nothing per week and cannot invent a source. The one network use is the gap sweep
+(learn_gap.py: arXiv and Hacker News, for what the pipeline does not hold), which fails
+soft. Where the "What to learn" lane (briefing.py)
 is a hard filter for a few items on the Briefing, this is the wider weekly sweep of AI
 security and AI research (ISA F13): everything of the last `learning.weekly.days` days that
 is verified and not a patch notice, in three tiers.
@@ -13,6 +15,8 @@ is verified and not a patch notice, in three tiers.
               step to take: something to run or build this week
   Understand  has a step or lessons but nothing to run yet: read it, then decide
   Watch       an AI-topic news brief with no proof link yet: keep an eye on it
+  Gap         arXiv preprints and Hacker News threads of the week the pipeline does not
+              hold (unvetted candidates to read; learn_gap.py)
 
 Items are ranked by goals matched (config.yaml `learning.goals`), proof, independent
 parties, then the pipeline's composite score. It iterates through data/learning_weekly.json:
@@ -38,6 +42,7 @@ import briefing
 import common as c
 import focus as focus_mod
 import generate_html as gh
+import learn_gap
 from weekly_digest import _link_label, _link_url, _one_line
 
 import claims as cl
@@ -45,16 +50,19 @@ import claims as cl
 STATE_FILE = c.DATA_DIR / "learning_weekly.json"
 OUT_FILE = "learn-weekly.md"
 STATUSES = ("tried", "skip", "queued")
-TIERS = ("try", "understand", "watch")
+TIERS = ("try", "understand", "watch", "gap")
 TIER_TITLES = {
     "try": "Try this week",
     "understand": "Understand",
     "watch": "Watch",
+    "gap": "Not in the pipeline yet (gap sweep)",
 }
 TIER_HINTS = {
     "try": "Links the work itself and has a step to take: something to run or build.",
     "understand": "Has a step or lessons but nothing to run yet: read it, then decide.",
     "watch": "News with no proof link yet: keep an eye on it.",
+    "gap": "arXiv preprints and Hacker News threads of the week that the daily scan does not "
+    "hold. Unvetted: candidates to read, not findings.",
 }
 DEFAULTS = {
     "days": 7,
@@ -62,6 +70,7 @@ DEFAULTS = {
     "carry_weeks": 2,
     "weekday": 6,
     "topics": ["ai-security", "ai-research"],
+    "gap_sweep": True,
 }
 STATE_ITEMS_MAX = 400  # remembered items (titles and links only); queued ones are never cut
 
@@ -72,6 +81,7 @@ def settings(learning: dict) -> dict:
     cfg["topics"] = [str(t) for t in cfg["topics"]]
     for key in ("days", "max", "carry_weeks", "weekday"):
         cfg[key] = int(cfg[key])
+    cfg["gap_sweep"] = bool(cfg["gap_sweep"])
     return cfg
 
 
@@ -233,7 +243,31 @@ def remember(state: dict, picks: list[dict], now: str) -> dict:
 
 
 # --- Rendering -------------------------------------------------------------------------
+def gap_item(gap: dict) -> dict:
+    """A gap-sweep candidate in the shape the picks use, so selection, memory and rendering
+    treat it like any other item (its `row` carries only the API's own fields)."""
+    return {
+        "row": {
+            "id": gap["id"],
+            "title": gap["title"],
+            "url": gap["url"],
+            "source_name": gap["source"],
+            "takeaway": gap.get("snippet") or gap["why"],
+            "published": gap["date"],
+            "actionable": None,
+            "lessons": [],
+        },
+        "goals": [],
+        "proof": "",
+        "parties": 0,
+        "tier": "gap",
+        "gap": gap,
+    }
+
+
 def _why(item: dict) -> str:
+    if item.get("gap"):
+        return item["gap"]["why"]
     bits = []
     if item["goals"]:
         bits.append("goals: " + ", ".join(item["goals"]))
@@ -275,14 +309,15 @@ def _queued_lines(state: dict, listed: set[str]) -> list[str]:
     return out
 
 
-def render(picks: list[dict], state: dict, cfg: dict, now: str) -> str:
-    """The list as markdown. Plain sentences; every line is a field of a pool row."""
+def render(picks: list[dict], state: dict, cfg: dict, now: str, notes: list[str] = ()) -> str:
+    """The list as markdown. Plain sentences; every line is a field of a pool row or of the
+    gap sweep's API answer."""
     out = [
         "# Learn and try: this week",
         "",
         f"AI security and AI research of the last {cfg['days']} days up to {now}, from what the "
-        "daily scans read. Built by code from pool fields: nothing here is model-written "
-        "beyond what each finding already says.",
+        "daily scans read, plus a gap sweep of arXiv and Hacker News for what they do not hold. "
+        "Built by code: nothing here is model-written beyond what each finding already says.",
         "",
         "Mark one when you act on it: `python scripts/weekly_learn.py mark <id> tried|skip|queued`. "
         "Tried and skipped items never return; queued ones stay listed; the rest are shown "
@@ -297,6 +332,8 @@ def render(picks: list[dict], state: dict, cfg: dict, now: str) -> str:
             out += _item_lines(item)
     if not picks:
         out += ["", "Nothing new cleared the filters this week."]
+    if notes:
+        out += ["", "Gap sweep: " + "; ".join(str(n) for n in notes) + "."]
     queued = _queued_lines(state, {i["row"]["id"] for i in picks})
     if queued:
         out += ["", f"## Queued ({len(queued)})", ""] + queued
@@ -308,13 +345,27 @@ def message(picks: list[dict], now: str) -> str:
     by = {t: sum(1 for i in picks if i["tier"] == t) for t in TIERS}
     return (
         f"Learn and try, week of {now}: {by['try']} to try, {by['understand']} to understand, "
-        f"{by['watch']} to watch. See docs/learn-weekly.md."
+        f"{by['watch']} to watch, {by['gap']} not in the pipeline yet. See docs/learn-weekly.md."
     )
 
 
 # --- Commands --------------------------------------------------------------------------
-def build(now: str | None = None) -> tuple[list[dict], dict, dict, str]:
-    """(picks, new state, settings, now) from the live pools; writes nothing."""
+def gap_picks(cfg: dict, state: dict, now: str) -> tuple[list[dict], list[str]]:
+    """The gap sweep's items for this week (marks and carry-over applied) and its notes.
+    A failure of the sweep is a note, never an error: the weekly list still builds."""
+    if not cfg["gap_sweep"]:
+        return [], []
+    try:
+        found, notes = learn_gap.sweep(cfg, now, cfg["days"])
+    except Exception as exc:  # noqa: BLE001 - best effort by design
+        return [], [f"sweep failed ({type(exc).__name__})"]
+    gap_cfg = {**cfg, "max": learn_gap.gap_settings(cfg)["gap_max"]}
+    return select([gap_item(g) for g in found], state, gap_cfg, now), notes
+
+
+def build(now: str | None = None) -> tuple[list[dict], dict, dict, str, list[str]]:
+    """(picks, new state, settings, now, gap notes) from the live pools and the sweep;
+    writes nothing."""
     conf = c.load_config()
     now = now or c.utcnow().strftime("%Y-%m-%d")
     cfg = settings(conf.learning)
@@ -322,12 +373,14 @@ def build(now: str | None = None) -> tuple[list[dict], dict, dict, str]:
     rows = payload["findings"] + payload["editorial"]
     state = load_state()
     picks = select(candidates(rows, conf.learning, cfg, now), state, cfg, now)
-    return picks, remember(state, picks, now), cfg, now
+    gap, notes = gap_picks(cfg, state, now)
+    picks = picks + gap
+    return picks, remember(state, picks, now), cfg, now, notes
 
 
 def cmd_write(dry_run: bool) -> int:
-    picks, state, cfg, now = build()
-    text = render(picks, state, cfg, now)
+    picks, state, cfg, now, notes = build()
+    text = render(picks, state, cfg, now, notes)
     if dry_run:
         print(text)
         return 0
