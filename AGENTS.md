@@ -692,7 +692,12 @@ that write failed the next tick ran a paid catch-up that force-pushed over the o
   A day whose local run never finished (killed, crashed, failed in post) gets **one
   catch-up run**, which reserves at most what `budget.catchup_monthly_usd` ($50 a
   month) has left, with its session capped at `session_cap_fraction` of that. The
-  analysis-empty retry and backfill runs keep their own rules and stay out of the pool. A scan killed mid-run (SIGTERM,
+  analysis-empty retry and backfill runs keep their own rules and stay out of the pool.
+  A killed catch-up is charged to the pool the way the month charges it (a typical run,
+  `dead_run_charge: typical`), not its whole reservation: at full ceilings the killed
+  retries of 2026-11-17 emptied the $50 pool in one day. No catch-up follows an
+  analysis-empty run that cost `retry_max_usd` or more: that cap means a dear empty run
+  is not paid for twice. A scan killed mid-run (SIGTERM,
   SIGINT, SIGHUP) raises the `scan-failure` alert (`local-killed`), and
   `install_launchd.sh` refuses to reload the job while a scan runs (`FORCE=1` kills it).
   `.github/workflows/watchdog.yml` runs at 00:30 UTC on GitHub, so it reports even when
@@ -948,6 +953,24 @@ on a `claude/scan-*` branch.
   Guard refusals (`automerge:hold`, draft) never skip: lifting the hold is enough.
   A skipped head gets a new head when main moves (it conflicts and is rebuilt); the
   watchdog reports it as stuck after 8 hours.
+- **Which step failed decides what happens.** The test job reports the outcome of its two
+  PR-specific steps (merge the head into main; the merge gate). A failed gate or merge
+  records the refusal, with a link to the job log, and `select` skips that head. A gate
+  that was cancelled (the job's 30-minute timeout) is the head's too: a head that hangs the
+  gate must not be re-run for ever. A failure anywhere else (checkout, setup-python, the
+  fetch of the PR head, pip) is the runner's: it records nothing, so the head is tested
+  again next run instead of being skipped for good on one network blip. Empty outcomes
+  fail closed to the old reading (the head failed); whether GitHub fills job outputs on a
+  failed job was not checked live.
+- **A merge GitHub refuses stops the retries until main moves.** A guard-passing, tested
+  head whose merge or unblock call GitHub refused with a 4xx (`merge FAILED`,
+  `unblock request FAILED`; a 5xx, rate limit or network error is retried and recorded
+  nowhere) is
+  commented with "merge or unblock refused on main <sha>"; `select` skips it while main is
+  that commit, like a failed rebuild, and tries it again after the next merge. Before, the
+  oldest such PR was re-picked every 30 minutes and no newer one was ever tested. A head
+  waiting on a dispatched `pytest` check is not skipped: that check turning green is what
+  merges it.
 
 ## Evals (Phase 3: the reviewer nobody has to be)
 
