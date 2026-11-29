@@ -16,18 +16,22 @@
         "inside-agentic-offensive-frameworks-intent-ids-09f606d944",
         "hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a",
         "where-scientists-draw-the-line-on-ai-agents-873777c804",
+        "gap-ade3122cc9bd",
+        "gap-c717d04d5f55",
         "gap-e302a6283f91",
         "gap-6014a04f08fa",
-        "gap-0812c3030fa5",
+        "gap-d71edeffcc4c",
+        "gap-d305226424f3",
+        "gap-0ad755f2681c",
         "gap-7cc653be9012",
         "gap-b240ca0b4059",
-        "gap-7f8b60bc791e",
-        "gap-3154e1379d9a",
-        "gap-d71edeffcc4c",
-        "gap-b0c8f3c93e84",
         "gap-70c81373ac63",
-        "gap-c0e894dfe249",
-        "gap-4170f06d8628"
+        "gap-d03a4b25546f",
+        "gap-298956751301",
+        "gap-3154e1379d9a",
+        "gap-4170f06d8628",
+        "gap-0046531a682f",
+        "gap-e1ccd20a1f2e"
       ]
     }
   },
@@ -211,6 +215,90 @@
       "first_week": "2026-W48",
       "title": "Google Workspace AI Agents Must Move to MCP or CLI by February 2027",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQYUVGZExocDJDVHZDWks1b29Jdm05R0U1SlFuRjhMM2J2M1pQVlRMMDllTTNPMC1nc2FIUXNWekgwdUh3NU1LdGhfa3hxT1dQZk1GNGExMDZQVU1OZUctSjgyYmlFQllQTkJXTndyN3gxdmJ1UWhDMGFlSGl4YjBMcHJGbWU?oc=5",
+      "tier": "gap"
+    },
+    "gap-a05153875af0": {
+      "first_week": "2026-W48",
+      "title": "SecurityWeek’s weekly cybersecurity news roundup offers a concise overview of important developments that may not recei…",
+      "url": "https://pluto.security/blog/exposed-chatgpt-sites/",
+      "tier": "gap"
+    },
+    "gap-e6651c49755f": {
+      "first_week": "2026-W48",
+      "title": "Copilot and vulnerable code: from SQL injection to prompt injection",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNV3dHdUhZNHBBZW5yNEctaWg0b29vYlhsYlBDaUlDRDJPdXRaZ1RQNUp1QmJsMm40aHlYemEyMFpER25Oc1A4UHJsTUcxd2tqX21oUkJyYU5FeTBPWm03NXVyQ21RVlk1VnA0aC1Bc3hsSWVIcFFZNFY5ZTJIcmZoa0FpcERZVTlTcENkSGFtcnl1NXdWeks0b3hoUUtrcFZpcWxfRTczTVN1U0pBeXNTYWZR?oc=5",
+      "tier": "gap"
+    },
+    "gap-d305226424f3": {
+      "first_week": "2026-W48",
+      "title": "Google Cloud CISO talks agentic AI security and the future of the SOC In this interview with Help Net Security, Chris B…",
+      "url": "https://www.helpnetsecurity.com/2026/11/24/chris-betz-google-agentic-ai-security/",
+      "tier": "gap"
+    },
+    "gap-ade3122cc9bd": {
+      "first_week": "2026-W48",
+      "title": "Open-source AI pentesting framework Cairn keeps turning up in real-world attacks Autonomous AI agents run by a Chinese-…",
+      "url": "https://www.helpnetsecurity.com/2026/11/23/cairn-ai-agents-autonomous-attacks/",
+      "tier": "gap"
+    },
+    "gap-d6912c891482": {
+      "first_week": "2026-W48",
+      "title": "Nothing points yet to the outages being a coordinated attack: This might just be the new normal of AI developed exploit…",
+      "url": "https://apnews.com/article/cia-cyberattack-unclassified-system-bfa6d3b02e3b0e2779dfb613c900bd77",
+      "tier": "gap"
+    },
+    "gap-d6d82d8d22e9": {
+      "first_week": "2026-W48",
+      "title": "The 23 main papers in Phrack 73 , released November 17, cover the breadth of current hacking, from escaping Docker thro…",
+      "url": "https://phrack.org/issues/73/introduction",
+      "tier": "gap"
+    },
+    "gap-8c8313abc310": {
+      "first_week": "2026-W48",
+      "title": "Guardrail or Roadblock? Where the DPDP Act Meets AI Training",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcW1majlLRFRjeEJLWkRqUTFCYTFEYUN6bUNXdFNSNThyVTNncDU0NVR1ZmY5Mmo1WjU0S1FNVFcyY0RMbHVLV0dnZnpNRmVZU0FlbmxBNUVtNTBwTW5BdFpob21kMHl3WjJDT1BScDdsTTVGYVUzWkZqOWRIRVhHZjBCS2JjMC1xRXJ2TkJIcHRSYXVpME5kMjVB0gGfAUFVX3lxTE0yR2Z3aVNYMHd5dXBxdXdPM0ZEUzNKZTJscXhzOWdhOWtWaTQ2d3N6UGdFbzVGQ2FXVS14YUtoejJnbDZzaTdScmJXYzNmcTR0TF94T3I0eEh1SWZVOFlGWTloSlpkeVdHVW0xVkxFQWF0M0NLNEh0SUpENVFBZUo3ZTNpc0g2bTRFVE1Ua3NIb0tnb2tkbmlRVThTdmpuQQ?oc=5",
+      "tier": "gap"
+    },
+    "gap-62401e0e429c": {
+      "first_week": "2026-W48",
+      "title": "Chinese and North Korean state hackers add ARTEX AI framework to their arsenal State-sponsored hacking groups tied to B…",
+      "url": "https://www.helpnetsecurity.com/2026/11/27/artex-ai-pentest-framework-china-north-korea-state-hackers/",
+      "tier": "gap"
+    },
+    "gap-c717d04d5f55": {
+      "first_week": "2026-W48",
+      "title": "Elastic puts AI agents to work on the SOC alert backlog Elastic announced Elastic Security 9.6, which introduces AlertZ…",
+      "url": "https://www.helpnetsecurity.com/2026/11/24/elastic-security-9-6-features/",
+      "tier": "gap"
+    },
+    "gap-0ad755f2681c": {
+      "first_week": "2026-W48",
+      "title": "Meta’s Muse is a personal AI agent that works through the accounts you connect to it, can make purchases for you, and r…",
+      "url": "https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html",
+      "tier": "gap"
+    },
+    "gap-d03a4b25546f": {
+      "first_week": "2026-W48",
+      "title": "Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls…",
+      "url": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+      "tier": "gap"
+    },
+    "gap-298956751301": {
+      "first_week": "2026-W48",
+      "title": "Xalgorix: Open-source AI penetration testing tool Xalgorix, an open-source AI penetration testing tool, checks its work…",
+      "url": "https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/v",
+      "tier": "gap"
+    },
+    "gap-0046531a682f": {
+      "first_week": "2026-W48",
+      "title": "OpenRouter has since emailed customers that some prompts sent to MiniMax, a China-based model provider, may have been r…",
+      "url": "https://www.techrepublic.com/article/news-openrouter-ai-prompt-leaks-zero-data-retention/",
+      "tier": "gap"
+    },
+    "gap-e1ccd20a1f2e": {
+      "first_week": "2026-W48",
+      "title": "Product showcase: Norton helps Claude users uncover the telltale signs of fraud The Norton connector for Claude brings…",
+      "url": "https://www.helpnetsecurity.com/2026/11/27/product-showcase-norton-claude-scam-detection/",
       "tier": "gap"
     }
   }
