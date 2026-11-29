@@ -2,11 +2,11 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-11-27 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-11-28 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 16 vetted findings, 13 worth a look.
+33 live claims, 15 vetted findings, 13 worth a look.
 
 - [Cost efficiency](#cost-efficiency): 11 claims, 8 findings
 - [Work efficiency](#work-efficiency): 6 claims, 2 findings
@@ -16,7 +16,7 @@ This page is meant to be fetched by an agent harness, like [efficiency.md](https
 - [Tools and interfaces](#tools-interfaces): 3 claims, 3 findings
 - [Orchestration and multi-agent](#orchestration): 0 claims, 1 finding
 - [Evaluating harnesses](#harness-evals): 2 claims, 7 findings
-- [Harness design](#harness-design): 6 claims, 5 findings
+- [Harness design](#harness-design): 6 claims, 4 findings
 
 <a id="cost-efficiency"></a>
 
@@ -660,7 +660,7 @@ Evidence, newest first:
 - supports: [When History Lies: Evaluating and Improving Tool Use under Misleading Multi-Turn Histories](https://arxiv.org/abs/2608.06057) (2026-08-06) Misleading multi-turn history flips 32.1% of otherwise-correct tool decisions.
 - supports: [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) (2025-05-09) 15 LLMs drop 39% on average from single- to multi-turn; the reasoning models (o3, DeepSeek-R1) deteriorate the same way.
 
-**New research** (3)
+**New research** (2)
 
 - **[When Context Gets Root: Instruction Privilege Escalation in LLM Harnesses](https://arxiv.org/abs/2608.27299)** · 2026-08-27 · arXiv cs.CR
   How a harness assembles context is a privilege boundary; if it can promote untrusted data, model-side instruction hierarchy provides little protection.
@@ -668,9 +668,6 @@ Evidence, newest first:
 - **[The Frontier AI Vulnerability Burst: Industrializing Autonomous Zero-Day Discovery in Open-Source Software](https://unit42.paloaltonetworks.com/frontier-ai-vulnerability-burst/)** · 2026-08-04
   Autonomous AI vulnerability discovery moves the mix away from memory-corruption fuzzing (~8%) toward semantic/logic bugs (~92%), and complementarity between models is large enough that an ensemble is a defensive requirement, not an optimization.
   Try: Design point for autonomous vuln-discovery harnesses. Copy NOVA's shape: multi-model ensemble for the discovery phase, dedicated 'gatekeeper' agents for verification, clean-room PoC replay in gVisor-style sandbox, and explicit accounting of paths reviewed / paths ruled out / candidates pending proof. Do not rely on any single frontier model as the discovery engine — measure per-model unique-find share on your codebase before picking a champion.
-- **[Claude Code and Opus 4.6 pipeline finds a real Linux sandbox-escape CVE](https://embracethered.com/blog/posts/2026/pipewire-flatpak-linux-sandbox-escape-cve-2026-5674/)** · 2026-07-30
-  An agent-driven vuln-hunting pipeline can produce real, CVE-quality Linux sandbox-escape bugs — but the shipping discipline is 'AI found it, human reproduces it before you submit.'
-  Try: Wrap agentic vuln-hunt pipelines with a 'human-reproduces-before-submit' gate. When running an agent loop against a target codebase, land findings into a queue that requires manual repro (including a negative-case check with the offending permission removed) before any external disclosure. This preserves the throughput advantage of agent scanning while blocking the well-known failure mode of confident-but-invalid AI reports flooding maintainers.
 
 **Worth a look** (2)
 

@@ -1083,10 +1083,18 @@
           "url": "https://unit42.paloaltonetworks.com/model-namespace-reuse/",
           "title": "Model Namespace Reuse: re-registered Hugging Face namespaces gave RCE on Vertex AI and Azure AI Foundry pipelines that pull by name",
           "published": "2025-09-03"
+        },
+        {
+          "stance": "supports",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "title": "Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates",
+          "published": "2026-11-28",
+          "note": "A scan of all public Hugging Face repositories found 5 malicious GGUF models from two actors, one with an appended executable and a delayed poisoned chat template.",
+          "source_name": "MalSpark"
         }
       ],
       "first_seen": "2024-02",
-      "last_reviewed": "2026-10-22",
+      "last_reviewed": "2026-11-28",
       "guidance": "Pin model artifacts by revision hash, not by name. Verify the model card against the vendor's known channels.",
       "tags": [
         "typosquatting",

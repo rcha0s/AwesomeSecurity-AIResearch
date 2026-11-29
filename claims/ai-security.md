@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_30 current · 1 contested · 0 superseded · 2 refuted · updated 2026-11-27_
+_30 current · 1 contested · 0 superseded · 2 refuted · updated 2026-11-28_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -383,12 +383,13 @@ Public model hubs host malicious model repositories that execute code when loade
 
 _Tags: `typosquatting`, `supply-chain`, `huggingface`_
 
-<details><summary>Evidence (2)</summary>
+<details><summary>Evidence (3)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [Examining Malicious Hugging Face ML Models with Silent Backdoor](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/) | Feb 27, 2024 |
 | supports | [Model Namespace Reuse: re-registered Hugging Face namespaces gave RCE on Vertex AI and Azure AI Foundry pipelines that pull by name](https://unit42.paloaltonetworks.com/model-namespace-reuse/) | Sep 3, 2025 |
+| supports | [Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](https://malspark.com/blog/malicious-gguf-models-hugging-face/) | Nov 28, 2026 |
 
 </details>
 

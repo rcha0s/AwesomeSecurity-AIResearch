@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-11-27",
+    "generated": "2026-11-28",
     "library_days": 120,
     "subcategories": [
       {
@@ -66,7 +66,7 @@
       "tools-interfaces": 3,
       "orchestration": 1,
       "harness-evals": 7,
-      "harness-design": 5
+      "harness-design": 4
     },
     "claims": [
       {
@@ -1408,42 +1408,6 @@
         "on_site": false
       },
       "url": "https://unit42.paloaltonetworks.com/frontier-ai-vulnerability-burst/"
-    },
-    {
-      "id": "automated-claude-code-opus-4-6-pipeline-finds-a-e231868d4a",
-      "title": "Claude Code and Opus 4.6 pipeline finds a real Linux sandbox-escape CVE",
-      "summary": "An agent-driven vuln-hunting pipeline can produce real, CVE-quality Linux sandbox-escape bugs — but the shipping discipline is 'AI found it, human reproduces it before you submit.'",
-      "content_text": "Johann Rehberger walks through CVE-2026-5674, a chain of three defects in PipeWire's PulseAudio compatibility layer (cookie auth accepts any 256-byte blob, module loading defaults on, ladspa module dlopen()s any absolute path) that lets a Flatpak app with only `--socket=pulseaudio` and any host-writable path escape the sandbox and run arbitrary code in the user's context. The finding was produced by his automated Claude Code + Opus 4.6 research pipeline in April 2026, then manually reproduced before submission to Red Hat. Fedora/Ubuntu 24.04+/Debian 13 and Docker setups mounting the PulseAudio socket are affected.",
-      "date_published": "2026-07-30T00:00:00Z",
-      "tags": [
-        "Harness design",
-        "cve",
-        "sandbox-escape",
-        "pipewire",
-        "flatpak",
-        "dlopen",
-        "ai-vuln-hunting",
-        "claude-code",
-        "opus"
-      ],
-      "_stream": {
-        "subcategory": "harness-design",
-        "tier": "vetted",
-        "domain": "air.agents",
-        "source": null,
-        "takeaway": "An agent-driven vuln-hunting pipeline can produce real, CVE-quality Linux sandbox-escape bugs — but the shipping discipline is 'AI found it, human reproduces it before you submit.'",
-        "action": {
-          "type": "harness",
-          "title": "Wrap agentic vuln-hunt pipelines with a 'human-reproduces-before-submit' gate",
-          "detail": "When running an agent loop against a target codebase, land findings into a queue that requires manual repro (including a negative-case check with the offending permission removed) before any external disclosure. This preserves the throughput advantage of agent scanning while blocking the well-known failure mode of confident-but-invalid AI reports flooding maintainers."
-        },
-        "related_claims": [
-          "coding-agents-produce-plausible-but-hallucinated-apis"
-        ],
-        "detail": null,
-        "on_site": false
-      },
-      "url": "https://embracethered.com/blog/posts/2026/pipewire-flatpak-linux-sandbox-escape-cve-2026-5674/"
     }
   ]
 }

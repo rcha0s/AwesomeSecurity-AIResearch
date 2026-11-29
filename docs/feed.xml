@@ -6,15 +6,22 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-11-27T00:00:00Z</updated>
+  <updated>2026-11-28T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-exploit-critical-cisco-expressway-flaw-53c39d492b#week</id>
-    <title>Attackers exploit critical Cisco Expressway flaw to breach a Russian organization</title>
-    <updated>2026-11-20T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-exploit-critical-cisco-expressway-flaw-53c39d492b#week" rel="alternate" type="text/html" />
-    <summary type="text">A perimeter appliance with a public exploit can become a foothold into internal systems within weeks of the patch, so patch fast and segment the network.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-drupal-core-improper-check-for-unusual-2ad4b99168#week</id>
+    <title>CISA adds an exploited Drupal core flaw to its known-exploited list</title>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-drupal-core-improper-check-for-unusual-2ad4b99168#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat Drupal installer exposure as an exploited issue: apply the vendor fix and make sure the installer is not reachable.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week</id>
+    <title>Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT</title>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week" rel="alternate" type="text/html" />
+    <summary type="text">Verify installer hashes even from official sites, and hunt for the RAT's persistence rather than just reinstalling.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nfs2root-a-12-year-old-pre-auth-remote-root-in-t-9dbee39a2c#week</id>
@@ -24,13 +31,6 @@
     <summary type="text">Patch and reboot every Linux NFS server on the fixed kernel branches (or confirm your distribution backport), and until then limit tcp/2049 to the storage network or turn off NFSv4.1 and 4.2.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd#week</id>
-    <title>OpenAI and Cisco launch Shirudo, agent-written eBPF shields for unpatched Linux</title>
-    <updated>2026-11-24T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd#week" rel="alternate" type="text/html" />
-    <summary type="text">Virtual patching by agents is arriving; require operator approval, shadow-mode testing and signing before any machine-written kernel control runs in production.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=azure-api-management-flaw-exposed-secrets-tied-t-0020ceabf2#week</id>
     <title>Azure API Management flaw exposed secrets, tied to Norwegian energy firm incidents</title>
     <updated>2026-11-23T00:00:00Z</updated>
@@ -38,11 +38,11 @@
     <summary type="text">If you run Azure API Management Classic, rotate every secret and named value stored in it and check access logs.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=amazon-china-linked-attackers-used-ai-agents-to-f597dd63c0#week</id>
-    <title>Amazon: China-linked attackers used AI agents to exploit a university zero-day</title>
-    <updated>2026-11-20T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=amazon-china-linked-attackers-used-ai-agents-to-f597dd63c0#week" rel="alternate" type="text/html" />
-    <summary type="text">Attacker agents now chain recon, failed attempts and a fresh zero-day over a day with little human input.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd#week</id>
+    <title>OpenAI and Cisco launch Shirudo, agent-written eBPF shields for unpatched Linux</title>
+    <updated>2026-11-24T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd#week" rel="alternate" type="text/html" />
+    <summary type="text">Virtual patching by agents is arriving; require operator approval, shadow-mode testing and signing before any machine-written kernel control runs in production.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=signal-blocks-ai-agents-from-reading-private-cha-48384c7b38#week</id>
@@ -50,6 +50,13 @@
     <updated>2026-11-21T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=signal-blocks-ai-agents-from-reading-private-cha-48384c7b38#week" rel="alternate" type="text/html" />
     <summary type="text">Apps cannot rely on a screenshot block to keep data from agents that hold broad OS permissions, so permission scope for agents needs its own controls.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hex-pm-package-registry-servers-were-compromised-4bedab1ca2#week</id>
+    <title>Hex.pm package registry servers were compromised through a decade-old RCE flaw</title>
+    <updated>2026-11-25T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hex-pm-package-registry-servers-were-compromised-4bedab1ca2#week" rel="alternate" type="text/html" />
+    <summary type="text">Registry accounts should assume a reset: change passwords and two-factor secrets, and fetch only from repo.hex.pm until the new client ships.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=inside-agentic-offensive-frameworks-intent-ids-09f606d944#week</id>
@@ -78,13 +85,6 @@
     <updated>2026-11-23T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a#week" rel="alternate" type="text/html" />
     <summary type="text">Before you trust an agent eval, run a do-nothing agent and a shortcut solution against the grader, and read the traces.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=watchtowr-sees-attackers-probing-two-new-geoserv-3be942f2f2#week</id>
-    <title>WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE</title>
-    <updated>2026-11-25T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=watchtowr-sees-attackers-probing-two-new-geoserv-3be942f2f2#week" rel="alternate" type="text/html" />
-    <summary type="text">Upgrade internet-facing GeoServer now: a public PoC for the full pre-auth chain is out and probing has started.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims</id>

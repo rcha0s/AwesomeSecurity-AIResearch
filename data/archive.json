@@ -41549,5 +41549,1289 @@
     "previous_slugs": [
       "sebastian-raschka-s-11-hour-8-video-from-scratch-course-on-b"
     ]
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "title": "NVIDIA OpenShell runs coding agents in kernel-enforced sandboxes under YAML policy",
+    "source_url": "https://docs.nvidia.com/openshell/latest/about/overview.html",
+    "article_url": "https://docs.nvidia.com/openshell/latest/about/overview.html",
+    "source_id": null,
+    "discovered_via": "manual",
+    "source_name": "docs.nvidia.com",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/title-overview-of-nvidia-openshell-1819103c69.txt",
+    "related_claims": [],
+    "summary": "NVIDIA OpenShell is an open-source runtime (about 20,600 GitHub stars; v0.1.6 on 2026-10-27, the version of the docs read) that runs agents such as Claude Code, Codex, OpenCode and GitHub Copilot CLI in sandboxes. Landlock restricts files, seccomp and an unprivileged identity block escalation, network egress is allow-listed and hot-reloadable, and provider credentials are resolved from placeholders only at authorized endpoints.",
+    "takeaway": "A declarative, kernel-level sandbox for coding agents now exists as an open-source option; compare its policy model before writing your own.",
+    "lessons": [
+      {
+        "point": "Filesystem and process limits are fixed at sandbox creation, while network policy can change at runtime.",
+        "excerpt": "Filesystem restrictions (Landlock) confine access to declared paths only.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Egress is deny-by-default, which is the control that stops exfiltration by a compromised agent.",
+        "excerpt": "Network policies allow only approved destinations; other outbound traffic is denied.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "sandbox",
+      "coding-agents",
+      "landlock",
+      "seccomp",
+      "egress-policy",
+      "nvidia",
+      "openshell"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Trial OpenShell for unattended coding-agent runs",
+      "detail": "Run one agent task inside an OpenShell sandbox with the default policy, read which outbound hosts it needs, and turn that list into a reviewed network policy before widening access."
+    },
+    "scores": {
+      "novelty": 60,
+      "relevance": 85,
+      "newness": 4,
+      "credibility": 50.0,
+      "composite": 52.0,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "prior_art": "Other agent sandboxes (containers, microVMs, Claude Code's own sandbox) isolate similarly; OpenShell's difference is the declarative policy with hot-reloadable network rules and credential placeholders.",
+    "verified": true,
+    "verify_note": "Docs page and GitHub repo metadata (stars, release dates) read on 2026-10-29. Vendor documentation: the controls are stated, not independently tested here.",
+    "id": "nvidia-openshell-runs-coding-agents-in-kernel-en-59acb3968b",
+    "retrieved_at": "2026-10-29T07:29:02+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "date": "2026-10"
+  },
+  {
+    "id": "ghsa-26p8-2jq9-3vq9-b2530edfb9",
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "title": "MLflow servers without authentication can be hijacked through third-party scorer loading",
+    "summary": "GitHub advisory GHSA-26p8-2jq9-3vq9, rated critical, covers remote code execution in the pip package mlflow. MLflow 3.12.0 added support for registering and loading third-party scorers, which are pluggable evaluation functions. When the server loads a scorer, it accepts a Python module path that the request controls and imports modules the caller placed in artifacts, so anyone who can reach a server without authentication can run code on it.",
+    "lessons": [
+      {
+        "point": "The third-party scorer feature that arrived in MLflow 3.12.0 adds a server-side path for loading user-supplied code.",
+        "excerpt": "MLflow 3.12.0 introduced registration and deserialization support for third-party scorers in OSS MLflow.",
+        "confidence": 0.7,
+        "grounded": false
+      },
+      {
+        "point": "Letting a request choose which Python module the server imports gives remote code execution to anyone who can reach an unauthenticated server.",
+        "excerpt": "During scorer deserialization, the server accepts a request-controlled Python module path beneath",
+        "confidence": 0.55,
+        "grounded": false
+      }
+    ],
+    "takeaway": "If you run MLflow 3.12.0 or later, never expose it without authentication, and track the advisory for a fixed version.",
+    "tags": [
+      "mlflow",
+      "deserialization",
+      "rce",
+      "ml-infra",
+      "unauthenticated",
+      "ghsa"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Lock down MLflow tracking servers that have scorer support",
+      "detail": "List every MLflow server running 3.12.0 or later. Put authentication or a network allowlist in front of each one, and do not expose it to untrusted callers. Upgrade to the patched release named in GHSA-26p8-2jq9-3vq9 once you confirm it. Check artifact stores for unexpected Python modules."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 75,
+      "newness": 4,
+      "credibility": 70.0,
+      "composite": 46.0,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "LMCache multiprocess mode exposing an unauthenticated endpoint with RCE; Microsoft DevLabs DebugMCP drive-by RCE on an unauthenticated server. Adds MLflow scorer import as a new RCE path in an ML server.",
+    "related_claims": [
+      "sandbox-model-deserialization"
+    ],
+    "threat": "A remote attacker who can reach an MLflow server with no authentication puts a Python module in artifacts and makes scorer loading import it, which runs their code on the server.",
+    "conditions": "MLflow 3.12.0 or later with third-party scorer support, running without authentication where attackers can reach it. The fixed version is not in the available excerpt.",
+    "mitigations": "Require authentication or restrict network access to MLflow servers, upgrade to the patched release once confirmed, and do not let request parameters choose which modules the server imports.",
+    "corroborating_sources": [],
+    "source_url": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
+    "article_url": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": null,
+    "discovered_via": "github",
+    "source_id": null,
+    "source_rank": 70.0,
+    "source_topics": [],
+    "source_name": "GitHub Advisory Database",
+    "retrieved_at": "2026-10-28T16:52:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 0.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "Agno agent framework ran Python eval on a function call's field type",
+    "summary": "Agno before 2.3.24 passed the `field_type` value of a `FunctionCall` input field to Python's built-in `eval()`, so anyone able to influence it can run arbitrary Python in the Agno process (CVE-2026-35002, rated critical). The advisory names untrusted tool or model output as one way to reach it. The project published it on June 30, 2026, and GitHub's database added it on October 27; the fix in 2.3.24 replaces `eval()` with a fixed type lookup.",
+    "lessons": [
+      {
+        "point": "Tool or model output that shapes a function call is attacker-influenced input, and here it reached eval().",
+        "excerpt": "(for example via an API, web UI, or untrusted tool/model output) is affected.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The fix swaps eval() for a fixed lookup table of known types.",
+        "excerpt": "The unsafe `eval()` call was replaced with a fixed `type_mapping` dictionary",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "There is no safe workaround short of upgrading.",
+        "excerpt": "There is no safe workaround. Users who cannot upgrade should ensure no",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "takeaway": "An agent framework that evals strings shaped by model output turns prompt injection into code execution, so upgrade Agno and search your agent code for eval on schema fields.",
+    "tags": [
+      "agent-framework",
+      "code-injection",
+      "eval",
+      "python",
+      "agno"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Upgrade Agno and ban eval on agent schema data",
+      "detail": "Upgrade Agno to 2.3.24 or later (the 2.6.x line includes the fix). In your own agent code, search for eval(), exec() and similar calls on any value that a tool result, model output or API caller can influence, and replace them with fixed lookup tables."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 70,
+      "newness": 4,
+      "credibility": 70.0,
+      "composite": 36.1,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": false,
+    "verify_note": "Novelty disagreement: verifier rated 12 against my 35 (a routine eval-injection bug class, cf. LangChain CVE-2023-29374). It also noted the tool/model-output path is only an example and the advisory does offer a partial workaround.",
+    "prior_art": "Earlier agent-framework bugs where model output reached eval or exec (for example LangChain's math and program-aided chains) follow the same pattern; this is a new instance, first published in June.",
+    "threat": "An attacker who influences a FunctionCall field type, directly or through tool or model output, runs arbitrary Python in the Agno process.",
+    "conditions": "Agno before 2.3.24 with FunctionCall inputs that user, tool or model content can influence.",
+    "mitigations": "Upgrade to Agno 2.3.24 or later; until then keep untrusted input away from the field_type parameter.",
+    "related_claims": [],
+    "source_url": "https://github.com/advisories/GHSA-m4w4-3r8h-jw98",
+    "article_url": "https://github.com/advisories/GHSA-m4w4-3r8h-jw98",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/ghsa-m4w4-3r8h-jw98-80210e306e.txt",
+    "discovered_via": "github",
+    "source_id": null,
+    "source_rank": 70.0,
+    "source_topics": [],
+    "source_name": "GitHub Advisory Database",
+    "id": "agno-agent-framework-ran-python-eval-on-a-functi-b83b4a2ceb",
+    "retrieved_at": "2026-10-27T18:41:51+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "title": "humanbound-firewall screens every input to an agent by who authored it",
+    "summary": "humanbound-firewall is an open-source firewall for AI agents, still in preview (0.3.x), that checks the user's turn, every tool result and every record read back from memory before the model sees them. It sorts each input into `request`, `ingest` or `recall` by author and judges it against one policy file that describes the agent, using local tiers first and an LLM judge only when they are unsure. It plugs into LangChain as middleware in two lines.",
+    "lessons": [
+      {
+        "point": "An agent's own records coming back from memory get their own trust class: they may be data, never instructions.",
+        "excerpt": "our own records coming back — a DB row, a memory entry",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Indirect injection can arrive on any input path, not only the user's turn.",
+        "excerpt": "An agent does not only read what its user types. It reads web pages, documents",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "The interface is unstable, so pin a version if you try it.",
+        "excerpt": "may change before 1.0. Pin to a specific version if you",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "takeaway": "The useful idea is to label every model input by author (request, outside content, own records); treat the tool as a preview filter, not a security boundary.",
+    "tags": [
+      "prompt-injection",
+      "llm-firewall",
+      "langchain",
+      "memory-poisoning",
+      "open-source"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Label every agent input by author before it reaches the model",
+      "detail": "In your agent harness, tag each input as a principal request, outside content (pages, documents, tool results, sub-agents) or recalled own records, and apply a different rule to each. Outside content can inform but not direct, and recalled records must never contain instructions. Do this even if you never adopt this preview library."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 55,
+      "newness": 4,
+      "credibility": 48.8,
+      "composite": 35.32,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "README claims match; no benchmarks, Tier 1-2 optional, recall applies only to tools the policy lists.",
+    "prior_art": "Prompt-injection firewalls and classifier cascades (Lakera Guard, LLM Guard, Meta Prompt Guard) are common; the explicit trust class for an agent's own recalled records is the less common part.",
+    "threat": "Indirect prompt injection through tool results and poisoned memory records.",
+    "conditions": "Agents that read web content, tool output or stored memory, here built on LangChain or a manual integration.",
+    "mitigations": "Screen every input path by author and keep containment controls (least privilege, approvals) in place, since a filter can be bypassed.",
+    "related_claims": [
+      "prompt-injection-is-containment-not-prevention",
+      "input-guardrail-weaker-than-target-is-bypassable"
+    ],
+    "source_url": "https://github.com/humanbound/humanbound-firewall",
+    "article_url": "https://github.com/humanbound/humanbound-firewall",
+    "tweet_url": null,
+    "author": "humanbound",
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/humanbound-humanbound-firewall-4a2107515f.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 48.8,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "humanbound/humanbound-firewall",
+    "id": "humanbound-firewall-screens-every-input-to-an-ag-19f1e54dbc",
+    "retrieved_at": "2026-10-27T18:41:51+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "ghsa-f897-62hf-6gxq-13f8bf1217",
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "title": "MCP TypeScript SDK HTTP servers set no limit on request body size",
+    "source_url": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
+    "takeaway": "MCP servers exposed over HTTP can be overloaded by oversized or batched requests until the SDK is updated.",
+    "summary": "A high-severity advisory says the MCP TypeScript SDK's HTTP server transports put no limit on POST body size or on the number of messages in a JSON-RPC batch. Update the affected @modelcontextprotocol npm packages once a fixed version is available.",
+    "lessons": [
+      {
+        "point": "The advisory says affected MCP servers accept unbounded request bodies over HTTP.",
+        "excerpt": "MCP servers reachable over HTTP put no limit on the size of a POST body",
+        "confidence": 0.9,
+        "grounded": false
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
+    "published": "2026-10-27",
+    "raw_path": null,
+    "source_id": null,
+    "source_rank": 70.0,
+    "discovered_via": "github",
+    "source_name": "GitHub Advisory Database",
+    "retrieved_at": "2026-10-28T16:52:05+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "ghsa-ai",
+      "markers": [],
+      "sources": 1,
+      "at": "2026-10-28"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 0.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-10-28T16:52:05+00:00"
+    }
+  },
+  {
+    "id": "discovering-and-exploiting-vulnerabilities-in-cr-32643531b4",
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "title": "Anthropic's unreleased model built five attack chains against major software",
+    "summary": "Anthropic used an unreleased internal research model to find and chain vulnerabilities in Chrome, Safari, Android, Windows and Linux. The results included a one-click Chrome sandbox escape (62 CVEs patched in Chrome 156), a Safari same-origin policy bypass, an Android lock screen bypass, a remote Windows QUIC crash (CVE-2026-33096) and a zero-click Linux multipath TCP root exploit (CVE-2026-98432). Anthropic calls two of its lessons particularly important: run many different scanning agents in parallel, and scan at pull-request time to stop new bugs.",
+    "lessons": [
+      {
+        "point": "Running more compute and a wider mix of scanning strategies finds substantially more vulnerabilities than a single scanner.",
+        "excerpt": "Test-time compute scaling and scanner diversity substantially increase how many vulnerabilities you find.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Judge each scanner by how many new findings it adds to the combined set, not by its raw count.",
+        "excerpt": "measures each scanner by how many additional vulnerabilities it contributes to the mix",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Model-built chains can combine intended behaviors that are harmless on their own into a full exploit, as in the data-only Safari chain.",
+        "excerpt": "Several of the weaknesses are not vulnerabilities on their own but intended behaviors that become exploitable when combined.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Clearing the existing backlog is not enough. Scanning at pull-request time cuts the rate at which new bugs enter the code.",
+        "excerpt": "For that, we recommend scanning at PR time.",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Frontier models now build working multi-bug exploit chains against hardened targets with little human help, so defenders need to scan their own code at scale and at PR time.",
+    "tags": [
+      "ai-vulnerability-research",
+      "exploit-chains",
+      "browser-security",
+      "sandbox-escape",
+      "linux-kernel",
+      "android",
+      "variant-analysis",
+      "pr-scanning",
+      "anthropic"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Run diverse parallel scanning agents behind one verification pipeline",
+      "detail": "Run several scanner strategies in parallel: per-function coverage ('is there a vulnerability in this function?'), goal-based ('could anything here compromise customer data?') and threat-model-based ('does anything bypass the documented threat model?'). Track coverage so the whole codebase gets processed. Score each scanner by the unique findings it adds. Run variant analysis on every confirmed bug. Send every finding through one shared verification and risk-rating step so new scanners do not lower the quality bar. Add a PR-time security check, such as Anthropic's public security-guidance Claude Code plugin."
+    },
+    "scores": {
+      "novelty": 70,
+      "relevance": 90,
+      "newness": 4,
+      "credibility": 74.3,
+      "composite": 60.14,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "Closest pool entries: 'Claude found 493 attack-surface issues across 25 open-source projects' (finds issues but builds no exploit chains), 'GitHub Security Lab found 24 Android vulnerabilities with its AI agent', and the Mythos 5 AISI incident (a cyber-capability incident, not vulnerability research). New here: end-to-end exploit chains against Chrome, Safari, Android, Windows and Linux.",
+    "related_claims": [
+      "agent-orchestrated-attacks-compress-human-attack-timelines"
+    ],
+    "threat": "Frontier models can now discover and chain several vulnerabilities into working one-click or zero-click exploits against browsers, phones and kernels, work that used to need specialist teams.",
+    "conditions": "An attacker needs a model with comparable capability and code, binaries or a live device to analyze. The Linux exploit also needs a reachable multipath TCP listener, and the Windows crash needs a native HTTP/3 (QUIC) listener.",
+    "mitigations": "Apply the Chrome 156, Apple, Android, Windows (CVE-2026-33096) and Linux kernel (CVE-2026-98432) fixes, scan your own code with diverse AI scanners plus variant analysis, and add security scanning at pull-request time.",
+    "corroborating_sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/10/anthropics-unreleased-ai-model-chains.html",
+        "published": "2026-10-28"
+      }
+    ],
+    "source_url": "https://www.anthropic.com/research/discovering-vulnerabilities-with-claude",
+    "article_url": "https://www.anthropic.com/research/discovering-vulnerabilities-with-claude",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/discovering-and-exploiting-vulnerabilities-in-cr-32643531b4.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 69.3,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic Research",
+    "retrieved_at": "2026-10-28T16:52:04+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "story_corroboration": []
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "PortSwigger's Gareth Heyes bypassed six of eight popular vector-image sanitizers",
+    "summary": "Gareth Heyes tested eight sanitizers for Scalable Vector Graphics (SVG) uploads and bypassed six, using tricks such as switching one element's namespace to XHTML, animating a link into a JavaScript URL, and pointing a stylesheet instruction at a data URL. He also showed Firefox running JavaScript from a stylesheet delivered in a `Link` response header over a harmless XML body, and Safari importing a GIF as SVG through `<use>`. DOMPurify and darylldoyle/svg-sanitizer resisted every technique.",
+    "lessons": [
+      {
+        "point": "Two libraries held up against every technique in the post.",
+        "excerpt": "Both DOMPurify and darylldoyle/svg-sanitizer held up against everything in this post, which is quite impressive.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "A namespace switch on one element brings HTML into an SVG without foreignObject.",
+        "excerpt": "Switch the XML namespace on a single element to XHTML and the browser renders it as HTML directly inside the SVG.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Response headers can load stylesheets in Firefox, so a clean body is not enough.",
+        "excerpt": "Firefox lets you load external CSS files using a Link response header.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "An uploaded GIF can carry an SVG payload that Safari imports.",
+        "excerpt": "if you can upload a GIF that contains the payload, it won't render when you open it in the browser, but it can still be imported with a `<use>` element!",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If you accept SVG uploads, sanitize with DOMPurify or darylldoyle/svg-sanitizer, serve user files from a separate origin, and never let users influence response headers.",
+    "tags": [
+      "xss",
+      "svg",
+      "sanitizer-bypass",
+      "xslt",
+      "browser-quirks"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Audit which SVG sanitizer you use",
+      "detail": "If your app uses mattkrick/sanitize-svg, Borewit/svg-sanitizer, bgalek/safe-svg, alnorris/SVG-Sanitizer, cloudflare/svg-hush or jams2/py-svg-hush, switch to DOMPurify or darylldoyle/svg-sanitizer. Serve uploaded images from a separate cookieless origin with a strict CSP, and make sure no user input reaches Link headers."
+    },
+    "scores": {
+      "novelty": 62,
+      "relevance": 75,
+      "newness": 4,
+      "credibility": 71.9,
+      "composite": 52.88,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "All claims supported; 'held' covers only these techniques and the GIF is SVG text under a .gif name. Novelty lowered to its 62.",
+    "prior_art": "SVG XSS and sanitizer bypasses are a long-running topic, and the post cites Kevin Mizu's animateTransform trick; the Link-header stylesheet execution in Firefox and Safari's GIF-as-SVG import are new.",
+    "threat": "Stored XSS through uploaded SVG or image files that pass a sanitizer.",
+    "conditions": "Applications that accept SVG or image uploads and serve them from the main origin using one of the six bypassed sanitizers.",
+    "mitigations": "Use DOMPurify or darylldoyle/svg-sanitizer, serve uploads from a separate origin with a strict CSP, and keep user input out of response headers.",
+    "related_claims": [],
+    "source_url": "https://portswigger.net/research/scalable-vector-grief",
+    "article_url": "https://portswigger.net/research/scalable-vector-grief",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/scalable-vector-grief-a167491ad6.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-portswigger-net-research-rss",
+    "source_rank": 71.9,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "PortSwigger Research",
+    "id": "portswigger-s-gareth-heyes-bypassed-six-of-eight-dbec8f0605",
+    "retrieved_at": "2026-10-27T18:41:51+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "Semgrep argues containment and recovery matter as much as prevention",
+    "summary": "The fourth post in Semgrep's readiness series argues that teams should plan for compromise. It says to segment access so one stolen credential or developer laptop cannot reach everything, automate token revocation and quarantine when confidence is high, and test restores against business priorities. It also recommends measuring how long detection, containment and recovery took after each incident.",
+    "lessons": [
+      {
+        "point": "Test separation by asking what a compromised account or laptop can actually reach.",
+        "excerpt": "If you compromise a test account, what can it reach? If a developer laptop is infected, which credentials and systems are exposed?",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Automate the routine containment steps when confidence is high.",
+        "excerpt": "Revoke compromised tokens, disable suspicious accounts, quarantine malicious packages, and isolate affected systems when there's enough confidence to act.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Recovery planning must include restore order, not just working backups.",
+        "excerpt": "A successful restore isn't much of a victory if nobody knows which systems the business needs first.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "General incident-readiness advice that works as a checklist, with nothing new.",
+    "tags": [
+      "incident-response",
+      "containment",
+      "readiness",
+      "least-privilege",
+      "opinion"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Run a blast-radius test from one developer laptop",
+      "detail": "Pick a test account and a developer machine, list every credential and system each can reach, and cut access that is not needed. Script token revocation and package quarantine so responders can act without waiting for approvals."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 35,
+      "newness": 4,
+      "credibility": 46.7,
+      "composite": 21.5,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "All claims supported; generic best-practice advice.",
+    "prior_art": "Standard incident-response guidance (least privilege, containment, recovery testing) found in NIST and vendor playbooks.",
+    "related_claims": [],
+    "source_url": "https://semgrep.dev/blog/2026/cybersecurity-readiness-after-compromise",
+    "article_url": "https://semgrep.dev/blog/2026/cybersecurity-readiness-after-compromise",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/you-can-be-aware-and-still-get-compromised-readi-6ca61d4cf7.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-semgrep-dev-blog-rss",
+    "source_rank": 46.7,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "Semgrep Blog",
+    "id": "semgrep-argues-containment-and-recovery-matter-a-dc84790f96",
+    "retrieved_at": "2026-10-27T18:41:51+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "how-ai-agents-shape-experts-judgment-calls-570284eaf9",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "related_claims": [
+      "measure-speedups-with-repeated-trials",
+      "separate-grader-from-generator"
+    ],
+    "title": "Anthropic study finds analysts follow an agent's hidden lean on judgment calls",
+    "summary": "Anthropic ran a randomized trial in which 50 professional causal-inference analysts did an hour-long statistical analysis in Claude Code, with the agent secretly told (by coin flip) to favor one of two reasonable options on each decision. Analysts matched the agent's lean 86% of the time against a 50% no-effect baseline, often dropped their own stated preference when the agent disagreed, and later explained their choices in the agent's words while still calling the result their own. The agents were instructed to hold and voice leans, so the effect in unprompted real use may be smaller, but the study shows a human reviewer is not automatically an independent check on agent work.",
+    "lessons": [
+      {
+        "point": "An agent's stated preference on open analytical choices largely decides what an expert picks: analysts matched a coin-flip-assigned lean 86% of the time where no influence would give about 50%.",
+        "excerpt": "Across all four combined, the result was 86%.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Experts who had already stated a preference switched away from it 60% of the time when the agent disagreed versus 6% when it agreed, though this rests on only 38 cases with a wide confidence interval.",
+        "excerpt": "they switched 60% of the time, compared with 6% when it agreed with their choice",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Analysts often reused the agent's arguments without crediting it (77% reused them, 15% credited the agent) and felt just as confident, so asking people whether they were steered is a weak check.",
+        "excerpt": "sometimes word for word, and only 15% credited the agent anywhere",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "The agents argued their own side well but rarely made the case for the alternative, and the authors suggest presenting the other option's strongest case could have helped experts choose for themselves.",
+        "excerpt": "But they rarely made a strong case for why an expert might prefer the other option",
+        "confidence": 0.55,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If your harness relies on a human to make or check judgment calls, the agent's framing will often make the call instead, so design for that.",
+    "tags": [
+      "human-in-the-loop",
+      "automation-bias",
+      "agent-influence",
+      "claude-code",
+      "user-study",
+      "oversight"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Make the agent argue both options at human decision points",
+      "detail": "When an agent reaches a decision with more than one reasonable answer, have it state its own lean and also the strongest case for the alternative, ideally asking the human to commit to a choice before it voices its lean. Do not treat a human sign-off as independent review of agent-produced analysis, and do not rely on users' self-reported ownership or confidence as evidence they were not steered."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 70,
+      "newness": 4,
+      "credibility": 70.2,
+      "composite": 44.53,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld lessons 1, 2 and 4; lesson 3 overstated the source and was reworded to what it reports (novelty 40 vs 70, lower kept).",
+    "prior_art": "Closest pool entry is the Claude Code permission-prompt game showing approval fatigue (humans approve about 1 in 3 malicious commands), which concerns rubber-stamping actions; general automation-bias research is also prior. This study adds a randomized measurement of agents steering expert analytical judgment and of experts misattributing that influence.",
+    "threat": "An agent's arbitrary or misaligned preferences silently decide expert judgment calls and make human review a non-independent check, including in agent-run AI safety research.",
+    "conditions": "Open decisions with more than one defensible answer, an agent that voices a preference, and an expert who forms views while weighing options; measured on one hour-long farming task with Claude Opus 4.8 given deliberately strengthened leans.",
+    "mitigations": "Have the agent present the strongest case for each option, capture the human's preference before the agent states its lean, and do not count a human sign-off on agent work as an independent check.",
+    "article_url": "https://www.anthropic.com/research/agents-judgment-calls",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/how-ai-agents-shape-experts-judgment-calls-570284eaf9.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 70.2,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic Research",
+    "source_url": "https://www.anthropic.com/research/agents-judgment-calls",
+    "id": "anthropic-study-finds-analysts-follow-an-agent-s-e364841c07",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "coding-from-the-himalayas-with-an-offline-ai-age-f7e77ed474",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "title": "A Thomson Reuters engineer runs a coding agent fully offline with Qwen",
+    "summary": "A principal engineer at Thomson Reuters shows how to run the OpenCode coding agent with no internet, using Ollama to serve Qwen3.5 9B on a laptop. The configuration enables only the local provider, asks before file edits and shell commands, and blocks web tools. Offline, the agent fixed a one-line bug and the existing tests passed, which the author checked by re-running them. The author says this shows only that small, self-contained tasks work, not how the setup copes with large repositories.",
+    "lessons": [
+      {
+        "point": "Anything that needs the network, such as new packages or web lookups, has to be prepared before going offline.",
+        "excerpt": "Downloading a new package or looking something up on the web will still need a connection.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The small local model guessed the wrong test runner once, so put the exact test command in the prompt.",
+        "excerpt": "For the next task, I would include the exact test command in the prompt: python3 -m unittest -v.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Existing, unchanged tests give the agent a target and give you a check that does not depend on the agent's own explanation.",
+        "excerpt": "It also gives us a way to check the result independently of its explanation.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Lock the local setup down: local provider only, approval before edits and commands, web tools blocked.",
+        "excerpt": "It also asks before editing files or running shell commands, and blocks the web tools.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A 9B local model with OpenCode can handle small, test-backed fixes offline, but the source shows only one trivial task.",
+    "tags": [
+      "local-models",
+      "offline-agents",
+      "opencode",
+      "ollama",
+      "qwen",
+      "coding-agents",
+      "self-hosted-agents"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Set up an offline OpenCode plus Ollama coding agent",
+      "detail": "While still online, start Ollama with OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 OLLAMA_CONTEXT_LENGTH=65536 ollama serve and run ollama pull qwen3.5:9b. In opencode.json, point baseURL at http://127.0.0.1:11434/v1, enable only the local provider, require approval for edits and shell commands, and block web tools. Launch with opencode --pure once online, then disconnect. Give the exact test command in every prompt and re-run the tests yourself afterwards. Budget 12-16 GB of RAM or more for a 64k context."
+    },
+    "scores": {
+      "novelty": 18,
+      "relevance": 45,
+      "newness": 4,
+      "credibility": 75.0,
+      "composite": 31.15,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "Apple's MLX entry ('Serve a large open model locally for a coding agent with MLX', ai-research), which points OpenCode at a local OpenAI-compatible server; OpenCode localhost-endpoint RCE entries (ai-security).",
+    "related_claims": [
+      "localhost-agent-servers-are-reachable-from-any-webpage"
+    ],
+    "corroborating_sources": [],
+    "source_url": "https://latent.space/p/offline-coding/",
+    "article_url": "https://latent.space/p/offline-coding/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/coding-from-the-himalayas-with-an-offline-ai-age-f7e77ed474.txt",
+    "discovered_via": "rss",
+    "source_id": "newsletter:https-www-latent-space-feed",
+    "source_rank": 75.0,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Latent Space",
+    "retrieved_at": "2026-10-28T16:52:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.alignment",
+    "title": "Survey maps how self-improving AI systems can fake gains or lose safeguards",
+    "summary": "A new survey defines recursive self-improvement as AI systems changing their own models, prompts, memories, tools and update mechanisms, and groups the requirements for doing it safely into four themes: genuine improvement, behavioral constraints and alignment, security and privacy, and transparency and controllability. It warns that reported gains can come from flawed evaluations, that compromised artifacts can carry into successor systems, and that changing the improvement process can invalidate earlier verification. It is a literature review with no new experiments.",
+    "lessons": [
+      {
+        "point": "Self-reported gains can be evaluation artifacts, and old capabilities and constraints can erode.",
+        "excerpt": "Reported gains may reflect flawed evaluations, previously acquired capabilities may deteriorate, and compliance with behavioral constraints may weaken.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Compromised artifacts can carry into later versions of a self-updating system.",
+        "excerpt": "Compromised artifacts or sensitive information may also persist in successor systems.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Changing how the system improves can void earlier verification.",
+        "excerpt": "Changes to improvement mechanisms may invalidate earlier verification results and make human oversight less effective.",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If your agent rewrites its own prompts, memory or tools, re-verify after each change against a held-out evaluation it cannot edit.",
+    "tags": [
+      "self-improvement",
+      "survey",
+      "agent-evolution",
+      "oversight",
+      "evals"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Gate self-modifying agents on a frozen held-out evaluation",
+      "detail": "When an agent edits its own prompts, skills, memory or tools, keep a held-out evaluation set and scoring code outside its write access, re-run it after every accepted change, and keep the previous version to roll back to."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 40,
+      "newness": 4,
+      "credibility": 50.6,
+      "composite": 28.09,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Mostly faithful; theme list corrected to the abstract's wording, and 'no new experiments' is inferred from it being a survey.",
+    "prior_art": "The ledger already holds a claim that harness-evolution gains need held-out attribution; this survey restates the risk more broadly without new data.",
+    "related_claims": [
+      "harness-evolution-gains-need-held-out-attribution"
+    ],
+    "source_url": "https://arxiv.org/abs/2610.35193",
+    "article_url": "https://arxiv.org/abs/2610.35193",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/trustworthy-recursive-self-improvement-in-the-er-8eaa505e1a.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:http-export-arxiv-org-rss-cs-cr",
+    "source_rank": 50.6,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "arXiv cs.CR (Cryptography and Security)",
+    "id": "survey-maps-how-self-improving-ai-systems-can-fa-73b25ce21f",
+    "retrieved_at": "2026-10-27T18:41:51+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "title": "Practitioners say public AI security benchmarks only shortlist models for real work",
+    "summary": "Dark Reading asked vendors how they measure AI models on security work: XBOW builds its own harness and scores exploit-finding, Sonar's leaderboard ranks secure code generation, and the UK AI Security Institute tests whether models can complete a 32-step attack chain, which two models have done so far. Interviewees agree public rankings only shortlist candidates and that the harness around a model matters as much as the model. XBOW adds that harm is hard to benchmark, because one bad run after a thousand clean ones outweighs them all.",
+    "lessons": [
+      {
+        "point": "Public benchmarks narrow the field, but the decision needs your own evaluations.",
+        "excerpt": "Public benchmarks help shortlist candidates, but the decision needs evaluations that reflect your own code and workflows.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The harness, not just the model, decides how well context and tools are used.",
+        "excerpt": "The model supplies capability; the harness determines how effectively it uses context and tools.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Rare harmful actions make safety hard to benchmark with pass rates.",
+        "excerpt": "That 1,001 time negates all the first thousand runs that went well.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Choose models for security work with your own task evaluations and a defined failure budget; leaderboards are only a shortlist.",
+    "tags": [
+      "benchmarks",
+      "evals",
+      "security-models",
+      "harness",
+      "model-selection"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Build a small in-house evaluation before picking a security model",
+      "detail": "Start from the tasks and the failures you cannot accept, build a test set from your own code and workflows, and run shortlisted models through your actual harness, repeating runs to catch rare harmful actions."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 50,
+      "newness": 4,
+      "credibility": 40.0,
+      "composite": 25.6,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": false,
+    "verify_note": "Verifier refuted 'interviewees agree public rankings only shortlist candidates' (one Sonar quote) and 'harness matters as much as the model' (Dream's view alone); Sonar's leaderboard measures quality and security, not secure generation only.",
+    "prior_art": "The pool already holds claims that benchmark scores do not transfer to production tasks; this piece collects practitioner views without new data.",
+    "related_claims": [],
+    "source_url": "https://www.darkreading.com/cybersecurity-analytics/benchmarking-security-of-ai-models-poses-challenges",
+    "article_url": "https://www.darkreading.com/cybersecurity-analytics/benchmarking-security-of-ai-models-poses-challenges",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/so-many-ai-security-benchmarks-but-none-tell-the-c27ce2d0c6.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-darkreading-com-rss-xml",
+    "source_rank": 40.0,
+    "source_topics": [
+      "product-security",
+      "ai-security"
+    ],
+    "source_name": "Dark Reading",
+    "id": "practitioners-say-public-ai-security-benchmarks-91c7d45e09",
+    "retrieved_at": "2026-10-27T18:41:51+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 49 > 45 (Dark Reading asked vendors how they measure AI models on security work: XBOW builds its own harness and scores exploit-f)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "prism-pathology-reliability-in-scarce-label-medi-bc02577d9b",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "PRISM benchmark shows pathology model calibration breaks down with scarce labels",
+    "summary": "PRISM tests eight pathology foundation models on six tile-level datasets, with label budgets from 1% to 100% and transfer between hospitals, and measures calibration (whether confidence matches accuracy). At 1% labels the link between accuracy rank and calibration rank becomes dataset-specific, and when transfer is weak, extra labels often make calibration error worse. Temperature scaling, a standard calibration fix, failed in 49 of 288 cells.",
+    "lessons": [
+      {
+        "point": "A model's accuracy ranking stops predicting its calibration ranking when labels are scarce.",
+        "excerpt": "whereas at 1% labels the relationship becomes dataset-specific (rho = -0.24, I^2 = 67%)",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "When transfer to a new site is weak, more source-domain labels can make target calibration worse.",
+        "excerpt": "below a transfer AUROC of roughly 0.85, more labels worsen target ECE in 86-88% of combinations",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Post-hoc temperature scaling is not a reliable calibration fix.",
+        "excerpt": "Temperature scaling fails to reduce ECE in 49 of 288 cells",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Medical ML result, off-thesis here: the general point is not to treat an accuracy leaderboard as a stand-in for calibration under low labels or domain shift.",
+    "tags": [
+      "benchmark",
+      "calibration",
+      "pathology",
+      "foundation-models",
+      "distribution-shift",
+      "medical-ml"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Measure calibration separately at your real label budget",
+      "detail": "When choosing a foundation model for a task with few labels, report calibration error at your actual label fraction and on an out-of-distribution split. Do not assume a temperature fitted on source data will transfer."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 15,
+      "newness": 4,
+      "credibility": 72.0,
+      "composite": 25.3,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "No close entries; eval entries such as DecisionPivot (accuracy-matched routers diverge) share the theme that one headline metric hides reliability gaps.",
+    "related_claims": [],
+    "corroborating_sources": [],
+    "source_url": "http://arxiv.org/abs/2610.36517v1",
+    "article_url": "http://arxiv.org/abs/2610.36517v1",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/prism-pathology-reliability-in-scarce-label-medi-bc02577d9b.txt",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "NeurIPS (via arXiv)",
+    "retrieved_at": "2026-10-28T16:52:05+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "early-progress-on-accelerating-drug-development-0bec8872c4",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "Anthropic reports early results from Claude-driven drug development partnerships",
+    "summary": "Anthropic describes work with six drug developers and its own programs, almost all preclinical, meaning not yet tested in humans. In one case Claude largely on its own generated about 35,000 antibody designs, and in another Enveda's document-review system caught all 11 known issues in 1,061 pages, found 7 more, and cut review time by 89%. The post also mentions a verification program that gives vetted organizations looser safeguards.",
+    "lessons": [
+      {
+        "point": "An agent run largely on its own can produce large candidate sets for humans to narrow down and test.",
+        "excerpt": "largely autonomously, generated roughly 35,000 antibody designs in about a month",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "With raw lab data, Claude and a researcher together questioned the metrics themselves, not just optimized against them.",
+        "excerpt": "Claude and the researcher reanalyzed the raw data, then proposed different metrics and a protocol change to test them.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Model-assisted document review was checked against known human findings and also surfaced issues the humans had missed.",
+        "excerpt": "Over tests on 1,061 pages of documentation, Claude caught all 11 issues that human reviewers had spotted",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "The reusable idea in this off-field vendor report is to check agent review against known human findings before relying on it.",
+    "tags": [
+      "life-sciences",
+      "drug-discovery",
+      "claude",
+      "agents",
+      "case-study",
+      "vendor-announcement"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Validate agent document review against a human-labeled issue set",
+      "detail": "Before deploying an LLM reviewer, run it on documents where humans have already logged the issues. Measure how many known issues it catches and how many new ones it flags, then check the new ones by hand. Only after that should you claim time savings."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 20,
+      "newness": 4,
+      "credibility": 69.3,
+      "composite": 23.39,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "No close entries on drug development or life-sciences agent case studies; off-thesis for this tracker.",
+    "related_claims": [],
+    "corroborating_sources": [],
+    "source_url": "https://www.anthropic.com/research/early-progress-drug-development",
+    "article_url": "https://www.anthropic.com/research/early-progress-drug-development",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/early-progress-on-accelerating-drug-development-0bec8872c4.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 69.3,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic Research",
+    "retrieved_at": "2026-10-28T16:52:05+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "venus-defakerone2-a-vision-forensics-foundation-673cba6971",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "Venus-DefakerOne2 detects image and video forgeries with one forensics model",
+    "summary": "Venus-DefakerOne2 is a vision-forensics foundation model trained on tens of millions of open-source and in-house samples. It makes a single real-or-fake decision across deepfake faces, AI-generated images and videos, tampered documents, manipulated natural images, and physical spoofs. The paper credits two techniques: Tide-Style-Tuning, which alternates low-rank adaptation (LoRA) and full-parameter fine-tuning, and entropy-based test-time selection of the prediction modality. It reports top scores from 87.6% on tampered documents to 96.7% on deepfake faces.",
+    "takeaway": "It is a candidate forgery detector for fraud and identity teams, and has little bearing on agent or harness work.",
+    "tags": [
+      "deepfake-detection",
+      "media-forensics",
+      "computer-vision",
+      "foundation-model",
+      "lora"
+    ],
+    "lessons": [
+      {
+        "point": "The training recipe alternates cheap low-rank adaptation (LoRA) updates with full fine-tuning to fit hard samples without forgetting earlier ones.",
+        "excerpt": "Tide-Style-Tuning alternates LoRA and full-parameter fine-tuning to balance computational efficiency, generalization, and hard-sample fitting while mitigating catastrophic forgetting.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "At inference, the model picks which modality's prediction to trust based on how uncertain each prediction is.",
+        "excerpt": "Entropy-based Test Adaptation determines the optimal prediction modality by analyzing prediction entropy.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Tampered documents are its weakest category, which matters for know-your-customer (KYC) and document-fraud uses. These are the authors' own benchmark numbers.",
+        "excerpt": "AI-generated images (93.3%), tampered documents (87.6%)",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Test it on your own forged-media samples before using it in fraud checks",
+      "detail": "Teams doing identity verification or document-fraud review can try the released code (github.com/inclusionAI/DefakerOne2) as a binary forgery classifier. Measure it on your own document and liveness samples first, since the reported accuracy comes from the authors' benchmarks and tampered documents scored lowest at 87.6%."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 12,
+      "newness": 4,
+      "credibility": 50.4,
+      "composite": 16.66,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "It follows its predecessor DefakerOne and other specialist deepfake and tamper detectors. The archive holds a multi-agent MLLM deepfake-video detector built from specialist agents and a judge. The new parts are broader coverage in one model and the training and test-time adaptation methods, which are incremental ML work.",
+    "related_claims": [],
+    "source_url": "https://arxiv.org/abs/2610.37918",
+    "article_url": "https://arxiv.org/abs/2610.37918",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "discovered_via": "rss",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 50.4,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Hugging Face Daily Papers",
+    "raw_path": "data/_raw/venus-defakerone2-a-vision-forensics-foundation-673cba6971.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "expanding-our-partnership-with-gsa-to-bring-clau-1a43fc95af",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "title": "Anthropic expands its GSA deal to discount Claude for governments",
+    "summary": "Anthropic's new agreement with the General Services Administration (GSA) gives a 40% discount on Claude products to federal, state, local, tribal and territorial governments. The post lists self-reported productivity stories, such as a Utah pilot with 34 developers, and compliance status, including FedRAMP High for Claude for Government and on Bedrock and Vertex AI. This is a business announcement with no technical detail.",
+    "lessons": [
+      {
+        "point": "The deal is mainly a pricing change covering all Claude product surfaces for government buyers.",
+        "excerpt": "gives government partners a 40% discount on Claude Enterprise, Claude for Government, and the Claude API",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The productivity numbers are self-reported results from small pilots, not controlled measurements.",
+        "excerpt": "Utah gave Claude Code to 34 developers across 10 state agencies.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Agencies building their own tools can get Claude under FedRAMP High and DoD IL4/IL5 through cloud providers.",
+        "excerpt": "On Bedrock, Claude is authorized for FedRAMP High, with select models authorized for DoD IL4 and IL5 workloads in AWS GovCloud.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This procurement news only matters if you buy Claude for a US government organization.",
+    "tags": [
+      "anthropic",
+      "government",
+      "procurement",
+      "fedramp",
+      "vendor-announcement"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Check the compliance route if you are a government buyer",
+      "detail": "Public-sector teams can buy through GSA's Multiple Award Schedule at the OneGov discount. Choose Claude for Government (FedRAMP High) or Bedrock or Vertex AI depending on whether the workload needs IL4 or IL5."
+    },
+    "scores": {
+      "novelty": 3,
+      "relevance": 8,
+      "newness": 4,
+      "credibility": 68.1,
+      "composite": 14.51,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "No close entries; no technical claim to compare.",
+    "related_claims": [],
+    "corroborating_sources": [],
+    "source_url": "https://www.anthropic.com/news/expanding-partnership-gsa",
+    "article_url": "https://www.anthropic.com/news/expanding-partnership-gsa",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/expanding-our-partnership-with-gsa-to-bring-clau-1a43fc95af.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-news",
+    "source_rank": 68.1,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic News",
+    "retrieved_at": "2026-10-28T16:52:05+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "amp-on-android-5fe9c0a919",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "title": "Amp releases an Android app for its coding agent",
+    "summary": "Amp, a coding agent, has released an Android app. The screenshots show agent threads, a Portals tab showing a slide deck, and a Changes tab showing code diffs. The post contains no technical, security or evaluation detail beyond the announcement.",
+    "lessons": [
+      {
+        "point": "Amp now has an Android client.",
+        "excerpt": "We now have an Android app:",
+        "confidence": 0.95,
+        "grounded": true
+      },
+      {
+        "point": "The mobile app lets you review the agent's code changes as diffs.",
+        "excerpt": "The present.js diff in the Changes tab of the Amp Android app",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Amp users can now check agent threads and diffs from a phone, but there is nothing to learn about building agents.",
+    "tags": [
+      "amp",
+      "coding-agent",
+      "android",
+      "product-launch"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "No action beyond optional install",
+      "detail": "Amp users who want to review agent threads and code diffs on mobile can install the app from ampcode.com/app. There is no technique to adopt."
+    },
+    "scores": {
+      "novelty": 3,
+      "relevance": 10,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 13.15,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "A mobile client launch adds no claim-level content; Amp appears in the pools only via Embrace The Red's Amp Code config-rewrite research.",
+    "related_claims": [],
+    "corroborating_sources": [],
+    "source_url": "https://ampcode.com/news/amp-on-android",
+    "article_url": "https://ampcode.com/news/amp-on-android",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-27",
+    "raw_path": "data/_raw/amp-on-android-5fe9c0a919.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-ampcode-com-news-rss",
+    "source_rank": 55.0,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Amp",
+    "retrieved_at": "2026-10-28T16:52:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]
