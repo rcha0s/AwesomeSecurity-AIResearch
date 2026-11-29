@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--11--28-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-23-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-83-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--11--29-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-24-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-83-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -43,7 +43,7 @@ _The last 7 days, most covered first._
 
 1. **[Azure API Management flaw exposed secrets, tied to Norwegian energy firm incidents](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=azure-api-management-flaw-exposed-secrets-tied-t-0020ceabf2#week)** · _Product Security · Nov 23, 2026 · 2 sources_
 2. **[OpenAI and Cisco launch Shirudo, agent-written eBPF shields for unpatched Linux](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd#week)** · _Product Security · Nov 24, 2026 · 2 sources_
-3. **[Signal blocks OS AI agents from screenshotting chats, calls fix incomplete](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=signal-blocks-ai-agents-from-reading-private-cha-48384c7b38#week)** · _AI Security · Nov 21, 2026 · 2 sources_
+3. **[Hex.pm package registry servers were compromised through a decade-old RCE flaw](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hex-pm-package-registry-servers-were-compromised-4bedab1ca2#week)** · _Product Security · Nov 25, 2026 · 2 sources_
 
 ## Claim changes
 
@@ -81,4 +81,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-11-28 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-11-29 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>

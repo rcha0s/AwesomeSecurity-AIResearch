@@ -42833,5 +42833,496 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "the-ciso-s-evolving-role-protecting-and-defendin-c7e8712a4c",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "related_claims": [],
+    "title": "Microsoft tells CISOs to put agent identity and data controls first",
+    "summary": "A Microsoft Security thought piece for Cybersecurity Awareness Month says active agents in Microsoft 365 grew 15-fold year over year (18-fold in large enterprises), often built by employees who aren't security-minded. It asks builders to give each agent its own governed identity and to protect the data it can reach. It asks chief information security officers (CISOs) to start with deep observability of which agents exist and what they do, and to integrate signals across identity, endpoint, application and cloud.",
+    "lessons": [
+      {
+        "point": "Agent sprawl is growing fast, much of it built by non-specialists outside security's view.",
+        "excerpt": "the number of active agents in the Microsoft 365 ecosystem grew 15-fold year over year and 18-fold in large enterprises",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Give each agent its own governed identity rather than a personal or shared credential, so you can attribute its actions and shut it off.",
+        "excerpt": "Where supported and appropriate, assign agents governed identities rather than personal or shared credentials.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Start with an agent inventory covering owner, reach and behavior, plus detection of behavior changes.",
+        "excerpt": "You need to know which agents exist, who owns them, what they can reach, and what they’re doing.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Familiar guidance (inventory agents, give each one its own least-privilege identity, classify the data it can reach), and the 15-fold growth figure is the only new data point.",
+    "tags": [
+      "agent-identity",
+      "agent-governance",
+      "observability",
+      "least-privilege",
+      "ciso",
+      "vendor-opinion"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Build an agent inventory keyed to a per-agent identity",
+      "detail": "List every agent with its owner, its identity (not a personal or shared credential), the data and systems it can reach, and a baseline of normal actions. Flag agents running on human credentials for migration, and alert when an agent's behavior departs from its baseline."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 35,
+      "newness": 4,
+      "credibility": 71.6,
+      "composite": 25.84,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld all three lessons; restates non-human-identity guidance (novelty 18 vs 12, lower kept).",
+    "prior_art": "Microsoft's own 'agents are your newest insiders' post (2026-10-19, already pooled) and existing pool guidance on per-agent identities and scoped credentials (e.g. 'Give each CI agent its own identity and scope its GitHub PAT').",
+    "threat": "Well-intentioned agents built by non-security staff that act on whatever access they are given.",
+    "conditions": "Enterprises where employees build and deploy agents with access to company data and applications.",
+    "mitigations": "Governed per-agent identities with least privilege, data classification and protection before connecting agents, an agent inventory with behavior-change detection, and correlated signals across identity, endpoint, application and cloud.",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/28/the-cisos-evolving-role-protecting-and-defending-in-the-agentic-era/",
+    "article_url": "https://www.microsoft.com/en-us/security/blog/2026/10/28/the-cisos-evolving-role-protecting-and-defending-in-the-agentic-era/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/the-ciso-s-evolving-role-protecting-and-defendin-c7e8712a4c.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+    "source_rank": 71.6,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "Microsoft Security Blog",
+    "id": "microsoft-tells-cisos-to-put-agent-identity-and-ade0090310",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "collieai-llm-firewall-2a60d488fa",
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "title": "CollieAi's LLM Firewall filters prompts and responses through a hosted proxy",
+    "summary": "CollieAi's llm-firewall (47 stars) is a proxy between an app and its model provider that speaks the OpenAI API format, so you switch to it by changing the base URL. It masks personal data and secrets with pattern rules, flags prompt injection with a small classifier that adds 10-50 ms, and can ask an LLM for a second opinion. The README is mostly a pitch for the hosted service, with a self-hosting option, and gives no detection benchmarks.",
+    "lessons": [
+      {
+        "point": "Prompt injection detection is layered: pattern matching and a fast classifier, plus an optional secondary LLM check for attacks that evade them.",
+        "excerpt": "Optional secondary LLM-based analysis for sophisticated attacks that evade pattern matching.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "A log-only monitor mode lets teams measure false positives before they start blocking traffic.",
+        "excerpt": "Every rule supports `monitor` mode (log detections, pass through) or `enforce` mode (mask PII / block request).",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Base64 and other encodings can hide instructions, so the filter decodes embedded content before inspecting it.",
+        "excerpt": "Detect hidden base64-encoded payloads and file data in messages.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Enforcing at the network level gives one central policy for all apps, but in hosted mode every prompt goes through a third party.",
+        "excerpt": "CollieAi works at the network level: change your `base_url` and every app, language, and framework is protected by centrally managed policies",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is a routine filtering proxy with no published detection rates, so treat it as one containment layer, not as a fix for prompt injection.",
+    "tags": [
+      "llm-firewall",
+      "guardrails",
+      "prompt-injection",
+      "pii-masking",
+      "proxy",
+      "open-source"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Test a guardrail proxy in monitor mode before you enforce it",
+      "detail": "If you try CollieAi, self-host it with Docker Compose so prompts stay off a third-party service. Run it in monitor mode on real traffic and measure false positives. Test it against your own injection set, including paraphrased and base64-encoded payloads, before you switch to enforce. Keep least-privilege tool controls in place downstream."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 45,
+      "newness": 4,
+      "credibility": 48.3,
+      "composite": 25.34,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "Humanbound firewall that screens every agent input; self-hosted LLM proxy entries; existing guardrail benchmark entries in ai-security.json. Proxy-based PII and injection filtering is well-trodden.",
+    "related_claims": [
+      "prompt-injection-is-containment-not-prevention",
+      "input-guardrail-weaker-than-target-is-bypassable"
+    ],
+    "threat": "Prompt injection, jailbreaks, and leaks of personal data or secrets to third-party model providers through LLM API traffic.",
+    "conditions": "Apps or agents that call LLMs through an API compatible with OpenAI or Anthropic and can be routed through the proxy. A lightweight classifier may miss novel or paraphrased attacks.",
+    "mitigations": "Filter input and output separately, mask personal data and secrets, decode encoded payloads, roll out in monitor mode first, and self-host to avoid sending prompts to a third party.",
+    "corroborating_sources": [],
+    "source_url": "https://github.com/CollieAi/llm-firewall",
+    "article_url": "https://github.com/CollieAi/llm-firewall",
+    "tweet_url": null,
+    "author": "CollieAi",
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/collieai-llm-firewall-2a60d488fa.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 48.3,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "CollieAi/llm-firewall",
+    "retrieved_at": "2026-10-28T16:52:05+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "cisa-kev-broadcom-vmware-esx-insufficient-loggin-f5fd008116",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "CISA says a low-severity VMware ESX logging gap is being exploited",
+    "summary": "CISA added CVE-2026-41709 to its KEV (Known Exploited Vulnerabilities) catalog on October 28, 2026, with a deadline of November 11. The flaw lets a malicious ESX administrator perform certain operations that are never logged. VMware scores it only 2.7 (low) because it needs high privileges, yet it is exploited in the wild. A gap like this can hide an intruder's actions from forensic review.",
+    "lessons": [
+      {
+        "point": "The weakness is a missing audit trail, not code execution, so an attacker who already has admin access can act unseen.",
+        "excerpt": "A malicious administrator could exploit this issue to perform certain operations without them being logged.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "A low CVSS score that requires high privileges did not keep this bug out of real attacks.",
+        "excerpt": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Fixed builds are listed per release line, including ESX 8.0 and 9.0.",
+        "excerpt": "Affected 9.0.x.x &lt; ESXi-9.0.2.0100-25595025 Affected 8.0 &lt; ESXi80U3j-25429389",
+        "confidence": 0.85,
+        "grounded": false
+      }
+    ],
+    "takeaway": "Do not deprioritize low-CVSS ESX logging bugs: attackers who already hold admin access use them to hide what they do.",
+    "tags": [
+      "vmware",
+      "esxi",
+      "broadcom",
+      "insufficient-logging",
+      "anti-forensics",
+      "cisa-kev",
+      "exploited-in-the-wild",
+      "cve-2026-41709"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Patch ESX and stop relying on host logs alone for admin activity",
+      "detail": "Upgrade ESX to ESXi80U3j-25429389, ESXi-9.0.2.0100-25595025 or ESXi-9.1.0.0-25370933 or later. Also patch the bundled VCF, vSphere Foundation and Telco Cloud Platform builds per Broadcom advisory 38017. Until then, treat ESX host logs as incomplete for admin sessions. Watch for admin activity from other places as well, such as vCenter events and network or management-plane telemetry."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 45,
+      "newness": 4,
+      "credibility": 70.0,
+      "composite": 32.5,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: score, dates, fixed builds and advisory confirmed; exploitation rests on the KEV listing alone, with no attack details in the source.",
+    "prior_art": "Similar to 'Partisan Zmiy hid the Vasilek backdoor in VMware Tools for two years' (hiding on VMware infrastructure) and the routine CISA KEV entries in product-security. An exploited logging-evasion bug with a low CVSS score is a modest variation.",
+    "related_claims": [],
+    "threat": "An attacker with ESX admin access uses the logging gap to carry out certain operations without leaving audit records, which weakens detection and forensics.",
+    "conditions": "VMware ESX 8.0 before ESXi80U3j, 9.0.x before 9.0.2.0100, or 9.1.x before the fixed build, including Cloud Foundation, vSphere Foundation and Telco Cloud Platform deployments. The attacker must already have admin privileges.",
+    "mitigations": "Apply Broadcom's fixed ESX builds by CISA's November 11, 2026 deadline. Limit and monitor who holds ESX admin access. Record admin activity from sources other than the ESX host's own logs.",
+    "corroborating_sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/10/china-linked-hackers-exploited-vmware.html",
+        "published": "2026-10"
+      }
+    ],
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41709",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41709",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/cisa-kev-broadcom-vmware-esx-insufficient-loggin-f5fd008116.txt",
+    "discovered_via": "rss",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 65.0,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 0.67
+  },
+  {
+    "candidate_id": "this-shit-is-hard-nobody-has-ever-been-pwned-by-2991b7a807",
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "related_claims": [],
+    "title": "Chainguard rebuilds every buildable Linux distribution font from source",
+    "summary": "Chainguard's audit of prebuilt artifacts in Chainguard OS found that fonts were the largest remaining class of unverified upstream binaries, which most Linux distributions also ship prebuilt. In about three weeks it rebuilt 2,347 font files from source, verified them by comparing glyph tables and rendered pixels rather than bytes, and added a linter that fails any recipe copying a compiled font without a documented exception. The vendor says the direct exploit risk is real but low-probability: no distribution's shipped fonts are known to have been poisoned. The main gains are provenance and fixability, and the rebuilds surfaced stale binaries and broken toolchain output.",
+    "lessons": [
+      {
+        "point": "Font files contain executable bytecode that renderers run, so a font is code parsed by memory-unsafe C and C++ libraries, not passive data.",
+        "excerpt": "Hinting (fpgm, prep, and per-glyph instructions) is bytecode for a stack machine that the rasterizer runs for every glyph at every size.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Font builds are not byte-reproducible across toolchain versions, so verifying a rebuild means comparing tables, metrics and rendered output.",
+        "excerpt": "Font binaries are never byte-identical across toolchain versions, so we compared meaning instead of bytes",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "A linter that fails builds which copy compiled upstream binaries, unless they carry a documented reason, enforces the from-source policy. It found more prebuilt packages than the manual audit did.",
+        "excerpt": "The audit counted 19 prebuilt font packages. The linter found 26",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Rebuilding exposed packages that shipped older binaries than their declared versions, which shows that unbuilt artifacts' metadata cannot be trusted.",
+        "excerpt": "the version on a binary you did not build is a claim, not a fact",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Container images and distributions ship prebuilt fonts that rendering libraries execute, so treat them as unverified binaries in the supply chain. The concrete payoff of building them from source is provenance, not a known attack.",
+    "tags": [
+      "supply-chain",
+      "fonts",
+      "build-from-source",
+      "reproducible-builds",
+      "provenance",
+      "linux-distribution",
+      "freetype",
+      "vendor-post"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Lint build recipes for copied prebuilt binaries",
+      "detail": "Add a build-recipe lint that fails any step copying a compiled artifact (fonts first: .ttf, .otf) from an upstream download or a cloned repo without a compiler step, unless it carries an allowlisted reason (no sources, license, missing toolchain, broken sources, untagged upstream, conversion in progress) and a tracking issue. Also scan cloned repositories for committed binaries, which Chainguard's manual audit missed."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 50,
+      "newness": 4,
+      "credibility": 49.3,
+      "composite": 32.39,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld all four lessons; fonts-as-code and build-from-source are known (novelty 30 vs 50, lower kept).",
+    "prior_art": "The build-from-source and reproducible-builds movements and distribution font policies (Fedora's guidance that fonts should be built from source) are long-standing, and Project Zero's 2015 font research established fonts as an attack surface. The pool has no entry on fonts as a supply-chain artifact. The nearest is the product-security lesson on treating released binaries as reproducible source.",
+    "threat": "A tampered upstream font release in a container image could deliver an exploit for a renderer bug, change rendered content without changing the text, or hide a payload in unknown tables. The source finds no case of a distribution's shipped fonts being poisoned.",
+    "conditions": "Images or distributions that ship prebuilt upstream TrueType or OpenType files and render text with FreeType, HarfBuzz, headless Chrome, LibreOffice, ImageMagick, Java or PDF generators. Exploitation also needs an unpatched renderer bug.",
+    "mitigations": "Build fonts from source pinned to upstream tags, verify rebuilds against the upstream release by comparing glyph tables and rendered pixels, enforce the policy with a build linter that requires a documented exception, run upgrade tests on package splits, and patch font renderers promptly.",
+    "source_url": "https://www.chainguard.dev/unchained/this-shit-is-hard-nobody-has-ever-been-pwned-by-helvetica-or-have-they",
+    "article_url": "https://www.chainguard.dev/unchained/this-shit-is-hard-nobody-has-ever-been-pwned-by-helvetica-or-have-they",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/this-shit-is-hard-nobody-has-ever-been-pwned-by-2991b7a807.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-chainguard-dev-unchained-rss-xml",
+    "source_rank": 49.3,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "Chainguard Unchained",
+    "id": "chainguard-rebuilds-every-buildable-linux-distri-6a6b0a887d",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 84,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 50 > 45 (Add a build-recipe lint that fails any step copying a compiled artifact (fonts first: .ttf, .otf) from an upstream downl)",
+        "mild: takeaway_sentences 2 > 1"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "ai-for-science-expands-to-foundations-and-resear-ea6046e123",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "related_claims": [],
+    "title": "Anthropic expands AI for Science credits to 20 foundations and institutions",
+    "summary": "Anthropic is giving free Claude credits through 20 science funders, research institutions and projects, including the Sloan and Simons foundations, the US National Science Foundation, the Space Telescope Science Institute and the Broad Institute's gnomAD. The post also mentions the Model Hardware Standard, a specification for agents to operate lab instruments that is in research preview, and the Allen Institute's agent teams for data analysis. It is a program announcement with no technical detail or results.",
+    "lessons": [
+      {
+        "point": "The expansion is mainly a free Claude credits program, given through partner organizations and to six named research projects, rather than new tooling.",
+        "excerpt": "which gives free Claude credits to researchers working on high-impact scientific projects",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Anthropic and a research partner built the Model Hardware Standard, a shared specification for AI agents to operate lab instruments, currently in research preview; the post gives no technical detail.",
+        "excerpt": "a shared specification that lets AI agents safely operate lab instruments",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The Allen Institute is said to use teams of AI agents to cut data analysis from months to hours, a claim the post does not support with any measurement.",
+        "excerpt": "The institute is building teams of AI agents to analyze that data, turning months of manual analysis into hours.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A funding and partnership announcement with nothing to change in a harness, apart from noting the Model Hardware Standard for agents that drive physical instruments.",
+    "tags": [
+      "anthropic",
+      "ai-for-science",
+      "program-announcement",
+      "lab-automation"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Watch the Model Hardware Standard if agents control lab equipment",
+      "detail": "Nothing to adopt from this post itself. If you build agents that drive physical instruments, follow the Model Hardware Standard research preview for its permission and safety model once details are published."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 10,
+      "newness": 4,
+      "credibility": 67.5,
+      "composite": 18.62,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld lessons; some credits also go directly to six named projects, not only through partners.",
+    "prior_art": "Earlier pool entries on Anthropic science and partnership announcements (Claude-driven drug development partnerships, the partnerships index) and the original May 2025 AI for Science program launch; this is an expansion of the same program.",
+    "article_url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/ai-for-science-expands-to-foundations-and-resear-ea6046e123.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-news",
+    "source_rank": 67.5,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic News",
+    "source_url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+    "id": "anthropic-expands-ai-for-science-credits-to-20-f-1d085f3ad9",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "how-to-give-claude-unlimited-usage-105fdb2030",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "related_claims": [],
+    "title": "Theo video on running Claude for weeks, transcript not captured",
+    "summary": "A Theo (t3.gg) YouTube video claims to show how to run Claude for weeks, but the captured page holds only the video description, a sponsor link and viewer comments. No technique, setup or result from the video itself is in the source text, so nothing here can be taught as a finding.",
+    "lessons": [
+      {
+        "point": "The video promises a way to run Claude for weeks, but the description gives no method and mostly promotes a sponsor.",
+        "excerpt": "how to run Claude for WEEKS Thank you to Browserbase for Sponsoring",
+        "confidence": 0.3,
+        "grounded": true
+      },
+      {
+        "point": "The fetch hit an authorization error, so the captured text is page chrome and comments rather than the transcript.",
+        "excerpt": "Warning: Target URL returned error 401: Unauthorized",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Nothing usable was captured. Watch the video or fetch its transcript before treating it as a source on long-running agents.",
+    "tags": [
+      "claude",
+      "long-running-agent",
+      "video",
+      "low-signal",
+      "no-transcript"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Fetch the transcript before analyzing video candidates",
+      "detail": "For YouTube candidates whose raw text is only the description and comments, fetch the transcript first, or score the entry as low-signal and hold it rather than inferring the video's content."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 15,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 15.25,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: the description is truncated, so 'gives no method' cannot be confirmed from the captured text.",
+    "prior_art": "The pool already covers long-running agent harnesses and session persistence (for example the claim persist-feature-list-and-progress-across-sessions). With no transcript, there is no claim from this video to compare.",
+    "source_url": "https://www.youtube.com/watch?v=NBCM_ZoWZo8",
+    "article_url": "https://www.youtube.com/watch?v=NBCM_ZoWZo8",
+    "tweet_url": null,
+    "author": "Theo - t3․gg",
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/how-to-give-claude-unlimited-usage-105fdb2030.txt",
+    "discovered_via": "youtube",
+    "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
+    "source_rank": 55.0,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Theo - t3.gg",
+    "id": "theo-video-on-running-claude-for-weeks-transcrip-78f5dfee1f",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: takeaway_sentences 2 > 1"
+      ]
+    },
+    "grounding_score": 1.0
   }
 ]

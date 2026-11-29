@@ -110,10 +110,10 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - 112 points, 113 comments on Hacker News
   - _112 points, 113 comments on Hacker News_
   - id `gap-6014a04f08fa`
-- [Google says AI agents must use MCP to access Gmail, drawing backlash from companies and developers](https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVXltRDNlTGxyYVB6YTRIOVl6eHF1Qzl1Vl9MeVpEaERUX1VBMk9NLWdXQ3NQd21zajFmbHU1Q3VGR1ZTanJuWGRMTThROUMtdFRPVlI2VV9xcm5xbXBFSGJTano0MllfbEREVE9XUExMa2Z4S1I5RF9Fai1QS1cxWjZBQXV3Yi1aR3RxTGtDM2FPNDZpMDlvUV9xTWU2dGpXUFJIYnZTckR2Vlp0cEYwaFN2NEttb0Q5ZW9fNTdoTjJtdUVTajB3S3BNc0pvaTFOdFVCRQ?oc=5) (News: 디지털투데이, 2026-11-29)
-  - reported by 디지털투데이 (found through Google News)
-  - _reported by 디지털투데이 (found through Google News)_
-  - id `gap-0812c3030fa5`
+- [Agent security: prompt injection and permissions](https://news.google.com/rss/articles/CBMif0FVX3lxTFBrQVVDbWxPeExfY1BHLVAyN05RdFA0Nm9zcDk4ejVfdlo3Q0lXQ25Zb2Y4UDdYTzB6bDRROUhKcEhuNmlKeGFDRTExOFNENWdidzFSRE5ra1NzRmhseEZoM2dSODF0eU1jT0xPV190bHlfSkxJWmxtUDBDRzlfazQ?oc=5) (News: news, 2026-11-29)
+  - reported by news (found through Google News)
+  - _reported by news (found through Google News)_
+  - id `gap-c32e6768edae`
 - [Google Cloud CISO talks agentic AI security and the future of the SOC In this interview with Help Net Security, Chris B…](https://www.helpnetsecurity.com/2026/11/24/chris-betz-google-agentic-ai-security/) (Roundup: Help Net Security: Week in review, 2026-11-29)
   - Google Cloud CISO talks agentic AI security and the future of the SOC In this interview with Help Net Security, Chris Betz, CISO of Google Cloud, answers five questions about security as AI agents spread. …
   - _picked out of Help Net Security: Week in review (2026-11-29)_
@@ -130,10 +130,10 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - 59 points, 24 comments on Hacker News
   - _59 points, 24 comments on Hacker News_
   - id `gap-b240ca0b4059`
-- [US banks bolster AI agent security with new controls](https://news.google.com/rss/articles/CBMiowFBVV95cUxQYk8tZ0Uza0JnUlFqSTMtcXpmT1J4dW1oc2xmMzNpQzVnSV9FbXZ2QjVVTEFLNUdCVXJ6QWdQVVNDRGk5MkV4aW00T1FENmh1ZFlVcENBQ0lIdUYyWWowNjgyOGxPOFJiMTdUWGRGR0xKSXVGdnFKalRsUlB6QnNtazBta3N5T1VDVGU0cERSZEwyMnEtX1RTWGR5YmZ0WkpPQ2NF?oc=5) (News: TechGig, 2026-11-28)
-  - reported by TechGig (found through Google News)
-  - _reported by TechGig (found through Google News)_
-  - id `gap-d71edeffcc4c`
+- [Gemini 4 Neon and Opus 5.5 jailbreak, a viral X prompt and no proof](https://news.google.com/rss/articles/CBMinwFBVV95cUxPUFFnU1l0bVZfbTBDN3dFR2pGc05abGlxZ2N2Z2N1bVF6enQ2RF9RX0pDc2NsbnlZd19qZkh2NXBIV2tFcmpiVFEwTk9mWktNd3l3NXFPbkRSWlcyb0prWHR1aEhxeTZIek50a24tSXNsRGlfS3l4Q294QS1ncU44cTQ2eUtheVBVM2EwdEJsbXBwa29YOGZTLW1tTjc2TGM?oc=5) (News: Pasquale Pillitteri, 2026-11-29)
+  - reported by Pasquale Pillitteri (found through Google News)
+  - _reported by Pasquale Pillitteri (found through Google News)_
+  - id `gap-8e8b96f1ade6`
 - [Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls…](https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/) (Roundup: Help Net Security: Week in review, 2026-11-29)
   - Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls across Google Workspace and Google Cloud to address the risks associated with autonomous AI agents…
   - _picked out of Help Net Security: Week in review (2026-11-29)_
@@ -146,15 +146,15 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - Backdoor attacks pose a severe threat to modern NLP models by embedding hidden triggers that induce malicious behavior at inference time. Recent unlearning methods such as gradient ascent GA attempt to remove…
   - _accepted at a venue (per the authors)_
   - id `gap-3154e1379d9a`
-- [Hermes Agent Security: 7-Layer Defense Setup Guide](https://news.google.com/rss/articles/CBMibkFVX3lxTE5uQkJGdERxWHRkQUNPQnNnbFR0TEFwdlZUR09PUk9ldmRZWkFIU01NbkNrMnpmb1pBdDgyUEF1dFc4WjgtMW1RcVVZYUdXa2ZkLTd0NEZ2RzVTQ0w1X2ktYlVJMkdHVENFNkh6aEpB?oc=5) (News: Hostinger, 2026-11-28)
-  - reported by Hostinger (found through Google News)
-  - _reported by Hostinger (found through Google News)_
-  - id `gap-8cd97ecf9944`
+- [Claude can directly insert backdoors in VLMs using weight-space programming](https://arxiv.org/abs/2611.27425) (Hacker News, 2026-11-29)
+  - 44 points, 1 comments on Hacker News
+  - _44 points, 1 comments on Hacker News_
+  - id `gap-abb9f28457f6`
+- [How Tool Calling Works in AI Agents: Schemas, Calls, MCP](https://news.google.com/rss/articles/CBMic0FVX3lxTE13UkRiU0N5ekVoLVlTekU3QXZGX3pPSncwM1k1UWdWa0dZWlJ0NUdTOE1hTmdKODBNWXZ2VzdZRGlFMVkwNkNBdTdGc05KNUszc2RCTFZFMlFpdmpqOE04QjlVSkxSaEs3X0VaMjcyUDItQkE?oc=5) (News: news, 2026-11-29)
+  - reported by news (found through Google News)
+  - _reported by news (found through Google News)_
+  - id `gap-861df69d686c`
 - [OpenRouter has since emailed customers that some prompts sent to MiniMax, a China-based model provider, may have been r…](https://www.techrepublic.com/article/news-openrouter-ai-prompt-leaks-zero-data-retention/) (Roundup: Hackaday: This Week in Security, 2026-11-27)
   - OpenRouter has since emailed customers that some prompts sent to MiniMax, a China-based model provider, may have been read, whether they went to MiniMax directly or through three other resellers, according to an update…
   - _picked out of Hackaday: This Week in Security (2026-11-27)_
   - id `gap-0046531a682f`
-- [Product showcase: Norton helps Claude users uncover the telltale signs of fraud The Norton connector for Claude brings…](https://www.helpnetsecurity.com/2026/11/27/product-showcase-norton-claude-scam-detection/) (Roundup: Help Net Security: Week in review, 2026-11-29)
-  - Product showcase: Norton helps Claude users uncover the telltale signs of fraud The Norton connector for Claude brings the company’s Genie AI-powered scam detection capabilities into the chatbot. …
-  - _picked out of Help Net Security: Week in review (2026-11-29)_
-  - id `gap-e1ccd20a1f2e`
