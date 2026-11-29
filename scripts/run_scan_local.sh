@@ -167,6 +167,30 @@ weekly_digest() {
   return 0
 }
 
+# Once a week (config.yaml learning.weekly.weekday) write docs/learn-weekly.md and the
+# state data/learning_weekly.json before post, so the scan PR carries them (ISA F13). No
+# model call; the only network use is its gap sweep (arXiv and Hacker News, hard-capped at
+# 120 s of new requests), and its one-line message joins the digest's. Never for a backfill
+# chunk (its PR would collide with the day's scan on the same two files).
+# Soft: a failure here never fails the scan.
+weekly_learn() {
+  [[ -z "$BACKFILL" ]] || return 0
+  local due_rc=0
+  "$PYTHON" scripts/weekly_learn.py --due >/dev/null 2>>"$LOG" || due_rc=$?
+  [[ "$due_rc" == 0 ]] || {
+    # 1 = not the weekday. Anything else is a crash: say so instead of staying silent.
+    [[ "$due_rc" == 1 ]] || echo "[local] weekly learn --due crashed (rc $due_rc; ignored)" | tee -a "$LOG"
+    return 0
+  }
+  local msg
+  msg="$("$PYTHON" scripts/weekly_learn.py 2>>"$LOG" | tail -n 1)" || {
+    echo "[local] weekly learn list failed (ignored)" | tee -a "$LOG"
+    return 0
+  }
+  DIGEST_MSG="${DIGEST_MSG:+$DIGEST_MSG }$msg"
+  return 0
+}
+
 # launchd passes no environment, so when DIGEST_NOTIFY_URL is unset take it from
 # ~/.config/awesomesec/env: the first `DIGEST_NOTIFY_URL=value` line (optional matching
 # quotes), an http(s) URL only. The file is read as text, never sourced or evaluated,
@@ -278,6 +302,7 @@ attempt() {
   record_actual "$cost" "$stories" "$outcome" || actual_ok=0
 
   weekly_digest
+  weekly_learn
 
   # post fails a session that merged nothing and applied no story verdict
   # (analysis-empty, exit 4): it raises the alert and opens no PR.

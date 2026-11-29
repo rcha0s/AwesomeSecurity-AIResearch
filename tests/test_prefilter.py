@@ -110,6 +110,21 @@ def test_excluded_hit_returns_matching_term(tiny_table):
     assert prefilter.excluded_hit(text, tiny_table) == "clinical automl"
 
 
+def test_excluded_term_matches_whole_words_not_substrings():
+    # `tutor` is a real excluded term; "tutorial" must not trip it.
+    table = prefilter.KeywordTable(keywords={}, excluded=("tutor", "tutoring"))
+    assert prefilter.excluded_hit("a tutorial on mcp server hardening", table) is None
+    assert prefilter.excluded_hit("an ai tutor for algebra", table) == "tutor"
+    assert prefilter.excluded_hit("ai tutors in classrooms", table) == "tutor"  # plural
+    assert prefilter.excluded_hit("tutor-led sessions", table) == "tutor"  # punctuation edge
+
+
+def test_real_taxonomy_lets_tutorials_through_and_drops_tutoring():
+    table = prefilter.load_keywords()
+    assert prefilter.excluded_hit("prompt injection tutorial for beginners", table) is None
+    assert prefilter.excluded_hit("intelligent tutoring system evaluation", table) is not None
+
+
 def test_excluded_hit_returns_none_for_clean(tiny_table):
     assert prefilter.excluded_hit("agent harness paper", tiny_table) is None
 
