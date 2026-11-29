@@ -22,3 +22,6 @@ ignore = ["E501"]
 pythonpath = ["scripts"]
 addopts = "-q"
 testpaths = ["tests"]
+markers = [
+  "slow: drives run_scan.sh in a throwaway git repo (50-125 s each); skip with -m 'not slow'",
+]
