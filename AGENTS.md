@@ -498,7 +498,11 @@ One entrypoint, two runners (the Mac's is the one in use; the cloud routine is p
 (`.claude/skills/daily-scan/SKILL.md`), which wraps `scripts/run_scan.sh`:
 `pre` (budget guard, then every ingestor, then the batch cut) → LLM analysis →
 `post` (story cap, render, spend record, PR on `claude/scan-<date>-<runner>`). A
-failed run opens or comments on the `scan-failure` issue (`scripts/scan_alert.sh`).
+failed run opens or comments on the `scan-failure` issue (`scripts/scan_alert.sh`), and
+the next scan that opens its PR comments on it and closes it (`scripts/scan_recovered.sh`),
+so "open" means "failing now". The guard also skips a day whose scan PR is already open
+or merged for the runner: the `done` ledger row is written after the PR opens, and when
+that write failed the next tick ran a paid catch-up that force-pushed over the open PR.
 
 - **Batch:** the session's budget is sized for `limits.max_stories_per_run` stories,
   so `scripts/select_batch.py` leaves only `max_stories_per_run + batch_margin`
@@ -1009,3 +1013,10 @@ change, or a change would delete/relicense existing curated findings.
 - Keep functions <40 lines, named constants in `config.yaml`, PEP 8 + type hints.
 - X ingestion is the one local-only lane (#57): `scripts/ingest_x_list.py`, below.
   It never runs in CI or the cloud, and nothing else in the repo reads X.
+- `common.normalize_url` is the de-duplication key and strips the query and fragment,
+  except `v=` on `youtube.com/watch` and `id=` on `news.ycombinator.com/item`, where the
+  query is the page (`IDENTITY_QUERY`). Add a host there only when its query names the page.
+- Taxonomy `excluded_terms` match as whole words, a plural `s`/`es` allowed
+  (`taxonomy.excluded_term_hit`, the one matcher: prefilter and the recall eval, so the
+  curator, Reddit and X lanes too). `tutor` no longer drops "tutorial"; add `tutoring` and
+  other forms as their own terms.

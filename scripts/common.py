@@ -22,7 +22,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 # Windows consoles default to cp1252, which can't encode much of the research
 # text we print (curly quotes, non-breaking hyphens, emoji). Force UTF-8 so the
@@ -300,11 +300,37 @@ def save_pool(topic: str, pool: dict) -> None:
 
 
 # --- Text / URL helpers (reused by both aggregators) -----------------------
+# Pages whose query string IS the page's identity: (host, path) -> the one query key
+# that names the page. Stripping it made every watch URL "youtube.com/watch" and every
+# Ask/Show HN thread "news.ycombinator.com/item", so after one entry each, the lane
+# found every later candidate "already seen". Tracking params (utm_*, si, t) stay
+# stripped; only these keys are kept, and only on these pages.
+IDENTITY_QUERY: dict[tuple[str, str], str] = {
+    ("youtube.com", "/watch"): "v",
+    ("news.ycombinator.com", "/item"): "id",
+}
+
+
+def _identity_query(url: str) -> str:
+    """`key=value` for an identity-in-the-query page, else ''. The value keeps its
+    case: a YouTube id is case-sensitive."""
+    try:
+        parts = urlparse(url)
+    except ValueError:
+        return ""
+    host = (parts.hostname or "").lower()
+    for prefix in ("www.", "m."):
+        host = host.removeprefix(prefix)
+    key = IDENTITY_QUERY.get((host, parts.path.rstrip("/").lower()))
+    values = parse_qs(parts.query).get(key or "", [])
+    return f"{key}={values[0]}" if values and values[0] else ""
+
+
 def normalize_url(url: str) -> str:
-    url = (url or "").strip().lower()
-    url = re.sub(r"#.*$", "", url)
-    url = re.sub(r"\?.*$", "", url)
-    return url.rstrip("/")
+    url = (url or "").strip()
+    keep = _identity_query(url)
+    base = re.sub(r"\?.*$", "", re.sub(r"#.*$", "", url.lower())).rstrip("/")
+    return f"{base}?{keep}" if keep else base
 
 
 REDDIT_HOSTS = (

@@ -29,7 +29,9 @@ STUBBED = (
 FAKE_GH = """#!/bin/sh
 echo "$*" >> "$GH_LOG"
 case "$*" in
-  *"issues?state=open"*|*"pulls?state=open"*) echo 0 ;;
+  *"issues?state=open"*) echo "${GH_OPEN_ISSUE:-0}" ;;
+  *"pulls?state=all"*) echo "${GH_SCAN_PRS:-0}" ;;
+  *"pulls?state=open"*) echo 0 ;;
   *"/labels"*) echo '{"errors":[{"code":"already_exists"}]}'; exit 1 ;;
   *"-X POST"*) echo https://github.com/o/r/pull/1 ;;
 esac
@@ -209,6 +211,44 @@ def test_a_day_that_never_finished_gets_one_catch_up_inside_its_pool(scan_repo):
     assert [r["cost_usd"] for r in ledger_rows(origin)] == [2.0, 1.5]  # clipped to the pool
     res = run_scan(work, env, "check", runner="local")
     assert res.returncode == 3 and "already caught up" in res.stdout
+
+
+def test_a_scan_pr_already_open_for_today_blocks_the_catch_up(scan_repo):
+    """The `done` row is appended after the PR opens. When that append fails, the
+    next tick used to run a paid catch-up that force-pushed over the open PR."""
+    work, origin, env = scan_repo
+    open_budget(work, monthly_cap_usd="10.0", uncalibrated_run_usd="2.0", catchup_monthly_usd="5.0")
+    assert run_scan(work, env, "pre", runner="local", SCAN_RUN_ID="L1").returncode == 0
+    res = run_scan(work, env, "check", runner="local", GH_SCAN_PRS="1")
+    assert res.returncode == 3 and "scan PR already exists" in res.stdout, res.stdout
+    res = run_scan(work, env, "pre", runner="local", SCAN_RUN_ID="L2", GH_SCAN_PRS="1")
+    assert res.returncode == 0 and (work / "data/_scan_skip").exists()
+    assert [r["run_id"] for r in ledger_rows(origin)] == ["L1"]  # nothing reserved
+    # No PR (or none merged or open): the ledger's catch-up rule applies as before.
+    assert run_scan(work, env, "check", runner="local").returncode == 0
+
+
+@pytest.mark.parametrize("changed", [True, False])  # a PR opened / a finished no-change scan
+def test_post_closes_the_open_scan_failure_issue(scan_repo, changed):
+    """Nothing closed it: #116 collected 27 comments on a title frozen at the first failure."""
+    work, _, env = scan_repo
+    reserved_run(work, env)
+    analyzed(work)
+    if changed:
+        (work / "README.md").write_text("v2\n")
+    res = run_scan(work, env, "post", GH_OPEN_ISSUE="7")
+    assert res.returncode == 0, res.stderr + (work / "data/_scan.log").read_text()
+    calls = gh_calls(env)
+    assert "issues/7/comments" in calls and "Recovered: runner `cloud`" in calls
+    assert "-X PATCH repos/" in calls and "issues/7" in calls and "state=closed" in calls
+
+
+def test_post_with_no_open_scan_failure_issue_closes_nothing(scan_repo):
+    work, _, env = scan_repo
+    reserved_run(work, env)
+    analyzed(work)
+    assert run_scan(work, env, "post").returncode == 0
+    assert "-X PATCH" not in gh_calls(env)
 
 
 def test_check_fails_closed_when_the_ledger_is_unreachable(scan_repo, tmp_path):
@@ -435,7 +475,7 @@ def test_post_without_analysis_fails_and_opens_no_pr(scan_repo):
     assert res.returncode == 4
     calls = gh_calls(env)
     assert "Daily scan failing (cloud, analysis-empty)" in calls
-    assert "/pulls" not in calls
+    assert "pulls -f title=" not in calls
     assert "claude/scan-" not in git(origin, "branch", "-a")
     assert [r["kind"] for r in ledger_rows(origin)] == ["reserve"]  # the day isn't done
     assert "SCAN_FAILED" in (work / "data/_scan.log").read_text()
