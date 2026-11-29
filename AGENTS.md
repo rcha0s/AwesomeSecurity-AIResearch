@@ -265,8 +265,8 @@ only network use is the gap sweep below.
   which Rohan approved on 2026-11-29 (next bullet).
 - **The weekly research pass** (`learning.weekly.research`; `scripts/run_weekly_research.sh`,
   `.claude/skills/weekly-research/SKILL.md`, `scripts/learn_research.py`). On the list's day,
-  before the list is built, one contained Sonnet session searches the web for the week's
-  AI-security and AI-research items, opens each page, and stages items in
+  before the list is built, contained Sonnet sessions search the web for the week's
+  AI-security and AI-research items, open each page, and stage items in
   `data/_scan_research_out.json` with a verbatim `quote` from the page. **The session's output
   is a claim, never a fact.** Code re-fetches every page itself and keeps an item only if:
   its URL is https on a public host (no localhost, private or metadata address, re-checked at
@@ -311,6 +311,19 @@ only network use is the gap sweep below.
   summary, lesson or experiment are right (the model's words), or that the host is
   trustworthy (no credibility floor), and a page that declares no date keeps the model's, shown
   as "the page declares none". The heading says exactly that.
+- **Three focused passes, not one** (Rohan, 2026-11-29, "3 focused passes"). A recall check
+  of the first list against the 8 in-window items hand-checked as missing from the pipeline
+  (OX Plug and Pray, VulnCheck credential harvesting, PolinRider, Swiss NCSC, WebSec
+  benchmark, Google semantic governance, Formalize or Lose It, THN malicious coding agents)
+  found 1 of 8 (about 12%; a small, hand-picked benchmark): one session sees only 14 to 30
+  pages. So `learning.weekly.research.passes` (defaults in `weekly_learn.DEFAULTS`:
+  incidents, research, standards, at most 4, each `{name, focus}`) runs one session per pass,
+  each with its own brief in the prompt and its own caps (`max_usd` $1.50, 40 turns, 900 s).
+  Cost about $0.40 a pass, so about $1.50 a week (measured $1.48 for the first run), at most $4.50. The first pass starts the
+  cycle's record and each later one is merged with `--accumulate` (same code checks; an item
+  already kept by an earlier pass is a duplicate). The done marker is written only when every
+  pass ran cleanly and merged. Recall is still a sample: re-measure against any hand-checked
+  list before trusting a number.
 - Not built: a model pass over the pipeline's own Try items to write a longer experiment.
 
 ## Findings vs claims (two different questions)

@@ -324,15 +324,18 @@ def test_the_runner_records_the_sessions_cost_and_checks_what_it_staged(tmp_path
     assert res.returncode == 0, res.stdout + res.stderr
     state = json.loads((tmp_path / "data/learning_research.json").read_text())
     week = next(iter(state["weeks"].values()))
-    assert week["cost_usd"] == 0.42 and week["proposed"] == 1 and week["kept"] == 0
-    assert week["dropped"] == {"page not readable (status 0)": 1}
+    # three passes accumulated into one record: each costs 0.42 and proposes the same dead URL
+    assert week["cost_usd"] == 1.26 and week["proposed"] == 3 and week["kept"] == 0
+    assert week["dropped"] == {"page not readable (status 0)": 3}
     args = (tmp_path / "log.args").read_text()
     # the lockdown reached the session: web read tools, one writable file, no shell
     assert "--tools Read,Write,WebSearch,WebFetch" in args
     # the write is allowed in the Edit(...) form (a Write(...) allow alone was denied in dontAsk
     # mode on the first real runs), and Edit is neither a tool nor denied wholesale
     assert "Edit(data/_scan_research_out.json)" in args and "--permission-mode dontAsk" in args
-    assert '"Edit(**)"' not in args and "Edit" not in args.split("--disallowedTools")[1]
+    first = args.split("args: ")[1]  # the first pass's whole argument list (one record per pass)
+    disallowed = first.split("--disallowedTools")[1].split("--max-budget-usd")[0]
+    assert '"Edit(**)"' not in first and "Edit" not in disallowed
     assert (
         "--max-budget-usd" in args
         and "--max-turns" in args
@@ -343,7 +346,7 @@ def test_the_runner_records_the_sessions_cost_and_checks_what_it_staged(tmp_path
 def test_a_failing_session_never_fails_the_runner(tmp_path):
     env = _sandbox(tmp_path, "exit 3\n")
     assert _run(tmp_path, env).returncode == 0
-    assert "session ended with rc 3" in (tmp_path / "log").read_text()
+    assert "ended with rc 3" in (tmp_path / "log").read_text()
 
 
 def test_the_runner_is_silent_when_disabled(tmp_path):
@@ -547,7 +550,7 @@ def test_a_done_cycle_is_not_run_again_and_a_retry_gets_its_saved_items_back(tmp
     assert state.exists()
     state.unlink()  # the retry's reset worktree
     assert _run(tmp_path, env).returncode == 0
-    assert (tmp_path / "ran").read_text().split() == ["ran"]
+    assert (tmp_path / "ran").read_text().split() == ["ran"] * 3  # the three passes, once
     assert (
         "already ran for" in (tmp_path / "log").read_text()
         and "restored its saved items" in (tmp_path / "log").read_text()
@@ -559,7 +562,7 @@ def test_a_pass_that_never_finished_may_retry_twice_per_cycle_and_no_more(tmp_pa
     env = _sandbox(tmp_path, "echo ran >> ran\nexit 3\n")
     for _ in range(4):
         assert _run(tmp_path, env).returncode == 0
-    assert (tmp_path / "ran").read_text().split() == ["ran", "ran"]
+    assert (tmp_path / "ran").read_text().split() == ["ran"] * 6  # two attempts x three passes
     assert "two attempts already made for" in (tmp_path / "log").read_text()
     assert not (
         tmp_path / ".local/share/awesomesec-runner/research-cycle"
@@ -630,3 +633,55 @@ def test_a_first_run_prints_no_shell_errors(tmp_path):
     env = _sandbox(tmp_path, "echo '{\"total_cost_usd\": 0.1}'\n")
     res = _run(tmp_path, env)
     assert res.returncode == 0 and "No such file" not in res.stdout + res.stderr
+
+
+# ===================================================== three focused passes (Rohan, 2026-11-29)
+def test_passes_are_validated_and_default_to_three():
+    cfg = wl.settings({})["research"]
+    assert [p["name"] for p in cfg["passes"]] == ["incidents", "research", "standards"]
+    messy = [
+        {"name": "Bad Name", "focus": "x"},
+        {"name": "ok-1", "focus": "  two\n lines\t here "},
+        {"name": "empty", "focus": ""},
+        "junk",
+        {"name": "a" * 40, "focus": "long name"},
+    ] + [{"name": f"p{i}", "focus": "f"} for i in range(9)]
+    bad = wl.settings({"weekly": {"research": {"passes": messy}}})["research"]["passes"]
+    assert bad[0] == {"name": "ok-1", "focus": "two lines here"} and len(bad) == wl.MAX_PASSES
+    nonsense = wl.settings({"weekly": {"research": {"passes": "nonsense"}}})["research"]["passes"]
+    assert nonsense[0]["name"] == "incidents"
+
+
+def test_the_passes_print_one_tab_separated_line_each(capsys):
+    assert wl.main(["--research-passes"]) == 0
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert len(lines) == 3 and all(line.count("\t") == 1 for line in lines)
+
+
+def test_a_later_pass_accumulates_into_the_cycles_record():
+    first = merge([raw()])[0]
+    state = lr.record({"weeks": {}}, NOW, first, {"a": 1}, 2, 0.4, "m")
+    prev = state["weeks"][lr.week_id(NOW)]
+    other = raw(url="https://other.example/p", title="A different second article title")
+    second = merge([other])[0]
+    items, dropped, proposed, cost = lr.combine(prev, second, {"a": 2, "b": 1}, 3, 0.5)
+    assert [i["url"] for i in items] == [first[0]["url"], "https://other.example/p"]
+    assert dropped == {"a": 3, "b": 1} and proposed == 5 and cost == 0.9
+    assert lr.combine(None, second, {"b": 1}, 3, 0.5) == (second, {"b": 1}, 3, 0.5)
+    # unknown only when every pass's cost was unknown
+    assert lr.combine({"cost_usd": None, "items": []}, [], {}, 0, None)[3] is None
+    assert lr.combine({"cost_usd": None, "items": []}, [], {}, 0, 0.3)[3] == 0.3
+
+
+def test_the_runner_runs_each_pass_with_its_own_focus(tmp_path):
+    body = 'echo "args: $*" >> "$SCAN_LOG.args"\necho \'{"total_cost_usd": 0.1}\'\n'
+    env = _sandbox(tmp_path, body)
+    assert _run(tmp_path, env).returncode == 0
+    args = (tmp_path / "log.args").read_text()
+    for name in ("incidents", "research", "standards"):
+        assert f'This pass is "{name}"' in args
+    assert "Attacks and incidents" in args and "Papers, tools and repos" in args
+    assert "Standards, vendor controls" in args
+    log = (tmp_path / "log").read_text()
+    assert log.count("starting:") == 3 and "pass incidents starting" in log
+    assert (tmp_path / "data/_scan_research_result.standards.json").exists()

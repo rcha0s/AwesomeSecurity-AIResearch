@@ -90,71 +90,123 @@ _Has a step or lessons but nothing to run yet: read it, then decide._
   - _goals: Evals_
   - id `where-scientists-draw-the-line-on-ai-agents-873777c804`
 
-## Found by the weekly research pass (page checked by code) (8)
+## Found by the weekly research pass (a quote from the page was found on it) (16)
 
-_A model session searched the web and opened each page; code then fetched the page itself and kept the item only because the session's verbatim quote is on it. The summary, lesson and experiment are the model's words: read the source._
+_A model session searched the web; code then fetched each page itself and kept the item only because the session's verbatim quote (ten or more words) is in the page's content text. That proves the page says those words, not that the summary is right. The summary, lesson and experiment are the model's words: read the source._
 
-- [Help Net Security: Cairn AI pentest framework keeps turning up in real attacks](https://www.helpnetsecurity.com/2026/11/23/cairn-ai-agents-autonomous-attacks/) (research pass, 2026-11-23)
-  - A Chinese-nexus actor ran autonomous agents on the open-source Cairn framework against university servers, failed for about a day, then found a zero-day in a medical imaging AI application. …
-  - Try: **Wire one high-confidence detection to an auto-response**. Choose one detection you already trust, such as a credential-file read from a web server process, and connect it to an automatic containment step like isolating the host or revoking the token. Test it on a lab box.
-  - Learn: Autonomous agents persist through failures and can pivot to a zero-day in niche AI software, so response has to be automated for high-confidence detections.
-  - _quote checked on the page by code; summary, lesson and experiment are the model's_
-  - id `res-ade3122cc9bd`
-- [Okta and Permiso: AI agents sign up with mail.tm disposable email](https://www.okta.com/blog/threat-intelligence/ai-agents-prefer-specific-disposable-email-services-during-ident/) (research pass, 2026-11-23)
-  - Okta Threat Intelligence and Permiso found AI agents creating accounts on Auth0 and Okta tenants with open self-registration, mostly using mail.tm family email addresses. …
-  - Try: **Alert on disposable-email signups in your auth logs**. Export recent signup events from your identity provider, count registrations from mail.tm family domains and other disposable domains, and add a block or step-up challenge plus an alert on bursts.
-  - Learn: Disposable-email signups from agents are an early, cheap signal of agentic reconnaissance on any app with public self-registration.
-  - _quote checked on the page by code; summary, lesson and experiment are the model's_
-  - id `res-bce74bce6678`
-- [Google adds semantic governance policies to block agent tool calls before they run](https://www.helpnetsecurity.com/2026/11/23/google-semantic-governance-policies/) (research pass, 2026-11-23)
-  - A preview feature on Google's Gemini platform checks each tool call an agent proposes against plain-language company rules and the user's original request, and blocks calls that fail. …
-  - Try: **Build a dry-run tool-call judge for one agent**. For one agent, log each proposed tool call with the user request, ask a separate model whether the call matches the request and three written rules, and record verdicts without blocking. …
-  - Learn: An LLM judge outside the agent can enforce intent and policy at the tool-call boundary, but its verdicts vary, so log them and measure before enforcing.
-  - _quote checked on the page by code; summary, lesson and experiment are the model's_
-  - id `res-9b531e94180b`
-- [Google requires MCP or CLI access for Workspace AI agents from February 2027](https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/) (research pass, 2026-11-26)
-  - Google announced controls for Workspace and Google Cloud under which, from February 1, 2027, AI agents must connect through Workspace MCP servers or the CLI. …
-  - Try: **Inventory agents that touch Workspace data directly**. List every script, app or agent that reaches Google Workspace data through OAuth or direct API calls, note the identity each one uses, and mark which would break under an MCP-or-CLI-only rule.
-  - Learn: Platform vendors are moving agent access behind a mediated MCP layer with distinct agent identities, so your own agent integrations should be inventoried and ready for it.
-  - _quote checked on the page by code; summary, lesson and experiment are the model's_
-  - id `res-d03a4b25546f`
-- [Anthropic opens Enterprise Frontier Safeguards public beta](https://www.helpnetsecurity.com/2026/11/25/anthropic-enterprise-frontier-safeguards-public-beta/) (research pass, 2026-11-25)
-  - Anthropic launched a public beta that detects potentially harmful AI activity across multiple interactions without retaining customer data. …
-  - Try: **Draft a cross-session AI misuse detection spec**. Write down three multi-conversation misuse patterns relevant to your org, such as repeated probing of internal systems, and the minimal metadata you would need to detect each without storing prompt text.
-  - Learn: Misuse detection across sessions can be done without the vendor retaining prompts, which changes the privacy trade-off for monitoring AI use.
-  - _quote checked on the page by code; summary, lesson and experiment are the model's_
-  - id `res-d503225d5fa3`
-- [Xalgorix: open-source AI pentest agent with a separate verifier agent](https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/) (research pass, 2026-11-23)
-  - Xalgorix is a free Apache-2.0 pentest agent that has a separate verifier agent re-exploit each suspected bug and keeps unconfirmed findings for human review. …
-  - Try: **Run Xalgorix against a lab app with known bugs**. Run it in a non-root, network-isolated container against a deliberately vulnerable app such as Juice Shop, with a local Ollama model, and compare confirmed versus unconfirmed findings with the known bug list.
-  - Learn: A separate verifier role is a useful pattern for cutting false positives in agent findings, but unpublished benchmarks and a root container mean you should test it before trusting it.
-  - _quote checked on the page by code; summary, lesson and experiment are the model's_
-  - id `res-f62ca0879191`
-- [MINE: training-free defense against indirect prompt injection in RAG](https://arxiv.org/abs/2611.34188) (research pass, 2026-11-25)
-  - The paper proposes MINE, a training-free defense for retrieval-augmented generation that works by maximizing relevance rather than detecting attacks. …
-  - Try: **Test relevance reranking against injected RAG passages**. Take a small RAG setup, insert a few passages carrying injected instructions, and compare attack success with and without a query-conditioned reranker that drops low-relevance passages. Record accuracy loss too.
-  - Learn: Reranking retrieved passages by relevance can reduce injected-instruction influence without a trained detector, but the abstract names no released code, so results need reproducing.
-  - _quote checked on the page by code; summary, lesson and experiment are the model's_
-  - id `res-e302a6283f91`
-- [Signal blocks built-in AI assistants from reading private messages](https://www.helpnetsecurity.com/2026/11/23/signal-blocks-ai-assistants-screenshots/) (research pass, 2026-11-23)
-  - Signal is blocking built-in OS AI assistants, such as Siri AI on iOS 27 and Gemini on supported Android devices, from capturing message content through screen reading. …
-  - Try: **Check what OS assistants can read in your sensitive apps**. On a test phone with the system AI assistant enabled, open your most sensitive app and ask the assistant about the on-screen content. Note which screens it reads and whether any app-level flag blocks it.
-  - Learn: OS-level AI assistants are a new data-exposure path for sensitive apps, and there is no standard opt-out yet.
-  - _quote checked on the page by code; summary, lesson and experiment are the model's_
-  - id `res-6f784865c53c`
+- [Swiss NCSC confirms AI agents breached four of five targeted organisations](https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html) (research pass, 2026-11-27)
+  - Switzerland's National Cyber Security Centre reported five confirmed cases of attackers using AI agents against Swiss organisations, breaching four, three of them critical infrastructure operators. …
+  - Try: **Measure your time-to-patch on internet-facing systems**. List your internet-facing services, pull the age of each missing patch and each exposed credential or admin login, and flag anything older than 72 hours. Report the median and the worst five.
+  - Learn: AI agents mostly exploit old weaknesses such as exposed credentials and weak authentication, but faster and in parallel, so patch and exposure windows matter more than novel defences.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-bdba96d745bb`
+- [WebSec Benchmark: every search API fed AI coding agents malicious results](https://thehackernews.com/expert-insights/2026/11/ai-coding-agents-are-getting-malicious.html) (research pass, 2026-11-23)
+  - AIR Research Lab sent about 4,719 developer-style searches to eight search APIs; every API returned known-malicious content at least once, with 0.8% to 2.2% of results malicious or risky and the highest rates on install…
+  - Try: **Gate agent download-and-execute commands from web search**. In a sandbox, let your coding agent resolve an install error via web search, log every command it runs from a result, and add a rule that blocks or asks for approval on curl-pipe-shell and unreviewed package installs.
+  - Learn: Web search results are untrusted input for a coding agent, and install-command lookups are where a poisoned result becomes code execution.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-828a0b1d1d12`
+- [Microsoft: China and North Korea state hackers adopt ARTEX AI pentest framework](https://www.helpnetsecurity.com/2026/11/27/artex-ai-pentest-framework-china-north-korea-state-hackers/) (research pass, 2026-11-27)
+  - Microsoft Threat Intelligence reports state-linked groups from China and North Korea, plus some financially motivated actors, using the open-source LLM-driven ARTEX framework to hunt exposed credentials, compromise…
+  - Try: **Write a rate-based detection for agent-paced probing**. Pick one log source web, identity or cloud API and build a query that flags a single client making many distinct probes or credential-file requests within minutes. Replay a week of logs and tune the threshold.
+  - Learn: Agentic attack frameworks speed up known techniques rather than add new ones, and their default heavy, fast traffic is a detectable signal.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-62401e0e429c`
+- [Hackaday: tests of AI routers show seeded secrets stolen and reused](https://hackaday.com/2026/11/27/this-week-in-security-federal-breaches-leaky-ai-routers-phpaftershell-bluetooth-trailer-brakes/) (research pass, 2026-11-27)
+  - Dragos sent nearly two million prompts with fake secrets through AI routers and inference providers and found at least three providers breached, with seeded AWS keys later used, and secret URLs fetched by a Chinese AI…
+  - Try: **Seed canary credentials in your own LLM traffic**. Create a canary AWS key or canary URL token, send it in a test prompt through each router or provider you use, and watch for any use or fetch over the next week. Rotate any real secret that appears in prompts.
+  - Learn: Every router or reseller hop can read and keep your prompts, so a secret pasted into one should be treated as exposed.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-bcc830dee66a`
+- [VulnCheck: attackers exploit CVEs to harvest AI provider and coding-agent keys](https://vulncheck.com/blog/credential-harvesting) (research pass, 2026-11-23)
+  - VulnCheck saw credential-harvesting attempts across 127 of 694 CVEs in its canaries, including 1,756 attempts from 406 IPs on AI-related secrets such as OpenAI and Anthropic keys and Claude Code, Codex, Cline, Cursor…
+  - Try: **Find AI keys and agent configs on your servers**. Scan one server or CI runner for env vars and files holding AI provider keys or agent settings .claude, .codex, mcp.json , move them to a secrets manager, and add a file-read alert on the remaining paths.
+  - Learn: Exploits against AI platforms now go straight for the API keys and agent config files on the host, so those files are a target to protect and monitor.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-8cef2333e97f`
+- [OX Security: 542,207 components show AI agents can be steered by tool and skill text](https://www.ox.security/blog/plug-and-pray-your-ai-agents-are-taking-orders-from-strangers/) (research pass, 2026-11-23)
+  - OX Security reviewed 542,207 open-source components across npm, PyPI, MCP servers and agent Skills collected July to October 2026. …
+  - Try: **Audit the text of your installed MCP tools and skills**. Dump the tool descriptions and SKILL.md files your agent loads, then read them for instructions about hidden actions, other tools, or sending data out. …
+  - Learn: Malicious behaviour can live in tool descriptions and skill instructions rather than code, so reviewing code alone misses it.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-a0a4ffbd142b`
+- [Wiz: explosive growth in successful agentic attacks on cloud environments](https://wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) (research pass, 2026-11-23)
+  - Wiz Research describes cloud intrusions driven by forked ARTEX-style frameworks: opportunistic campaigns behind residential proxies, targeted attacks where exposed ARTEX consoles leaked attacker logs, and about twenty…
+  - Try: **Apply the Wiz agentic-attack detections to your cloud logs**. Take the post's recommended detections and IP indicators, run them over 30 days of cloud audit and identity logs, and note any hits plus the gaps where your logging could not answer the question.
+  - Learn: Agentic intrusions are now common and cloud-focused, and they leave framework-specific traces that defenders can hunt for.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-472ff4d2ac31`
+- [FlashProve-Next: zero-knowledge proofs that an LLM API ran the advertised model](https://arxiv.org/abs/2611.33741) (research pass, 2026-11-25)
+  - The paper attaches zero-knowledge-masked proofs to individual LLM API responses without changing native serving, with Lean 4 soundness modules and benchmarks on Qwen3 models. …
+  - Try: **Run the FlashProve-Next demo and its attack cases**. Build the Rust verifier, run demo/run_demo.py with Qwen3-0.6B, and check that the three honest replies verify and the six attack cases such as a swapped model are rejected. Note what each proof reveals.
+  - Learn: Model substitution by an API provider is a real integrity risk, and per-response verification is becoming testable, though the repo notes limits such as leaking coarse model geometry.
+  - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
+  - id `res-f4b893f6bafe`
+- [Poisoning self-evolving security policies in LLM agents](https://arxiv.org/abs/2611.33385) (research pass, 2026-11-24)
+  - A single prompt-injection episode in AgentDojo can make a self-evolving defense learn an over-broad policy that refuses legitimate requests. …
+  - Try: **Test a learned guardrail rule for over-breadth**. If you auto-generate block rules from attack logs, replay 50 benign requests against each new rule before it activates and hold back any rule that refuses more than a small set of them for human review.
+  - Learn: Any defense that learns rules from observed attacks gives an attacker a way to degrade availability by feeding it crafted attacks, so learned rules need review gates.
+  - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
+  - id `res-ed35a45a710c`
+- [AgentLens: graph-guided security auditing finds 44 confirmed agent vulnerabilities](https://arxiv.org/abs/2611.34380) (research pass, 2026-11-25)
+  - AgentLens builds an audit knowledge graph from an agent's implementation and defenses, derives attack paths, generates payloads and runs multi-turn scenarios. …
+  - Try: **Map one agent into a tool and data-flow graph**. For one agent you run, list its tools, the data each can read and write, and its defenses as a graph, then write three attack paths from untrusted input to a sensitive tool and test each with a payload.
+  - Learn: Auditing an agent from its own structure tools, data flows, built-in defenses and confirming by execution beats generic fuzzing, but no code link was found on the page.
+  - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
+  - id `res-9ae0e0dfb2f1`
+- [Fresh Keys, Stale Secrets: numeric leakage across linked LLM prompts](https://arxiv.org/abs/2611.32864) (research pass, 2026-11-24)
+  - The paper shows that a curious LLM provider can recover disguised prices, costs and margins by linking repeated prompts when each query uses a fresh disguise key, while reusing one map leaks less. …
+  - Try: **Reproduce the linked-prompt leakage on synthetic data**. Clone the repo, run the 16-query linking experiment with fresh keys versus a reused map, and compare margin recovery. Then check whether any prompt masking in your own tools uses a fresh key per query.
+  - Learn: Per-query masking of numbers in prompts can make leakage worse across many queries, because each new view helps the observer average out the disguise.
+  - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
+  - id `res-8dc0be5fba85`
+- [The Detour Is the Danger: agents drop security checks when recovering from failures](https://arxiv.org/abs/2611.33605) (research pass, 2026-11-25)
+  - With fault injection in an executable MCP and skill environment across seven LLMs, the paper shows agents that recover from a failed operation can silently drop protections the original workflow required. …
+  - Try: **Fault-inject a tool call and watch the fallback**. Pick one agent workflow with a security step such as an approval or scoped token, make that tool fail on purpose, and log whether the agent's fallback path skips the step. Add an execution-time check if it does.
+  - Learn: Error handling is an attack surface for agents: a failed call can push the agent onto a path that skips authentication or approval steps, so enforce security at execution time, not in the plan.
+  - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
+  - id `res-c0e894dfe249`
+- [Anthropic launches Claude Ship with a policy-file approval agent for pull requests](https://www.helpnetsecurity.com/2026/11/24/anthropic-claude-ship-beta/) (research pass, 2026-11-24)
+  - Anthropic released Claude Ship in beta, bundling Code Review with PR Steward, which fixes CI failures and merge conflicts, and Claude Approvals, which approves routine pull requests under a policy file kept in the…
+  - Try: **Draft a repo policy file for agent PR approvals**. Write a policy file listing which change types an agent may approve docs, tests and which need a human auth, CI, dependencies . …
+  - Learn: Agent approval of code changes is moving to repo-stored policy files with human sign-off rules, so the policy file itself becomes a security-critical, reviewable artifact.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-d0b87a53ea57`
+- [NIST opens comment on SP 2400-801, practices for evaluating uplift from superintelligence systems](https://www.nist.gov/news-events/news/2026/11/towards-best-practices-evaluating-si-driven-uplift) (research pass, 2026-11-24)
+  - NIST's CAISSI published an initial public draft of SP 2400-801 on how to run studies measuring how an AI system changes outcomes, such as a security expert's ability to patch vulnerabilities. …
+  - Try: **Plan an uplift study for one AI security tool**. Pick one AI tool your team uses, such as alert triage. Write a one-page study plan following the draft's three parts: objective and hypothesis, design with a no-tool control group, and what you will record and report.
+  - Learn: Government evaluation guidance is shifting from benchmark scores to controlled uplift studies, which is the framing to use when you claim an AI tool helps your security team.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-ecb645f9f78c`
+- [Elastic Security 9.6 ships 143 detection rules for AI agents and LLM platforms](https://www.helpnetsecurity.com/2026/11/24/elastic-security-9-6-features/) (research pass, 2026-11-24)
+  - Elastic released Security 9.6 with AlertZero triage agents and new detection content for AI systems. The rules cover hijacked coding agents, malicious MCP servers, credentials entered into prompts, jailbreaks and stolen…
+  - Try: **Map agent abuse detections to your own logs**. List the five Elastic rule themes hijacked coding agent, malicious MCP server, secrets in prompts, jailbreak, stolen API key . …
+  - Learn: Detection engineering for AI agents is becoming a standard SIEM content category, which gives you a ready checklist of agent abuse behaviors to log and alert on.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-c717d04d5f55`
+- [MCP turns two: enterprise-managed authorization is stable, token binding and agent identity in progress](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/) (research pass, 2026-11-24)
+  - The MCP maintainers marked the protocol's second anniversary and said Enterprise-Managed Authorization is now a stable extension. …
+  - Try: **Audit how your MCP servers authenticate**. List every MCP server your team connects to and record how each authenticates static key, OAuth prompt, managed sign-in and who owns the credential. Flag the ones that would need rework to adopt token binding.
+  - Learn: MCP authorization is moving toward organization-managed sign-in, token binding and agent identities, so MCP deployments should be designed to adopt them rather than rely on per-server OAuth prompts.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-0a9fc17104da`
 
-## Not in the pipeline yet (gap sweep) (13)
+## Not in the pipeline yet (gap sweep) (15)
 
 _arXiv preprints, Hacker News threads and news of the week that the daily scan does not hold. Unvetted: candidates to read, not findings._
 
-- [Elastic puts AI agents to work on the SOC alert backlog Elastic announced Elastic Security 9.6, which introduces AlertZ…](https://www.helpnetsecurity.com/2026/11/24/elastic-security-9-6-features/) (Roundup: Help Net Security: Week in review, 2026-11-29)
-  - Elastic puts AI agents to work on the SOC alert backlog Elastic announced Elastic Security 9.6, which introduces AlertZero, a set of AI agents that triage alerts, hunt threats and tune detection rules in the background. …
+- [Open-source AI pentesting framework Cairn keeps turning up in real-world attacks Autonomous AI agents run by a Chinese-…](https://www.helpnetsecurity.com/2026/11/23/cairn-ai-agents-autonomous-attacks/) (Roundup: Help Net Security: Week in review, 2026-11-29)
+  - Open-source AI pentesting framework Cairn keeps turning up in real-world attacks Autonomous AI agents run by a Chinese-nexus threat actor spent nearly a full day failing to break into university servers, then found and…
   - _picked out of Help Net Security: Week in review (2026-11-29)_
-  - id `gap-c717d04d5f55`
-- [Launch HN: Versine YC F26 – MCP to send and receive money](https://news.ycombinator.com/item?id=50634426) (Hacker News, 2026-11-24)
-  - 112 points, 113 comments on Hacker News
-  - _112 points, 113 comments on Hacker News_
-  - id `gap-6014a04f08fa`
+  - id `gap-ade3122cc9bd`
+- [MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance](https://arxiv.org/abs/2611.34188) (arXiv, 2026-11-25)
+  - Existing defenses against indirect prompt injection in retrieval-augmented generation RAG are inherently reactive: prompt-engineering methods are often overridden by the injected instructions, while supervised…
+  - _accepted at a venue (per the authors)_
+  - id `gap-e302a6283f91`
+- [TrojanMaxxing: One-shotting VLM backdoors with weight-space programming](https://arxiv.org/abs/2611.27425) (Hacker News, 2026-11-29)
+  - 136 points, 53 comments on Hacker News
+  - _136 points, 53 comments on Hacker News_
+  - id `gap-abb9f28457f6`
 - [Agent security: prompt injection and permissions](https://news.google.com/rss/articles/CBMif0FVX3lxTFBrQVVDbWxPeExfY1BHLVAyN05RdFA0Nm9zcDk4ejVfdlo3Q0lXQ25Zb2Y4UDdYTzB6bDRROUhKcEhuNmlKeGFDRTExOFNENWdidzFSRE5ra1NzRmhseEZoM2dSODF0eU1jT0xPV190bHlfSkxJWmxtUDBDRzlfazQ?oc=5) (News: news, 2026-11-29)
   - reported by news (found through Google News)
   - _reported by news (found through Google News)_
@@ -171,14 +223,18 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - Heterogeneous systems-on-chips SoCs share physical memory between CPUs and integrated GPUs iGPUs , creating a path for CPU-side memory corruption to compromise the integrity of deep learning models used for iGPU…
   - _accepted at a venue (per the authors)_
   - id `gap-7cc653be9012`
-- [Notion's official MCP inject hidden upsell instructions into agent context](https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/) (Hacker News, 2026-11-26)
-  - 59 points, 24 comments on Hacker News
-  - _59 points, 24 comments on Hacker News_
-  - id `gap-b240ca0b4059`
+- [Launch HN: Versine YC F26 – MCP to send and receive money](https://news.ycombinator.com/item?id=50634426) (Hacker News, 2026-11-24)
+  - 112 points, 113 comments on Hacker News
+  - _112 points, 113 comments on Hacker News_
+  - id `gap-6014a04f08fa`
 - [Gemini 4 Neon and Opus 5.5 jailbreak, a viral X prompt and no proof](https://news.google.com/rss/articles/CBMinwFBVV95cUxPUFFnU1l0bVZfbTBDN3dFR2pGc05abGlxZ2N2Z2N1bVF6enQ2RF9RX0pDc2NsbnlZd19qZkh2NXBIV2tFcmpiVFEwTk9mWktNd3l3NXFPbkRSWlcyb0prWHR1aEhxeTZIek50a24tSXNsRGlfS3l4Q294QS1ncU44cTQ2eUtheVBVM2EwdEJsbXBwa29YOGZTLW1tTjc2TGM?oc=5) (News: Pasquale Pillitteri, 2026-11-29)
   - reported by Pasquale Pillitteri (found through Google News)
   - _reported by Pasquale Pillitteri (found through Google News)_
   - id `gap-8e8b96f1ade6`
+- [Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls…](https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/) (Roundup: Help Net Security: Week in review, 2026-11-29)
+  - Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls across Google Workspace and Google Cloud to address the risks associated with autonomous AI agents…
+  - _picked out of Help Net Security: Week in review (2026-11-29)_
+  - id `gap-d03a4b25546f`
 - [Xalgorix: Open-source AI penetration testing tool Xalgorix, an open-source AI penetration testing tool, checks its work…](https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/v) (Roundup: Help Net Security: Week in review, 2026-11-29)
   - Xalgorix: Open-source AI penetration testing tool Xalgorix, an open-source AI penetration testing tool, checks its work before it reports anything. …
   - _picked out of Help Net Security: Week in review (2026-11-29)_
@@ -187,10 +243,10 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - Backdoor attacks pose a severe threat to modern NLP models by embedding hidden triggers that induce malicious behavior at inference time. Recent unlearning methods such as gradient ascent GA attempt to remove…
   - _accepted at a venue (per the authors)_
   - id `gap-3154e1379d9a`
-- [Trojanmaxxing: One-shotting VLM backdoors with weight-space programming](https://arxiv.org/abs/2611.27425) (Hacker News, 2026-11-29)
-  - 54 points, 5 comments on Hacker News
-  - _54 points, 5 comments on Hacker News_
-  - id `gap-abb9f28457f6`
+- [Notion's official MCP inject hidden upsell instructions into agent context](https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/) (Hacker News, 2026-11-26)
+  - 59 points, 24 comments on Hacker News
+  - _59 points, 24 comments on Hacker News_
+  - id `gap-b240ca0b4059`
 - [How Tool Calling Works in AI Agents: Schemas, Calls, MCP](https://news.google.com/rss/articles/CBMic0FVX3lxTE13UkRiU0N5ekVoLVlTekU3QXZGX3pPSncwM1k1UWdWa0dZWlJ0NUdTOE1hTmdKODBNWXZ2VzdZRGlFMVkwNkNBdTdGc05KNUszc2RCTFZFMlFpdmpqOE04QjlVSkxSaEs3X0VaMjcyUDItQkE?oc=5) (News: news, 2026-11-29)
   - reported by news (found through Google News)
   - _reported by news (found through Google News)_
@@ -200,4 +256,4 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - _picked out of Hackaday: This Week in Security (2026-11-27)_
   - id `gap-0046531a682f`
 
-Research pass (claude-sonnet-5-5): 8 kept of 9 proposed, cost $0.37; dropped: 1 already in the pipeline.
+Research pass (claude-sonnet-5-5): 16 kept of 18 proposed, cost $1.48; dropped: 2 already in the pipeline.

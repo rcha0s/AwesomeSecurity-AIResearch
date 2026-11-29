@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -77,19 +78,50 @@ DEFAULTS = {
     "weekday": 6,
     "topics": ["ai-security", "ai-research"],
     "gap_sweep": True,
-    "research_max": 12,
+    "research_max": 20,
     # The weekly research pass (scripts/learn_research.py, the weekly-research skill, the
     # wrapper's weekly_research): enabled, the session's hard USD and turn caps, a wall-clock
     # cap in seconds, and the model. Approved by Rohan, 2026-11-29; the cost of each run is
     # recorded in data/learning_research.json and printed under the list.
     "research": {
         "enabled": True,
-        "max_usd": 3.0,
+        "max_usd": 1.5,
         "max_turns": 40,
-        "wall_s": 1200,
+        "wall_s": 900,
         "model": "claude-sonnet-5-5",
+        # One session per pass, each with its own brief (Rohan, 2026-11-29, after a recall
+        # check: one session's 14 to 30 pages held 1 of 8 hand-checked in-window items). The
+        # cost is about $0.40 a pass. A pass is {name, focus}; the focus is trusted config text
+        # that goes into the session's prompt.
+        "passes": [
+            {
+                "name": "incidents",
+                "focus": "Attacks and incidents: new attack techniques with a write-up or proof of "
+                "concept, exploitation of AI agents, MCP servers and AI coding tools in the wild, "
+                "supply-chain compromises of AI tooling, threat-intelligence reports on attackers "
+                "using AI. Start from the weekly roundups (Hackaday This Week in Security, Help Net "
+                "Security Week in review, SecurityWeek, The Hacker News), then vendor threat-intel "
+                "blogs (Okta, Rapid7, VulnCheck, OX Security, Wiz, Trail of Bits, Embrace The Red).",
+            },
+            {
+                "name": "research",
+                "focus": "Papers, tools and repos: arXiv cs.CR and cs.AI, Hugging Face blog and "
+                "papers, new open-source security tools for AI (scanners, guardrails, red-team "
+                "frameworks, evals) with a repo one can run, measured benchmark results, Simon "
+                "Willison, and the research blogs of the AI labs.",
+            },
+            {
+                "name": "standards",
+                "focus": "Standards, vendor controls and government guidance: OWASP GenAI, NIST, "
+                "CoSAI, the MCP spec, EU AI Act and national agency guidance (for example the Swiss "
+                "NCSC and CISA), AI-agent security features and policies from Google, Microsoft, "
+                "AWS, Anthropic and OpenAI, and AI regulation for insurers (NAIC).",
+            },
+        ],
     },
 }
+PASS_NAME = re.compile(r"[a-z0-9-]{1,30}")
+MAX_PASSES = 4
 STATE_ITEMS_MAX = 400  # remembered items (titles and links only); queued ones are never cut
 
 
@@ -108,8 +140,23 @@ def settings(learning: dict) -> dict:
         "max_turns": int(res["max_turns"]),
         "wall_s": int(res["wall_s"]),
         "model": str(res["model"]),
+        "passes": _passes(res.get("passes")),
     }
     return cfg
+
+
+def _passes(raw: object) -> list[dict]:
+    """The configured passes: at most MAX_PASSES of {name, focus}, a name of lowercase letters,
+    digits and hyphens, a focus collapsed to one line of at most 700 characters. Anything else
+    is dropped, and no valid pass at all falls back to the defaults."""
+    out = []
+    for p in raw if isinstance(raw, list) else []:
+        if not isinstance(p, dict) or not PASS_NAME.fullmatch(str(p.get("name", ""))):
+            continue
+        focus = " ".join(str(p.get("focus", "")).split())[:700]
+        if focus:
+            out.append({"name": str(p["name"]), "focus": focus})
+    return (out or [dict(p) for p in DEFAULTS["research"]["passes"]])[:MAX_PASSES]
 
 
 def latest_generated(state: dict) -> datetime | None:
@@ -567,6 +614,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--due", action="store_true", help="exit 0 on the weekly weekday")
     ap.add_argument(
+        "--research-passes",
+        action="store_true",
+        help="print one `name<TAB>focus` line per research pass for run_weekly_research.sh",
+    )
+    ap.add_argument(
         "--research-config",
         action="store_true",
         help="print `enabled max_usd max_turns wall_s model` for run_weekly_research.sh",
@@ -580,6 +632,10 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "mark":
         return cmd_mark(args.id, args.status, args.note)
+    if args.research_passes:
+        for p in settings(c.load_config().learning)["research"]["passes"]:
+            print(f"{p['name']}\t{p['focus']}")
+        return 0
     if args.research_config:
         r = settings(c.load_config().learning)["research"]
         print(int(r["enabled"]), r["max_usd"], r["max_turns"], r["wall_s"], r["model"])
