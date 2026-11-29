@@ -187,6 +187,34 @@ card shows the finding's own `actionable` step as "Try this." and why it is ther
 briefs, held and unverified entries never show, nothing is topped up, and Biggest, top
 stories and Efficiency leave its picks out. The README teaser shows the same picks. Tune it in `config.yaml` only.
 
+## The weekly learn-and-try list (`learning.weekly`, ISA F13)
+
+The lane above is a hard filter for three items. `scripts/weekly_learn.py` is the wider weekly
+sweep (Rohan, 2026-11-29: "everything that has happened this week in AI security/research
+that should be added into learnings ... to learn about or upskill/experiment on"). Once a
+week the Mac wrapper (`run_scan_local.sh`, beside the digest, soft-fail) writes
+`docs/learn-weekly.md` and the state `data/learning_weekly.json`, so the scan PR carries
+them. It is **code only: no model call, no network, no spend**. Every title, link, step and
+lesson is a pool row's own field, so it cannot invent a source.
+
+- **Pool:** verified rows of the last `days` (7) in `ai-security` and `ai-research` (or any
+  topic when a `learning.goals` entry matches), one per story, no patch notices (`kind`
+  `advisory`), news briefs included.
+- **Tiers:** *Try* links the work itself (a `proof_hosts` link or a measured result) and has a
+  step; *Understand* has a step or lessons but nothing to run; *Watch* is a brief with
+  neither. Ranked by goals matched, proof, independent parties, then composite. At most
+  `max` (12), and never more than half Watch.
+- **It iterates through the state file.** `python scripts/weekly_learn.py mark <id> tried|skip|queued
+  [--note ...]`: tried and skipped never come back, queued ones sit in their own
+  Queued section (kept after the row ages out), and an unmarked item is shown for
+  `carry_weeks` (2) weeks and then drops, so next week's list is new items. Marks are
+  committed like any data change (a PR), which is the friction a later version could remove.
+- `--due` is true on `weekday` (6 = Sunday; env `LEARN_WEEKDAY` overrides, `any` runs daily);
+  `--dry-run` prints the list and writes nothing.
+- Not built, on purpose: a model pass that writes a 1 to 3 hour experiment for each Try item
+  (a weekly Sonnet session, cost not yet measured: ask Rohan first), and a gap sweep of
+  sources the daily scan misses.
+
 ## Findings vs claims (two different questions)
 
 The pools answer **"what was published lately"** — a rolling feed that ages out after

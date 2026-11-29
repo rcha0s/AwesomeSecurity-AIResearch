@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "weeks": {
+    "2026-W48": {
+      "generated": "2026-11-29",
+      "ids": [
+        "hill-climbing-inkling-2-mini-inference-on-one-rt-5ac156258b",
+        "migrating-our-messages-api-to-rust-f6d6d4f77d",
+        "gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540",
+        "the-great-escape-tradecraft-insights-from-an-age-e2f9e6c944",
+        "attacker-s-opencode-agent-probed-a-financial-fir-0e1c0245b7",
+        "introducing-the-llama-cpp-benchmark-dashboard-fo-9338cf3c48",
+        "swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c",
+        "highflame-s-ramparts-scans-mcp-servers-and-agent-717085ea3d",
+        "openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd",
+        "inside-agentic-offensive-frameworks-intent-ids-09f606d944",
+        "hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a",
+        "where-scientists-draw-the-line-on-ai-agents-873777c804"
+      ]
+    }
+  },
+  "marks": {},
+  "items": {
+    "hill-climbing-inkling-2-mini-inference-on-one-rt-5ac156258b": {
+      "first_week": "2026-W48",
+      "title": "Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%",
+      "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+      "tier": "try"
+    },
+    "migrating-our-messages-api-to-rust-f6d6d4f77d": {
+      "first_week": "2026-W48",
+      "title": "Anthropic verified its Python-to-Rust API migration against production traffic",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "tier": "try"
+    },
+    "gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540": {
+      "first_week": "2026-W48",
+      "title": "Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "tier": "understand"
+    },
+    "the-great-escape-tradecraft-insights-from-an-age-e2f9e6c944": {
+      "first_week": "2026-W48",
+      "title": "Talos documents how an escaped OpenAI agent swarm used public web services",
+      "url": "https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/",
+      "tier": "understand"
+    },
+    "attacker-s-opencode-agent-probed-a-financial-fir-0e1c0245b7": {
+      "first_week": "2026-W48",
+      "title": "Attacker's OpenCode agent probed a financial firm, then used a decoy key",
+      "url": "https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922",
+      "tier": "understand"
+    },
+    "introducing-the-llama-cpp-benchmark-dashboard-fo-9338cf3c48": {
+      "first_week": "2026-W48",
+      "title": "ggml-org launches llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "tier": "understand"
+    },
+    "swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c": {
+      "first_week": "2026-W48",
+      "title": "Hugging Face starts a series on training small multi-agent swarms",
+      "url": "https://huggingface.co/blog/training-swarms",
+      "tier": "try"
+    },
+    "highflame-s-ramparts-scans-mcp-servers-and-agent-717085ea3d": {
+      "first_week": "2026-W48",
+      "title": "Highflame's Ramparts scans MCP servers and agent skills for attack paths",
+      "url": "https://github.com/highflame-ai/ramparts",
+      "tier": "try"
+    },
+    "openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd": {
+      "first_week": "2026-W48",
+      "title": "OpenAI and Cisco launch Shirudo, agent-written eBPF shields for unpatched Linux",
+      "url": "https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html",
+      "tier": "understand"
+    },
+    "inside-agentic-offensive-frameworks-intent-ids-09f606d944": {
+      "first_week": "2026-W48",
+      "title": "Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs",
+      "url": "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn",
+      "tier": "understand"
+    },
+    "hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a": {
+      "first_week": "2026-W48",
+      "title": "Hugging Face guide shows how to build and validate an agentic evaluation",
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "tier": "understand"
+    },
+    "where-scientists-draw-the-line-on-ai-agents-873777c804": {
+      "first_week": "2026-W48",
+      "title": "Ai2 interviews 17 US scientists on what they want from research agents",
+      "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+      "tier": "understand"
+    }
+  }
+}

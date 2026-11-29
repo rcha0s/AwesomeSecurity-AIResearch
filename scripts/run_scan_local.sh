@@ -167,6 +167,21 @@ weekly_digest() {
   return 0
 }
 
+# Once a week (config.yaml learning.weekly.weekday) write docs/learn-weekly.md and the
+# state data/learning_weekly.json before post, so the scan PR carries them (ISA F13). Code
+# only: no model call and no network, and its one-line message joins the digest's.
+# Soft: a failure here never fails the scan.
+weekly_learn() {
+  "$PYTHON" scripts/weekly_learn.py --due >/dev/null 2>&1 || return 0
+  local msg
+  msg="$("$PYTHON" scripts/weekly_learn.py 2>>"$LOG" | tail -n 1)" || {
+    echo "[local] weekly learn list failed (ignored)" | tee -a "$LOG"
+    return 0
+  }
+  DIGEST_MSG="${DIGEST_MSG:+$DIGEST_MSG }$msg"
+  return 0
+}
+
 # launchd passes no environment, so when DIGEST_NOTIFY_URL is unset take it from
 # ~/.config/awesomesec/env: the first `DIGEST_NOTIFY_URL=value` line (optional matching
 # quotes), an http(s) URL only. The file is read as text, never sourced or evaluated,
@@ -278,6 +293,7 @@ attempt() {
   record_actual "$cost" "$stories" "$outcome" || actual_ok=0
 
   weekly_digest
+  weekly_learn
 
   # post fails a session that merged nothing and applied no story verdict
   # (analysis-empty, exit 4): it raises the alert and opens no PR.

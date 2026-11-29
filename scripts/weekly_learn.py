@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""
+weekly_learn.py - the week's "learn and try" list, built from what the daily scans already read.
+
+Writes docs/learn-weekly.md and keeps data/learning_weekly.json. No model call and no
+network: every title, link, step and lesson is a pool row's own field, so the list costs
+nothing per week and cannot invent a source. Where the "What to learn" lane (briefing.py)
+is a hard filter for a few items on the Briefing, this is the wider weekly sweep of AI
+security and AI research (ISA F13): everything of the last `learning.weekly.days` days that
+is verified and not a patch notice, in three tiers.
+
+  Try         links the work itself (repo, paper, model page, a measured result) AND has a
+              step to take: something to run or build this week
+  Understand  has a step or lessons but nothing to run yet: read it, then decide
+  Watch       an AI-topic news brief with no proof link yet: keep an eye on it
+
+Items are ranked by goals matched (config.yaml `learning.goals`), proof, independent
+parties, then the pipeline's composite score. It iterates through data/learning_weekly.json:
+an item you mark `tried` or `skip` never comes back, one you mark `queued` stays listed,
+and an unmarked one is shown for `carry_weeks` weeks and then drops. The next week's list
+therefore holds new items, not last week's.
+
+    python scripts/weekly_learn.py             write docs/learn-weekly.md + the state file
+    python scripts/weekly_learn.py --due       exit 0 on the weekly weekday, else 1
+    python scripts/weekly_learn.py --dry-run   print the list, write nothing
+    python scripts/weekly_learn.py mark ID tried|skip|queued [--note TEXT]
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+import briefing
+import common as c
+import focus as focus_mod
+import generate_html as gh
+from weekly_digest import _link_label, _link_url, _one_line
+
+import claims as cl
+
+STATE_FILE = c.DATA_DIR / "learning_weekly.json"
+OUT_FILE = "learn-weekly.md"
+STATUSES = ("tried", "skip", "queued")
+TIERS = ("try", "understand", "watch")
+TIER_TITLES = {
+    "try": "Try this week",
+    "understand": "Understand",
+    "watch": "Watch",
+}
+TIER_HINTS = {
+    "try": "Links the work itself and has a step to take: something to run or build.",
+    "understand": "Has a step or lessons but nothing to run yet: read it, then decide.",
+    "watch": "News with no proof link yet: keep an eye on it.",
+}
+DEFAULTS = {
+    "days": 7,
+    "max": 12,
+    "carry_weeks": 2,
+    "weekday": 6,
+    "topics": ["ai-security", "ai-research"],
+}
+STATE_ITEMS_MAX = 400  # remembered items (titles and links only); queued ones are never cut
+
+
+def settings(learning: dict) -> dict:
+    """The `learning.weekly` block over its defaults."""
+    cfg = {**DEFAULTS, **(learning.get("weekly") or {})}
+    cfg["topics"] = [str(t) for t in cfg["topics"]]
+    for key in ("days", "max", "carry_weeks", "weekday"):
+        cfg[key] = int(cfg[key])
+    return cfg
+
+
+def is_due(cfg: dict, today: datetime | None = None, override: str | None = None) -> bool:
+    """True on the weekly weekday (0 = Monday); env LEARN_WEEKDAY is 0-6 or `any`."""
+    raw = os.environ.get("LEARN_WEEKDAY", "") if override is None else override
+    if raw.strip().lower() == "any":
+        return True
+    want = int(raw) if raw.strip().isdigit() else cfg["weekday"]
+    return (today or datetime.now(UTC)).weekday() == want
+
+
+def week_id(now: str) -> str:
+    year, week, _ = datetime.strptime(now, "%Y-%m-%d").isocalendar()
+    return f"{year}-W{week:02d}"
+
+
+# --- State -----------------------------------------------------------------------------
+def empty_state() -> dict:
+    return {"version": 1, "weeks": {}, "marks": {}, "items": {}}
+
+
+def load_state(path: Path | None = None) -> dict:
+    """The state file, shape-checked: anything unexpected reads as empty rather than
+    letting a hand edit crash the weekly run."""
+    try:
+        raw = c.load_json(path or STATE_FILE, default=None)
+    except (ValueError, OSError):
+        raw = None
+    state = empty_state()
+    if not isinstance(raw, dict):
+        return state
+    for key in ("weeks", "marks", "items"):
+        if isinstance(raw.get(key), dict):
+            state[key] = raw[key]
+    state["marks"] = {
+        str(i): m
+        for i, m in state["marks"].items()
+        if isinstance(m, dict) and m.get("status") in STATUSES
+    }
+    return state
+
+
+def prior_weeks(state: dict, this_week: str) -> dict[str, int]:
+    """item id -> how many earlier weeks listed it."""
+    seen: dict[str, int] = {}
+    for week, rec in state["weeks"].items():
+        if week == this_week or not isinstance(rec, dict):
+            continue
+        for item_id in rec.get("ids") or []:
+            seen[str(item_id)] = seen.get(str(item_id), 0) + 1
+    return seen
+
+
+# --- Selection -------------------------------------------------------------------------
+def tier_of(row: dict, proof: str) -> str:
+    step = row.get("actionable") or {}
+    has_step = bool(step.get("title") and step.get("detail"))
+    if proof and has_step:
+        return "try"
+    if has_step or row.get("lessons"):
+        return "understand"
+    return "watch"
+
+
+def eligible(row: dict, cfg: dict, goals_hit: list[str]) -> bool:
+    """AI security or AI research (or a goal match in any topic), verified, a story and
+    not a patch notice, and something to say."""
+    on_topic = row.get("topic") in cfg["topics"] or bool(goals_hit)
+    return (
+        on_topic
+        and row.get("verified") is not False
+        and not briefing.is_advisory(row)
+        and bool(row.get("title") and row.get("url") and row.get("takeaway"))
+    )
+
+
+def candidates(rows: list[dict], learning: dict, cfg: dict, now: str) -> list[dict]:
+    """The week's items, best first, before the carry-over and the cap."""
+    cutoff = briefing._cutoff(now, cfg["days"])
+    hosts = {str(h).lower() for h in learning.get("proof_hosts") or []}
+    goals = {"areas": learning.get("goals") or []}
+    out: list[dict] = []
+    seen_story: set[str] = set()
+    for row in rows:
+        if briefing.last_activity(row) < cutoff:
+            continue
+        hit = focus_mod.names(focus_mod.areas(row, goals), goals)
+        if not eligible(row, cfg, hit):
+            continue
+        story = str(row.get("story_id") or row.get("id"))
+        if story in seen_story:
+            continue
+        seen_story.add(story)
+        proof = briefing._proof(row, hosts)
+        out.append(
+            {
+                "row": row,
+                "goals": hit,
+                "proof": proof,
+                "tier": tier_of(row, proof),
+                "parties": len(briefing._pointers(row)),
+            }
+        )
+    out.sort(
+        key=lambda i: (
+            len(i["goals"]),
+            bool(i["proof"]),
+            i["parties"],
+            briefing._composite(i["row"]),
+            briefing.last_activity(i["row"]),
+        ),
+        reverse=True,
+    )
+    return out
+
+
+def select(cands: list[dict], state: dict, cfg: dict, now: str) -> list[dict]:
+    """Drop what was marked tried/skip, drop what earlier weeks already showed
+    `carry_weeks` times, keep the best `max`, never more than half Watch."""
+    this_week = week_id(now)
+    shown = prior_weeks(state, this_week)
+    kept = [
+        i
+        for i in cands
+        if i["row"]["id"] not in state["marks"]
+        and shown.get(i["row"]["id"], 0) < cfg["carry_weeks"]
+    ]
+    out: list[dict] = []
+    watch_cap = max(1, cfg["max"] // 2)
+    for item in kept:
+        if len(out) >= cfg["max"]:
+            break
+        if item["tier"] == "watch" and sum(1 for o in out if o["tier"] == "watch") >= watch_cap:
+            continue
+        out.append(item)
+    return out
+
+
+def remember(state: dict, picks: list[dict], now: str) -> dict:
+    """Record this week's ids and each item's title and link (so a queued item can still
+    be listed after its row ages out of the pools)."""
+    week = week_id(now)
+    state["weeks"][week] = {"generated": now, "ids": [i["row"]["id"] for i in picks]}
+    for item in picks:
+        row = item["row"]
+        state["items"].setdefault(row["id"], {"first_week": week})
+        state["items"][row["id"]].update(
+            {"title": row["title"], "url": row["url"], "tier": item["tier"]}
+        )
+    if len(state["items"]) > STATE_ITEMS_MAX:
+        keep = [i for i in state["items"] if state["marks"].get(i, {}).get("status") == "queued"]
+        newest = sorted(
+            state["items"], key=lambda i: state["items"][i].get("first_week", ""), reverse=True
+        )
+        keep = set(keep) | set(newest[:STATE_ITEMS_MAX])
+        state["items"] = {i: v for i, v in state["items"].items() if i in keep}
+    return state
+
+
+# --- Rendering -------------------------------------------------------------------------
+def _why(item: dict) -> str:
+    bits = []
+    if item["goals"]:
+        bits.append("goals: " + ", ".join(item["goals"]))
+    if item["proof"]:
+        bits.append("proof: " + item["proof"])
+    if item["parties"] > 1:
+        bits.append(f"{item['parties']} independent parties")
+    return "; ".join(bits)
+
+
+def _item_lines(item: dict) -> list[str]:
+    row = item["row"]
+    line = f"- [{_link_label(row['title'])}]({_link_url(row['url'])})"
+    line += f" ({row.get('source_name') or 'source'}, {briefing.last_activity(row) or 'undated'})"
+    out = [line, f"  - {_one_line(row['takeaway'], 220)}"]
+    step = row.get("actionable") or {}
+    if step.get("title") and item["tier"] != "watch":
+        out.append(
+            f"  - Try: **{_one_line(step['title'], 120)}**. {_one_line(step.get('detail'), 220)}"
+        )
+    for lesson in (row.get("lessons") or [])[:2]:
+        if isinstance(lesson, dict) and lesson.get("point") and item["tier"] == "understand":
+            out.append(f"  - Learn: {_one_line(lesson['point'], 200)}")
+    why = _why(item)
+    if why:
+        out.append(f"  - _{why}_")
+    out.append(f"  - id `{row['id']}`")
+    return out
+
+
+def _queued_lines(state: dict, listed: set[str]) -> list[str]:
+    out = []
+    for item_id, mark in state["marks"].items():
+        info = state["items"].get(item_id)
+        if mark.get("status") != "queued" or item_id in listed or not info:
+            continue
+        note = f" - {_one_line(mark['note'], 120)}" if mark.get("note") else ""
+        out.append(f"- [{_link_label(info['title'])}]({_link_url(info['url'])}){note}")
+    return out
+
+
+def render(picks: list[dict], state: dict, cfg: dict, now: str) -> str:
+    """The list as markdown. Plain sentences; every line is a field of a pool row."""
+    out = [
+        "# Learn and try: this week",
+        "",
+        f"AI security and AI research of the last {cfg['days']} days up to {now}, from what the "
+        "daily scans read. Built by code from pool fields: nothing here is model-written "
+        "beyond what each finding already says.",
+        "",
+        "Mark one when you act on it: `python scripts/weekly_learn.py mark <id> tried|skip|queued`. "
+        "Tried and skipped items never return; queued ones stay listed; the rest are shown "
+        f"for {cfg['carry_weeks']} weeks and then drop.",
+    ]
+    for tier in TIERS:
+        group = [i for i in picks if i["tier"] == tier]
+        if not group:
+            continue
+        out += ["", f"## {TIER_TITLES[tier]} ({len(group)})", "", f"_{TIER_HINTS[tier]}_", ""]
+        for item in group:
+            out += _item_lines(item)
+    if not picks:
+        out += ["", "Nothing new cleared the filters this week."]
+    queued = _queued_lines(state, {i["row"]["id"] for i in picks})
+    if queued:
+        out += ["", f"## Queued ({len(queued)})", ""] + queued
+    return "\n".join(out) + "\n"
+
+
+def message(picks: list[dict], now: str) -> str:
+    """One line for the notification."""
+    by = {t: sum(1 for i in picks if i["tier"] == t) for t in TIERS}
+    return (
+        f"Learn and try, week of {now}: {by['try']} to try, {by['understand']} to understand, "
+        f"{by['watch']} to watch. See docs/learn-weekly.md."
+    )
+
+
+# --- Commands --------------------------------------------------------------------------
+def build(now: str | None = None) -> tuple[list[dict], dict, dict, str]:
+    """(picks, new state, settings, now) from the live pools; writes nothing."""
+    conf = c.load_config()
+    now = now or c.utcnow().strftime("%Y-%m-%d")
+    cfg = settings(conf.learning)
+    payload = gh.build_payload(cl.load_ledger(), conf, now)
+    rows = payload["findings"] + payload["editorial"]
+    state = load_state()
+    picks = select(candidates(rows, conf.learning, cfg, now), state, cfg, now)
+    return picks, remember(state, picks, now), cfg, now
+
+
+def cmd_write(dry_run: bool) -> int:
+    picks, state, cfg, now = build()
+    text = render(picks, state, cfg, now)
+    if dry_run:
+        print(text)
+        return 0
+    c.save_json(STATE_FILE, state)
+    (c.ROOT / "docs").mkdir(exist_ok=True)
+    (c.ROOT / "docs" / OUT_FILE).write_text(text, encoding="utf-8")
+    print(message(picks, now))
+    return 0
+
+
+def cmd_mark(item_id: str, status: str, note: str) -> int:
+    state = load_state()
+    if item_id not in state["items"] and item_id not in {
+        i for rec in state["weeks"].values() for i in rec.get("ids") or []
+    }:
+        print(f"weekly_learn: no listed item with id {item_id!r}", file=sys.stderr)
+        return 1
+    state["marks"][item_id] = {
+        "status": status,
+        "note": " ".join(note.split())[:200],
+        "on": c.utcnow().strftime("%Y-%m-%d"),
+    }
+    c.save_json(STATE_FILE, state)
+    print(f"marked {item_id} {status}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    ap.add_argument("--due", action="store_true", help="exit 0 on the weekly weekday")
+    ap.add_argument("--dry-run", action="store_true", help="print the list, write nothing")
+    sub = ap.add_subparsers(dest="cmd")
+    mk = sub.add_parser("mark")
+    mk.add_argument("id")
+    mk.add_argument("status", choices=STATUSES)
+    mk.add_argument("--note", default="")
+    args = ap.parse_args(argv)
+    if args.cmd == "mark":
+        return cmd_mark(args.id, args.status, args.note)
+    if args.due:
+        return 0 if is_due(settings(c.load_config().learning)) else 1
+    return cmd_write(args.dry_run)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
