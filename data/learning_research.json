@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "weeks": {
+    "2026-W48": {
+      "generated": "2026-11-29",
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.3691,
+      "proposed": 9,
+      "kept": 8,
+      "dropped": {
+        "already in the pipeline": 1
+      },
+      "items": [
+        {
+          "id": "res-ade3122cc9bd",
+          "title": "Help Net Security: Cairn AI pentest framework keeps turning up in real attacks",
+          "quote": "Amazon advises defenders to prioritize high-confidence detections that trigger an automated response",
+          "summary": "A Chinese-nexus actor ran autonomous agents on the open-source Cairn framework against university servers, failed for about a day, then found a zero-day in a medical imaging AI application. Other firms have also documented Cairn in real attacks.",
+          "learn": "Autonomous agents persist through failures and can pivot to a zero-day in niche AI software, so response has to be automated for high-confidence detections.",
+          "try_title": "Wire one high-confidence detection to an auto-response",
+          "try": "Choose one detection you already trust, such as a credential-file read from a web server process, and connect it to an automatic containment step like isolating the host or revoking the token. Test it on a lab box.",
+          "url": "https://www.helpnetsecurity.com/2026/11/23/cairn-ai-agents-autonomous-attacks/",
+          "date": "2026-11-23",
+          "page_checked": true
+        },
+        {
+          "id": "res-bce74bce6678",
+          "title": "Okta and Permiso: AI agents sign up with mail.tm disposable email",
+          "quote": "Bot detection and CAPTCHA challenges were generally effective in stopping the observed activity.",
+          "summary": "Okta Threat Intelligence and Permiso found AI agents creating accounts on Auth0 and Okta tenants with open self-registration, mostly using mail.tm family email addresses. The signups often appear alongside other agentic recon and intrusion attempts.",
+          "learn": "Disposable-email signups from agents are an early, cheap signal of agentic reconnaissance on any app with public self-registration.",
+          "try_title": "Alert on disposable-email signups in your auth logs",
+          "try": "Export recent signup events from your identity provider, count registrations from mail.tm family domains and other disposable domains, and add a block or step-up challenge plus an alert on bursts.",
+          "url": "https://www.okta.com/blog/threat-intelligence/ai-agents-prefer-specific-disposable-email-services-during-ident/",
+          "date": "2026-11-23",
+          "page_checked": true
+        },
+        {
+          "id": "res-9b531e94180b",
+          "title": "Google adds semantic governance policies to block agent tool calls before they run",
+          "quote": "Semantic governance policies complement, rather than replace, your disclosure controls and legal and compliance reviews",
+          "summary": "A preview feature on Google's Gemini platform checks each tool call an agent proposes against plain-language company rules and the user's original request, and blocks calls that fail. Verdicts and the judge's reasoning go to Cloud Logging, and Google advises starting in dry run m",
+          "learn": "An LLM judge outside the agent can enforce intent and policy at the tool-call boundary, but its verdicts vary, so log them and measure before enforcing.",
+          "try_title": "Build a dry-run tool-call judge for one agent",
+          "try": "For one agent, log each proposed tool call with the user request, ask a separate model whether the call matches the request and three written rules, and record verdicts without blocking. Review disagreements after a day of traffic.",
+          "url": "https://www.helpnetsecurity.com/2026/11/23/google-semantic-governance-policies/",
+          "date": "2026-11-23",
+          "page_checked": true
+        },
+        {
+          "id": "res-d03a4b25546f",
+          "title": "Google requires MCP or CLI access for Workspace AI agents from February 2027",
+          "quote": "Policy checks, data boundaries, and human confirmation have to live in the request path,",
+          "summary": "Google announced controls for Workspace and Google Cloud under which, from February 1, 2027, AI agents must connect through Workspace MCP servers or the CLI. The rules also add dedicated agent identities, human approval for sensitive actions and limits on third-party tool handlin",
+          "learn": "Platform vendors are moving agent access behind a mediated MCP layer with distinct agent identities, so your own agent integrations should be inventoried and ready for it.",
+          "try_title": "Inventory agents that touch Workspace data directly",
+          "try": "List every script, app or agent that reaches Google Workspace data through OAuth or direct API calls, note the identity each one uses, and mark which would break under an MCP-or-CLI-only rule.",
+          "url": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+          "date": "2026-11-26",
+          "page_checked": true
+        },
+        {
+          "id": "res-d503225d5fa3",
+          "title": "Anthropic opens Enterprise Frontier Safeguards public beta",
+          "quote": "Customers configure access policies and audit logging and encrypt safety data with their own keys.",
+          "summary": "Anthropic launched a public beta that detects potentially harmful AI activity across multiple interactions without retaining customer data. It analyzes conversations in customer-controlled cloud storage and produces Safety Cases for security teams that contain no prompts or respo",
+          "learn": "Misuse detection across sessions can be done without the vendor retaining prompts, which changes the privacy trade-off for monitoring AI use.",
+          "try_title": "Draft a cross-session AI misuse detection spec",
+          "try": "Write down three multi-conversation misuse patterns relevant to your org, such as repeated probing of internal systems, and the minimal metadata you would need to detect each without storing prompt text.",
+          "url": "https://www.helpnetsecurity.com/2026/11/25/anthropic-enterprise-frontier-safeguards-public-beta/",
+          "date": "2026-11-25",
+          "page_checked": true
+        },
+        {
+          "id": "res-f62ca0879191",
+          "title": "Xalgorix: open-source AI pentest agent with a separate verifier agent",
+          "quote": "The verifier is a separate agent role, not a second pass by the agent that found the bug",
+          "summary": "Xalgorix is a free Apache-2.0 pentest agent that has a separate verifier agent re-exploit each suspected bug and keeps unconfirmed findings for human review. The creator says false positive benchmarks exist but are unpublished, and the Docker image runs as root.",
+          "learn": "A separate verifier role is a useful pattern for cutting false positives in agent findings, but unpublished benchmarks and a root container mean you should test it before trusting it.",
+          "try_title": "Run Xalgorix against a lab app with known bugs",
+          "try": "Run it in a non-root, network-isolated container against a deliberately vulnerable app such as Juice Shop, with a local Ollama model, and compare confirmed versus unconfirmed findings with the known bug list.",
+          "url": "https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/",
+          "date": "2026-11-23",
+          "page_checked": true
+        },
+        {
+          "id": "res-e302a6283f91",
+          "title": "MINE: training-free defense against indirect prompt injection in RAG",
+          "quote": "Our method, MINE, is training-free and attack-agnostic, and it also serves as a query-conditioned reranker.",
+          "summary": "The paper proposes MINE, a training-free defense for retrieval-augmented generation that works by maximizing relevance rather than detecting attacks. It adds a long-context benchmark, LC-Inj-SQuAD, and reports the best accuracy-security trade-off among training-free defenses on f",
+          "learn": "Reranking retrieved passages by relevance can reduce injected-instruction influence without a trained detector, but the abstract names no released code, so results need reproducing.",
+          "try_title": "Test relevance reranking against injected RAG passages",
+          "try": "Take a small RAG setup, insert a few passages carrying injected instructions, and compare attack success with and without a query-conditioned reranker that drops low-relevance passages. Record accuracy loss too.",
+          "url": "https://arxiv.org/abs/2611.34188",
+          "date": "2026-11-25",
+          "page_checked": true
+        },
+        {
+          "id": "res-6f784865c53c",
+          "title": "Signal blocks built-in AI assistants from reading private messages",
+          "quote": "Signal is asking Apple, Google and Microsoft to provide a documented way for apps to opt out of AI access",
+          "summary": "Signal is blocking built-in OS AI assistants, such as Siri AI on iOS 27 and Gemini on supported Android devices, from capturing message content through screen reading. It admits gaps such as limited macOS support and wants documented opt-out mechanisms from the platform vendors.",
+          "learn": "OS-level AI assistants are a new data-exposure path for sensitive apps, and there is no standard opt-out yet.",
+          "try_title": "Check what OS assistants can read in your sensitive apps",
+          "try": "On a test phone with the system AI assistant enabled, open your most sensitive app and ask the assistant about the on-screen content. Note which screens it reads and whether any app-level flag blocks it.",
+          "url": "https://www.helpnetsecurity.com/2026/11/23/signal-blocks-ai-assistants-screenshots/",
+          "date": "2026-11-23",
+          "page_checked": true
+        }
+      ]
+    }
+  }
+}

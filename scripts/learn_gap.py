@@ -258,22 +258,36 @@ SAFE_URL = re.compile(
 CONTROL = re.compile("[\\x00-\\x1f\\x7f\\u202a-\\u202e\\u2066-\\u2069]")
 
 
+PLAIN_CAP = 4000  # characters read from one input; anything longer is cut before any pattern
+PLAIN_TOKEN_MAX = 200  # a whitespace-free run longer than this is junk, not a word
+_PLAIN_URL = re.compile(r"https?://\S+")
+_PLAIN_MAIL = re.compile(r"\S+@\S+\.\S+|\bwww\.\S+")
+_PLAIN_HOST = re.compile(
+    r"\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|co|ai|dev|app|xyz|info|gov|edu|me|ly|sh)\b\S*",
+    re.I,
+)
+
+
 def plain(text: str) -> str:
     """Third-party text made inert for a markdown line: no URLs, brackets, angle brackets,
     backticks or backslashes, so an arXiv or Hacker News title cannot add a live link or
-    HTML to a file that is merged unseen."""
-    text = CONTROL.sub(" ", str(text or ""))
-    text = re.sub(r"https?://\S+", "", text)
-    # Bare domains, www. hosts and e-mail addresses are auto-linked by GitHub's markdown.
-    text = re.sub(r"\S+@\S+\.\S+|\bwww\.\S+", "", text)
-    text = re.sub(
-        r"\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|co|ai|dev|app|xyz|info|gov|edu|me|ly|sh)\b\S*",
-        "",
-        text,
-        flags=re.I,
-    )
-    text = re.sub(r"[\[\]()<>`\\]", " ", text)
-    return " ".join(text.split())
+    HTML to a file that is merged unseen.
+
+    Bounded on purpose: the input is cut to PLAIN_CAP characters and the patterns run on one
+    whitespace-free token at a time, a token longer than PLAIN_TOKEN_MAX being dropped. Every
+    pattern here is token-local, so this removes exactly what running them on the whole text
+    did, but a hostile 20 KB run of "a." or "@" can no longer take minutes (measured on the
+    unbounded version by the PR #226 audit: quadratic and cubic)."""
+    text = CONTROL.sub(" ", str(text or "")[:PLAIN_CAP])
+    kept = []
+    for token in text.split():
+        if len(token) > PLAIN_TOKEN_MAX:
+            continue
+        # Bare domains, www. hosts and e-mail addresses are auto-linked by GitHub's markdown.
+        for pattern in (_PLAIN_URL, _PLAIN_MAIL, _PLAIN_HOST):
+            token = pattern.sub("", token)
+        kept.append(re.sub(r"[\[\]()<>`\\]", " ", token))
+    return " ".join(" ".join(kept).split())
 
 
 def _hits(text: str, terms: list[str]) -> int:

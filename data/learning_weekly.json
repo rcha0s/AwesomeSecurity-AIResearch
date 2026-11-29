@@ -16,22 +16,27 @@
         "inside-agentic-offensive-frameworks-intent-ids-09f606d944",
         "hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a",
         "where-scientists-draw-the-line-on-ai-agents-873777c804",
-        "gap-ade3122cc9bd",
+        "res-ade3122cc9bd",
+        "res-bce74bce6678",
+        "res-9b531e94180b",
+        "res-d03a4b25546f",
+        "res-d503225d5fa3",
+        "res-f62ca0879191",
+        "res-e302a6283f91",
+        "res-6f784865c53c",
         "gap-c717d04d5f55",
-        "gap-e302a6283f91",
         "gap-6014a04f08fa",
-        "gap-0812c3030fa5",
+        "gap-c32e6768edae",
         "gap-d305226424f3",
         "gap-0ad755f2681c",
         "gap-7cc653be9012",
         "gap-b240ca0b4059",
-        "gap-d71edeffcc4c",
-        "gap-d03a4b25546f",
+        "gap-8e8b96f1ade6",
         "gap-298956751301",
         "gap-3154e1379d9a",
-        "gap-8cd97ecf9944",
-        "gap-0046531a682f",
-        "gap-e1ccd20a1f2e"
+        "gap-abb9f28457f6",
+        "gap-861df69d686c",
+        "gap-0046531a682f"
       ]
     }
   },
@@ -269,6 +274,78 @@
       "first_week": "2026-W48",
       "title": "Product showcase: Norton helps Claude users uncover the telltale signs of fraud The Norton connector for Claude brings…",
       "url": "https://www.helpnetsecurity.com/2026/11/27/product-showcase-norton-claude-scam-detection/",
+      "tier": "gap"
+    },
+    "res-ade3122cc9bd": {
+      "first_week": "2026-W48",
+      "title": "Help Net Security: Cairn AI pentest framework keeps turning up in real attacks",
+      "url": "https://www.helpnetsecurity.com/2026/11/23/cairn-ai-agents-autonomous-attacks/",
+      "tier": "research"
+    },
+    "res-bce74bce6678": {
+      "first_week": "2026-W48",
+      "title": "Okta and Permiso: AI agents sign up with mail.tm disposable email",
+      "url": "https://www.okta.com/blog/threat-intelligence/ai-agents-prefer-specific-disposable-email-services-during-ident/",
+      "tier": "research"
+    },
+    "res-9b531e94180b": {
+      "first_week": "2026-W48",
+      "title": "Google adds semantic governance policies to block agent tool calls before they run",
+      "url": "https://www.helpnetsecurity.com/2026/11/23/google-semantic-governance-policies/",
+      "tier": "research"
+    },
+    "res-d03a4b25546f": {
+      "first_week": "2026-W48",
+      "title": "Google requires MCP or CLI access for Workspace AI agents from February 2027",
+      "url": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+      "tier": "research"
+    },
+    "res-d503225d5fa3": {
+      "first_week": "2026-W48",
+      "title": "Anthropic opens Enterprise Frontier Safeguards public beta",
+      "url": "https://www.helpnetsecurity.com/2026/11/25/anthropic-enterprise-frontier-safeguards-public-beta/",
+      "tier": "research"
+    },
+    "res-f62ca0879191": {
+      "first_week": "2026-W48",
+      "title": "Xalgorix: open-source AI pentest agent with a separate verifier agent",
+      "url": "https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/",
+      "tier": "research"
+    },
+    "res-e302a6283f91": {
+      "first_week": "2026-W48",
+      "title": "MINE: training-free defense against indirect prompt injection in RAG",
+      "url": "https://arxiv.org/abs/2611.34188",
+      "tier": "research"
+    },
+    "res-6f784865c53c": {
+      "first_week": "2026-W48",
+      "title": "Signal blocks built-in AI assistants from reading private messages",
+      "url": "https://www.helpnetsecurity.com/2026/11/23/signal-blocks-ai-assistants-screenshots/",
+      "tier": "research"
+    },
+    "gap-c32e6768edae": {
+      "first_week": "2026-W48",
+      "title": "Agent security: prompt injection and permissions",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBrQVVDbWxPeExfY1BHLVAyN05RdFA0Nm9zcDk4ejVfdlo3Q0lXQ25Zb2Y4UDdYTzB6bDRROUhKcEhuNmlKeGFDRTExOFNENWdidzFSRE5ra1NzRmhseEZoM2dSODF0eU1jT0xPV190bHlfSkxJWmxtUDBDRzlfazQ?oc=5",
+      "tier": "gap"
+    },
+    "gap-8e8b96f1ade6": {
+      "first_week": "2026-W48",
+      "title": "Gemini 4 Neon and Opus 5.5 jailbreak, a viral X prompt and no proof",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUFFnU1l0bVZfbTBDN3dFR2pGc05abGlxZ2N2Z2N1bVF6enQ2RF9RX0pDc2NsbnlZd19qZkh2NXBIV2tFcmpiVFEwTk9mWktNd3l3NXFPbkRSWlcyb0prWHR1aEhxeTZIek50a24tSXNsRGlfS3l4Q294QS1ncU44cTQ2eUtheVBVM2EwdEJsbXBwa29YOGZTLW1tTjc2TGM?oc=5",
+      "tier": "gap"
+    },
+    "gap-abb9f28457f6": {
+      "first_week": "2026-W48",
+      "title": "Trojanmaxxing: One-shotting VLM backdoors with weight-space programming",
+      "url": "https://arxiv.org/abs/2611.27425",
+      "tier": "gap"
+    },
+    "gap-861df69d686c": {
+      "first_week": "2026-W48",
+      "title": "How Tool Calling Works in AI Agents: Schemas, Calls, MCP",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE13UkRiU0N5ekVoLVlTekU3QXZGX3pPSncwM1k1UWdWa0dZWlJ0NUdTOE1hTmdKODBNWXZ2VzdZRGlFMVkwNkNBdTdGc05KNUszc2RCTFZFMlFpdmpqOE04QjlVSkxSaEs3X0VaMjcyUDItQkE?oc=5",
       "tier": "gap"
     }
   }

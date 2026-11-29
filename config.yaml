@@ -115,9 +115,20 @@ focus:
 # F13): everything verified in AI security / AI research of the last `days` that is not a
 # patch notice, in three tiers (Try / Understand / Watch), at most `max`. An unmarked item
 # is shown for `carry_weeks` weeks; tried and skipped ones never return. `weekday`: 0 =
-# Monday ... 6 = Sunday (env LEARN_WEEKDAY overrides; `any` runs daily). No model, no spend.
+# Monday ... 6 = Sunday (env LEARN_WEEKDAY overrides; `any` runs daily). The list itself
+# spends nothing. `research` is the one weekly model pass (scripts/run_weekly_research.sh,
+# the weekly-research skill; approved by Rohan 2026-11-29): one contained Sonnet session with
+# web read tools searches the week, and code keeps an item only if the session's quote is on
+# the page code fetches itself. Hard caps: `max_usd`, `max_turns`, `wall_s`. Its measured
+# cost is printed under the list. `enabled: false` turns it off.
 learning:
-  weekly: {days: 7, max: 12, carry_weeks: 2, weekday: 6, topics: [ai-security, ai-research]}
+  weekly:
+    days: 7
+    max: 12
+    carry_weeks: 2
+    weekday: 6
+    topics: [ai-security, ai-research]
+    research: {enabled: true, max_usd: 3.0, max_turns: 40, wall_s: 1200, model: claude-sonnet-5-5}
   days: 14
   max: 3
   min_pointers: 1
