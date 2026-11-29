@@ -163,6 +163,17 @@ def keyword_scores(text: str, domains: list[Domain]) -> dict[str, int]:
     return {d.id: sum(1 for kw in d.keywords if kw in text) for d in domains}
 
 
+def excluded_term_hit(text: str, terms) -> str | None:
+    """The first excluded term found in `text`, else None. A term matches as whole
+    words (a plural `s`/`es` is allowed), never inside a longer word: the substring
+    match dropped every title containing "tutorial" because of the term `tutor`."""
+    text = (text or "").lower()
+    for term in terms:
+        if re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?:e?s)?(?![a-z0-9])", text):
+            return term
+    return None
+
+
 def entry_key(entry: dict) -> str:
     """The key `entry_overrides` uses: the entry id, else its source URL."""
     if entry.get("id"):
