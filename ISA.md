@@ -1,6 +1,6 @@
 ---
 phase: climbing
-progress: 65/80
+progress: 66/84
 principal_stated_goal: "Create a plan for what needs to be done here in terms of making this more sustainable. Auto-deployed so I don't need to even review it on a day-to-day basis. But I want to do some evaluation that the generation as well as testing code is very reliable and is cost-efficient. And is also capturing all the important stories that are relevant on a day-to-day basis. And I want to run this on the cloud ... but have an option of running it locally on this machine and not on the Windows machine. So basically, remove that configuration completely."
 ---
 
@@ -177,7 +177,19 @@ Why: Rohan, 2026-11-29: "find all of the implicit state machines in my app", the
 - [ ] ISC-76: A day whose scan PR is already open or merged is never re-run by a catch-up, and the `scan-failure` issue closes when a scan reaches its PR (probe: `test_a_scan_pr_already_open_for_today_blocks_the_catch_up`, `test_post_closes_the_open_scan_failure_issue`). `done` keeps meaning "PR opened". PR #214
 - [ ] ISC-77: The catch-up pool is charged like the month: a killed run costs a typical run, the newest reservation its ceiling (probe: `test_catchup_spend_charges_a_dead_catch_up_a_typical_run_like_the_month_does`; the real ledger replays to $11.63 spent in November, not $50). Rohan's call: it reverses an earlier 'conservative on purpose' test. PR #215
 - [ ] ISC-78: `retry_max_usd` holds on the catch-up path: no catch-up follows an analysis-empty run that cost the cap or more (probe: `test_a_dear_analysis_empty_run_is_not_re_run_by_the_catch_up_path`). Rohan's call: spend against coverage. PR #215
-- [ ] ISC-79: A scan PR GitHub will not merge, or whose test job failed only on the runner, cannot starve newer PRs or be skipped for good: a refused merge or unblock is skipped until main moves; only a failed merge gate or merge-into-main step records a refusal, with a link to the job log (probe: `tests/test_automerge.py`, 73 tests; Opus and Argon reviews). Human merge: security boundary. PR #216
+- [ ] ISC-79: A scan PR GitHub will not merge, or whose test job failed only on the runner, cannot starve newer PRs or be skipped for good: a refused merge or unblock is skipped until main moves; only a failed merge gate or merge-into-main step records a refusal, with a link to the job log (probe: `tests/test_automerge.py`, 81 tests; an Opus audit and an Argon pass that timed out and fell back to its own read). After the reviews: a 30-minute job timeout and a cancelled gate counts as the head's failure, the PR fetch is not a recorded step, and only a 4xx refusal of the merge is recorded. Human merge: security boundary. PR #216
+
+### F13 · A weekly learn-and-try list (2026-11-29)
+Why: Rohan, 2026-11-29: "find everything that has happened this week in ai security/ research that should be added into learnings for the user to learn about or upskill/experiment on. Figure out a way to add to the pipeline to iteratively come up with such a list weekly". The What to learn lane (F11) is a hard filter for three items: in the last 7 days the pipeline held 57 rows, 5 learning candidates, and 1 passed.
+
+- [ ] ISC-80: Once a week the pipeline writes `docs/learn-weekly.md` from verified AI-security and AI-research rows of the last 7 days, in three tiers (Try: links the work and has a step; Understand; Watch), ranked by goals, proof, parties and composite, at most 12 (probe: `tests/test_weekly_learn.py`, 20 tests; real data: 12 items on 2026-11-29, 4 to try and 8 to understand). PR #219
+- [ ] ISC-81: The list iterates: an item marked `tried` or `skip` never returns, `queued` keeps its own section, an unmarked item drops after `carry_weeks` weeks, so each week is new items (probe: `test_tried_and_skipped_never_return_and_queued_stays_listed`, `test_an_unmarked_item_drops_after_carry_weeks_and_new_ones_replace_it`). Unverified: the Mac wrapper builds it on a real Sunday scan (the wiring test is static). PR #219
+- [x] ISC-A9 (anti): The weekly list never calls a model or the network and never shows a title, link, step or lesson that is not a pool row's own field, so it costs nothing and cannot invent a source (probe: the module imports no HTTP or LLM client; every rendered field comes from the row). Not built, needs Rohan's go because it spends: a weekly model pass that writes a 1-3 hour experiment per Try item, and a gap sweep of sources the daily scan misses.
+
+### F14 · Slowness is a bug (2026-11-29)
+Why: Rohan, 2026-11-29: "Slowness is a bug. Never mistake patience for progress. When a workflow drags, stop waiting it out; diagnose the bottleneck, fix it before you run it again, and record reusable findings in your project notes." The suite took about 45 minutes serial while I waited on it.
+
+- [ ] ISC-82: The test suite has a fast loop and runs in parallel in CI: `pytest -m "not slow" -n auto` skips the ~170 shell end-to-end tests (50-125 s each; every script start costs 1-2 s) and took 3m20s on 6 workers on a loaded Mac; CI and the render job run `pytest -n auto`. The findings are in AGENTS.md. Not claimed: 10x in CI wall time (a 4-vCPU runner gives about 3-4x; this PR's check is the first measurement). Next lever: lazy `requests`/`truststore` in `common.py`. PR #218
 
 ## Decisions
 
