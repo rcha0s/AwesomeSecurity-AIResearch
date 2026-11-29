@@ -190,7 +190,7 @@ Why: Rohan, 2026-11-29: "find everything that has happened this week in ai secur
 ### F14 · Slowness is a bug (2026-11-29)
 Why: Rohan, 2026-11-29: "Slowness is a bug. Never mistake patience for progress. When a workflow drags, stop waiting it out; diagnose the bottleneck, fix it before you run it again, and record reusable findings in your project notes." The suite took about 45 minutes serial while I waited on it.
 
-- [ ] ISC-82: The test suite has a fast loop and runs in parallel in CI: `pytest -m "not slow" -n auto` skips the ~170 shell end-to-end tests (50-125 s each; every script start costs 1-2 s) and took 3m20s on 6 workers on a loaded Mac; CI and the render job run `pytest -n auto`. The findings are in AGENTS.md. Measured, not 10x: GitHub CI ran 6:00 serial and 4:00 parallel (1.5x); the 45 minutes was a loaded Mac, where the fast loop is the real win. Next lever: lazy `requests`/`truststore` in `common.py`. PR #218
+- [ ] ISC-82: The test suite has a fast loop and runs in parallel in CI: `pytest -m "not slow" -n auto` skips the 66 shell end-to-end tests (of 2,674; counted by `pytest -m slow --collect-only`) (50-125 s each; every script start costs 1-2 s) and took 3m20s on 6 workers on a loaded Mac; CI and the render job run `pytest -n auto`. The findings are in AGENTS.md. Measured, not 10x: GitHub CI ran 6:00 serial and 4:00 parallel (1.5x); the 45 minutes was a loaded Mac, where the fast loop is the real win. Next lever: lazy `requests`/`truststore` in `common.py`. PR #218
 
 ## Decisions
 
