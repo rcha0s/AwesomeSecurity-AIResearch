@@ -111,7 +111,13 @@ focus:
 # `min_pointers` is 1 (Rohan, 2026-11-14): proof is what separates a result from noise, a
 # second publisher is usually an echo of one vendor post, and more independent parties
 # still rank a row first. Of the 10 candidates on 11-14 the old 2 passed none.
+# `weekly` is the wider weekly sweep (scripts/weekly_learn.py -> docs/learn-weekly.md, ISA
+# F13): everything verified in AI security / AI research of the last `days` that is not a
+# patch notice, in three tiers (Try / Understand / Watch), at most `max`. An unmarked item
+# is shown for `carry_weeks` weeks; tried and skipped ones never return. `weekday`: 0 =
+# Monday ... 6 = Sunday (env LEARN_WEEKDAY overrides; `any` runs daily). No model, no spend.
 learning:
+  weekly: {days: 7, max: 12, carry_weeks: 2, weekday: 6, topics: [ai-security, ai-research]}
   days: 14
   max: 3
   min_pointers: 1
