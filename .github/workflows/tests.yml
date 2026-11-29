@@ -24,10 +24,12 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt pytest
+        run: pip install -r requirements.txt pytest pytest-xdist
 
+      # Parallel: most of the wall time is ~170 end-to-end shell tests that each spawn
+      # dozens of processes and share nothing (a throwaway repo per test).
       - name: Run tests
-        run: pytest -q
+        run: pytest -q -n auto
 
       # ISC-24: deterministic integrity of the pools and the rendered site
       # (grounded quotes, article citations, taxonomy IDs, http(s) URLs, no
