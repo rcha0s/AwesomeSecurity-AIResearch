@@ -48,11 +48,15 @@ import learn_gap as lg
 STAGE_FILE = c.DATA_DIR / "_scan_research_out.json"  # gitignored; the session writes only this
 STATE_FILE = c.DATA_DIR / "learning_research.json"
 LIMITS = {"title": 140, "quote": 240, "summary": 280, "learn": 220, "try_title": 90, "try": 260}
-MIN_QUOTE_WORDS = 6
+MIN_QUOTE_WORDS = 10
 MAX_ITEMS = 16
+STAGE_MAX_BYTES = 64_000  # a larger stage file is not read at all
+FIELD_READ_FACTOR = 4  # a raw field is cut to this many times its limit before any pattern runs
 PAGE_MAX = 1_500_000
 REDIRECT_HOPS = 4
+FETCH_DEADLINE_S = 30  # one page, all hops and reads together
 MERGE_TIME_CAP_S = 180
+DATE_SLACK_DAYS = 3
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 Fetcher = Callable[[str], tuple[int, str, str]]  # url -> (status, final_url, page text)
@@ -62,8 +66,11 @@ Fetcher = Callable[[str], tuple[int, str, str]]  # url -> (status, final_url, pa
 def load_stage(path: Path | None = None) -> list[dict]:
     """The session's staged items, shape-checked: a list of dicts with string fields only.
     Anything else (a corrupt file, a non-list) reads as no items."""
+    target = path or STAGE_FILE
     try:
-        raw = json.loads((path or STAGE_FILE).read_text(encoding="utf-8"))
+        if target.stat().st_size > STAGE_MAX_BYTES:
+            return []
+        raw = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
     items = raw.get("items") if isinstance(raw, dict) else raw
@@ -80,7 +87,7 @@ def clean_item(raw: dict, cutoff: str, today: str) -> tuple[dict | None, str]:
     """(inert item, '') or (None, why it was refused). Field lengths, https URL, date window."""
     out: dict = {}
     for field, limit in LIMITS.items():
-        text = lg.plain(raw.get(field, ""))
+        text = lg.plain(str(raw.get(field, ""))[: limit * FIELD_READ_FACTOR])
         if not text:
             return None, f"missing {field}"
         out[field] = text[:limit].rstrip()
@@ -119,53 +126,103 @@ def _resolve(host: str) -> list[str]:
     return sorted({info[4][0] for info in socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)})
 
 
-def fetch_page(url: str, resolve: Callable[[str], list[str]] | None = None) -> tuple[int, str, str]:
+def fetch_page(
+    url: str,
+    resolve: Callable[[str], list[str]] | None = None,
+    clock: Callable[[], float] = time.monotonic,
+) -> tuple[int, str, str]:
     """GET `url` following redirects by hand, re-checking every hop is a public https URL.
-    Returns (status, final url, text); (0, url, "") when a hop is refused or the fetch fails."""
+    Returns (status, final url, text); (0, url, "") when a hop is refused, the fetch fails or
+    FETCH_DEADLINE_S passes (a server that trickles one byte at a time cannot hold the merge)."""
     import requests  # local import keeps offline unit tests import-clean
 
     headers = {"User-Agent": c.HTTP_USER_AGENT}
     current = url
+    started = clock()
     for _ in range(REDIRECT_HOPS + 1):
-        if not public_url(current, resolve):
+        if not public_url(current, resolve) or clock() - started > FETCH_DEADLINE_S:
             return 0, current, ""
         try:
             resp = requests.get(
-                current, timeout=25, headers=headers, allow_redirects=False, stream=True
+                current, timeout=(5, 15), headers=headers, allow_redirects=False, stream=True
             )
         except Exception:  # noqa: BLE001 - a failed fetch is a dropped item
             return 0, current, ""
-        if resp.status_code in (301, 302, 303, 307, 308) and resp.headers.get("location"):
-            current = urllib.parse.urljoin(current, resp.headers["location"])
-            continue
-        body = b""
-        for chunk in resp.iter_content(65536):
-            body += chunk
-            if len(body) > PAGE_MAX:
-                break
-        return resp.status_code, current, body.decode(resp.encoding or "utf-8", "replace")
+        try:
+            if resp.status_code in (301, 302, 303, 307, 308) and resp.headers.get("location"):
+                current = urllib.parse.urljoin(current, resp.headers["location"])
+                continue
+            body = b""
+            for chunk in resp.iter_content(65536):
+                body += chunk
+                if len(body) > PAGE_MAX or clock() - started > FETCH_DEADLINE_S:
+                    return 0, current, ""
+            return resp.status_code, current, _decode(body, resp.encoding)
+        except Exception:  # noqa: BLE001 - a read that fails is a dropped item
+            return 0, current, ""
+        finally:
+            close = getattr(resp, "close", None)
+            if close:
+                close()
     return 0, current, ""
 
 
+def _decode(body: bytes, encoding: str | None) -> str:
+    """Text from the bytes; a charset the server names that Python does not know (or a codec
+    that is not a text one) falls back to UTF-8 instead of crashing the merge."""
+    try:
+        return body.decode(encoding or "utf-8", "replace")
+    except (LookupError, TypeError):
+        return body.decode("utf-8", "replace")
+
+
 # --- Grounding -----------------------------------------------------------------------------
+VOID_TAGS = frozenset(
+    "area base br col embed hr img input link meta param source track wbr".split()
+)
+# Not `form`: some sites wrap the whole page in one, and skipping it would blank every quote.
+SKIP_TAGS = frozenset("script style noscript template nav footer aside svg head".split())
+HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
+
+
 class _Text(HTMLParser):
-    """The visible text of a page: no scripts or styles."""
+    """The text a reader sees as the page's content: not scripts or styles, not navigation,
+    footers, sidebars or templates, and not elements marked hidden. Boilerplate and
+    hidden text can no longer 'ground' a quote."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
-        self._skip = 0
+        self._open: list[str] = []
+        self._skip_at: int | None = None  # stack depth at which skipping began
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
-        if tag in ("script", "style", "noscript"):
-            self._skip += 1
+        if tag in VOID_TAGS:
+            return
+        self._open.append(tag)
+        if self._skip_at is None and self._is_hidden(tag, dict(attrs)):
+            self._skip_at = len(self._open)
+
+    @staticmethod
+    def _is_hidden(tag: str, attrs: dict) -> bool:
+        return (
+            tag in SKIP_TAGS
+            or "hidden" in attrs
+            or str(attrs.get("aria-hidden", "")).lower() == "true"
+            or bool(HIDDEN_STYLE.search(str(attrs.get("style") or "")))
+        )
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in ("script", "style", "noscript") and self._skip:
-            self._skip -= 1
+        if tag not in self._open:
+            return  # a stray end tag closes nothing
+        while self._open:
+            if self._open.pop() == tag:
+                break
+        if self._skip_at is not None and len(self._open) < self._skip_at:
+            self._skip_at = None
 
     def handle_data(self, data: str) -> None:
-        if not self._skip:
+        if self._skip_at is None:
             self.parts.append(data)
 
 
@@ -183,9 +240,44 @@ def page_text(html: str) -> str:
 
 
 def quote_on_page(quote: str, html: str) -> bool:
-    """The session's verbatim quote appears in the page's visible text (typography ignored)."""
+    """The session's verbatim quote (at least MIN_QUOTE_WORDS words) appears, word for word, in
+    the page's content text. Typography and punctuation are ignored; a partial word is not a
+    match."""
     needle = norm(quote)
-    return len(needle.split()) >= MIN_QUOTE_WORDS and needle in page_text(html)
+    return len(needle.split()) >= MIN_QUOTE_WORDS and f" {needle} " in f" {page_text(html)} "
+
+
+PAGE_DATE = re.compile(
+    r"""(?:article:published_time|datePublished|og:published_time|pubdate|"date"|itemprop=["']datePublished["'])"""
+    r"""[^0-9]{0,40}(\d{4}-\d{2}-\d{2})""",
+    re.I,
+)
+TIME_TAG = re.compile(r"<time[^>]+datetime=[\"']?(\d{4}-\d{2}-\d{2})", re.I)
+
+
+def page_date(html: str) -> str:
+    """The publish date the page itself declares (meta tag, JSON-LD or a <time datetime>), as
+    YYYY-MM-DD, or '' when it declares none. The model's date is only a claim."""
+    head = html[:PAGE_MAX]
+    found = PAGE_DATE.search(head) or TIME_TAG.search(head)
+    return found.group(1) if found else ""
+
+
+def date_matches(model_day: str, html: str) -> tuple[bool, bool]:
+    """(consistent, declared): False/True when the page declares a date more than DATE_SLACK_DAYS
+    from the model's; True/False when the page declares none (unverified, kept and flagged)."""
+    declared = page_date(html)
+    if not declared:
+        return True, False
+    try:
+        gap = abs(
+            (
+                datetime.strptime(declared, "%Y-%m-%d") - datetime.strptime(model_day, "%Y-%m-%d")
+            ).days
+        )
+    except ValueError:
+        return True, False
+    return gap <= DATE_SLACK_DAYS, True
 
 
 # --- Merge ---------------------------------------------------------------------------------
@@ -235,6 +327,8 @@ def merge(
                 drop(f"page not readable (status {status})")
             elif not quote_on_page(item["quote"], html):
                 drop("quote not on the page")
+            elif not date_matches(item["date"], html)[0]:
+                drop("date not the page's date")
             else:
                 seen.add(key)
                 kept.append(
@@ -242,6 +336,7 @@ def merge(
                         "id": "res-" + hashlib.sha1(item["url"].encode()).hexdigest()[:12],
                         **item,
                         "page_checked": True,
+                        "date_checked": date_matches(item["date"], html)[1],
                     }
                 )
     return kept, dropped
@@ -276,10 +371,35 @@ def record(
     return state
 
 
+def trusted_item(item: object) -> dict | None:
+    """A state-file record re-validated as if it had just been staged. The state file is a
+    tracked data file; code that read it back on trust would render whatever anything wrote
+    there. Fields are made inert again, the URL and date re-checked, the id re-derived."""
+    if not isinstance(item, dict) or item.get("page_checked") is not True:
+        return None
+    out: dict = {}
+    for field, limit in LIMITS.items():
+        text = lg.plain(str(item.get(field, ""))[: limit * FIELD_READ_FACTOR])[:limit].rstrip()
+        if not text:
+            return None
+        out[field] = text
+    url, day = str(item.get("url", "")), str(item.get("date", ""))
+    if not (url.startswith("https://") and lg.SAFE_URL.fullmatch(url) and DATE_RE.match(day)):
+        return None
+    out.update(
+        url=url,
+        date=day,
+        id="res-" + hashlib.sha1(url.encode()).hexdigest()[:12],
+        page_checked=True,
+        date_checked=item.get("date_checked") is True,
+    )
+    return out
+
+
 def current_items(state: dict, now: str) -> tuple[list[dict], dict]:
-    """This ISO week's verified items and the week's meta (cost, counts)."""
+    """This ISO week's verified items (re-validated on read) and the week's meta."""
     rec = state.get("weeks", {}).get(week_id(now)) or {}
-    items = [i for i in rec.get("items") or [] if isinstance(i, dict) and i.get("page_checked")]
+    items = [t for t in map(trusted_item, rec.get("items") or []) if t]
     return items, {k: v for k, v in rec.items() if k != "items"}
 
 
@@ -311,7 +431,7 @@ def summarize_session(path: Path) -> str:
         if isinstance(denials, list)
         else []
     )
-    closing = lg.plain(str(data.get("result") or ""))[:200]
+    closing = lg.plain(str(data.get("result") or "")[:600])[:200]
     return (
         f"[research] ended: subtype={str(data.get('subtype', '?'))[:40]} turns={data.get('num_turns', '?')} "
         f"denied_tools={names or 'none'} closing={closing!r}"

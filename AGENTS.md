@@ -278,15 +278,35 @@ only network use is the gap sweep below.
   the weekly research pass"; a research item wins over a gap or roundup item for the same page.
   The summary, lesson and experiment are the model's words and the list says so.
 - **Its lockdown is its own** (`scan_containment.sh`, `contained_research_claude`), not a
-  loosened copy of the scan's: web read tools (WebSearch, WebFetch) plus Read, and exactly one
-  writable file; no shell, no Edit, no agents, no MCP, no reads outside the repo or of
-  `~/.ssh`, `~/.claude`, `~/.config`, `.env`. It reads attacker-controlled pages, so the design
-  assumes a page can fully steer it: the worst it can do is write a wrong claim into one file
-  that code then checks, and issue web fetches (it could put repo content, which is public,
-  into a URL). Bounded by `max_usd` ($3), `max_turns` (40) and a wall-clock alarm (1200 s).
-  Not on the scan's budget ledger (like the golden run); each run's cost is recorded beside
-  its items. Soft: a failure exits 0 and the list builds without research items.
-  `learning.weekly.research.enabled: false` turns it off.
+  loosened copy of the scan's: WebSearch, WebFetch, Read and Write, and exactly one writable
+  file, allowed as `Edit(data/_scan_research_out.json)` (Claude Code scopes every file write
+  under Edit rules: an `Edit(**)` deny, or a `Write(<path>)` allow alone, left the first three
+  real runs unable to write). No shell, no Glob or Grep, no agents, no MCP, no reads outside
+  the repo, of `~/.ssh`, `~/.claude`, `~/.config`, `.env*`, `.claude/**`, `data/_*` or `.git`.
+  It reads attacker-controlled pages, so the design assumes a page can fully steer it: the
+  worst it can do is write a wrong claim into one file that code then checks, and issue web
+  fetches (a channel to the outside; what it can read in a scheduled run is a fresh worktree
+  of public repo files). **The daily scan session cannot write `data/learning_*.json`** (a
+  deny in `SETTINGS`), and `learn_research.trusted_item` re-validates every state record on
+  read (inert text, https URL, date, id), so a forged record renders nothing live.
+- **Bounds, from the PR #226 audit.** Money: `max_usd` ($3), `max_turns` (40), and one pass
+  per ISO week by a marker outside the worktree (`~/.local/share/awesomesec-runner/research-week`;
+  a failed pass still uses the week), so an analysis-empty retry or a Monday catch-up cannot
+  start a second session. Time: a wall alarm (1200 s) that kills claude itself (the runner
+  `exec`s it; as a child of the alarmed shell it survived as an orphan), 240 s alarms on the
+  code steps after it, a 64 KB cap on the stage file, a 30 s deadline per fetched page, and
+  `learn_gap.plain` bounded (input cut to 4,000 characters, patterns run per token, a token over
+  200 characters dropped: it was quadratic on "a." runs and cubic on "@" runs, enough to hang
+  the scan before `post`). Not on the scan's budget ledger (like the golden run); each run's
+  cost is recorded beside its items. Soft: a failure exits 0 and the list builds without
+  research items. `learning.weekly.research.enabled: false` turns it off.
+- **What the check proves, and what it does not.** Code keeps an item only if a quote of ten or
+  more words is in the page's content text as whole words (not in nav, footer, aside, template
+  or hidden elements) and the page's own publish date, when it declares one, is within three
+  days of the model's. That proves the page says those words. It does not prove the title,
+  summary, lesson or experiment are right (the model's words), or that the host is
+  trustworthy (no credibility floor), and a page that declares no date keeps the model's, shown
+  as "the page declares none". The heading says exactly that.
 - Not built: a model pass over the pipeline's own Try items to write a longer experiment.
 
 ## Findings vs claims (two different questions)

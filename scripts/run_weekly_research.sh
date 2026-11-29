@@ -12,7 +12,10 @@
 #      Survivors and the measured cost land in data/learning_research.json.
 #   3. weekly_learn.py then renders them under "Found by the weekly research pass".
 #
-# Bounded three ways: --max-budget-usd and --max-turns on the session, and a wall-clock alarm.
+# Bounded four ways: --max-budget-usd and --max-turns on the session, a wall-clock alarm that
+# kills claude itself (not a parent shell), an alarm on each code step after it (merge and
+# summarize read model-written files and attacker-chosen pages), and a marker outside the
+# worktree so a same-day retry or a catch-up day cannot run a second pass in one ISO week.
 # Not on the scan's budget ledger (like the golden run): its cost is recorded beside its items.
 # Soft: any failure is logged and exits 0, so the scan and the list never depend on it.
 set -uo pipefail
@@ -34,6 +37,19 @@ read -r enabled max_usd max_turns wall_s model < <("$PYTHON" scripts/weekly_lear
   { say "bad research limits; skipped"; exit 0; }
 [[ "$model" =~ ^[A-Za-z0-9._-]+$ ]] || { say "bad research model name; skipped"; exit 0; }
 
+# One pass per ISO week, kept outside the worktree (which is reset every run) so an
+# analysis-empty retry or the Monday-Wednesday catch-up cannot start a second $3 session.
+MARK="${RESEARCH_MARK:-$HOME/.local/share/awesomesec-runner/research-week}"
+week="$(date -u +%G-W%V)"
+if [[ "$(cat "$MARK" 2>/dev/null)" == "$week" ]]; then
+  say "already ran for $week; skipped"
+  exit 0
+fi
+mkdir -p "$(dirname "$MARK")" 2>/dev/null && echo "$week" >"$MARK" 2>/dev/null || say "cannot write the weekly marker $MARK (ignored)"
+wall_s="${RESEARCH_WALL_S:-$wall_s}"
+STEP_S=240
+step() { perl -e 'alarm shift; exec @ARGV' "$STEP_S" "$@"; }
+
 today="$(date -u +%F)"
 since="$(date -u -v-7d +%F 2>/dev/null || date -u -d '7 days ago' +%F)"
 OUT="$(mktemp)"
@@ -46,20 +62,20 @@ say "session starting: $model, cap \$$max_usd, $max_turns turns, ${wall_s}s wall
 # perl's alarm is the portable wall clock (macOS has no `timeout`).
 rc=0
 perl -e 'alarm shift; exec @ARGV' "$wall_s" bash -c \
-  'source scripts/scan_containment.sh; contained_research_claude "$@"' _ \
+  'source scripts/scan_containment.sh; RESEARCH_EXEC=1 contained_research_claude "$@"' _ \
   "$PROMPT" .claude/skills/weekly-research/SKILL.md "$max_usd" "$max_turns" "$model" \
   >"$OUT" 2>>"$LOG" || rc=$?
 [[ "$rc" == 0 ]] || say "session ended with rc $rc (a partial stage is still checked)"
 # Keep the session's JSON result (cost, turns, permission denials, its closing line) beside the
 # log: without it an empty pass cannot be told from a blocked one. data/_scan* is gitignored.
 cp "$OUT" data/_scan_research_result.json 2>/dev/null || true
-"$PYTHON" scripts/learn_research.py summarize "$OUT" 2>>"$LOG" | tee -a "$LOG" || true
+step "$PYTHON" scripts/learn_research.py summarize "$OUT" 2>>"$LOG" | tee -a "$LOG" || true
 
-cost="$("$PYTHON" scripts/learn_research.py cost-of "$OUT" 2>>"$LOG" || true)"
+cost="$(step "$PYTHON" scripts/learn_research.py cost-of "$OUT" 2>>"$LOG" || true)"
 say "session cost: ${cost:-unknown}"
 cost_args=()
 [[ "$cost" =~ ^[0-9]+(\.[0-9]+)?$ ]] && cost_args=(--cost "$cost")
 
-"$PYTHON" scripts/learn_research.py merge ${cost_args[@]+"${cost_args[@]}"} --model "$model" 2>>"$LOG" |
+step "$PYTHON" scripts/learn_research.py merge ${cost_args[@]+"${cost_args[@]}"} --model "$model" 2>>"$LOG" |
   tee -a "$LOG" || say "merge failed; the list is built without research items"
 exit 0

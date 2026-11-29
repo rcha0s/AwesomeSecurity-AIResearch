@@ -56,16 +56,17 @@ TIER_TITLES = {
     "try": "Try this week",
     "understand": "Understand",
     "watch": "Watch",
-    "research": "Found by the weekly research pass (page checked by code)",
+    "research": "Found by the weekly research pass (a quote from the page was found on it)",
     "gap": "Not in the pipeline yet (gap sweep)",
 }
 TIER_HINTS = {
     "try": "Links the work itself and has a step to take: something to run or build.",
     "understand": "Has a step or lessons but nothing to run yet: read it, then decide.",
     "watch": "News with no proof link yet: keep an eye on it.",
-    "research": "A model session searched the web and opened each page; code then fetched the "
-    "page itself and kept the item only because the session's verbatim quote is on it. "
-    "The summary, lesson and experiment are the model's words: read the source.",
+    "research": "A model session searched the web; code then fetched each page itself and kept "
+    "the item only because the session's verbatim quote (ten or more words) is in the page's "
+    "content text. That proves the page says those words, not that the summary is right. The "
+    "summary, lesson and experiment are the model's words: read the source.",
     "gap": "arXiv preprints, Hacker News threads and news of the week that the daily scan does not "
     "hold. Unvetted: candidates to read, not findings.",
 }
@@ -352,7 +353,12 @@ def research_item(res: dict) -> dict:
 
 def _why(item: dict) -> str:
     if item.get("research"):
-        return "quote checked on the page by code; summary, lesson and experiment are the model's"
+        date_note = (
+            "date matches the page"
+            if item["research"].get("date_checked")
+            else "date is the model's, the page declares none"
+        )
+        return f"a quote was found on the page by code; {date_note}; summary, lesson and experiment are the model's"
     if item.get("gap"):
         return item["gap"]["why"]
     bits = []

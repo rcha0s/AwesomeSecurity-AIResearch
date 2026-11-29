@@ -10,6 +10,7 @@ import subprocess
 import types
 from pathlib import Path
 
+import learn_gap as lg
 import learn_research as lr
 import pytest
 import weekly_learn as wl
@@ -165,7 +166,7 @@ def test_the_quote_must_be_in_the_visible_text_and_typography_is_ignored():
     )
     script_only = "<script>Prompt injection and tool poisoning appeared in 22% of flagged MCP servers</script>"
     assert not lr.quote_on_page(QUOTE, script_only)  # text inside <script> is not visible text
-    assert not lr.quote_on_page("22% of flagged MCP", PAGE)  # under six words
+    assert not lr.quote_on_page("22% of flagged MCP", PAGE)  # under ten words
 
 
 # --------------------------------------------------------------------------------------- merge
@@ -253,7 +254,9 @@ def test_research_items_render_in_their_own_section_with_the_cost_note_and_win_o
     note = wl.research_note({"model": "m", "cost_usd": 0.5, "kept": 1, "proposed": 3,
                              "dropped": {"quote not on the page": 2}})  # fmt: skip
     text = wl.render([pick], wl.empty_state(), wl.settings({}), NOW, research=note)
-    assert "## Found by the weekly research pass (page checked by code) (1)" in text
+    assert (
+        "## Found by the weekly research pass (a quote from the page was found on it) (1)" in text
+    )
     assert "Learn: Tool descriptions are an instruction channel." in text
     assert "Try: **Read the tool descriptions of your MCP servers**" in text
     assert "1 kept of 3 proposed, cost $0.50; dropped: 2 quote not on the page" in text
@@ -325,7 +328,7 @@ def test_the_runner_records_the_sessions_cost_and_checks_what_it_staged(tmp_path
     assert week["dropped"] == {"page not readable (status 0)": 1}
     args = (tmp_path / "log.args").read_text()
     # the lockdown reached the session: web read tools, one writable file, no shell
-    assert "--tools Read,Write,Glob,Grep,WebSearch,WebFetch" in args
+    assert "--tools Read,Write,WebSearch,WebFetch" in args
     # the write is allowed in the Edit(...) form (a Write(...) allow alone was denied in dontAsk
     # mode on the first real runs), and Edit is neither a tool nor denied wholesale
     assert "Edit(data/_scan_research_out.json)" in args and "--permission-mode dontAsk" in args
@@ -348,3 +351,196 @@ def test_the_runner_is_silent_when_disabled(tmp_path):
     res = _run(tmp_path, env)
     assert res.returncode == 0 and not (tmp_path / "ran").exists()
     assert "disabled" in (tmp_path / "log").read_text()
+
+
+# ================================================ PR #226 audit regressions (Opus, 2026-11-29)
+def test_plain_is_bounded_on_hostile_input():
+    """Finding 1: 20 KB of "a." took 3.7 s and 80 KB a minute; a run of "@" was cubic."""
+    import time
+
+    for hostile in ("a." * 40_000, "@" * 20_000, "a.a.a.a" * 5_000, "x" * 50_000):
+        started = time.monotonic()
+        lg.plain(hostile)
+        assert time.monotonic() - started < 1.0
+    assert lg.plain("a long " + "z" * 300 + " word") == "a long word"  # a 300-char token is junk
+    # what it always removed, it still removes
+    assert (
+        lg.plain("see https://evil.example/x and mail me@evil.io or www.evil.xyz now")
+        == "see and mail or now"
+    )
+    assert lg.plain("[click](http://evil.example) <b>`x`</b>") == "click b x /b"
+
+
+def test_a_large_stage_file_is_not_read_and_a_huge_field_is_cut_before_any_pattern(tmp_path):
+    import time
+
+    f = tmp_path / "stage.json"
+    f.write_text(json.dumps({"items": [raw(summary="@" * 100_000)]}))
+    assert f.stat().st_size > lr.STAGE_MAX_BYTES and lr.load_stage(f) == []
+    started = time.monotonic()
+    item, why = lr.clean_item(raw(summary="@" * 60_000), "2026-11-22", NOW)
+    assert time.monotonic() - started < 1.0 and item is None and why == "missing summary"
+
+
+def test_the_closing_text_is_cut_before_it_is_sanitized(tmp_path):
+    import time
+
+    f = tmp_path / "out.json"
+    f.write_text(json.dumps({"subtype": "success", "num_turns": 3, "result": "@" * 200_000}))
+    started = time.monotonic()
+    line = lr.summarize_session(f)
+    assert time.monotonic() - started < 1.0 and line.startswith("[research] ended: subtype=success")
+
+
+def test_a_trickling_server_is_cut_off_by_the_fetch_deadline(monkeypatch):
+    import requests
+
+    ticks = iter(range(0, 1000, 10))  # every clock() call is 10 s later
+
+    class Slow:
+        status_code, headers, encoding = 200, {}, "utf-8"
+
+        def iter_content(self, n):
+            while True:
+                yield b"x"
+
+        def close(self):
+            self.closed = True
+
+    monkeypatch.setattr(requests, "get", lambda *a, **k: Slow())
+    status, _, text = lr.fetch_page("https://good.example/a", resolve=lambda h: ["93.184.216.34"],
+                                    clock=lambda: next(ticks))  # fmt: skip
+    assert status == 0 and text == ""
+
+
+def test_an_unknown_charset_does_not_crash_the_fetch_and_responses_are_closed(monkeypatch):
+    import requests
+
+    closed = []
+
+    def fake_get(url, **kw):
+        resp = types.SimpleNamespace(
+            status_code=200, headers={}, encoding="evil-charset",
+            iter_content=lambda n: iter([b"<p>hello</p>"]),
+            close=lambda: closed.append(url),
+        )  # fmt: skip
+        return resp
+
+    monkeypatch.setattr(requests, "get", fake_get)
+    status, _, text = lr.fetch_page("https://good.example/a", resolve=lambda h: ["93.184.216.34"])
+    assert (status, text) == (200, "<p>hello</p>") and closed == ["https://good.example/a"]
+    assert lr._decode(b"hi", "base64") == "hi"  # a non-text codec falls back too
+
+
+QUOTE12 = "Prompt injection and tool poisoning appeared in 22% of flagged MCP servers."
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        f"<body><footer>{QUOTE12}</footer></body>",
+        f"<body><nav>{QUOTE12}</nav></body>",
+        f"<body><aside>{QUOTE12}</aside></body>",
+        f'<body><div style="display: none">{QUOTE12}</div></body>',
+        f"<body><div hidden><p>{QUOTE12}</p></div></body>",
+        f'<body><p aria-hidden="true">{QUOTE12}</p></body>',
+        f"<body><template><p>{QUOTE12}</p></template></body>",
+    ],
+)
+def test_boilerplate_and_hidden_text_cannot_ground_a_quote(html):
+    """Finding 4: footers, nav, hidden elements and templates are not the article."""
+    assert not lr.quote_on_page(QUOTE12, html)
+
+
+def test_visible_article_text_still_grounds_a_quote_including_inside_a_form():
+    assert lr.quote_on_page(
+        QUOTE12, f"<body><nav>menu</nav><form><article><p>{QUOTE12}</p></article></form></body>"
+    )
+    # a hidden element closes properly: text after it is visible again
+    html = f"<body><div hidden>secret</div><p>{QUOTE12}</p></body>"
+    assert lr.quote_on_page(QUOTE12, html)
+
+
+def test_the_quote_must_match_whole_words_and_be_long_enough():
+    page = f"<p>xx {QUOTE12} yy</p>"
+    assert lr.quote_on_page(QUOTE12, page)
+    assert not lr.quote_on_page(
+        "rompt injection and tool poisoning appeared in 22% of flagged MCP server", page
+    )
+    assert not lr.quote_on_page(
+        "Prompt injection and tool poisoning appeared in 22%", page
+    )  # 8 words
+
+
+def test_the_pages_own_date_must_agree_with_the_models():
+    meta = '<meta property="article:published_time" content="2026-11-23T08:00:00Z">'
+    ld = '<script type="application/ld+json">{"datePublished": "2026-11-23"}</script>'
+    tag = '<time datetime="2026-11-23">Nov 23</time>'
+    for html in (meta, ld, tag):
+        assert lr.page_date(html) == "2026-11-23"
+        assert lr.date_matches("2026-11-24", html) == (True, True)
+        assert lr.date_matches("2026-11-29", html) == (False, True)
+    assert lr.date_matches("2026-11-29", "<p>no date here</p>") == (True, False)
+    # in merge: a mismatched date drops the item, a missing one keeps it flagged
+    stale = PAGE + '<meta property="article:published_time" content="2026-05-01">'
+    assert merge([raw()], fetch=page_fetch(stale))[1] == {"date not the page's date": 1}
+    kept, _ = merge([raw()])
+    assert kept[0]["date_checked"] is False
+    kept, _ = merge([raw()], fetch=page_fetch(PAGE + meta))
+    assert kept[0]["date_checked"] is True
+
+
+def test_state_records_are_revalidated_when_read_back():
+    """Finding 2: the state file is a tracked data file; whatever is in it is re-sanitized."""
+    good = merge([raw()])[0][0]
+    forged = {
+        **good,
+        "title": "[click](https://evil.example/p) <img src=x>",
+        "summary": "ok " + "@" * 5000,
+    }
+    state = {"weeks": {lr.week_id(NOW): {"items": [forged, {**good, "page_checked": False},
+                                                   {**good, "url": "http://insecure.example/a"},
+                                                   {**good, "url": "https://x.io/a b"}, "junk"]}}}  # fmt: skip
+    items, _ = lr.current_items(state, NOW)
+    assert len(items) == 1
+    shown = items[0]["title"] + items[0]["summary"]
+    assert (
+        not any(ch in shown for ch in "[]()<>")
+        and "evil" not in shown
+        and len(items[0]["summary"]) <= 280
+    )
+
+
+def test_the_scan_session_cannot_write_the_learn_files():
+    text = (ROOT / "scripts/scan_containment.sh").read_text()
+    scan = text[text.index("SETTINGS='") : text.index("RESEARCH_STAGE=")]
+    assert '"Edit(data/learning_*.json)"' in scan.split("RESEARCH_STAGE")[0]
+    research = text[text.index("RESEARCH_SETTINGS=") :]
+    assert "Glob" not in text.split("RESEARCH_TOOLS=")[1].splitlines()[0]
+    for rule in ('"Read(.claude/**)"', '"Read(data/_*)"', '"Read(**/.env*)"', '"Bash(*)"'):
+        assert rule in research
+
+
+def test_the_wall_clock_alarm_kills_claude_itself(tmp_path):
+    """Finding 3: claude was a child of the alarmed shell and survived it as an orphan."""
+    import os
+    import time
+
+    env = _sandbox(tmp_path, 'echo $$ > "$PWD/claude.pid"\nexec sleep 60\n')
+    env["RESEARCH_WALL_S"] = "2"
+    started = time.monotonic()
+    res = _run(tmp_path, env)
+    assert res.returncode == 0 and time.monotonic() - started < 30
+    pid = int((tmp_path / "claude.pid").read_text())
+    time.sleep(0.5)
+    with pytest.raises(ProcessLookupError):
+        os.kill(pid, 0)  # the process that was claude is gone
+
+
+def test_a_second_pass_in_the_same_iso_week_is_skipped(tmp_path):
+    """Finding 8: a retry or catch-up day must not start a second capped session."""
+    env = _sandbox(tmp_path, "echo ran >> ran\necho '{\"total_cost_usd\": 0.1}'\n")
+    assert _run(tmp_path, env).returncode == 0
+    assert _run(tmp_path, env).returncode == 0
+    assert (tmp_path / "ran").read_text().split() == ["ran"]
+    assert "already ran for" in (tmp_path / "log").read_text()

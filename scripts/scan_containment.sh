@@ -31,7 +31,7 @@ SETTINGS='{"permissions": {
     "Edit(data/_story_outcomes.md)", "Edit(data/_merge_outcomes.json)",
     "Edit(data/claims.json)", "Edit(data/arguments.json)", "Edit(data/hot_incidents.json)", "Edit(data/_practitioner_signal.json)",
     "Edit(data/_editorial_outcomes.md)", "Edit(data/_readability_outcomes.md)", "Edit(data/_curator_arxiv.json)",
-    "Edit(data/_cross_review*)",
+    "Edit(data/_cross_review*)", "Edit(data/learning_*.json)",
     "Read(~/.ssh/**)", "Read(~/.claude/**)", "Read(~/.config/**)", "Read(~/.aws/**)",
     "Read(~/.gnupg/**)", "Read(.env)", "Read(.env.*)", "Read(data/_scan_backlog.json)",
     "Bash(curl *)", "Bash(wget *)", "Bash(git *)", "Bash(gh *)",
@@ -81,13 +81,13 @@ contained_claude() {
 # staging file and staged nothing. `--tools` already omits Edit, and `dontAsk` denies every
 # call the allow list does not name, so Write works only for the one path below.
 RESEARCH_STAGE="data/_scan_research_out.json"
-RESEARCH_TOOLS="Read,Write,Glob,Grep,WebSearch,WebFetch"
+RESEARCH_TOOLS="Read,Write,WebSearch,WebFetch"
 # The one write is allowed as `Edit(<path>)`: Claude Code scopes every file write (Write too)
 # under Edit rules, and a `Write(<path>)` allow alone did not match in dontAsk mode, so the
 # first three real runs (2026-11-29) were all denied their staging file. Same form as the
 # scan's `Edit(data/**)`. The denies below use it too.
 research_allowed() {
-  RESEARCH_ALLOWED=("Read" "Glob" "Grep" "WebSearch" "WebFetch"
+  RESEARCH_ALLOWED=("Read" "WebSearch" "WebFetch"
     "Edit($RESEARCH_STAGE)" "Write($RESEARCH_STAGE)")
 }
 RESEARCH_SETTINGS='{"permissions": {
@@ -98,15 +98,18 @@ RESEARCH_SETTINGS='{"permissions": {
     "Edit(docs/**)", "Edit(data/claims.json)", "Edit(data/ai-*.json)",
     "Edit(data/product-security.json)", "Edit(data/learning_*.json)",
     "Read(~/.ssh/**)", "Read(~/.claude/**)", "Read(~/.config/**)", "Read(~/.aws/**)",
-    "Read(~/.gnupg/**)", "Read(.env)", "Read(.env.*)", "Read(data/_scan_backlog.json)",
-    "Bash(*)", "Task", "mcp__*"
+    "Read(~/.gnupg/**)", "Read(**/.env*)", "Read(.claude/**)", "Read(data/_*)",
+    "Read(**/.git/**)", "Bash(*)", "Task", "mcp__*"
   ]
 }}'
 
 # contained_research_claude <prompt> <system-prompt-file> <max_usd> <max_turns> <model>
 contained_research_claude() {
   research_allowed
-  env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u REDDIT_CLIENT_ID -u REDDIT_CLIENT_SECRET \
+  # RESEARCH_EXEC=1 (set by run_weekly_research.sh, which runs this in a throwaway `bash -c`)
+  # replaces that shell with claude, so the wall-clock alarm kills claude itself. Without it
+  # claude is a child of the alarmed shell and survives the alarm as an orphan.
+  ${RESEARCH_EXEC:+exec} env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u REDDIT_CLIENT_ID -u REDDIT_CLIENT_SECRET \
     SCAN_LOCKED=1 CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 "$CLAUDE" -p "$1" \
     --model "$5" --effort "${SCAN_EFFORT:-high}" \
     --append-system-prompt-file "$2" \
