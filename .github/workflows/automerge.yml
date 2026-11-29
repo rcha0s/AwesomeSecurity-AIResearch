@@ -100,6 +100,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # Which of the two PR-specific steps failed, so `decide` can tell a head that
+    # fails its checks (skipped from now on) from a runner hiccup in checkout, setup
+    # or pip (retried). Step outcomes are GitHub's own words, never PR content.
+    outputs:
+      merge_step: ${{ steps.mergehead.outcome }}
+      gate_step: ${{ steps.gate.outcome }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -108,6 +114,7 @@ jobs:
           persist-credentials: false
 
       - name: Merge the evaluated PR head into main (the tree that would land)
+        id: mergehead
         env:
           NUMBER: ${{ needs.select.outputs.number }}
           SHA: ${{ needs.select.outputs.sha }}
@@ -131,6 +138,7 @@ jobs:
 
       # --base is main's commit: claim history is compared against git, not the tree.
       - name: Merge gate (pytest, ledger, URLs, render equality, claim history, evals)
+        id: gate
         run: python scripts/merge_gate.py --base "$GITHUB_SHA"
 
   # A guard-passing scan PR that conflicts with main (two scan PRs from different
@@ -323,6 +331,10 @@ jobs:
           NUMBER: ${{ needs.select.outputs.number }}
           SHA: ${{ needs.select.outputs.sha }}
           TESTS: ${{ needs.test.result }}
+          MERGE_STEP: ${{ needs.test.outputs.merge_step }}
+          GATE_STEP: ${{ needs.test.outputs.gate_step }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: >-
           python scripts/automerge.py decide --repo "$GITHUB_REPOSITORY"
           --main-sha "$GITHUB_SHA" --number "$NUMBER" --sha "$SHA" --tests "$TESTS"
+          --merge-step "$MERGE_STEP" --gate-step "$GATE_STEP" --run-url "$RUN_URL"

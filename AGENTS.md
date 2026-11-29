@@ -822,6 +822,18 @@ on a `claude/scan-*` branch.
   Guard refusals (`automerge:hold`, draft) never skip: lifting the hold is enough.
   A skipped head gets a new head when main moves (it conflicts and is rebuilt); the
   watchdog reports it as stuck after 8 hours.
+- **Which step failed decides what happens.** The test job reports the outcome of its two
+  PR-specific steps (merge the head into main; the merge gate). A failed gate or merge
+  records the refusal, with a link to the job log, and `select` skips that head. A failure
+  anywhere else (checkout, setup-python, pip) is the runner's: it records nothing, so the
+  head is tested again next run instead of being skipped for good on one network blip.
+- **A merge GitHub refuses stops the retries until main moves.** A guard-passing, tested
+  head whose merge or unblock call failed (`merge FAILED`, `unblock request FAILED`) is
+  commented with "merge or unblock refused on main <sha>"; `select` skips it while main is
+  that commit, like a failed rebuild, and tries it again after the next merge. Before, the
+  oldest such PR was re-picked every 30 minutes and no newer one was ever tested. A head
+  waiting on a dispatched `pytest` check is not skipped: that check turning green is what
+  merges it.
 
 ## Evals (Phase 3: the reviewer nobody has to be)
 

@@ -13,6 +13,7 @@ import pytest
 REPO = "rcha0s/AwesomeSecurity-AIResearch"
 SHA = "a" * 40
 MAIN = "c" * 40
+RUN = "https://github.com/rcha0s/AwesomeSecurity-AIResearch/actions/runs/123456"
 
 
 def scan_pr(number=7, sha=SHA, ref="claude/scan-2026-10-19-cloud") -> dict:
@@ -385,6 +386,93 @@ def test_select_still_tests_a_head_whose_tests_did_not_fail(monkeypatch, tmp_pat
     fake.comments[5] = [comment]
     out, _ = _select(monkeypatch, tmp_path, fake)
     assert out["number"] == "5"
+
+
+MERGE_REFUSED = "merge FAILED (GitHub refused it; see the job log)"
+
+
+def test_select_skips_a_head_whose_merge_github_refused_on_this_main(monkeypatch, tmp_path):
+    """A PR that passes the gate but that GitHub will not merge was re-picked every 30
+    minutes as the oldest, so no newer scan PR was ever tested (the inventory's #5)."""
+    stuck = scan_pr(5, sha="e" * 40)
+    fake = FakeGitHub([stuck, scan_pr(7)], *content_only()).install(monkeypatch, tmp_path, "merge")
+    fake.comments[5] = [_gate_comment("e" * 40, MERGE_REFUSED, reason=am.stalled_on(MAIN))]
+    out, summ = _select(monkeypatch, tmp_path, fake)
+    assert out["number"] == "7"
+    assert "GitHub refused its merge on this main" in summ
+
+
+def test_a_unblock_request_that_failed_also_stops_the_retries(monkeypatch, tmp_path):
+    stuck = scan_pr(5, sha="e" * 40)
+    fake = FakeGitHub([stuck, scan_pr(7)], *content_only()).install(monkeypatch, tmp_path, "merge")
+    outcome = "waiting (unblock request FAILED)"
+    fake.comments[5] = [_gate_comment("e" * 40, outcome, reason=am.stalled_on(MAIN))]
+    out, _ = _select(monkeypatch, tmp_path, fake)
+    assert out["number"] == "7"
+
+
+def test_a_merge_refused_on_an_older_main_is_retried(monkeypatch, tmp_path):
+    fake = FakeGitHub([scan_pr(5, sha="e" * 40)], *content_only()).install(
+        monkeypatch, tmp_path, "merge"
+    )
+    fake.comments[5] = [_gate_comment("e" * 40, MERGE_REFUSED, reason=am.stalled_on("b" * 40))]
+    out, _ = _select(monkeypatch, tmp_path, fake)
+    assert out["number"] == "5"
+
+
+def test_decide_records_the_main_a_failed_merge_or_unblock_was_refused_on(monkeypatch, tmp_path):
+    fake = FakeGitHub([scan_pr()], *content_only()).install(monkeypatch, tmp_path, "merge")
+    orig = fake.gh
+
+    def gh(path, *args):
+        if path.endswith("/merge"):
+            raise subprocess.CalledProcessError(1, "gh")
+        return orig(path, *args)
+
+    monkeypatch.setattr(am, "gh", gh)
+    run_decide(fake)
+    assert am.stalled_on(MAIN) in fake.comments[7][0]["body"]
+    # and the next select reads that comment from the gate's own account
+    fake.comments[7][0]["user"] = {"login": "github-actions[bot]"}
+    assert am.stalled_on(MAIN) in am.refusals(REPO, 7, SHA)
+
+
+@pytest.mark.parametrize(
+    "steps, outcome_start, reasons",
+    [
+        # the merge gate itself failed: the head's fault, recorded, with a link to the log
+        ({"merge_step": "success", "gate_step": "failure", "run_url": RUN}, "refused",
+         [am.TESTS_FAILED, f"job log: {RUN}"]),
+        # merging the head into main failed in the job: also the head's, its own reason
+        ({"merge_step": "failure", "gate_step": "skipped", "run_url": RUN}, "refused",
+         [am.MERGE_STEP_FAILED, f"job log: {RUN}"]),
+        # checkout / setup / pip failed: the runner's. Not recorded, so retried.
+        ({"merge_step": "skipped", "gate_step": "skipped", "run_url": RUN}, "not tested", [f"job log: {RUN}"]),
+        ({"merge_step": "success", "gate_step": "cancelled"}, "not tested", []),
+        # an older workflow passes no step outcomes: the old reading, a failed head
+        ({}, "refused", [am.TESTS_FAILED]),
+        # a run URL that is not this repo's Actions run is dropped, never printed
+        ({"gate_step": "failure", "run_url": "https://evil.example/x"}, "refused", [am.TESTS_FAILED]),
+    ],
+)  # fmt: skip
+def test_a_failed_test_job_is_classified_by_the_step_that_failed(steps, outcome_start, reasons):
+    outcome, got = am.test_failure(steps)
+    assert outcome.startswith(outcome_start) and got == reasons
+
+
+def test_a_runner_failure_in_the_test_job_is_not_recorded_as_a_refusal(monkeypatch, tmp_path):
+    fake = FakeGitHub([scan_pr()], *content_only()).install(monkeypatch, tmp_path, "shadow")
+    steps = {"merge_step": "skipped", "gate_step": "skipped", "run_url": RUN}
+    am.cmd_decide(REPO, MAIN, "7", SHA, "failure", steps)
+    assert 7 not in fake.comments  # nothing the next select would skip on
+
+
+def test_select_skips_a_head_whose_merge_into_main_failed(monkeypatch, tmp_path):
+    held = scan_pr(5, sha="e" * 40)
+    fake = FakeGitHub([held, scan_pr(7)], *content_only()).install(monkeypatch, tmp_path, "merge")
+    fake.comments[5] = [_gate_comment("e" * 40, reason=am.MERGE_STEP_FAILED)]
+    out, _ = _select(monkeypatch, tmp_path, fake)
+    assert out["number"] == "7"
 
 
 def test_a_failed_rebuild_moves_on_to_the_next_conflicting_pr(monkeypatch, tmp_path):
