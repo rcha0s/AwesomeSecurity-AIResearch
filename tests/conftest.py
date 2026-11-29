@@ -72,3 +72,17 @@ def make_entry(**over) -> dict:
 # The throwaway-repo fixture for the run_scan.sh end-to-end tests, shared with
 # test_run_scan_local.py.
 from test_run_scan import scan_repo  # noqa: E402,F401
+
+
+def pytest_collection_modifyitems(items):
+    """Mark every test that drives the shell pipeline in a throwaway repo as `slow`.
+
+    66 tests carry the marker (collected 2026-11-29: run_scan 23, run_scan_local 20,
+    backfill_sh 17, news_tier 5, run_golden_local 1), most through `scan_repo`; each spawns dozens of Python and git processes (a script
+    import costs 1 to 2 seconds), 50 to 125 seconds a test, and together they are most
+    of the suite's wall time. `pytest -m "not slow" -n auto` is the fast loop (the unit
+    tests alone: 3m20s on 6 workers on a loaded Mac, against about 45 minutes for the whole
+    suite run serially); CI still runs everything."""
+    for item in items:
+        if "scan_repo" in getattr(item, "fixturenames", ()):
+            item.add_marker(pytest.mark.slow)

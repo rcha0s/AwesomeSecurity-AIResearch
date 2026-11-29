@@ -1054,6 +1054,30 @@ black --check scripts tests
 pytest --cov=scripts --cov-report=term-missing   # ≥80% on deterministic modules
 ```
 
+**Slowness is a bug.** Never mistake patience for progress. When a workflow drags, stop
+waiting it out: diagnose the bottleneck, fix it before running it again, and record what
+you found here (Rohan, 2026-11-29).
+
+Findings so far (2026-11-29, measured):
+
+- The suite took about 45 minutes serial. 66 of the 2,674 tests (run_scan 23,
+  run_scan_local 20, backfill_sh 17, news_tier 5, run_golden_local 1; counted by
+  `pytest -m slow --collect-only`) drive the shell pipeline in a throwaway git repo
+  (`scan_repo`); each takes 50 to 125 seconds, because every phase
+  spawns dozens of processes and each Python script start costs 1 to 2 seconds
+  (`import common` alone is 1.2 s: requests, truststore, yaml, dateutil, taxonomy).
+  They are most of the wall time and share nothing, so they parallelise.
+- **Fast loop:** `pytest -m "not slow" -n auto` runs everything except those shell tests
+  (3m20s on 6 workers on a loaded Mac). `conftest.py` marks every `scan_repo` test `slow`.
+  Use it while iterating; the full suite (`pytest -n auto`) is what CI runs.
+- CI and the render job run `pytest -n auto` (pytest-xdist). The auto-merge test job runs
+  `merge_gate.py`, which runs its own pytest; that was left alone (security boundary).
+- Do not run the whole suite serially to check one change: run the touched test files,
+  then the fast loop, then let CI run the rest. Do not poll a long run; run it in the
+  background and keep working.
+- Not done, and the next lever: cut the per-script start cost (lazy `requests` and
+  `truststore` in `common.py`), but tests patch `common.requests`, so it needs its own PR.
+
 ## PR requirements
 
 - Conventional commit messages (`feat:`, `fix:`, `chore:`, `docs:`).
