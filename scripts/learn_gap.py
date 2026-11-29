@@ -45,6 +45,9 @@ GAP_DEFAULTS = {
     "gap_max": 10,
     "gap_arxiv_per_term": 25,
     "gap_hn_min_points": 40,
+    # Stop issuing requests after this many seconds: a hung source must not stall the scan
+    # (each request can wait 30 to 45 s, so 40 of them could run for half an hour).
+    "gap_time_cap_s": 120,
 }
 Fetch = Callable[..., list]
 
@@ -52,7 +55,7 @@ Fetch = Callable[..., list]
 def gap_settings(cfg: dict) -> dict:
     out = {**GAP_DEFAULTS, **{k: v for k, v in cfg.items() if k in GAP_DEFAULTS}}
     out["gap_terms"] = [str(t) for t in out["gap_terms"]]
-    for key in ("gap_max", "gap_arxiv_per_term", "gap_hn_min_points"):
+    for key in ("gap_max", "gap_arxiv_per_term", "gap_hn_min_points", "gap_time_cap_s"):
         out[key] = int(out[key])
     return out
 
@@ -185,6 +188,7 @@ def sweep(
     arxiv: Fetch = fetch_arxiv,
     hacker: Fetch = fetch_hn,
     pause: float = conf.REQUEST_SPACING_SECONDS,
+    clock: Callable[[], float] = time.monotonic,
 ) -> tuple[list[dict], list[str]]:
     """(candidates not in the pipeline, notes on any source that failed). Best first."""
     g = gap_settings(cfg)
@@ -194,7 +198,11 @@ def sweep(
     found: dict[str, dict] = {}
     notes: list[str] = []
     ax_ok = hn_ok = 0
+    started = clock()
     for term in g["gap_terms"]:
+        if clock() - started > g["gap_time_cap_s"]:
+            notes.append(f"stopped at the {g['gap_time_cap_s']} s time cap, before {term!r}")
+            break
         entries = arxiv(term, g["gap_arxiv_per_term"])
         ax_ok += bool(entries)
         for item in from_arxiv(entries, g["gap_terms"], cutoff):

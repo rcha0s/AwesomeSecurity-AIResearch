@@ -219,7 +219,9 @@ only network use is the gap sweep below.
   the title (arXiv: or two terms in the abstract), and drops every URL or arXiv id the pools,
   the archive or the story ledger already hold. What is left is shown under "Not in the
   pipeline yet": unvetted candidates to read, at most `gap_max` (10), ranked by venue
-  acceptance claimed by the authors, term hits and points. About 40 requests a week, about
+  acceptance claimed by the authors, term hits and points. A hard time cap
+  (`gap_time_cap_s`, 120) stops new requests, so a hung source cannot stall the scan
+  (each request can wait 30 to 45 s). About 40 requests a week, about
   a minute. A failed source is a one-line note, never an error. `learning.weekly.gap_sweep:
   false` turns it off. It sees only what these two sources carry: a blog post that is on
   neither (a vendor advisory, a newsletter) is still missed, and generic web search was

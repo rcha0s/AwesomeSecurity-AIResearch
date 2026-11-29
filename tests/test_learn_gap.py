@@ -78,6 +78,30 @@ def test_the_cap_is_gap_max():
     assert len(items) == 4
 
 
+def test_a_hung_source_cannot_run_past_the_time_cap():
+    """Each request can wait 30-45 s; without a cap 40 of them stall the scan for ~30 min."""
+    clock_now = [0.0]
+    calls = []
+
+    def slow(term, *a):
+        calls.append(term)
+        clock_now[0] += 50  # every request 'takes' 50 s
+        return []
+
+    items, notes = lg.sweep(
+        {"gap_terms": TERMS, "gap_time_cap_s": 120},
+        NOW,
+        7,
+        known=(set(), set()),
+        arxiv=slow,
+        hacker=slow,
+        pause=0,
+        clock=lambda: clock_now[0],
+    )
+    assert len(calls) == 4 and any("time cap" in n for n in notes)  # 2 terms x 2 sources, then stop
+    assert items == []
+
+
 def test_an_empty_source_is_a_note_not_an_error():
     items, notes = sweep([], [])
     assert items == [] and len(notes) == 2 and all("returned nothing" in n for n in notes)
