@@ -517,7 +517,8 @@ def test_the_scan_session_cannot_write_the_learn_files():
     assert '"Edit(data/learning_*.json)"' in scan.split("RESEARCH_STAGE")[0]
     research = text[text.index("RESEARCH_SETTINGS=") :]
     assert "Glob" not in text.split("RESEARCH_TOOLS=")[1].splitlines()[0]
-    for rule in ('"Read(.claude/**)"', '"Read(data/_*)"', '"Read(**/.env*)"', '"Bash(*)"'):
+    assert '"Read(data/_*)"' not in research  # it also blocked the session's own stage file
+    for rule in ('"Read(.claude/**)"', '"Read(data/_scan.log)"', '"Read(**/.env*)"', '"Bash(*)"'):
         assert rule in research
 
 
@@ -537,10 +538,88 @@ def test_the_wall_clock_alarm_kills_claude_itself(tmp_path):
         os.kill(pid, 0)  # the process that was claude is gone
 
 
-def test_a_second_pass_in_the_same_iso_week_is_skipped(tmp_path):
-    """Finding 8: a retry or catch-up day must not start a second capped session."""
+def test_a_done_cycle_is_not_run_again_and_a_retry_gets_its_saved_items_back(tmp_path):
+    """Audit re-check: a same-day retry resets the worktree; it must neither start a second
+    capped session nor lose the first one's verified items."""
     env = _sandbox(tmp_path, "echo ran >> ran\necho '{\"total_cost_usd\": 0.1}'\n")
     assert _run(tmp_path, env).returncode == 0
+    state = tmp_path / "data/learning_research.json"
+    assert state.exists()
+    state.unlink()  # the retry's reset worktree
     assert _run(tmp_path, env).returncode == 0
     assert (tmp_path / "ran").read_text().split() == ["ran"]
-    assert "already ran for" in (tmp_path / "log").read_text()
+    assert (
+        "already ran for" in (tmp_path / "log").read_text()
+        and "restored its saved items" in (tmp_path / "log").read_text()
+    )
+    assert state.exists()
+
+
+def test_a_pass_that_never_finished_may_retry_twice_per_cycle_and_no_more(tmp_path):
+    env = _sandbox(tmp_path, "echo ran >> ran\nexit 3\n")
+    for _ in range(4):
+        assert _run(tmp_path, env).returncode == 0
+    assert (tmp_path / "ran").read_text().split() == ["ran", "ran"]
+    assert "two attempts already made for" in (tmp_path / "log").read_text()
+    assert not (
+        tmp_path / ".local/share/awesomesec-runner/research-cycle"
+    ).exists()  # never marked done
+
+
+def test_the_cycle_covers_the_list_day_and_its_catch_up_days():
+    """Sunday-Wednesday are one cycle: a Monday catch-up finds Sunday's items, and the next
+    Sunday starts a new cycle (a plain ISO week split them)."""
+    cycles = {d: lr.week_id(d) for d in ("2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02")}
+    assert set(cycles.values()) == {"2026-W48"}
+    assert lr.week_id("2026-12-03") == "2026-W49" and lr.week_id("2026-12-06") == "2026-W49"
+    good = merge([raw()])[0][0]
+    state = lr.record({"weeks": {}}, "2026-11-29", [good], {}, 1, 0.3, "m")
+    assert [i["id"] for i in lr.current_items(state, "2026-11-30")[0]] == [good["id"]]
+    assert lr.current_items(state, "2026-12-06")[0] == []
+
+
+def test_a_page_with_no_closing_head_tag_is_not_blanked():
+    html = f"<html><head><title>t</title><body><article><p>{QUOTE12}</p></article></body></html>"
+    assert lr.quote_on_page(QUOTE12, html)
+
+
+def test_page_parsing_stays_linear_on_hostile_pages():
+    import time
+
+    pages = [
+        "<p>" * 4000 + "</q>" * 4000 + f"<p>{QUOTE12}</p>",
+        "<time " * 20_000,
+        "<div>" * 5000 + f"<p>{QUOTE12}</p>",
+        "<aside>" * 3000,
+        "<time datetime=" * 20_000,
+    ]
+    for html in pages:
+        started = time.monotonic()
+        lr.quote_on_page(QUOTE12, html)
+        lr.page_date(html)
+        assert time.monotonic() - started < 2.0, html[:20]
+
+
+def test_the_note_under_the_list_survives_garbage_in_the_state_file():
+    note = wl.research_note(
+        {"model": "[x](https://evil.example) <b>", "cost_usd": "abc", "kept": "many", "proposed": None,
+         "dropped": {"[a](http://evil.example)": "lots", "ok": 2}}
+    )  # fmt: skip
+    assert "evil" not in note and "[" not in note and "<" not in note
+    assert "cost not recorded" in note and "0 kept of 0 proposed" in note
+
+
+def test_the_state_file_is_written_atomically(tmp_path, monkeypatch):
+    import os
+
+    target = tmp_path / "state.json"
+    lr.save_atomic(target, {"version": 1, "weeks": {}})
+    assert json.loads(target.read_text())["version"] == 1 and not list(tmp_path.glob("*.tmp"))
+
+    def boom(*a, **k):
+        raise OSError("killed")
+
+    monkeypatch.setattr(os, "replace", boom)
+    with pytest.raises(OSError):
+        lr.save_atomic(target, {"version": 2, "weeks": {}})
+    assert json.loads(target.read_text())["version"] == 1  # the old file is intact, never truncated

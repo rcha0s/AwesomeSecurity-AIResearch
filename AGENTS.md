@@ -290,9 +290,13 @@ only network use is the gap sweep below.
   deny in `SETTINGS`), and `learn_research.trusted_item` re-validates every state record on
   read (inert text, https URL, date, id), so a forged record renders nothing live.
 - **Bounds, from the PR #226 audit.** Money: `max_usd` ($3), `max_turns` (40), and one pass
-  per ISO week by a marker outside the worktree (`~/.local/share/awesomesec-runner/research-week`;
-  a failed pass still uses the week), so an analysis-empty retry or a Monday catch-up cannot
-  start a second session. Time: a wall alarm (1200 s) that kills claude itself (the runner
+  per list cycle (Sunday through its Monday-Wednesday catch-up; `learn_research.py cycle`),
+  tracked outside the worktree in `~/.local/share/awesomesec-runner/research-cycle*`. The done
+  marker is written only after a clean session was merged, and its verified items are saved
+  beside it, so an analysis-empty same-day retry restores them instead of starting a second
+  session or losing them. A pass that did not finish may retry, at most twice per cycle. The
+  state file is written atomically (a merge killed by its alarm cannot leave a truncated
+  file). Time: a wall alarm (1200 s) that kills claude itself (the runner
   `exec`s it; as a child of the alarmed shell it survived as an orphan), 240 s alarms on the
   code steps after it, a 64 KB cap on the stage file, a 30 s deadline per fetched page, and
   `learn_gap.plain` bounded (input cut to 4,000 characters, patterns run per token, a token over

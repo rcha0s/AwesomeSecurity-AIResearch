@@ -27,6 +27,9 @@ export CLAUDE
 source scripts/scan_containment.sh
 
 say() { echo "[research] $*" | tee -a "$LOG"; }
+STEP_S=240
+step() { perl -e 'alarm shift; exec @ARGV' "$STEP_S" "$@"; }
+step_py() { step "$PYTHON" scripts/learn_research.py "$@"; }
 
 read -r enabled max_usd max_turns wall_s model < <("$PYTHON" scripts/weekly_learn.py --research-config 2>>"$LOG") || {
   say "cannot read the research config; skipped"
@@ -37,18 +40,33 @@ read -r enabled max_usd max_turns wall_s model < <("$PYTHON" scripts/weekly_lear
   { say "bad research limits; skipped"; exit 0; }
 [[ "$model" =~ ^[A-Za-z0-9._-]+$ ]] || { say "bad research model name; skipped"; exit 0; }
 
-# One pass per ISO week, kept outside the worktree (which is reset every run) so an
-# analysis-empty retry or the Monday-Wednesday catch-up cannot start a second $3 session.
-MARK="${RESEARCH_MARK:-$HOME/.local/share/awesomesec-runner/research-week}"
-week="$(date -u +%G-W%V)"
-if [[ "$(cat "$MARK" 2>/dev/null)" == "$week" ]]; then
-  say "already ran for $week; skipped"
+# One pass per list cycle (Sunday through its Monday-Wednesday catch-up; learn_research.py
+# `cycle`), tracked OUTSIDE the worktree because the worktree is reset every run.
+#   * done marker: written only after a session that ran cleanly had its items merged and
+#     saved. A retry the same day (analysis-empty) then restores those saved items instead of
+#     starting a second $3 session or losing the first one's results.
+#   * attempts: a pass that did not finish (an instant auth or network failure, a merge that
+#     failed) may be retried, at most twice per cycle, so a failure cannot repeat all week.
+cycle="$(step_py cycle 2>>"$LOG")" || cycle=""
+[[ "$cycle" =~ ^[0-9]{4}-W[0-9]{2}$ ]] || { say "cannot compute the cycle; skipped"; exit 0; }
+MARK="${RESEARCH_MARK:-$HOME/.local/share/awesomesec-runner/research-cycle}"
+SAVED="$MARK.state.json"
+TRIES="$MARK.tries"
+if [[ "$(cat "$MARK" 2>/dev/null)" == "$cycle" ]]; then
+  if [[ -s "$SAVED" ]] && cp "$SAVED" data/learning_research.json 2>/dev/null; then
+    say "already ran for $cycle; restored its saved items"
+  else
+    say "already ran for $cycle; skipped"
+  fi
   exit 0
 fi
-mkdir -p "$(dirname "$MARK")" 2>/dev/null && echo "$week" >"$MARK" 2>/dev/null || say "cannot write the weekly marker $MARK (ignored)"
+tc=""; tn=0
+read -r tc tn <"$TRIES" 2>/dev/null || true
+[[ "$tc" == "$cycle" && "$tn" =~ ^[0-9]+$ ]] || tn=0
+if (( tn >= 2 )); then say "two attempts already made for $cycle; skipped"; exit 0; fi
+mkdir -p "$(dirname "$MARK")" 2>/dev/null || true
+echo "$cycle $((tn + 1))" >"$TRIES" 2>/dev/null || say "cannot write $TRIES (ignored)"
 wall_s="${RESEARCH_WALL_S:-$wall_s}"
-STEP_S=240
-step() { perl -e 'alarm shift; exec @ARGV' "$STEP_S" "$@"; }
 
 today="$(date -u +%F)"
 since="$(date -u -v-7d +%F 2>/dev/null || date -u -d '7 days ago' +%F)"
@@ -69,13 +87,24 @@ perl -e 'alarm shift; exec @ARGV' "$wall_s" bash -c \
 # Keep the session's JSON result (cost, turns, permission denials, its closing line) beside the
 # log: without it an empty pass cannot be told from a blocked one. data/_scan* is gitignored.
 cp "$OUT" data/_scan_research_result.json 2>/dev/null || true
-step "$PYTHON" scripts/learn_research.py summarize "$OUT" 2>>"$LOG" | tee -a "$LOG" || true
+step_py summarize "$OUT" 2>>"$LOG" | tee -a "$LOG" || true
 
-cost="$(step "$PYTHON" scripts/learn_research.py cost-of "$OUT" 2>>"$LOG" || true)"
+cost="$(step_py cost-of "$OUT" 2>>"$LOG" || true)"
 say "session cost: ${cost:-unknown}"
 cost_args=()
 [[ "$cost" =~ ^[0-9]+(\.[0-9]+)?$ ]] && cost_args=(--cost "$cost")
 
-step "$PYTHON" scripts/learn_research.py merge ${cost_args[@]+"${cost_args[@]}"} --model "$model" 2>>"$LOG" |
-  tee -a "$LOG" || say "merge failed; the list is built without research items"
+merge_rc=0
+step_py merge ${cost_args[@]+"${cost_args[@]}"} --model "$model" 2>>"$LOG" | tee -a "$LOG"
+merge_rc="${PIPESTATUS[0]}"
+if [[ "$merge_rc" != 0 ]]; then
+  say "merge failed (rc $merge_rc); the list is built without research items"
+elif [[ "$rc" == 0 ]]; then
+  # A session that ran cleanly and was merged is done for this cycle: keep its items outside
+  # the worktree so a same-day retry restores them (see the top of this block).
+  echo "$cycle" >"$MARK" 2>/dev/null && cp data/learning_research.json "$SAVED" 2>/dev/null ||
+    say "cannot record the done marker $MARK (ignored)"
+else
+  say "session did not finish cleanly; this cycle may retry (attempt $((tn + 1)) of 2)"
+fi
 exit 0

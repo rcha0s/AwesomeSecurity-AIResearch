@@ -406,17 +406,31 @@ def _queued_lines(state: dict, listed: set[str]) -> list[str]:
     return out
 
 
+def _count(value: object) -> int:
+    try:
+        return max(0, min(int(value), 10_000))  # type: ignore[call-overload]
+    except (TypeError, ValueError):
+        return 0
+
+
 def research_note(meta: dict) -> str:
     """One line under the list: what the weekly research pass kept and what it cost."""
     if not meta:
         return ""
-    cost = meta.get("cost_usd")
-    cost_text = "cost not recorded" if cost is None else f"cost ${float(cost):.2f}"
-    drops = meta.get("dropped") or {}
-    why = "; ".join(f"{n} {k}" for k, n in sorted(drops.items()))
+    # The record is a tracked data file: every stored value is coerced or made inert here.
+    try:
+        cost = float(meta["cost_usd"]) if meta.get("cost_usd") is not None else None
+    except (TypeError, ValueError):
+        cost = None
+    cost_text = "cost not recorded" if cost is None else f"cost ${cost:.2f}"
+    drops = meta.get("dropped") if isinstance(meta.get("dropped"), dict) else {}
+    why = "; ".join(
+        f"{_count(n)} {learn_gap.plain(str(k))[:60]}" for k, n in sorted(drops.items())[:8]
+    )
+    model = learn_gap.plain(str(meta.get("model") or ""))[:60] or "model"
     return (
-        f"Research pass ({meta.get('model') or 'model'}): {meta.get('kept', 0)} kept of "
-        f"{meta.get('proposed', 0)} proposed, {cost_text}"
+        f"Research pass ({model}): {_count(meta.get('kept'))} kept of "
+        f"{_count(meta.get('proposed'))} proposed, {cost_text}"
         + (f"; dropped: {why}" if why else "")
         + "."
     )

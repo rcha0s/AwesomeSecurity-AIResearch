@@ -98,7 +98,10 @@ RESEARCH_SETTINGS='{"permissions": {
     "Edit(docs/**)", "Edit(data/claims.json)", "Edit(data/ai-*.json)",
     "Edit(data/product-security.json)", "Edit(data/learning_*.json)",
     "Read(~/.ssh/**)", "Read(~/.claude/**)", "Read(~/.config/**)", "Read(~/.aws/**)",
-    "Read(~/.gnupg/**)", "Read(**/.env*)", "Read(.claude/**)", "Read(data/_*)",
+    "Read(~/.gnupg/**)", "Read(**/.env*)", "Read(.claude/**)",
+    "Read(data/_scan.log)", "Read(data/_scan_launchd.log)", "Read(data/_scan_backlog.json)",
+    "Read(data/_scan_research_result.json)", "Read(data/_x_list_seen.json)",
+    "Read(data/_practitioner_signal.json)", "Read(data/_scan_arguments_signal.json)",
     "Read(**/.git/**)", "Bash(*)", "Task", "mcp__*"
   ]
 }}'

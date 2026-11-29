@@ -48,7 +48,8 @@ duplicates, but do not waste your turns on them.
 
 ## Output
 
-Write `data/_scan_research_out.json` (it is the only write you can make), exactly:
+Write `data/_scan_research_out.json` **once, at the end** (it is the only write you can make,
+and a second write to an existing file is not possible), exactly:
 
 ```json
 {"items": [

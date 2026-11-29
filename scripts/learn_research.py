@@ -32,6 +32,7 @@ import argparse
 import hashlib
 import ipaddress
 import json
+import os
 import re
 import socket
 import sys
@@ -180,26 +181,31 @@ def _decode(body: bytes, encoding: str | None) -> str:
 VOID_TAGS = frozenset(
     "area base br col embed hr img input link meta param source track wbr".split()
 )
-# Not `form`: some sites wrap the whole page in one, and skipping it would blank every quote.
-SKIP_TAGS = frozenset("script style noscript template nav footer aside svg head".split())
+# Not `form` (some sites wrap the whole page in one) and not `head` (</head> may be omitted, and
+# the page would be blanked): script, style and template inside the head are skipped anyway.
+SKIP_TAGS = frozenset("script style noscript template nav footer aside svg".split())
 HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
+MAX_DEPTH = 400  # open elements tracked; a page nested deeper stops being tracked
 
 
 class _Text(HTMLParser):
     """The text a reader sees as the page's content: not scripts or styles, not navigation,
-    footers, sidebars or templates, and not elements marked hidden. Boilerplate and
-    hidden text can no longer 'ground' a quote."""
+    footers, sidebars or templates, and not elements marked hidden. Boilerplate and hidden
+    text can no longer 'ground' a quote. Linear in the page: an end tag is looked up in a
+    count of open tags, and popping to its match is amortized over the pushes."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
         self._open: list[str] = []
+        self._count: dict[str, int] = {}
         self._skip_at: int | None = None  # stack depth at which skipping began
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
-        if tag in VOID_TAGS:
+        if tag in VOID_TAGS or len(self._open) >= MAX_DEPTH:
             return
         self._open.append(tag)
+        self._count[tag] = self._count.get(tag, 0) + 1
         if self._skip_at is None and self._is_hidden(tag, dict(attrs)):
             self._skip_at = len(self._open)
 
@@ -213,10 +219,12 @@ class _Text(HTMLParser):
         )
 
     def handle_endtag(self, tag: str) -> None:
-        if tag not in self._open:
+        if not self._count.get(tag):
             return  # a stray end tag closes nothing
         while self._open:
-            if self._open.pop() == tag:
+            top = self._open.pop()
+            self._count[top] -= 1
+            if top == tag:
                 break
         if self._skip_at is not None and len(self._open) < self._skip_at:
             self._skip_at = None
@@ -252,13 +260,16 @@ PAGE_DATE = re.compile(
     r"""[^0-9]{0,40}(\d{4}-\d{2}-\d{2})""",
     re.I,
 )
-TIME_TAG = re.compile(r"<time[^>]+datetime=[\"']?(\d{4}-\d{2}-\d{2})", re.I)
+TIME_TAG = re.compile(r"<time\b[^>]{1,300}?datetime=[\"']?(\d{4}-\d{2}-\d{2})", re.I)
+DATE_SCAN_BYTES = (
+    200_000  # the publish date is near the top; the rest of a huge page is not scanned
+)
 
 
 def page_date(html: str) -> str:
     """The publish date the page itself declares (meta tag, JSON-LD or a <time datetime>), as
     YYYY-MM-DD, or '' when it declares none. The model's date is only a claim."""
-    head = html[:PAGE_MAX]
+    head = html[:DATE_SCAN_BYTES]
     found = PAGE_DATE.search(head) or TIME_TAG.search(head)
     return found.group(1) if found else ""
 
@@ -282,7 +293,11 @@ def date_matches(model_day: str, html: str) -> tuple[bool, bool]:
 
 # --- Merge ---------------------------------------------------------------------------------
 def week_id(now: str) -> str:
-    year, week, _ = datetime.strptime(now, "%Y-%m-%d").isocalendar()
+    """The list's cycle, named by an ISO week: the ISO week of three days earlier, so Sunday
+    through Wednesday (the list's day and its Monday-Wednesday catch-up) are one cycle and
+    the next Sunday starts a new one. A plain ISO week would split Sunday from its Monday
+    catch-up, which then ran a second pass and could not find Sunday's items."""
+    year, week, _ = (datetime.strptime(now, "%Y-%m-%d") - timedelta(days=3)).isocalendar()
     return f"{year}-W{week:02d}"
 
 
@@ -340,6 +355,14 @@ def merge(
                     }
                 )
     return kept, dropped
+
+
+def save_atomic(path: Path, data: dict) -> None:
+    """Write to a temp file and rename: a merge killed by its alarm leaves the old file, never
+    a truncated one that `git add -u` would commit."""
+    tmp = path.with_name(path.name + ".tmp")
+    c.save_json(tmp, data)
+    os.replace(tmp, path)
 
 
 def load_state(path: Path | None = None) -> dict:
@@ -448,10 +471,14 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("show", help="print this week's recorded items")
     co = sub.add_parser("cost-of", help="print total_cost_usd from a `claude -p` JSON result")
     co.add_argument("file")
+    sub.add_parser("cycle", help="print the current cycle id (used by run_weekly_research.sh)")
     sm = sub.add_parser("summarize", help="one line on how the session ended (for the log)")
     sm.add_argument("file")
     args = ap.parse_args(argv)
     now = c.utcnow().strftime("%Y-%m-%d")
+    if args.cmd == "cycle":
+        print(week_id(now))
+        return 0
     if args.cmd == "cost-of":
         print(session_cost(Path(args.file)))
         return 0
@@ -464,7 +491,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     raw = load_stage()
     items, dropped = merge(raw, now, args.days)
-    c.save_json(
+    save_atomic(
         STATE_FILE, record(load_state(), now, items, dropped, len(raw), args.cost, args.model)
     )
     cost = "unknown" if args.cost is None else f"${args.cost:.2f}"
