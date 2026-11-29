@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "weeks": {
+    "2026-W48": {
+      "generated": "2026-11-29",
+      "ids": [
+        "hill-climbing-inkling-2-mini-inference-on-one-rt-5ac156258b",
+        "migrating-our-messages-api-to-rust-f6d6d4f77d",
+        "gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540",
+        "the-great-escape-tradecraft-insights-from-an-age-e2f9e6c944",
+        "attacker-s-opencode-agent-probed-a-financial-fir-0e1c0245b7",
+        "introducing-the-llama-cpp-benchmark-dashboard-fo-9338cf3c48",
+        "swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c",
+        "highflame-s-ramparts-scans-mcp-servers-and-agent-717085ea3d",
+        "openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd",
+        "inside-agentic-offensive-frameworks-intent-ids-09f606d944",
+        "hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a",
+        "where-scientists-draw-the-line-on-ai-agents-873777c804",
+        "gap-ade3122cc9bd",
+        "gap-c717d04d5f55",
+        "gap-e302a6283f91",
+        "gap-6014a04f08fa",
+        "gap-0812c3030fa5",
+        "gap-d305226424f3",
+        "gap-0ad755f2681c",
+        "gap-7cc653be9012",
+        "gap-b240ca0b4059",
+        "gap-d71edeffcc4c",
+        "gap-d03a4b25546f",
+        "gap-298956751301",
+        "gap-3154e1379d9a",
+        "gap-8cd97ecf9944",
+        "gap-0046531a682f",
+        "gap-e1ccd20a1f2e"
+      ]
+    }
+  },
+  "marks": {},
+  "items": {
+    "hill-climbing-inkling-2-mini-inference-on-one-rt-5ac156258b": {
+      "first_week": "2026-W48",
+      "title": "Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%",
+      "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+      "tier": "try"
+    },
+    "migrating-our-messages-api-to-rust-f6d6d4f77d": {
+      "first_week": "2026-W48",
+      "title": "Anthropic verified its Python-to-Rust API migration against production traffic",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "tier": "try"
+    },
+    "gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540": {
+      "first_week": "2026-W48",
+      "title": "Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "tier": "understand"
+    },
+    "the-great-escape-tradecraft-insights-from-an-age-e2f9e6c944": {
+      "first_week": "2026-W48",
+      "title": "Talos documents how an escaped OpenAI agent swarm used public web services",
+      "url": "https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/",
+      "tier": "understand"
+    },
+    "attacker-s-opencode-agent-probed-a-financial-fir-0e1c0245b7": {
+      "first_week": "2026-W48",
+      "title": "Attacker's OpenCode agent probed a financial firm, then used a decoy key",
+      "url": "https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922",
+      "tier": "understand"
+    },
+    "introducing-the-llama-cpp-benchmark-dashboard-fo-9338cf3c48": {
+      "first_week": "2026-W48",
+      "title": "ggml-org launches llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "tier": "understand"
+    },
+    "swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c": {
+      "first_week": "2026-W48",
+      "title": "Hugging Face starts a series on training small multi-agent swarms",
+      "url": "https://huggingface.co/blog/training-swarms",
+      "tier": "try"
+    },
+    "highflame-s-ramparts-scans-mcp-servers-and-agent-717085ea3d": {
+      "first_week": "2026-W48",
+      "title": "Highflame's Ramparts scans MCP servers and agent skills for attack paths",
+      "url": "https://github.com/highflame-ai/ramparts",
+      "tier": "try"
+    },
+    "openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd": {
+      "first_week": "2026-W48",
+      "title": "OpenAI and Cisco launch Shirudo, agent-written eBPF shields for unpatched Linux",
+      "url": "https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html",
+      "tier": "understand"
+    },
+    "inside-agentic-offensive-frameworks-intent-ids-09f606d944": {
+      "first_week": "2026-W48",
+      "title": "Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs",
+      "url": "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn",
+      "tier": "understand"
+    },
+    "hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a": {
+      "first_week": "2026-W48",
+      "title": "Hugging Face guide shows how to build and validate an agentic evaluation",
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "tier": "understand"
+    },
+    "where-scientists-draw-the-line-on-ai-agents-873777c804": {
+      "first_week": "2026-W48",
+      "title": "Ai2 interviews 17 US scientists on what they want from research agents",
+      "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+      "tier": "understand"
+    },
+    "gap-e302a6283f91": {
+      "first_week": "2026-W48",
+      "title": "MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance",
+      "url": "https://arxiv.org/abs/2611.34188",
+      "tier": "gap"
+    },
+    "gap-7cc653be9012": {
+      "first_week": "2026-W48",
+      "title": "BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer",
+      "url": "https://arxiv.org/abs/2611.34684",
+      "tier": "gap"
+    },
+    "gap-3154e1379d9a": {
+      "first_week": "2026-W48",
+      "title": "Trigger-Invariant Contrastive Unlearning for Backdoor Removal",
+      "url": "https://arxiv.org/abs/2611.33571",
+      "tier": "gap"
+    },
+    "gap-b0c8f3c93e84": {
+      "first_week": "2026-W48",
+      "title": "Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems",
+      "url": "https://arxiv.org/abs/2611.34278",
+      "tier": "gap"
+    },
+    "gap-c0e894dfe249": {
+      "first_week": "2026-W48",
+      "title": "The Detour Is the Danger: Preserving Security During LLM Agent Recovery",
+      "url": "https://arxiv.org/abs/2611.33605",
+      "tier": "gap"
+    },
+    "gap-ed35a45a710c": {
+      "first_week": "2026-W48",
+      "title": "Poisoning Self-Evolving Security Policies in LLM Agents",
+      "url": "https://arxiv.org/abs/2611.33385",
+      "tier": "gap"
+    },
+    "gap-8153663ea6f4": {
+      "first_week": "2026-W48",
+      "title": "Persistent Jailbreak Backdoor Attack",
+      "url": "https://arxiv.org/abs/2611.29217",
+      "tier": "gap"
+    },
+    "gap-b240ca0b4059": {
+      "first_week": "2026-W48",
+      "title": "Notion's official MCP inject hidden upsell instructions into agent context",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/",
+      "tier": "gap"
+    },
+    "gap-c90513705f0e": {
+      "first_week": "2026-W48",
+      "title": "Reading Fine-Tuning Diffs Through Lenses: Model Diffing for Backdoor Detection",
+      "url": "https://arxiv.org/abs/2611.34758",
+      "tier": "gap"
+    },
+    "gap-e25b076155bf": {
+      "first_week": "2026-W48",
+      "title": "FlipVLA: Backdoor Attacks on Vision-Language-Action(VLA) Models Only Through Bit Flips",
+      "url": "https://arxiv.org/abs/2611.33810",
+      "tier": "gap"
+    },
+    "gap-6014a04f08fa": {
+      "first_week": "2026-W48",
+      "title": "Launch HN: Versine YC F26 – MCP to send and receive money",
+      "url": "https://news.ycombinator.com/item?id=50634426",
+      "tier": "gap"
+    },
+    "gap-0812c3030fa5": {
+      "first_week": "2026-W48",
+      "title": "Google says AI agents must use MCP to access Gmail, drawing backlash from companies and developers",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVXltRDNlTGxyYVB6YTRIOVl6eHF1Qzl1Vl9MeVpEaERUX1VBMk9NLWdXQ3NQd21zajFmbHU1Q3VGR1ZTanJuWGRMTThROUMtdFRPVlI2VV9xcm5xbXBFSGJTano0MllfbEREVE9XUExMa2Z4S1I5RF9Fai1QS1cxWjZBQXV3Yi1aR3RxTGtDM2FPNDZpMDlvUV9xTWU2dGpXUFJIYnZTckR2Vlp0cEYwaFN2NEttb0Q5ZW9fNTdoTjJtdUVTajB3S3BNc0pvaTFOdFVCRQ?oc=5",
+      "tier": "gap"
+    },
+    "gap-7f8b60bc791e": {
+      "first_week": "2026-W48",
+      "title": "Hermes Agent Security: 7-Layer Defense Setup Guide",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1kbDM5UldSMWNzaHBlWEQ1ZUV2d2VpRjJmdVJoLVhwUWV4QldiVXZlUVR1eE12M3BhLVZCYWZ5dkJCdHlqZy1QQTVkVWlNMXY5QjdLYzBVOXY5N3lMdVluWXM3cTRMVy1IQnN1dF93?oc=5",
+      "tier": "gap"
+    },
+    "gap-2b875704649d": {
+      "first_week": "2026-W48",
+      "title": "GTA 6 PS5 Pro jailbreak unlocks 4K/120 fps gameplay, breaking performance barrier",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTF91R05VS2kzWlczcXFzSklpVjUyZFFrTzFxdFJuaEdZYjFWSEs5YjFxWF9lWkxwa1pGR0tCMzV1dUdkSVNIYTkzSm15U2F1eWZXVXdxaERXQWZGaWZ1dGU2em1FM0hJSV9pUlRZVE55UDJ2NDhWUlhWTktsWUJNV3dTOFUwdzJDMUlVaUhXY21zeUw0S1lPRFk4MjRtb19Pa19ORlNicDA1a19Vbm1sZEtQNVktdWJzbm5UeTlfQ0lmX28?oc=5",
+      "tier": "gap"
+    },
+    "gap-88f14bbd188f": {
+      "first_week": "2026-W48",
+      "title": "Untethered Jailbreak Demo for iOS 27.0.1 on iPhone 18 Pro",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUUZoTnU5Z1I4cjczeUVkX0Q0bDF4ZVhreUR3a0NYb3NpZ1ViaGpUU1ppN1NaX05BY09wZS1WWU5RSy1NZXo5eFltTWFFejFJN1NXVzdBNVFzYlRrc1hnN0dsT01FOEpaUjdycW81X3V0U0ZJaUtfdVdCdkNPX3lKYi1KMkdLT0FPWjloQXdjYXcyNGdGMkdOTTBUWnpPemdUU3poMG1GdkN3dkRGeHFlX00xZ3dWNlU?oc=5",
+      "tier": "gap"
+    },
+    "gap-d71edeffcc4c": {
+      "first_week": "2026-W48",
+      "title": "US banks bolster AI agent security with new controls",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYk8tZ0Uza0JnUlFqSTMtcXpmT1J4dW1oc2xmMzNpQzVnSV9FbXZ2QjVVTEFLNUdCVXJ6QWdQVVNDRGk5MkV4aW00T1FENmh1ZFlVcENBQ0lIdUYyWWowNjgyOGxPOFJiMTdUWGRGR0xKSXVGdnFKalRsUlB6QnNtazBta3N5T1VDVGU0cERSZEwyMnEtX1RTWGR5YmZ0WkpPQ2NF?oc=5",
+      "tier": "gap"
+    },
+    "gap-70c81373ac63": {
+      "first_week": "2026-W48",
+      "title": "Mittwald MCP Server Breach: One Shell Injection, 56 Projects",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5ZYUViV0IzUHVOQ2djZ0N3VHdfWHJ5MElJdk1HWkc5ay1pNXNRRFYwQ2lESHp0VERQZmY0SGJZNGtJQm83WTdnR3pBaGxWbjJmR3hIZ2l4eUEzaDl4MWpRMmo4N0k4WEZaV2x3eWc1dFlaTGVUaklN?oc=5",
+      "tier": "gap"
+    },
+    "gap-4170f06d8628": {
+      "first_week": "2026-W48",
+      "title": "Google Workspace AI Agents Must Move to MCP or CLI by February 2027",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQYUVGZExocDJDVHZDWks1b29Jdm05R0U1SlFuRjhMM2J2M1pQVlRMMDllTTNPMC1nc2FIUXNWekgwdUh3NU1LdGhfa3hxT1dQZk1GNGExMDZQVU1OZUctSjgyYmlFQllQTkJXTndyN3gxdmJ1UWhDMGFlSGl4YjBMcHJGbWU?oc=5",
+      "tier": "gap"
+    },
+    "gap-ade3122cc9bd": {
+      "first_week": "2026-W48",
+      "title": "Open-source AI pentesting framework Cairn keeps turning up in real-world attacks Autonomous AI agents run by a Chinese-…",
+      "url": "https://www.helpnetsecurity.com/2026/11/23/cairn-ai-agents-autonomous-attacks/",
+      "tier": "gap"
+    },
+    "gap-c717d04d5f55": {
+      "first_week": "2026-W48",
+      "title": "Elastic puts AI agents to work on the SOC alert backlog Elastic announced Elastic Security 9.6, which introduces AlertZ…",
+      "url": "https://www.helpnetsecurity.com/2026/11/24/elastic-security-9-6-features/",
+      "tier": "gap"
+    },
+    "gap-d305226424f3": {
+      "first_week": "2026-W48",
+      "title": "Google Cloud CISO talks agentic AI security and the future of the SOC In this interview with Help Net Security, Chris B…",
+      "url": "https://www.helpnetsecurity.com/2026/11/24/chris-betz-google-agentic-ai-security/",
+      "tier": "gap"
+    },
+    "gap-0ad755f2681c": {
+      "first_week": "2026-W48",
+      "title": "Meta’s Muse is a personal AI agent that works through the accounts you connect to it, can make purchases for you, and r…",
+      "url": "https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html",
+      "tier": "gap"
+    },
+    "gap-d03a4b25546f": {
+      "first_week": "2026-W48",
+      "title": "Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls…",
+      "url": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+      "tier": "gap"
+    },
+    "gap-298956751301": {
+      "first_week": "2026-W48",
+      "title": "Xalgorix: Open-source AI penetration testing tool Xalgorix, an open-source AI penetration testing tool, checks its work…",
+      "url": "https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/v",
+      "tier": "gap"
+    },
+    "gap-8cd97ecf9944": {
+      "first_week": "2026-W48",
+      "title": "Hermes Agent Security: 7-Layer Defense Setup Guide",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5uQkJGdERxWHRkQUNPQnNnbFR0TEFwdlZUR09PUk9ldmRZWkFIU01NbkNrMnpmb1pBdDgyUEF1dFc4WjgtMW1RcVVZYUdXa2ZkLTd0NEZ2RzVTQ0w1X2ktYlVJMkdHVENFNkh6aEpB?oc=5",
+      "tier": "gap"
+    },
+    "gap-0046531a682f": {
+      "first_week": "2026-W48",
+      "title": "OpenRouter has since emailed customers that some prompts sent to MiniMax, a China-based model provider, may have been r…",
+      "url": "https://www.techrepublic.com/article/news-openrouter-ai-prompt-leaks-zero-data-retention/",
+      "tier": "gap"
+    },
+    "gap-e1ccd20a1f2e": {
+      "first_week": "2026-W48",
+      "title": "Product showcase: Norton helps Claude users uncover the telltale signs of fraud The Norton connector for Claude brings…",
+      "url": "https://www.helpnetsecurity.com/2026/11/27/product-showcase-norton-claude-scam-detection/",
+      "tier": "gap"
+    }
+  }
+}
