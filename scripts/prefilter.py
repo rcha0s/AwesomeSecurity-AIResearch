@@ -125,10 +125,7 @@ def best_domain(scores: dict[str, int]) -> tuple[str | None, int, int]:
 
 def excluded_hit(text: str, table: KeywordTable) -> str | None:
     """Return the first excluded term found in `text`, else None."""
-    for term in table.excluded:
-        if term in text:
-            return term
-    return None
+    return tx.excluded_term_hit(text, table.excluded)
 
 
 def duplicate_of_pool(candidate: dict, pool_urls: set[str], pool_titles: list[str]) -> bool:

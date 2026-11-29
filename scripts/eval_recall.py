@@ -332,7 +332,7 @@ def dedupe(items: list[dict]) -> list[dict]:
 # --- Scoring ------------------------------------------------------------------
 def on_thesis(it: dict, tax: tx.Taxonomy) -> bool:
     text = f"{it['title']} {it['text']}".lower()
-    if any(term in text for term in tax.excluded_terms):
+    if tx.excluded_term_hit(text, tax.excluded_terms):
         return False
     return max(tx.keyword_scores(text, list(tax.domains.values())).values(), default=0) > 0
 

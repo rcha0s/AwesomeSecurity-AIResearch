@@ -971,3 +971,10 @@ change, or a change would delete/relicense existing curated findings.
 - Keep functions <40 lines, named constants in `config.yaml`, PEP 8 + type hints.
 - X ingestion is the one local-only lane (#57): `scripts/ingest_x_list.py`, below.
   It never runs in CI or the cloud, and nothing else in the repo reads X.
+- `common.normalize_url` is the de-duplication key and strips the query and fragment,
+  except `v=` on `youtube.com/watch` and `id=` on `news.ycombinator.com/item`, where the
+  query is the page (`IDENTITY_QUERY`). Add a host there only when its query names the page.
+- Taxonomy `excluded_terms` match as whole words, a plural `s`/`es` allowed
+  (`taxonomy.excluded_term_hit`, the one matcher: prefilter and the recall eval, so the
+  curator, Reddit and X lanes too). `tutor` no longer drops "tutorial"; add `tutoring` and
+  other forms as their own terms.
