@@ -167,6 +167,12 @@ ledger_append() {
   return 1
 }
 
+# Close the open `scan-failure` issue once a daily scan has finished (never a backfill chunk).
+scan_recovered() {
+  [[ -z "$BACKFILL" ]] || return 0
+  scripts/scan_recovered.sh "$RUNNER" | tee -a "$LOG" || log "recovery WARN: scan-failure issue not closed"
+}
+
 # True when today's daily scan PR exists for this runner, open or merged. The day was
 # scanned even if its `done` ledger row never landed (the append runs after the PR opens):
 # without this, the next hourly tick ran a paid catch-up that force-pushed over the open
@@ -311,6 +317,7 @@ phase_post() {
   if [[ -z "$changes" ]]; then
     log "SCAN_RESULT: no changes; no PR"
     ledger_append "$run_id" done --run-id "$run_id" --stories "$stories"
+    scan_recovered # a finished no-change scan is also the end of the outage
     return 0
   fi
   # A second vendor's shadow read on what this run would publish. Mac only
@@ -364,9 +371,7 @@ phase_post() {
   scripts/ensure_pr.sh "$branch" "chore: $kind ($RUNNER, $what)" "$body" | tee -a "$LOG"
   ledger_append "$run_id" done --run-id "$run_id" --stories "$stories"
   # The day's scan reached its PR: the outage the `scan-failure` issue tracks is over.
-  if [[ -z "$BACKFILL" ]]; then
-    scripts/scan_recovered.sh "$RUNNER" | tee -a "$LOG" || log "recovery WARN: scan-failure issue not closed"
-  fi
+  scan_recovered
 }
 
 # Phase 3 evals (ISC-22..26). data/evals/ is reset to main's copy first, so a

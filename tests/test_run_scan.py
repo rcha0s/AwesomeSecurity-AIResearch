@@ -228,11 +228,14 @@ def test_a_scan_pr_already_open_for_today_blocks_the_catch_up(scan_repo):
     assert run_scan(work, env, "check", runner="local").returncode == 0
 
 
-def test_post_closes_the_open_scan_failure_issue(scan_repo):
+@pytest.mark.parametrize("changed", [True, False])  # a PR opened / a finished no-change scan
+def test_post_closes_the_open_scan_failure_issue(scan_repo, changed):
     """Nothing closed it: #116 collected 27 comments on a title frozen at the first failure."""
     work, _, env = scan_repo
     reserved_run(work, env)
     analyzed(work)
+    if changed:
+        (work / "README.md").write_text("v2\n")
     res = run_scan(work, env, "post", GH_OPEN_ISSUE="7")
     assert res.returncode == 0, res.stderr + (work / "data/_scan.log").read_text()
     calls = gh_calls(env)
