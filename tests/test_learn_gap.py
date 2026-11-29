@@ -29,10 +29,24 @@ def news(
     return {"title": title, "link": link, "published": day, "publisher": publisher}
 
 
-def sweep(arxiv_rows=(), hn_rows=(), known=(set(), set()), cfg=None, news_rows=None, titles=()):
-    """The news source is off unless `news_rows` is given, so no test touches the network."""
+def sweep(
+    arxiv_rows=(),
+    hn_rows=(),
+    known=(set(), set()),
+    cfg=None,
+    news_rows=None,
+    titles=(),
+    roundup_posts=None,
+):
+    """News and roundups are off unless their rows are given, so no test touches the network."""
+    base = lg.GAP_DEFAULTS["gap_roundups"] if roundup_posts is not None else []
     return lg.sweep(
-        {"gap_terms": TERMS, "gap_news": news_rows is not None, **(cfg or {})},
+        {
+            "gap_terms": TERMS,
+            "gap_news": news_rows is not None,
+            "gap_roundups": base,
+            **(cfg or {}),
+        },
         NOW,
         7,
         known=known,
@@ -40,6 +54,7 @@ def sweep(arxiv_rows=(), hn_rows=(), known=(set(), set()), cfg=None, news_rows=N
         hacker=lambda term, since, pts: list(hn_rows),
         news=lambda term, days: list(news_rows or []),
         titles=list(titles),
+        roundups=lambda specs, cutoff, n: list(roundup_posts or []),
         pause=0,
     )
 
@@ -165,7 +180,7 @@ def test_a_hung_source_cannot_run_past_the_time_cap():
         return []
 
     items, notes = lg.sweep(
-        {"gap_terms": TERMS, "gap_time_cap_s": 120, "gap_news": False},
+        {"gap_terms": TERMS, "gap_time_cap_s": 120, "gap_news": False, "gap_roundups": []},
         NOW,
         7,
         known=(set(), set()),
@@ -221,6 +236,202 @@ def test_bare_domains_www_hosts_and_emails_are_stripped_from_third_party_text():
     assert "evil" not in out and "@" not in out and "www" not in out and "ok" in out
 
 
+PAGE = """<html><body><nav><p><a href="https://hackaday.com/x">menu</a> menu menu menu menu menu menu menu</p></nav>
+<article>
+<p>Meta&#8217;s Muse is a personal AI agent that can be made to exfiltrate memories: a single malicious
+webpage let an attacker read the conversation history, <a href="https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html">reported</a>.</p>
+<p>The 23 main papers in Phrack 73 cover hacking, from escaping Docker to the Chrome sandbox,
+<a href="https://phrack.org/issues/73/introduction">here</a>.</p>
+<p>On November 17 two malicious versions of agent-framework, the Python package for the AI agent
+framework, were published to PyPI, <a href="https://www.wiz.io/blog/malicious-version">Wiz reports</a>.</p>
+<p>A leak of an AI model prompt log, as <a href="https://twitter.com/someone/status/1">tweeted</a>, was bad.</p>
+<p>Our own AI agent attack write-up is <a href="https://hackaday.com/2026/11/20/other">here</a> for you.</p>
+</article></body></html>"""
+
+
+def test_a_roundup_page_yields_the_ai_security_paragraphs_with_publisher_links():
+    paras = lg.parse_roundup(PAGE, "hackaday.com")
+    links = [p["link"] for p in paras]
+    # own-site and social links are skipped; the nav paragraph is outside <article>
+    assert "https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html" in links
+    assert not any("twitter.com" in x or "hackaday.com" in x for x in links)
+    post = {"name": "Hackaday: This Week in Security", "date": "2026-11-27", "paragraphs": paras}
+    items = lg.from_roundups([post], TERMS, "2026-11-22")
+    got = {i["url"] for i in items}
+    assert got == {
+        "https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html",
+        "https://www.wiz.io/blog/malicious-version",
+    }  # Phrack has no AI word; the others are off-site or social
+    assert all(i["source"] == "Roundup: Hackaday: This Week in Security" for i in items)
+    assert "&#" not in items[0]["title"] and len(items[0]["title"]) <= 121
+
+
+def test_a_news_sites_roundup_may_link_its_own_articles_but_never_itself():
+    page = (
+        "<article>"
+        "<p>Xalgorix: AI penetration testing agent finds a vulnerability in an exposed service, "
+        'see <a href="https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-pentest/">the story</a>.</p>'
+        '<p>The previous AI agent attack roundup is <a href="https://www.helpnetsecurity.com/2026/11/22/week-in-review-old/">here</a> for reading.</p>'
+        '<p>This very AI agent attack review lives at <a href="https://www.helpnetsecurity.com/2026/11/29/this-page/">this page</a> okay.</p>'
+        "</article>"
+    )
+    other_site = lg.parse_roundup(page, "helpnetsecurity.com", own_links=False)
+    assert other_site == []  # a blog's own-site links are navigation
+    own = lg.parse_roundup(
+        page,
+        "helpnetsecurity.com",
+        own_links=True,
+        page_url="https://www.helpnetsecurity.com/2026/11/29/this-page/",
+    )
+    assert [p["link"] for p in own] == [
+        "https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-pentest/"
+    ]
+    item = lg.from_roundups(
+        [{"name": "H", "date": "2026-11-27", "paragraphs": own}], TERMS, "2026-11-22"
+    )[0]
+    assert item["title"].startswith("Xalgorix: AI penetration testing")  # not cut at the colon
+
+
+def test_roundup_items_outside_the_window_or_with_bad_links_are_dropped():
+    para = {
+        "text": "An AI agent attack exfiltrated data from the model provider today ok",
+        "link": "https://x.io/a",
+    }
+    old = {"name": "R", "date": "2026-11-01", "paragraphs": [para]}
+    bad = {"name": "R", "date": "2026-11-26", "paragraphs": [{**para, "link": 'https://x.io/a"b'}]}
+    assert lg.from_roundups([old, bad], TERMS, "2026-11-22") == []
+
+
+def test_roundup_links_are_deduped_against_the_pools_by_url_and_listed_first_class():
+    para = {"text": "A single malicious webpage let attackers steal an AI agent's memories and data.",
+            "link": "https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html"}  # fmt: skip
+    name = lg.GAP_DEFAULTS["gap_roundups"][0]["name"]  # the configured Hackaday roundup
+    post = {"name": name, "date": "2026-11-27", "paragraphs": [para]}
+    held = (set(), {lg.c.normalize_url(para["link"])})
+    assert sweep(known=held, roundup_posts=[post])[0] == []
+    items, notes = sweep(roundup_posts=[post])
+    assert [i["source"] for i in items] == [f"Roundup: {name}"]
+    assert not any("returned nothing" in n and "roundups" in n for n in notes)
+    # a configured roundup with no post in the window is named, even when another worked
+    assert any(n.startswith("no roundup post in the window from Help Net Security") for n in notes)
+    assert not any("from Hackaday" in n for n in notes)
+
+
+def test_an_empty_roundup_fetch_is_a_note_not_an_error():
+    _, quiet = sweep()  # no specs configured: the roundup source is off, so no note
+    assert not any("roundups" in n for n in quiet)
+    items, notes = lg.sweep(
+        {"gap_terms": TERMS, "gap_news": False},
+        NOW,
+        7,
+        known=(set(), set()),
+        arxiv=lambda t, n: [],
+        hacker=lambda t, s, p: [],
+        roundups=lambda specs, cutoff, n: [],
+        titles=[],
+        pause=0,
+    )
+    assert items == [] and any("roundups returned nothing" in n for n in notes)
+
+
+def test_google_social_and_self_title_links_are_never_a_story():
+    """Review findings 1 and 2: Help Net's first paragraph carries Google's 'preferred source'
+    button; real roundups link the www. forms of social hosts; the lede restates the title."""
+    page = (
+        "<article>"
+        "<p>Week in review: AI agent prompt injection flaw. Here is an overview of the week, add us "
+        '<a href="https://google.com/preferences/source?q=www.example.com">as a preferred source</a>.</p>'
+        '<p>An AI agent attack was posted on <a href="https://www.youtube.com/watch?v=x">video</a> and '
+        '<a href="https://mobile.twitter.com/a/status/1">a tweet</a> and <a href="https://www.linkedin.com/p/1">linkedin</a> today.</p>'
+        '<p>The AI agent attack write-up <a href="https://good.example/post">is here</a> with the details.</p>'
+        "</article>"
+    )
+    paras = lg.parse_roundup(
+        page, "example.com", title="Week in review: AI agent prompt injection flaw"
+    )
+    assert [p["link"] for p in paras] == ["https://good.example/post"]
+
+
+def test_www_and_bare_hosts_are_the_same_site_for_own_links():
+    page = '<article><p>An AI agent attack story <a href="https://helpnetsecurity.com/2026/11/23/a-story/">story</a> today ok.</p></article>'
+    assert lg.parse_roundup(page, "www.helpnetsecurity.com", own_links=False) == []
+    assert len(lg.parse_roundup(page, "www.helpnetsecurity.com", own_links=True)) == 1
+    own_page = "https://www.helpnetsecurity.com/2026/11/29/this-page/?utm_source=x#top"
+    again = '<article><p>This very AI agent attack review <a href="https://www.helpnetsecurity.com/2026/11/29/this-page/">page</a> ok ok.</p></article>'
+    assert (
+        lg.parse_roundup(again, "www.helpnetsecurity.com", own_links=True, page_url=own_page) == []
+    )
+
+
+def test_a_malformed_page_parses_in_linear_time():
+    import time
+
+    start = time.monotonic()
+    lg.parse_roundup("<p><a href='https://x.io/a'" * 20000 + "<article>" + "<p>" * 20000, "x.io")
+    assert (
+        time.monotonic() - start < 2.0
+    )  # the regex version took 0.65 s per 30 KB, growing quadratically
+
+
+def test_urls_with_control_bidi_backslash_or_length_are_refused_and_text_is_cleaned():
+    for bad in (
+        "https://x.io/a\x00b",
+        "https://x.io/a‮b",
+        "https://x.io/a\\",
+        "https://x.io/" + "a" * 500,
+    ):
+        assert lg.SAFE_URL.fullmatch(bad) is None
+    assert lg.SAFE_URL.fullmatch("https://x.io/ok?q=1") is not None
+    assert "\x00" not in lg.plain("a\x00b ‮ c") and "‮" not in lg.plain("a‮b")
+
+
+def test_roundup_fetch_only_follows_https_pages_on_the_feeds_own_site(monkeypatch):
+    """A hostile feed entry must not point the runner at localhost or a metadata address, and
+    a redirect off-site is not followed into the results (review finding 4)."""
+    import types
+
+    import requests
+
+    spec = {"name": "R", "feed": "https://feeds.example.com/f", "title_re": "week"}
+    entries = "".join(
+        f"<item><title>Week {n}</title><link>{u}</link><pubDate>Fri, 27 Nov 2026 10:00:00 GMT</pubDate></item>"
+        for n, u in enumerate(
+            [
+                "http://127.0.0.1:8000/x",
+                "https://169.254.169.254/latest",
+                "https://evil.io/p",
+                "https://www.example.com/ok-not-family",
+            ]
+        )
+    )
+    rss = f"<rss version='2.0'><channel>{entries}</channel></rss>".encode()
+    fetched = []
+
+    def fake_get(url, **kw):
+        fetched.append(url)
+        return types.SimpleNamespace(
+            content=rss, text="<article></article>", url=url, raise_for_status=lambda: None
+        )
+
+    monkeypatch.setattr(requests, "get", fake_get)
+    assert lg.fetch_roundups([spec], "2026-11-01", 4) == []
+    assert fetched == ["https://feeds.example.com/f"]  # the feed only: no entry link was fetched
+
+
+def test_a_bad_title_regex_is_dropped_at_settings_time():
+    g = lg.gap_settings({"gap_roundups": [{"name": "ok", "feed": "https://a.io/f", "title_re": "week"},
+                                          {"name": "bad", "feed": "https://a.io/f", "title_re": "(unclosed"}]})  # fmt: skip
+    assert [r["name"] for r in g["gap_roundups"]] == ["ok"]
+
+
+def test_roundup_specs_are_validated():
+    g = lg.gap_settings({"gap_roundups": [{"name": "ok", "feed": "https://a.io/f", "title_re": "x"},
+                                          {"name": "plain http", "feed": "http://a.io/f", "title_re": "x"},
+                                          {"name": "", "feed": "https://a.io/f", "title_re": "x"},
+                                          "junk"]})  # fmt: skip
+    assert [r["name"] for r in g["gap_roundups"]] == ["ok"]
+
+
 def test_a_corrupt_pool_file_does_not_lose_the_sweep(tmp_path, monkeypatch):
     bad = tmp_path / "pool.json"
     bad.write_text("not json")
@@ -240,6 +451,15 @@ def test_one_chatty_source_cannot_fill_the_lane():
     items, _ = sweep(papers, [], news_rows=stories)
     first_six = [i["source"].split(":")[0] for i in items[:6]]
     assert first_six.count("arXiv") == 3 and first_six.count("News") == 3
+
+
+def test_a_roundup_gets_two_places_per_round():
+    def item(n, source):
+        return {"id": f"{source}{n}", "source": source, "score": 10 - n, "date": "2026-11-26"}
+
+    items = [item(n, "Roundup: R") for n in range(4)] + [item(n, "arXiv") for n in range(4)]
+    kinds = [i["source"].split(":")[0] for i in lg.interleave(items)]
+    assert kinds[:6] == ["Roundup", "Roundup", "arXiv", "Roundup", "Roundup", "arXiv"]
 
 
 def test_an_empty_news_source_is_a_note():

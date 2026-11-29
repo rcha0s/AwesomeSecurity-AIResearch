@@ -90,10 +90,18 @@ _Has a step or lessons but nothing to run yet: read it, then decide._
   - _goals: Evals_
   - id `where-scientists-draw-the-line-on-ai-agents-873777c804`
 
-## Not in the pipeline yet (gap sweep) (12)
+## Not in the pipeline yet (gap sweep) (16)
 
 _arXiv preprints, Hacker News threads and news of the week that the daily scan does not hold. Unvetted: candidates to read, not findings._
 
+- [Open-source AI pentesting framework Cairn keeps turning up in real-world attacks Autonomous AI agents run by a Chinese-…](https://www.helpnetsecurity.com/2026/11/23/cairn-ai-agents-autonomous-attacks/) (Roundup: Help Net Security: Week in review, 2026-11-29)
+  - Open-source AI pentesting framework Cairn keeps turning up in real-world attacks Autonomous AI agents run by a Chinese-nexus threat actor spent nearly a full day failing to break into university servers, then found and…
+  - _picked out of Help Net Security: Week in review (2026-11-29)_
+  - id `gap-ade3122cc9bd`
+- [Elastic puts AI agents to work on the SOC alert backlog Elastic announced Elastic Security 9.6, which introduces AlertZ…](https://www.helpnetsecurity.com/2026/11/24/elastic-security-9-6-features/) (Roundup: Help Net Security: Week in review, 2026-11-29)
+  - Elastic puts AI agents to work on the SOC alert backlog Elastic announced Elastic Security 9.6, which introduces AlertZero, a set of AI agents that triage alerts, hunt threats and tune detection rules in the background. …
+  - _picked out of Help Net Security: Week in review (2026-11-29)_
+  - id `gap-c717d04d5f55`
 - [MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance](https://arxiv.org/abs/2611.34188) (arXiv, 2026-11-25)
   - Existing defenses against indirect prompt injection in retrieval-augmented generation RAG are inherently reactive: prompt-engineering methods are often overridden by the injected instructions, while supervised…
   - _accepted at a venue (per the authors)_
@@ -106,6 +114,14 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - reported by 디지털투데이 (found through Google News)
   - _reported by 디지털투데이 (found through Google News)_
   - id `gap-0812c3030fa5`
+- [Google Cloud CISO talks agentic AI security and the future of the SOC In this interview with Help Net Security, Chris B…](https://www.helpnetsecurity.com/2026/11/24/chris-betz-google-agentic-ai-security/) (Roundup: Help Net Security: Week in review, 2026-11-29)
+  - Google Cloud CISO talks agentic AI security and the future of the SOC In this interview with Help Net Security, Chris Betz, CISO of Google Cloud, answers five questions about security as AI agents spread. …
+  - _picked out of Help Net Security: Week in review (2026-11-29)_
+  - id `gap-d305226424f3`
+- [Meta’s Muse is a personal AI agent that works through the accounts you connect to it, can make purchases for you, and r…](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html) (Roundup: Hackaday: This Week in Security, 2026-11-27)
+  - Meta’s Muse is a personal AI agent that works through the accounts you connect to it, can make purchases for you, and runs on its own cloud machine for each user. …
+  - _picked out of Hackaday: This Week in Security (2026-11-27)_
+  - id `gap-0ad755f2681c`
 - [BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer](https://arxiv.org/abs/2611.34684) (arXiv, 2026-11-25)
   - Heterogeneous systems-on-chips SoCs share physical memory between CPUs and integrated GPUs iGPUs , creating a path for CPU-side memory corruption to compromise the integrity of deep learning models used for iGPU…
   - _accepted at a venue (per the authors)_
@@ -114,31 +130,31 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - 59 points, 24 comments on Hacker News
   - _59 points, 24 comments on Hacker News_
   - id `gap-b240ca0b4059`
-- [Hermes Agent Security: 7-Layer Defense Setup Guide](https://news.google.com/rss/articles/CBMibkFVX3lxTE1kbDM5UldSMWNzaHBlWEQ1ZUV2d2VpRjJmdVJoLVhwUWV4QldiVXZlUVR1eE12M3BhLVZCYWZ5dkJCdHlqZy1QQTVkVWlNMXY5QjdLYzBVOXY5N3lMdVluWXM3cTRMVy1IQnN1dF93?oc=5) (News: Hostinger, 2026-11-28)
-  - reported by Hostinger (found through Google News)
-  - _reported by Hostinger (found through Google News)_
-  - id `gap-7f8b60bc791e`
-- [Trigger-Invariant Contrastive Unlearning for Backdoor Removal](https://arxiv.org/abs/2611.33571) (arXiv, 2026-11-25)
-  - Backdoor attacks pose a severe threat to modern NLP models by embedding hidden triggers that induce malicious behavior at inference time. Recent unlearning methods such as gradient ascent GA attempt to remove…
-  - _accepted at a venue (per the authors)_
-  - id `gap-3154e1379d9a`
 - [US banks bolster AI agent security with new controls](https://news.google.com/rss/articles/CBMiowFBVV95cUxQYk8tZ0Uza0JnUlFqSTMtcXpmT1J4dW1oc2xmMzNpQzVnSV9FbXZ2QjVVTEFLNUdCVXJ6QWdQVVNDRGk5MkV4aW00T1FENmh1ZFlVcENBQ0lIdUYyWWowNjgyOGxPOFJiMTdUWGRGR0xKSXVGdnFKalRsUlB6QnNtazBta3N5T1VDVGU0cERSZEwyMnEtX1RTWGR5YmZ0WkpPQ2NF?oc=5) (News: TechGig, 2026-11-28)
   - reported by TechGig (found through Google News)
   - _reported by TechGig (found through Google News)_
   - id `gap-d71edeffcc4c`
-- [Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems](https://arxiv.org/abs/2611.34278) (arXiv, 2026-11-25)
-  - As large language models increasingly collaborate in heterogeneous multi-agent systems, latent communication has emerged as an efficient alternative to exchanging natural-language messages. By sharing internal…
-  - _preprint, no review yet_
-  - id `gap-b0c8f3c93e84`
-- [Mittwald MCP Server Breach: One Shell Injection, 56 Projects](https://news.google.com/rss/articles/CBMid0FVX3lxTE5ZYUViV0IzUHVOQ2djZ0N3VHdfWHJ5MElJdk1HWkc5ay1pNXNRRFYwQ2lESHp0VERQZmY0SGJZNGtJQm83WTdnR3pBaGxWbjJmR3hIZ2l4eUEzaDl4MWpRMmo4N0k4WEZaV2x3eWc1dFlaTGVUaklN?oc=5) (News: OrcaRouter, 2026-11-28)
-  - reported by OrcaRouter (found through Google News)
-  - _reported by OrcaRouter (found through Google News)_
-  - id `gap-70c81373ac63`
-- [The Detour Is the Danger: Preserving Security During LLM Agent Recovery](https://arxiv.org/abs/2611.33605) (arXiv, 2026-11-25)
-  - LLM agents increasingly rely on external tools and reusable Skills to execute complex workflows, autonomously replanning when operations fail. However, such recovery may preserve task functionality while silently…
-  - _preprint, no review yet_
-  - id `gap-c0e894dfe249`
-- [Google Workspace AI Agents Must Move to MCP or CLI by February 2027](https://news.google.com/rss/articles/CBMihAFBVV95cUxQYUVGZExocDJDVHZDWks1b29Jdm05R0U1SlFuRjhMM2J2M1pQVlRMMDllTTNPMC1nc2FIUXNWekgwdUh3NU1LdGhfa3hxT1dQZk1GNGExMDZQVU1OZUctSjgyYmlFQllQTkJXTndyN3gxdmJ1UWhDMGFlSGl4YjBMcHJGbWU?oc=5) (News: Pasquale Pillitteri, 2026-11-28)
-  - reported by Pasquale Pillitteri (found through Google News)
-  - _reported by Pasquale Pillitteri (found through Google News)_
-  - id `gap-4170f06d8628`
+- [Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls…](https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/) (Roundup: Help Net Security: Week in review, 2026-11-29)
+  - Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls across Google Workspace and Google Cloud to address the risks associated with autonomous AI agents…
+  - _picked out of Help Net Security: Week in review (2026-11-29)_
+  - id `gap-d03a4b25546f`
+- [Xalgorix: Open-source AI penetration testing tool Xalgorix, an open-source AI penetration testing tool, checks its work…](https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/v) (Roundup: Help Net Security: Week in review, 2026-11-29)
+  - Xalgorix: Open-source AI penetration testing tool Xalgorix, an open-source AI penetration testing tool, checks its work before it reports anything. …
+  - _picked out of Help Net Security: Week in review (2026-11-29)_
+  - id `gap-298956751301`
+- [Trigger-Invariant Contrastive Unlearning for Backdoor Removal](https://arxiv.org/abs/2611.33571) (arXiv, 2026-11-25)
+  - Backdoor attacks pose a severe threat to modern NLP models by embedding hidden triggers that induce malicious behavior at inference time. Recent unlearning methods such as gradient ascent GA attempt to remove…
+  - _accepted at a venue (per the authors)_
+  - id `gap-3154e1379d9a`
+- [Hermes Agent Security: 7-Layer Defense Setup Guide](https://news.google.com/rss/articles/CBMibkFVX3lxTE5uQkJGdERxWHRkQUNPQnNnbFR0TEFwdlZUR09PUk9ldmRZWkFIU01NbkNrMnpmb1pBdDgyUEF1dFc4WjgtMW1RcVVZYUdXa2ZkLTd0NEZ2RzVTQ0w1X2ktYlVJMkdHVENFNkh6aEpB?oc=5) (News: Hostinger, 2026-11-28)
+  - reported by Hostinger (found through Google News)
+  - _reported by Hostinger (found through Google News)_
+  - id `gap-8cd97ecf9944`
+- [OpenRouter has since emailed customers that some prompts sent to MiniMax, a China-based model provider, may have been r…](https://www.techrepublic.com/article/news-openrouter-ai-prompt-leaks-zero-data-retention/) (Roundup: Hackaday: This Week in Security, 2026-11-27)
+  - OpenRouter has since emailed customers that some prompts sent to MiniMax, a China-based model provider, may have been read, whether they went to MiniMax directly or through three other resellers, according to an update…
+  - _picked out of Hackaday: This Week in Security (2026-11-27)_
+  - id `gap-0046531a682f`
+- [Product showcase: Norton helps Claude users uncover the telltale signs of fraud The Norton connector for Claude brings…](https://www.helpnetsecurity.com/2026/11/27/product-showcase-norton-claude-scam-detection/) (Roundup: Help Net Security: Week in review, 2026-11-29)
+  - Product showcase: Norton helps Claude users uncover the telltale signs of fraud The Norton connector for Claude brings the company’s Genie AI-powered scam detection capabilities into the chatbot. …
+  - _picked out of Help Net Security: Week in review (2026-11-29)_
+  - id `gap-e1ccd20a1f2e`

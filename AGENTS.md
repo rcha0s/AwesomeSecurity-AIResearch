@@ -225,28 +225,44 @@ only network use is the gap sweep below.
   so phone "jailbreaks" drop out), and drops every URL or arXiv id the pools, the archive or
   the story ledger hold, and any news title that is near-identical to a held title (a Google
   News link is a redirect, so the URL cannot be matched). What is left is shown under "Not in
-  the pipeline yet": unvetted candidates to read, at most `gap_max` (12), best-first within
+  the pipeline yet": unvetted candidates to read, at most `gap_max` (16), best-first within
   each kind of source and round-robin across them, so one chatty source cannot fill the lane.
-  A hard time cap (`gap_time_cap_s`, 120) stops new requests, so a hung source cannot stall
-  the scan. About 30 requests a week, about a minute. A failed source is a one-line note,
+  A hard time cap (`gap_time_cap_s`, 150) stops new requests, so a hung source cannot stall
+  the scan. About 35 requests a week, about a minute. A failed source is a one-line note,
   never an error; `learning.weekly.gap_sweep: false` turns the sweep off and `gap_news: false`
-  the news source. Limits: a post on none of the three (a vendor page that no news search
-  surfaces, a private newsletter) is still missed, and a Google News link opens the
-  publisher's page through Google's redirect. Generic web search was tried first and could
-  not enumerate a week's items at all (2026-11-29).
+  the news source. Generic web search was tried first and could not enumerate a week's items
+  at all (2026-11-29).
+- **Weekly roundups (`gap_roundups`)** are the fourth source and the one that closed most of
+  the measured gap below. A person who reads the week's AI-security news has already picked
+  out the items; the sweep reads the newest `gap_roundup_max_posts` (2) posts of each
+  configured roundup feed inside the window (Hackaday "This Week in Security", Help Net
+  Security "Week in review"), takes every paragraph that links out and names both an AI word
+  and a security word, and lists it with the publisher's own link, so the URL dedupe against
+  the pools works (unlike a Google News redirect). Add a roundup as `{name, feed, title_re}`
+  (`own_links: true` when it links its own articles); a feed needs a category or main feed
+  that carries the post (Hackaday's tag feed lagged a week; Help Net's main feed holds only
+  about three days, so by a Monday catch-up run last Sunday's review may be gone, and the
+  sweep names any roundup with no post in the window). Safety: a post is fetched only when
+  its URL is https on the feed's own site (and after redirects), feedparser is given bytes,
+  the page is parsed with a linear HTML parser, Google and social links are skipped, and a
+  URL with control, bidi or backslash characters or over 400 characters is refused. Two of 17 live items were already
+  held and were dropped by URL. Limits: it reads only the roundups listed; a roundup whose
+  page is not `<p>` paragraphs gives nothing (SecurityWeek's "In Other News" gave one junk
+  blurb and was left out); a post that no listed roundup, arXiv, Hacker News or Google News
+  surfaces is still missed.
 - **Measured coverage gap (2026-11-29), so it is not retried blindly.** One extended model
   web search for the week of Nov 23-29 named seven items; the pipeline already held one (the
-  malicious `agent-framework` PyPI versions, Nov 17, outside the 7-day window) and the gap
-  sweep found none of the rest: a Meta agent that exfiltrated memories through a malicious
-  page (a Hackaday "This Week in Security" item, from NebuSec), a Claude Desktop Dispatch
-  extension flaw, Ox Security's MCP "Plug and Pray" study, a Roo Code allowlist-bypass CVE,
-  Lakera's memory-injection research. Eight more Google News queries (agent hijacking, memory
-  injection, MCP server vulnerability, ...) with a looser "AI word plus security word"
-  title filter added two items and a pile of webinars and listicles, and none of the five, so
-  that change was dropped. The free keyless net has saturated; what it misses sits inside
-  roundup posts (Hackaday, SecurityWeek, Help Net Security) and vendor pages that only a
-  reader finds. Closing it means a weekly model pass that reads roundups (cost not measured:
-  ask Rohan) or registering those roundups as curators like tl;dr sec (a larger build).
+  malicious `agent-framework` PyPI versions, Nov 17, outside the 7-day window) and the first
+  three sources found none of the rest: a Meta agent that exfiltrated memories through a
+  malicious page (a Hackaday roundup item, from NebuSec), a Claude Desktop Dispatch extension
+  flaw, Ox Security's MCP "Plug and Pray" study, a Roo Code allowlist-bypass CVE, Lakera's
+  memory-injection research. Eight more Google News queries with a looser "AI word plus
+  security word" title filter added two items and a pile of webinars and listicles, and none
+  of the five, so that change was dropped. The Hackaday roundup alone held the Meta agent item
+  and three other AI-security stories that no source had found, which is why roundups were
+  added. Still not found by any source: the Dispatch flaw, "Plug and Pray", the Roo Code CVE
+  and Lakera (they were in no roundup this week). Closing that needs a weekly model pass
+  (cost not measured: ask Rohan).
 - Not built, on purpose: a model pass that writes a 1 to 3 hour experiment for each Try item
   (a weekly Sonnet session, cost not yet measured: ask Rohan first).
 
