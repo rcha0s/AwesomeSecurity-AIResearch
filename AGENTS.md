@@ -240,7 +240,12 @@ only network use is the gap sweep below.
   and a security word, and lists it with the publisher's own link, so the URL dedupe against
   the pools works (unlike a Google News redirect). Add a roundup as `{name, feed, title_re}`
   (`own_links: true` when it links its own articles); a feed needs a category or main feed
-  that carries the post (Hackaday's tag feed lagged a week). Two of 17 live items were already
+  that carries the post (Hackaday's tag feed lagged a week; Help Net's main feed holds only
+  about three days, so by a Monday catch-up run last Sunday's review may be gone, and the
+  sweep names any roundup with no post in the window). Safety: a post is fetched only when
+  its URL is https on the feed's own site (and after redirects), feedparser is given bytes,
+  the page is parsed with a linear HTML parser, Google and social links are skipped, and a
+  URL with control, bidi or backslash characters or over 400 characters is refused. Two of 17 live items were already
   held and were dropped by URL. Limits: it reads only the roundups listed; a roundup whose
   page is not `<p>` paragraphs gives nothing (SecurityWeek's "In Other News" gave one junk
   blurb and was left out); a post that no listed roundup, arXiv, Hacker News or Google News

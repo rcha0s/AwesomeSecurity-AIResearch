@@ -110,10 +110,10 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - 112 points, 113 comments on Hacker News
   - _112 points, 113 comments on Hacker News_
   - id `gap-6014a04f08fa`
-- [US banks bolster AI agent security with new controls](https://news.google.com/rss/articles/CBMiowFBVV95cUxQYk8tZ0Uza0JnUlFqSTMtcXpmT1J4dW1oc2xmMzNpQzVnSV9FbXZ2QjVVTEFLNUdCVXJ6QWdQVVNDRGk5MkV4aW00T1FENmh1ZFlVcENBQ0lIdUYyWWowNjgyOGxPOFJiMTdUWGRGR0xKSXVGdnFKalRsUlB6QnNtazBta3N5T1VDVGU0cERSZEwyMnEtX1RTWGR5YmZ0WkpPQ2NF?oc=5) (News: TechGig, 2026-11-28)
-  - reported by TechGig (found through Google News)
-  - _reported by TechGig (found through Google News)_
-  - id `gap-d71edeffcc4c`
+- [Google says AI agents must use MCP to access Gmail, drawing backlash from companies and developers](https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVXltRDNlTGxyYVB6YTRIOVl6eHF1Qzl1Vl9MeVpEaERUX1VBMk9NLWdXQ3NQd21zajFmbHU1Q3VGR1ZTanJuWGRMTThROUMtdFRPVlI2VV9xcm5xbXBFSGJTano0MllfbEREVE9XUExMa2Z4S1I5RF9Fai1QS1cxWjZBQXV3Yi1aR3RxTGtDM2FPNDZpMDlvUV9xTWU2dGpXUFJIYnZTckR2Vlp0cEYwaFN2NEttb0Q5ZW9fNTdoTjJtdUVTajB3S3BNc0pvaTFOdFVCRQ?oc=5) (News: 디지털투데이, 2026-11-29)
+  - reported by 디지털투데이 (found through Google News)
+  - _reported by 디지털투데이 (found through Google News)_
+  - id `gap-0812c3030fa5`
 - [Google Cloud CISO talks agentic AI security and the future of the SOC In this interview with Help Net Security, Chris B…](https://www.helpnetsecurity.com/2026/11/24/chris-betz-google-agentic-ai-security/) (Roundup: Help Net Security: Week in review, 2026-11-29)
   - Google Cloud CISO talks agentic AI security and the future of the SOC In this interview with Help Net Security, Chris Betz, CISO of Google Cloud, answers five questions about security as AI agents spread. …
   - _picked out of Help Net Security: Week in review (2026-11-29)_
@@ -130,10 +130,10 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - 59 points, 24 comments on Hacker News
   - _59 points, 24 comments on Hacker News_
   - id `gap-b240ca0b4059`
-- [Mittwald MCP Server Breach: One Shell Injection, 56 Projects](https://news.google.com/rss/articles/CBMid0FVX3lxTE5ZYUViV0IzUHVOQ2djZ0N3VHdfWHJ5MElJdk1HWkc5ay1pNXNRRFYwQ2lESHp0VERQZmY0SGJZNGtJQm83WTdnR3pBaGxWbjJmR3hIZ2l4eUEzaDl4MWpRMmo4N0k4WEZaV2x3eWc1dFlaTGVUaklN?oc=5) (News: OrcaRouter, 2026-11-28)
-  - reported by OrcaRouter (found through Google News)
-  - _reported by OrcaRouter (found through Google News)_
-  - id `gap-70c81373ac63`
+- [US banks bolster AI agent security with new controls](https://news.google.com/rss/articles/CBMiowFBVV95cUxQYk8tZ0Uza0JnUlFqSTMtcXpmT1J4dW1oc2xmMzNpQzVnSV9FbXZ2QjVVTEFLNUdCVXJ6QWdQVVNDRGk5MkV4aW00T1FENmh1ZFlVcENBQ0lIdUYyWWowNjgyOGxPOFJiMTdUWGRGR0xKSXVGdnFKalRsUlB6QnNtazBta3N5T1VDVGU0cERSZEwyMnEtX1RTWGR5YmZ0WkpPQ2NF?oc=5) (News: TechGig, 2026-11-28)
+  - reported by TechGig (found through Google News)
+  - _reported by TechGig (found through Google News)_
+  - id `gap-d71edeffcc4c`
 - [Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls…](https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/) (Roundup: Help Net Security: Week in review, 2026-11-29)
   - Google mandates MCP or CLI access for Workspace AI agents starting February 2027 Google has announced security controls across Google Workspace and Google Cloud to address the risks associated with autonomous AI agents…
   - _picked out of Help Net Security: Week in review (2026-11-29)_
@@ -146,10 +146,10 @@ _arXiv preprints, Hacker News threads and news of the week that the daily scan d
   - Backdoor attacks pose a severe threat to modern NLP models by embedding hidden triggers that induce malicious behavior at inference time. Recent unlearning methods such as gradient ascent GA attempt to remove…
   - _accepted at a venue (per the authors)_
   - id `gap-3154e1379d9a`
-- [Google Workspace AI Agents Must Move to MCP or CLI by February 2027](https://news.google.com/rss/articles/CBMihAFBVV95cUxQYUVGZExocDJDVHZDWks1b29Jdm05R0U1SlFuRjhMM2J2M1pQVlRMMDllTTNPMC1nc2FIUXNWekgwdUh3NU1LdGhfa3hxT1dQZk1GNGExMDZQVU1OZUctSjgyYmlFQllQTkJXTndyN3gxdmJ1UWhDMGFlSGl4YjBMcHJGbWU?oc=5) (News: Pasquale Pillitteri, 2026-11-28)
-  - reported by Pasquale Pillitteri (found through Google News)
-  - _reported by Pasquale Pillitteri (found through Google News)_
-  - id `gap-4170f06d8628`
+- [Hermes Agent Security: 7-Layer Defense Setup Guide](https://news.google.com/rss/articles/CBMibkFVX3lxTE5uQkJGdERxWHRkQUNPQnNnbFR0TEFwdlZUR09PUk9ldmRZWkFIU01NbkNrMnpmb1pBdDgyUEF1dFc4WjgtMW1RcVVZYUdXa2ZkLTd0NEZ2RzVTQ0w1X2ktYlVJMkdHVENFNkh6aEpB?oc=5) (News: Hostinger, 2026-11-28)
+  - reported by Hostinger (found through Google News)
+  - _reported by Hostinger (found through Google News)_
+  - id `gap-8cd97ecf9944`
 - [OpenRouter has since emailed customers that some prompts sent to MiniMax, a China-based model provider, may have been r…](https://www.techrepublic.com/article/news-openrouter-ai-prompt-leaks-zero-data-retention/) (Roundup: Hackaday: This Week in Security, 2026-11-27)
   - OpenRouter has since emailed customers that some prompts sent to MiniMax, a China-based model provider, may have been read, whether they went to MiniMax directly or through three other resellers, according to an update…
   - _picked out of Hackaday: This Week in Security (2026-11-27)_

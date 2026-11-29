@@ -25,6 +25,7 @@ import time
 import urllib.parse
 from collections.abc import Callable
 from datetime import datetime, timedelta
+from html.parser import HTMLParser
 
 import common as c
 import ingest_conferences as conf
@@ -90,14 +91,24 @@ def gap_settings(cfg: dict) -> dict:
     ):
         out[key] = int(out[key])
     out["gap_news"] = bool(out["gap_news"])
-    out["gap_roundups"] = [
-        r
-        for r in out["gap_roundups"]
-        if isinstance(r, dict)
-        and all(str(r.get(k) or "").strip() for k in ("name", "feed", "title_re"))
-        and str(r["feed"]).startswith("https://")
-    ]
+    out["gap_roundups"] = [r for r in out["gap_roundups"] if _valid_roundup(r)]
     return out
+
+
+def _valid_roundup(spec: object) -> bool:
+    """A usable roundup spec: name, https feed and a title regex that compiles (a bad one
+    would otherwise fail silently inside the fetch)."""
+    if not isinstance(spec, dict):
+        return False
+    if not all(str(spec.get(k) or "").strip() for k in ("name", "feed", "title_re")):
+        return False
+    if not str(spec["feed"]).startswith("https://"):
+        return False
+    try:
+        re.compile(str(spec["title_re"]))
+    except re.error:
+        return False
+    return True
 
 
 NEWS_RSS = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
@@ -212,7 +223,7 @@ def fetch_news(term: str, days: int) -> list[dict]:
             NEWS_RSS.format(q=query), timeout=25, headers={"User-Agent": c.HTTP_USER_AGENT}
         )
         resp.raise_for_status()
-        feed = feedparser.parse(resp.text)
+        feed = feedparser.parse(resp.content)  # bytes: a str that looks like a URL is fetched
     except Exception:  # noqa: BLE001 - best effort
         return []
     out = []
@@ -237,14 +248,22 @@ def _item_id(url: str) -> str:
     return "gap-" + hashlib.sha1(url.encode()).hexdigest()[:12]
 
 
-SAFE_URL = re.compile(r"https?://[^\s\"<>`]+")
+# A clean http(s) URL: no whitespace, quotes, angle brackets, backticks, backslashes (a
+# trailing one escapes the closing parenthesis of a markdown link), control or bidi
+# characters (a NUL turns the file binary in git; U+202E spoofs a displayed URL), and at
+# most 400 characters.
+SAFE_URL = re.compile(
+    'https?://[^\\s"<>`\\\\\\x00-\\x1f\\x7f\\u202a-\\u202e\\u2066-\\u2069]{1,400}'
+)
+CONTROL = re.compile("[\\x00-\\x1f\\x7f\\u202a-\\u202e\\u2066-\\u2069]")
 
 
 def plain(text: str) -> str:
     """Third-party text made inert for a markdown line: no URLs, brackets, angle brackets,
     backticks or backslashes, so an arXiv or Hacker News title cannot add a live link or
     HTML to a file that is merged unseen."""
-    text = re.sub(r"https?://\S+", "", str(text or ""))
+    text = CONTROL.sub(" ", str(text or ""))
+    text = re.sub(r"https?://\S+", "", text)
     # Bare domains, www. hosts and e-mail addresses are auto-linked by GitHub's markdown.
     text = re.sub(r"\S+@\S+\.\S+|\bwww\.\S+", "", text)
     text = re.sub(
@@ -364,33 +383,88 @@ SEC_WORD = re.compile(
 )
 SOCIAL_HOSTS = ("twitter.com", "x.com", "t.co", "facebook.com", "linkedin.com", "youtube.com",
                 "youtu.be", "reddit.com", "bsky.app", "mastodon.social")  # fmt: skip
-PARA = re.compile(r"<p[^>]*>(.*?)</p>", re.S)
-HREF = re.compile(r'<a\s[^>]*href="(https?://[^"\s]+)"', re.I)
+
+
+class _Paragraphs(HTMLParser):
+    """Linear-time collector of an HTML page's <p> paragraphs: their text, their http(s)
+    links, and whether they sit inside an <article>. (Regexes on `<p>...</p>` were quadratic
+    on malformed pages: 30 KB of unclosed tags took 0.65 s, so 1 MB would stall the scan.)"""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.items: list[dict] = []
+        self._article = 0
+        self._cur: dict | None = None
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        if tag == "article":
+            self._article += 1
+        elif tag == "p":
+            self._cur = {"text": [], "links": [], "in_article": self._article > 0}
+        elif tag == "a" and self._cur is not None:
+            href = str(dict(attrs).get("href") or "")
+            if href.startswith(("http://", "https://")):
+                self._cur["links"].append(href)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "article" and self._article:
+            self._article -= 1
+        elif tag == "p" and self._cur is not None:
+            self.items.append(self._cur)
+            self._cur = None
+
+    def handle_data(self, data: str) -> None:
+        if self._cur is not None:
+            self._cur["text"].append(data)
+
+
+PAGE_MAX = 1_500_000  # a size sanity bound; parsing itself is linear
+# Hosts whose links are never a story: social networks, and Google's "add as a preferred
+# source" button that a news site puts in its first paragraph.
+NOT_STORY_HOSTS = (*SOCIAL_HOSTS, "google.com")
+
+
+def _in_family(host: str, family: str) -> bool:
+    """`host` is `family` or a subdomain of it, ignoring a leading www. on either."""
+    host, family = host.removeprefix("www."), family.removeprefix("www.")
+    return bool(host) and (host == family or host.endswith("." + family))
 
 
 def parse_roundup(
-    page: str, own_host: str, own_links: bool = False, page_url: str = ""
+    page: str,
+    own_host: str,
+    own_links: bool = False,
+    page_url: str = "",
+    title: str = "",
 ) -> list[dict]:
     """Paragraphs of an article page that carry a link: [{text, link}]. The link is the first
-    one that is not a social network and, unless `own_links` (a news site whose roundup links
-    to its own articles), not the roundup's own site. A roundup never links to itself."""
+    one that is not a social network, not Google, and, unless `own_links` (a news site whose
+    roundup links to its own articles), not the roundup's own site. A roundup never links to
+    itself, and the paragraph that restates the post's own title is not a story."""
     import html
 
-    m = re.search(r"<article.*?</article>", page, re.S | re.I)
-    body = m.group(0) if m else page
+    parser = _Paragraphs()
+    parser.feed(page[:PAGE_MAX])
+    paras = [p for p in parser.items if p["in_article"]] or parser.items
+    heading = " ".join(html.unescape(title).split()).lower()
     out = []
-    for para in PARA.findall(body):
+    for para in paras:
         links = []
-        for href in HREF.findall(para):
-            href = html.unescape(href)
+        for href in para["links"]:
             host = (urllib.parse.urlparse(href).hostname or "").lower()
-            own = host == own_host or host.endswith("." + own_host)
-            if not host or host in SOCIAL_HOSTS or (own and not own_links):
+            own = _in_family(host, own_host)
+            if not host or any(_in_family(host, h) for h in NOT_STORY_HOSTS):
                 continue
-            if own and (href.rstrip("/") == page_url.rstrip("/") or "week-in-review" in href):
+            if own and not own_links:
+                continue
+            if own and (
+                c.normalize_url(href) == c.normalize_url(page_url) or "week-in-review" in href
+            ):
                 continue
             links.append(href)
-        text = " ".join(html.unescape(re.sub(r"<[^>]*>", " ", para)).split())
+        text = " ".join(" ".join(para["text"]).split())
+        if heading and text.lower().startswith(heading[:40]):
+            continue
         if links and len(text) >= 40:
             out.append({"text": text, "link": links[0]})
     return out
@@ -406,22 +480,38 @@ def fetch_roundups(roundups: list[dict], cutoff: str, max_posts: int) -> list[di
     posts: list[dict] = []
     for spec in roundups:
         try:
-            feed = feedparser.parse(requests.get(spec["feed"], timeout=25, headers=headers).text)
+            resp = requests.get(spec["feed"], timeout=25, headers=headers)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)  # bytes: a str that looks like a URL is fetched
+            feed_host = (urllib.parse.urlparse(spec["feed"]).hostname or "").lower()
             chosen = []
             for e in feed.entries:
                 parsed = e.get("published_parsed")
                 day = time.strftime("%Y-%m-%d", parsed) if parsed else ""
                 if day >= cutoff and re.search(spec["title_re"], str(e.get("title", "")), re.I):
                     chosen.append((day, str(e.get("title", "")), str(e.get("link", ""))))
-            for day, title, url in chosen[:max_posts]:
-                page = requests.get(url, timeout=25, headers=headers).text
-                host = (urllib.parse.urlparse(url).hostname or "").lower()
-                posts.append(
-                    {"name": spec["name"], "title": title, "date": day, "url": url,
-                     "paragraphs": parse_roundup(page, host, bool(spec.get("own_links")), url)}  # fmt: skip
-                )
         except Exception:  # noqa: BLE001 - each roundup fails alone
             continue
+        for day, title, url in chosen[:max_posts]:
+            # Only https pages on the feed's own site: a feed entry must not point the runner
+            # at localhost or a cloud metadata address, directly or through a redirect.
+            parts = urllib.parse.urlparse(url)
+            if parts.scheme != "https" or not _in_family((parts.hostname or "").lower(), feed_host):
+                continue
+            try:
+                page = requests.get(url, timeout=25, headers=headers)
+                page.raise_for_status()
+                final = (urllib.parse.urlparse(page.url).hostname or "").lower()
+                if not _in_family(final, feed_host):
+                    continue
+                host = (parts.hostname or "").lower()
+                paragraphs = parse_roundup(page.text, host, bool(spec.get("own_links")), url, title)
+            except Exception:  # noqa: BLE001 - one post failing does not drop the rest
+                continue
+            posts.append(
+                {"name": spec["name"], "title": title, "date": day, "url": url,
+                 "paragraphs": paragraphs}  # fmt: skip
+            )
     return posts
 
 
@@ -520,6 +610,14 @@ def sweep(
         posts = roundups(g["gap_roundups"], cutoff, g["gap_roundup_max_posts"])
         if not posts:
             notes.append("the weekly roundups returned nothing (down, or none this week)")
+        else:
+            # Per roundup: a feed that only holds a few days (Help Net's holds about three)
+            # has lost last Sunday's review by the Monday catch-up run, and one silent
+            # source must not hide behind another that worked.
+            seen = {p.get("name") for p in posts}
+            quiet = [r["name"] for r in g["gap_roundups"] if r["name"] not in seen]
+            if quiet:
+                notes.append("no roundup post in the window from " + ", ".join(quiet))
         for item in from_roundups(posts, g["gap_terms"], cutoff):
             found.setdefault(item["url"], item)
 
