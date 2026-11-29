@@ -261,10 +261,33 @@ only network use is the gap sweep below.
   of the five, so that change was dropped. The Hackaday roundup alone held the Meta agent item
   and three other AI-security stories that no source had found, which is why roundups were
   added. Still not found by any source: the Dispatch flaw, "Plug and Pray", the Roo Code CVE
-  and Lakera (they were in no roundup this week). Closing that needs a weekly model pass
-  (cost not measured: ask Rohan).
-- Not built, on purpose: a model pass that writes a 1 to 3 hour experiment for each Try item
-  (a weekly Sonnet session, cost not yet measured: ask Rohan first).
+  and Lakera (they were in no roundup this week). Closing that needed a weekly model pass,
+  which Rohan approved on 2026-11-29 (next bullet).
+- **The weekly research pass** (`learning.weekly.research`; `scripts/run_weekly_research.sh`,
+  `.claude/skills/weekly-research/SKILL.md`, `scripts/learn_research.py`). On the list's day,
+  before the list is built, one contained Sonnet session searches the web for the week's
+  AI-security and AI-research items, opens each page, and stages items in
+  `data/_scan_research_out.json` with a verbatim `quote` from the page. **The session's output
+  is a claim, never a fact.** Code re-fetches every page itself and keeps an item only if:
+  its URL is https on a public host (no localhost, private or metadata address, re-checked at
+  every redirect hop), its date is in the window, the pools, archive and ledger do not already
+  hold it (URL or near-identical title), and **its quote is in the page's visible text**
+  (typography ignored). A quote that is not on the page means the model did not read it or
+  invented it: the item is dropped and counted. Survivors (text made inert for markdown) go to
+  `data/learning_research.json` with the pass's measured cost and are listed under "Found by
+  the weekly research pass"; a research item wins over a gap or roundup item for the same page.
+  The summary, lesson and experiment are the model's words and the list says so.
+- **Its lockdown is its own** (`scan_containment.sh`, `contained_research_claude`), not a
+  loosened copy of the scan's: web read tools (WebSearch, WebFetch) plus Read, and exactly one
+  writable file; no shell, no Edit, no agents, no MCP, no reads outside the repo or of
+  `~/.ssh`, `~/.claude`, `~/.config`, `.env`. It reads attacker-controlled pages, so the design
+  assumes a page can fully steer it: the worst it can do is write a wrong claim into one file
+  that code then checks, and issue web fetches (it could put repo content, which is public,
+  into a URL). Bounded by `max_usd` ($3), `max_turns` (40) and a wall-clock alarm (1200 s).
+  Not on the scan's budget ledger (like the golden run); each run's cost is recorded beside
+  its items. Soft: a failure exits 0 and the list builds without research items.
+  `learning.weekly.research.enabled: false` turns it off.
+- Not built: a model pass over the pipeline's own Try items to write a longer experiment.
 
 ## Findings vs claims (two different questions)
 

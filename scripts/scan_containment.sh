@@ -69,3 +69,51 @@ contained_claude() {
     --disallowedTools "mcp__*" \
     --max-budget-usd "$3" --max-turns "$4"
 }
+
+# --- The weekly research pass (scripts/run_weekly_research.sh) -----------------------------
+# A different lockdown from the scan's, not a looser copy of it. The scan's session reads only
+# staged text and denies the web; this one exists to read the web, so it gets the web READ
+# tools and loses everything that could act on what it reads: no shell, no Edit, no agents, no
+# MCP, and exactly one writable file. Whatever it writes is a claim: learn_research.py
+# re-fetches every page itself and keeps an item only if the session's quote is on it.
+# Do NOT add an `Edit(...)` deny or `--disallowedTools Edit` here: Claude Code applies Edit
+# rules to Write as well, which is how the first real run (2026-11-29) was denied its own
+# staging file and staged nothing. `--tools` already omits Edit, and `dontAsk` denies every
+# call the allow list does not name, so Write works only for the one path below.
+RESEARCH_STAGE="data/_scan_research_out.json"
+RESEARCH_TOOLS="Read,Write,Glob,Grep,WebSearch,WebFetch"
+# The one write is allowed as `Edit(<path>)`: Claude Code scopes every file write (Write too)
+# under Edit rules, and a `Write(<path>)` allow alone did not match in dontAsk mode, so the
+# first three real runs (2026-11-29) were all denied their staging file. Same form as the
+# scan's `Edit(data/**)`. The denies below use it too.
+research_allowed() {
+  RESEARCH_ALLOWED=("Read" "Glob" "Grep" "WebSearch" "WebFetch"
+    "Edit($RESEARCH_STAGE)" "Write($RESEARCH_STAGE)")
+}
+RESEARCH_SETTINGS='{"permissions": {
+  "blockReadsOutsideWorkingDirectories": true,
+  "deny": [
+    "Edit(scripts/**)", "Edit(.claude/**)", "Edit(.github/**)", "Edit(.git/**)",
+    "Edit(tests/**)", "Edit(config.yaml)", "Edit(AGENTS.md)", "Edit(ISA.md)",
+    "Edit(docs/**)", "Edit(data/claims.json)", "Edit(data/ai-*.json)",
+    "Edit(data/product-security.json)", "Edit(data/learning_*.json)",
+    "Read(~/.ssh/**)", "Read(~/.claude/**)", "Read(~/.config/**)", "Read(~/.aws/**)",
+    "Read(~/.gnupg/**)", "Read(.env)", "Read(.env.*)", "Read(data/_scan_backlog.json)",
+    "Bash(*)", "Task", "mcp__*"
+  ]
+}}'
+
+# contained_research_claude <prompt> <system-prompt-file> <max_usd> <max_turns> <model>
+contained_research_claude() {
+  research_allowed
+  env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u REDDIT_CLIENT_ID -u REDDIT_CLIENT_SECRET \
+    SCAN_LOCKED=1 CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 "$CLAUDE" -p "$1" \
+    --model "$5" --effort "${SCAN_EFFORT:-high}" \
+    --append-system-prompt-file "$2" \
+    --output-format json --permission-mode dontAsk \
+    --setting-sources local --strict-mcp-config --mcp-config '{"mcpServers": {}}' \
+    --tools "$RESEARCH_TOOLS" --settings "$RESEARCH_SETTINGS" \
+    --allowedTools "${RESEARCH_ALLOWED[@]}" \
+    --disallowedTools "mcp__*" "Bash" "Task" \
+    --max-budget-usd "$3" --max-turns "$4"
+}

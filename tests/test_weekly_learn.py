@@ -211,8 +211,9 @@ def test_a_normal_sundays_list_whose_pr_has_not_merged_does_not_fire_again_on_mo
     assert not wl.is_due(CFG, monday_after_next_sunday, state=state)
 
 
-def _run_hook(tmp_path, due_rc, run_rc=0, backfill="", out="LIST MESSAGE"):
-    """Run the real weekly_learn() function from run_scan_local.sh against a stub script."""
+def _run_hook(tmp_path, due_rc, run_rc=0, backfill="", out="LIST MESSAGE", research_rc=0):
+    """Run the real weekly_learn() function from run_scan_local.sh against stub scripts. The
+    stub research runner appends `research` to `order`, the stub list builder `list`."""
     import subprocess
 
     root = Path(__file__).resolve().parent.parent
@@ -223,7 +224,11 @@ def _run_hook(tmp_path, due_rc, run_rc=0, backfill="", out="LIST MESSAGE"):
     (tmp_path / "scripts").mkdir()
     (tmp_path / "scripts/weekly_learn.py").write_text(
         "import sys\n"
-        f"sys.exit({due_rc}) if '--due' in sys.argv else (print({out!r}), sys.exit({run_rc}))\n"
+        f"if '--due' in sys.argv: sys.exit({due_rc})\n"
+        f"open('order', 'a').write('list\\n'); print({out!r}); sys.exit({run_rc})\n"
+    )
+    (tmp_path / "scripts/run_weekly_research.sh").write_text(
+        f"echo research >> order\nexit {research_rc}\n"
     )
     # run_scan_local.sh runs under `set -Eeuo pipefail`: the hook must behave under it
     script = f'set -Eeuo pipefail\nDIGEST_MSG="digest."\nBACKFILL="{backfill}"\nLOG={tmp_path}/log\n{func}\nweekly_learn\necho "[$DIGEST_MSG]"\n'
@@ -240,6 +245,24 @@ def _run_hook(tmp_path, due_rc, run_rc=0, backfill="", out="LIST MESSAGE"):
 def test_the_wrapper_hook_adds_its_message_only_when_due(tmp_path):
     out, _ = _run_hook(tmp_path, due_rc=0)
     assert out.endswith("[digest. LIST MESSAGE]")
+    # the research pass runs first, so the list it builds can include the pass's items
+    assert (tmp_path / "order").read_text().split() == ["research", "list"]
+
+
+def test_a_failing_research_pass_never_stops_the_list(tmp_path):
+    out, log = _run_hook(tmp_path, due_rc=0, research_rc=1)
+    assert (
+        out.endswith("[digest. LIST MESSAGE]") and "weekly research failed (ignored)" in out + log
+    )
+    assert (tmp_path / "order").read_text().split() == ["research", "list"]
+
+
+def test_research_never_runs_off_day_or_for_a_backfill(tmp_path):
+    (tmp_path / "a").mkdir()
+    _run_hook(tmp_path / "a", due_rc=1)
+    (tmp_path / "b").mkdir()
+    _run_hook(tmp_path / "b", due_rc=0, backfill="2026-09-09..2026-09-16")
+    assert not (tmp_path / "a/order").exists() and not (tmp_path / "b/order").exists()
 
 
 def test_the_wrapper_hook_is_silent_when_not_due_and_loud_when_it_crashes(tmp_path):

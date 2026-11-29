@@ -43,6 +43,7 @@ import common as c
 import focus as focus_mod
 import generate_html as gh
 import learn_gap
+import learn_research
 from weekly_digest import _link_label, _link_url, _one_line
 
 import claims as cl
@@ -50,17 +51,21 @@ import claims as cl
 STATE_FILE = c.DATA_DIR / "learning_weekly.json"
 OUT_FILE = "learn-weekly.md"
 STATUSES = ("tried", "skip", "queued")
-TIERS = ("try", "understand", "watch", "gap")
+TIERS = ("try", "understand", "watch", "research", "gap")
 TIER_TITLES = {
     "try": "Try this week",
     "understand": "Understand",
     "watch": "Watch",
+    "research": "Found by the weekly research pass (page checked by code)",
     "gap": "Not in the pipeline yet (gap sweep)",
 }
 TIER_HINTS = {
     "try": "Links the work itself and has a step to take: something to run or build.",
     "understand": "Has a step or lessons but nothing to run yet: read it, then decide.",
     "watch": "News with no proof link yet: keep an eye on it.",
+    "research": "A model session searched the web and opened each page; code then fetched the "
+    "page itself and kept the item only because the session's verbatim quote is on it. "
+    "The summary, lesson and experiment are the model's words: read the source.",
     "gap": "arXiv preprints, Hacker News threads and news of the week that the daily scan does not "
     "hold. Unvetted: candidates to read, not findings.",
 }
@@ -71,6 +76,18 @@ DEFAULTS = {
     "weekday": 6,
     "topics": ["ai-security", "ai-research"],
     "gap_sweep": True,
+    "research_max": 12,
+    # The weekly research pass (scripts/learn_research.py, the weekly-research skill, the
+    # wrapper's weekly_research): enabled, the session's hard USD and turn caps, a wall-clock
+    # cap in seconds, and the model. Approved by Rohan, 2026-11-29; the cost of each run is
+    # recorded in data/learning_research.json and printed under the list.
+    "research": {
+        "enabled": True,
+        "max_usd": 3.0,
+        "max_turns": 40,
+        "wall_s": 1200,
+        "model": "claude-sonnet-5-5",
+    },
 }
 STATE_ITEMS_MAX = 400  # remembered items (titles and links only); queued ones are never cut
 
@@ -82,6 +99,15 @@ def settings(learning: dict) -> dict:
     for key in ("days", "max", "carry_weeks", "weekday"):
         cfg[key] = int(cfg[key])
     cfg["gap_sweep"] = bool(cfg["gap_sweep"])
+    cfg["research_max"] = int(cfg["research_max"])
+    res = {**DEFAULTS["research"], **(cfg.get("research") or {})}
+    cfg["research"] = {
+        "enabled": bool(res["enabled"]),
+        "max_usd": max(0.0, float(res["max_usd"])),
+        "max_turns": int(res["max_turns"]),
+        "wall_s": int(res["wall_s"]),
+        "model": str(res["model"]),
+    }
     return cfg
 
 
@@ -303,7 +329,30 @@ def gap_item(gap: dict) -> dict:
     }
 
 
+def research_item(res: dict) -> dict:
+    """A verified research-pass item in the shape the picks use."""
+    return {
+        "row": {
+            "id": res["id"],
+            "title": res["title"],
+            "url": res["url"],
+            "source_name": "research pass",
+            "takeaway": res["summary"],
+            "published": res["date"],
+            "actionable": {"title": res["try_title"], "detail": res["try"]},
+            "lessons": [{"point": res["learn"]}],
+        },
+        "goals": [],
+        "proof": "",
+        "parties": 0,
+        "tier": "research",
+        "research": res,
+    }
+
+
 def _why(item: dict) -> str:
+    if item.get("research"):
+        return "quote checked on the page by code; summary, lesson and experiment are the model's"
     if item.get("gap"):
         return item["gap"]["why"]
     bits = []
@@ -327,7 +376,11 @@ def _item_lines(item: dict) -> list[str]:
             f"  - Try: **{_one_line(step['title'], 120)}**. {_one_line(step.get('detail'), 220)}"
         )
     for lesson in (row.get("lessons") or [])[:2]:
-        if isinstance(lesson, dict) and lesson.get("point") and item["tier"] == "understand":
+        if (
+            isinstance(lesson, dict)
+            and lesson.get("point")
+            and item["tier"] in ("understand", "research")
+        ):
             out.append(f"  - Learn: {_one_line(lesson['point'], 200)}")
     why = _why(item)
     if why:
@@ -347,9 +400,32 @@ def _queued_lines(state: dict, listed: set[str]) -> list[str]:
     return out
 
 
-def render(picks: list[dict], state: dict, cfg: dict, now: str, notes: list[str] = ()) -> str:
-    """The list as markdown. Plain sentences; every line is a field of a pool row or of the
-    gap sweep's API answer."""
+def research_note(meta: dict) -> str:
+    """One line under the list: what the weekly research pass kept and what it cost."""
+    if not meta:
+        return ""
+    cost = meta.get("cost_usd")
+    cost_text = "cost not recorded" if cost is None else f"cost ${float(cost):.2f}"
+    drops = meta.get("dropped") or {}
+    why = "; ".join(f"{n} {k}" for k, n in sorted(drops.items()))
+    return (
+        f"Research pass ({meta.get('model') or 'model'}): {meta.get('kept', 0)} kept of "
+        f"{meta.get('proposed', 0)} proposed, {cost_text}"
+        + (f"; dropped: {why}" if why else "")
+        + "."
+    )
+
+
+def render(
+    picks: list[dict],
+    state: dict,
+    cfg: dict,
+    now: str,
+    notes: list[str] = (),
+    research: str = "",
+) -> str:
+    """The list as markdown. Plain sentences; every line is a field of a pool row, of the gap
+    sweep's API answer, or (research tier) of a model session whose quote code checked."""
     out = [
         "# Learn and try: this week",
         "",
@@ -372,6 +448,8 @@ def render(picks: list[dict], state: dict, cfg: dict, now: str, notes: list[str]
         out += ["", "Nothing new cleared the filters this week."]
     if notes:
         out += ["", "Gap sweep: " + "; ".join(str(n) for n in notes) + "."]
+    if research:
+        out += ["", research]
     queued = _queued_lines(state, {i["row"]["id"] for i in picks})
     if queued:
         out += ["", f"## Queued ({len(queued)})", ""] + queued
@@ -383,7 +461,8 @@ def message(picks: list[dict], now: str) -> str:
     by = {t: sum(1 for i in picks if i["tier"] == t) for t in TIERS}
     return (
         f"Learn and try, week of {now}: {by['try']} to try, {by['understand']} to understand, "
-        f"{by['watch']} to watch, {by['gap']} not in the pipeline yet. See docs/learn-weekly.md."
+        f"{by['watch']} to watch, {by['research']} found by research, {by['gap']} not in the "
+        "pipeline yet. See docs/learn-weekly.md."
     )
 
 
@@ -401,9 +480,24 @@ def gap_picks(cfg: dict, state: dict, now: str) -> tuple[list[dict], list[str]]:
     return select([gap_item(g) for g in found], state, gap_cfg, now), notes
 
 
-def build(now: str | None = None) -> tuple[list[dict], dict, dict, str, list[str]]:
-    """(picks, new state, settings, now, gap notes) from the live pools and the sweep;
-    writes nothing."""
+def research_picks(cfg: dict, state: dict, now: str) -> tuple[list[dict], str]:
+    """This week's verified research-pass items (marks and carry-over applied) and the one-line
+    note on the pass. Nothing is added here that code did not verify against its page."""
+    items, meta = learn_research.current_items(learn_research.load_state(), now)
+    res_cfg = {**cfg, "max": cfg["research_max"]}
+    return select([research_item(i) for i in items], state, res_cfg, now), research_note(meta)
+
+
+def drop_duplicates_of(first: list[dict], later: list[dict]) -> list[dict]:
+    """`later` without any item whose URL is already in `first`: a research item and a gap or
+    roundup candidate for the same page are one item, and the research one wins."""
+    held = {c.normalize_url(i["row"]["url"]) for i in first}
+    return [i for i in later if c.normalize_url(i["row"]["url"]) not in held]
+
+
+def build(now: str | None = None) -> tuple[list[dict], dict, dict, str, list[str], str]:
+    """(picks, new state, settings, now, gap notes, research note) from the live pools, the
+    research pass's verified items and the sweep; writes nothing."""
     conf = c.load_config()
     now = now or c.utcnow().strftime("%Y-%m-%d")
     cfg = settings(conf.learning)
@@ -411,14 +505,17 @@ def build(now: str | None = None) -> tuple[list[dict], dict, dict, str, list[str
     rows = payload["findings"] + payload["editorial"]
     state = load_state()
     picks = select(candidates(rows, conf.learning, cfg, now), state, cfg, now)
+    research, rnote = research_picks(cfg, state, now)
+    research = drop_duplicates_of(picks, research)
     gap, notes = gap_picks(cfg, state, now)
-    picks = picks + gap
-    return picks, remember(state, picks, now), cfg, now, notes
+    gap = drop_duplicates_of(picks + research, gap)
+    picks = picks + research + gap
+    return picks, remember(state, picks, now), cfg, now, notes, rnote
 
 
 def cmd_write(dry_run: bool) -> int:
-    picks, state, cfg, now, notes = build()
-    text = render(picks, state, cfg, now, notes)
+    picks, state, cfg, now, notes, rnote = build()
+    text = render(picks, state, cfg, now, notes, rnote)
     if dry_run:
         print(text)
         return 0
@@ -449,6 +546,11 @@ def cmd_mark(item_id: str, status: str, note: str) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--due", action="store_true", help="exit 0 on the weekly weekday")
+    ap.add_argument(
+        "--research-config",
+        action="store_true",
+        help="print `enabled max_usd max_turns wall_s model` for run_weekly_research.sh",
+    )
     ap.add_argument("--dry-run", action="store_true", help="print the list, write nothing")
     sub = ap.add_subparsers(dest="cmd")
     mk = sub.add_parser("mark")
@@ -458,6 +560,10 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "mark":
         return cmd_mark(args.id, args.status, args.note)
+    if args.research_config:
+        r = settings(c.load_config().learning)["research"]
+        print(int(r["enabled"]), r["max_usd"], r["max_turns"], r["wall_s"], r["model"])
+        return 0
     if args.due:
         return 0 if is_due(settings(c.load_config().learning), state=load_state()) else 1
     return cmd_write(args.dry_run)
