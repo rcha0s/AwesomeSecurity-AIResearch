@@ -296,7 +296,7 @@ def test_real_config_declares_the_guard_keys():
     s = budget.budget_settings()
     assert {"monthly_cap_usd", "usd_per_story", "uncalibrated_run_usd"} <= s.keys()
     assert s["max_stories_per_run"] > 0
-    assert 0 < s["retry_max_usd"] <= 2  # a small, named allowance
+    assert 0 < s["retry_max_usd"] <= 3  # a small, named allowance (3.0 since 2026-11-29)
 
 
 def failed_empty(run_id="L1", cost=0.4, runner="local", outcome="analysis-empty") -> list[dict]:
@@ -417,6 +417,31 @@ def test_the_analysis_empty_retry_is_not_a_catch_up():
     assert budget.session_budget(runs, CATCHUP, "local", TODAY)[0] == 25.6
     retry = row("E1-retry", date=TODAY, kind="reserve", cost=32.0, stories=0)
     assert budget.catchup_left(runs + [retry], CATCHUP, TODAY) == 5.0  # not charged
+
+
+def test_a_dear_analysis_empty_run_is_not_re_run_by_the_catch_up_path():
+    """retry_max_usd stops a dear empty run being paid for twice, but `check` fell through
+    to the catch-up branch and returned GO anyway (2026-11-17: $1.93 empty, then another run)."""
+    reserve = row("E1", date=TODAY, kind="reserve", cost=32.0, stories=0)
+    dear = {**reserve, "kind": "actual", "cost_usd": 1.5, "outcome": "analysis-empty"}
+    ok, reason = budget.check([reserve, dear], CATCHUP, "local", TODAY)
+    assert not ok and "not run again" in reason and "$1.50" in reason, reason
+
+
+def test_a_cheap_empty_run_or_a_killed_run_keeps_its_second_chance():
+    reserve = row("E1", date=TODAY, kind="reserve", cost=32.0, stories=0)
+    cheap = {**reserve, "kind": "actual", "cost_usd": 0.4, "outcome": "analysis-empty"}
+    assert budget.check([reserve, cheap], CATCHUP, "local", TODAY)[0]  # the retry
+    assert budget.check([killed()], CATCHUP, "local", TODAY)[0]  # the catch-up
+    other = {**reserve, "kind": "actual", "cost_usd": 3.0, "outcome": "session-capped"}
+    assert budget.check([reserve, other], CATCHUP, "local", TODAY)[0]  # not analysis-empty
+
+
+def test_no_retry_cap_means_no_limit_on_the_catch_up():
+    reserve = row("E1", date=TODAY, kind="reserve", cost=32.0, stories=0)
+    dear = {**reserve, "kind": "actual", "cost_usd": 9.0, "outcome": "analysis-empty"}
+    no_cap = {k: v for k, v in CATCHUP.items() if k != "retry_max_usd"}
+    assert budget.check([reserve, dear], no_cap, "local", TODAY)[0]
 
 
 def test_a_backfill_session_is_never_capped_by_the_pool():
@@ -566,10 +591,35 @@ def test_a_missing_or_zero_window_uses_every_measured_run(window):
     assert budget.typical_run_cost(runs, window) == 4.0
 
 
-def test_catchup_spend_keeps_the_raw_ceiling_charge():
-    """The catch-up pool is conservative on purpose: a dead catch-up run still costs
-    its (clipped) ceiling there, while the month sees the typical charge."""
-    import inspect
+def dead_catchup_ledger() -> list[dict]:
+    """One measured run (typical cost $4), a day whose first run was killed, a catch-up
+    that was killed too (a later reservation proves it is over), and the live newest."""
+    return [
+        row("m1", "2026-07-01", "actual", 4.0),
+        killed("A1", "2026-07-03"),
+        row("A2", "2026-07-03", "reserve", 32.0, stories=0),
+        killed("K", TODAY),
+    ]
 
-    assert "effective_runs" in inspect.getsource(budget.catchup_spend)
-    assert "charged_runs" not in inspect.getsource(budget.catchup_spend)
+
+def test_catchup_spend_charges_a_dead_catch_up_a_typical_run_like_the_month_does():
+    """2026-11-17: three killed retries were charged their full ceiling and the $50
+    pool read $0 in one day. A killed run is charged a typical cost, as in month_spend."""
+    cfg = {**CATCHUP, **TYPICAL}
+    assert budget.catchup_spend(dead_catchup_ledger(), cfg, MONTH) == 4.0
+    assert budget.catchup_left(dead_catchup_ledger(), cfg, TODAY) == 46.0
+
+
+def test_catchup_spend_keeps_the_ceiling_when_dead_run_charge_is_not_typical():
+    assert budget.catchup_spend(dead_catchup_ledger(), CATCHUP, MONTH) == 32.0
+
+
+def test_a_live_newest_catch_up_is_still_charged_its_ceiling():
+    """Only a run a later reservation proves dead gets the typical charge."""
+    cfg = {**CATCHUP, **TYPICAL}
+    runs = [
+        row("m1", "2026-07-01", "actual", 4.0),
+        killed("A1", TODAY),
+        row("A2", TODAY, "reserve", 32.0, stories=0),  # the newest: may still be running
+    ]
+    assert budget.catchup_spend(runs, cfg, MONTH) == 32.0

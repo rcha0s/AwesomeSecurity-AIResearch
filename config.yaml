@@ -519,8 +519,13 @@ budget:
                               # 0.4433 x 1.5 x (25 + 0.5 x 80) x 0.8 = $34.65; a 25 + 80 run
                               # costs 0.4433 x 65 = $28.82 at the worst recent rate and
                               # 0.232 x 65 = $15.08 at the latest, both under it
-  retry_max_usd: 1.0          # a local run that failed analysis-empty and cost less
-                              # than this may retry once the same day (budget.py)
+  retry_max_usd: 3.0          # a local run that failed analysis-empty and cost less
+                              # than this may retry once the same day (budget.py), and a
+                              # run that cost this much or more gets no catch-up either.
+                              # Rohan, 2026-11-29 ("All 3", on my recommendation): it was
+                              # 1.0, but a session that ends early with agents still
+                              # running (11-17: $1.93) has usually spent more than $1,
+                              # which is exactly the case the Opus rescue retry is for.
   catchup_monthly_usd: 50     # Rohan 2026-11-07: catch-up scans, capped at $50 a month.
                               # A day whose local run never finished (killed, crashed,
                               # failed in post) gets one more run on the next hourly tick;

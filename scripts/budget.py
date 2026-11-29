@@ -340,7 +340,10 @@ def is_catchup(runs: list[dict], settings: dict, runner: str, today: str) -> boo
 
 def catchup_spend(runs: list[dict], settings: dict, month: str) -> float:
     """What this month's catch-up runs cost: every daily local run after the first
-    of its day, except the analysis-empty retry that day's first run allowed."""
+    of its day, except the analysis-empty retry that day's first run allowed. Charged
+    like the month (charged_runs): a killed run that never recorded an `actual` costs a
+    typical run, not its whole reservation. At the full ceiling, the killed retries of
+    2026-11-17 took the $50 pool to $0 though the measured runs that day cost a few dollars."""
     later: set[str] = set()
     for day in {r["date"] for r in runs if r["date"].startswith(month)}:
         rows = [r for r in runs if r["date"] == day and not is_backfill(r)]
@@ -349,7 +352,8 @@ def catchup_spend(runs: list[dict], settings: dict, month: str) -> float:
             continue
         skip = 2 if retry_allowed(rows, {starts[0]}, settings, "local") else 1
         later.update(starts[skip:])
-    return round(sum(float(r["cost_usd"]) for r in effective_runs(runs) if r["run_id"] in later), 4)
+    charged = charged_runs(runs, settings)
+    return round(sum(float(r["cost_usd"]) for r in charged if r["run_id"] in later), 4)
 
 
 def catchup_left(runs: list[dict], settings: dict, today: str) -> float | None:
@@ -361,11 +365,38 @@ def catchup_left(runs: list[dict], settings: dict, today: str) -> float | None:
     return round(float(pool) - catchup_spend(runs, settings, today[:7]), 4)
 
 
+def expensive_empty_run(runs: list[dict], tried: set[str], settings: dict, today: str):
+    """The cost of today's run if it failed analysis-empty at or over budget.retry_max_usd,
+    else None. That cap exists so a dear empty run is not paid for twice; the catch-up
+    path (a day that never finished) used to run it again anyway."""
+    limit = settings.get("retry_max_usd")
+    if limit is None:
+        return None
+    for r in runs:
+        if (
+            r["date"] == today
+            and r["run_id"] in tried
+            and r["kind"] == "actual"
+            and r.get("outcome") == "analysis-empty"
+            and r["cost_usd"] >= float(limit)
+        ):
+            return r["cost_usd"]
+    return None
+
+
 def catchup_problem(tried: set[str], runs: list[dict], settings: dict, today: str) -> str | None:
-    """Why a catch-up can't start (None: it may). One per day, inside the pool."""
+    """Why a catch-up can't start (None: it may). One per day, inside the pool, and never
+    after an analysis-empty run that cost retry_max_usd or more."""
     left = catchup_left(runs, settings, today)
     if left is None:
         return "catch-up runs are off (budget.catchup_monthly_usd)"
+    dear = expensive_empty_run(runs, tried, settings, today)
+    if dear is not None:
+        limit = float(settings["retry_max_usd"])
+        return (
+            f"the earlier run failed analysis-empty at ${dear:.2f}, not under "
+            f"retry_max_usd ${limit:.2f}: not run again"
+        )
     if len(tried) != 1:
         return f"the local runner already caught up once on {today}"
     if left < float(settings.get("catchup_min_usd") or 1.0):
