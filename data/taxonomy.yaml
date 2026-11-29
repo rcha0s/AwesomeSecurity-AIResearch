@@ -241,6 +241,7 @@ excluded_terms:
   - care plan
   - pedagogical
   - tutor
+  - tutoring
   - portfolio optimization
   # 2026-10-22 run (437 staged): business, economics, education and science-application
   # posts from first-party AI blogs; one ("Terminal X matches senior investor judgment")
