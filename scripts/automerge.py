@@ -172,10 +172,22 @@ GATE_AUTHOR = "github-actions[bot]"
 BRANCH = re.compile(r"claude/scan-[A-Za-z0-9._-]{1,100}")
 REBUILT = re.compile(r"-rebuilt-[0-9a-f]{8}$")
 TESTS_FAILED = "in-workflow tests or integrity checks failed"
+MERGE_STEP_FAILED = "merging this head into main failed in the test job"
+# What the gate's own comment must say for select to act on it: a refusal, or a merge or
+# unblock call GitHub refused (a head that fails the same way every run must not stay
+# the oldest PR and starve every newer one).
+RECORDED = ("): refused", "): merge FAILED", "): waiting (unblock request FAILED")
+RUN_URL = re.compile(r"https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/actions/runs/[0-9]+")
 
 
 def rebuild_failed(main_sha: str) -> str:
     return f"rebuild on main {main_sha[:12]} failed"
+
+
+def stalled_on(main_sha: str) -> str:
+    """A merge or unblock call GitHub refused on this main. Select skips the head until
+    main moves (the next merge changes what GitHub is judging), like a failed rebuild."""
+    return f"merge or unblock refused on main {main_sha[:12]}"
 
 
 def refusals(repo: str, number: int, sha: str) -> set[str]:
@@ -192,7 +204,7 @@ def refusals(repo: str, number: int, sha: str) -> set[str]:
             (c.get("user") or {}).get("login") == GATE_AUTHOR
             and body.startswith(MARKER)
             and f"Evaluated head `{sha[:12]}`" in body
-            and "): refused" in body
+            and any(marker in body for marker in RECORDED)
         ):
             found.update(line.strip() for line in body.splitlines())
     return found
@@ -210,11 +222,14 @@ def triage(repo: str, pr: dict, verdict: mg.Verdict, main_sha: str) -> str:
     seen = refusals(repo, pr["number"], pr["head"]["sha"])
     if conflicts_with_main(repo, pr["number"]):
         return "skip-rebuild" if rebuild_failed(main_sha) in seen else "rebuild"
-    return "skip" if TESTS_FAILED in seen else "test"
+    if stalled_on(main_sha) in seen:
+        return "skip-stalled"
+    return "skip" if TESTS_FAILED in seen or MERGE_STEP_FAILED in seen else "test"
 
 
 STATES = {
     "refused": "refused",
+    "skip-stalled": "passes the path guard; GitHub refused its merge on this main, skipped until main moves",
     "test": "passes the path guard",
     "rebuild": "passes the path guard; conflicts with main, to be rebuilt on main",
     "skip": "passes the path guard; its tests already failed on this head, skipped",
@@ -352,9 +367,21 @@ def unblock(repo: str, pr: dict, problems: dict[str, str]) -> str:
         if current != sha:
             return "waiting (head moved; not dispatching)"
         gh(f"repos/{repo}/actions/workflows/tests.yml/dispatches", "-X", "POST", "-f", f"ref={ref}")
-    except subprocess.CalledProcessError:
+    except subprocess.CalledProcessError as err:
+        if transient(err):
+            return "waiting (unblock request hit a transient error; retried next run)"
         return "waiting (unblock request FAILED)"
     return "waiting (required check dispatched)"
+
+
+TRANSIENT = re.compile(r"HTTP (5\d\d|429)|time(d )?out|connection|EOF|dial tcp|temporar", re.I)
+
+
+def transient(err: subprocess.CalledProcessError) -> bool:
+    """A failure that says nothing about the PR: a 5xx, a rate limit, a network error.
+    Only GitHub's refusal (a 4xx: not mergeable, head moved, blocked) is recorded, so a
+    blip never parks a head until main moves."""
+    return bool(TRANSIENT.search(str(err.stderr or "")))
 
 
 def merge(repo: str, number: int, sha: str, method: str) -> str:
@@ -362,7 +389,9 @@ def merge(repo: str, number: int, sha: str, method: str) -> str:
     try:
         gh(f"repos/{repo}/pulls/{number}/merge", "-X", "PUT", "-f", f"sha={sha}",
            "-f", f"merge_method={method}")  # fmt: skip
-    except subprocess.CalledProcessError:
+    except subprocess.CalledProcessError as err:
+        if transient(err):
+            return "merge error (transient; retried next run)"
         return "merge FAILED (GitHub refused it; see the job log)"
     notes = ["merged"]
     # Pushes made with GITHUB_TOKEN start no push-triggered workflow and no
@@ -379,15 +408,32 @@ def merge(repo: str, number: int, sha: str, method: str) -> str:
     return "; ".join(notes)
 
 
+def test_failure(steps: dict) -> tuple[str, list[str]]:
+    """What a failed test job means. `steps` carries the outcome of its two PR-specific
+    steps (merge the head into main; the merge gate) and the run's URL. A failed gate or
+    merge is the head's own fault and is recorded (select skips the head); a failure
+    anywhere else (checkout, setup-python, pip, the fetch) is the runner's and is retried.
+    A gate that was cancelled is a head that hung or ran out its timeout: the head's fault.
+    Empty outcomes keep the old reading (the head failed), which fails closed."""
+    url = steps.get("run_url") or ""
+    log = [f"job log: {url}"] if RUN_URL.fullmatch(url) else []
+    merge_step, gate_step = steps.get("merge_step") or "", steps.get("gate_step") or ""
+    if not (merge_step or gate_step) or gate_step in ("failure", "cancelled"):
+        return "refused", [TESTS_FAILED, *log]
+    if merge_step == "failure":
+        return "refused", [MERGE_STEP_FAILED, *log]
+    return "not tested this run (the test job failed before its checks ran)", log
+
+
 def outcome_for(
-    repo: str, pr: dict, verdict: mg.Verdict, tests: str, conf: dict
+    repo: str, pr: dict, verdict: mg.Verdict, tests: str, conf: dict, steps: dict | None = None
 ) -> tuple[str, list[str]]:
     """(outcome, reasons) for one PR; acts (unblock/merge) only in merge mode."""
     sha = pr["head"]["sha"]
     if not verdict.ok:
         return "refused", verdict.reasons
     if tests == "failure":
-        return "refused", [TESTS_FAILED]
+        return test_failure(steps or {})
     if tests != "success":
         return "not tested this run", []
     problems = blockers(repo, sha)
@@ -400,29 +446,41 @@ def outcome_for(
     return merge(repo, pr["number"], sha, conf["merge_method"]), []
 
 
-REPORTED = ("refused", "would merge", "merged", "merge FAILED")
+REPORTED = ("refused", "would merge", "merged", "merge FAILED", "waiting (unblock request FAILED")
+STALLED = ("merge FAILED", "waiting (unblock request FAILED")
 
 
-def decide_one(repo: str, pr: dict, main_sha: str, tested: tuple[str, str], tests: str) -> None:
+def decide_one(
+    repo: str,
+    pr: dict,
+    main_sha: str,
+    tested: tuple[str, str],
+    tests: str,
+    steps: dict | None = None,
+) -> None:
     conf = settings(ROOT / "config.yaml")
     number, sha = pr["number"], pr["head"]["sha"]
     is_tested = tested == (str(number), sha)
     # Re-fetched and re-judged against the listed head, which for the tested PR
     # is the tested SHA: a head that moved since is refused, and merge() pins it.
     verdict = judge(repo, number, sha, main_sha)
-    outcome, reasons = outcome_for(repo, pr, verdict, tests if is_tested else "", conf)
+    outcome, reasons = outcome_for(repo, pr, verdict, tests if is_tested else "", conf, steps)
+    if outcome.startswith(STALLED):
+        reasons = [*reasons, stalled_on(main_sha)]  # what select reads to stop retrying it
     summary([f"- #{number} `{sha[:12]}`: {outcome}", *[f"  - {r}" for r in reasons[:10]]])
     if outcome.startswith(REPORTED):
         post_once(repo, number, comment_body(sha, outcome, conf["mode"], reasons))
 
 
-def cmd_decide(repo: str, main_sha: str, number: str, sha: str, tests: str) -> int:
+def cmd_decide(
+    repo: str, main_sha: str, number: str, sha: str, tests: str, steps: dict | None = None
+) -> int:
     if number and not (number.isdigit() and mg.SHA.fullmatch(sha)):
         print("decide: malformed tested PR number/SHA", file=sys.stderr)
         return 1
     summary([f"## Auto-merge gate: decide ({settings(ROOT / 'config.yaml')['mode']} mode)", ""])
     for pr in scan_prs(repo):
-        decide_one(repo, pr, main_sha, (number, sha), tests)
+        decide_one(repo, pr, main_sha, (number, sha), tests, steps)
     return 0
 
 
@@ -435,6 +493,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--number", default="")
     ap.add_argument("--sha", default="")
     ap.add_argument("--tests", default="")
+    ap.add_argument("--merge-step", default="")
+    ap.add_argument("--gate-step", default="")
+    ap.add_argument("--run-url", default="")
     ap.add_argument("--commit", default="")
     ap.add_argument("--new-ref", default="")
     a = ap.parse_args(argv)
@@ -460,7 +521,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 1
         return cmd_replace(a.repo, a.main_sha, a.number, a.sha, a.new_ref)
-    return cmd_decide(a.repo, a.main_sha, a.number, a.sha, a.tests)
+    steps = {"merge_step": a.merge_step, "gate_step": a.gate_step, "run_url": a.run_url}
+    return cmd_decide(a.repo, a.main_sha, a.number, a.sha, a.tests, steps)
 
 
 if __name__ == "__main__":
