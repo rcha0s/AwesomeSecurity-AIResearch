@@ -623,3 +623,10 @@ def test_the_state_file_is_written_atomically(tmp_path, monkeypatch):
     with pytest.raises(OSError):
         lr.save_atomic(target, {"version": 2, "weeks": {}})
     assert json.loads(target.read_text())["version"] == 1  # the old file is intact, never truncated
+
+
+def test_a_first_run_prints_no_shell_errors(tmp_path):
+    """The attempts file does not exist on a first run; reading it must be silent."""
+    env = _sandbox(tmp_path, "echo '{\"total_cost_usd\": 0.1}'\n")
+    res = _run(tmp_path, env)
+    assert res.returncode == 0 and "No such file" not in res.stdout + res.stderr

@@ -61,7 +61,7 @@ if [[ "$(cat "$MARK" 2>/dev/null)" == "$cycle" ]]; then
   exit 0
 fi
 tc=""; tn=0
-read -r tc tn <"$TRIES" 2>/dev/null || true
+{ read -r tc tn <"$TRIES"; } 2>/dev/null || true
 [[ "$tc" == "$cycle" && "$tn" =~ ^[0-9]+$ ]] || tn=0
 if (( tn >= 2 )); then say "two attempts already made for $cycle; skipped"; exit 0; fi
 mkdir -p "$(dirname "$MARK")" 2>/dev/null || true
