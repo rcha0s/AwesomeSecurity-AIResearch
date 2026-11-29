@@ -672,7 +672,12 @@ that write failed the next tick ran a paid catch-up that force-pushed over the o
   A day whose local run never finished (killed, crashed, failed in post) gets **one
   catch-up run**, which reserves at most what `budget.catchup_monthly_usd` ($50 a
   month) has left, with its session capped at `session_cap_fraction` of that. The
-  analysis-empty retry and backfill runs keep their own rules and stay out of the pool. A scan killed mid-run (SIGTERM,
+  analysis-empty retry and backfill runs keep their own rules and stay out of the pool.
+  A killed catch-up is charged to the pool the way the month charges it (a typical run,
+  `dead_run_charge: typical`), not its whole reservation: at full ceilings the killed
+  retries of 2026-11-17 emptied the $50 pool in one day. No catch-up follows an
+  analysis-empty run that cost `retry_max_usd` or more: that cap means a dear empty run
+  is not paid for twice. A scan killed mid-run (SIGTERM,
   SIGINT, SIGHUP) raises the `scan-failure` alert (`local-killed`), and
   `install_launchd.sh` refuses to reload the job while a scan runs (`FORCE=1` kills it).
   `.github/workflows/watchdog.yml` runs at 00:30 UTC on GitHub, so it reports even when
