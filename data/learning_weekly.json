@@ -19,13 +19,13 @@
         "gap-e302a6283f91",
         "gap-7cc653be9012",
         "gap-3154e1379d9a",
+        "gap-6014a04f08fa",
         "gap-b0c8f3c93e84",
         "gap-c0e894dfe249",
         "gap-ed35a45a710c",
         "gap-8153663ea6f4",
         "gap-b240ca0b4059",
-        "gap-c90513705f0e",
-        "gap-e25b076155bf"
+        "gap-c90513705f0e"
       ]
     }
   },
@@ -161,6 +161,12 @@
       "first_week": "2026-W48",
       "title": "FlipVLA: Backdoor Attacks on Vision-Language-Action(VLA) Models Only Through Bit Flips",
       "url": "https://arxiv.org/abs/2611.33810",
+      "tier": "gap"
+    },
+    "gap-6014a04f08fa": {
+      "first_week": "2026-W48",
+      "title": "Launch HN: Versine YC F26 – MCP to send and receive money",
+      "url": "https://news.ycombinator.com/item?id=50634426",
       "tier": "gap"
     }
   }
