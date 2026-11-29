@@ -40,7 +40,8 @@ name: Auto-merge gate
 #           docs/index.html == main's renderer on its own payload,
 #           docs/feed.xml == main's feed renderer on that payload, claim
 #           history vs main, and the Phase 3 eval hook).
-#           Its only input to `decide` is its pass/fail result.
+#           Its only inputs to `decide` are its result and the outcome of its two
+#           PR-specific steps (GitHub's own enum: success, failure, skipped, cancelled).
 #   decide  write. Checks out main only and runs main's code: re-fetches and
 #           re-judges every PR (TOCTOU), reports each verdict, and in `merge`
 #           mode merges the tested PR with sha=<tested head> so a moved head
@@ -98,11 +99,14 @@ jobs:
     needs: select
     if: github.ref == 'refs/heads/main' && needs.select.outputs.number != ''
     runs-on: ubuntu-latest
+    # A head that makes the gate hang would otherwise hold the gate's concurrency group
+    # for the 6-hour default; a cancelled gate counts as that head's failure.
+    timeout-minutes: 30
     permissions:
       contents: read
     # Which of the two PR-specific steps failed, so `decide` can tell a head that
-    # fails its checks (skipped from now on) from a runner hiccup in checkout, setup
-    # or pip (retried). Step outcomes are GitHub's own words, never PR content.
+    # fails its checks (skipped from now on) from a runner hiccup in checkout, setup,
+    # fetch or pip (retried). Step outcomes are GitHub's own words, never PR content.
     outputs:
       merge_step: ${{ steps.mergehead.outcome }}
       gate_step: ${{ steps.gate.outcome }}
@@ -113,8 +117,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Merge the evaluated PR head into main (the tree that would land)
-        id: mergehead
+      # The network fetch and the moved-head check have no id: a failure here is the
+      # runner's (retried), not the head's. Only the merge below is recorded.
+      - name: Fetch the evaluated PR head
         env:
           NUMBER: ${{ needs.select.outputs.number }}
           SHA: ${{ needs.select.outputs.sha }}
@@ -124,6 +129,14 @@ jobs:
           git fetch --no-tags origin "+refs/pull/$NUMBER/head:refs/pr/$NUMBER"
           [[ "$(git rev-parse "refs/pr/$NUMBER")" == "$SHA" ]] || {
             echo "PR head moved since select; not testing it"; exit 1; }
+
+      - name: Merge the evaluated PR head into main (the tree that would land)
+        id: mergehead
+        env:
+          SHA: ${{ needs.select.outputs.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
           git -c user.name=automerge-gate -c user.email=automerge-gate@invalid \
             merge --no-ff --no-edit "$SHA"
 

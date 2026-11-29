@@ -367,9 +367,21 @@ def unblock(repo: str, pr: dict, problems: dict[str, str]) -> str:
         if current != sha:
             return "waiting (head moved; not dispatching)"
         gh(f"repos/{repo}/actions/workflows/tests.yml/dispatches", "-X", "POST", "-f", f"ref={ref}")
-    except subprocess.CalledProcessError:
+    except subprocess.CalledProcessError as err:
+        if transient(err):
+            return "waiting (unblock request hit a transient error; retried next run)"
         return "waiting (unblock request FAILED)"
     return "waiting (required check dispatched)"
+
+
+TRANSIENT = re.compile(r"HTTP (5\d\d|429)|time(d )?out|connection|EOF|dial tcp|temporar", re.I)
+
+
+def transient(err: subprocess.CalledProcessError) -> bool:
+    """A failure that says nothing about the PR: a 5xx, a rate limit, a network error.
+    Only GitHub's refusal (a 4xx: not mergeable, head moved, blocked) is recorded, so a
+    blip never parks a head until main moves."""
+    return bool(TRANSIENT.search(str(err.stderr or "")))
 
 
 def merge(repo: str, number: int, sha: str, method: str) -> str:
@@ -377,7 +389,9 @@ def merge(repo: str, number: int, sha: str, method: str) -> str:
     try:
         gh(f"repos/{repo}/pulls/{number}/merge", "-X", "PUT", "-f", f"sha={sha}",
            "-f", f"merge_method={method}")  # fmt: skip
-    except subprocess.CalledProcessError:
+    except subprocess.CalledProcessError as err:
+        if transient(err):
+            return "merge error (transient; retried next run)"
         return "merge FAILED (GitHub refused it; see the job log)"
     notes = ["merged"]
     # Pushes made with GITHUB_TOKEN start no push-triggered workflow and no
@@ -398,12 +412,13 @@ def test_failure(steps: dict) -> tuple[str, list[str]]:
     """What a failed test job means. `steps` carries the outcome of its two PR-specific
     steps (merge the head into main; the merge gate) and the run's URL. A failed gate or
     merge is the head's own fault and is recorded (select skips the head); a failure
-    anywhere else (checkout, setup-python, pip) is the runner's and is retried. Unknown
-    outcomes (an older workflow) keep the old reading: the head failed."""
+    anywhere else (checkout, setup-python, pip, the fetch) is the runner's and is retried.
+    A gate that was cancelled is a head that hung or ran out its timeout: the head's fault.
+    Empty outcomes keep the old reading (the head failed), which fails closed."""
     url = steps.get("run_url") or ""
     log = [f"job log: {url}"] if RUN_URL.fullmatch(url) else []
     merge_step, gate_step = steps.get("merge_step") or "", steps.get("gate_step") or ""
-    if not (merge_step or gate_step) or gate_step == "failure":
+    if not (merge_step or gate_step) or gate_step in ("failure", "cancelled"):
         return "refused", [TESTS_FAILED, *log]
     if merge_step == "failure":
         return "refused", [MERGE_STEP_FAILED, *log]
