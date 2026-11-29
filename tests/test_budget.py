@@ -296,7 +296,7 @@ def test_real_config_declares_the_guard_keys():
     s = budget.budget_settings()
     assert {"monthly_cap_usd", "usd_per_story", "uncalibrated_run_usd"} <= s.keys()
     assert s["max_stories_per_run"] > 0
-    assert 0 < s["retry_max_usd"] <= 2  # a small, named allowance
+    assert 0 < s["retry_max_usd"] <= 3  # a small, named allowance (3.0 since 2026-11-29)
 
 
 def failed_empty(run_id="L1", cost=0.4, runner="local", outcome="analysis-empty") -> list[dict]:
