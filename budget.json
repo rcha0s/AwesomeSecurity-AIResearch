@@ -1208,6 +1208,14 @@
       "stories": 24,
       "cost_usd": 4.965406704999999,
       "news": 3
+    },
+    {
+      "run_id": "local-20261130T173110Z-1468",
+      "date": "2026-11-30",
+      "runner": "local",
+      "kind": "done",
+      "stories": 24,
+      "cost_usd": 0
     }
   ]
 }
