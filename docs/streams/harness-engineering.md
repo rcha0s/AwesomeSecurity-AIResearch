@@ -2,11 +2,11 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-11-28 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-11-30 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 15 vetted findings, 13 worth a look.
+33 live claims, 15 vetted findings, 14 worth a look.
 
 - [Cost efficiency](#cost-efficiency): 11 claims, 8 findings
 - [Work efficiency](#work-efficiency): 6 claims, 2 findings
@@ -16,7 +16,7 @@ This page is meant to be fetched by an agent harness, like [efficiency.md](https
 - [Tools and interfaces](#tools-interfaces): 3 claims, 3 findings
 - [Orchestration and multi-agent](#orchestration): 0 claims, 1 finding
 - [Evaluating harnesses](#harness-evals): 2 claims, 7 findings
-- [Harness design](#harness-design): 6 claims, 4 findings
+- [Harness design](#harness-design): 6 claims, 5 findings
 
 <a id="cost-efficiency"></a>
 
@@ -669,8 +669,11 @@ Evidence, newest first:
   Autonomous AI vulnerability discovery moves the mix away from memory-corruption fuzzing (~8%) toward semantic/logic bugs (~92%), and complementarity between models is large enough that an ensemble is a defensive requirement, not an optimization.
   Try: Design point for autonomous vuln-discovery harnesses. Copy NOVA's shape: multi-model ensemble for the discovery phase, dedicated 'gatekeeper' agents for verification, clean-room PoC replay in gVisor-style sandbox, and explicit accounting of paths reviewed / paths ruled out / candidates pending proof. Do not rely on any single frontier model as the discovery engine — measure per-model unique-find share on your codebase before picking a champion.
 
-**Worth a look** (2)
+**Worth a look** (3)
 
+- **[Chainguard describes how scoped agents and a separate reviewer ship upstream releases](https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale)** · 2026-11-23 · Chainguard Unchained
+  Scope what an agent may edit, verify everything it cites against the real source, and keep its reviewer separate so it cannot argue past it; this is the vendor's design, with no measured results.
+  Try: Separate the agent from its reviewer and verify cited facts. In an agent harness that edits code, restrict the writable scope, run the reviewer as an independent check the agent sees only as a failed CI result, and re-check every external reference the agent cites against the real source.
 - **[Anthropic study finds analysts follow an agent's hidden lean on judgment calls](https://www.anthropic.com/research/agents-judgment-calls)** · 2026-10-27 · Anthropic Research
   If your harness relies on a human to make or check judgment calls, the agent's framing will often make the call instead, so design for that.
   Try: Make the agent argue both options at human decision points. When an agent reaches a decision with more than one reasonable answer, have it state its own lean and also the strongest case for the alternative, ideally asking the human to commit to a choice before it voices its lean. Do not treat a human sign-off as independent review of agent-produced analysis, and do not rely on users' self-reported ownership or confidence as evidence they were not steered.

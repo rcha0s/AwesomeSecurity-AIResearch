@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-11-28T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -45,13 +45,6 @@
     <summary type="text">Virtual patching by agents is arriving; require operator approval, shadow-mode testing and signing before any machine-written kernel control runs in production.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=signal-blocks-ai-agents-from-reading-private-cha-48384c7b38#week</id>
-    <title>Signal blocks OS AI agents from screenshotting chats, calls fix incomplete</title>
-    <updated>2026-11-21T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=signal-blocks-ai-agents-from-reading-private-cha-48384c7b38#week" rel="alternate" type="text/html" />
-    <summary type="text">Apps cannot rely on a screenshot block to keep data from agents that hold broad OS permissions, so permission scope for agents needs its own controls.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hex-pm-package-registry-servers-were-compromised-4bedab1ca2#week</id>
     <title>Hex.pm package registry servers were compromised through a decade-old RCE flaw</title>
     <updated>2026-11-25T00:00:00Z</updated>
@@ -85,6 +78,13 @@
     <updated>2026-11-23T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hugging-face-guide-shows-how-to-build-and-valida-444c20fd9a#week" rel="alternate" type="text/html" />
     <summary type="text">Before you trust an agent eval, run a do-nothing agent and a shortcut solution against the grader, and read the traces.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=chainguard-s-thwart-template-engine-removes-java-0e7ef0ce1a#week</id>
+    <title>Chainguard's Thwart template engine removes Java template injection by design</title>
+    <updated>2026-11-24T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=chainguard-s-thwart-template-engine-removes-java-0e7ef0ce1a#week" rel="alternate" type="text/html" />
+    <summary type="text">Template injection comes from what the old engines allow templates to do, so the fix is a different interface, not a better sandbox; the migration claims are the vendor's own.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims</id>
