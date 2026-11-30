@@ -10,6 +10,15 @@ Two registered source types:
   hf_papers   Hugging Face Daily Papers. A listing there is one of the paper
               quality signals (paper_gate), so these papers are admitted by
               construction; each must still keyword-classify on-topic.
+  incident_ledger
+              hackingincidents.ai /incidents.json: a ledger of attacks where AI was
+              used or strongly suspected, each with the articles that report it. The
+              site has no feed and every sitemap lastmod is the same day, so the JSON
+              is the only usable list. The ledger is a pointer, never the citation:
+              each incident stages its primary article (else its first https source),
+              and the scan fetches and dates that page itself. The ledger's data is
+              untrusted: only http(s) URLs off the ledger's own host are kept, and at
+              most MAX_LEDGER_PER_RUN incidents are staged per run, newest first.
 
 Usage:
     python scripts/ingest_json_feeds.py --dry-run
@@ -18,8 +27,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from datetime import datetime
+from urllib.parse import urlparse
 
 import aggregate as agg
 import common as c
@@ -37,6 +48,10 @@ NVD_URL = "https://nvd.nist.gov/vuln/detail/"
 # taxonomy ID: it routes to product-security like the old "Web Application
 # Security" label did, and guess_domain refines it by keyword (ps.mobile, ...).
 KEV_DEFAULT_DOMAINS = ["ps.appsec"]
+LEDGER_DEFAULT_DOMAINS = ["ais.agent-security"]  # guess_domain refines it by keyword
+MAX_LEDGER_PER_RUN = 8  # the ledger adds dozens a month; the batch cut takes few anyway
+DAY_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+MONTH_RE = re.compile(r"\d{4}-\d{2}")
 
 
 def fetch_json(url: str, **params) -> dict | list | None:
@@ -150,6 +165,80 @@ def hf_candidates(
     return out
 
 
+def _ledger_article(incident: dict, ledger_host: str) -> dict | None:
+    """The incident's citation: its primary source, else its first usable one. Only an
+    http(s) URL on another host counts: the ledger page itself is a pointer."""
+    usable = []
+    for src in incident.get("sources") if isinstance(incident.get("sources"), list) else []:
+        url = src.get("url") if isinstance(src, dict) else None
+        parts = urlparse(url) if isinstance(url, str) else None
+        host = (parts.hostname or "").lower() if parts else ""
+        if parts and parts.scheme in ("http", "https") and host and not host.endswith(ledger_host):
+            usable.append(src)
+    usable.sort(key=lambda s: not s.get("primary"))  # stable: primary first
+    return usable[0] if usable else None
+
+
+def _ledger_day(incident: dict, article: dict) -> str | None:
+    """A day the ledger gives for this story (its article's, else the incident's), or None."""
+    for value in (article.get("date"), incident.get("date")):
+        if isinstance(value, str) and DAY_RE.fullmatch(value):
+            return value
+    return None
+
+
+def _ledger_in_window(
+    incident: dict, day: str | None, cutoff: datetime, until: datetime | None
+) -> bool:
+    """A day is judged exactly. A month-only incident stays when its month overlaps the
+    window; the page's own date, checked when the scan fetches it, decides the rest."""
+    if day:
+        return _day_in(day, cutoff, until)
+    month = incident.get("date")
+    if not isinstance(month, str) or not MONTH_RE.fullmatch(month):
+        return False
+    return cutoff.strftime("%Y-%m") <= month <= (until or c.utcnow()).strftime("%Y-%m")
+
+
+def incident_candidates(
+    data: dict,
+    source: dict,
+    rules: dict,
+    cutoff: datetime,
+    until: datetime | None = None,
+    limit: int = MAX_LEDGER_PER_RUN,
+) -> list[dict]:
+    """Stage each in-window incident through its own article (see the module docstring).
+    Newest first (day-dated before month-only), at most `limit`."""
+    ledger_host = (urlparse(source.get("handle") or "").hostname or "").lower()
+    rows = data.get("incidents") if isinstance(data, dict) else None
+    out = []
+    for incident in rows if isinstance(rows, list) else []:
+        if not isinstance(incident, dict) or not ledger_host:
+            continue
+        article = _ledger_article(incident, ledger_host)
+        title = " ".join(str(incident.get("title") or "").split())
+        if not article or not title:
+            continue
+        day = _ledger_day(incident, article)
+        if not _ledger_in_window(incident, day, cutoff, until):
+            continue
+        excerpt = c.clean_summary(str(incident.get("summary") or ""), 320)
+        cand = _base(source, title, article["url"], day, excerpt)
+        cand["date"] = day[:7] if day else incident["date"]
+        cand = _classify(
+            cand, f"{title} {excerpt}", source.get("domains") or LEDGER_DEFAULT_DOMAINS, rules
+        )
+        if cand:
+            cand["incident_ledger"] = {
+                "id": str(incident.get("id") or "")[:120],
+                "confidence": str(incident.get("confidence") or "")[:20],
+            }
+            out.append((day or cand["date"], cand))
+    out.sort(key=lambda row: row[0], reverse=True)  # stable; "2026-11-23" sorts above "2026-11"
+    return [cand for _, cand in out[:limit]]
+
+
 def collect(
     rules: dict,
     cutoff: datetime,
@@ -165,6 +254,12 @@ def collect(
             out += kev_candidates(fetch_json(source["handle"]), source, rules, cutoff, until)
         except Exception as exc:  # noqa: BLE001
             print(f"   ! KEV ingest failed: {exc}", file=sys.stderr)
+    for source in sr.sources_of_type("incident_ledger"):
+        print(f"-> {source['name']}: {source['handle']}")
+        try:
+            out += incident_candidates(fetch_json(source["handle"]), source, rules, cutoff, until)
+        except Exception as exc:  # noqa: BLE001
+            print(f"   ! incident ledger ingest failed: {exc}", file=sys.stderr)
     for source in sr.sources_of_type("hf_papers"):
         print(f"-> {source['name']}: {source['handle']}")
         try:

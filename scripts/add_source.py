@@ -112,7 +112,7 @@ def resolve(args: argparse.Namespace) -> tuple[str, str, str | None]:
         # Proceedings/accepted-papers index; harvested by the conference ingestor,
         # which resolves each title to a FREE full text (no paywalled fetches).
         return "conference", handle, handle
-    if stype in ("kev_json", "hf_papers"):
+    if stype in ("kev_json", "hf_papers", "incident_ledger"):
         # Keyless JSON API (no RSS): handle is the endpoint, harvested by
         # ingest_json_feeds.py.
         return stype, handle, handle
