@@ -3274,5 +3274,27 @@
     "added": "2026-11-18",
     "active": true,
     "notes": "Practitioner: agentic engineering workflows; low cadence, strict. Harness engineering stream (data/streams.yaml); feed checked 2026-11-18"
+  },
+  {
+    "id": "incident_ledger:https-hackingincidents-ai-incidents-json",
+    "type": "incident_ledger",
+    "handle": "https://hackingincidents.ai/incidents.json",
+    "name": "Hacking Incidents (AI-used attacks ledger)",
+    "url": "https://hackingincidents.ai/incidents.json",
+    "topics": [
+      "ai-security"
+    ],
+    "domains": [],
+    "strict": false,
+    "tier": "medium",
+    "signals": {},
+    "stats": {
+      "ingested": 0,
+      "curated": 0
+    },
+    "rank": 55.0,
+    "added": "2026-11-30",
+    "active": true,
+    "notes": "Sourced ledger of cyberattacks where AI was used or suspected; no feed, so incidents.json is read by ingest_json_feeds.py and each incident stages its primary article"
   }
 ]

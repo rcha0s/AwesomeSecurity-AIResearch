@@ -152,6 +152,7 @@ CORROBORATION_MAX = 3  # extra sources that earn the corroboration bonus
 OWN_CLASS = (
     "kev_json",
     "hf_papers",
+    "incident_ledger",
     "research_index",
     "github_query",
     "sitemap",

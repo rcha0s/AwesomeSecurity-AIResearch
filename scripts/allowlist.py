@@ -28,7 +28,7 @@ FIXED_HOSTS = (
     "hn.algolia.com",  # ingest_hn / source_scout HN_SEARCH
     *eval_recall.CURATOR_HOSTS,  # recall eval curators; tldrsec.com is also ingest_curator_links
 )
-URL_TYPES = ("rss", "newsletter", "research_index", "kev_json", "hf_papers")
+URL_TYPES = ("rss", "newsletter", "research_index", "kev_json", "hf_papers", "incident_ledger")
 
 
 def source_hosts(sources: list[dict]) -> set[str]:
