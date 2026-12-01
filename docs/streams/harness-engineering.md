@@ -2,16 +2,16 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-11-28 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-12-01 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 15 vetted findings, 13 worth a look.
+33 live claims, 15 vetted findings, 14 worth a look.
 
 - [Cost efficiency](#cost-efficiency): 11 claims, 8 findings
 - [Work efficiency](#work-efficiency): 6 claims, 2 findings
 - [Speed and latency](#speed-latency): 0 claims, 0 findings
-- [Reliability and recovery](#reliability): 0 claims, 2 findings
+- [Reliability and recovery](#reliability): 0 claims, 3 findings
 - [Context and memory](#context-memory): 5 claims, 1 finding
 - [Tools and interfaces](#tools-interfaces): 3 claims, 3 findings
 - [Orchestration and multi-agent](#orchestration): 0 claims, 1 finding
@@ -355,8 +355,11 @@ _Getting runs to finish correctly - error recovery, loop and stall detection, lo
   Multi-agent orchestration failures are not uniform: tool faults recover, ambiguous delegation partially recovers, latent/semantic faults essentially never self-heal. Blind retry hides latent faults and delays detection, so containment requires an external trusted-state signal, not just per-agent detection. Keyword/flag routers collapse on adversarially framed inputs where an intent-reasoning rout…
   Try: Add failure-mode breakdown and cascade radius to agent evals. For internal multi-agent evals, separate tool-fault, ambiguous-delegation, and latent/semantic-error rates instead of reporting a single task-success number, and record cascade radius across pipeline depths. Do not rely on blind-retry for containment; add a trusted-state signal (external verifier or ground-truth check) at the boundary between agents.
 
-**Worth a look** (1)
+**Worth a look** (2)
 
+- **[IBM's CUGA harness settings raise an open model's multi-hop success to 52.8%](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)** · 2026-12-01 · Hugging Face Blog
+  For open-weight models, pre-select tools, let the agent inspect each result on dependent steps, and control the final answer step, all as configuration rather than benchmark-specific code.
+  Try: Add a tool shortlister and a function-calling mode to your agent harness. For large tool catalogs, shortlist candidates with embedding or hybrid search (CUGA example: top\_k = 128) before the model chooses. Use a one-tool-per-step function-calling mode for dependent multihop chains and code-first for independent steps. Route the final answer through a strict-format cleanup and retry step, and gate PRs on regression splits of your benchmark.
 - **[Philipp Schmid says MCP will anchor agent harnesses in 2027](https://www.philschmid.de/mcp-2027)** · 2026-11-26 · Philipp Schmid
   MCP is shifting from per-turn tool calls toward code-driven, typed, event-driven use, and each new capability adds untrusted input that harness builders must fence.
   Try: Expose MCP tools as typed stubs in a sandbox and treat event payloads as untrusted. When evaluating MCP servers for your harness, prefer ones that declare outputSchema next to inputSchema so the client can generate typed stubs and let the model chain calls in one script, returning only the joined result to context. If you adopt MCP Events webhooks, verify the signed callback and handle the injected event as untrusted input before it wakes an agent.
