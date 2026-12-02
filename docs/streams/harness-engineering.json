@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-11-28",
+    "generated": "2026-12-02",
     "library_days": 120,
     "subcategories": [
       {
@@ -66,7 +66,7 @@
       "tools-interfaces": 3,
       "orchestration": 1,
       "harness-evals": 7,
-      "harness-design": 4
+      "harness-design": 5
     },
     "claims": [
       {
@@ -435,6 +435,42 @@
     ]
   },
   "items": [
+    {
+      "id": "ibm-s-cuga-agent-gains-on-vakra-by-changing-its-bff0b1301a",
+      "title": "IBM's CUGA agent gains on VAKRA by changing its harness, not its model",
+      "summary": "On open-weight models, harness choices (tool shortlisting, step-by-step execution, a controlled answer step) can narrow the gap to frontier models, but verify on your own tasks.",
+      "content_text": "IBM Research ran its open-source CUGA agent on the VAKRA benchmark with GPT-OSS-120B and fixed three harness failures: tool selection from near-identical API catalogs, code-first execution on multihop tasks, and unscored final answers. Each fix became a configuration setting (native function calling, a configurable shortlister, a final-answer pipeline). Multihop success rose from 19% on an early task sample to 52.8% on the test set, and beat a LangGraph ReAct agent on the same model on all four capabilities, but a frontier model with ReAct still scores higher on three of four.",
+      "date_published": "2026-12-01T00:00:00Z",
+      "tags": [
+        "Harness design",
+        "agent-harness",
+        "tool-selection",
+        "function-calling",
+        "open-weight-models",
+        "benchmarks",
+        "enterprise-agents"
+      ],
+      "_stream": {
+        "subcategory": "harness-design",
+        "tier": "watch",
+        "domain": "air.agents",
+        "source": "Hugging Face Blog",
+        "takeaway": "On open-weight models, harness choices (tool shortlisting, step-by-step execution, a controlled answer step) can narrow the gap to frontier models, but verify on your own tasks.",
+        "action": {
+          "type": "harness",
+          "title": "Add a tool shortlister and a one-tool-per-step mode for dependent calls",
+          "detail": "If your agent faces a large, similar-looking tool catalog, shrink it to a small candidate set before the model chooses (embedding search, an LLM pass, or both). Use one real tool call per step, inspecting each result, for dependent chains; keep scripted multi-call execution for independent steps. Route final answers through one step with a strict format, deterministic cleanup and retries, and run regression splits of your benchmark on every harness change."
+        },
+        "related_claims": [
+          "tool-count-degrades-agent-performance",
+          "few-distinct-tools-beat-many",
+          "harness-evolution-gains-need-held-out-attribution"
+        ],
+        "detail": null,
+        "on_site": false
+      },
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+    },
     {
       "id": "why-i-m-bullish-on-mcp-for-2027-aabf492e4b",
       "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",

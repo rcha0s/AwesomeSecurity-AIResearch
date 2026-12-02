@@ -2,12 +2,38 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_9 vetted findings · updated 2026-11-28 · ranked by composite · findings from the latest 31 days · [99 held for review](../REVIEW.md)._
+_8 vetted findings · updated 2026-12-02 · ranked by composite · findings from the latest 31 days · [94 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Anthropic's research model finds a long-hidden pre-boot flaw in EDK II firmware](https://www.anthropic.com/research/server-firmware-vulnerability)**
+  _Why now: AI-found 18-year-old pre-boot flaw (CVE-2026-97631) with independent Google discovery; firmware patch lag is the transferable lesson, and the flaw is widely reported this week. · newsworthy · widely-reported · cve · high-relevance · timely_
+- **[Malicious npm packages stay installable for days, so install-time layers must hold](https://safedep.io/blog/npm-malware-window-databricks-5400-packages)**
+  _Why now: Measured takedown latency across about 5,400 malicious npm packages supports cooldown and sandbox defenses (vendor post, data from Databricks). · trending · timely · high-relevance_
+- **[WhatsApp and Telegram push older iPhone users to update amid iOS attacks](https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/)**
+- **[HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises](https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html)**
+- **[Google patches 229 vulnerabilities in Chrome 158, including 21 critical ones](https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/)**
+- **[Rival Security emerges from stealth with $10 million for security AI agents](https://www.securityweek.com/rival-security-launches-with-10-million-and-a-pay-for-results-pricing-model/)**
+- **[AI-assisted attacker planted PHP shells on three ISP servers in 13 minutes](https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html)**
+- **[Django patches critical GeoDjango flaw Django4shell that enables RCE](https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html)**
+- **[Google fixed 85 Android flaws, three allowing code execution without user action](https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html)**
+- **[Trail of Bits says Anthropic's lattice algorithms do not break post-quantum cryptography](https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/)**
+- **[Imperva says its protections blocked AI pentesting tool Artex in testing](https://www.imperva.com/blog/stopping-ai-driven-penetration-testing-tools-at-the-edge-how-imperva-detects-and-blocks-tools-like-artex/)**
+- **[Miessler asks whether sensitive companies should host their own GitHub and Slack](https://x.com/DanielMiessler/status/2127909797504901608)**
+- **[Canada says an AI-assisted attack breached its export permit system](https://www.theregister.com/security/2026/12/01/canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-ai-enabled-attackers/5313677)**
+- **[StepSecurity traces how stolen GitHub tokens can lead to production access](https://www.stepsecurity.io/blog/developer-github-cicd-cloud-attack-path)**
+- **[Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math](https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html)**
+- **[Attackers exploit critical WP Rocket plugin flaw for unauthenticated RCE](https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html)**
+- **[Four trojanized 2FA and AI apps slipped onto Microsoft Store](https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/)**
+- **[Specops says AI voice cloning weakens service desk caller verification](https://www.bleepingcomputer.com/news/security/why-the-service-desk-must-rethink-identity-verification/)**
+- **[UK pensions department says AI tools enabled cyberattack on its systems](https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/)**
+- **[Chainguard found AI models chain low-severity bugs into attacks in minutes](https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore)**
+- **[Critical Erlang/OTP TLS flaw lets attackers impersonate servers](https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html)**
+- **[RabbitMQ OAuth2 flaw lets anyone who reaches the management port mint tokens](https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html)**
+- **[RubyGems.org fixed a critical flaw that could let publishers run code](https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html)**
+- **[The Hacker News weekly recap covers Drupal exploitation and the 1Password breach](https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html)**
 - **[CISA adds an exploited Drupal core flaw to its known-exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-136716)**
   _Why now: Drupal core flaw now confirmed exploited (CISA KEV, covered by 5+ outlets); the concrete action is to patch and keep the installer unreachable, especially on never-finished installs. · newsworthy · widely-reported · cve · active-exploitation · timely_
 - **[Microsoft Store app acts as a backdoor that installs Vinci RAT](https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html)**
@@ -32,8 +58,8 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Hex.pm package registry servers were compromised through a decade-old RCE flaw](https://thehackernews.com/2026/11/hackers-exploited-cvss-100-hexpm-rce.html)**
 - **[Mitel MiCollab XML injection flaw is exploited in the wild](https://nvd.nist.gov/vuln/detail/CVE-2026-133303)**
 - **[OpenAI and Cisco launch Shirudo, agent-written eBPF shields for unpatched Linux](https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html)**
-- **[WHMCS patches unauthenticated SQL injection exposing customer records and admin hashes](https://thehackernews.com/2026/11/whmcs-sql-injection-flaw-could-expose.html)**
 - **[Broadcom patches 23 VMware flaws, including critical vCenter and ESX bugs](https://www.securityweek.com/vmware-updates-patch-critical-esx-vcenter-vulnerabilities/)**
+- **[WHMCS patches unauthenticated SQL injection exposing customer records and admin hashes](https://thehackernews.com/2026/11/whmcs-sql-injection-flaw-could-expose.html)**
 - **[Elecbrakes Bluetooth trailer brake controllers allow unauthenticated forced braking](https://www.securityweek.com/elecbrakes-bluetooth-vulnerabilities-expose-trailers-to-forced-braking/)**
 - **[Sponsored post argues runtime context cuts container vulnerability noise](https://www.bleepingcomputer.com/news/security/from-vulnerability-noise-to-resilience-rethinking-security-in-the-ai-era/)**
 - **[AP source says attackers breached an unclassified CIA open-source intelligence system](https://www.securityweek.com/an-unclassified-cia-system-was-breached-in-a-cyberattack-ap-source-says/)**
@@ -345,46 +371,39 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | Application Security | 5 |
 | Vulnerability Research & Red Teaming | 2 |
 | Software Supply Chain | 1 |
-| Detection, Response & Threat Intel | 1 |
 
 ## Application Security
 
-- **[OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs](appsec/2026-11-openjdk-base64-decoder-flaw-java4shell-corrupts-memory-on-av.md)** · composite **66.47** · Nov 17, 2026 · 🔗 +7 sources  
+- **[OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs](appsec/2026-11-openjdk-base64-decoder-flaw-java4shell-corrupts-memory-on-av.md)** · composite **65.47** · Nov 17, 2026 · 🔗 +7 sources  
   Patch JDK 17, 21, 25 and 27 (including bundled runtimes and container images), prioritizing x86-64 hosts whose CPUs report avx512vbmi.  
   _[Datadog Security Labs](https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/)_
-- **[Masato Kinugawa solves PortSwigger's impossible innerHTML-without-equals XSS using the selectedcontent element](appsec/2026-11-masato-kinugawa-solves-portswigger-s-impossible-innerhtml-wi.md)** · composite **62.79** · Nov 18, 2026  
+- **[Masato Kinugawa solves PortSwigger's impossible innerHTML-without-equals XSS using the selectedcontent element](appsec/2026-11-masato-kinugawa-solves-portswigger-s-impossible-innerhtml-wi.md)** · composite **61.79** · Nov 18, 2026  
   New HTML elements create new XSS paths; sanitizers and filters that block characters or script tags need re-testing against them.  
   _[PortSwigger Research](https://portswigger.net/research/achieving-the-impossible-xss-in-innerhtml-without-equals)_
-- **[Malicious native apps can hijack browser Native Messaging to steal password vaults](appsec/2026-11-malicious-native-apps-can-hijack-browser-native-messaging-to.md)** · composite **54.15** · Nov 3, 2026  
+- **[Malicious native apps can hijack browser Native Messaging to steal password vaults](appsec/2026-11-malicious-native-apps-can-hijack-browser-native-messaging-to.md)** · composite **53.15** · Nov 3, 2026  
   If your extension talks to a native helper, authenticate and encrypt that channel yourself; the browser does not.  
   _[IEEE S&P (via arXiv)](http://arxiv.org/abs/2611.04291v1)_
-- **[OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](appsec/2026-11-opensec-reports-12-year-old-pre-auth-remote-root-bug-in-linu.md)** · composite **53.85** · Nov 25, 2026  
+- **[OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](appsec/2026-11-opensec-reports-12-year-old-pre-auth-remote-root-bug-in-linu.md)** · composite **52.85** · Nov 25, 2026  
   Patch and reboot every Linux NFS server on the fixed kernel branches (or confirm your distribution backport), and until then limit tcp/2049 to the storage network or turn off NFSv4.1 and 4.2.  
   _[@dm via Hacker News](https://opensec.in/blog/nfs2root-cve-2026-99362)_
-- **[Microsoft FORGE Lab finds soundness bugs in Rust's standard library](appsec/2026-11-microsoft-forge-lab-finds-soundness-bugs-in-rust-s-standard.md)** · composite **51.99** · Nov 9, 2026  
+- **[Microsoft FORGE Lab finds soundness bugs in Rust's standard library](appsec/2026-11-microsoft-forge-lab-finds-soundness-bugs-in-rust-s-standard.md)** · composite **50.99** · Nov 9, 2026  
   Even Rust's standard library has soundness bugs of the three kinds the post names, and the authors say agents make the environment-dependent OS-boundary area practical to search.  
   _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/09/forge-lab-uses-agentic-tools-to-identify-memory-safety-issues-in-rust/)_
 
 ## Vulnerability Research & Red Teaming
 
-- **[OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](offensive/2026-11-openai-pipeline-finds-exploits-and-patches-hundreds-of-linux.md)** · composite **65.1** · Nov 5, 2026 · 🔗 +1 sources  
+- **[OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](offensive/2026-11-openai-pipeline-finds-exploits-and-patches-hundreds-of-linux.md)** · composite **64.1** · Nov 5, 2026 · 🔗 +1 sources  
   Kernel LPE discovery and exploitation is now cheap and fast, so local-user access on an unpatched Linux host should be treated as close to root, and AI vulnerability pipelines need independent checks…  
   _[tl;dr sec (curator link)](https://openai.com/index/a-thousand-fewer-paths-to-root/)_
-- **[Google Project Zero shortens its disclosure deadline to 30 days by 2028](offensive/2026-11-google-project-zero-shortens-its-disclosure-deadline-to-30-d.md)** · composite **63.0** · Nov 13, 2026  
+- **[Google Project Zero shortens its disclosure deadline to 30 days by 2028](offensive/2026-11-google-project-zero-shortens-its-disclosure-deadline-to-30-d.md)** · composite **62.0** · Nov 13, 2026  
   A major research team now treats AI-accelerated exploitation as the default, so vendors need to fix every reported bug within 30 to 60 days and close the patch gap, whatever the bug's severity.  
   _[Google Project Zero](https://projectzero.google/2026/11/disclosure-policy.html)_
 
 ## Software Supply Chain
 
-- **[Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](supply-chain/2026-11-malicious-npm-package-installs-hermes-agent-as-a-telegram-co.md)** · composite **55.76** · Nov 19, 2026  
+- **[Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](supply-chain/2026-11-malicious-npm-package-installs-hermes-agent-as-a-telegram-co.md)** · composite **54.76** · Nov 19, 2026  
   A malicious package can drop a legitimate AI agent as the implant, so treat unexpected agent installs and agent services as compromise signals.  
   _[SafeDep](https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor)_
-
-## Detection, Response & Threat Intel
-
-- **[VOLTA infostealer uses an LLM to rank victims' assets by value](detection-response/2026-10-volta-infostealer-uses-an-llm-to-rank-victims-assets-by-valu.md)** · composite **46.9** · Oct 31, 2026  
-  Crimeware now uses LLMs as the analyst who decides which victims to work first, and is built to route around refusals.  
-  _[@khalidkhair via Hacker News](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/)_
 
 ---
 
