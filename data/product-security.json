@@ -247,6 +247,91 @@
       "grounding_score": 1.0
     },
     {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "kind_reason": "New malware family research with detection guidance, not a single-product patch.",
+      "title": "Unit 42 analyzes a Telegram Python RAT whose LLM autopilot picks its attacks",
+      "summary": "Neural Override is a Windows RAT controlled over Telegram. Every 300 seconds it sends host details to a free-tier OpenRouter model and runs the attack plan the model returns. Unit 42 tracked five builds over one month. The ransomware, persistence, Chrome credential theft and Defender-disable code would work. Roughly 27 of its 61 capabilities are stubs, and the SCADA protocol module has not been found.",
+      "lessons": [
+        {
+          "point": "The LLM acts as the operator: a background loop sends system state to a model and executes the JSON plan through the normal command dispatcher.",
+          "excerpt": "The function autopilot_loop() runs as a background thread and fires every 300 seconds.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The AI-generated part is inflated. Many of the 61 capabilities are stubs or delegate to the LLM at runtime, so name-based capability counts overstate the threat.",
+          "excerpt": "Of the 61 capabilities in v9, roughly 27 are stubs that either call send_msg() with a status string",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The operator reused one Telegram bot token across all five builds, and one OpenRouter key from Build 2 on; Unit 42 pivoted on the shared bot token.",
+          "excerpt": "All five use the same bot token, operator chat ID and (from Build 2 onward) the same OpenRouter API key.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "A cheap detection: the same host reaching both the Telegram API and OpenRouter, especially from a Python process, near OT networks.",
+          "excerpt": "Organizations should watch for outbound connections to both api.telegram[.]org and openrouter[.]ai from the same host, particularly from a Python process.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Alert on Telegram plus LLM-API egress from one host; treat the SCADA claim as unproven because the protocol module was never found.",
+      "tags": [
+        "ai-powered-malware",
+        "rat",
+        "telegram-c2",
+        "openrouter",
+        "scada",
+        "detection-engineering"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Add a Telegram plus LLM-API egress detection",
+        "detail": "Alert when one host contacts both api.telegram.org and openrouter.ai, especially from a Python process, and block both on OT networks. Hunt for a Run key, scheduled tasks and a service all named SystemHelper pointing at a Python script, and for 'python scada_commander.py --command shutdown' in process-creation logs."
+      },
+      "scores": {
+        "novelty": 50,
+        "relevance": 50,
+        "newness": 91,
+        "credibility": 71.9,
+        "composite": 63.53,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "product-security.json 'Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor' (agent-driven backdoor over Telegram); this adds an LLM autopilot choosing attacks and a build-by-build timeline.",
+      "related_claims": [
+        "signature-based-detection-fails-on-llm-authored-malware"
+      ],
+      "threat": "A Python RAT for Windows with Telegram command and control uses an OpenRouter LLM to plan ransomware, DDoS, credential theft, persistence and SCADA commands. Its evolve_bot() function asks the model to rewrite its own source.",
+      "conditions": "The report's functional claims cover the ransomware, persistence, Chrome credential theft, Defender disabling, DDoS, mining and SMB scanning code. Unit 42 notes some of its own counts differ in places. SCADA impact is unproven because scada_commander.py was not found. No target is hard coded, and the Monero address is truncated and non-functional.",
+      "mitigations": "Detect outbound connections to api.telegram.org and openrouter.ai from the same host, hunt for the SystemHelper Run key, tasks and service, search process logs for scada_commander.py, and keep Telegram and LLM API traffic off OT networks.",
+      "source_url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+      "article_url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/neural-override-the-evolution-of-a-python-rat-th-9679a823a0.txt",
+      "source_id": "rss:https-unit42-paloaltonetworks-com-feed",
+      "source_rank": 71.9,
+      "discovered_via": "rss",
+      "source_name": "Palo Alto Networks Unit 42",
+      "id": "unit-42-analyzes-a-telegram-python-rat-whose-llm-597e8f2859",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 84,
+        "passed": false,
+        "issues": [
+          "mild: title_words 13 > 12",
+          "mild: summary_sentences 5 > 4"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "policy-and-disclosure-2026-edition-b1a8e085cc",
       "topic": "product-security",
       "domain": "ps.offensive",
@@ -842,6 +927,88 @@
       "id": "malicious-npm-package-installs-hermes-agent-as-a-95c0c42f3a",
       "retrieved_at": "2026-11-20T18:11:52+00:00",
       "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.mobile",
+      "kind": "story",
+      "kind_reason": "Platform-level response to wide iOS exploitation across two messengers.",
+      "title": "WhatsApp and Telegram push older iPhone users to update amid iOS attacks",
+      "summary": "Telegram and WhatsApp say iPhones on older iOS versions are being compromised at scale, and that visiting a malicious website can be enough. Telegram shows an update warning. WhatsApp logs out accounts that look compromised, and over the coming weeks will require every user on a vulnerable iOS version to update, including for new registrations. Neither company shared details of the attacks; SecurityWeek recalls the Coruna and DarkSword iOS exploit kits as background.",
+      "lessons": [
+        {
+          "point": "WhatsApp says it will require every user on a vulnerable iOS version to update.",
+          "excerpt": "all users running a vulnerable iOS version will be required to update",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "WhatsApp acts on suspected compromise by logging users out and requiring an update before sign-in.",
+          "excerpt": "it is logging users out of their WhatsApp accounts when detecting signs that their accounts might have been compromised",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The attack is described as web-delivered: a malicious page alone can infect devices on old iOS, which matches the exploit-kit pattern from earlier campaigns.",
+          "excerpt": "A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Neither company disclosed specifics, so the exact flaws in play are unconfirmed.",
+          "excerpt": "Neither Telegram nor WhatsApp has shared details on the observed malicious activity",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Get devices that cannot take current iOS off sensitive accounts, and enforce minimum iOS versions through device management.",
+      "tags": [
+        "ios",
+        "exploit-kit",
+        "watering-hole",
+        "mobile",
+        "patch-enforcement",
+        "messaging-apps"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Enforce a minimum iOS version for staff devices",
+        "detail": "Check fleet iOS versions against the DarkSword fixes in iOS 26.3.1 and 18.7.6 or later, set a minimum OS version in device management with a short grace period, and flag devices that cannot update. WhatsApp's supported baseline is iOS 15.5 from 2026-11-30, but vulnerable versions will be blocked regardless."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 55,
+        "newness": 91,
+        "credibility": 45.5,
+        "composite": 55.08,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Product-security entry 'Midnight Blizzard hit iOS and Android users through watering-hole exploit chains' and archive 'Apple patches 286 flaws and backports exploited CoreGraphics fix to iOS 18' cover the exploit kits; the new element is messengers enforcing updates.",
+      "related_claims": [],
+      "threat": "Web-delivered iOS exploit kits compromise iPhones on older iOS versions with no user action beyond visiting a page, putting all apps and data, including messaging accounts, at risk.",
+      "conditions": "Device runs an older iOS version without the DarkSword fixes; the user visits a malicious or compromised website. Exact flaws used in the new activity are not disclosed.",
+      "mitigations": "Update to iOS 26.3.1 or 18.7.6 or later, or a newer supported release; accept WhatsApp and Telegram update prompts; retire devices that cannot update.",
+      "source_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+      "article_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/telegram-whatsapp-urge-users-to-immediately-upda-4edd2f679d.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.5,
+      "discovered_via": "rss",
+      "source_name": "SecurityWeek",
+      "id": "whatsapp-and-telegram-push-older-iphone-users-to-8a15025054",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
       "readability": {
         "score": 100,
         "passed": true,
@@ -1814,6 +1981,93 @@
       "previous_slugs": [
         "php2shell-wiz-used-frontier-ai-to-turn-memory-safety-bugs-in"
       ]
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Product launch backed by a multi-incident install-time attack timeline, not one product's bug.",
+      "title": "Snyk previews a registry proxy that blocks malicious packages at install",
+      "summary": "Snyk announces Evo Dependency Firewall, a registry proxy that checks each package request against Snyk threat intelligence and policy, with cool-down periods for new releases. Open preview starts December 7 for npm, PyPI, Go and NuGet. Snyk argues code scanning is the wrong control for malicious packages because they run at install, and lists eleven install-time attacks since August 2025, several with valid build provenance.",
+      "lessons": [
+        {
+          "point": "A malicious package is the attack itself, unlike a vulnerable package that an attacker may or may not be able to exploit.",
+          "excerpt": "A vulnerable package contains a flaw that an attacker may be able to exploit",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Valid provenance did not stop these releases. Snyk lists several incidents (keyv, tensorlake, bee-js and others) whose malicious releases carried valid provenance.",
+          "excerpt": "The malicious releases carried valid build provenance, and the code could execute the moment an unsuspecting developer installed a dependency.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Coding agents install packages on their own, some never recorded in the dependency manifest, so manifest-based review misses them.",
+          "excerpt": "An agent might install a package to analyze data, manipulate files, or test an implementation",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The window between publish and takedown is short but exploitable. One incident was removed within 41 minutes, yet dependency bots opened upgrade PRs within six minutes. A cool-down on new releases targets exactly this gap.",
+          "excerpt": "Both releases were removed within 41 minutes of publication, but automated dependency bots opened upgrade PRs within six minutes.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Enforce package policy at the registry, with a cooldown on new releases, for developer machines, CI and agent sandboxes alike.",
+      "tags": [
+        "registry-proxy",
+        "dependency-cooldown",
+        "malicious-packages",
+        "install-time-execution",
+        "provenance",
+        "coding-agents"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Route agent and CI installs through a policy proxy with a cooldown",
+        "detail": "Point npm, PyPI, Go and NuGet clients in developer, CI and agent-sandbox environments at a registry proxy (Snyk's, or your existing Artifactory or Nexus with equivalent rules). Block known-malicious packages and quarantine releases newer than your chosen cool-down window. Log blocked requests, and do not rely on provenance or post-PR scans as the control."
+      },
+      "scores": {
+        "novelty": 20,
+        "relevance": 55,
+        "newness": 91,
+        "credibility": 47.2,
+        "composite": 52.33,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: 'Snyk builds Evo agent controls and a dependency firewall into NVIDIA OpenShell' (data/ai-security.json) and the one-week dependency cooldown entry (data/archive.json); this adds an incident timeline but no new technique.",
+      "related_claims": [
+        "package-installers-run-arbitrary-code-by-default",
+        "import-time-payloads-defeat-install-time-controls"
+      ],
+      "threat": "Malicious npm and PyPI releases run preinstall, postinstall or startup-hook code that steals cloud, CI/CD and AI-agent credentials, and some spread as worms.",
+      "conditions": "Installs happen on developer, CI or agent machines with no registry-level policy, and attacker releases carry valid provenance so provenance checks pass.",
+      "mitigations": "Block known-malicious packages at the registry proxy, quarantine newly published releases for a cool-down period, and centralize dependency policy instead of leaving it to developers or agents.",
+      "source_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+      "article_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/stop-malicious-dependencies-before-they-execute-afd4cea43f.txt",
+      "source_id": "rss:https-snyk-io-blog-feed",
+      "source_rank": 47.2,
+      "discovered_via": "rss",
+      "source_name": "Snyk Blog",
+      "id": "snyk-previews-a-registry-proxy-that-blocks-malic-3c27b2b617",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: hedges 2 > 1"
+        ]
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "product-security",
@@ -3077,6 +3331,90 @@
     {
       "topic": "product-security",
       "domain": "ps.cloud-infra",
+      "kind": "advisory",
+      "kind_reason": "One vendor appliance's patch bulletin; no exploitation reported.",
+      "title": "HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises",
+      "summary": "HPE fixed 13 flaws in Networking Central On-Premises (COP), two rated CVSS 10.0. Both are hard-coded credentials: one allows unauthenticated SSH login with full admin control, the other lets an unauthenticated remote attacker read or modify sensitive data. The rest include API authentication bypasses, command injection, insecure deserialization, SSRF and CSRF. All were found internally, affect versions 2.5.8.12 and below, and are fixed in 2.5.8.13. HPE is not aware of exploitation.",
+      "lessons": [
+        {
+          "point": "Hard-coded credentials gave unauthenticated network attackers SSH admin on the appliance, so management interfaces must not be reachable from untrusted networks.",
+          "excerpt": "log in to the appliance over SSH and gain full administrative control of the affected appliance",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Beyond the two 10.0 flaws, the bulletin lists many API-layer bugs (auth bypass, deserialization, SSRF, command injection), so one patch closes a broad attack surface.",
+          "excerpt": "Patches for the shortcomings have been released in version 2.5.8.13.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "HPE says no exploitation is known but still urges fast patching because of the flaws' complexity, breadth and impact.",
+          "excerpt": "The company said it's not aware of any of the flaws being exploited in the wild.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "HPE's interim guidance is network segmentation of the CLI and web management interfaces plus accounting controls.",
+          "excerpt": "HPE Networking recommends that the CLI and web-based management interfaces be restricted to a dedicated layer 2 segment/VLAN",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Upgrade Networking Central On-Premises to 2.5.8.13 and move its management interfaces onto an isolated segment.",
+      "tags": [
+        "hard-coded-credentials",
+        "network-appliance",
+        "patch",
+        "hpe",
+        "authentication-bypass",
+        "management-plane"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch HPE Networking Central On-Premises to 2.5.8.13",
+        "detail": "Inventory COP instances at 2.5.8.12 or below and upgrade to 2.5.8.13. Until then, restrict the CLI and web management interfaces to a dedicated layer 2 segment or VLAN and firewall them at layer 3 and above, and turn on accounting and logging of user activity."
+      },
+      "scores": {
+        "novelty": 18,
+        "relevance": 50,
+        "newness": 91,
+        "credibility": 44.9,
+        "composite": 49.88,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Archive entry 'HPE bulletin HPESBNW05162 lists CVSS 10.0 unauthenticated RCE flaws in ArubaOS' is the same vendor and bulletin pattern; hard-coded credential appliance flaws are a common class.",
+      "related_claims": [],
+      "threat": "Unauthenticated network attackers use hard-coded credentials or API authentication bypasses to take administrative control of Networking Central On-Premises and read or change data and managed device configuration.",
+      "conditions": "COP versions 2.5.8.12 and below with management interfaces or API reachable by the attacker. HPE reports no exploitation in the wild.",
+      "mitigations": "Upgrade to version 2.5.8.13, restrict CLI and web management to a dedicated layer 2 segment or VLAN with layer 3 firewall policies, and enable accounting controls for user activity and resource usage.",
+      "source_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "article_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/hpe-patches-two-10-0-rated-flaws-that-could-allo-1d9d84d5ea.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "hpe-patches-maximum-severity-hard-coded-credenti-a023cb01c8",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: summary_sentences 5 > 4"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
       "kind": "story",
       "title": "Azure API Management flaw exposed secrets, tied to Norwegian energy firm incidents",
       "source_url": "https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/",
@@ -4088,7 +4426,7 @@
         "novelty": 60,
         "relevance": 70,
         "newness": 3,
-        "credibility": 57.5,
+        "credibility": 62.5,
         "composite": 48.38,
         "scored_at": "2026-11-30T18:13:01+00:00"
       },
@@ -4128,6 +4466,12 @@
         {
           "name": "Wired Security",
           "url": "https://www.wired.com/story/most-servers-on-the-planet-are-vulnerable-to-a-code-execution-flaw-in-uefi-firmware/",
+          "tier": "medium",
+          "published": null
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
           "tier": "medium",
           "published": null
         }
@@ -5565,6 +5909,88 @@
       },
       "grounding_score": 1.0,
       "verify_note": "Verifier found lessons supported; flagged 'common in vendor firmware' as an inference beyond the 819 count. Lesson 3 restated as the measured figure. Novelty agreed at 62."
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "story",
+      "kind_reason": "Product launch with a cross-SaaS and cloud attack-path argument, not a single-vendor patch.",
+      "title": "Wiz adds SaaS apps and their AI agents to its graph",
+      "summary": "Wiz extends its Security Graph to 60+ SaaS platforms and the AI agents built inside them, so findings that span SaaS and cloud show up as one issue. Its examples are a public Salesforce portal exposing a cloud key and a public bucket holding a Salesforce secret. It is a product announcement, and the examples are illustrative rather than measured.",
+      "lessons": [
+        {
+          "point": "SaaS attack paths run both ways. A secret in a public cloud bucket can open a SaaS app, and a key in a SaaS record can open a cloud account.",
+          "excerpt": "A publicly readable cloud bucket that holds a Salesforce or Databricks secret gives anyone who finds it a way into those apps",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Prioritize SaaS misconfigurations by what they reach (sensitive data or cloud secrets), not by the setting alone.",
+          "excerpt": "it prioritizes these findings by checking which ones lead to sensitive data, or to secrets that open your cloud",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Agents built inside SaaS platforms are identities. Inventory the identity each runs as, the data it can read and the tools it can call.",
+          "excerpt": "each agent is an identity with access to company data and tools that can act on it",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "Pasted credentials in tickets, records and chat are what data thieves search for. In the Salesloft Drift case, attackers used stolen OAuth tokens to pull Salesforce data, then searched it for AWS keys.",
+          "excerpt": "In August 2025, attackers used OAuth tokens stolen from the Salesloft Drift integration to pull data from Salesforce orgs, then searched that data for AWS keys and other credentials",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Scan SaaS records, files and chat for cloud secrets and treat in-SaaS agents as identities with reachable data.",
+      "tags": [
+        "saas-security",
+        "toxic-combinations",
+        "secrets-in-saas",
+        "oauth-tokens",
+        "agent-identity",
+        "attack-paths"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Search SaaS data for cloud keys and review in-SaaS agents",
+        "detail": "Run a secret scan over Salesforce cases, Slack files and ticket attachments for AWS keys and OAuth consumer secrets. List every agent built in your SaaS platforms with the identity it runs as and who may invoke it. Restrict broad-use agents and rotate any key found in data they can read."
+      },
+      "scores": {
+        "novelty": 15,
+        "relevance": 30,
+        "newness": 91,
+        "credibility": 66.9,
+        "composite": 46.28,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation (data/product-security.json); the Salesloft Drift campaign is already known, and this post adds no new finding.",
+      "related_claims": [],
+      "threat": "Credentials and secrets sit in SaaS data and public cloud storage, letting attackers pivot between SaaS apps and cloud in either direction.",
+      "conditions": "Public-by-design SaaS portals with loose guest settings, shared secrets in records or files, and broadly usable in-SaaS agents with reachable keys.",
+      "mitigations": "Restrict guest access and who can use each agent, enforce MFA on admin accounts, review service accounts and connected apps, and rotate secrets found in SaaS data.",
+      "source_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
+      "article_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/introducing-wiz-for-saas-protect-critical-busine-ae9d2338b4.txt",
+      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
+      "source_rank": 66.9,
+      "discovered_via": "rss",
+      "source_name": "Wiz Research",
+      "id": "wiz-adds-saas-apps-and-their-ai-agents-to-its-gr-fb39809bcd",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "google-deepmind-s-ai-agents-make-1024-bit-rsa-ke-4eaac119e0",
@@ -8917,6 +9343,100 @@
           "published": null
         }
       ]
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Research summary with defense guidance for a whole ecosystem, not one product patch.",
+      "title": "Malicious npm packages stay installable for days, so install-time layers must hold",
+      "summary": "SafeDep summarizes Databricks Threat Research's study of about 5,400 malicious npm packages published December 2025 to October 2026. Advisories and takedowns take days to weeks, and compromised legitimate packages are only 7% of the set but over 99% of downloads. SafeDep argues for three install-time layers (threat intel, a two-day cooldown, an OS sandbox) and lists each layer's gaps. It is a vendor post promoting its own tools.",
+      "lessons": [
+        {
+          "point": "Takedown is slow: npm removed only 40% of attacker-created packages, with a 7.1-day median, and 16% were still installable at check time.",
+          "excerpt": "npm took down 40% of the attacker-created packages, at a median of 7.1 days.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Download risk sits in hijacked packages, not in fakes. Attacker-created packages are 89% of the set but 0.2% of downloads.",
+          "excerpt": "Compromised legitimate packages were 7% of the set but received over 99% of the downloads.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "A two-day cooldown would have covered most of the sampled releases. This is SafeDep's own sample of 26 established-package compromises.",
+          "excerpt": "For 23 of these 26 releases, a malicious verdict was on record before the default two-day cooldown ended.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Provenance is not assurance: most malicious packages published through trusted publishing are compromises, per Databricks.",
+          "excerpt": "treat trusted publishing as provenance, not assurance",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Do not rely on advisories, takedowns or provenance: add a version cooldown, sandbox install scripts, and strip credentials from the install environment.",
+      "tags": [
+        "npm",
+        "supply-chain",
+        "dependency-cooldown",
+        "install-sandbox",
+        "trusted-publishing",
+        "malicious-packages"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Layer a cooldown, sandbox and egress rule on npm installs",
+        "detail": "Enforce a minimum package age (SafeDep PMG defaults to two days, or use your registry proxy's equivalent). Run installs and lifecycle scripts under an OS sandbox that denies .aws, .ssh, .env and agent-config paths. Set PMG's network_mode to enforce, because it defaults to audit. Note that 46% of malicious packages have no install script, so --ignore-scripts alone is not enough, and the sandbox leaves npm tokens readable."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 70,
+        "newness": 17,
+        "credibility": 47.5,
+        "composite": 41.38,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "archive.json 'A One-Week Dependency Cooldown Produces Outsized Supply-Chain Protection for Minimal Developer Friction' and ai-security.json 'Route agent installs through a cooldown gate'; this adds the Databricks window measurements and a layered mapping.",
+      "related_claims": [
+        "import-time-payloads-defeat-install-time-controls",
+        "ignore-scripts-blocks-npm-supply-chain",
+        "package-installers-run-arbitrary-code-by-default"
+      ],
+      "threat": "Malicious npm packages, mostly new fakes plus hijacked legitimate packages, steal cloud keys, SSH keys, .env files, AI developer credentials and npm tokens. The code often runs at import time, and 38% of the packages talk to legitimate services such as Cloudflare Workers, Telegram, Discord or blockchain nodes.",
+      "conditions": "A developer or CI job installs a version during the publish-to-removal window. Gaps in SafeDep's own defenses: npm tokens stay readable, a lockfile install from a resolved tarball URL skips the cooldown, and the Linux Bubblewrap fallback skips deny rules for paths that do not exist yet. The 26-release cooldown sample is SafeDep's own.",
+      "mitigations": "Keep a cooldown on new versions, run installs in an OS sandbox with credential paths and variables denied, set network_mode to enforce, flag new or unpopular packages and added install scripts in pull requests, and use short-lived job-scoped CI credentials.",
+      "source_url": "https://safedep.io/blog/npm-malware-window-databricks-5400-packages",
+      "article_url": "https://safedep.io/blog/npm-malware-window-databricks-5400-packages",
+      "published": "2026-11-30",
+      "date": "2026-11",
+      "raw_path": "data/_raw/the-npm-malware-window-what-databricks-5-400-pac-1f0249ef1a.txt",
+      "source_id": "rss:https-safedep-io-rss-xml",
+      "source_rank": 47.5,
+      "discovered_via": "rss",
+      "source_name": "SafeDep",
+      "id": "malicious-npm-packages-stay-installable-for-days-383e9065d6",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "editorial": {
+        "promoted": true,
+        "reason": "Measured takedown latency across about 5,400 malicious npm packages supports cooldown and sandbox defenses (vendor post, data from Databricks).",
+        "signals": [
+          "trending",
+          "timely",
+          "high-relevance"
+        ],
+        "at": "2026-12-02T17:59:43+00:00"
+      }
     },
     {
       "candidate_id": "github-launches-npm-firewall-to-block-malicious-c17ae7e580",
@@ -17631,6 +18151,88 @@
       "corroborating_sources": []
     },
     {
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "One CMS product's single CVE added to KEV; reach limited to TYPO3 sites with upload forms.",
+      "title": "Attackers exploit TYPO3 CMS upload errors that reveal file storage paths",
+      "summary": "TYPO3 form upload elements stored files in an unguessable sub-folder, but a failed save (for example a file name over the file system length limit) showed the raw error to the visitor. That error exposed the storage path and the folder name, so an attacker could work out the public URL of a file they uploaded. If the form accepts files browsers execute, such as HTML, this can become cross-site scripting on servers without TYPO3's recommended Content-Security-Policy. CISA added it to KEV on 2026-11-30 with a 2026-12-14 due date.",
+      "lessons": [
+        {
+          "point": "Unguessable upload folder names only protect files while the path stays secret; a verbose error message defeats that protection.",
+          "excerpt": "the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The disclosure is the first step; script execution needs executable file types in the upload and no Content-Security-Policy on the upload target folder.",
+          "excerpt": "this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "A low-impact CVSS 4.0 vector (confidentiality impact rated low) was still exploited; exploit maturity is flagged in the vector (E:A) and NVD says it is actively exploited.",
+          "excerpt": "This vulnerability is known to be actively exploited.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Five TYPO3 release lines are affected, so older long-term branches need the patch too, not only the current one.",
+          "excerpt": "Affected 14.0.0 < 14.3.12 (semver) Affected 13.0.0 < 13.4.40 (semver) Affected 12.0.0 < 12.4.52 (semver) Affected 11.0.0 < 11.5.57 (semver) Affected 10.0.0 < 10.4.63 (semver)",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Upgrade TYPO3 past the listed versions, never return raw exception text to users, and serve upload folders with a restrictive Content-Security-Policy.",
+      "tags": [
+        "cisa-kev",
+        "cms",
+        "information-disclosure",
+        "file-upload",
+        "xss",
+        "error-handling"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch TYPO3 and lock down upload folders",
+        "detail": "Find TYPO3 instances below 10.4.63, 11.5.57, 12.4.52, 13.4.40 or 14.3.12 and upgrade by the CISA due date of 2026-12-14. Where forms use FileUpload or ImageUpload, apply the Content-Security-Policy TYPO3 recommends to the upload target folder and block executable types such as HTML. Check that production error handling does not echo exception messages to the frontend."
+      },
+      "scores": {
+        "novelty": 12,
+        "relevance": 45,
+        "newness": 17,
+        "credibility": 63.6,
+        "composite": 30.89,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Existing archive entries such as 'CISA KEV: Zammad local privilege escalation to root exploited in the wild' cover the same pattern of a single KEV product advisory; no prior TYPO3 entry found.",
+      "related_claims": [],
+      "threat": "An unauthenticated remote attacker triggers an upload failure, reads the storage path from the error message, derives the public URL of the uploaded file and may run script in visitors' browsers.",
+      "conditions": "A TYPO3 form uses FileUpload or ImageUpload; the upload fails with a raw error; the form accepts browser-executable files such as HTML; the server lacks the Content-Security-Policy recommended by TYPO3 for the upload folder.",
+      "mitigations": "Upgrade to a fixed release (10.4.63, 11.5.57, 12.4.52, 13.4.40 or 14.3.12 or later in each line), apply the recommended Content-Security-Policy to the upload target folder, and restrict allowed upload file types.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-11-30",
+      "date": "2026-11",
+      "raw_path": "data/_raw/cisa-kev-typo3-cms-information-disclosure-vulner-ce36422c5d.txt",
+      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+      "source_rank": 63.6,
+      "discovered_via": "rss",
+      "source_name": "CISA Known Exploited Vulnerabilities",
+      "id": "attackers-exploit-typo3-cms-upload-errors-that-r-84e9f97eee",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "email-cyber-attacks-becoming-more-precise-and-ev-acfd2188a8",
       "topic": "product-security",
       "domain": "ps.identity",
@@ -18540,7 +19142,15 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "story_corroboration": [
+        {
+          "name": "Wiz Research",
+          "url": "https://www.wiz.io/blog/wiz-green-agent-generally-available",
+          "tier": "high",
+          "published": null
+        }
+      ]
     },
     {
       "id": "badbox-botnet-returns-with-record-breaking-40-bi-b9f8ed1546",
@@ -23718,6 +24328,59 @@
       }
     },
     {
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "title": "Trail of Bits says Anthropic's lattice algorithms do not break post-quantum cryptography",
+      "source_url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
+      "kind": "story",
+      "takeaway": "Keep deploying the NIST post-quantum algorithms, do not rush key rotation, and build cryptographic agility in case standards change.",
+      "summary": "Trail of Bits says Anthropic's new quantum algorithms for module lattices are asymptotic and need extremely large degrees, while the standards use degree 256, 512 or 1024, so they do not break ML-KEM, ML-DSA or FN-DSA. RSA, elliptic curves, AES and SHA-2 are unaffected, cryptographers must study the new attack line, and NIST has not yet commented.",
+      "lessons": [
+        {
+          "point": "The authors advise no immediate action for deployers of the standardized lattice schemes.",
+          "excerpt": "no practical attack exists. We recommend no immediate action for those deploying ML-KEM, ML-DSA, or FN-DSA",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/answering-your-questions-about-anthropic-s-latti-222b6362f9.txt",
+      "source_id": "rss:https-blog-trailofbits-com-feed",
+      "source_rank": 69.3,
+      "discovered_via": "rss",
+      "source_name": "Trail of Bits",
+      "id": "trail-of-bits-says-anthropic-s-lattice-algorithm-df42b0dc14",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: acronyms 4 > 3 (FN, RSA, AES, SHA)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 69.3,
+        "composite": 10.39,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
       "id": "backporting-security-fixes-at-scale-with-codex-61b7394775",
       "topic": "product-security",
       "domain": "ps.ai-code",
@@ -23765,6 +24428,57 @@
         "credibility": 69.3,
         "composite": 10.39,
         "scored_at": "2026-11-03T17:55:42+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "title": "Imperva says its protections blocked AI pentesting tool Artex in testing",
+      "source_url": "https://www.imperva.com/blog/stopping-ai-driven-penetration-testing-tools-at-the-edge-how-imperva-detects-and-blocks-tools-like-artex/",
+      "kind": "story",
+      "takeaway": "Defaults alone left partial coverage against this tool, so teams using this vendor's web application firewall (WAF) would need hardened settings or bot protection.",
+      "summary": "Imperva ran the AI pentesting tool Artex against an Imperva-protected application in an authorized test, and reports partial coverage with default WAF settings and full coverage with hardened WAF settings or Advanced Bot Protection. This is a vendor's own test of its own product.",
+      "lessons": [
+        {
+          "point": "Imperva reports no exploitation in any of its four test runs.",
+          "excerpt": "No application-layer exploitation was achieved in any test.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.imperva.com/blog/stopping-ai-driven-penetration-testing-tools-at-the-edge-how-imperva-detects-and-blocks-tools-like-artex/",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/stopping-ai-driven-penetration-testing-tools-at-19e2d55485.txt",
+      "source_id": "rss:https-www-imperva-com-blog-feed",
+      "source_rank": 67.5,
+      "discovered_via": "rss",
+      "source_name": "Imperva Threat Research",
+      "id": "imperva-says-its-protections-blocked-ai-pentesti-028a4b6bc3",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 67.5,
+        "composite": 10.12,
+        "scored_at": "2026-12-02T17:59:23+00:00"
       }
     },
     {
@@ -24253,6 +24967,57 @@
         "credibility": 60.0,
         "composite": 9.0,
         "scored_at": "2026-11-12T17:57:17+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "title": "Miessler asks whether sensitive companies should host their own GitHub and Slack",
+      "source_url": "https://x.com/DanielMiessler/status/2127909797504901608",
+      "kind": "story",
+      "takeaway": "The post is an opinion that third-party platforms hold concentrated risk if compromised or backdoored, a question for teams that depend on hosted developer tools.",
+      "summary": "Daniel Miessler posted that the most sensitive companies may need their own GitHub and Slack, citing the damage if one of these services were owned or backdoored by China. The captured post text is cut off mid-sentence, and it names no incident.",
+      "lessons": [
+        {
+          "point": "Miessler frames it as a question about self-hosting core collaboration tools.",
+          "excerpt": "the most sensitive companies in the world have their own versions of GitHub and Slack",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://x.com/DanielMiessler/status/2127909797504901608",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/danielmiessler-not-trying-to-be-incendiary-here-b8d4bb09b5.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "id": "miessler-asks-whether-sensitive-companies-should-56eca476c1",
+      "retrieved_at": "2026-12-02T17:58:08+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 60.0,
+        "composite": 9.0,
+        "scored_at": "2026-12-02T17:58:08+00:00"
       }
     },
     {
@@ -25807,6 +26572,63 @@
     {
       "topic": "product-security",
       "domain": "ps.detection-response",
+      "title": "Canada says an AI-assisted attack breached its export permit system",
+      "source_url": "https://www.theregister.com/security/2026/12/01/canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-ai-enabled-attackers/5313677",
+      "kind": "story",
+      "takeaway": "Government and enterprise defenders should expect known flaws to be found and used faster by AI-enabled attackers, leaving less time to patch.",
+      "summary": "Global Affairs Canada detected unauthorized activity on November 25 in NEXCOL, its import/export permit system, which was offline until November 28; officials have not said whether data was stolen and warn of possible further downtime for patching. The UK and the European Commission have also reported AI-assisted attacks, and none of the three named the tool used.",
+      "lessons": [
+        {
+          "point": "Canada's government confirmed when the intrusion was first seen.",
+          "excerpt": "first detected unauthorized network activity on November 25",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.theregister.com/security/2026/12/01/canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-ai-enabled-attackers/5313677",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/canada-joins-uk-european-commission-fesses-up-to-2ef4106422.txt",
+      "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+      "source_rank": 45.9,
+      "discovered_via": "rss",
+      "source_name": "The Register — Security",
+      "id": "canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 2,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+          "published": "2026-12-01"
+        }
+      ],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 50.9,
+        "composite": 7.63,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
       "title": "Check Point links three China-nexus espionage clusters to one malware supplier, CopperDragon",
       "source_url": "https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/",
       "takeaway": "Defenders of telecom and government networks should treat separate China-nexus intrusions as possibly sharing one toolset, and hunt for Sparrow backdoors on both Linux and Windows.",
@@ -26945,6 +27767,58 @@
         "credibility": 47.5,
         "composite": 7.12,
         "scored_at": "2026-11-05T17:50:25+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "title": "StepSecurity traces how stolen GitHub tokens can lead to production access",
+      "source_url": "https://www.stepsecurity.io/blog/developer-github-cicd-cloud-attack-path",
+      "kind": "story",
+      "kind_reason": "Vendor research post covering several incidents",
+      "takeaway": "Treat developer GitHub tokens as part of the production attack surface, and revoke them, not just reset passwords, after a compromise.",
+      "summary": "StepSecurity lays out a six-step path from malicious code on a developer machine to a stolen GitHub token, a workflow pushed to a feature branch, exposed CI/CD secrets and possible cloud access, tied to the SAP, Todoist and LiteLLM disclosures and the wfx campaign. It says each stage is conditional and advises controlling what runs on developer machines, protecting every workflow path, and invalidating stolen credentials first.",
+      "lessons": [
+        {
+          "point": "A password reset or MFA does not neutralize a token that was already issued.",
+          "excerpt": "Interactive MFA does not make an already-issued bearer token safe to expose.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.stepsecurity.io/blog/developer-github-cicd-cloud-attack-path",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/from-developer-access-to-production-the-github-a-ee18c1a783.txt",
+      "source_id": "rss:https-www-stepsecurity-io-blog-rss-xml",
+      "source_rank": 47.5,
+      "discovered_via": "rss",
+      "source_name": "StepSecurity",
+      "id": "stepsecurity-traces-how-stolen-github-tokens-can-8179bb18b8",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 47.5,
+        "composite": 7.12,
+        "scored_at": "2026-12-02T17:59:23+00:00"
       }
     },
     {
@@ -28792,6 +29666,110 @@
     },
     {
       "topic": "product-security",
+      "domain": "ps.appsec",
+      "title": "Google patches 229 vulnerabilities in Chrome 158, including 21 critical ones",
+      "source_url": "https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/",
+      "kind": "advisory",
+      "kind_reason": "One vendor's browser patch release",
+      "takeaway": "Update Chrome now: this one release fixes 229 flaws, though Google reports none exploited.",
+      "summary": "Google's Chrome 158 update fixes 229 vulnerabilities (21 critical, 182 high, 21 medium and 5 low), most commonly use-after-free with 101 fixes, 14 of them critical. Google found 107 defects itself and nearly 80 came from Anthropic and OpenAI researchers; update to 158.0.8127.107 or .108.",
+      "lessons": [
+        {
+          "point": "Google does not report in-the-wild exploitation of any of the 229 flaws but still urges a fast update.",
+          "excerpt": "Google makes no mention of any of these vulnerabilities being exploited in the wild, but users are advised to update their browsers as soon as possible.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/chrome-158-update-patches-229-vulnerabilities-f4f381ddaf.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.5,
+      "discovered_via": "rss",
+      "source_name": "SecurityWeek",
+      "id": "google-patches-229-vulnerabilities-in-chrome-158-7b2c4582f2",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "critical"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.5,
+        "composite": 6.83,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "title": "Rival Security emerges from stealth with $10 million for security AI agents",
+      "source_url": "https://www.securityweek.com/rival-security-launches-with-10-million-and-a-pay-for-results-pricing-model/",
+      "kind": "story",
+      "kind_reason": "Funding and product announcement",
+      "takeaway": "Vendors are starting to price AI security agents by successful result instead of by seat.",
+      "summary": "Boston and Tel Aviv-based Rival Security raised $10 million in seed funding, led by CRV, for a platform with more than 100 AI agents for tasks such as SOC alert investigation, access reviews and vulnerability investigation. Customers pay only when an agent run is successful and high-confidence; the 98% success rate is Rival's own claim.",
+      "lessons": [
+        {
+          "point": "Rival charges per successful, high-confidence agent run rather than a flat fee.",
+          "excerpt": "Customers are charged only when an agent run is successful and high-confidence.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.securityweek.com/rival-security-launches-with-10-million-and-a-pay-for-results-pricing-model/",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/rival-security-launches-with-10-million-and-a-pa-a7af855462.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.5,
+      "discovered_via": "rss",
+      "source_name": "SecurityWeek",
+      "id": "rival-security-emerges-from-stealth-with-10-mill-775b2dff94",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.5,
+        "composite": 6.83,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
       "domain": "ps.cloud-infra",
       "kind": "story",
       "title": "F5 ships emergency hotfixes for five critical BIG-IP RCE flaws",
@@ -28841,6 +29819,217 @@
         "credibility": 45.4,
         "composite": 6.81,
         "scored_at": "2026-11-22T17:42:24+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "title": "AI-assisted attacker planted PHP shells on three ISP servers in 13 minutes",
+      "source_url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+      "kind": "story",
+      "kind_reason": "Microsoft threat intelligence report on an intrusion pattern",
+      "takeaway": "AI-enabled attack tools do not bring new techniques, but they speed up retries and lateral movement, so detection has to work at that pace.",
+      "summary": "Microsoft says an attacker linked to a CyberStrikeAI console breached an unnamed internet service provider through a custom PHP application, put PHP shells on three peer servers within 13 minutes, and retried with new credentials, tools and routes after failures. Microsoft saw seven other intrusions with a similar pattern, did not link them to a known AI console, and found no evidence the attack was fully autonomous.",
+      "lessons": [
+        {
+          "point": "Microsoft describes familiar techniques run at much higher speed.",
+          "excerpt": "The techniques were largely familiar, but the operation placed PHP shells on three peer servers within 13 minutes",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/microsoft-details-ai-assisted-isp-attack-that-co-fc2fb47d47.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "ai-assisted-attacker-planted-php-shells-on-three-fe7a5182ac",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.9,
+        "composite": 6.73,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.offensive",
+      "title": "Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math",
+      "source_url": "https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html",
+      "kind": "story",
+      "kind_reason": "AI-assisted cryptography research with an independent review",
+      "takeaway": "The result changes nothing for deployed post-quantum cryptography today, so keep migrating, use hybrids, and stay able to swap algorithms.",
+      "summary": "Anthropic says unreleased Claude models found a quantum algorithm that, in theory, solves some module-lattice problems behind ML-KEM and ML-DSA faster than known methods as key sizes grow. A group of 21 independent cryptographers found no practical threat, since the attack costs far more than the best known attacks at real key sizes, and both say the post-quantum migration should continue.",
+      "lessons": [
+        {
+          "point": "An independent review group judged the attack impractical against the standardized schemes.",
+          "excerpt": "An independent group of 21 cryptographers who assessed the results found no practical threat",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/claude-ai-finds-quantum-attack-on-ml-kem-and-ml-c68af3647b.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "anthropic-s-unreleased-claude-models-found-quant-7f9a143c47",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.9,
+        "composite": 6.73,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "title": "Attackers exploit critical WP Rocket plugin flaw for unauthenticated RCE",
+      "source_url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+      "kind": "story",
+      "kind_reason": "Active mass exploitation of a plugin with a stated 5.5 million sites",
+      "takeaway": "Update WP Rocket to 3.24.2 or later and check for planted files, because the patch does not remove a shell that is already there.",
+      "summary": "CVE-2026-125812 (CVSS 9.8) lets unauthenticated attackers write and run PHP code on WP Rocket versions before 3.24.2 (released November 19, 2026) when LazyLoad for CSS background images or Host Fonts Locally is on; both are off by default. Patchstack saw the first attempt on November 25 and tens of thousands of blocked attempts on November 26 alone, so check for unexpected wp-media-*.php files and review logs.",
+      "lessons": [
+        {
+          "point": "Patching stops new attacks but does not clean up sites that were already compromised.",
+          "excerpt": "The update stops new attacks, but it does not remove files an attacker already planted",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/hackers-target-critical-wp-rocket-flaw-allowing-73e410d0e3.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "attackers-exploit-critical-wp-rocket-plugin-flaw-eab7fff2d0",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "critical",
+          "rce",
+          "unauthenticated"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.9,
+        "composite": 6.73,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "title": "Django patches critical GeoDjango flaw Django4shell that enables RCE",
+      "source_url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+      "kind": "advisory",
+      "kind_reason": "One framework's security release with seven fixes",
+      "takeaway": "If you run GeoDjango with a RasterField exposed through the admin or ModelForms, upgrade now, because the earlier two fixes for this bug class were incomplete.",
+      "summary": "Django 6.1.4, 6.0.11 and 5.2.20 fix seven vulnerabilities, including CVE-2026-124827 (CVSS 9.0, called Django4shell), which lets a staff-level user write a file to an attacker-chosen path through RasterField and can lead to RCE. It is an incomplete fix for CVE-2026-87890, itself an incomplete fix for CVE-2026-15307; the release also fixes an SQL injection, an XSS and a cache poisoning flaw.",
+      "lessons": [
+        {
+          "point": "The flaw is reachable by default on models using RasterField in the admin, ModelForms or writable serializers, according to the Django advisory.",
+          "excerpt": "Assigning a raster data definition to django.contrib.gis.db.models.RasterField with a user-controlled name parameter and a non-default driver could cause GDAL to write a file to an attacker-controlled location",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/new-django4shell-vulnerability-enables-django-rc-a09db2c38b.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "django-patches-critical-geodjango-flaw-django4sh-e36b00bfa1",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "critical",
+          "rce"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.9,
+        "composite": 6.73,
+        "scored_at": "2026-12-02T17:59:23+00:00"
       }
     },
     {
@@ -28898,6 +30087,58 @@
         "credibility": 44.9,
         "composite": 6.73,
         "scored_at": "2026-11-30T18:13:23+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.mobile",
+      "title": "Google fixed 85 Android flaws, three allowing code execution without user action",
+      "source_url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html",
+      "kind": "advisory",
+      "kind_reason": "One vendor's quarterly Android patch notes, listing individual CVEs.",
+      "takeaway": "Check the Android security patch level, not the Android version, because only a patch level of 2026-12-01 or later is protected.",
+      "summary": "Google's Android 17 QPR2 security notes list 85 flaws, three rated High that could allow code execution without user action: an MPEG-2 decoder bug (CVE-2026-59024), an IMS race condition (CVE-2026-59039) and an integer overflow that needs a nearby attacker (CVE-2026-49928). Google reports no active exploitation; update to patch level 2026-12-01 or later.",
+      "lessons": [
+        {
+          "point": "Protection depends on the security patch level, not just the QPR2 release.",
+          "excerpt": "a device is protected once it runs QPR2 with a security patch level of 2026-12-01 or later",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/google-fixes-android-video-decoder-and-ims-flaws-eefcc9f0d3.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "google-fixed-85-android-flaws-three-allowing-cod-f91f11625d",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "rce"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.9,
+        "composite": 6.73,
+        "scored_at": "2026-12-02T17:59:23+00:00"
       }
     },
     {
@@ -29009,6 +30250,58 @@
       }
     },
     {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "title": "Four trojanized 2FA and AI apps slipped onto Microsoft Store",
+      "source_url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+      "kind": "story",
+      "kind_reason": "Malware campaign through an official app store, not one vendor's bug",
+      "takeaway": "An official store listing is not proof an app is safe, and a fake authenticator puts the accounts enrolled in it at risk.",
+      "summary": "Palo Alto Networks Unit 42 found four trojanized Windows apps (2FA Code Engine, Ascalora, Velora Auth, Vespera Auth) on the Microsoft Store between September and November, with hundreds of downloads before removal. Anyone who used the three authenticator apps should treat enrolled accounts as potentially compromised, rotate credentials, and re-enroll in a trusted authenticator.",
+      "lessons": [
+        {
+          "point": "The second-wave apps worked as advertised while running malicious code outside the Windows app sandbox.",
+          "excerpt": "They used the runFullTrust capability to run outside the Windows AppContainer sandbox",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/fake-2fa-and-ai-apps-on-microsoft-store-hide-bac-85be55d1d6.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 44.8,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "id": "four-trojanized-2fa-and-ai-apps-slipped-onto-mic-767c585bfe",
+      "retrieved_at": "2026-12-02T17:58:08+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.8,
+        "composite": 6.72,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      }
+    },
+    {
       "candidate_id": "hackers-exploit-critical-wordpress-wp-rocket-fla-3be719b6bc",
       "topic": "product-security",
       "domain": "ps.appsec",
@@ -29063,6 +30356,113 @@
         "credibility": 44.8,
         "composite": 6.72,
         "scored_at": "2026-11-30T18:13:23+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.identity",
+      "title": "Specops says AI voice cloning weakens service desk caller verification",
+      "source_url": "https://www.bleepingcomputer.com/news/security/why-the-service-desk-must-rethink-identity-verification/",
+      "kind": "story",
+      "kind_reason": "Sponsored vendor post arguing for mandatory verification",
+      "takeaway": "Service desks should enforce caller verification with technical controls instead of trusting an agent to recognize a voice.",
+      "summary": "This is a sponsored post by Specops Software, which sells a service desk verification product. It argues that AI voice and video cloning make recognition and personal-detail checks unreliable, and recommends mandatory verification before password, account unlock, and MFA resets, plus monitoring of account recovery activity.",
+      "lessons": [
+        {
+          "point": "The post cites a Gartner survey as evidence that deepfake-based social engineering is already common.",
+          "excerpt": "found that 41% of CISOs had encountered at least one social engineering incident involving a deepfake during an employee audio call in the previous 12 months",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/why-the-service-desk-must-rethink-identity-verification/",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/why-the-service-desk-must-rethink-identity-verif-085530658e.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 44.8,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "id": "specops-says-ai-voice-cloning-weakens-service-de-0f6012da02",
+      "retrieved_at": "2026-12-02T17:58:08+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: banned 1 > 0 (unlock)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.8,
+        "composite": 6.72,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "title": "UK pensions department says AI tools enabled cyberattack on its systems",
+      "source_url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+      "kind": "story",
+      "kind_reason": "Government incident with claimed AI-enabled attacker; not a vendor bug",
+      "takeaway": "Governments now publicly attribute intrusions to AI-enabled attackers, but this case gives no technical detail on how AI was used.",
+      "summary": "The UK Department for Work and Pensions detected an attack on November 26 and took public-facing services offline. The government believes AI tools enabled it, but the access vector and attacker are unknown, and the department says it found no evidence that personal information was compromised.",
+      "lessons": [
+        {
+          "point": "The AI claim is a government belief, stated without technical evidence in the article.",
+          "excerpt": "we believe that this was a deliberate and malicious attack enabled by AI tools",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/uk-probes-suspected-ai-powered-cyberattack-on-pe-b7d28e5ac2.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 44.8,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "id": "uk-pensions-department-says-ai-tools-enabled-cyb-2bed87ea5e",
+      "retrieved_at": "2026-12-02T17:58:08+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident",
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.8,
+        "composite": 6.72,
+        "scored_at": "2026-12-02T17:58:08+00:00"
       }
     },
     {

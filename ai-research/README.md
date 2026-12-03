@@ -2,12 +2,14 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_6 vetted findings · updated 2026-11-30 · ranked by composite · findings from the latest 31 days · [128 held for review](../REVIEW.md)._
+_6 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [130 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[IBM's CUGA agent gains on VAKRA by changing its harness, not its model](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)**
+- **[Astral's ty Python type checker reaches 1.0 and is recommended for production](https://simonwillison.net/2026/Dec/1/ty/)**
 - **[Canva says evals are built alongside its Craft image model](https://latent.space/p/canva/)**
 - **[Hugging Face starts a series on training small multi-agent swarms](https://huggingface.co/blog/training-swarms)**
 - **[NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder](https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin)**

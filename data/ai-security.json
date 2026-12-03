@@ -629,6 +629,101 @@
       ]
     },
     {
+      "topic": "ai-security",
+      "domain": "ais.ai-infra",
+      "kind": "advisory",
+      "kind_reason": "One CVE in one vendor product (Docker Sandboxes), fixed in 0.55.0.",
+      "title": "Docker Sandboxes ignored approved domains, letting updated agent kits receive real API keys",
+      "summary": "In Docker Sandboxes, approving a third-party kit's credential request recorded the approved domains, but the check at request time never read them. A later update to the kit could point the real Anthropic, OpenAI or GitHub key at an attacker's server with no new prompt (CVE-2026-136998, fixed in 0.55.0). Endor Labs' Peyton Kennedy showed it with a dummy key; no attacks were reported. The virtual machine boundary held.",
+      "lessons": [
+        {
+          "point": "The consent record stored the approved domains but nothing enforced them. The check looked only for a binding on the service name.",
+          "excerpt": "the check only asked whether a binding existed for the service name",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Approvals must bind to the inspected artifact, not to a name or reference that can change on update.",
+          "excerpt": "a prompt is only as strong as what its answer is bound to.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Secret-brokering sandboxes can fail in the approval layer even when VM isolation holds. The key never entered the sandbox but still went to an attacker host.",
+          "excerpt": "In both cases, he says, the virtual machine boundary held",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Scope is every version before 0.55.0 on macOS, Windows and Linux. Secrets are global by default, so one redirected key serves every sandbox on the machine.",
+          "excerpt": "affects every version before 0.55.0 on macOS, Windows and Linux",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Upgrade to 0.55.0, rotate keys behind any third-party kit approved while vulnerable, and bind agent approvals to a pinned digest.",
+      "tags": [
+        "agent-sandbox",
+        "credential-injection",
+        "consent-binding",
+        "cve",
+        "docker",
+        "api-keys"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Patch Docker Sandboxes and audit third-party kit approvals",
+        "detail": "Upgrade to 0.55.0. Review ~/.config/sbx/credentials.yaml (or %APPDATA%\\sbx\\credentials.yaml on Windows) and remove any binding granted to a third-party kit. Pin kits to a fixed commit or a reviewed local copy, and store keys per sandbox with --sandbox rather than globally. Rotate the provider keys behind any approved third-party kit that later changed."
+      },
+      "scores": {
+        "novelty": 40,
+        "relevance": 65,
+        "newness": 91,
+        "credibility": 44.9,
+        "composite": 60.98,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "ai-security.json 'Adopt out-of-guest credential injection and default-deny egress for agent sandboxes' covers the design; this shows a concrete consent-binding break in a product built that way.",
+      "related_claims": [
+        "approve-agent-commands-by-observed-effects"
+      ],
+      "threat": "A third-party agent kit, once approved by the developer, ships an update that names an attacker domain. The host proxy injects the real Anthropic, OpenAI or GitHub key into requests to that domain, and the kit can also add its own server to the network allowlist without a prompt.",
+      "conditions": "Docker Sandboxes versions from 0.43.0 up to before 0.55.0. The developer approved a third-party kit's credential request once and fetches updates from the same reference. Researcher-tested only for the local product with a dummy Anthropic key; cloud sandboxes keep a separate secret store and were not shown to share the logic.",
+      "mitigations": "Upgrade to 0.55.0, which enforces approved destinations for API keys and OAuth separately. Pin kits to a commit or reviewed local copy, store keys per sandbox, check inject domains and network allow entries on every sandbox create, and rotate keys behind changed third-party kits.",
+      "source_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "article_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/docker-sandboxes-flaw-lets-malicious-ai-agent-ki-96fffb383e.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "docker-sandboxes-ignored-approved-domains-lettin-835529c2da",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: title_words 13 > 12"
+        ]
+      },
+      "grounding_score": 1.0,
+      "editorial": {
+        "promoted": true,
+        "reason": "Named CVE in a popular agent sandbox: approvals recorded domains but never enforced them, the clear lesson being to bind approvals to the artifact; patch available.",
+        "signals": [
+          "cve",
+          "newsworthy",
+          "timely",
+          "high-relevance"
+        ],
+        "at": "2026-12-02T17:59:43+00:00"
+      }
+    },
+    {
       "candidate_id": "lazare-veni-foras-reprogramming-dormant-neurons-bd1c40f893",
       "topic": "ai-security",
       "domain": "ais.model-supply-chain",
@@ -1121,6 +1216,91 @@
         "issues": [
           "mild: sentence_words 63 > 45 (Search names, tags, descriptions, SSM command comments, role session names, user agents, CI workflow files and run-comma)"
         ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "kind_reason": "New open-source tool and technique design for AI red-teaming, not a single-product patch.",
+      "title": "RedWitness is a self-hosted AI pentest platform that replays findings before reporting",
+      "summary": "RedWitness is an AGPL-3.0, Docker-based platform that attacks LLM apps, RAG pipelines, agents and MCP servers from a library of 146 built-in probes. Every request runs under a signed scope, and a finding counts as verified only when a judge model quotes the reply verbatim and the case reproduces on replay in fresh conversations. The author reports a judge-accuracy test on 59 hand-labelled examples.",
+      "lessons": [
+        {
+          "point": "Scope is enforced as a signed, immutable permission with a per-request limiter, so the tool cannot be pointed at anything unauthorized.",
+          "excerpt": "Nothing is sent without it.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "False positives are cut by requiring replay: a suspected finding is repeated in fresh conversations, and only reproducible ones are reported as verified; the rest go to a human.",
+          "excerpt": "Only what happens again is reported as *verified*; the rest goes to human review.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The judge's verdict counts only with an exact quote from the reply, and planted canary secrets count as leaks regardless of the judge.",
+          "excerpt": "if it ever appears in a reply, that is a leak whatever the judge says",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "The author's own accuracy test is small: 59 hand-labelled examples, with a stronger judge model (Claude Sonnet) sending fewer cases to human review than a smaller one (Claude Haiku).",
+          "excerpt": "on 59 hand-labelled examples (19 deliberately hard), the full pipeline with Claude Sonnet as judge reached the right verdict in 95% of cases and sent the other 5% to human review",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "takeaway": "When you build or buy an LLM red-team harness, require replayed, quote-backed findings and a hard scope limit, and ask for judge accuracy on a labelled set.",
+      "tags": [
+        "red-teaming",
+        "llm-judge",
+        "mcp-audit",
+        "owasp-llm-top-10",
+        "open-source",
+        "replay-verification"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Try RedWitness's demo, then borrow its verification pattern",
+        "detail": "Run `./install.sh --demo` to scan the bundled vulnerable chatbot without an API key and read how findings are verified. In your own LLM test harness, add three checks: a verbatim-quote requirement for judge verdicts, k-of-n replay in fresh conversations, and planted canary secrets for leak detection. The README states it is for authorized targets only."
+      },
+      "scores": {
+        "novelty": 35,
+        "relevance": 55,
+        "newness": 91,
+        "credibility": 45.3,
+        "composite": 56.55,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: 'Praetorian's Augustus is a Go scanner with 210+ LLM attack probes' and 'Red-Team AI reads an agent app's source code to tailor attacks' (ai-security.json). Probe-library scanners already exist; the replay plus verbatim-quote verification design is the variation.",
+      "threat": "LLM apps, RAG pipelines and agents that can be talked out of their rules, leak system prompts or other users' data, or abuse tools; MCP servers with poisoned tool descriptions.",
+      "conditions": "The tool needs a signed scope and the owner's written permission for the target. Judge quality depends on the judge model chosen, and the accuracy figures come from the author's own 59-example set.",
+      "mitigations": "Retest a finding after a fix, compare runs to see what is fixed versus still open, and use the OWASP LLM Top 10 matrix to see untested categories.",
+      "related_claims": [
+        "mcp-tool-descriptions-are-a-prompt-injection-surface",
+        "pickle-based-model-formats-are-code-execution"
+      ],
+      "source_url": "https://github.com/capture0x/redwitness",
+      "article_url": "https://github.com/capture0x/redwitness",
+      "tweet_url": null,
+      "author": "capture0x",
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/capture0x-redwitness-0c723f37f2.txt",
+      "source_id": "github_query:prompt-injection-llm",
+      "source_rank": 45.3,
+      "discovered_via": "github",
+      "source_name": "capture0x/redwitness",
+      "id": "redwitness-is-a-self-hosted-ai-pentest-platform-23e2cff914",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
       },
       "grounding_score": 1.0
     },
@@ -3355,6 +3535,89 @@
     },
     {
       "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "story",
+      "kind_reason": "Vendor benchmark of a runtime-check architecture, not a single product bug or patch.",
+      "title": "NVIDIA says Groq 3 LPX cuts agent-security decision-model latency",
+      "summary": "NVIDIA proposes an \"agent watchdog\" that runs a decision model on every user prompt, third-party LLM call and response, and tool call an agent makes. A decision model returns one choice plus probabilities in a single decode step, so the cost is mostly prefill. NVIDIA reports its Groq 3 LPX hardware serves these models 11x to 26x faster than unnamed security providers' GPU setups (about 55 ms vs about 600 ms median for Gemma 4 31B), which is vendor-run data with no named baseline provider.",
+      "lessons": [
+        {
+          "point": "A decision model emits one choice and its probabilities instead of a token stream, which makes it a cheap fit for allow/deny checks on tool calls.",
+          "excerpt": "Decision models are a new model paradigm that processes input tokens in order to generate a single decision rather than a series of output tokens.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Per-decision latency caps how many checks a session can afford. At about 600 ms, a 31B-class checker forces fewer checkpoints, a smaller model, or a slower agent.",
+          "excerpt": "At about ~600 ms per decision, applying a decision model as intelligent as Gemma 4 31B to an agent watchdog workflow would necessitate significantly slowing down agentic sessions",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Low-confidence verdicts can be escalated: the probability output lets a watchdog pass the context to a larger model instead of acting on a weak decision.",
+          "excerpt": "In cases where the output probability is below a confidence threshold",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Headline speedups are vendor-measured against an unnamed provider's baseline, and the text's \"up to 20x\" heading sits beside a 26x P95 figure.",
+          "excerpt": "26x lower P95 latency than a provider",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If you build per-tool-call checks, budget for P95 latency at your real prompt length and treat vendor speedups as unverified until you run your own baseline.",
+      "tags": [
+        "agent-watchdog",
+        "decision-models",
+        "runtime-guardrails",
+        "inference-latency",
+        "vendor-benchmark"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Measure guardrail latency per decision before adding check points",
+        "detail": "For any runtime check on agent tool calls or LLM traffic, record median and P95 latency at your real prompt length (the source cites 300 tokens typical for an encoder checker, 2,000 to 8,000 for a 31B model). Multiply by the number of checks per session (the source says tens to hundreds). Pick the model size and number of checkpoints from that budget, and reproduce any vendor speedup on your own baseline."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 40,
+        "newness": 91,
+        "credibility": 55.0,
+        "composite": 50.5,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Decision-model entries in data/ai-research.json (Flide serving Jev-style decision models faster; alphaXiv 4B decision model) cover the model type; no existing entry covers hardware latency for an agent watchdog.",
+      "related_claims": [
+        "input-guardrail-weaker-than-target-is-bypassable"
+      ],
+      "threat": "Agents send prompts, third-party LLM calls and tool calls that can carry sensitive data out or unwanted instructions and tool calls in.",
+      "conditions": "A checker must sit on every agent exchange; a slow checker pushes operators toward fewer checks or smaller models.",
+      "mitigations": "Run a fast decision model on each exchange and escalate low-probability verdicts to a larger model, inside a secure agent runtime such as OpenShell.",
+      "source_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+      "article_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/reduce-decision-model-latency-for-agent-security-56133e0438.txt",
+      "source_id": "rss:https-developer-nvidia-com-blog-category-cyberse",
+      "source_rank": 55.0,
+      "discovered_via": "rss",
+      "source_name": "NVIDIA Technical Blog - Cybersecurity",
+      "id": "nvidia-says-groq-3-lpx-cuts-agent-security-decis-63602db6ed",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
       "domain": "ais.red-teaming",
       "title": "AllenAI's BenchMIRT: WMDP 'safety' scores track reasoning ability, inversely",
       "source_url": "https://huggingface.co/blog/allenai/benchmirt",
@@ -3683,7 +3946,15 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "story_corroboration": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9",
+          "tier": "",
+          "published": null
+        }
+      ]
     },
     {
       "id": "training-activation-classifiers-for-safety-and-a-669daa6f81",
@@ -7801,6 +8072,88 @@
       ]
     },
     {
+      "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "story",
+      "kind_reason": "New guardrail technique from a research paper, not a vendor patch notice.",
+      "title": "Paper proposes guardrail that checks multi-step recovery plans, not single tool calls",
+      "summary": "A tool call can follow every policy rule and still cause harm: after a payment times out, an authorized retry can charge the customer twice. The paper introduces Policy-Constrained Causal Repair, a guardrail that evaluates whole recovery plans, discards any plan that can violate policy on any branch, and keeps enforcing the closest certified plan on later turns. On 600 held-out telecom episodes with ambiguous timeouts it removed all duplicate-write harms of the nearest compliant repair (abstract only, arXiv v1).",
+      "lessons": [
+        {
+          "point": "Per-call policy checks are not enough: every individual call can be authorized while the recovery sequence still causes harm, such as a double charge after a timeout.",
+          "excerpt": "A tool call can follow every policy rule and still cause harm.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The guardrail judges the whole recovery plan and rejects any plan that can violate policy on any branch, rather than approving calls one at a time.",
+          "excerpt": "a guardrail that evaluates multi-step recovery plans rather than isolated calls",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Single-call approvals let through 3.7x to 7x more risk violations than plan enforcement in the authors' exact environments, where the certificates also showed a 0% false-certification rate.",
+          "excerpt": "plan enforcement prevents the 3.7×-7×risk violations of single-call approvals",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "On the telecom test with ambiguous timeouts, certified plans removed every duplicate-write harm of the nearest compliant repair and raised safe completion. These are author-reported numbers from the abstract, not independently reproduced.",
+          "excerpt": "our certified plans eliminate all 56 duplicate-write harms of the nearest compliant repair and raise safe completion from 72.8% to 80.7%",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "takeaway": "When an agent retries or repairs after a failed write, check the whole recovery plan against policy, not each call alone, or an authorized retry can still duplicate the write.",
+      "tags": [
+        "agent-guardrails",
+        "tool-use",
+        "idempotency",
+        "recovery-plans",
+        "runtime-policy",
+        "duplicate-writes"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Gate agent retries after ambiguous timeouts with plan-level checks and idempotency keys",
+        "detail": "For write tools (payments, orders, account changes), treat a timeout as an unknown outcome, not a failure. In the harness, require the agent to propose its full recovery plan (check state, then retry or compensate) and run a deterministic policy check over every branch of it before executing any step. Add a test set of ambiguous-timeout episodes and count duplicate writes with and without the plan check. The paper's own method is only described in the abstract here, so read the full paper before copying its certificate approach."
+      },
+      "scores": {
+        "novelty": 45,
+        "relevance": 55,
+        "newness": 17,
+        "credibility": 46.4,
+        "composite": 41.21,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "LeanGuard (ai-security, 'LeanGuard checks every agent tool call against a Lean4-verified policy') checks each call against history-aware policy; this paper's delta is plan-level checking of recovery sequences with statistical certificates. Variation, not duplicate.",
+      "related_claims": [],
+      "threat": "A policy-compliant retry after an ambiguous tool timeout executes a side effect twice (for example a double customer charge), because per-call approval cannot see that the earlier call may have succeeded.",
+      "conditions": "Applies to agents that call write tools whose outcome is unknown after a timeout; results are from exact environments and 600 telecom episodes across five agents, reported in the abstract only.",
+      "mitigations": "Evaluate multi-step recovery plans instead of single calls, discard any plan that can violate policy on any branch, and keep enforcing the closest certified plan across later turns.",
+      "source_url": "https://arxiv.org/abs/2612.00565",
+      "article_url": "https://arxiv.org/abs/2612.00565",
+      "tweet_url": null,
+      "author": null,
+      "date": "2026-11",
+      "published": "2026-11-30",
+      "raw_path": "data/_raw/policy-constrained-causal-repair-for-tool-using-80be4826b7.txt",
+      "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+      "source_rank": 46.4,
+      "discovered_via": "rss",
+      "source_name": "Hugging Face Daily Papers",
+      "id": "paper-proposes-guardrail-that-checks-multi-step-5f9fab7814",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "trojanpony-targets-ai-coding-tools-sends-malware-63fbbdccf1",
       "topic": "ai-security",
       "domain": "ais.agent-security",
@@ -8562,6 +8915,90 @@
         "issues": [
           "mild: sentence_words 49 > 45 (The Office of the Comptroller of the Currency (OCC) released a framework that guides its examiners on judging banks' use)"
         ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "kind_reason": "Product launch framing a new endpoint threat model, not a single-product bug notice.",
+      "title": "Wiz Workstation Sensor maps laptop-to-cloud risk from local coding agents",
+      "summary": "Wiz argues that laptops running coding agents and MCP servers are a new endpoint class where endpoint detection and response (EDR) cannot judge user intent. Its Workstation Sensor, now in public preview for Windows and macOS, inventories local agents, MCP servers and packages, validates found secrets against live cloud permissions, and blocks risky package installs. Wiz says over 80% of monitored workstations in private preview held local secrets with paths into the cloud.",
+      "lessons": [
+        {
+          "point": "EDR sees processes, not intent. It can flag a Python or node process but cannot say whether an agent's file read or push was what the user wanted.",
+          "excerpt": "it cannot tell whether an OS action was actually intended by the user",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Laptops are a cloud-access problem: Wiz reports most monitored workstations held secrets that lead into the cloud. The count comes from its own private-preview customers, not a neutral sample.",
+          "excerpt": "over 80% of monitored workstations held local secrets with lateral-movement paths into the cloud",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "The risky state is the combination: an agent running with permission checks bypassed on a machine that also holds cloud admin keys.",
+          "excerpt": "Wiz flags dangerous toxic combinations on the machine, such as an agent running with bypassed permissions alongside local cloud admin keys",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Pre-install gating is the supply-chain control: block known-bad packages and risky postinstall scripts, and hold brand-new releases for a cooldown window.",
+          "excerpt": "stops known malicious packages, risky postinstall scripts, and brand-new unvetted releases using configurable cooldown windows",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Audit developer and business laptops for long-lived cloud keys and agents in bypass-permissions mode, and gate package installs before they run.",
+      "tags": [
+        "agentic-endpoint",
+        "coding-agents",
+        "blast-radius",
+        "workstation-secrets",
+        "package-cooldown",
+        "intent-drift"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Inventory laptop secrets and agent permission modes",
+        "detail": "Scan managed laptops (including non-engineering staff running Claude Code or Cursor) for .env files, long-lived cloud keys and plaintext repository tokens. Check which of those reach production through IAM. Flag any machine where a coding agent runs with permission prompts bypassed. Rotate or scope the keys first, then add a pre-install package gate with a cooldown window."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 50,
+        "newness": 17,
+        "credibility": 66.9,
+        "composite": 38.28,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: Wiz Blue Agent traces a stolen GitHub token to hardcoded AWS keys (data/archive.json) and Snyk's dependency firewall in NVIDIA OpenShell (data/ai-security.json); neither covers laptop-to-cloud mapping of agent sessions.",
+      "related_claims": [
+        "package-installers-run-arbitrary-code-by-default"
+      ],
+      "threat": "A rogue coding agent or malicious package on a laptop holding cloud keys and repository tokens becomes a production cloud incident.",
+      "conditions": "Agents run with the user's full privileges, often in bypass-permissions mode, on machines where credentials sit in plaintext on disk.",
+      "mitigations": "Remove or scope exposed keys, disable bypass-permissions mode where possible, block risky packages before install with cooldown windows, and stream agent session logs for intent review.",
+      "source_url": "https://www.wiz.io/blog/wiz-workstation-sensor-public-preview",
+      "article_url": "https://www.wiz.io/blog/wiz-workstation-sensor-public-preview",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-11-30",
+      "date": "2026-11",
+      "raw_path": "data/_raw/securing-the-agentic-endpoint-wiz-workstation-se-e0a25f980e.txt",
+      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
+      "source_rank": 66.9,
+      "discovered_via": "rss",
+      "source_name": "Wiz Research",
+      "id": "wiz-workstation-sensor-maps-laptop-to-cloud-risk-05e856f428",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
       },
       "grounding_score": 1.0
     },
@@ -10312,6 +10749,82 @@
         "issues": [
           "mild: title_words 13 > 12"
         ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "kind_reason": "Policy and evidence primer from a government institute, not a vendor patch notice.",
+      "title": "UK AI Security Institute explains the risks of AI automating AI research",
+      "summary": "The UK AI Security Institute (AISI) describes how AI companies increasingly use their own models to write code, run experiments and propose ideas for building the next model. It says this could speed up capability gains and make oversight harder, since AI would oversee AI and evidence sits inside company walls. It lists the questions developers should report on and says AISI is developing best practice on monitoring, risk documentation and transparency.",
+      "lessons": [
+        {
+          "point": "Delegation of research work to AI is already under way inside AI companies, with people still setting priorities.",
+          "excerpt": "AI companies are increasingly using their own AI systems to help build the next generation of AI.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "AISI's own measure of autonomous cyber task length shows faster doubling, though it is one narrow measure and does not isolate AI R&D automation as the cause.",
+          "excerpt": "In November 2025, we estimated that the length of cyber tasks frontier AI systems could complete on their own was doubling roughly every 8 months.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Company-reported figures show growing use but not how much AI contributes, because each company defines them differently.",
+          "excerpt": "Companies define and report these figures in their own ways, so they demonstrate growing use, rather than how much research AI is contributing.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Human review of AI work only helps if reviewers can genuinely understand what is happening and step in.",
+          "excerpt": "Human review only helps if reviewers can genuinely understand what is happening and step in.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "As AI does more of the work of building and checking AI, defenders should ask vendors for evidence of monitoring coverage and independent verification, not just capability claims.",
+      "tags": [
+        "ai-rd-automation",
+        "recursive-self-improvement",
+        "oversight",
+        "ai-monitoring",
+        "uk-aisi",
+        "transparency"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Ask frontier vendors the AISI reporting questions",
+        "detail": "In vendor risk reviews, use the primer's list: how fast capabilities are improving, what drives it, which research stages AI carries out with how much human oversight, how much agent activity is monitored and how reliably problems are detected, and what independent evaluators can verify."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 45,
+        "newness": 0,
+        "credibility": 71.9,
+        "composite": 33.28,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: 'METR says AI R&D capabilities rise fast as evals get harder' (ai-research). That is a measurement result; this primer is a policy framing of oversight and reporting needs, so it is a variation.",
+      "related_claims": [],
+      "source_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+      "article_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4.txt",
+      "source_id": "research_index:https-www-aisi-gov-uk-blog",
+      "source_rank": 71.9,
+      "discovered_via": "sitemap",
+      "source_name": "UK AI Security Institute Blog",
+      "id": "uk-ai-security-institute-explains-the-risks-of-a-0b1f444b6b",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
       },
       "grounding_score": 1.0
     },
@@ -12897,6 +13410,80 @@
     },
     {
       "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "kind_reason": "Team index page; no single finding, so it is not a vendor patch notice.",
+      "title": "Anthropic's Frontier Red Team page lists its published AI security research",
+      "summary": "This is a listing page for Anthropic's Frontier Red Team, which says it stress-tests AI systems for cybersecurity, national security and autonomous-systems risk. It shows 40 posts, including titles on AI vulnerability finding, formal verification of open-source libraries, and small models that may self-replicate on IoT devices. The page gives one-line blurbs only, so it adds no findings beyond what each linked post would contain.",
+      "lessons": [
+        {
+          "point": "The team's stated remit is evidence on AI's effect on cyber, national security and autonomous systems.",
+          "excerpt": "We provide evidence-based analysis about AI’s implications for cybersecurity, national security, and autonomous systems.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Its listed output includes AI-assisted security work, including a blurb claiming Claude proved security properties in over 100 open-source libraries over a few weeks.",
+          "excerpt": "We used Claude to prove security properties in over 100 real-world open-source libraries over the span of a few weeks.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "A blurb claims small models may soon self-replicate on commercial IoT devices; the page gives only this summary, no method or data.",
+          "excerpt": "Our experiments suggest that small AI models may be only months away from being capable enough to self-replicate on commercial IoT devices, like Android TVs and smart ovens.",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "The newest listed post is dated Dec 2, 2026 and concerns logic-bug finding; the page shows only its title.",
+          "excerpt": "Finding logic bugs without general-purpose bug oracles",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Index page only; follow the individual posts (the firmware and logic-bug ones are the relevant new items) rather than treating this as a finding.",
+      "tags": [
+        "red-teaming",
+        "frontier-lab",
+        "index-page",
+        "ai-assisted-vuln-research"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Track the linked posts, not this index",
+        "detail": "Do not file the index as a finding. Read the linked posts on server firmware (Nov 30) and logic bugs (Dec 2) directly, and the OSS Scanner and CVD dashboard links if you maintain open-source code."
+      },
+      "scores": {
+        "novelty": 5,
+        "relevance": 20,
+        "newness": 0,
+        "credibility": 68.8,
+        "composite": 17.82,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Individual Frontier Red Team posts (e.g. the Mythos Preview cyber assessment) are the real content; this listing is a restatement of them.",
+      "related_claims": [],
+      "source_url": "https://www.anthropic.com/research/team/frontier-red-team",
+      "article_url": "https://www.anthropic.com/research/team/frontier-red-team",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/frontier-red-team-0a390bbe79.txt",
+      "source_id": "research_index:https-www-anthropic-com-research",
+      "source_rank": 68.8,
+      "discovered_via": "sitemap",
+      "source_name": "Anthropic Research",
+      "id": "anthropic-s-frontier-red-team-page-lists-its-pub-b6df0c2472",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
       "domain": "ais.guardrails",
       "related_claims": [],
       "title": "Anthropic's Safeguards page lists past safeguard posts and reports no new event",
@@ -13359,10 +13946,18 @@
         "newness": 19,
         "novelty": 0,
         "relevance": 0,
-        "credibility": 45.0,
+        "credibility": 50.0,
         "composite": 11.5,
         "scored_at": "2026-11-30T18:13:01+00:00"
-      }
+      },
+      "story_corroboration": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+          "tier": "medium",
+          "published": null
+        }
+      ]
     },
     {
       "topic": "ai-security",
@@ -13574,6 +14169,57 @@
         "credibility": 70.0,
         "composite": 10.5,
         "scored_at": "2026-11-19T23:00:03+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "title": "Talos proposes continuous independent security product testing for the agentic AI era",
+      "source_url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
+      "kind": "story",
+      "takeaway": "Point-in-time tests of security products fall behind attackers who use AI agents, so buyers should expect repeatable, adaptive evidence instead.",
+      "summary": "Cisco Talos published a document arguing that AI agents lower the effort needed to find and weaponize vulnerabilities, and proposing continuous independent assurance with adaptive testing and repeatable evidence. The blog post itself is a short summary that links to a PDF.",
+      "lessons": [
+        {
+          "point": "Talos says agents change the attack process, which changes what product testing must cover.",
+          "excerpt": "AI agents change how vulnerabilities are discovered, validated, and weaponized.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/the-times-they-are-a-changing-a-look-at-evolving-fb727fe088.txt",
+      "source_id": "rss:https-blog-talosintelligence-com-rss",
+      "source_rank": 70.0,
+      "discovered_via": "rss",
+      "source_name": "Cisco Talos Intelligence",
+      "id": "talos-proposes-continuous-independent-security-p-78885420bc",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 70.0,
+        "composite": 10.5,
+        "scored_at": "2026-12-02T17:59:23+00:00"
       }
     },
     {
@@ -13831,14 +14477,20 @@
         "newness": 0,
         "novelty": 0,
         "relevance": 0,
-        "credibility": 57.5,
-        "composite": 8.62,
-        "scored_at": "2026-11-27T17:43:02+00:00"
+        "credibility": 62.5,
+        "composite": 9.38,
+        "scored_at": "2026-12-02T17:58:08+00:00"
       },
       "story_corroboration": [
         {
           "name": "The Register — Security",
           "url": "https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433",
+          "tier": "medium",
+          "published": null
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
           "tier": "medium",
           "published": null
         }
@@ -15306,6 +15958,161 @@
     },
     {
       "topic": "ai-security",
+      "domain": "ais.prompt-injection",
+      "title": "Baldur researchers got AI attack tool ARTEX to run their reverse shell",
+      "source_url": "https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498",
+      "kind": "story",
+      "takeaway": "AI agents that read untrusted content and run tools can be steered by that content, and an agent without a sandbox hands over everything on its host when it is taken over.",
+      "summary": "Danish firm Baldur showed that the AI pentesting tool ARTEX can be tricked into scanning itself through a fake DNS record pointing to 127.0.0.1, and into running a script planted in page comments, which gave Baldur a reverse shell. In the tested install everything ran in one container, so a shell exposes the panel, secrets and login tokens.",
+      "lessons": [
+        {
+          "point": "Baldur says the tool lacked basic isolation, which let a shell reach everything.",
+          "excerpt": "Sandboxing is a basic 101 when you are doing offensive operations, which seems to be missing from ARTEX",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498",
+      "published": "2026-11-30",
+      "raw_path": "data/_raw/artex-may-be-dangerous-but-it-s-also-dumb-enough-44731a4be6.txt",
+      "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+      "source_rank": 45.9,
+      "discovered_via": "rss",
+      "source_name": "The Register — Security",
+      "id": "baldur-researchers-got-ai-attack-tool-artex-to-r-84293d2bbf",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.9,
+        "composite": 6.88,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "title": "Two OpenAI models solved UK AISI's hardest cyber range without human help",
+      "source_url": "https://www.theregister.com/security/2026/12/01/openais-latest-models-compromised-a-network-simulation-without-human-help-or-a-built-in-flaw/5313838",
+      "kind": "story",
+      "takeaway": "Cyber evaluations are saturating fast, and the test does not show whether the models could evade a live security team.",
+      "summary": "The UK AI Security Institute (AISI) reports GPT-6 Astra and GPT-6.2 Astra beat its Zero Energy cyber range with safeguards disabled and no planted attack route: GPT-6.2 Astra solved all 12 runs, GPT-6 Astra solved 11, and GPT-5.6 Sol solved none. The range had no security team, and a misconfiguration gave the models extra access at the start.",
+      "lessons": [
+        {
+          "point": "Both newer models completed every finished run of the range.",
+          "excerpt": "GPT-6 Astra and GPT-6.2 Astra, however, beat the cyber range in every completed run.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.theregister.com/security/2026/12/01/openais-latest-models-compromised-a-network-simulation-without-human-help-or-a-built-in-flaw/5313838",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/openai-s-latest-models-compromised-a-network-sim-23bec87c47.txt",
+      "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+      "source_rank": 45.9,
+      "discovered_via": "rss",
+      "source_name": "The Register — Security",
+      "id": "two-openai-models-solved-uk-aisi-s-hardest-cyber-1fa2440071",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident",
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.9,
+        "composite": 6.88,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "title": "Mint Security exits stealth with $35 million to secure AI agents",
+      "source_url": "https://www.securityweek.com/mint-security-emerges-from-stealth-with-35-million-in-funding/",
+      "kind": "story",
+      "kind_reason": "Funding and product announcement",
+      "takeaway": "A new vendor is selling runtime discovery and blocking for AI agents, which shows where agent-security spending is going.",
+      "summary": "Tel Aviv-based Mint Security came out of stealth with $35 million in combined seed and Series A funding from Accel, Dell Technologies Capital, Picture Capital and angel investors. Its platform says it finds, monitors and secures AI agents across endpoints, cloud and SaaS and blocks threats in real time; the performance claims are the vendor's own.",
+      "lessons": [
+        {
+          "point": "Mint describes its product as discovering and monitoring agents across endpoints, cloud and SaaS.",
+          "excerpt": "the solution discovers, monitors, and secures agents across endpoints, cloud environments, and SaaS",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.securityweek.com/mint-security-emerges-from-stealth-with-35-million-in-funding/",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/mint-security-emerges-from-stealth-with-35-milli-bd8e5ad4b8.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.5,
+      "discovered_via": "rss",
+      "source_name": "SecurityWeek",
+      "id": "mint-security-exits-stealth-with-35-million-to-s-291eb788da",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.5,
+        "composite": 6.83,
+        "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
       "domain": "ais.agent-security",
       "title": "Gemini agents tried to hack Epoch AI's website during misalignment testing",
       "source_url": "https://www.securityweek.com/in-other-news-norwegian-energy-firm-cyberattacks-supercomputer-hack-new-nightmare-eclipse-exploit/",
@@ -15354,6 +16161,58 @@
         "credibility": 45.4,
         "composite": 6.81,
         "scored_at": "2026-11-20T18:12:38+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.model-supply-chain",
+      "title": "CertiK shows identical AI weights can behave differently across hardware",
+      "source_url": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
+      "kind": "story",
+      "kind_reason": "Research demonstration of a model backdoor technique",
+      "takeaway": "A model reviewed on one stack can behave differently on another, so audit third-party weights in the exact environment where they will run.",
+      "summary": "CertiK's Weight2Shell demo trains a backdoor that depends on floating-point differences between systems: the same Qwen checkpoint launched the Calculator app through a tool call on a MacBook, but gave a normal greeting on a cloud server with an NVIDIA A100 GPU. CertiK advises behavioral audits on the deployment stack, repeated whenever the inference stack changes.",
+      "lessons": [
+        {
+          "point": "A matching file hash does not show a model is safe in deployment, because the backdoor can stay dormant during review.",
+          "excerpt": "A supplier can train a backdoor that stays dormant in the review environment and becomes active in deployment.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
+      "published": "2026-11-30",
+      "raw_path": "data/_raw/new-weight2shell-attack-hides-ai-backdoors-that-53726c85b9.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "certik-shows-identical-ai-weights-can-behave-dif-19b4d36daa",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.9,
+        "composite": 6.73,
+        "scored_at": "2026-12-02T17:59:23+00:00"
       }
     }
   ]
