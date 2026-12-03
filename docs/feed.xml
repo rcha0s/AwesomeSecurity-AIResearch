@@ -31,6 +31,13 @@
     <summary type="text">Government and enterprise defenders should expect known flaws to be found and used faster by AI-enabled attackers, leaving less time to patch.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb#week</id>
+    <title>Unpatched Cacti zero-day gives guests remote code execution in four HTTP requests</title>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb#week" rel="alternate" type="text/html" />
+    <summary type="text">Disable Cacti's guest account and restrict the web UI now; also audit poller entries for odd commands.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week</id>
     <title>Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT</title>
     <updated>2026-11-27T00:00:00Z</updated>
@@ -78,13 +85,6 @@
     <updated>2026-11-26T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c#week" rel="alternate" type="text/html" />
     <summary type="text">Before adding agents to a harness, measure success per token against a single agent and a best-of-N baseline, because more tries and more tokens can masquerade as cooperation.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ghost-bits-unicode-trick-lets-payloads-slip-past-af39d4a69e#week</id>
-    <title>Ghost Bits Unicode trick lets payloads slip past WAFs to Java backends</title>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ghost-bits-unicode-trick-lets-payloads-slip-past-af39d4a69e#week" rel="alternate" type="text/html" />
-    <summary type="text">Any WAF or filter that inspects text differently from the Java backend can be bypassed; test and normalize using the backend's real decoding.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims</id>

@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_9 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [104 held for review](../REVIEW.md)._
+_9 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [105 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -17,6 +17,8 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[AI-assisted attacker planted PHP shells on three ISP servers in 13 minutes](https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html)**
 - **[Django patches critical GeoDjango flaw Django4shell that enables RCE](https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html)**
 - **[Google fixed 85 Android flaws, three allowing code execution without user action](https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html)**
+- **[Attackers exploit WP Rocket WordPress plugin RCE six days after patch](https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/)**
+- **[Cisco Talos proposes continuous independent testing of security products for AI attacks](https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/)**
 - **[Trail of Bits says Anthropic's lattice algorithms do not break post-quantum cryptography](https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/)**
 - **[Imperva says its protections blocked AI pentesting tool Artex in testing](https://www.imperva.com/blog/stopping-ai-driven-penetration-testing-tools-at-the-edge-how-imperva-detects-and-blocks-tools-like-artex/)**
 - **[Miessler asks whether sensitive companies should host their own GitHub and Slack](https://x.com/DanielMiessler/status/2127909797504901608)**
@@ -32,6 +34,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[React2Keys campaign used React2Shell to steal secrets from 400 organizations](https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/)**
 - **[Erlang/OTP TLS clients accept unauthenticated ECDHE handshakes under CVE-2026-124286](https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html)**
 - **[Wiz launches Cloud Guardrails to stop recurring cloud misconfigurations](https://www.wiz.io/blog/closing-the-cloud-security-loop-from-detection-to-prevention)**
+- **[VulnCheck adds exploits for three RCEs in Johnson Controls, Magento and LiteLLM](https://x.com/Junior_Baines/status/2127509641999364517)**
 - **[Drupal flaw exploited and 1Password breached in week's top security news](https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html)**
 - **[RubyGems.org fixes critical flaw letting any publisher run code](https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html)**
 - **[Hackers exploit critical WP Rocket flaw to run PHP on WordPress sites](https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/)**

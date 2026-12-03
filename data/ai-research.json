@@ -416,6 +416,96 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4",
+      "topic": "ai-research",
+      "domain": "air.alignment",
+      "kind": "story",
+      "kind_reason": "Policy and technical primer from a government institute, not a product notice.",
+      "title": "UK AI Security Institute primer says AI research automation could outpace oversight",
+      "source_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+      "summary": "The UK AI Security Institute describes AI R&D automation, where AI agents write code, fix research infrastructure and run experiments, and the feedback loop it could create. It lists bottlenecks that could slow progress (hard-to-verify tasks, diminishing insights, human labour, sequential experiments, compute) and risks (less time per model generation, more AI activity to monitor, weaker monitorability). It argues that evidence sits inside companies and calls for shared reporting on capability trends, AI's research contribution, oversight and monitoring coverage.",
+      "takeaway": "As agents do more of the building, oversight must itself be reliable and meaningful, and company-reported AI-contribution figures are not comparable.",
+      "lessons": [
+        {
+          "point": "Heavy delegation to AI makes it harder to validate that a model is safe before it is used to build its successor.",
+          "excerpt": "This would make it harder to validate that a system is safe and behaves as intended before it is relied on to build its successor.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Company-reported figures on AI's research share use differing definitions, so they show growing use, not actual contribution.",
+          "excerpt": "Companies define and report these figures in their own ways, so they demonstrate growing use, rather than how much research AI is contributing.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Human sign-off only counts as oversight if reviewers can understand and intervene.",
+          "excerpt": "Human review only helps if reviewers can genuinely understand what is happening and step in.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "AISI reports that properties that make models monitorable are weakening with capability, which undermines AI-on-AI oversight.",
+          "excerpt": "Our recent research suggests some of the properties that make AI systems monitorable are weakening as models become more capable.",
+          "confidence": 0.55,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "ai-rd-automation",
+        "recursive-self-improvement",
+        "oversight",
+        "monitorability",
+        "ai-safety-institute",
+        "policy",
+        "transparency"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Track agent activity coverage and monitor reliability when delegating work to agents",
+        "detail": "If agents produce more code and experiments than people can review, record what share of agent activity is monitored, how reliably the monitor catches problems, and how incidents are handled. The primer's reporting questions suggest these measures. Do not count human sign-off as oversight unless reviewers can follow what the agent did."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 35,
+        "newness": 96,
+        "credibility": 71.9,
+        "composite": 52.78,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      },
+      "prior_art": "METR AI R&D capability entry (ai-r-d-relevant-model-capabilities-are-improving) and OpenAI standards entry in ai-research.json; this is a framing primer with few new measurements.",
+      "related_claims": [
+        "monitor-agent-evals-not-just-deployment",
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "verified": false,
+      "verify_note": "Verifier: one lesson states a conditional, speculative scenario as fact, and another overstates an uncited one-line aside about monitorability.",
+      "verify_reason": "factual",
+      "article_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4.txt",
+      "discovered_via": "sitemap",
+      "source_id": "research_index:https-www-aisi-gov-uk-blog",
+      "source_rank": 71.9,
+      "source_topics": [
+        "ai-security",
+        "ai-research"
+      ],
+      "source_name": "UK AI Security Institute Blog",
+      "id": "uk-ai-security-institute-primer-says-ai-research-4d77fbe745",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted takeaway, lessons[1].point, lessons[3].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "topic": "ai-research",
       "domain": "air.agents",
       "title": "Letting the agent choose when to compact matches fixed-interval summarization cheaply",
@@ -2826,6 +2916,79 @@
       ]
     },
     {
+      "candidate_id": "realwezzard-antigravity-agent-harness-agy-0845a84a8e",
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "kind_reason": "Terms-of-service change relayed in a short post, not a product bug notice.",
+      "title": "Antigravity terms now allow calling its agy harness from other harnesses",
+      "source_url": "https://x.com/realWeZZard/status/2127608699980239127",
+      "summary": "A short X post relays that Antigravity's updated Terms of Service now permit developers to call the AGY harness from other agent harnesses, after feedback that the earlier terms were confusing. The poster adds a joke that they had already been using agy in headless mode to score music written by another model. The post gives no technical detail on how the nesting works.",
+      "takeaway": "If you build a harness, check the vendor terms before wrapping another vendor's CLI as a sub-agent or scorer.",
+      "lessons": [
+        {
+          "point": "Antigravity's terms now explicitly allow running the agy command inside other agent harnesses.",
+          "excerpt": "现在 Antigravity 的用户协议允许大家在其他 Agent Harness 里面呼叫 agy 命令了。",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The quoted vendor message frames the change as a clarification of acceptable use following user confusion.",
+          "excerpt": "allowing developers to call the AGY harness from other harnesses",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "antigravity",
+        "agent-harness",
+        "terms-of-service",
+        "headless-mode",
+        "interop"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Check vendor terms before nesting a CLI agent inside your harness",
+        "detail": "Before wrapping a vendor's command-line interface (CLI) agent, such as agy in headless mode, as a sub-agent or scorer inside your own harness, read the current terms of service for acceptable-use limits. Vendors have been revising their terms. The post says Antigravity's terms now allow this."
+      },
+      "scores": {
+        "novelty": 8,
+        "relevance": 20,
+        "newness": 96,
+        "credibility": 60.0,
+        "composite": 41.4,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      },
+      "prior_art": "No close entry. ai-research.json mentions Antigravity CLI only as an eval harness in a Carbon model item; no entry on harness-in-harness terms.",
+      "related_claims": [],
+      "verified": true,
+      "tweet_url": "https://x.com/realWeZZard/status/2127608699980239127",
+      "author": "@realWeZZard",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/realwezzard-antigravity-agent-harness-agy-0845a84a8e.txt",
+      "discovered_via": "x-list",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_topics": [
+        "ai-security",
+        "product-security",
+        "ai-research"
+      ],
+      "source_name": "X list",
+      "id": "antigravity-terms-now-allow-calling-its-agy-harn-1fcf77f48d",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted takeaway, summary, lessons[1].point, actionable.title",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "id": "masta-a-feedback-scheduled-multi-agent-system-fo-f05bd24b45",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -3787,6 +3950,75 @@
         ]
       },
       "grounding_score": 1.0
+    },
+    {
+      "candidate_id": "societal-impacts-65bba0a960",
+      "topic": "ai-research",
+      "domain": "air.models",
+      "kind": "story",
+      "kind_reason": "Team index page listing posts; no single finding.",
+      "title": "Anthropic's Societal Impacts research page lists posts on how AI affects people",
+      "source_url": "https://www.anthropic.com/research/team/societal-impacts",
+      "summary": "This is an index page for Anthropic's Societal Impacts team, which says it studies how AI affects people individually and collectively. It lists post titles and one-line blurbs, including a study of agent autonomy across millions of Claude Code and API interactions. It contains no methods, results or security findings itself.",
+      "takeaway": "This is only an index, so follow the individual posts, such as the agent autonomy study, instead.",
+      "lessons": [
+        {
+          "point": "The page describes the team's remit as measuring and studying AI's effect on people, not as a technical security or agent-engineering topic.",
+          "excerpt": "The Societal Impacts team studies how AI affects people, both individually and collectively.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "One listed post analyzes agent autonomy at scale. It is the only item of interest to agent builders, and it must be read separately.",
+          "excerpt": "We analyzed millions of human-agent interactions across both Claude Code and our public API",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "anthropic",
+        "index-page",
+        "societal-impacts",
+        "agent-autonomy"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Read the linked agent autonomy post instead of this index",
+        "detail": "Skip this index. If you build agent harnesses, evaluate the 'Measuring AI agent autonomy in practice' post as a separate candidate."
+      },
+      "scores": {
+        "novelty": 3,
+        "relevance": 10,
+        "newness": 96,
+        "credibility": 68.8,
+        "composite": 38.22,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      },
+      "prior_art": "The Anthropic Research index pages and individual posts such as the agent autonomy study are already in the pool; this page adds no new claim.",
+      "related_claims": [],
+      "verified": true,
+      "article_url": "https://www.anthropic.com/research/team/societal-impacts",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/societal-impacts-65bba0a960.txt",
+      "discovered_via": "sitemap",
+      "source_id": "research_index:https-www-anthropic-com-research",
+      "source_rank": 68.8,
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "source_name": "Anthropic Research",
+      "id": "anthropic-s-societal-impacts-research-page-lists-3511a5e5e3",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "id": "hill-climbing-inkling-2-mini-inference-on-one-rt-5ac156258b",
@@ -11167,6 +11399,73 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "neelnanda5-we-have-found-the-first-truly-biparti-f2b1143632",
+      "topic": "ai-research",
+      "domain": "air.alignment",
+      "kind": "story",
+      "kind_reason": "Political commentary post, not a vendor bug notice.",
+      "title": "Neel Nanda notes UK party Restore Britain calling for a frontier AI pause",
+      "source_url": "https://x.com/NeelNanda5/status/2127462452690587855",
+      "summary": "An X post argues that preventing loss of control to artificial general intelligence (AGI) has become a bipartisan issue in UK politics. It quotes Restore Britain announcing a call for an internationally coordinated pause in frontier AI development. The text has no technical, security or engineering content.",
+      "takeaway": "Policy signal only; nothing here for defenders or harness builders to act on.",
+      "lessons": [
+        {
+          "point": "A UK political party is publicly calling for an internationally coordinated pause in frontier AI development.",
+          "excerpt": "calling for an internationally coordinated pause in frontier AI development",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "ai-policy",
+        "uk",
+        "loss-of-control",
+        "pause"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "No engineering action",
+        "detail": "Policy commentary. Track only if your work depends on UK AI regulation or public attitudes to frontier AI development."
+      },
+      "scores": {
+        "novelty": 5,
+        "relevance": 8,
+        "newness": 18,
+        "credibility": 60.0,
+        "composite": 17.4,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      },
+      "prior_art": "None in the ledger; no entry on AI-policy or political calls for a pause.",
+      "related_claims": [],
+      "verified": true,
+      "tweet_url": "https://x.com/NeelNanda5/status/2127462452690587855",
+      "author": "@NeelNanda5",
+      "date": "2026-11",
+      "published": "2026-11-30",
+      "raw_path": "data/_raw/neelnanda5-we-have-found-the-first-truly-biparti-f2b1143632.txt",
+      "discovered_via": "x-list",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_topics": [
+        "ai-security",
+        "product-security",
+        "ai-research"
+      ],
+      "source_name": "X list",
+      "id": "neel-nanda-notes-uk-party-restore-britain-callin-b1b9d366d0",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: title_words 13 > 12"
+        ]
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "id": "rybaz-the-first-big-lesson-i-took-away-from-5e24c5941a",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -13204,6 +13503,59 @@
         "credibility": 48.1,
         "composite": 7.21,
         "scored_at": "2026-11-05T17:48:33+00:00"
+      }
+    },
+    {
+      "candidate_id": "claude-ai-finds-quantum-attack-on-ml-kem-and-ml-c68af3647b",
+      "topic": "ai-research",
+      "domain": "air.models",
+      "title": "Anthropic says unreleased Claude models found a quantum attack on lattice math",
+      "source_url": "https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html",
+      "kind": "story",
+      "takeaway": "AI models are now producing theory-level cryptography results that outside experts take seriously, even when the practical risk is nil today.",
+      "summary": "Anthropic says unreleased Claude models found a quantum algorithm that attacks the math behind ML-KEM and ML-DSA faster as key sizes grow. A group of 21 outside cryptographers found no practical threat at real key sizes, and both sides say the move to post-quantum cryptography should continue.",
+      "lessons": [
+        {
+          "point": "The company itself says the finding does not weaken systems deployed today.",
+          "excerpt": "the results change nothing for the security of systems in use today",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/claude-ai-finds-quantum-attack-on-ml-kem-and-ml-c68af3647b.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "anthropic-says-unreleased-claude-models-found-a-904eb01756",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-01"
+      },
+      "corroborating_sources": [],
+      "readability_rewrite": "reverted takeaway, summary",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.9,
+        "composite": 6.73,
+        "scored_at": "2026-12-01T18:05:20+00:00"
       }
     }
   ]

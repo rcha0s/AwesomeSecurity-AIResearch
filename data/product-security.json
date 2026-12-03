@@ -247,6 +247,96 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "fake-meta-ads-manager-apps-passed-app-store-revi-4814d4ecb1",
+      "topic": "product-security",
+      "domain": "ps.mobile",
+      "kind": "story",
+      "kind_reason": "Campaign-level finding about App Store review and paid ads, reaching many apps and brands.",
+      "title": "Fake Meta Ads Manager apps pass App Review then switch on remotely",
+      "source_url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+      "summary": "A researcher reports 19 iOS apps released November 18-30, 2026 that pass App Review as harmless business tools, then a remote switch turns them into a fake Meta Ads Manager that loads the real Facebook login in an in-app browser. Because the app owns the browser it can read session cookies such as c_user and xs, bypassing two-factor authentication. Two apps also bought Apple's top Search Ad slot above Meta's real app, and the author says Apple closed a July 2025 report as out of scope. The post is truncated near the end, so indicators and Apple's response are not fully visible.",
+      "takeaway": "Review-time checks cannot catch server-flipped behaviour, so detect post-approval behaviour and use the system sign-in sheet rather than an owned in-app browser for OAuth.",
+      "lessons": [
+        {
+          "point": "A remote switch lets an app show a harmless decoy during review, then malicious behaviour afterwards, with no update.",
+          "excerpt": "Each app carries a harmless decoy for review and a hidden part that a switch on the attacker's side turns on after approval.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Rules checked at submission cannot enforce a ban on hidden features. Live behaviour monitoring is needed.",
+          "excerpt": "A rule checked at submission can't catch a feature that's turned on afterwards.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Loading the real login in an app-controlled web view exposes session cookies and sidesteps 2FA.",
+          "excerpt": "An app that owns its browser can read every cookie in it, including Facebook's `c_user` (the account ID) and `xs` (the session secret).",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Removal of individual apps does not close the review gap because the template reappears under new developer accounts.",
+          "excerpt": "Enforcing it means watching what live apps actually do after approval.",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "ios",
+        "app-store",
+        "app-review-bypass",
+        "session-hijacking",
+        "cookie-theft",
+        "malvertising",
+        "meta",
+        "2fa-bypass"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Treat store listing and paid-ad placement as untrusted for brand apps",
+        "detail": "Brand and security teams should monitor App Store searches for their product names for lookalike apps and paid ads. Users and admins should download only from the publisher's own link and check the developer name. App developers using OAuth should use ASWebAuthenticationSession rather than an app-owned WKWebView so the host app cannot read cookies. For analysis, check binaries for cookie-name strings (c_user, xs, datr), WKWebsiteDataStore and WKUserScript without AuthenticationServices or a Facebook SDK."
+      },
+      "scores": {
+        "novelty": 40,
+        "relevance": 65,
+        "newness": 96,
+        "credibility": 55.0,
+        "composite": 63.75,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      },
+      "prior_art": "Microsoft Store app backdoor entry (trusted store as delivery channel) and iOS entries in product-security.json; no prior entry on remote-switch App Review evasion or Apple Search Ads abuse.",
+      "related_claims": [
+        "mobile-webviews-are-a-persistent-cross-context-attack-surface"
+      ],
+      "threat": "Apps approved as harmless tools are remotely switched into a fake Meta Ads Manager that harvests Facebook session cookies from an in-app browser, enabling account takeover that bypasses 2FA, and are promoted via Apple's top paid search slot.",
+      "conditions": "App Review sees only the decoy while the attacker's server controls the switch; victims search App Store for 'ads manager' and tap the paid Ad result; the app loads facebook.com in its own WebKit view rather than the system sign-in sheet.",
+      "mitigations": "Apple should monitor post-approval runtime behaviour and vet ad placements against brand names; developers and users should rely on ASWebAuthenticationSession and the official publisher; victims should change passwords and log out all sessions, since the device list shows a normal login.",
+      "verified": false,
+      "verify_note": "Verifier: cookie theft and a server-controlled switch are inferred from static strings in three apps, not shown; the 19-app count and Apple's response are the author's own unverified claims.",
+      "verify_reason": "factual",
+      "article_url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+      "author": "itshusseinsaleh",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/fake-meta-ads-manager-apps-passed-app-store-revi-4814d4ecb1.txt",
+      "discovered_via": "hackernews",
+      "source_rank": 55.0,
+      "source_topics": [],
+      "source_name": "@itshusseinsaleh via Hacker News",
+      "id": "fake-meta-ads-manager-apps-pass-app-review-then-d21c58de32",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted takeaway, lessons[2].point, actionable.detail",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "topic": "product-security",
       "domain": "ps.detection-response",
       "kind": "story",
@@ -8144,6 +8234,86 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Single WordPress plugin CVE with a patch and mitigation notice.",
+      "title": "Attackers exploit WP Rocket WordPress plugin RCE six days after patch",
+      "source_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+      "summary": "SecurityWeek, citing Patchstack, reports that CVE-2026-125812 (CVSS 9.8) in WP Rocket 3.15 through 3.24.1 lets an attacker submit a crafted page-optimization report so the site downloads attacker-controlled content and saves it as a PHP file, giving unauthenticated code execution. The fix shipped in 3.24.2 on November 19 and exploitation began November 25, becoming automated campaigns within a day.",
+      "takeaway": "Patch within days for internet-facing plugins, and after patching hunt for planted files and accounts because the update does not clean prior compromise.",
+      "lessons": [
+        {
+          "point": "Exploitation of a critical plugin flaw began within about six days of the patch, and was automated and large-scale within a day.",
+          "excerpt": "Within a day the activity had turned into automated campaigns, with tens of thousands of blocked attempts on November 26 alone,",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Exposure depends on non-default but commonly enabled features, so check actual configuration rather than assuming defaults protect you.",
+          "excerpt": "can only be triggered on deployments with the LazyLoad for CSS background images or the Self-host Google Fonts feature enabled.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Patching does not undo a prior compromise, so incident-response checks for dropped files and accounts are needed after updating.",
+          "excerpt": "The update does not remove the files or accounts the attackers created on sites compromised before patching.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "wordpress",
+        "rce",
+        "n-day-exploitation",
+        "patch-gap",
+        "file-write"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Update WP Rocket to 3.24.2 and hunt for planted PHP files",
+        "detail": "Update to 3.24.2 or later. Where updating is not possible (for example expired licenses), disable LazyLoad for CSS background images and Self-host Google Fonts. Then check the web root and cache directories for unexpected PHP files and new admin accounts created since November 19, and review logs for crafted performance-report requests."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 30,
+        "newness": 96,
+        "credibility": 45.5,
+        "composite": 42.83,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      },
+      "prior_art": "Ledger already has 'Attackers exploit new WordPress remote code execution flaw within hours of patch' and other WordPress plugin exploitation items; this is another instance of the same n-day pattern.",
+      "related_claims": [],
+      "threat": "Unauthenticated remote code execution via a crafted report that makes the site fetch attacker-controlled content and store it as a PHP file.",
+      "conditions": "WP Rocket 3.15 through 3.24.1 with LazyLoad for CSS background images or Self-host Google Fonts enabled (both off by default, commonly on).",
+      "mitigations": "Update to 3.24.2; disable the two features if unable to update; remove attacker-created files and accounts on already-compromised sites; use the available mitigation helper plugin for multi-site fleets.",
+      "verified": true,
+      "article_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.5,
+      "source_topics": [
+        "product-security",
+        "ai-security"
+      ],
+      "source_name": "SecurityWeek",
+      "id": "attackers-exploit-wp-rocket-remote-code-executio-b971b40b16",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted title, takeaway, summary, lessons[0].point, lessons[1].point, lessons[2].point, actionable.detail",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "id": "cisa-kev-drupal-core-improper-check-for-unusual-2ad4b99168",
       "verified": true,
       "verify_note": "Verifier: the fetched NVD page names only the weakness class and KEV listing; installer/takeover details come from the carried KEV description, and two lessons were trimmed to what the page supports. Novelty lowered to the verifier's score.",
@@ -14717,6 +14887,92 @@
       "grounding_score": 1.0
     },
     {
+      "id": "unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
+      "related_claims": [],
+      "title": "Unpatched Cacti zero-day gives guests remote code execution in four HTTP requests",
+      "summary": "A researcher disclosed an unpatched Cacti Core 1.2.31 chain (4HTTP2SHELL) with no CVE yet: with the guest account enabled, an attacker stores SQL text in a numeric setting, which becomes a second-order SQL injection that edits the poller table. The realtime poller then runs the stored command through PHP's popen(), giving code execution as the Cacti user. Cacti holds credentials for many network devices, so it is a pivot point; guest access is off by default.",
+      "lessons": [
+        {
+          "point": "The exploit chains small flaws that each look minor, ending in command execution without any login.",
+          "excerpt": "The guest can write a numeric setting as an arbitrary string",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "A stored command string was executed with no allowlist or sanitization, so database write access became code execution.",
+          "excerpt": "without any allowlist or sanitization checks",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Exposure depends on the guest account, which is off by default, so many installs are not exploitable as described.",
+          "excerpt": "Just four HTTP requests against the default guest surface",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "With no fix available, turning off guest access and limiting who can reach the web UI are the main defenses.",
+          "excerpt": "users are advised to disable the guest account and restrict access to the Cacti web interface",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Disable Cacti's guest account and restrict the web UI now; also audit poller entries for odd commands.",
+      "tags": [
+        "cacti",
+        "zero-day",
+        "second-order-sqli",
+        "rce",
+        "network-monitoring",
+        "unpatched"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Lock down Cacti until a patch ships",
+        "detail": "Disable the Cacti guest account, limit access to the web interface by network, and review poller table entries for unexpected command values. Rotate device credentials stored in Cacti if you suspect abuse, and apply the fix when released."
+      },
+      "scores": {
+        "novelty": 45,
+        "relevance": 48,
+        "newness": 0,
+        "credibility": 50.2,
+        "composite": 35.43,
+        "scored_at": "2026-12-01T18:05:20+00:00"
+      },
+      "prior_art": "Nearest: archive.json 'Cisco Secure Email Gateway SQL injection reaches root command execution' (SQLi-to-command-execution chain in another product); no prior Cacti coverage found in the data files.",
+      "threat": "An unauthenticated attacker with default guest access can chain second-order SQL injection and a stacked-statement write to the poller table into command execution via popen() as the Cacti server user.",
+      "conditions": "Cacti Core 1.2.31 with the guest account enabled (disabled by default); no CVE or patch yet, and the source does not report exploitation in the wild.",
+      "mitigations": "Disable the guest account, restrict access to the Cacti web interface, review poller configuration entries for unexpected command values, and apply fixes once available.",
+      "verified": true,
+      "source_url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html",
+      "article_url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html",
+      "published": "2026-11-27",
+      "raw_path": "data/_raw/unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 45.2,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "retrieved_at": "2026-11-27T17:43:02+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "story_corroboration": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
+          "tier": "medium",
+          "published": null
+        }
+      ]
+    },
+    {
       "topic": "product-security",
       "domain": "ps.cloud-infra",
       "title": "Railway says encrypted environment variables may have been accessed",
@@ -14980,84 +15236,6 @@
           "mild: sentence_words 48 > 45 (Google Cloud says VMs on Advanced Micro Devices (AMD) Turin (fifth-generation EPYC) in the C4D, N4D, H4D, Z4D and G4 ser)",
           "mild: acronyms 4 > 3 (C4D, N4D, H4D, Z4D)"
         ]
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "id": "unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb",
-      "topic": "product-security",
-      "domain": "ps.appsec",
-      "kind": "story",
-      "related_claims": [],
-      "title": "Unpatched Cacti zero-day gives guests remote code execution in four HTTP requests",
-      "summary": "A researcher disclosed an unpatched Cacti Core 1.2.31 chain (4HTTP2SHELL) with no CVE yet: with the guest account enabled, an attacker stores SQL text in a numeric setting, which becomes a second-order SQL injection that edits the poller table. The realtime poller then runs the stored command through PHP's popen(), giving code execution as the Cacti user. Cacti holds credentials for many network devices, so it is a pivot point; guest access is off by default.",
-      "lessons": [
-        {
-          "point": "The exploit chains small flaws that each look minor, ending in command execution without any login.",
-          "excerpt": "The guest can write a numeric setting as an arbitrary string",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "A stored command string was executed with no allowlist or sanitization, so database write access became code execution.",
-          "excerpt": "without any allowlist or sanitization checks",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Exposure depends on the guest account, which is off by default, so many installs are not exploitable as described.",
-          "excerpt": "Just four HTTP requests against the default guest surface",
-          "confidence": 0.5,
-          "grounded": true
-        },
-        {
-          "point": "With no fix available, turning off guest access and limiting who can reach the web UI are the main defenses.",
-          "excerpt": "users are advised to disable the guest account and restrict access to the Cacti web interface",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Disable Cacti's guest account and restrict the web UI now; also audit poller entries for odd commands.",
-      "tags": [
-        "cacti",
-        "zero-day",
-        "second-order-sqli",
-        "rce",
-        "network-monitoring",
-        "unpatched"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Lock down Cacti until a patch ships",
-        "detail": "Disable the Cacti guest account, limit access to the web interface by network, and review poller table entries for unexpected command values. Rotate device credentials stored in Cacti if you suspect abuse, and apply the fix when released."
-      },
-      "scores": {
-        "novelty": 45,
-        "relevance": 48,
-        "newness": 0,
-        "credibility": 45.2,
-        "composite": 34.68,
-        "scored_at": "2026-11-27T17:43:02+00:00"
-      },
-      "prior_art": "Nearest: archive.json 'Cisco Secure Email Gateway SQL injection reaches root command execution' (SQLi-to-command-execution chain in another product); no prior Cacti coverage found in the data files.",
-      "threat": "An unauthenticated attacker with default guest access can chain second-order SQL injection and a stacked-statement write to the poller table into command execution via popen() as the Cacti server user.",
-      "conditions": "Cacti Core 1.2.31 with the guest account enabled (disabled by default); no CVE or patch yet, and the source does not report exploitation in the wild.",
-      "mitigations": "Disable the guest account, restrict access to the Cacti web interface, review poller configuration entries for unexpected command values, and apply fixes once available.",
-      "verified": true,
-      "source_url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html",
-      "article_url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html",
-      "published": "2026-11-27",
-      "raw_path": "data/_raw/unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb.txt",
-      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
-      "source_rank": 45.2,
-      "discovered_via": "rss",
-      "source_name": "The Hacker News",
-      "retrieved_at": "2026-11-27T17:43:02+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
       },
       "grounding_score": 1.0
     },
@@ -23726,6 +23904,59 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "the-times-they-are-a-changing-a-look-at-evolving-fb727fe088",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "title": "Cisco Talos proposes continuous independent testing of security products for AI attacks",
+      "source_url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
+      "kind": "story",
+      "kind_reason": "Position paper on testing practice, not a single product notice.",
+      "takeaway": "Buyers of security tools should ask for repeatable, independent evidence that defenses work and respond quickly against AI-driven attacks.",
+      "summary": "Cisco Talos published a paper arguing that AI agents change how flaws are found and used, so one-time product tests are no longer enough, and it proposes continuous independent assurance with adaptive testing and repeatable evidence. The blog post only introduces the PDF.",
+      "lessons": [
+        {
+          "point": "Talos says independent testing should cover real customer settings, fixes, and response speed.",
+          "excerpt": "Independent evaluation matters now more than ever.",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/the-times-they-are-a-changing-a-look-at-evolving-fb727fe088.txt",
+      "source_id": "rss:https-blog-talosintelligence-com-rss",
+      "source_rank": 70.0,
+      "discovered_via": "rss",
+      "source_name": "Cisco Talos Intelligence",
+      "id": "cisco-talos-proposes-continuous-independent-test-8faf0a1430",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-01"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 70.0,
+        "composite": 10.5,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      }
+    },
+    {
       "topic": "product-security",
       "domain": "ps.appsec",
       "title": "Critical Pillow flaw lets one crafted FlashPix file run code",
@@ -25021,6 +25252,60 @@
       }
     },
     {
+      "candidate_id": "junior-baines-3-new-rces-in-this-week-s-vulnchec-d9fbd54097",
+      "topic": "product-security",
+      "domain": "ps.offensive",
+      "title": "VulnCheck adds exploits for three RCEs in Johnson Controls, Magento and LiteLLM",
+      "source_url": "https://x.com/Junior_Baines/status/2127509641999364517",
+      "kind": "story",
+      "kind_reason": "Short post covering several products, not one vendor notice.",
+      "takeaway": "Working exploits and scanners now exist for a LiteLLM RCE, so teams running LiteLLM should check their version and exposure.",
+      "summary": "A post from @Junior_Baines says this week's VulnCheck Initial Access Community release has three new RCEs, in Johnson Controls, Magento (StyleSmuggler) and LiteLLM, each with exploits, scanners, detection rules and Docker labs. The post gives no CVE IDs, severity or patch details.",
+      "lessons": [
+        {
+          "point": "The release bundles ready-to-use exploit material, which lowers the bar for attackers and testers.",
+          "excerpt": "Johnson Controls, Magento (StyleSmuggler), and LiteLLM. All with exploits, scanners, detection rules, and Docker labs.",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "tweet_url": "https://x.com/Junior_Baines/status/2127509641999364517",
+      "published": "2026-11-30",
+      "raw_path": "data/_raw/junior-baines-3-new-rces-in-this-week-s-vulnchec-d9fbd54097.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "id": "vulncheck-adds-exploits-for-three-rces-in-johnso-e4bf8a2a38",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "article_url": "https://x.com/Junior_Baines/status/2127509641999364517",
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "rce"
+        ],
+        "sources": 1,
+        "at": "2026-12-01"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 60.0,
+        "composite": 9.0,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      }
+    },
+    {
       "candidate_id": "october-26-financial-repoprts-f1f117be01",
       "topic": "product-security",
       "domain": "ps.appsec",
@@ -25272,6 +25557,12 @@
           "name": "CISA Known Exploited Vulnerabilities",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132165",
           "tier": "high",
+          "published": null
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html",
+          "tier": "medium",
           "published": null
         }
       ]

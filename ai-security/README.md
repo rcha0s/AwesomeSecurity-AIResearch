@@ -2,7 +2,7 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_8 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [72 held for review](../REVIEW.md)._
+_8 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [75 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -14,6 +14,9 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Mint Security exits stealth with $35 million to secure AI agents](https://www.securityweek.com/mint-security-emerges-from-stealth-with-35-million-in-funding/)**
 - **[Anthropic's Frontier Red Team page lists its published AI security research](https://www.anthropic.com/research/team/frontier-red-team)**
 - **[Talos proposes continuous independent security product testing for the agentic AI era](https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/)**
+- **[Canada says an AI-assisted attack hit its export permit system](https://www.theregister.com/security/2026/12/01/canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-ai-enabled-attackers/5313677)**
+- **[Researchers show targets can hijack the ARTEX AI hacking tool](https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html)**
+- **[CISA reports many incidents involving AI-driven offensive frameworks](https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/)**
 - **[PortSwigger finds a bug bounty site prompt-injecting hackbots for secrets](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me)**
 - **[AISI shows attack policy choice swings monitor miss rates 100-fold](https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading)**
 - **[Wiz Workstation Sensor maps laptop-to-cloud risk from local coding agents](https://www.wiz.io/blog/wiz-workstation-sensor-public-preview)**
