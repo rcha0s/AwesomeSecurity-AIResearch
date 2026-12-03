@@ -9830,12 +9830,12 @@
     {
       "topic": "product-security",
       "tag": "supply-chain",
-      "count": 55,
-      "recent": 18,
+      "count": 56,
+      "recent": 19,
       "baseline": 6.4,
       "state": "rising",
-      "excess": 11.6,
-      "momentum": 11.6,
+      "excess": 12.6,
+      "momentum": 12.6,
       "sources": 28,
       "first_seen": "2026-06-30",
       "last_seen": "2026-11-30",
@@ -9850,6 +9850,12 @@
           "title": "Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT",
           "url": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
           "date": "2026-11-27",
+          "fresh": true
+        },
+        {
+          "title": "North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories",
+          "url": "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html",
+          "date": "2026-11-26",
           "fresh": true
         },
         {
@@ -11050,6 +11056,57 @@
     },
     {
       "topic": "product-security",
+      "tag": "java",
+      "count": 6,
+      "recent": 5,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 4.8,
+      "momentum": 4.8,
+      "sources": 6,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-11-30",
+      "members": [
+        {
+          "title": "Ghost Bits Unicode trick lets payloads slip past WAFs to Java backends",
+          "url": "https://www.imperva.com/blog/ghost-bits-imperva-customers-protected-against-unicode-encoding-bypass-attacks/",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Chainguard's Thwart template engine removes Java template injection by design",
+          "url": "https://www.chainguard.dev/unchained/project-theseus-thwart-removes-template-injection-from-java-web-apps",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "CISA adds Apache Axis 1.x unsafe reflection flaw to exploited vulnerabilities list",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90436",
+          "date": "2026-11-18",
+          "fresh": true
+        },
+        {
+          "title": "Apache Roller unauthenticated deserialization flaw is under active exploitation",
+          "url": "https://thehackernews.com/2026/11/critical-apache-roller-rce-flaw-under.html",
+          "date": "2026-11-18",
+          "fresh": true
+        },
+        {
+          "title": "OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs",
+          "url": "https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "Moquette MQTT broker clientId wildcard injection gives cross-tenant read/write",
+          "url": "https://github.com/advisories/GHSA-5f42-97gr-vfhq",
+          "date": "2026-09-23",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "cloud",
       "count": 8,
       "recent": 5,
@@ -11452,51 +11509,6 @@
           "title": "This Shit is Hard: Patching a vulnerability that has no fix",
           "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-patching-a-vulnerability-that-has-no-fix",
           "date": "2026-08-17",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "java",
-      "count": 5,
-      "recent": 4,
-      "baseline": 0.2,
-      "state": "rising",
-      "excess": 3.8,
-      "momentum": 3.8,
-      "sources": 5,
-      "first_seen": "2026-09-23",
-      "last_seen": "2026-11-30",
-      "members": [
-        {
-          "title": "Ghost Bits Unicode trick lets payloads slip past WAFs to Java backends",
-          "url": "https://www.imperva.com/blog/ghost-bits-imperva-customers-protected-against-unicode-encoding-bypass-attacks/",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "CISA adds Apache Axis 1.x unsafe reflection flaw to exploited vulnerabilities list",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90436",
-          "date": "2026-11-18",
-          "fresh": true
-        },
-        {
-          "title": "Apache Roller unauthenticated deserialization flaw is under active exploitation",
-          "url": "https://thehackernews.com/2026/11/critical-apache-roller-rce-flaw-under.html",
-          "date": "2026-11-18",
-          "fresh": true
-        },
-        {
-          "title": "OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs",
-          "url": "https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "Moquette MQTT broker clientId wildcard injection gives cross-tenant read/write",
-          "url": "https://github.com/advisories/GHSA-5f42-97gr-vfhq",
-          "date": "2026-09-23",
           "fresh": false
         }
       ]
@@ -12406,6 +12418,45 @@
           "title": "Kemp LoadMaster pre-auth RCE: uninitialized heap + missing null byte (CVE-2026-8037)",
           "url": "https://labs.watchtowr.com/enterprise-tech-in-shell-out-progress-kemp-loadmaster-uninitialized-heap-to-pre-auth-rce-cve-2026-8037/",
           "date": "2026-06-29",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "nginx",
+      "count": 4,
+      "recent": 3,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 2.8,
+      "momentum": 2.8,
+      "sources": 4,
+      "first_seen": "2026-08-05",
+      "last_seen": "2026-11-24",
+      "members": [
+        {
+          "title": "Xint team says its AI harness found five nginx flaws",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/chasing-holy-grail-hacking",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "F5 patches five critical NGINX flaws as public exploit code appears",
+          "url": "https://www.securityweek.com/f5-patches-critical-nginx2root-flaws-as-poc-exploits-go-public/",
+          "date": "2026-11-19",
+          "fresh": true
+        },
+        {
+          "title": "F5 patches two critical NGINX HTTP/2 flaws, Imperva tells customers",
+          "url": "https://www.imperva.com/blog/critical-nginx-http-2-vulnerabilities-cve-2026-123633-and-cve-2026-123007-what-imperva-customers-need-to-know/",
+          "date": "2026-11-18",
+          "fresh": true
+        },
+        {
+          "title": "CRLF header injection escalates to CDN-wide response queue poisoning",
+          "url": "https://portswigger.net/research/crlf-powered-desync-attacks",
+          "date": "2026-08-05",
           "fresh": false
         }
       ]
@@ -14821,39 +14872,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "nginx",
-      "count": 3,
-      "recent": 2,
-      "baseline": 0.2,
-      "state": "rising",
-      "excess": 1.8,
-      "momentum": 1.8,
-      "sources": 3,
-      "first_seen": "2026-08-05",
-      "last_seen": "2026-11-19",
-      "members": [
-        {
-          "title": "F5 patches five critical NGINX flaws as public exploit code appears",
-          "url": "https://www.securityweek.com/f5-patches-critical-nginx2root-flaws-as-poc-exploits-go-public/",
-          "date": "2026-11-19",
-          "fresh": true
-        },
-        {
-          "title": "F5 patches two critical NGINX HTTP/2 flaws, Imperva tells customers",
-          "url": "https://www.imperva.com/blog/critical-nginx-http-2-vulnerabilities-cve-2026-123633-and-cve-2026-123007-what-imperva-customers-need-to-know/",
-          "date": "2026-11-18",
-          "fresh": true
-        },
-        {
-          "title": "CRLF header injection escalates to CDN-wide response queue poisoning",
-          "url": "https://portswigger.net/research/crlf-powered-desync-attacks",
-          "date": "2026-08-05",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "off-topic",
       "count": 3,
       "recent": 2,
@@ -17254,6 +17272,45 @@
     },
     {
       "topic": "product-security",
+      "tag": "disclosure",
+      "count": 4,
+      "recent": 1,
+      "baseline": 0.5,
+      "state": "steady",
+      "excess": 0.5,
+      "momentum": 0.0,
+      "sources": 4,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-11-24",
+      "members": [
+        {
+          "title": "Xint team says its AI harness found five nginx flaws",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/chasing-holy-grail-hacking",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Google declines to fix zero-click SMS that crashes Android telephony",
+          "url": "https://smsofdeath.com/",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "Two KSMBD RCE flaws hit public kernel lists with no patch",
+          "url": "https://thehackernews.com/2026/10/two-cvss-90-linux-ksmbd-rce-flaws.html",
+          "date": "2026-10-22",
+          "fresh": false
+        },
+        {
+          "title": "Chainguard starts disclosing Athena's silent-fix vulnerabilities",
+          "url": "https://www.chainguard.dev/unchained/the-flood-is-coming-and-the-pipes-were-already-full",
+          "date": "2026-09-15",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "edge-appliance",
       "count": 4,
       "recent": 1,
@@ -18361,6 +18418,39 @@
     },
     {
       "topic": "product-security",
+      "tag": "template-injection",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-07-24",
+      "last_seen": "2026-11-24",
+      "members": [
+        {
+          "title": "Chainguard's Thwart template engine removes Java template injection by design",
+          "url": "https://www.chainguard.dev/unchained/project-theseus-thwart-removes-template-injection-from-java-web-apps",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "plone.app.portlets TALES expression injection gives authenticated users RCE",
+          "url": "https://github.com/advisories/GHSA-rr49-f9g6-c9r5",
+          "date": "2026-09-23",
+          "fresh": false
+        },
+        {
+          "title": "Oh My Posh runs commands from a directory name",
+          "url": "https://github.com/advisories/GHSA-6xj8-qv9j-xcjq",
+          "date": "2026-07-24",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "waf-bypass",
       "count": 3,
       "recent": 1,
@@ -18415,6 +18505,33 @@
           "title": "Why AI-assisted attacks made software supply chain security its own category",
           "url": "https://www.chainguard.dev/unchained/why-ai-assisted-attacks-made-software-supply-chain-security-its-own-category",
           "date": "2026-08-03",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "agentic-appsec",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-08-04",
+      "last_seen": "2026-11-24",
+      "members": [
+        {
+          "title": "Semgrep says a bare model cannot replace an agentic AppSec platform",
+          "url": "https://semgrep.dev/blog/2026/agentic-appsec-platform-vs-prompting-a-model",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning",
+          "url": "https://snyk.io/blog/remediation-agent-malicious-code-defense/",
+          "date": "2026-08-04",
           "fresh": false
         }
       ]
@@ -19036,6 +19153,33 @@
           "title": "Imperva publishes a DDoS readiness checklist covering BGP and GRE tunnel health",
           "url": "https://www.imperva.com/blog/ddos-readiness-is-your-ddos-protection-actually-on/",
           "date": "2026-10-08",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "north-korea",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-10-30",
+      "last_seen": "2026-11-26",
+      "members": [
+        {
+          "title": "North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories",
+          "url": "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Blockchain analysts tie record Binance hot-wallet theft to North Korea's TraderTraitor",
+          "url": "https://www.securityweek.com/6-billion-binance-hack-bears-hallmarks-of-north-koreas-tradertraitor/",
+          "date": "2026-10-30",
           "fresh": false
         }
       ]
@@ -20242,39 +20386,6 @@
           "title": "Cursor's VS Code import drops extension versions and installs latest",
           "url": "https://safedep.io/cursor-extension-import-versions",
           "date": "2026-09-11",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "disclosure",
-      "count": 3,
-      "recent": 0,
-      "baseline": 0.5,
-      "state": "quiet",
-      "excess": -0.5,
-      "momentum": 0.0,
-      "sources": 3,
-      "first_seen": "2026-09-15",
-      "last_seen": "2026-10-29",
-      "members": [
-        {
-          "title": "Google declines to fix zero-click SMS that crashes Android telephony",
-          "url": "https://smsofdeath.com/",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "Two KSMBD RCE flaws hit public kernel lists with no patch",
-          "url": "https://thehackernews.com/2026/10/two-cvss-90-linux-ksmbd-rce-flaws.html",
-          "date": "2026-10-22",
-          "fresh": false
-        },
-        {
-          "title": "Chainguard starts disclosing Athena's silent-fix vulnerabilities",
-          "url": "https://www.chainguard.dev/unchained/the-flood-is-coming-and-the-pipes-were-already-full",
-          "date": "2026-09-15",
           "fresh": false
         }
       ]
@@ -21810,6 +21921,141 @@
     },
     {
       "topic": "ai-research",
+      "tag": "agent-harness",
+      "count": 20,
+      "recent": 11,
+      "baseline": 1.6,
+      "state": "rising",
+      "excess": 9.4,
+      "momentum": 9.4,
+      "sources": 15,
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-01",
+      "members": [
+        {
+          "title": "IBM's CUGA agent gains on VAKRA by changing its harness, not its model",
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "Antigravity terms now allow calling its agy harness from other harnesses",
+          "url": "https://x.com/realWeZZard/status/2127608699980239127",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "0xMovez promotes a Google Gemini 4 Neon agent-building course",
+          "url": "https://x.com/0xMovez/status/2127050304856195145",
+          "date": "2026-11-29",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
+          "url": "https://www.philschmid.de/mcp-2027",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Chainguard describes how scoped agents and a separate reviewer ship upstream releases",
+          "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale",
+          "date": "2026-11-23",
+          "fresh": true
+        },
+        {
+          "title": "Output caching saves little because most output tokens are invisible, says Goedecke",
+          "url": "https://seangoedecke.com/why-output-caching-doesnt-work/",
+          "date": "2026-11-21",
+          "fresh": true
+        },
+        {
+          "title": "Ricapar runs a Claude coding agent harness natively on an 8088 PC",
+          "url": "http://ricapar.net/ClawDOS/",
+          "date": "2026-11-21",
+          "fresh": true
+        },
+        {
+          "title": "Google adds Tool Retrieval to the Gemini API to defer tool schemas",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+          "date": "2026-11-19",
+          "fresh": true
+        },
+        {
+          "title": "Claude Code team explains how it verifies agent-written code at scale",
+          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "Matt Pocock's AI Coding Dictionary defines an agent as model plus harness",
+          "url": "https://www.aihero.dev/ai-coding-dictionary/agent",
+          "date": "2026-11-12",
+          "fresh": true
+        },
+        {
+          "title": "Latent Space roundup highlights LLMs reading and editing other models' weights",
+          "url": "https://latent.space/p/ainews-llms-can-read-write-neural-network-weights-weight-space-programming-cuts-autoresearch-out-of/",
+          "date": "2026-11-03",
+          "fresh": true
+        },
+        {
+          "title": "SpecForge compiles team rules into checks that agents cannot skip",
+          "url": "https://github.com/leaderiop/SpecForge",
+          "date": "2026-10-31",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
+          "url": "https://www.anthropic.com/research/claude-shaped-science",
+          "date": "2026-10-01",
+          "fresh": false
+        },
+        {
+          "title": "Fzkuji/OpenProgram",
+          "url": "https://github.com/Fzkuji/OpenProgram",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "aeonfun/aeon",
+          "url": "https://github.com/aeonfun/aeon",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "wanmol/goal-flow",
+          "url": "https://github.com/wanmol/goal-flow",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Coupling Planning with Episodic Memory in LLM Agents for Software Issue Resolution",
+          "url": "https://arxiv.org/abs/2608.06811",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "openai/openai-agents-python",
+          "url": "https://github.com/openai/openai-agents-python",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "FinanceHarness: Autonomous Financial Deep Research Framework",
+          "url": "https://arxiv.org/abs/2607.27853",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "How we use /goal to find bugs in Patch the Planet",
+          "url": "https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
+          "date": "2026-07-28",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "claude-code",
       "count": 17,
       "recent": 9,
@@ -21921,129 +22167,6 @@
           "title": "Omnigent is an open-source meta-harness over Claude Code, Codex, Cursor",
           "url": "https://github.com/omnigent-ai/omnigent",
           "date": "2026-06",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "agent-harness",
-      "count": 18,
-      "recent": 9,
-      "baseline": 1.6,
-      "state": "rising",
-      "excess": 7.5,
-      "momentum": 7.5,
-      "sources": 14,
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-01",
-      "members": [
-        {
-          "title": "IBM's CUGA agent gains on VAKRA by changing its harness, not its model",
-          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "Antigravity terms now allow calling its agy harness from other harnesses",
-          "url": "https://x.com/realWeZZard/status/2127608699980239127",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
-          "url": "https://www.philschmid.de/mcp-2027",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "Output caching saves little because most output tokens are invisible, says Goedecke",
-          "url": "https://seangoedecke.com/why-output-caching-doesnt-work/",
-          "date": "2026-11-21",
-          "fresh": true
-        },
-        {
-          "title": "Ricapar runs a Claude coding agent harness natively on an 8088 PC",
-          "url": "http://ricapar.net/ClawDOS/",
-          "date": "2026-11-21",
-          "fresh": true
-        },
-        {
-          "title": "Google adds Tool Retrieval to the Gemini API to defer tool schemas",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
-          "date": "2026-11-19",
-          "fresh": true
-        },
-        {
-          "title": "Claude Code team explains how it verifies agent-written code at scale",
-          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "Matt Pocock's AI Coding Dictionary defines an agent as model plus harness",
-          "url": "https://www.aihero.dev/ai-coding-dictionary/agent",
-          "date": "2026-11-12",
-          "fresh": true
-        },
-        {
-          "title": "Latent Space roundup highlights LLMs reading and editing other models' weights",
-          "url": "https://latent.space/p/ainews-llms-can-read-write-neural-network-weights-weight-space-programming-cuts-autoresearch-out-of/",
-          "date": "2026-11-03",
-          "fresh": true
-        },
-        {
-          "title": "SpecForge compiles team rules into checks that agents cannot skip",
-          "url": "https://github.com/leaderiop/SpecForge",
-          "date": "2026-10-31",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
-          "url": "https://www.anthropic.com/research/claude-shaped-science",
-          "date": "2026-10-01",
-          "fresh": false
-        },
-        {
-          "title": "Fzkuji/OpenProgram",
-          "url": "https://github.com/Fzkuji/OpenProgram",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "aeonfun/aeon",
-          "url": "https://github.com/aeonfun/aeon",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "wanmol/goal-flow",
-          "url": "https://github.com/wanmol/goal-flow",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Coupling Planning with Episodic Memory in LLM Agents for Software Issue Resolution",
-          "url": "https://arxiv.org/abs/2608.06811",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "openai/openai-agents-python",
-          "url": "https://github.com/openai/openai-agents-python",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "FinanceHarness: Autonomous Financial Deep Research Framework",
-          "url": "https://arxiv.org/abs/2607.27853",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "How we use /goal to find bugs in Patch the Planet",
-          "url": "https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
-          "date": "2026-07-28",
           "fresh": false
         }
       ]
@@ -22629,6 +22752,147 @@
     },
     {
       "topic": "ai-research",
+      "tag": "multi-agent",
+      "count": 21,
+      "recent": 8,
+      "baseline": 2.2,
+      "state": "rising",
+      "excess": 5.8,
+      "momentum": 5.8,
+      "sources": 12,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-01",
+      "members": [
+        {
+          "title": "Philipp Schmid explains agent swarms and when to use them",
+          "url": "https://www.philschmid.de/what-are-agent-swarms",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "alphaXiv shares a paper on multi-agent LLM collective intelligence",
+          "url": "https://x.com/askalphaxiv/status/2127068842128207954",
+          "date": "2026-11-29",
+          "fresh": true
+        },
+        {
+          "title": "Hugging Face starts a series on training small multi-agent swarms",
+          "url": "https://huggingface.co/blog/training-swarms",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "0xMovez promotes a T3 Code multi-model agent team setup",
+          "url": "https://x.com/0xMovez/status/2124889339444297905",
+          "date": "2026-11-23",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI ships cheaper GPT-6.2 Astra and Sol to mixed early reviews",
+          "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
+          "date": "2026-11-18",
+          "fresh": true
+        },
+        {
+          "title": "UK AISI releases Transect to review long agent evaluation transcripts",
+          "url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
+          "url": "http://arxiv.org/abs/2611.20671v1",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "Cisco's MAS Lab builds and traces multi-agent systems from YAML specs",
+          "url": "https://github.com/ioc-project/mas-lab",
+          "date": "2026-11-04",
+          "fresh": true
+        },
+        {
+          "title": "GRSE credits multi-agent skills by contrasting repeated runs, not presence",
+          "url": "https://arxiv.org/abs/2610.27227",
+          "date": "2026-10-19",
+          "fresh": false
+        },
+        {
+          "title": "openai/openai-agents-python",
+          "url": "https://github.com/openai/openai-agents-python",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
+          "url": "https://arxiv.org/abs/2608.06865",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation",
+          "url": "https://arxiv.org/abs/2603.20986",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Scalable Long-Horizon Planning with Staggered Updates for Lifelong MAPF",
+          "url": "https://arxiv.org/abs/2608.06702",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "PHOENIX uses multi-agent AI for predictive self-healing of satellites",
+          "url": "https://arxiv.org/abs/2608.07126",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Robot guide with multi-agent control and automatic scenario generation with LLM",
+          "url": "https://arxiv.org/abs/2509.10317",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "OrchestraBench evaluates multi-agent orchestration failures and recovery",
+          "url": "https://arxiv.org/abs/2608.05263",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Agentic self-driving microscopy benchmarks do not necessarily generalize to unseen tasks",
+          "url": "https://arxiv.org/abs/2608.05266",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "A systems blueprint proposes economic world models for agentic economies",
+          "url": "https://arxiv.org/abs/2608.06020",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Agentic Nesting: A New Methodology for Existing Enterprise Application Integration and Services",
+          "url": "https://arxiv.org/abs/2608.05159",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Adaptive Arena-based Contestable Argumentative Network-of-Experts for Open-Ended Care Plan Coordination",
+          "url": "https://arxiv.org/abs/2608.05391",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "DoctorAgents iteratively refines AutoML pipelines for small clinical data",
+          "url": "https://arxiv.org/abs/2608.05375",
+          "date": "2026-08-07",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "model-release",
       "count": 8,
       "recent": 6,
@@ -22836,136 +23100,46 @@
     },
     {
       "topic": "ai-research",
-      "tag": "multi-agent",
-      "count": 20,
-      "recent": 7,
-      "baseline": 2.2,
+      "tag": "gemini",
+      "count": 5,
+      "recent": 5,
+      "baseline": 0.0,
       "state": "rising",
-      "excess": 4.8,
-      "momentum": 4.8,
-      "sources": 12,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-12-01",
+      "excess": 5.0,
+      "momentum": 5.0,
+      "sources": 3,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-11-29",
       "members": [
         {
-          "title": "Philipp Schmid explains agent swarms and when to use them",
-          "url": "https://www.philschmid.de/what-are-agent-swarms",
-          "date": "2026-12-01",
+          "title": "0xMovez promotes a Google Gemini 4 Neon agent-building course",
+          "url": "https://x.com/0xMovez/status/2127050304856195145",
+          "date": "2026-11-29",
           "fresh": true
         },
         {
-          "title": "Hugging Face starts a series on training small multi-agent swarms",
-          "url": "https://huggingface.co/blog/training-swarms",
-          "date": "2026-11-26",
+          "title": "Philipp Schmid slims his agent context for Gemini 4 Neon",
+          "url": "https://www.philschmid.de/gemini-4-neon-context-engineering",
+          "date": "2026-11-25",
           "fresh": true
         },
         {
-          "title": "0xMovez promotes a T3 Code multi-model agent team setup",
-          "url": "https://x.com/0xMovez/status/2124889339444297905",
-          "date": "2026-11-23",
+          "title": "Latent Space newsletter covers Gemini 4 Neon's launch week",
+          "url": "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
+          "date": "2026-11-25",
           "fresh": true
         },
         {
-          "title": "OpenAI ships cheaper GPT-6.2 Astra and Sol to mixed early reviews",
-          "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
-          "date": "2026-11-18",
+          "title": "X user shares a custom instruction said to curb Gemini sycophancy",
+          "url": "https://x.com/realWeZZard/status/2124540611495911631",
+          "date": "2026-11-22",
           "fresh": true
         },
         {
-          "title": "UK AISI releases Transect to review long agent evaluation transcripts",
-          "url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
-          "date": "2026-11-17",
+          "title": "Theo reacts to the Gemini 4 Neon launch before testing it",
+          "url": "https://x.com/theo/status/2123207527064318174",
+          "date": "2026-11-19",
           "fresh": true
-        },
-        {
-          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
-          "url": "http://arxiv.org/abs/2611.20671v1",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "Cisco's MAS Lab builds and traces multi-agent systems from YAML specs",
-          "url": "https://github.com/ioc-project/mas-lab",
-          "date": "2026-11-04",
-          "fresh": true
-        },
-        {
-          "title": "GRSE credits multi-agent skills by contrasting repeated runs, not presence",
-          "url": "https://arxiv.org/abs/2610.27227",
-          "date": "2026-10-19",
-          "fresh": false
-        },
-        {
-          "title": "openai/openai-agents-python",
-          "url": "https://github.com/openai/openai-agents-python",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
-          "url": "https://arxiv.org/abs/2608.06865",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation",
-          "url": "https://arxiv.org/abs/2603.20986",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Scalable Long-Horizon Planning with Staggered Updates for Lifelong MAPF",
-          "url": "https://arxiv.org/abs/2608.06702",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "PHOENIX uses multi-agent AI for predictive self-healing of satellites",
-          "url": "https://arxiv.org/abs/2608.07126",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Robot guide with multi-agent control and automatic scenario generation with LLM",
-          "url": "https://arxiv.org/abs/2509.10317",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "OrchestraBench evaluates multi-agent orchestration failures and recovery",
-          "url": "https://arxiv.org/abs/2608.05263",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Agentic self-driving microscopy benchmarks do not necessarily generalize to unseen tasks",
-          "url": "https://arxiv.org/abs/2608.05266",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "A systems blueprint proposes economic world models for agentic economies",
-          "url": "https://arxiv.org/abs/2608.06020",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Agentic Nesting: A New Methodology for Existing Enterprise Application Integration and Services",
-          "url": "https://arxiv.org/abs/2608.05159",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Adaptive Arena-based Contestable Argumentative Network-of-Experts for Open-Ended Care Plan Coordination",
-          "url": "https://arxiv.org/abs/2608.05391",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "DoctorAgents iteratively refines AutoML pipelines for small clinical data",
-          "url": "https://arxiv.org/abs/2608.05375",
-          "date": "2026-08-07",
-          "fresh": false
         }
       ]
     },
@@ -23244,45 +23418,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "gemini",
-      "count": 4,
-      "recent": 4,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 4.0,
-      "momentum": 4.0,
-      "sources": 3,
-      "first_seen": "2026-11-19",
-      "last_seen": "2026-11-25",
-      "members": [
-        {
-          "title": "Philipp Schmid slims his agent context for Gemini 4 Neon",
-          "url": "https://www.philschmid.de/gemini-4-neon-context-engineering",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "Latent Space newsletter covers Gemini 4 Neon's launch week",
-          "url": "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "X user shares a custom instruction said to curb Gemini sycophancy",
-          "url": "https://x.com/realWeZZard/status/2124540611495911631",
-          "date": "2026-11-22",
-          "fresh": true
-        },
-        {
-          "title": "Theo reacts to the Gemini 4 Neon launch before testing it",
-          "url": "https://x.com/theo/status/2123207527064318174",
-          "date": "2026-11-19",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "prompt-caching",
       "count": 5,
       "recent": 4,
@@ -23430,6 +23565,69 @@
           "title": "vLLM anatomy explains paged attention and continuous batching for high-throughput serving",
           "url": "https://www.aleksagordic.com/blog/vllm",
           "date": "2026-08-06",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "guardrails",
+      "count": 8,
+      "recent": 4,
+      "baseline": 0.7,
+      "state": "rising",
+      "excess": 3.3,
+      "momentum": 3.3,
+      "sources": 7,
+      "first_seen": "2026-08-09",
+      "last_seen": "2026-11-24",
+      "members": [
+        {
+          "title": "Study finds 25 multilingual decision models overconfident outside English",
+          "url": "https://arxiv.org/abs/2611.33307",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Chainguard describes how scoped agents and a separate reviewer ship upstream releases",
+          "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale",
+          "date": "2026-11-23",
+          "fresh": true
+        },
+        {
+          "title": "Google explains how Duplex phone-calling moved from narrow models to Gemini",
+          "url": "https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/",
+          "date": "2026-11-20",
+          "fresh": true
+        },
+        {
+          "title": "JioStar architect says production evals need a validated judge and monitoring",
+          "url": "https://openai.com/index/jiostar-vijay-seshadri",
+          "date": "2026-11-11",
+          "fresh": true
+        },
+        {
+          "title": "alphaXiv says its 4B decision model nearly matches Jev except sarcasm",
+          "url": "https://x.com/askalphaxiv/status/2116199951835582507",
+          "date": "2026-10-30",
+          "fresh": false
+        },
+        {
+          "title": "DecisionPivot: router/guardrail decision models with near-equal accuracy diverge sharply on contrast pairs",
+          "url": "https://arxiv.org/abs/2610.28522",
+          "date": "2026-10-20",
+          "fresh": false
+        },
+        {
+          "title": "openai/openai-agents-python",
+          "url": "https://github.com/openai/openai-agents-python",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Quoting Claude Opus 5 system prompt",
+          "url": "https://simonwillison.net/2026/Aug/9/claude-opus-5-system-prompt/#atom-everything",
+          "date": "2026-08-09",
           "fresh": false
         }
       ]
@@ -23934,63 +24132,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "guardrails",
-      "count": 7,
-      "recent": 3,
-      "baseline": 0.7,
-      "state": "rising",
-      "excess": 2.3,
-      "momentum": 2.3,
-      "sources": 6,
-      "first_seen": "2026-08-09",
-      "last_seen": "2026-11-24",
-      "members": [
-        {
-          "title": "Study finds 25 multilingual decision models overconfident outside English",
-          "url": "https://arxiv.org/abs/2611.33307",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "Google explains how Duplex phone-calling moved from narrow models to Gemini",
-          "url": "https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/",
-          "date": "2026-11-20",
-          "fresh": true
-        },
-        {
-          "title": "JioStar architect says production evals need a validated judge and monitoring",
-          "url": "https://openai.com/index/jiostar-vijay-seshadri",
-          "date": "2026-11-11",
-          "fresh": true
-        },
-        {
-          "title": "alphaXiv says its 4B decision model nearly matches Jev except sarcasm",
-          "url": "https://x.com/askalphaxiv/status/2116199951835582507",
-          "date": "2026-10-30",
-          "fresh": false
-        },
-        {
-          "title": "DecisionPivot: router/guardrail decision models with near-equal accuracy diverge sharply on contrast pairs",
-          "url": "https://arxiv.org/abs/2610.28522",
-          "date": "2026-10-20",
-          "fresh": false
-        },
-        {
-          "title": "openai/openai-agents-python",
-          "url": "https://github.com/openai/openai-agents-python",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Quoting Claude Opus 5 system prompt",
-          "url": "https://simonwillison.net/2026/Aug/9/claude-opus-5-system-prompt/#atom-everything",
-          "date": "2026-08-09",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "harness-design",
       "count": 8,
       "recent": 3,
@@ -24264,6 +24405,33 @@
           "title": "Anthropic shares how it designs, runs and grades model safety evaluations",
           "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
           "date": "2026-11-13",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "image-generation",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-11-28",
+      "last_seen": "2026-11-30",
+      "members": [
+        {
+          "title": "Canva says evals are built alongside its Craft image model",
+          "url": "https://latent.space/p/canva/",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Simon Willison finds code-written images easier to edit than image-model output",
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "date": "2026-11-28",
           "fresh": true
         }
       ]
@@ -27741,6 +27909,33 @@
     },
     {
       "topic": "ai-research",
+      "tag": "ci",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-08-09",
+      "last_seen": "2026-11-23",
+      "members": [
+        {
+          "title": "Chainguard describes how scoped agents and a separate reviewer ship upstream releases",
+          "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale",
+          "date": "2026-11-23",
+          "fresh": true
+        },
+        {
+          "title": "GitHub Models is now retired",
+          "url": "https://simonwillison.net/2026/Aug/9/github-models-is-now-retired/#atom-everything",
+          "date": "2026-08-09",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "creativity",
       "count": 2,
       "recent": 1,
@@ -28409,6 +28604,33 @@
         {
           "title": "Equivariant Sparse Autoencoders: Mechanistic Interpretability of Neural Networks on Symmetric Data",
           "url": "https://arxiv.org/abs/2511.09432",
+          "date": "2026-08-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "svg",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-11-28",
+      "members": [
+        {
+          "title": "Simon Willison finds code-written images easier to edit than image-model output",
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "date": "2026-11-28",
+          "fresh": true
+        },
+        {
+          "title": "Symbolic Graphics Programming with Large Language Models",
+          "url": "https://arxiv.org/abs/2509.05208",
           "date": "2026-08-10",
           "fresh": false
         }

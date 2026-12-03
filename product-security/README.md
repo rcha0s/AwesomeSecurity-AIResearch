@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_9 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [105 held for review](../REVIEW.md)._
+_10 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [108 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -44,6 +44,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Unpatched Cacti zero-day gives guests remote code execution in four HTTP requests](https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html)**
 - **[Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT](https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html)**
 - **[Attackers accessed ID documents in Colorado's myColorado app, affecting about 100,000](https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/)**
+- **[North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories](https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html)**
 - **[1Password says a possibly compromised employee GitHub account exposed customer data](https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/)**
 - **[Remus infostealer steals Gmail with a fake Google Sheets Chrome extension](https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/)**
 - **[Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433)**
@@ -372,7 +373,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Application Security | 6 |
+| Application Security | 7 |
 | Vulnerability Research & Red Teaming | 2 |
 | Software Supply Chain | 1 |
 
@@ -396,6 +397,9 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Chainguard shows AI models chain low-severity findings into high-severity attack paths](appsec/undated-chainguard-shows-ai-models-chain-low-severity-findings-into.md)** · composite **46.93** · Nov 30, 2026  
   Shorten SLAs for low and medium findings and run an LLM chain-finding pass over your backlog before an attacker does.  
   _[Chainguard Unchained](https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore)_
+- **[Chainguard's Thwart template engine removes Java template injection by design](appsec/undated-chainguard-s-thwart-template-engine-removes-java-template-in.md)** · composite **43.93** · Nov 24, 2026  
+  Template injection comes from what the old engines allow templates to do, so the fix is a different interface, not a better sandbox; the migration claims are the vendor's own.  
+  _[Chainguard Unchained](https://www.chainguard.dev/unchained/project-theseus-thwart-removes-template-injection-from-java-web-apps)_
 
 ## Vulnerability Research & Red Teaming
 

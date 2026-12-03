@@ -7254,6 +7254,75 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "project-theseus-thwart-removes-template-injectio-34d931e4ee",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
+      "title": "Chainguard's Thwart template engine removes Java template injection by design",
+      "source_url": "https://www.chainguard.dev/unchained/project-theseus-thwart-removes-template-injection-from-java-web-apps",
+      "summary": "Chainguard released Thwart, a Spring template engine that compiles templates to Java at build time, so nothing interprets a template at runtime. It is not a drop-in replacement. Chainguard says its Athena data shows 13 injection bugs for every memory-safety bug in the Java, Python and JavaScript libraries it confirmed, though that data skews toward the application layer.",
+      "takeaway": "Template injection comes from what the old engines allow templates to do, so the fix is a different interface, not a better sandbox; the migration claims are the vendor's own.",
+      "lessons": [
+        {
+          "point": "Thwart compiles templates to Java at build time, so server-side template injection is impossible by construction, according to Chainguard.",
+          "excerpt": "Because nothing interprets a template at runtime, server-side template injection is impossible by construction.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Chainguard's Athena data shows 13 injection bugs for every memory-safety bug, in data it says is skewed toward the application layer.",
+          "excerpt": "That's thirteen injection bugs for every memory-safety bug.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "In Chainguard's own test, a coding agent migrated 18 open source apps onto Thwart with no human help, and all 18 built and passed their own tests.",
+          "excerpt": "a fresh coding agent migrated 18 real open source apps, written against six different template engines, with no human help",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Evaluate build-time template compilation for legacy Java apps",
+        "detail": "For Spring apps still on Thymeleaf, JSP, FreeMarker or Velocity, assess whether compiling templates at build time (as Thwart does) is feasible. Expect to change template interfaces; it is not a drop-in swap, and the migration results come from Chainguard's own test."
+      },
+      "tags": [
+        "template-injection",
+        "java",
+        "spring",
+        "chainguard"
+      ],
+      "scores": {
+        "novelty": 55,
+        "relevance": 68,
+        "newness": 0,
+        "credibility": 46.9,
+        "composite": 43.93,
+        "scored_at": "2026-11-29T17:39:37+00:00"
+      },
+      "prior_art": "Chainguard Athena entries in the pool; no Thwart or Project Theseus entry found.",
+      "verified": true,
+      "verify_note": "Verifier found all lessons supported; the claims are vendor-reported and the engine is not formally verified.",
+      "related_claims": [],
+      "article_url": "https://www.chainguard.dev/unchained/project-theseus-thwart-removes-template-injection-from-java-web-apps",
+      "published": "2026-11-24",
+      "raw_path": "data/_raw/project-theseus-thwart-removes-template-injectio-34d931e4ee.txt",
+      "source_id": "rss:https-www-chainguard-dev-unchained-rss-xml",
+      "source_rank": 46.9,
+      "discovered_via": "rss",
+      "source_name": "Chainguard Unchained",
+      "id": "chainguard-s-thwart-template-engine-removes-java-0e7ef0ce1a",
+      "retrieved_at": "2026-11-29T17:39:36+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "php-shares-mitigation-for-new-rce-vulnerability-17a56684d0",
       "topic": "product-security",
       "domain": "ps.appsec",
@@ -10383,6 +10452,84 @@
       "needs_review": true,
       "grounding_score": null,
       "domain_label": "Supply Chain / Policy"
+    },
+    {
+      "candidate_id": "north-korea-linked-polinrider-poisons-over-7-600-0ed3592ded",
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "title": "North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories",
+      "source_url": "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html",
+      "summary": "Apiiro counts at least 7,609 compromised GitHub repositories, most owned by real, long-lived developer accounts. SafeDep found a 58-line Python loader in 375 public repositories that reads an Ethereum wallet to get JavaScript and a command-and-control address. No evidence shows the loader was distributed through PyPI or npm.",
+      "takeaway": "Treat a cloned or forked repository as untrusted code: loaders hide in files that run on import, such as conftest.py, and commit history can be rewritten to look clean.",
+      "lessons": [
+        {
+          "point": "PolinRider has compromised over 7,600 GitHub repositories, some now carrying a Python loader for next-stage payloads.",
+          "excerpt": "The threat actors behind the PolinRider campaign have compromised over 7,600 GitHub repositories, in some cases planting a Python loader capable of delivering next-stage payloads",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The Python loader hides in a small utils package or in conftest.py, so it runs when that file is imported.",
+          "excerpt": "The loader hides in a small utils package or in conftest.py",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "In one pull-request wave, the malicious commit stayed on the branch for 30-40 minutes and was then force-pushed away, so the final diff looked clean.",
+          "excerpt": "the payload stayed on the branch for 30-40 minutes and was then force-pushed away, so the final diff looked clean",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "SafeDep found no evidence that the Python loader was distributed through PyPI or npm.",
+          "excerpt": "There is no evidence that the loader has been distributed via PyPI or npm.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Review imported helper files before running a cloned repository",
+        "detail": "Before running tests or builds on a cloned or forked repository, check conftest.py, utils packages and build configs for code that runs on import, especially anything that reads from a blockchain wallet or fetches remote scripts. Do not rely on the final pull-request diff alone, because the payload can be force-pushed away."
+      },
+      "tags": [
+        "supply-chain",
+        "github",
+        "north-korea",
+        "malware-loader"
+      ],
+      "scores": {
+        "novelty": 40,
+        "relevance": 72,
+        "newness": 0,
+        "credibility": 44.9,
+        "composite": 40.33,
+        "scored_at": "2026-11-29T17:39:37+00:00"
+      },
+      "prior_art": "PolinRider / NullReceiver and fake-recruitment write-ups already in the product-security pool; the conftest.py hiding place and force-push dwell time are new.",
+      "verified": true,
+      "verify_note": "Verifier found all four lessons supported; the 30-40 minute dwell time is one maintainer's account of one wave.",
+      "related_claims": [],
+      "threat": "A compromised developer account rewrites repository commits to hide a loader that runs when a victim clones, builds or imports the project.",
+      "conditions": "The victim runs, builds, tests or opens the cloned project in an editor that runs workspace tasks.",
+      "mitigations": "Review helper files and build configs in cloned repositories before running them, block force-push on protected branches, and rotate GitHub tokens on any machine that ran an untrusted project.",
+      "article_url": "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html",
+      "published": "2026-11-26",
+      "raw_path": "data/_raw/north-korea-linked-polinrider-poisons-over-7-600-0ed3592ded.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "north-korea-linked-polinrider-has-poisoned-over-7d581a19b1",
+      "retrieved_at": "2026-11-29T17:39:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "product-security",
@@ -18411,6 +18558,74 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "what-chasing-the-holy-grail-of-hacking-was-like-f493960933",
+      "topic": "product-security",
+      "domain": "ps.offensive",
+      "kind": "story",
+      "title": "Xint team says its AI harness found five nginx flaws",
+      "source_url": "https://www.darkreading.com/vulnerabilities-threats/chasing-holy-grail-hacking",
+      "summary": "A Dark Reading commentary by the team behind the Xint system says an LLM-based harness scanned roughly 50,000 lines of nginx code without a human guiding it and surfaced its most severe nginx finding. The team confirmed five exploitable flaws, which it calls nginx2root. The piece gives no CVE ids, false-positive counts or technical detail.",
+      "takeaway": "AI-assisted bug hunting can now reach mature, widely deployed code, but this account is the vendor's own and the human validation work is the part that made it count.",
+      "lessons": [
+        {
+          "point": "In a 90-minute scan of about 50,000 lines of nginx code with no human guiding it, the team's system surfaced its most severe nginx finding.",
+          "excerpt": "during a 90-minute scan that covered roughly 50,000 lines of code (without a human researcher guiding it), the system surfaced what would become our most severe nginx finding",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The team ended up with five distinct exploitable nginx vulnerabilities, which it calls nginx2root.",
+          "excerpt": "Eventually, we had identified five distinct, exploitable vulnerabilities in nginx, which we called nginx2root.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The authors say AI did not hack nginx on its own: years of research and human validation stood behind the system.",
+          "excerpt": "AI didn't magically hack nginx on its own. There were years of research behind the system",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Budget human validation into AI-assisted vulnerability research",
+        "detail": "When using an LLM harness for bug hunting, plan for the human steps the authors describe: trying to disprove each finding, checking exploitability, and coordinating disclosure before details are public."
+      },
+      "tags": [
+        "ai-assisted-vuln-research",
+        "nginx",
+        "disclosure"
+      ],
+      "scores": {
+        "novelty": 30,
+        "relevance": 55,
+        "newness": 0,
+        "credibility": 35.8,
+        "composite": 30.87,
+        "scored_at": "2026-11-29T17:39:37+00:00"
+      },
+      "prior_art": "The pool already has the F5 NGINX five-flaw patch story (NGINX2Root) and Xint entries; only the 90-minute unguided-scan figure is new.",
+      "verified": true,
+      "verify_note": "Verifier found all lessons supported; the piece is vendor commentary with no technical detail.",
+      "related_claims": [],
+      "article_url": "https://www.darkreading.com/vulnerabilities-threats/chasing-holy-grail-hacking",
+      "published": "2026-11-24",
+      "raw_path": "data/_raw/what-chasing-the-holy-grail-of-hacking-was-like-f493960933.txt",
+      "source_id": "rss:https-www-darkreading-com-rss-xml",
+      "source_rank": 35.8,
+      "discovered_via": "rss",
+      "source_name": "Dark Reading",
+      "id": "xint-team-says-its-ai-harness-found-five-nginx-f-5c8c8f4317",
+      "retrieved_at": "2026-11-29T17:39:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "email-cyber-attacks-becoming-more-precise-and-ev-acfd2188a8",
       "topic": "product-security",
       "domain": "ps.identity",
@@ -19634,7 +19849,15 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "story_corroboration": [
+        {
+          "name": "@gvieri via Hacker News",
+          "url": "https://www.engadget.com/2329389/google-will-soon-share-android-developers-addresses-publicly/",
+          "tier": "",
+          "published": null
+        }
+      ]
     },
     {
       "id": "borrowed-code-real-consequences-what-optimjack-t-8933328e06",
@@ -19856,6 +20079,68 @@
       "verified": true,
       "id": "xbow-argues-ecb-action-plans-need-ai-driven-test-0c88160e0f",
       "retrieved_at": "2026-11-24T18:16:40+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "candidate_id": "don-t-point-a-model-at-the-codebase-and-call-it-274d94f9c0",
+      "topic": "product-security",
+      "domain": "ps.ai-code",
+      "kind": "story",
+      "title": "Semgrep says a bare model cannot replace an agentic AppSec platform",
+      "source_url": "https://semgrep.dev/blog/2026/agentic-appsec-platform-vs-prompting-a-model",
+      "summary": "A Semgrep vendor post argues that pointing a frontier model at a codebase gives different findings on each run and no sign of when it is done. It reports that a finding raised inside the coding agent was fixed more than three times as often as a pull-request comment (36 percent vs 10 percent). The figures are the vendor's own and the post sells its platform.",
+      "takeaway": "Findings shown inside the coding agent get fixed faster, but this is marketing with unmeasured methodology; test it on your own data before relying on it.",
+      "lessons": [
+        {
+          "point": "Semgrep says a model on its own is a gamble: results change each run and it cannot say when it is done.",
+          "excerpt": "a model on its own is a slot machine: put in your tokens and then every run is a gamble",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "Semgrep reports a finding raised inside the coding agent was more than three times as likely to be fixed as one in a pull-request comment (36 percent vs 10 percent); this is the vendor's own data.",
+          "excerpt": "A finding raised inside the coding agent was more than three times as likely to get fixed as one raised as a PR comment (36 percent vs 10 percent)",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Surface security findings where the coding agent works",
+        "detail": "Consider raising security findings inside the coding agent loop instead of only on pull requests, and measure the fix rate in your own repositories because the vendor gives no methodology."
+      },
+      "tags": [
+        "agentic-appsec",
+        "semgrep",
+        "vendor-claims"
+      ],
+      "scores": {
+        "novelty": 20,
+        "relevance": 50,
+        "newness": 0,
+        "credibility": 46.1,
+        "composite": 27.91,
+        "scored_at": "2026-11-29T17:39:37+00:00"
+      },
+      "prior_art": "Semgrep Guardian, Mandoline and Context Layer posts already in the pool.",
+      "verified": true,
+      "verify_note": "Verifier found both lessons supported but vendor-sourced with no stated methodology.",
+      "related_claims": [],
+      "article_url": "https://semgrep.dev/blog/2026/agentic-appsec-platform-vs-prompting-a-model",
+      "published": "2026-11-24",
+      "raw_path": "data/_raw/don-t-point-a-model-at-the-codebase-and-call-it-274d94f9c0.txt",
+      "source_id": "rss:https-semgrep-dev-blog-rss",
+      "source_rank": 46.1,
+      "discovered_via": "rss",
+      "source_name": "Semgrep Blog",
+      "id": "semgrep-says-a-bare-model-cannot-replace-an-agen-be88a415ed",
+      "retrieved_at": "2026-11-29T17:39:36+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -23737,6 +24022,62 @@
           "published": null
         }
       ]
+    },
+    {
+      "candidate_id": "markets-coverages-marsh-starts-dedicated-cyber-c-f26e81ffce",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "title": "Marsh launches Cyber Aviation, a cyber insurance form for airlines",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/11/24/893585.htm",
+      "summary": "Marsh announced Cyber Aviation, an aviation-specific cyber insurance form for global airlines. It can be backed by Marsh's excess cyber facility. This is an insurance product announcement with no security finding.",
+      "takeaway": "Insurance market news; no technical lesson for a security engineer.",
+      "lessons": [
+        {
+          "point": "Marsh announced an aviation-specific cyber insurance form for global airlines.",
+          "excerpt": "Marsh announced the launch of Cyber Aviation, a broad aviation-specific cyber insurance form designed to help global airlines.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "No action",
+        "detail": "Business news only; nothing to apply to a security program."
+      },
+      "tags": [
+        "cyber-insurance",
+        "aviation"
+      ],
+      "scores": {
+        "novelty": 10,
+        "relevance": 10,
+        "newness": 0,
+        "credibility": 37.5,
+        "composite": 11.62,
+        "scored_at": "2026-11-29T17:39:37+00:00"
+      },
+      "prior_art": "none",
+      "verified": false,
+      "verify_note": "Not independently verified: off-topic insurance news scored low.",
+      "verify_reason": "scoring",
+      "related_claims": [],
+      "article_url": "https://www.insurancejournal.com/news/national/2026/11/24/893585.htm",
+      "published": "2026-11-24",
+      "raw_path": "data/_raw/markets-coverages-marsh-starts-dedicated-cyber-c-f26e81ffce.txt",
+      "source_id": "rss:https-www-insurancejournal-com-rss-news-national",
+      "source_rank": 37.5,
+      "discovered_via": "rss",
+      "source_name": "Insurance Journal (national)",
+      "id": "marsh-launches-cyber-aviation-a-cyber-insurance-1463020caf",
+      "retrieved_at": "2026-11-29T17:39:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "product-security",

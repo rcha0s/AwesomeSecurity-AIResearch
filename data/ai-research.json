@@ -2916,6 +2916,75 @@
       ]
     },
     {
+      "candidate_id": "this-shit-is-hard-shipping-upstream-releases-at-d5a7745680",
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "Chainguard describes how scoped agents and a separate reviewer ship upstream releases",
+      "source_url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale",
+      "summary": "Chainguard's Factory builds more than 30,000 packages and uses agents to find new upstream releases and fix broken builds. The updater agent may change only the package it works on, its patches and tests. A separate review bot never talks to it, so a failed review is just another failed CI check.",
+      "takeaway": "Scope what an agent may edit, verify everything it cites against the real source, and keep its reviewer separate so it cannot argue past it; this is the vendor's design, with no measured results.",
+      "lessons": [
+        {
+          "point": "The update agent can only change the package it is working on plus that package's patches and tests; anything beyond that is for a person.",
+          "excerpt": "The updater can only change the package it's working on, plus that package's patches and tests.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The reviewer never talks to the updater, so a failed review is just another failed CI check and the updater cannot argue its way past the reviewer.",
+          "excerpt": "The two bots never talk to each other. To the updater, a failed review is just another failed CI check to fix, so it can't argue its way past the reviewer.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Every tag and release the discovery agent cites is looked up in the real repository or API, and one that does not exist is dropped.",
+          "excerpt": "Every tag and release it cites is looked up in the real repository or API.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Separate the agent from its reviewer and verify cited facts",
+        "detail": "In an agent harness that edits code, restrict the writable scope, run the reviewer as an independent check the agent sees only as a failed CI result, and re-check every external reference the agent cites against the real source."
+      },
+      "tags": [
+        "agent-harness",
+        "guardrails",
+        "ci",
+        "chainguard"
+      ],
+      "scores": {
+        "novelty": 40,
+        "relevance": 75,
+        "newness": 0,
+        "credibility": 46.9,
+        "composite": 41.53,
+        "scored_at": "2026-11-29T17:39:37+00:00"
+      },
+      "prior_art": "Pool claim 'gate-agent-prs-with-automated-checks' and the Chainguard microVM entry cover the generic idea; the reviewer isolation and lookup-or-drop check are less covered.",
+      "verified": true,
+      "verify_note": "Verifier found all lessons supported; vendor design description with no measured results.",
+      "related_claims": [],
+      "article_url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale",
+      "published": "2026-11-23",
+      "raw_path": "data/_raw/this-shit-is-hard-shipping-upstream-releases-at-d5a7745680.txt",
+      "source_id": "rss:https-www-chainguard-dev-unchained-rss-xml",
+      "source_rank": 46.9,
+      "discovered_via": "rss",
+      "source_name": "Chainguard Unchained",
+      "id": "chainguard-describes-how-scoped-agents-and-a-sep-290f565705",
+      "retrieved_at": "2026-11-29T17:39:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "realwezzard-antigravity-agent-harness-agy-0845a84a8e",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -9565,7 +9634,15 @@
         "issues": []
       },
       "grounding_score": 1.0,
-      "corroborating_sources": []
+      "corroborating_sources": [],
+      "story_corroboration": [
+        {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
+          "tier": "medium",
+          "published": null
+        }
+      ]
     },
     {
       "candidate_id": "agent-ai-coding-dictionary-163b16e43b",
@@ -10724,6 +10801,62 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "code-driven-ai-illustrations-are-more-useful-tha-1fde6f26e0",
+      "topic": "ai-research",
+      "domain": "air.models",
+      "kind": "story",
+      "title": "Simon Willison finds code-written images easier to edit than image-model output",
+      "source_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "summary": "Simon Willison argues that frontier text models can now draw useful 2D images as code such as SVG, and that code-defined images can be edited further without the glitches of image-output models. He tried it with Gemini 4 Neon on a poster. This is one author's observation, not a measured result.",
+      "takeaway": "A model with a coding agent can produce images through any scripted output, so edits are more code, not another round of image generation.",
+      "lessons": [
+        {
+          "point": "Because the images are defined in code, the model or a person can edit them further without the weirdness of iterating with an image-output model.",
+          "excerpt": "because these images are _defined using code_ you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Ask for images as code when you need editable output",
+        "detail": "When a coding agent needs to produce a diagram or poster, ask for SVG, HTML or a script so later edits are code changes."
+      },
+      "tags": [
+        "image-generation",
+        "svg",
+        "frontier-models"
+      ],
+      "scores": {
+        "novelty": 18,
+        "relevance": 22,
+        "newness": 0,
+        "credibility": 48.8,
+        "composite": 19.32,
+        "scored_at": "2026-11-29T17:39:37+00:00"
+      },
+      "prior_art": "No close entry; the idea is widely held and Willison's earlier SVG work covers it.",
+      "verified": true,
+      "verify_note": "Verifier found both lessons supported; opinion from one author's experience.",
+      "related_claims": [],
+      "article_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "published": "2026-11-28",
+      "raw_path": "data/_raw/code-driven-ai-illustrations-are-more-useful-tha-1fde6f26e0.txt",
+      "source_id": "rss:https-simonwillison-net-atom-everything",
+      "source_rank": 48.8,
+      "discovered_via": "rss",
+      "source_name": "Simon Willison's Weblog",
+      "id": "simon-willison-finds-code-written-images-easier-0ba5c28692",
+      "retrieved_at": "2026-11-29T17:39:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "the-web-is-more-than-enough-by-paul-ford-990de2bb3f",
       "topic": "ai-research",
       "domain": "air.models",
@@ -10784,6 +10917,62 @@
       "retrieved_at": "2026-11-09T17:53:09+00:00",
       "needs_review": true,
       "readability_rewrite": "reverted summary",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "candidate_id": "0xmovez-f-ck-google-just-released-a-1-hour-cours-349dba57f1",
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "0xMovez promotes a Google Gemini 4 Neon agent-building course",
+      "source_url": "https://x.com/0xMovez/status/2127050304856195145",
+      "summary": "An X post says Google released a one-hour course on building AI agents with Gemini 4 Neon, plus a GEMINI.md file of design patterns. The poster claims most people use the model at a fraction of its power and that the right harness fixes this. The post is promotional and shows no course content.",
+      "takeaway": "Promotional post with no technical detail; the course itself is the source to check.",
+      "lessons": [
+        {
+          "point": "The poster says setting up the right harness gets far more out of the model; this is a promotional claim with no evidence.",
+          "excerpt": "get 100% out of it by setting up the right harness.",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Check the course before adopting its patterns",
+        "detail": "If you use Gemini 4 Neon, read the course and its GEMINI.md patterns directly; the post gives no way to judge them."
+      },
+      "tags": [
+        "gemini",
+        "agent-harness",
+        "promotion"
+      ],
+      "scores": {
+        "novelty": 8,
+        "relevance": 25,
+        "newness": 0,
+        "credibility": 60.0,
+        "composite": 18.9,
+        "scored_at": "2026-11-29T17:39:37+00:00"
+      },
+      "prior_art": "Gemini 4 Neon launch-week coverage and harness posts already in the pool.",
+      "verified": true,
+      "verify_note": "Verifier found the lesson supported as a report of the post; promotional, no technical detail.",
+      "related_claims": [],
+      "article_url": null,
+      "published": "2026-11-29",
+      "raw_path": "data/_raw/0xmovez-f-ck-google-just-released-a-1-hour-cours-349dba57f1.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "id": "0xmovez-promotes-a-google-gemini-4-neon-agent-bu-0c7b03c3eb",
+      "retrieved_at": "2026-11-29T17:39:36+00:00",
+      "needs_review": true,
       "readability": {
         "score": 100,
         "passed": true,
@@ -11196,6 +11385,61 @@
       "discovered_via": "rss",
       "source_name": "Simon Willison's Weblog",
       "retrieved_at": "2026-11-27T17:43:02+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "candidate_id": "askalphaxiv-new-problem-solving-capabilities-can-fdce16d4c2",
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "alphaXiv shares a paper on multi-agent LLM collective intelligence",
+      "source_url": "https://x.com/askalphaxiv/status/2127068842128207954",
+      "summary": "An alphaXiv post introduces a paper on Recursive Collective Intelligence. It claims new problem-solving capabilities can emerge when multi-agent LLM systems share information, beyond what adding compute achieves. The saved text is a two-line teaser with no method or results.",
+      "takeaway": "Treat this as a pointer to a paper, not evidence: the post gives no method or results.",
+      "lessons": [
+        {
+          "point": "The post claims new problem-solving capabilities can emerge when multi-agent LLM systems collaborate, beyond what more compute achieves.",
+          "excerpt": "New problem-solving capabilities can emerge when Multi-agent LLM systems collaborate, surpassing what simply adding more compute can achieve.",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Read the paper before acting on the claim",
+        "detail": "Find the Recursive Collective Intelligence paper and check its method and results; the post alone gives none."
+      },
+      "tags": [
+        "multi-agent",
+        "paper-pointer"
+      ],
+      "scores": {
+        "novelty": 10,
+        "relevance": 20,
+        "newness": 0,
+        "credibility": 60.0,
+        "composite": 18.0,
+        "scored_at": "2026-11-29T17:39:37+00:00"
+      },
+      "prior_art": "None found for Recursive Collective Intelligence in the pool.",
+      "verified": true,
+      "verify_note": "Verifier found the lesson supported as a report of the post; the source is a teaser with no evidence.",
+      "related_claims": [],
+      "article_url": null,
+      "published": "2026-11-29",
+      "raw_path": "data/_raw/askalphaxiv-new-problem-solving-capabilities-can-fdce16d4c2.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "id": "alphaxiv-shares-a-paper-on-multi-agent-llm-colle-fe99ca6481",
+      "retrieved_at": "2026-11-29T17:39:36+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,

@@ -2,7 +2,7 @@
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-23 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+24 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -97,7 +97,7 @@ _Not new ideas, but what the field is watching right now — held back by the no
 **📈 Emerging trends**
 
 - **exploited-in-the-wild** (🔺 rising) — 35 findings from 4 sources since 2026-09-23.
-- **supply-chain** (🔺 rising) — 55 findings from 28 sources since 2026-06-30.
+- **supply-chain** (🔺 rising) — 56 findings from 28 sources since 2026-06-30.
 - **artex** (🔺 rising) — 9 findings from 8 sources since 2026-10-21.
 
 [→ Full Product Security database](product-security/README.md)
@@ -138,7 +138,7 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 - **coding-agents** (🔺 rising) — 21 findings from 15 sources since 2026-07-21.
 - **opinion** (🔺 rising) — 13 findings from 7 sources since 2026-10-25.
-- **claude-code** (🔺 rising) — 17 findings from 13 sources since 2026-06.
+- **agent-harness** (🔺 rising) — 20 findings from 15 sources since 2026-07-28.
 
 [→ Full AI Research database](ai-research/README.md)
 
