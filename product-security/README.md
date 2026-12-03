@@ -2,12 +2,31 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-11-30 · ranked by composite · findings from the latest 31 days · [100 held for review](../REVIEW.md)._
+_9 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [104 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Malicious npm packages stay installable for days, so install-time layers must hold](https://safedep.io/blog/npm-malware-window-databricks-5400-packages)**
+  _Why now: Measured takedown latency across about 5,400 malicious npm packages supports cooldown and sandbox defenses (vendor post, data from Databricks). · trending · timely · high-relevance_
+- **[WhatsApp and Telegram push older iPhone users to update amid iOS attacks](https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/)**
+- **[HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises](https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html)**
+- **[Google patches 229 vulnerabilities in Chrome 158, including 21 critical ones](https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/)**
+- **[Rival Security emerges from stealth with $10 million for security AI agents](https://www.securityweek.com/rival-security-launches-with-10-million-and-a-pay-for-results-pricing-model/)**
+- **[AI-assisted attacker planted PHP shells on three ISP servers in 13 minutes](https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html)**
+- **[Django patches critical GeoDjango flaw Django4shell that enables RCE](https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html)**
+- **[Google fixed 85 Android flaws, three allowing code execution without user action](https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html)**
+- **[Trail of Bits says Anthropic's lattice algorithms do not break post-quantum cryptography](https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/)**
+- **[Imperva says its protections blocked AI pentesting tool Artex in testing](https://www.imperva.com/blog/stopping-ai-driven-penetration-testing-tools-at-the-edge-how-imperva-detects-and-blocks-tools-like-artex/)**
+- **[Miessler asks whether sensitive companies should host their own GitHub and Slack](https://x.com/DanielMiessler/status/2127909797504901608)**
+- **[Canada says an AI-assisted attack breached its export permit system](https://www.theregister.com/security/2026/12/01/canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-ai-enabled-attackers/5313677)**
+- **[StepSecurity traces how stolen GitHub tokens can lead to production access](https://www.stepsecurity.io/blog/developer-github-cicd-cloud-attack-path)**
+- **[Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math](https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html)**
+- **[Attackers exploit critical WP Rocket plugin flaw for unauthenticated RCE](https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html)**
+- **[Four trojanized 2FA and AI apps slipped onto Microsoft Store](https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/)**
+- **[Specops says AI voice cloning weakens service desk caller verification](https://www.bleepingcomputer.com/news/security/why-the-service-desk-must-rethink-identity-verification/)**
+- **[UK pensions department says AI tools enabled cyberattack on its systems](https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/)**
 - **[Ghost Bits Unicode trick lets payloads slip past WAFs to Java backends](https://www.imperva.com/blog/ghost-bits-imperva-customers-protected-against-unicode-encoding-bypass-attacks/)**
 - **[RabbitMQ management plugin OAuth2 proxy lets anonymous callers mint admin tokens](https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html)**
 - **[React2Keys campaign used React2Shell to steal secrets from 400 organizations](https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/)**
@@ -353,7 +372,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | Application Security | 6 |
 | Vulnerability Research & Red Teaming | 2 |
 | Software Supply Chain | 1 |
-| Detection, Response & Threat Intel | 1 |
 
 ## Application Security
 
@@ -390,12 +408,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](supply-chain/2026-11-malicious-npm-package-installs-hermes-agent-as-a-telegram-co.md)** · composite **55.26** · Nov 19, 2026  
   A malicious package can drop a legitimate AI agent as the implant, so treat unexpected agent installs and agent services as compromise signals.  
   _[SafeDep](https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor)_
-
-## Detection, Response & Threat Intel
-
-- **[VOLTA infostealer uses an LLM to rank victims' assets by value](detection-response/2026-10-volta-infostealer-uses-an-llm-to-rank-victims-assets-by-valu.md)** · composite **46.65** · Oct 31, 2026  
-  Crimeware now uses LLMs as the analyst who decides which victims to work first, and is built to route around refusals.  
-  _[@khalidkhair via Hacker News](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/)_
 
 ---
 

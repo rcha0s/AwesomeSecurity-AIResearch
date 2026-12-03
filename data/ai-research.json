@@ -841,6 +841,91 @@
       "grounding_score": 1.0
     },
     {
+      "topic": "ai-research",
+      "domain": "air.tooling",
+      "kind": "story",
+      "kind_reason": "New open-source training API and a third-party cost comparison, not a single-product bug notice.",
+      "title": "Modal releases Spindle, an open-source training API compatible with Tinker",
+      "summary": "Modal announced Spindle, an open-source training API that is compatible with Tinker and can be fully customized. In a case study of three tasks, askalphaxiv reports consistent cost wins and competitive throughput against Tinker, and quotes about 83% lower cost for some workloads. The saved text is a truncated social post, so the method behind the numbers is not visible.",
+      "lessons": [
+        {
+          "point": "The headline cost claim is scoped: about 83% cheaper than Tinker, and only for some workloads, not across the board.",
+          "excerpt": "~83% cheaper than Tinker for some workloads",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The comparison covered three task types (running evals, training a decision model, a multi-run RL experiment), and the result on throughput is 'competitive', not better.",
+          "excerpt": "found consistent wins on cost and competitive throughput across running evals, training a decision model, and a multi-run RL experiment.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Spindle is pitched as an open, configurable drop-in for Tinker's API, so switching cost may be low if compatibility holds.",
+          "excerpt": "open-source and configurable",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "The size and setup of the case study are cut off in the saved text, so the numbers cannot be checked from this source alone.",
+          "excerpt": "We did a case study between Tinker and Spindle across three tasks: benchmarking small models, training a 4B decision model, and",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If you fine-tune or run RL on Tinker, price a Spindle run on your own workload before trusting the 83% figure.",
+      "tags": [
+        "fine-tuning",
+        "training-infrastructure",
+        "open-source",
+        "cost",
+        "vendor-claim"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Benchmark Spindle against your current Tinker job",
+        "detail": "Pick one real training or eval job you already run on Tinker, run it on Spindle, and compare cost per run and wall-clock throughput. Check the askalphaxiv case study for its workload sizes before comparing your result to the quoted ~83%."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 30,
+        "newness": 91,
+        "credibility": 65.0,
+        "composite": 50.5,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "No existing entry covers a training-API release; nearest are fine-tuning recipe entries such as 'NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder' (ai-research.json), which are model-side, not infrastructure.",
+      "related_claims": [],
+      "source_url": "https://x.com/modal/status/2127822312099688800",
+      "article_url": null,
+      "tweet_url": "https://x.com/modal/status/2127822312099688800",
+      "author": "@modal",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/modal-spindle-is-our-open-source-tinker-compatib-0ecee3f017.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "corroborating_sources": [
+        {
+          "name": "@AryaTschand",
+          "url": "https://x.com/AryaTschand/status/2127821319668646298",
+          "published": "2026-12-01"
+        }
+      ],
+      "id": "modal-releases-spindle-an-open-source-training-a-1654ed31a1",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "1password-s-ai-patching-benchmark-is-misleading-6437abf21b",
       "article_url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
       "source_url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
@@ -2592,6 +2677,88 @@
     {
       "topic": "ai-research",
       "domain": "air.agents",
+      "kind": "story",
+      "kind_reason": "Research write-up of harness changes with benchmark results, not a vendor patch.",
+      "title": "IBM's CUGA agent gains on VAKRA by changing its harness, not its model",
+      "summary": "IBM Research ran its open-source CUGA agent on the VAKRA benchmark with GPT-OSS-120B and fixed three harness failures: tool selection from near-identical API catalogs, code-first execution on multihop tasks, and unscored final answers. Each fix became a configuration setting (native function calling, a configurable shortlister, a final-answer pipeline). Multihop success rose from 19% on an early task sample to 52.8% on the test set, and beat a LangGraph ReAct agent on the same model on all four capabilities, but a frontier model with ReAct still scores higher on three of four.",
+      "lessons": [
+        {
+          "point": "Putting a large catalog of similarly named tools straight into the prompt makes the model pick wrong tools or invent arguments; shortlist first.",
+          "excerpt": "A model cannot select from hundreds of tools that look almost the same.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "For dependent multihop steps, write-a-script-first execution passes wrong values; the agent needs to inspect each result before the next call.",
+          "excerpt": "Code-first execution commits to a full chain of tool calls before it sees one result.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The gain split is a rough estimate because the changes were not tested one at a time.",
+          "excerpt": "We estimate about 45% of the gain from function calling, 30% from the shortlister, 20% from the final-answer pipeline, and 5% from smaller changes.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "A better harness narrowed but did not close the gap to the frontier model; results come from one benchmark, one model, and single runs.",
+          "excerpt": "A better harness made the gap to the frontier model smaller on an open-weight model. It did not remove the gap.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "On open-weight models, harness choices (tool shortlisting, step-by-step execution, a controlled answer step) can narrow the gap to frontier models, but verify on your own tasks.",
+      "tags": [
+        "agent-harness",
+        "tool-selection",
+        "function-calling",
+        "open-weight-models",
+        "benchmarks",
+        "enterprise-agents"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Add a tool shortlister and a one-tool-per-step mode for dependent calls",
+        "detail": "If your agent faces a large, similar-looking tool catalog, shrink it to a small candidate set before the model chooses (embedding search, an LLM pass, or both). Use one real tool call per step, inspecting each result, for dependent chains; keep scripted multi-call execution for independent steps. Route final answers through one step with a strict format, deterministic cleanup and retries, and run regression splits of your benchmark on every harness change."
+      },
+      "scores": {
+        "novelty": 38,
+        "relevance": 68,
+        "newness": 0,
+        "credibility": 66.9,
+        "composite": 41.84,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: 'UC Berkeley finds harness overhead can double agent cost at similar accuracy' (ai-research) and the claim on tool count degrading agent performance; this adds concrete configuration points and per-capability gains on one benchmark, so it is a variation.",
+      "related_claims": [
+        "tool-count-degrades-agent-performance",
+        "few-distinct-tools-beat-many",
+        "harness-evolution-gains-need-held-out-attribution"
+      ],
+      "source_url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "article_url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/harness-engineering-through-configuration-what-v-3a810b07dd.txt",
+      "source_id": "rss:https-huggingface-co-blog-feed-xml",
+      "source_rank": 66.9,
+      "discovered_via": "rss",
+      "source_name": "Hugging Face Blog",
+      "id": "ibm-s-cuga-agent-gains-on-vakra-by-changing-its-bff0b1301a",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: title_words 13 > 12"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.agents",
       "title": "Hugging Face's funes shares agent memory from raw session text, not summaries",
       "source_url": "https://huggingface.co/blog/funes",
       "cluster": "B",
@@ -3124,6 +3291,75 @@
       "verified": true,
       "verify_note": "Verifier found every lesson supported.",
       "retrieved_at": "2026-11-26T17:46:16+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.tooling",
+      "kind": "story",
+      "kind_reason": "Vendor policy move plus user reaction; saved text has no transcript, only description and comments.",
+      "title": "Google updates its terms after users tie account bans to T3 Code",
+      "summary": "A Theo (t3.gg) video says Google is not banning people because of T3 Code, a third-party coding harness, but that many users believe it is, so Google updated its terms of service. The saved text has no transcript: only the description and viewer comments. The comments are unverified user reports, including one of an account disabled for having Claude call Antigravity and still not restored after the rule change.",
+      "lessons": [
+        {
+          "point": "The video's stated claim is that the bans are not caused by T3 Code, yet users widely think they are, and Google changed its terms in response.",
+          "excerpt": "Google is not banning people because of T3 code, but a lot of people think they are",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "One commenter reports that calling Antigravity from another agent is no longer a violation, but their already disabled account was not restored. This is a single unverified user report.",
+          "excerpt": "my gemini account is disabled for having claude call agy which is not a violation anymore but my account still doesn't work.",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If your agent harness drives a vendor's coding tool or subscription through a third-party client, read the current terms and keep a fallback model account.",
+      "tags": [
+        "terms-of-service",
+        "account-bans",
+        "third-party-harness",
+        "vendor-lock-in",
+        "coding-agents",
+        "antigravity"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Check vendor terms before routing a third-party harness through a coding-agent login",
+        "detail": "Before wiring a harness such as T3 Code to Antigravity or another vendor's subscription, read the vendor's current terms of service for third-party and agent-to-agent use. Use a separate account from your primary Google identity for experiments, and keep a second model provider configured as a fallback. The exact terms change is not in the saved text (no transcript was captured), so read Google's updated terms directly."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 20,
+        "newness": 91,
+        "credibility": 52.5,
+        "composite": 39.62,
+        "scored_at": "2026-12-02T17:58:08+00:00"
+      },
+      "verified": false,
+      "verify_reason": "factual",
+      "verify_note": "Verifier: two lessons overstated what one viewer comment shows; both were removed. Source is a video description and comments only.",
+      "prior_art": "No existing entry covers Google's terms change for Antigravity or T3 Code bans; the nearest is a Gemini 4 Carbon release entry that only mentions Antigravity CLI as an eval harness. The saved text has no transcript, so the delta cannot be assessed beyond a short description, and the item is a creator commentary video.",
+      "related_claims": [],
+      "source_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+      "article_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+      "tweet_url": null,
+      "author": "Theo - t3․gg",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/so-about-antigravity-022917f6dc.txt",
+      "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
+      "source_rank": 52.5,
+      "discovered_via": "youtube",
+      "source_name": "Theo - t3.gg",
+      "id": "google-updates-its-terms-after-users-tie-account-510e6b2ebd",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -12815,6 +13051,58 @@
         "credibility": 51.6,
         "composite": 7.74,
         "scored_at": "2026-10-28T16:52:05+00:00"
+      }
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.ml-research",
+      "title": "Astral's ty Python type checker reaches 1.0 and is recommended for production",
+      "source_url": "https://simonwillison.net/2026/Dec/1/ty/",
+      "kind": "story",
+      "kind_reason": "Tool release note",
+      "takeaway": "A fast Python type checker is now stable, and OpenAI reports it as its default for very large codebases.",
+      "summary": "Astral says its Python type checker ty has reached 1.0 and is now recommended for production, and that it is the default type checker at OpenAI across many millions of lines of Python, with a median 24x speedup and 73% lower peak memory after migrating. It supports Django when the django-types package is also installed.",
+      "lessons": [
+        {
+          "point": "Astral cites OpenAI's internal adoption as evidence that ty is ready for production.",
+          "excerpt": "is now the default and most widely-deployed type checker at OpenAI, providing coverage for many millions of lines of critical Python.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://simonwillison.net/2026/Dec/1/ty/",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/ty-1-0-ee37b6781a.txt",
+      "source_id": "rss:https-simonwillison-net-atom-everything",
+      "source_rank": 48.8,
+      "discovered_via": "rss",
+      "source_name": "Simon Willison's Weblog",
+      "id": "astral-s-ty-python-type-checker-reaches-1-0-and-247152a32d",
+      "retrieved_at": "2026-12-02T17:59:22+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "critical"
+        ],
+        "sources": 1,
+        "at": "2026-12-02"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 48.8,
+        "composite": 7.32,
+        "scored_at": "2026-12-02T17:59:23+00:00"
       }
     },
     {

@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-11-30",
+    "generated": "2026-12-03",
     "library_days": 120,
     "subcategories": [
       {
@@ -435,6 +435,42 @@
     ]
   },
   "items": [
+    {
+      "id": "ibm-s-cuga-agent-gains-on-vakra-by-changing-its-bff0b1301a",
+      "title": "IBM's CUGA agent gains on VAKRA by changing its harness, not its model",
+      "summary": "On open-weight models, harness choices (tool shortlisting, step-by-step execution, a controlled answer step) can narrow the gap to frontier models, but verify on your own tasks.",
+      "content_text": "IBM Research ran its open-source CUGA agent on the VAKRA benchmark with GPT-OSS-120B and fixed three harness failures: tool selection from near-identical API catalogs, code-first execution on multihop tasks, and unscored final answers. Each fix became a configuration setting (native function calling, a configurable shortlister, a final-answer pipeline). Multihop success rose from 19% on an early task sample to 52.8% on the test set, and beat a LangGraph ReAct agent on the same model on all four capabilities, but a frontier model with ReAct still scores higher on three of four.",
+      "date_published": "2026-12-01T00:00:00Z",
+      "tags": [
+        "Harness design",
+        "agent-harness",
+        "tool-selection",
+        "function-calling",
+        "open-weight-models",
+        "benchmarks",
+        "enterprise-agents"
+      ],
+      "_stream": {
+        "subcategory": "harness-design",
+        "tier": "watch",
+        "domain": "air.agents",
+        "source": "Hugging Face Blog",
+        "takeaway": "On open-weight models, harness choices (tool shortlisting, step-by-step execution, a controlled answer step) can narrow the gap to frontier models, but verify on your own tasks.",
+        "action": {
+          "type": "harness",
+          "title": "Add a tool shortlister and a one-tool-per-step mode for dependent calls",
+          "detail": "If your agent faces a large, similar-looking tool catalog, shrink it to a small candidate set before the model chooses (embedding search, an LLM pass, or both). Use one real tool call per step, inspecting each result, for dependent chains; keep scripted multi-call execution for independent steps. Route final answers through one step with a strict format, deterministic cleanup and retries, and run regression splits of your benchmark on every harness change."
+        },
+        "related_claims": [
+          "tool-count-degrades-agent-performance",
+          "few-distinct-tools-beat-many",
+          "harness-evolution-gains-need-held-out-attribution"
+        ],
+        "detail": null,
+        "on_site": false
+      },
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+    },
     {
       "id": "why-i-m-bullish-on-mcp-for-2027-aabf492e4b",
       "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
@@ -1371,43 +1407,6 @@
         "on_site": false
       },
       "url": "https://arxiv.org/abs/2608.05263"
-    },
-    {
-      "id": "the-frontier-ai-vulnerability-burst-industrializ-076f328753",
-      "title": "The Frontier AI Vulnerability Burst: Industrializing Autonomous Zero-Day Discovery in Open-Source Software",
-      "summary": "Autonomous AI vulnerability discovery moves the mix away from memory-corruption fuzzing (~8%) toward semantic/logic bugs (~92%), and complementarity between models is large enough that an ensemble is a defensive requirement, not an optimization.",
-      "content_text": "Unit 42 ran an autonomous agentic pipeline (NOVA) against 3,915 OSS projects across six ecosystems and reports 14,090 confirmed vulnerabilities, 99.4% previously unreported and roughly 40% high/critical under CVSS 4.0. Only 8% of findings sit in fuzzer-friendly categories (memory corruption, resource management); the remaining 92% are semantic/logic bugs (authz, path traversal, code injection, prototype pollution, SSRF). They report that multi-model ensembles are load-bearing — even the lowest-volume model contributed 93 vulnerabilities no other model found — and that the pipeline runs behind gVisor-style sandboxing while replaying PoCs.",
-      "date_published": "2026-08-04T00:00:00Z",
-      "tags": [
-        "Harness design",
-        "autonomous-vuln-discovery",
-        "multi-model-ensemble",
-        "oss-supply-chain",
-        "agentic-research",
-        "gvisor-sandbox",
-        "unit42",
-        "nova"
-      ],
-      "_stream": {
-        "subcategory": "harness-design",
-        "tier": "vetted",
-        "domain": "air.agents",
-        "source": null,
-        "takeaway": "Autonomous AI vulnerability discovery moves the mix away from memory-corruption fuzzing (~8%) toward semantic/logic bugs (~92%), and complementarity between models is large enough that an ensemble is a defensive requirement, not an optimization.",
-        "action": {
-          "type": "skill",
-          "title": "Design point for autonomous vuln-discovery harnesses",
-          "detail": "Copy NOVA's shape: multi-model ensemble for the discovery phase, dedicated 'gatekeeper' agents for verification, clean-room PoC replay in gVisor-style sandbox, and explicit accounting of paths reviewed / paths ruled out / candidates pending proof. Do not rely on any single frontier model as the discovery engine — measure per-model unique-find share on your codebase before picking a champion."
-        },
-        "related_claims": [
-          "score-evals-on-groundedness-not-headline-f1",
-          "few-distinct-tools-beat-many",
-          "coding-agents-produce-plausible-but-hallucinated-apis"
-        ],
-        "detail": null,
-        "on_site": false
-      },
-      "url": "https://unit42.paloaltonetworks.com/frontier-ai-vulnerability-burst/"
     }
   ]
 }

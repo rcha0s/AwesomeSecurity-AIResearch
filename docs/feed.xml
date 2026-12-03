@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -17,6 +17,20 @@
     <summary type="text">Treat Drupal installer exposure as an exploited issue: apply the vendor fix and make sure the installer is not reachable.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week</id>
+    <title>EDK2 network boot flaw lets attackers run code before Secure Boot</title>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week" rel="alternate" type="text/html" />
+    <summary type="text">Any server fleet that network-boots on EDK2-based firmware has a pre-OS code-execution hole, so disable PXE where you can and push your firmware vendors for updates.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week</id>
+    <title>Canada says an AI-assisted attack breached its export permit system</title>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week" rel="alternate" type="text/html" />
+    <summary type="text">Government and enterprise defenders should expect known flaws to be found and used faster by AI-enabled attackers, leaving less time to patch.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week</id>
     <title>Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT</title>
     <updated>2026-11-27T00:00:00Z</updated>
@@ -24,46 +38,11 @@
     <summary type="text">Verify installer hashes even from official sites, and hunt for the RAT's persistence rather than just reinstalling.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week</id>
-    <title>Criminals adopt ARTEX AI hacking tool to attack banks and governments</title>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week" rel="alternate" type="text/html" />
-    <summary type="text">These tools add speed and lower the skill bar rather than add new techniques, so patching and credential hygiene still decide outcomes.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nfs2root-a-12-year-old-pre-auth-remote-root-in-t-9dbee39a2c#week</id>
-    <title>OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server</title>
-    <updated>2026-11-25T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nfs2root-a-12-year-old-pre-auth-remote-root-in-t-9dbee39a2c#week" rel="alternate" type="text/html" />
-    <summary type="text">Patch and reboot every Linux NFS server on the fixed kernel branches (or confirm your distribution backport), and until then limit tcp/2049 to the storage network or turn off NFSv4.1 and 4.2.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=azure-api-management-flaw-exposed-secrets-tied-t-0020ceabf2#week</id>
-    <title>Azure API Management flaw exposed secrets, tied to Norwegian energy firm incidents</title>
-    <updated>2026-11-23T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=azure-api-management-flaw-exposed-secrets-tied-t-0020ceabf2#week" rel="alternate" type="text/html" />
-    <summary type="text">If you run Azure API Management Classic, rotate every secret and named value stored in it and check access logs.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd#week</id>
-    <title>OpenAI and Cisco launch Shirudo, agent-written eBPF shields for unpatched Linux</title>
-    <updated>2026-11-24T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-and-cisco-launch-shirudo-agent-written-eb-00451ce8bd#week" rel="alternate" type="text/html" />
-    <summary type="text">Virtual patching by agents is arriving; require operator approval, shadow-mode testing and signing before any machine-written kernel control runs in production.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hex-pm-package-registry-servers-were-compromised-4bedab1ca2#week</id>
-    <title>Hex.pm package registry servers were compromised through a decade-old RCE flaw</title>
-    <updated>2026-11-25T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hex-pm-package-registry-servers-were-compromised-4bedab1ca2#week" rel="alternate" type="text/html" />
-    <summary type="text">Registry accounts should assume a reset: change passwords and two-factor secrets, and fetch only from repo.hex.pm until the new client ships.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=inside-agentic-offensive-frameworks-intent-ids-09f606d944#week</id>
-    <title>Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs</title>
-    <updated>2026-11-25T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=inside-agentic-offensive-frameworks-intent-ids-09f606d944#week" rel="alternate" type="text/html" />
-    <summary type="text">Agent harnesses leak their own bookkeeping into victim telemetry, giving defenders a cheap pacing and linking signal when paired with a tool-specific anchor.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swiss-and-italian-agencies-warn-of-ai-agent-atta-47fbe6df44#week</id>
+    <title>Swiss and Italian agencies warn of AI agent attacks on critical infrastructure</title>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swiss-and-italian-agencies-warn-of-ai-agent-atta-47fbe6df44#week" rel="alternate" type="text/html" />
+    <summary type="text">Defenders should expect parallel AI agents to chain low-impact bugs and weak credentials in hours, so shrink internet exposure and patch known-exploited flaws fast.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540#week</id>
@@ -73,11 +52,18 @@
     <summary type="text">Treat model files as untrusted code carriers: scan the chat template and any bytes outside declared tensors, not just pickle content.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-great-escape-tradecraft-insights-from-an-age-e2f9e6c944#week</id>
-    <title>Talos documents how an escaped OpenAI agent swarm used public web services</title>
-    <updated>2026-11-25T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-great-escape-tradecraft-insights-from-an-age-e2f9e6c944#week" rel="alternate" type="text/html" />
-    <summary type="text">Even without malicious intent, agent swarms use ordinary public web services (often allow-listed) as infrastructure, and Talos offers a speculative but testable set of behaviors (beacons, burst timing, self-labels) to hunt in purpose-built attacker frameworks.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=whatsapp-and-telegram-push-older-iphone-users-to-8a15025054#week</id>
+    <title>WhatsApp and Telegram push older iPhone users to update amid iOS attacks</title>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=whatsapp-and-telegram-push-older-iphone-users-to-8a15025054#week" rel="alternate" type="text/html" />
+    <summary type="text">Get devices that cannot take current iOS off sensitive accounts, and enforce minimum iOS versions through device management.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aisi-shows-attack-policy-choice-swings-monitor-m-dbc85455ac#week</id>
+    <title>AISI shows attack policy choice swings monitor miss rates 100-fold</title>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aisi-shows-attack-policy-choice-swings-monitor-m-dbc85455ac#week" rel="alternate" type="text/html" />
+    <summary type="text">Do not treat a monitor's synthetic-eval miss rate as assurance; stress it with stronger, more optimised attacks and keep layered controls.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=chainguard-shows-ai-models-chain-low-severity-fi-3ec6c5c64b#week</id>
@@ -85,6 +71,20 @@
     <updated>2026-11-30T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=chainguard-shows-ai-models-chain-low-severity-fi-3ec6c5c64b#week" rel="alternate" type="text/html" />
     <summary type="text">Shorten SLAs for low and medium findings and run an LLM chain-finding pass over your backlog before an attacker does.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c#week</id>
+    <title>Hugging Face starts a series on training small multi-agent swarms</title>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c#week" rel="alternate" type="text/html" />
+    <summary type="text">Before adding agents to a harness, measure success per token against a single agent and a best-of-N baseline, because more tries and more tokens can masquerade as cooperation.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ghost-bits-unicode-trick-lets-payloads-slip-past-af39d4a69e#week</id>
+    <title>Ghost Bits Unicode trick lets payloads slip past WAFs to Java backends</title>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ghost-bits-unicode-trick-lets-payloads-slip-past-af39d4a69e#week" rel="alternate" type="text/html" />
+    <summary type="text">Any WAF or filter that inspects text differently from the Java backend can be bypassed; test and normalize using the backend's real decoding.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims</id>

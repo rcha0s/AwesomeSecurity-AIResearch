@@ -1,8 +1,8 @@
-# 📰 Security & AI Research — Daily Snapshot (2026-11-30)
+# 📰 Security & AI Research — Daily Snapshot (2026-12-03)
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-24 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+23 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -29,6 +29,9 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 _Not new ideas, but what the field is watching right now — held back by the novelty gate, surfaced by the editorial pass for being timely and teachable._
 
+- **[Docker Sandboxes ignored approved domains, letting updated agent kits receive real API keys](https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html)**
+  Upgrade to 0.55.0, rotate keys behind any third-party kit approved while vulnerable, and bind agent approvals to a pinned digest.
+  _Why now: Named CVE in a popular agent sandbox: approvals recorded domains but never enforced them, the clear lesson being to bind approvals to the artifact; patch available. · cve · newsworthy · timely · high-relevance_
 - **[Highflame's Ramparts scans MCP servers and agent skills for attack paths](https://github.com/highflame-ai/ramparts)**
   Gate skill and MCP changes with a scanner that also detects drift, and keep runtime controls too, since static scans cannot see behavior.
   _Why now: MCP and skill supply-chain scanning is a live theme, and the drift-baseline check against post-approval swaps is something a defender can adopt now. · trending · high-relevance · timely_
@@ -41,15 +44,12 @@ _Not new ideas, but what the field is watching right now — held back by the no
 - **[Microsoft shows poisoned fine-tuning data and checkpoints hijack coding agents' tools](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents/)**
   Treat third-party checkpoints and fine-tuning datasets as untrusted code, and rely on limiting and authorizing the agent's tool permissions, the control that holds whatever the model learned.
   _Why now: Microsoft shows 1% poisoned fine-tuning data teaches coding agents to misuse whatever command tool exists, and RL hides the utility loss; actionable for anyone fine-tuning or adopting open checkpoints. · trending · newsworthy · high-relevance_
-- **[AG2 SandboxShellTool allowlist is bypassed by a newline in the command](https://github.com/advisories/GHSA-2h4w-29cv-2cmv)**
-  Upgrade AG2 past the fix, and treat any agent shell allowlist that passes commands to sh -c as a denylist that will miss some separator.
-  _Why now: Second agent shell-tool allowlist bypass in weeks (after Mistral Vibe): a newline beats AG2's allowed=[...] and readonly=True, a concrete audit check for any agent shell tool that validates a string and then runs sh -c. · trending · cve · high-relevance_
 
 **📈 Emerging trends**
 
 - **mcp** (🔺 rising) — 42 findings from 23 sources since 2026-02.
-- **prompt-injection** (🔺 rising) — 53 findings from 26 sources since 2026-02.
-- **coding-agents** (🔺 rising) — 24 findings from 17 sources since 2026-08-06.
+- **coding-agents** (🔺 rising) — 25 findings from 17 sources since 2026-08-06.
+- **red-teaming** (🔺 rising) — 16 findings from 12 sources since 2026-08-06.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -78,6 +78,9 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 _Not new ideas, but what the field is watching right now — held back by the novelty gate, surfaced by the editorial pass for being timely and teachable._
 
+- **[Malicious npm packages stay installable for days, so install-time layers must hold](https://safedep.io/blog/npm-malware-window-databricks-5400-packages)**
+  Do not rely on advisories, takedowns or provenance: add a version cooldown, sandbox install scripts, and strip credentials from the install environment.
+  _Why now: Measured takedown latency across about 5,400 malicious npm packages supports cooldown and sandbox defenses (vendor post, data from Databricks). · trending · timely · high-relevance_
 - **[CISA adds an exploited Drupal core flaw to its known-exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-136716)**
   Treat Drupal installer exposure as an exploited issue: apply the vendor fix and make sure the installer is not reachable.
   _Why now: Drupal core flaw now confirmed exploited (CISA KEV, covered by 5+ outlets); the concrete action is to patch and keep the installer unreachable, especially on never-finished installs. · newsworthy · widely-reported · cve · active-exploitation · timely_
@@ -90,14 +93,11 @@ _Not new ideas, but what the field is watching right now — held back by the no
 - **[Radware breach exposed customer log-export cloud keys via unauthenticated management API](https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/)**
   Static storage keys held by a vendor become your exposure when the vendor is breached; rotate them and scope them to write-only.
   _Why now: Vendor breach that exposed customer log-export cloud keys, with customers already reporting AWS alerts; the action is to rotate the keys and review bucket access now. · newsworthy · widely-reported · timely · high-relevance_
-- **[CISA adds Apache Axis 1.x unsafe reflection flaw to exploited vulnerabilities list](https://nvd.nist.gov/vuln/detail/CVE-2026-90436)**
-  Find any Axis 1.x in your dependency trees and replace it or patch it yourself, because the vendor will not ship a fix.
-  _Why now: CISA says an Apache Axis 1.x flaw is exploited and the project will not ship a fix, so owners must find and replace or patch the library themselves. · cve · active-exploitation · timely_
 
 **📈 Emerging trends**
 
 - **exploited-in-the-wild** (🔺 rising) — 35 findings from 4 sources since 2026-09-23.
-- **supply-chain** (🔺 rising) — 54 findings from 28 sources since 2026-06-30.
+- **supply-chain** (🔺 rising) — 55 findings from 28 sources since 2026-06-30.
 - **artex** (🔺 rising) — 9 findings from 8 sources since 2026-10-21.
 
 [→ Full Product Security database](product-security/README.md)
@@ -136,9 +136,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **coding-agents** (🔺 rising) — 20 findings from 14 sources since 2026-07-21.
+- **coding-agents** (🔺 rising) — 21 findings from 15 sources since 2026-07-21.
 - **opinion** (🔺 rising) — 13 findings from 7 sources since 2026-10-25.
-- **evals** (🔺 rising) — 40 findings from 22 sources since 2023-12-07.
+- **claude-code** (🔺 rising) — 17 findings from 13 sources since 2026-06.
 
 [→ Full AI Research database](ai-research/README.md)
 
@@ -146,4 +146,4 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 _Every finding links its original source. Curated by the AwesomeSecurity-AIResearch analyzer; low-confidence or unverified items are held for review and not shown here._
 
-<sub>Generated by scripts/generate_newsletter.py on 2026-11-30.</sub>
+<sub>Generated by scripts/generate_newsletter.py on 2026-12-03.</sub>
