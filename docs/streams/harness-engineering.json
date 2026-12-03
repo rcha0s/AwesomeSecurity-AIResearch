@@ -66,7 +66,7 @@
       "tools-interfaces": 3,
       "orchestration": 1,
       "harness-evals": 7,
-      "harness-design": 4
+      "harness-design": 5
     },
     "claims": [
       {
@@ -572,6 +572,36 @@
         "on_site": false
       },
       "url": "https://huggingface.co/blog/agentic-evals"
+    },
+    {
+      "id": "chainguard-describes-how-scoped-agents-and-a-sep-290f565705",
+      "title": "Chainguard describes how scoped agents and a separate reviewer ship upstream releases",
+      "summary": "Scope what an agent may edit, verify everything it cites against the real source, and keep its reviewer separate so it cannot argue past it; this is the vendor's design, with no measured results.",
+      "content_text": "Chainguard's Factory builds more than 30,000 packages and uses agents to find new upstream releases and fix broken builds. The updater agent may change only the package it works on, its patches and tests. A separate review bot never talks to it, so a failed review is just another failed CI check.",
+      "date_published": "2026-11-23T00:00:00Z",
+      "tags": [
+        "Harness design",
+        "agent-harness",
+        "guardrails",
+        "ci",
+        "chainguard"
+      ],
+      "_stream": {
+        "subcategory": "harness-design",
+        "tier": "watch",
+        "domain": "air.agents",
+        "source": "Chainguard Unchained",
+        "takeaway": "Scope what an agent may edit, verify everything it cites against the real source, and keep its reviewer separate so it cannot argue past it; this is the vendor's design, with no measured results.",
+        "action": {
+          "type": "harness",
+          "title": "Separate the agent from its reviewer and verify cited facts",
+          "detail": "In an agent harness that edits code, restrict the writable scope, run the reviewer as an independent check the agent sees only as a failed CI result, and re-check every external reference the agent cites against the real source."
+        },
+        "related_claims": [],
+        "detail": null,
+        "on_site": false
+      },
+      "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale"
     },
     {
       "id": "google-adds-tool-retrieval-to-the-gemini-api-to-48f3fb2f9e",
