@@ -389,6 +389,37 @@ def _flag_urls(flag: dict) -> set[str]:
     return {_canon(u) for u in [flag.get("url"), *(flag.get("coverage") or [])] if u}
 
 
+# The session may open at most this many of a flag's pages: a summary needs `wide_outlets`
+# independent outlets, and a flag's copies are the feeds' own headlines, never model text.
+MAX_READS = 6
+READ_ID_BAD = re.compile(r"[^A-Za-z0-9_-]")
+NO_READ_HOSTS = ("x.com", "twitter.com", "t.co")  # fetch_raw.py never fetches these
+
+
+def read_targets(flag: dict, limit: int = MAX_READS) -> list[dict]:
+    """The pages the session may read to write a flag's summary: {id, url} for the flag's
+    own URL and its covering copies (https, one per outlet page, no X). `id` is what
+    `fetch_raw.py <id>` takes. Until 2026-12-02 the session could open only the flagged
+    candidate's own URL while `add` needs 3+ outlets it read, so the section went 14 days
+    with every flag unfulfilled (vCenter, Drupal). Both select_batch (which publishes the
+    ids in the flag) and fetch_raw (which records their URLs) call this, so they agree."""
+    fid = READ_ID_BAD.sub("", str(flag.get("id") or ""))[:80]
+    out, seen = [], set()
+    for url in [flag.get("url"), *(flag.get("coverage") or [])]:
+        parts = urlparse(str(url or ""))
+        host = (parts.hostname or "").lower()
+        outlet = _host(str(url or "")) if host else ""
+        # one page per independent outlet: `add` counts outlets, so six slots must not be
+        # spent on GitHub, HN or several pages of one site
+        if parts.scheme != "https" or not host or not fid or outlet in seen | NOT_OUTLETS:
+            continue
+        if any(host == h or host.endswith("." + h) for h in NO_READ_HOSTS):
+            continue
+        seen.add(outlet)
+        out.append({"id": f"hot-{fid}-{len(out) + 1}", "url": str(url)})
+    return out[: max(0, limit)]
+
+
 def _canon(url: object) -> str:
     parsed = urlparse(str(url or ""))
     host = (parsed.hostname or "").lower().removeprefix("www.")

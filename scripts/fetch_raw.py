@@ -26,6 +26,7 @@ import sys
 from urllib.parse import urlparse
 
 import common as c
+import hot_incidents as hot
 
 URL_SNAPSHOT = c.SCAN_URL_SNAPSHOT
 # The golden run fetches past stories on purpose, so its wrapper sets this. An
@@ -68,14 +69,19 @@ def fetch_one(cand_id: str) -> str:
 
 
 def snapshot_urls() -> int:
-    """Record every staged candidate's URL; run_scan.sh pre calls this."""
+    """Record every staged candidate's URL, plus the pages a hot-incident flag may be
+    summarized from (its covering copies: hot_incidents.read_targets, `hot-<flag>-<n>`);
+    run_scan.sh pre calls this after select_batch wrote data/_scan_hot.json."""
     urls = {
         x["id"]: x.get("article_url") or x.get("source_url")
         for x in c.load_candidates()
         if x.get("id") and (x.get("article_url") or x.get("source_url"))
     }
-    c.save_json(c.DATA_DIR / URL_SNAPSHOT, urls)
-    print(f"fetch_raw: recorded {len(urls)} candidate URLs")
+    hot_pages = {t["id"]: t["url"] for f in hot.scan_flags() for t in hot.read_targets(f)}
+    # Candidate ids go last: cross_review.fetched_sources() maps URL -> id with the last key
+    # winning, and a flag's own URL is also its candidate's, which must keep its own id.
+    c.save_json(c.DATA_DIR / URL_SNAPSHOT, {**hot_pages, **urls})
+    print(f"fetch_raw: recorded {len(urls)} candidate URLs and {len(hot_pages)} hot-incident pages")
     return 0
 
 

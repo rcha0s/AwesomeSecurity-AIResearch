@@ -650,8 +650,9 @@ def hot_reasons(pool: list[dict], sigs: list, group: list[int], conf: c.Config) 
 
 
 def hot_flags(batch: list[dict]) -> list[dict]:
-    """data/_scan_hot.json: the batch's hot stories, for the session's hot-incident step."""
-    return [
+    """data/_scan_hot.json: the batch's hot stories, for the session's hot-incident step.
+    `read` lists the pages the session may open for the summary (`fetch_raw.py <id>`)."""
+    flags = [
         {
             "id": x.get("id"),
             "title": x.get("title") or "",
@@ -662,6 +663,7 @@ def hot_flags(batch: list[dict]) -> list[dict]:
         for x in batch
         if x.get("batch_hot")
     ]
+    return [{**f, "read": hot.read_targets(f)} for f in flags]
 
 
 def group_signal(sigs: list, group: list[int]) -> nw.Signal:

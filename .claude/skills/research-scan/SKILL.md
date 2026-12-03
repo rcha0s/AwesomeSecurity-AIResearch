@@ -254,7 +254,14 @@ Run everything from the repo root. X/Twitter is not batch-ingested (#57); ad-hoc
    The batch's hot fast path flags the few stories that are critical, covered by 3+ independent
    outlets, AND clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common
    software. For each flag
-   (usually none), after its deep analysis, write one summary to a scratch file under
+   (usually none), first read its outlets: each flag lists `read` pages (`{id, url}`, the flag's
+   own URL and its covering copies); run `python scripts/fetch_raw.py <read id>` for each and
+   Read `data/_raw/<read id>.txt`. These are the only pages besides staged candidates that you
+   may fetch, so read at least three before writing; a page refused as STALE or unreachable
+   is skipped, not a reason to drop the flag while three others read. A story whose verdict is
+   `update` or `same` still gets its summary: `finding_id` is optional, so no pool entry is
+   needed (2026-11-20 to 2026-12-01 every flag went unwritten for want of these two things).
+   Then write one summary to a scratch file under
    `data/_batches/` and add it with `python scripts/hot_incidents.py add <file>`, which refuses
    anything off the bar or off the schema. Fields (see the module docstring): `id` (short kebab
    name), `name` (the incident's own name, or its product and CVE), `headline` (one line),

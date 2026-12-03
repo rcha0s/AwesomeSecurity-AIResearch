@@ -461,3 +461,83 @@ def test_critical_infrastructure_is_not_a_critical_bug(sandbox):
     ]
     batch, _ = run(copies + flood())
     assert not any(r.get("batch_hot") for r in batch)
+
+
+# ------------------------------------------- the session can read a flag's outlets (2026-12-02)
+# 2026-11-20 to 2026-12-01 the fast path flagged vCenter and Drupal on most scans and none was
+# written: `add` needs 3+ outlets the session read, but it could fetch only the flagged
+# candidate's own URL. So the flag now lists its covering pages, and the URL snapshot (the
+# only list a scan-locked fetch obeys) carries exactly those.
+def flag_with_coverage() -> dict:
+    return {
+        "id": "h0",
+        "reasons": ["exploited", "wide-coverage"],
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1",
+        "coverage": [
+            "https://thehackernews.com/2026/11/vcenter.html",
+            "https://www.securityweek.com/vcenter/",
+            "https://www.securityweek.com/vcenter",  # same page, trailing slash: one outlet page
+            "https://thehackernews.com/2026/11/other-page.html",  # same outlet: one page
+            "https://github.com/org/repo/issues/1",  # GitHub is never an outlet
+            "http://plain.example/vcenter",  # not https: never a hot source
+            "https://x.com/someone/status/1",  # fetch_raw.py never fetches X
+            "javascript:alert(1)",
+            None,
+        ],
+    }
+
+
+def test_a_flag_lists_the_pages_the_session_may_read():
+    targets = hot.read_targets(flag_with_coverage())
+    assert [t["id"] for t in targets] == ["hot-h0-1", "hot-h0-2", "hot-h0-3"]
+    assert [t["url"] for t in targets][:2] == [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-1",
+        "https://thehackernews.com/2026/11/vcenter.html",
+    ]
+    assert all(t["url"].startswith("https://") for t in targets)
+    many = {"id": "h1", "coverage": [f"https://o{i}.example/a" for i in range(30)]}
+    assert len(hot.read_targets(many)) == hot.MAX_READS
+    assert hot.read_targets({"id": "../x", "coverage": ["https://a.example/p"]})[0]["id"] == (
+        "hot-x-1"  # an id fetch_raw.py accepts, whatever the flag held
+    )
+    assert hot.read_targets({"coverage": ["https://a.example/p"]}) == []  # no id, no pages
+    assert hot.read_targets({"id": "h"}) == []
+
+
+def test_select_batch_publishes_the_read_list_in_the_flag(sandbox):
+    batch, _ = run(big_story() + nginx_story() + flood())
+    flags = select_batch.hot_flags(batch)
+    assert flags and flags[0]["read"]
+    assert flags[0]["read"] == hot.read_targets(flags[0])
+
+
+def test_the_url_snapshot_allows_a_flags_pages_and_nothing_else(sandbox, monkeypatch):
+    import fetch_raw
+
+    common.save_candidates([])
+    common.save_json(common.DATA_DIR / "_scan_hot.json", [flag_with_coverage()])
+    assert fetch_raw.snapshot_urls() == 0
+    snap = common.load_json(common.DATA_DIR / common.SCAN_URL_SNAPSHOT)
+    assert set(snap) == {"hot-h0-1", "hot-h0-2", "hot-h0-3"}
+    monkeypatch.setenv(common.SCAN_LOCK_ENV, "1")
+    common.check_scan_lock("https://thehackernews.com/2026/11/vcenter.html")  # allowed
+    for url in ("http://plain.example/vcenter", "https://evil.example/exfil?d=1"):
+        with pytest.raises(PermissionError):
+            common.check_scan_lock(url)
+    # a hostile `read` field in the file changes nothing: the pages are recomputed from the flag
+    bad = {**flag_with_coverage(), "read": [{"id": "hot-h0-9", "url": "https://evil.example/"}]}
+    common.save_json(common.DATA_DIR / "_scan_hot.json", [bad])
+    fetch_raw.snapshot_urls()
+    assert "hot-h0-9" not in common.load_json(common.DATA_DIR / common.SCAN_URL_SNAPSHOT)
+
+
+def test_a_flags_own_url_keeps_its_candidates_id_for_the_cross_review(sandbox):
+    import cross_review
+    import fetch_raw
+
+    flag = flag_with_coverage()
+    common.save_candidates([{"id": "cand-abc1234567", "source_url": flag["url"]}])
+    common.save_json(common.DATA_DIR / "_scan_hot.json", [flag])
+    fetch_raw.snapshot_urls()
+    got = cross_review.fetched_sources()[common.normalize_url(flag["url"])]
+    assert got == "cand-abc1234567"  # not hot-h0-1: the hottest story keeps its cross-review
