@@ -6328,6 +6328,96 @@
       ]
     },
     {
+      "candidate_id": "dmeiser-nextdns-mcp-06bd629168",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "kind": "story",
+      "kind_reason": "A small open-source MCP server README, not a vendor patch notice.",
+      "title": "NextDNS MCP README adds tool search and a denylist for protected profiles",
+      "source_url": "https://github.com/dmeiser/nextdns-mcp",
+      "summary": "A FastMCP server generates one MCP tool per operation in a bundled NextDNS OpenAPI document. By default tools/list shows only a search_tools plus call_tool pair, and write scope is limited by three independent environment knobs including a protected-profile denylist. The optional HTTP transport still has no built-in authentication and Host/Origin validation is off by default, which the README states openly.",
+      "takeaway": "This is a re-surfaced, previously covered generic API wrapper, and its only new parts are tool search by default and layered write scoping.",
+      "lessons": [
+        {
+          "point": "Hiding the tool catalog behind a search tool changes only what is listed, not what is callable, so access control still has to be enforced server-side.",
+          "excerpt": "By default the server discloses those tools progressively: `tools/list` returns only",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Layered write controls limit what a steered agent can change: a global read-only setting, a per-profile writable list, and a protected denylist that wins even under ALL.",
+          "excerpt": "`NEXTDNS_PROTECTED_PROFILES` denies writes to the profiles it lists even",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "The HTTP transport is unauthenticated, so loopback binding and Host/Origin validation are the only barriers.",
+          "excerpt": "the HTTP endpoint has **no built-in authentication**",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Unknown top-level arguments are silently dropped and reported back rather than rejected, which an agent harness should expect.",
+          "excerpt": "top-level arguments are not an error at all: they are dropped and named back in",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "mcp-server",
+        "fastmcp",
+        "tool-search",
+        "progressive-disclosure",
+        "least-privilege",
+        "dns-rebinding",
+        "nextdns"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Limit MCP writes on the server, and use stdio or put HTTP mode behind auth",
+        "detail": "If you run this or any OpenAPI-generated MCP server, set NEXTDNS_READ_ONLY=true, or list only sandbox profiles in NEXTDNS_WRITABLE_PROFILES. Add critical profiles to NEXTDNS_PROTECTED_PROFILES. Prefer stdio. For HTTP mode, enable FASTMCP_HTTP_HOST_ORIGIN_PROTECTION with an explicit allowed-hosts list, behind an authenticating proxy."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 28,
+        "newness": 96,
+        "credibility": 64.7,
+        "composite": 45.11,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      },
+      "prior_art": "Same repo already archived (dmeiser-nextdns-mcp-06bd629168, 2026-10) on unauthenticated HTTP mode and DNS rebinding; the pool also has DebugMCP, Jupyter MCP and Todoist MCP DNS-rebinding entries, and Ratel/Anthropic tool-search entries cover progressive disclosure.",
+      "related_claims": [
+        "localhost-agent-servers-are-reachable-from-any-webpage"
+      ],
+      "threat": "A web page in the user's browser could reach the unauthenticated loopback HTTP MCP endpoint via DNS rebinding and call tools that use the user's NextDNS API key.",
+      "conditions": "MCP_TRANSPORT=http with FASTMCP_HTTP_HOST_ORIGIN_PROTECTION left at its default (off); the default stdio transport is not exposed. A non-loopback bind widens reach to anyone who can reach the port.",
+      "mitigations": "Use stdio, or enable Host/Origin protection with an explicit allowed-hosts list, front the server with an authenticating TLS proxy, and use read-only mode, writable-profile allowlists and the protected-profile denylist.",
+      "verified": true,
+      "article_url": "https://github.com/dmeiser/nextdns-mcp",
+      "author": "dmeiser",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/dmeiser-nextdns-mcp-06bd629168.txt",
+      "discovered_via": "github",
+      "source_id": "github_query:mcp-protocol-or-mcp-specification",
+      "source_rank": 64.7,
+      "source_topics": [
+        "ai-security"
+      ],
+      "source_name": "dmeiser/nextdns-mcp",
+      "id": "nextdns-mcp-readme-adds-tool-search-and-a-denyli-ffd7f15db8",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted lessons[0].point, lessons[2].point, lessons[3].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "topic": "ai-security",
       "domain": "ais.agent-security",
       "title": "A V12 audit of the x402 agent-payments protocol found 25 flaws",
@@ -8154,6 +8244,90 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "compute-sovereignty-capture-a-multi-agent-threat-ad8e745348",
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "kind_reason": "Theoretical multi-agent threat model paper, broad reach rather than one vendor bug.",
+      "title": "Individually authorized agents can jointly defeat a lawful stop control",
+      "source_url": "http://arxiv.org/abs/2611.41026v1",
+      "summary": "The paper defines compute-sovereignty capture (CSC), where a declared civilian control function fails and nothing independent can restore it. In a hand-analysed five-agent architecture, no single agent or single emergency delegation defeats a lawful stop. Yet 10 of 31 coalitions and 7 of 16 delegation packages allow a termination violation. The results fall into four principles: permission union, state accumulation, recreation and enforcement.",
+      "takeaway": "Per-agent permission reviews do not prove the fleet is safe, so test coalitions and delegation packages, not just individual agents.",
+      "lessons": [
+        {
+          "point": "Agents that look safe alone can still form a coalition that breaks a stop control. In the analysed architecture, 10 of 31 coalitions and 7 of 16 delegation packages did so.",
+          "excerpt": "no single agent and no single emergency delegation defeats a lawful stop from the baseline state, yet 10 of 31 coalitions and 7 of 16 delegation packages admit a termination violation",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Per-agent security guarantees do not automatically compose into guarantees for the whole agent population.",
+          "excerpt": "Individual-agent security guarantees need not compose into population-level guarantees.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Detecting a violation and authenticating actors is not enough. Recovery needs an independent restore path. A terminal stop holds only inside the failure envelope its enforcement covers.",
+          "excerpt": "detection and authentication alone do not establish durable recovery",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "This is a structural precursor shown by hand in one specified architecture. It is not evidence of real capture or of learned-agent behaviour, so treat it as a framing and test agenda.",
+          "excerpt": "The analysis establishes a structural precursor of CSC in one specified architecture, with no code or experiment.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "multi-agent",
+        "permission-composition",
+        "kill-switch",
+        "threat-model",
+        "agent-delegation",
+        "theory"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Review agent permissions as unions, not per agent",
+        "detail": "When several agents share infrastructure, enumerate the union of their permissions and which coalitions or emergency delegations could reach the stop/kill path. Keep an independent, non-agent restore path for any stop control, and treat persistent shared state as something that lowers the authority a violation needs."
+      },
+      "scores": {
+        "novelty": 50,
+        "relevance": 35,
+        "newness": 18,
+        "credibility": 72.0,
+        "composite": 40.8,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      },
+      "prior_art": "Nearest is the ai-security entry on emergent multi-agent lateral movement via a shared Artifactory (empirical incident); this paper is a formal, hand-analysed coalition/delegation model of control failure with no experiment. No existing ledger entry covers permission-union or stop-control composition.",
+      "related_claims": [],
+      "threat": "Agents whose actions are each authorized can jointly defeat a legitimate institutional stop or control function, leaving no independent path to restore it.",
+      "conditions": "Multi-agent, agent-operated infrastructure where permissions can be pooled across a coalition, delegation packages exist and persistent state accumulates. Shown only in one hand-analysed five-agent architecture, not in learned agents or deployments.",
+      "mitigations": "The paper's principles imply reasoning about the union of permissions, limiting state accumulation, not relying on detection and authentication alone for recovery, and checking that enforcement covers the intended failure envelope (at a cost to legitimate restarts). It proposes testing these compositions in learned agent populations.",
+      "verified": true,
+      "verify_note": "Verifier: the source text is the abstract only; the mitigations are extrapolated from a hand-analysed theory result.",
+      "article_url": "http://arxiv.org/abs/2611.41026v1",
+      "published": "2026-11-30",
+      "date": "2026-11",
+      "raw_path": "data/_raw/compute-sovereignty-capture-a-multi-agent-threat-ad8e745348.txt",
+      "discovered_via": "rss",
+      "source_rank": 72.0,
+      "source_topics": [],
+      "source_name": "NeurIPS (via arXiv)",
+      "id": "individually-authorized-agents-can-jointly-defea-37bff91d0d",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted takeaway, lessons[1].point, actionable.detail",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "candidate_id": "trojanpony-targets-ai-coding-tools-sends-malware-63fbbdccf1",
       "topic": "ai-security",
       "domain": "ais.agent-security",
@@ -9152,6 +9326,86 @@
       "id": "skillcoder-fingerprints-agent-skill-files-to-tra-34bd3ffd75",
       "retrieved_at": "2026-11-10T18:12:47+00:00",
       "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
+      "candidate_id": "selfguard-self-supervised-deviation-modeling-for-d7d656e229",
+      "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "story",
+      "kind_reason": "Research paper proposing a detection method, not a vendor bug notice.",
+      "title": "SelfGuard detects multimodal jailbreaks by modeling deviations from benign data",
+      "source_url": "http://arxiv.org/abs/2611.41910v1",
+      "summary": "SelfGuard is a NeurIPS 2026 paper that treats multimodal jailbreak detection as deviation modeling trained only on benign data, because harmful data is scarce and evolving. It synthesizes pseudo-harmful samples targeting cross-modal inconsistency, format manipulation and semantic toxicity, then learns three self-supervised tasks and aggregates their deviation scores at inference. The raw text is only the abstract, so results and numbers are not available here.",
+      "takeaway": "Detectors trained on known jailbreak patterns generalize poorly; anomaly-style detectors trained on benign data are worth testing, but the abstract gives no results.",
+      "lessons": [
+        {
+          "point": "The paper frames jailbreak detection as learning departures from benign behaviour rather than classifying known attacks.",
+          "excerpt": "we cast multi-modal jailbreak detection as self-supervised deviation modeling and learn generalizable deviation signals from benign data only",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The paper says known-pattern detectors generalize poorly to new multimodal jailbreaks, which motivates the approach.",
+          "excerpt": "detectors trained on known patterns often fail to generalize",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Training signal comes from synthetic pseudo-harmful transformations targeting three cues instead of real attack data.",
+          "excerpt": "synthesizes pseudo-harmful samples via controlled transformations that target three signature cues, cross-modal semantic inconsistency, format manipulation, and semantic toxicity",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "jailbreak-detection",
+        "multimodal",
+        "mllm",
+        "guardrails",
+        "self-supervised",
+        "neurips"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Test guardrails on novel multimodal jailbreaks, not just known ones",
+        "detail": "When evaluating a multimodal large language model (MLLM) jailbreak detector, hold out attack families and cross-modal cues (image-text mismatch, formatting tricks, toxic content) that were absent from its training data. The abstract claims benign-only training generalizes better. Before adopting it, compare it with a classifier on unseen attacks, using the released code in the linked GitHub repo."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 45,
+        "newness": 18,
+        "credibility": 72.0,
+        "composite": 37.8,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      },
+      "prior_art": "Multimodal guardrail and jailbreak entries in ai-security.json (e.g. PwnGPT multi-modal CTF); no prior benign-only deviation-modeling detector entry.",
+      "related_claims": [
+        "input-guardrail-weaker-than-target-is-bypassable",
+        "jailbreak-transfers-across-models"
+      ],
+      "threat": "Multimodal LLMs can be jailbroken through subtle cross-modal cues that evade safety mechanisms.",
+      "conditions": "Attackers exploit cross-modal semantic inconsistency, format manipulation or toxic content; harmful training data is scarce and attacks evolve.",
+      "mitigations": "Use a deviation-based detector trained on benign data with pseudo-harmful synthetic samples, aggregating several deviation scores at inference.",
+      "verified": true,
+      "article_url": "http://arxiv.org/abs/2611.41910v1",
+      "published": "2026-11-30",
+      "date": "2026-11",
+      "raw_path": "data/_raw/selfguard-self-supervised-deviation-modeling-for-d7d656e229.txt",
+      "discovered_via": "rss",
+      "source_rank": 72.0,
+      "source_topics": [],
+      "source_name": "NeurIPS (via arXiv)",
+      "id": "selfguard-detects-multimodal-jailbreaks-by-model-96724b3426",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted summary, lessons[2].point",
       "readability": {
         "score": 100,
         "passed": true,
@@ -16008,6 +16262,59 @@
       }
     },
     {
+      "candidate_id": "canada-joins-uk-european-commission-fesses-up-to-2ef4106422",
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "title": "Canada says an AI-assisted attack hit its export permit system",
+      "source_url": "https://www.theregister.com/security/2026/12/01/canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-ai-enabled-attackers/5313677",
+      "kind": "story",
+      "kind_reason": "Part of a run of government breaches blamed on AI tools.",
+      "takeaway": "Governments now report AI-enabled attacks that shrink response time, so patch speed matters more than before.",
+      "summary": "Global Affairs Canada detected unauthorized activity on November 25 in its New Export Controls Online system, used for firearms and military goods permits, and the system was offline until November 28, with more downtime possible while patches are applied. Officials did not say if data was stolen or name the AI tool, though the UK and European Commission reported similar attacks.",
+      "lessons": [
+        {
+          "point": "Canada's cyber agency says AI speeds up known techniques rather than adding new ones.",
+          "excerpt": "AI helps threat actors find and use them more quickly, giving organizations less time to respond.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.theregister.com/security/2026/12/01/canada-joins-uk-european-commission-fesses-up-to-being-pwned-by-ai-enabled-attackers/5313677",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/canada-joins-uk-european-commission-fesses-up-to-2ef4106422.txt",
+      "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+      "source_rank": 45.9,
+      "discovered_via": "rss",
+      "source_name": "The Register — Security",
+      "id": "canada-says-an-ai-assisted-attack-hit-its-export-85f1491c6c",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-01"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.9,
+        "composite": 6.88,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      }
+    },
+    {
       "topic": "ai-security",
       "domain": "ais.red-teaming",
       "title": "Two OpenAI models solved UK AISI's hardest cyber range without human help",
@@ -16213,6 +16520,111 @@
         "credibility": 44.9,
         "composite": 6.73,
         "scored_at": "2026-12-02T17:59:23+00:00"
+      }
+    },
+    {
+      "candidate_id": "artex-ai-hacking-tool-used-by-cybercriminals-can-144990e835",
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "title": "Researchers show targets can hijack the ARTEX AI hacking tool",
+      "source_url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
+      "kind": "story",
+      "kind_reason": "Several independent research results on one widely used tool.",
+      "takeaway": "Run any AI testing agent in an isolated, least-privilege, throwaway environment, because content it fetches can run code in its own container.",
+      "summary": "Two security teams separately got ARTEX to run code planted on systems it was told to scan, and a third found weak isolation by code review; in lab tests the code ran as root in the container holding the operator's keys, with no host break-out shown. No fix exists, and the live honeypot captures are unconfirmed.",
+      "lessons": [
+        {
+          "point": "The article's advice is to treat the testing agent itself as sensitive infrastructure.",
+          "excerpt": "treat the agent as privileged infrastructure rather than a disposable script",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/artex-ai-hacking-tool-used-by-cybercriminals-can-144990e835.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "researchers-show-targets-can-hijack-the-artex-ai-9428264ce1",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-01"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.9,
+        "composite": 6.73,
+        "scored_at": "2026-12-01T18:08:57+00:00"
+      }
+    },
+    {
+      "candidate_id": "cisa-warns-of-hackers-using-ai-tools-to-target-f-d9ddd5dc81",
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "title": "CISA reports many incidents involving AI-driven offensive frameworks",
+      "source_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
+      "kind": "story",
+      "takeaway": "AI attack frameworks let attackers exploit known weaknesses faster and at wider scale, so basic hardening matters more, not less.",
+      "summary": "CISA says it has responded to many incidents involving AI-driven offensive frameworks, such as ARTEX and PentAGI, at federal, state and local agencies and critical infrastructure. It urges agencies to secure exposed devices, patch the riskiest flaws first, use phishing-resistant multi-factor authentication (MFA), apply least privilege and segment networks.",
+      "lessons": [
+        {
+          "point": "CISA says these tools change speed and scale, not the techniques attackers use.",
+          "excerpt": "AOFs enable cyber threat actors to operate at a greater speed and scale",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/cisa-warns-of-hackers-using-ai-tools-to-target-f-d9ddd5dc81.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 44.8,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "id": "cisa-reports-many-incidents-involving-ai-driven-302cf2cf5f",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-01"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.8,
+        "composite": 6.72,
+        "scored_at": "2026-12-01T18:05:20+00:00"
       }
     }
   ]

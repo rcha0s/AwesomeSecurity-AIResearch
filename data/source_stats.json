@@ -12,7 +12,7 @@
     "curated": 0
   },
   "github_query:mcp-protocol-or-mcp-specification": {
-    "ingested": 19,
+    "ingested": 20,
     "curated": 0
   },
   "github_query:mcp-server-security-scanner": {
@@ -28,7 +28,7 @@
     "curated": 4
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 45,
+    "ingested": 46,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -40,7 +40,7 @@
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
-    "ingested": 5,
+    "ingested": 7,
     "curated": 2
   },
   "research_index:https-www-anthropic-com-news": {
@@ -48,7 +48,7 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 23,
+    "ingested": 25,
     "curated": 4
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -96,7 +96,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 29,
+    "ingested": 30,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -244,7 +244,7 @@
     "curated": 0
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
-    "ingested": 18,
+    "ingested": 19,
     "curated": 1
   },
   "rss:https-www-wired-com-feed-category-security-lates": {
@@ -252,7 +252,7 @@
     "curated": 2
   },
   "rss:https-www-wiz-io-feed-rss-xml": {
-    "ingested": 15,
+    "ingested": 16,
     "curated": 1
   },
   "rss:https-xbow-com-blog-feed-xml": {
