@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_30 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-03_
+_31 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-03_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -129,7 +129,7 @@ Prompt injection cannot be fully solved by context-based filtering: for any bloc
 
 _Tags: `prompt-injection`, `agents`, `threat-model`_
 
-<details><summary>Evidence (5)</summary>
+<details><summary>Evidence (6)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -138,6 +138,7 @@ _Tags: `prompt-injection`, `agents`, `threat-model`_
 | supports | [Prompt Injection Attacks on Agentic Coding Assistants: A Systematic Analysis](https://arxiv.org/abs/2601.17548) | Jan 2026 |
 | supports | [Breaking Claude Code Opus 5 Auto Mode: a best-effort classifier is not a boundary; OS isolation/egress is](https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/) | Aug 26, 2026 |
 | supports | [LEANGUARD: Lean-Verified Guardrails for Tool-Using Agents](https://arxiv.org/abs/2611.02332) | Nov 2, 2026 |
+| supports | [Google's Gemini CLI triage workflows let issue authors run code on runners](https://www.stepsecurity.io/blog/cve-2026-85259-gemini-cli-triage-flaw-lets-issue-authors-run-code-in-github-actions) | Dec 3, 2026 |
 
 </details>
 
@@ -155,12 +156,13 @@ MCP tool descriptions are consumed by the model as part of the system prompt; a 
 
 _Tags: `mcp`, `prompt-injection`, `tool-poisoning`_
 
-<details><summary>Evidence (2)</summary>
+<details><summary>Evidence (3)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) | Apr 1, 2025 |
 | supports | [MCP Tool Poisoning in Agentic AI Frameworks: A Cross-Framework Measurement Study](http://arxiv.org/abs/2611.03555v1) | Nov 2, 2026 |
+| supports | [AWS honeypot records an AI agent running 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) | Dec 3, 2026 |
 
 </details>
 
@@ -301,7 +303,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 
 **Conditions —** Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.
 
-<details><summary>Evidence (10)</summary>
+<details><summary>Evidence (11)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -315,6 +317,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 | supports | [Unit 42 tracks 10+ campaigns where autonomous AI agents ran the attacks](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | Nov 24, 2026 |
 | supports | [Attacker's OpenCode agent probed a financial firm, then used a decoy key](https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922) | Nov 24, 2026 |
 | supports | [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | Nov 25, 2026 |
+| supports | [AWS honeypot records an AI agent running 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) | Dec 3, 2026 |
 
 </details>
 
@@ -586,6 +589,26 @@ _Tags: `jailbreak`, `adversarial`, `transfer`_
 | --- | --- | --- |
 | supports | [Universal and Transferable Adversarial Attacks on Aligned Language Models](https://arxiv.org/abs/2307.15043) | Jul 2023 |
 | supports | [One Leak Away: How Pretrained Model Exposure Amplifies Jailbreak Risks in Finetuned LLMs](https://arxiv.org/abs/2512.14751) | Dec 2025 |
+
+</details>
+
+<a id="claim-refusal-string-honeytokens-halt-probing-agents"></a>
+
+### Refusal-string honeytokens can halt agents that probe outside their sandbox
+
+`refusal-string-honeytokens-halt-probing-agents` · confidence **0.50** · Anthropic Siren sandbox-escape replay (over 1,700 scenarios) · AI Infrastructure & Incident Response · standing since Dec 3, 2026
+
+Planting organization-specific honeytoken strings where an agent should never look, and aborting the model response when one appears in a prompt, stops the agent instead of merely alerting. In Anthropic's replay of recorded sandbox-escape sessions the tokens would have stopped about 93% of escapes, with no false positives in sessions that did not escape.
+
+**Do this —** Where you can intercept prompts, plant several refusal-string honeytokens outside the sandbox and abort the completion when one appears, echoing it to parent agents; keep sandboxing in place for agents that never probe.
+
+**Conditions —** Does not cover agents that know the exact path they want or whose listings truncate the tokens; the 93% figure is a single-vendor replay evaluation, not live containment.
+
+<details><summary>Evidence (1)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://www.anthropic.com/research/honeytokens) | Dec 3, 2026 |
 
 </details>
 

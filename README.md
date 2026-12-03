@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--03-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-24-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-83-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--03-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-25-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-84-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -19,15 +19,16 @@ _Only incidents that are critical, covered by 3+ independent outlets, and clear 
 
 _Your focus areas, last 7 days: most areas matched first, then newest._
 
-1. **[Two OpenAI models solved UK AISI's hardest cyber range without human help](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=two-openai-models-solved-uk-aisi-s-hardest-cyber-1fa2440071#week)** · _AI Security · Dec 2, 2026_
-2. **[Criminals adopt ARTEX AI hacking tool to attack banks and governments](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week)** · _AI Security · Dec 1, 2026 · 3 sources_
-3. **[Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week)** · _Product Security · Dec 1, 2026 · 2 sources_
+1. **[AWS honeypot likely recorded an AI agent's 94 actions in 12.7 minutes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aws-honeypot-likely-recorded-an-ai-agent-s-94-ac-0abbb85b9d#week)** · _AI Security · Dec 3, 2026_
+2. **[Intuit and OpenAI open-source NightFalcon to find workflow security flaws](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=intuit-and-openai-open-source-nightfalcon-to-fin-32c80837c8#week)** · _Product Security · Dec 3, 2026_
+3. **[Thales launches a read-only Imperva Remote MCP Server in beta](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=thales-launches-a-read-only-imperva-remote-mcp-s-802aae6824#week)** · _AI Security · Dec 3, 2026_
 
 ## What to learn
 
 _From the last 14 days: each has proof (the work itself or a measured comparison) and serves one of your goals; more independent sources rank first._
 
-1. **[Anthropic verified its Python-to-Rust API migration against production traffic](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=migrating-our-messages-api-to-rust-f6d6d4f77d#week)** · _AI Research · Nov 25, 2026_
+1. **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-honeytokens-could-have-stopped-about-30d5c10ab5#week)** · _AI Security · Dec 3, 2026_
+2. **[Anthropic verified its Python-to-Rust API migration against production traffic](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=migrating-our-messages-api-to-rust-f6d6d4f77d#week)** · _AI Research · Nov 25, 2026_
 
 ## Biggest this week
 
@@ -35,7 +36,7 @@ _Most covered in the last 7 days; single-outlet patch notices are left out._
 
 1. **[CISA adds an exploited Drupal core flaw to its known-exploited list](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-drupal-core-improper-check-for-unusual-2ad4b99168#week)** · _Product Security · Nov 27, 2026 · 5 sources_
 2. **[EDK2 network boot flaw lets attackers run code before Secure Boot](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week)** · _Product Security · Dec 1, 2026 · 3 sources_
-3. **[Canada says an AI-assisted attack breached its export permit system](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week)** · _Product Security · Dec 1, 2026 · 2 sources_
+3. **[Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week)** · _Product Security · Dec 1, 2026 · 2 sources_
 
 ## This week's top stories
 
@@ -47,14 +48,14 @@ _The last 7 days, most covered first._
 
 ## Claim changes
 
-_No claim changed in the last 7 days; the last change was Nov 18, 2026._
+_1 change in the last 7 days; earlier ones fill in, each with its date._
 
-1. **Added:** [Harness choice alone can double an agent's cost](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims) · _current · Nov 18, 2026 · 2 sources_  
+1. **Added:** [Refusal-string honeytokens can halt agents that probe outside their sandbox](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=refusal-string-honeytokens-halt-probing-agents#claims) · _current · Dec 3, 2026 · 1 source_  
+   Planting organization-specific honeytoken strings where an agent should never look, and aborting the model response when one appears in a prompt, stops the agent instead of merely alerting. In…
+2. **Added:** [Harness choice alone can double an agent's cost](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims) · _current · Nov 18, 2026 · 2 sources_  
    On the same model and task, the harness alone changed cost up to about 2x at similar accuracy, and coding agents' first call ranges from about 1.9k to 32k input tokens.
-2. **Added:** [Learn per-repo cost controls from past coding agent runs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=learn-per-repo-cost-controls#claims) · _current · Nov 18, 2026 · 1 source_  
+3. **Added:** [Learn per-repo cost controls from past coding agent runs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=learn-per-repo-cost-controls#claims) · _current · Nov 18, 2026 · 1 source_  
    A controller that learns from earlier runs in the same repository which tools to prune, which short notes to inject and when to stop unproductive failure loops cut coding-agent cost by 18-31% on…
-3. **Added:** [Use one-hour cache markers when sessions pause over five minutes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=one-hour-cache-for-paused-sessions#claims) · _current · Nov 18, 2026 · 2 sources_  
-   Harnesses that write 5-minute prompt-cache markers re-buy their whole context after an idle gap longer than five minutes, while harnesses with 1-hour markers kept about 86% cache hits after a…
 4. **Last reversal:** [Constrained decoding wins for structured output, not TOON](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=constrained-decoding-for-structured-output#claims) · _current · Jul 28, 2026 · 1 source_  
    Replaces ~~Assumed TOON's input savings would carry to generation~~: Benchmarked head-to-head, plain JSON generation had the best one-shot and final accuracy while constrained decoding used the fewest tokens; TOON was outperformed by constrained decoding even on…
 
@@ -62,10 +63,10 @@ _No claim changed in the last 7 days; the last change was Nov 18, 2026._
 
 _Where agent harnesses still waste tokens or time, and what to change. [Harness feed](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md)._
 
+- [Split generating from evaluating with a separate grader](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=separate-grader-from-generator#claims) · _updated Dec 3, 2026_
 - [Verify end-to-end as a user, not only with unit tests](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=verify-end-to-end-as-a-user#claims) · _updated Nov 25, 2026_
 - [Harness choice alone can double an agent's cost](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims) · _updated Nov 18, 2026_
 - [Learn per-repo cost controls from past coding agent runs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=learn-per-repo-cost-controls#claims) · _updated Nov 18, 2026_
-- [Use one-hour cache markers when sessions pause over five minutes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=one-hour-cache-for-paused-sessions#claims) · _updated Nov 18, 2026_
 
 ## Explore
 

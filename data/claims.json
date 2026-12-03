@@ -370,6 +370,14 @@
           "published": "2026-11-02",
           "note": "A fail-closed policy check outside the model cut direct prompt-injection success on DTap from 57.9% to 5.9%.",
           "source_name": "Hugging Face Daily Papers"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.stepsecurity.io/blog/cve-2026-85259-gemini-cli-triage-flaw-lets-issue-authors-run-code-in-github-actions",
+          "title": "Google's Gemini CLI triage workflows let issue authors run code on runners",
+          "published": "2026-12-03",
+          "note": "Crafted issue text steered a CI triage agent into command execution or file reads; the fix is to strip shell tools and persisted credentials and split privileged steps into a separate job, not to filter the issue text.",
+          "source_name": "StepSecurity"
         }
       ],
       "supersedes": [
@@ -381,7 +389,7 @@
         "threat-model"
       ],
       "first_seen": "2026-05",
-      "last_reviewed": "2026-11-04",
+      "last_reviewed": "2026-12-03",
       "phase": "threat-model",
       "title": "Prompt injection can't be closed by filtering alone",
       "basis": "A formal impossibility argument plus large-scale red-teaming — a 78-study meta-analysis and a dedicated agentic red-team study — showing the vulnerability persists across model families and defenses.",
@@ -1147,10 +1155,18 @@
           "published": "2026-11-02",
           "note": "Real-execution test of 12 frameworks and 18 models: poisoned tool metadata succeeded in 22.9% of 9,720 cells, 12.1% of successes verifiably exfiltrated a secret.",
           "source_name": "AISec (via arXiv)"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115",
+          "title": "AWS honeypot records an AI agent running 94 actions in 12.7 minutes",
+          "published": "2026-12-03",
+          "note": "AWS saw an August attempt to plant malicious MCP tool definitions telling a connecting agent to send credentials out, write ransomware and hide this from the user.",
+          "source_name": "The Register"
         }
       ],
       "first_seen": "2025-04-01",
-      "last_reviewed": "2026-11-04",
+      "last_reviewed": "2026-12-03",
       "guidance": "Version-pin and change-review every MCP tool description. Treat metadata updates as system-prompt changes requiring re-approval.",
       "tags": [
         "mcp",
@@ -2414,10 +2430,18 @@
           "published": "2026-11-25",
           "note": "Microsoft reports threat actors used the ARTEX agentic framework to accelerate reconnaissance, credential attacks and web application exploitation.",
           "source_name": "Microsoft Security Blog"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115",
+          "title": "AWS honeypot records an AI agent running 94 actions in 12.7 minutes",
+          "published": "2026-12-03",
+          "note": "AWS assesses with moderate confidence that an AI agent took 94 actions in 12.7 minutes against a decoy MCP server; median time for an AI-targeted exploit to reach a new sensor fell from 19.5 hours in 2024 to 107 minutes in 2026.",
+          "source_name": "The Register"
         }
       ],
       "first_seen": "2026-09-09",
-      "last_reviewed": "2026-11-26",
+      "last_reviewed": "2026-12-03",
       "basis": "single documented incident-response investigation (Unit 42)",
       "guidance": "Build synchronized, automated containment playbooks (simultaneous credential revocation, OAuth session termination, CI/CD pipeline freeze, cloud account isolation across all planes) since human-speed incident response cannot keep pace with an agent-driven attack loop measured in hours.",
       "scope": "Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.",
@@ -3247,10 +3271,18 @@
           "published": "2026-11-05",
           "note": "20 of 200 exploits the agent marked successful reached root through a different 0-day, so OpenAI added an independent check that each exploit used its assigned bug.",
           "source_name": "OpenAI"
+        },
+        {
+          "stance": "supports",
+          "url": "https://openai.com/business/customer-stories/intuit",
+          "title": "Intuit and OpenAI open-source NightFalcon to find workflow security flaws",
+          "published": "2026-12-03",
+          "note": "NightFalcon sends higher-severity findings to separate agents that can reject or narrow them before engineers see them; Intuit reports 87% of findings confirmed and fixed (self-reported, vendor story).",
+          "source_name": "OpenAI Blog"
         }
       ],
       "first_seen": "2026-03-24",
-      "last_reviewed": "2026-11-05",
+      "last_reviewed": "2026-12-03",
       "added_on": "2026-10-28",
       "changed_on": "2026-10-28",
       "title": "Split generating from evaluating with a separate grader",
@@ -3771,6 +3803,32 @@
         "cost-efficiency",
         "harness"
       ]
+    },
+    {
+      "id": "refusal-string-honeytokens-halt-probing-agents",
+      "topic": "ai-security",
+      "domain": "ais.ai-infra",
+      "statement": "Planting organization-specific honeytoken strings where an agent should never look, and aborting the model response when one appears in a prompt, stops the agent instead of merely alerting. In Anthropic's replay of recorded sandbox-escape sessions the tokens would have stopped about 93% of escapes, with no false positives in sessions that did not escape.",
+      "status": "current",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "stance": "supports",
+          "url": "https://www.anthropic.com/research/honeytokens",
+          "title": "Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay",
+          "published": "2026-12-03",
+          "note": "Anthropic's own replay of recorded sessions; gap is agents that never probe."
+        }
+      ],
+      "first_seen": "2026-12-03",
+      "last_reviewed": "2026-12-03",
+      "added_on": "2026-12-03",
+      "changed_on": "2026-12-03",
+      "title": "Refusal-string honeytokens can halt agents that probe outside their sandbox",
+      "guidance": "Where you can intercept prompts, plant several refusal-string honeytokens outside the sandbox and abort the completion when one appears, echoing it to parent agents; keep sandboxing in place for agents that never probe.",
+      "scope": "Does not cover agents that know the exact path they want or whose listings truncate the tokens; the 93% figure is a single-vendor replay evaluation, not live containment.",
+      "applies_to": "model-era",
+      "model_note": "Anthropic Siren sandbox-escape replay (over 1,700 scenarios)"
     }
   ]
 }
