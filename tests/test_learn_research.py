@@ -314,7 +314,13 @@ def _run(tmp_path, env_extra):
 def test_the_runner_records_the_sessions_cost_and_checks_what_it_staged(tmp_path):
     """The stub claude stages one item whose page is unreachable (https on a private address),
     so code must drop it: the plumbing (limits, perl alarm, stage, cost, merge) is real."""
-    item = json.dumps({"items": [raw(url="https://127.0.0.1/never")]})
+    # The runner is a subprocess, so the suite's frozen clock does not reach it: it judges the
+    # item's date against the real week. A fixed date aged out of that window on 2026-12-01 and
+    # made every scan PR's required `pytest` check fail, so date the item relative to today.
+    from datetime import date, timedelta
+
+    two_days_ago = (date.today() - timedelta(days=2)).isoformat()
+    item = json.dumps({"items": [raw(url="https://127.0.0.1/never", date=two_days_ago)]})
     env = _sandbox(
         tmp_path,
         f"echo '{item}' > data/_scan_research_out.json\n"
