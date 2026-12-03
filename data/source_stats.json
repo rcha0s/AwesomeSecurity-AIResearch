@@ -16,7 +16,7 @@
     "curated": 0
   },
   "github_query:mcp-server-security-scanner": {
-    "ingested": 25,
+    "ingested": 26,
     "curated": 10
   },
   "github_query:prompt-injection-llm": {
@@ -28,7 +28,7 @@
     "curated": 4
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 43,
+    "ingested": 45,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -36,19 +36,19 @@
     "curated": 0
   },
   "newsletter:https-www-latent-space-feed": {
-    "ingested": 10,
+    "ingested": 11,
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
-    "ingested": 4,
-    "curated": 1
+    "ingested": 5,
+    "curated": 2
   },
   "research_index:https-www-anthropic-com-news": {
     "ingested": 14,
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 20,
+    "ingested": 21,
     "curated": 4
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -96,7 +96,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 27,
+    "ingested": 29,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -136,8 +136,8 @@
     "curated": 1
   },
   "rss:https-portswigger-net-research-rss": {
-    "ingested": 8,
-    "curated": 3
+    "ingested": 9,
+    "curated": 4
   },
   "rss:https-research-checkpoint-com-feed": {
     "ingested": 6,
@@ -188,7 +188,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 18,
+    "ingested": 20,
     "curated": 0
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -196,11 +196,11 @@
     "curated": 0
   },
   "rss:https-www-chainguard-dev-unchained-rss-xml": {
-    "ingested": 13,
-    "curated": 1
+    "ingested": 14,
+    "curated": 2
   },
   "rss:https-www-darkreading-com-rss-xml": {
-    "ingested": 2,
+    "ingested": 3,
     "curated": 0
   },
   "rss:https-www-dbreunig-com-feed-xml": {
@@ -212,7 +212,7 @@
     "curated": 0
   },
   "rss:https-www-imperva-com-blog-feed": {
-    "ingested": 6,
+    "ingested": 7,
     "curated": 0
   },
   "rss:https-www-insurancejournal-com-rss-news-national": {
@@ -228,7 +228,7 @@
     "curated": 6
   },
   "rss:https-www-philschmid-de-rss": {
-    "ingested": 2,
+    "ingested": 3,
     "curated": 0
   },
   "rss:https-www-seangoedecke-com-rss-xml": {
@@ -252,7 +252,7 @@
     "curated": 2
   },
   "rss:https-www-wiz-io-feed-rss-xml": {
-    "ingested": 13,
+    "ingested": 15,
     "curated": 1
   },
   "rss:https-xbow-com-blog-feed-xml": {
@@ -261,6 +261,10 @@
   },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
     "ingested": 1,
+    "curated": 0
+  },
+  "youtube:uce8j61abyduptdtjitd2vea": {
+    "ingested": 2,
     "curated": 0
   }
 }
