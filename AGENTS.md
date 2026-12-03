@@ -628,7 +628,11 @@ that write failed the next tick ran a paid catch-up that force-pushed over the o
   least two of exploited/KEV, 4+ outlets, very common software from config
   `hot_incidents.ubiquitous` named in a headline) is dealt first and takes one of up to
   `batch_hot_max` slots on top of `batch_story_max`, tagged `batch_hot`; the
-  session writes its summary into `data/hot_incidents.json` (skill step 6b).
+  session writes its summary into `data/hot_incidents.json` (skill step 6b). Each flag
+  in `data/_scan_hot.json` lists `read` pages (its own URL and covering copies, https,
+  at most 6); `fetch_raw.py --snapshot` adds exactly those to the scan lock's URL list
+  as `hot-<flag>-<n>`, so the session can read the 3+ outlets `add` requires (before
+  2026-12-02 it could not, and no hot incident was written from 2026-11-20).
   Routine advisories never qualify. Then
   a must-not-miss lane of up to `batch_priority_max` slots takes new CISA KEV
   entries and the GHSA advisories the keep rule below allows, tagged
