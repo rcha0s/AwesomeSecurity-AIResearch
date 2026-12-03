@@ -1620,6 +1620,170 @@
       "cost_basis": "measured",
       "ceiling_usd": 16.0324,
       "cap_usd": 20.0
+    },
+    {
+      "run_id": "local-20261130T173110Z-1468",
+      "date": "2026-11-30",
+      "runner": "local",
+      "candidates": 118,
+      "stories": 24,
+      "kept": 14,
+      "kept_ratio": 0.519,
+      "recall": {
+        "recall": 0.684,
+        "independent_recall": 0.684,
+        "curator_recall": {
+          "ghsa": {
+            "recall": 0.167,
+            "independent_recall": 0.167
+          },
+          "kev": {
+            "recall": 1.0,
+            "independent_recall": 1.0
+          },
+          "simon": {
+            "recall": 0.0,
+            "independent_recall": 0.0
+          }
+        },
+        "week": "2026-W49",
+        "generated": "2026-11-30T18:21:05+00:00",
+        "passed": false,
+        "errors": 0,
+        "file": "recall.json",
+        "stale": false
+      },
+      "golden": null,
+      "integrity": {
+        "passed": true,
+        "problems": 0
+      },
+      "cost_usd": 4.965406704999999,
+      "cost_basis": "measured",
+      "ceiling_usd": 20.1419,
+      "cap_usd": 20.0
+    },
+    {
+      "run_id": "local-20261202T173731Z-86178",
+      "date": "2026-12-02",
+      "runner": "local",
+      "candidates": 174,
+      "stories": 21,
+      "kept": 36,
+      "kept_ratio": 0.75,
+      "recall": {
+        "recall": 0.55,
+        "independent_recall": 0.55,
+        "curator_recall": {
+          "ghsa": {
+            "recall": 0.111,
+            "independent_recall": 0.111
+          },
+          "kev": {
+            "recall": 1.0,
+            "independent_recall": 1.0
+          },
+          "simon": {
+            "recall": 0.0,
+            "independent_recall": 0.0
+          }
+        },
+        "week": "2026-W49",
+        "generated": "2026-12-02T18:01:03+00:00",
+        "passed": false,
+        "errors": 0,
+        "file": "recall.json",
+        "stale": false
+      },
+      "golden": null,
+      "integrity": {
+        "passed": false,
+        "problems": 1
+      },
+      "cost_usd": 6.488278685000003,
+      "cost_basis": "measured",
+      "ceiling_usd": 24.0141,
+      "cap_usd": 20.0
+    },
+    {
+      "run_id": "local-20261201T173005Z-43972",
+      "date": "2026-12-01",
+      "runner": "local",
+      "candidates": 159,
+      "stories": 18,
+      "kept": 23,
+      "kept_ratio": 0.657,
+      "recall": {
+        "recall": 0.565,
+        "independent_recall": 0.565,
+        "curator_recall": {
+          "ghsa": {
+            "recall": 0.1,
+            "independent_recall": 0.1
+          },
+          "kev": {
+            "recall": 1.0,
+            "independent_recall": 1.0
+          },
+          "simon": {
+            "recall": 0.0,
+            "independent_recall": 0.0
+          }
+        },
+        "week": "2026-W49",
+        "generated": "2026-12-01T18:10:31+00:00",
+        "passed": false,
+        "errors": 0,
+        "file": "recall.json",
+        "stale": false
+      },
+      "golden": null,
+      "integrity": {
+        "passed": true,
+        "problems": 0
+      },
+      "cost_usd": 7.547293759999994,
+      "cost_basis": "measured",
+      "ceiling_usd": 20.1419,
+      "cap_usd": 20.0
+    },
+    {
+      "run_id": "local-20261129T173005Z-53548",
+      "date": "2026-11-29",
+      "runner": "local",
+      "candidates": 96,
+      "stories": 11,
+      "kept": 2,
+      "kept_ratio": 0.182,
+      "recall": {
+        "recall": 0.765,
+        "independent_recall": 0.765,
+        "curator_recall": {
+          "ghsa": {
+            "recall": 0.2,
+            "independent_recall": 0.2
+          },
+          "kev": {
+            "recall": 1.0,
+            "independent_recall": 1.0
+          }
+        },
+        "week": "2026-W48",
+        "generated": "2026-11-29T17:43:32+00:00",
+        "passed": false,
+        "errors": 0,
+        "file": "recall.json",
+        "stale": false
+      },
+      "golden": null,
+      "integrity": {
+        "passed": true,
+        "problems": 0
+      },
+      "cost_usd": 1.448810095,
+      "cost_basis": "measured",
+      "ceiling_usd": 20.1419,
+      "cap_usd": 20.0
     }
   ]
 }

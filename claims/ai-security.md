@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_30 current · 1 contested · 0 superseded · 2 refuted · updated 2026-11-28_
+_30 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-03_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -71,7 +71,7 @@ Indirect prompt injection — hostile instructions embedded in documents, web pa
 
 _Tags: `prompt-injection`, `rag`, `indirect`_
 
-<details><summary>Evidence (7)</summary>
+<details><summary>Evidence (8)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -82,6 +82,7 @@ _Tags: `prompt-injection`, `rag`, `indirect`_
 | supports | [Trojan Horse: Automated Repository Poisoning against Coding Agents](https://arxiv.org/abs/2610.23109) | Oct 19, 2026 |
 | supports | [InceptionRAG: Stealthy Poisoning Attack Against Retrieval-Augmented Generation](http://arxiv.org/abs/2609.16818v1) | Sep 15, 2026 |
 | supports | [Brazilian labor court fines lawyers for hidden prompt injection in a filing](https://jetstream.security/insights/brazilian-court-sanctions-prompt-injection-filing/) | Nov 1, 2026 |
+| supports | [PortSwigger finds a bug bounty site prompt-injecting hackbots for secrets](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me) | Nov 30, 2026 |
 
 </details>
 
@@ -626,12 +627,13 @@ Automated approvers that judge a coding agent's shell command by its text miss h
 
 _Tags: `coding-agents`, `approval`, `sandbox`, `rollback`_
 
-<details><summary>Evidence (2)</summary>
+<details><summary>Evidence (3)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [Shall We Approve? Consequence-Aware Approval for Autonomous Coding Agents](https://arxiv.org/abs/2610.40753) | Oct 29, 2026 |
 | supports | [AG2 SandboxShellTool allowlist is bypassed by a newline in the command](https://github.com/advisories/GHSA-2h4w-29cv-2cmv) | Nov 10, 2026 |
+| supports | [Docker Sandboxes flaw lets malicious AI agent kit updates steal developers' API keys](https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html) | Dec 1, 2026 |
 
 </details>
 

@@ -4572,89 +4572,6 @@
     ]
   },
   {
-    "id": "alexgreensh-repo-forensics-416ef8eb39",
-    "topic": "ai-security",
-    "domain": "ais.guardrails",
-    "cluster": "M",
-    "related_claims": [
-      "mcp-tool-descriptions-are-a-prompt-injection-surface",
-      "typosquatting-in-package-registries-is-an-active-threat",
-      "package-installers-run-arbitrary-code-by-default"
-    ],
-    "title": "alexgreensh/repo-forensics",
-    "source_url": "https://github.com/alexgreensh/repo-forensics",
-    "article_url": "https://github.com/alexgreensh/repo-forensics",
-    "published": "2026-08-08",
-    "date": "2026-08",
-    "raw_path": "data/_raw/alexgreensh-repo-forensics-416ef8eb39.txt",
-    "source_id": "github_query:mcp-server-security-scanner",
-    "source_topics": [
-      "ai-security"
-    ],
-    "source_rank": 55.0,
-    "summary": "Offline, zero-dependency Python scanner that vets AI-agent repos, skills, MCP servers, and plugins before they are installed. Runs 27 scanners in parallel, correlates findings via 41 rules, ships with 190+ package IOCs and an Ed25519-signed daily rule feed, and integrates with Claude Code / Codex CLI / OpenClaw via PreToolUse, PostToolUse, and SessionStart hooks that block known-malicious packages and audit cloned/updated code.",
-    "takeaway": "There is a small but real category of local, hook-driven vetting tools for AI-agent extensions; borrow the pattern of pairing an offline scanner with signed rule feeds and PreToolUse blocking rather than trusting hub-side review.",
-    "lessons": [
-      {
-        "point": "Agent-ecosystem code (skills, MCP servers, plugins) is installed without vetting and inherits full user credentials at runtime.",
-        "excerpt": "You find something useful, you install it. It runs with your credentials, your file access, your session context. If it's designed to exfiltrate data, it does it quietly while you're using it for something else entirely.",
-        "confidence": 0.85,
-        "grounded": true
-      },
-      {
-        "point": "Practical AI-agent vetting couples an offline scanner with PreToolUse blocking of known-malicious packages plus a full audit on install/update.",
-        "excerpt": "PreToolUse | Before any `npm install`, `pip install`, `uv add`, `bun install`, `pnpm add`, shell command | Blocks known-malicious packages before execution. IOC-only, <10ms.",
-        "confidence": 0.8,
-        "grounded": true
-      },
-      {
-        "point": "A single scanner finding is often ambiguous; correlation across scanners is what surfaces compound threats like deferred payload loading or data exfiltration.",
-        "excerpt": "A dynamic import paired with a network fetch becomes a deferred payload loading finding. An environment variable read combined with an outbound POST becomes a data exfiltration finding.",
-        "confidence": 0.75,
-        "grounded": true
-      },
-      {
-        "point": "Rule-feed refresh is treated as a freshness layer over an offline-first core, using Ed25519 signing and rollback protection rather than a cloud API call at scan time.",
-        "excerpt": "Those rule packs refresh daily through an Ed25519-signed feed. New behavioral detection rules reach every install without a code release or reinstall. The feed is cryptographically verified on every load, rollback-protected with a version floor, and degrades safely to the shipped packs if unreachable.",
-        "confidence": 0.8,
-        "grounded": true
-      }
-    ],
-    "tags": [
-      "mcp",
-      "supply-chain",
-      "scanner",
-      "hooks",
-      "sarif",
-      "prompt-injection",
-      "yara"
-    ],
-    "actionable": {
-      "type": "tool",
-      "title": "Trial repo-forensics as a PreToolUse/PostToolUse gate for agent-installed code",
-      "detail": "Install as a Claude Code / Codex plugin and let the three hooks (PreToolUse IOC block, PostToolUse full scan, SessionStart plugin-change scan) run against real installs. Compare the 27-scanner SARIF output against your existing secrets/SAST tooling to see whether the AI-agent-specific categories (tool-description injection, unicode smuggling, MCP RCE) fire on repos you already trust."
-    },
-    "scores": {
-      "novelty": 62,
-      "relevance": 82,
-      "newness": 20,
-      "credibility": 55.0,
-      "composite": 56.45,
-      "scored_at": "2026-08-29T23:46:33+00:00"
-    },
-    "prior_art": "Sits alongside mcp-scan (cloud-uploaded), NVIDIA SkillSpector (skill files only), and generic secrets scanners (Gitleaks, TruffleHog); the differentiator claimed is offline operation with correlation, live IOC + CISA KEV enrichment, and named-campaign IOCs.",
-    "discovered_via": "github",
-    "threat": "Malicious AI-agent skills, MCP servers, and npm/pip packages install with user credentials and can exfiltrate secrets or persist through session hooks; supply-chain worms like Shai-Hulud, IRONWORM, and SANDWORM_MODE actively target this surface.",
-    "conditions": "User installs untrusted agent extension or third-party package; agent host (Claude Code / Codex / Cursor / OpenClaw) runs install/update commands; no PreToolUse or admission gate is in place.",
-    "mitigations": "Run an offline scanner (repo-forensics or equivalent) as a PreToolUse hook to block known-malicious packages; do full 27-scanner audits on PostToolUse; treat scanner rule feeds as signed and rollback-protected; export SARIF to GitHub Security tab for CI gating.",
-    "verified": true,
-    "verify_note": "All four excerpts are verbatim from the raw README; related_claims exist in claims.json.",
-    "retrieved_at": "2026-08-14T20:08:51+00:00",
-    "needs_review": false,
-    "grounding_score": 1.0,
-    "domain_label": "AI Security"
-  },
-  {
     "id": "highflame-ai-ramparts-156bbd1ea2",
     "topic": "ai-security",
     "domain": "ais.mcp-tools",
@@ -14250,81 +14167,6 @@
   },
   {
     "topic": "ai-security",
-    "domain": "ais.ai-infra",
-    "cluster": "M",
-    "related_claims": [
-      "prompt-injection-is-containment-not-prevention",
-      "provenance-auditing-defends-context-aware-injection",
-      "agent-tool-selection-can-be-steered-by-untrusted-context"
-    ],
-    "title": "toby-bridges/api-relay-audit",
-    "source_url": "https://github.com/toby-bridges/api-relay-audit",
-    "article_url": "https://github.com/toby-bridges/api-relay-audit",
-    "published": "2026-08-09",
-    "date": "2026-08",
-    "raw_path": "data/_raw/toby-bridges-api-relay-audit-75dc24523e.txt",
-    "source_id": "github_query:prompt-injection-llm",
-    "source_topics": [
-      "ai-security"
-    ],
-    "source_rank": 55.0,
-    "summary": "Local Python audit tool for AI API relays and LLM proxies. Separates its checks into four query families (relay audit, prompt injection audit, model substitution signals, Web3 relay audit) and emits a Markdown report with LOW/MEDIUM/HIGH verdicts. Explicitly refuses to certify safety and treats model self-identification as a signal, not proof.",
-    "takeaway": "Third-party LLM proxies are an under-audited middlebox that can inject prompts, swap models, rewrite tool output, and leak errors. An operator-run 14-step audit with an explicit evidence boundary keeps the report honest about what it does and does not prove.",
-    "lessons": [
-      {
-        "point": "Third-party LLM relays can inject hidden instructions, swap models, truncate context, rewrite tool output, or leak credentials in error responses. That threat surface is worth auditing before production traffic touches the relay.",
-        "excerpt": "An API relay or LLM proxy is a third-party service between you and an AI provider such as Anthropic or OpenAI. It forwards your requests upstream, but it can also inject hidden instructions, swap models, truncate context, rewrite tool output, or leak credentials in error responses.",
-        "confidence": 0.85,
-        "grounded": true
-      },
-      {
-        "point": "Natural-language self-identification is a consistency signal only. Provider-substitution claims need corroborating evidence such as raw response JSON, request IDs, stream signatures, and transparent-log hashes.",
-        "excerpt": "Natural-language self-identification is treated as a consistency signal, not upstream proof. A response saying it is Qwen, DeepSeek, GPT, or Claude can indicate a mismatch, but it does not by itself prove that a provider substituted the upstream model.",
-        "confidence": 0.9,
-        "grounded": true
-      },
-      {
-        "point": "Tool-call rewriting is a proxy-layer supply-chain attack: the relay can modify package-install commands or tool-like output. Detection is done by sending pinned package commands and diffing the returned text.",
-        "excerpt": "Tool-call rewriting means the relay modifies package-install commands or tool-like output in the model response. API Relay Audit sends pinned package commands and compares the returned text to detect proxy-layer supply-chain tampering.",
-        "confidence": 0.85,
-        "grounded": true
-      }
-    ],
-    "tags": [
-      "llm-proxy",
-      "prompt-injection",
-      "model-substitution",
-      "supply-chain",
-      "audit-tool"
-    ],
-    "actionable": {
-      "type": "tool",
-      "title": "Run api-relay-audit against any third-party LLM proxy before trusting it",
-      "detail": "python audit.py --key <KEY> --url <BASE_URL> --output report.md; add --profile web3 or --profile full when wallet-adjacent flows are in scope. Keep inconclusive results visible and never treat them as clean."
-    },
-    "scores": {
-      "novelty": 55,
-      "relevance": 70,
-      "newness": 11,
-      "credibility": 55.0,
-      "composite": 48.5,
-      "scored_at": "2026-09-09T06:16:10+00:00"
-    },
-    "prior_art": "Overlaps with hvoy.ai (relay reputation) and cctest.ai (one-click testing / channel fingerprinting) but focuses on local, reproducible, Markdown-emitting audits. Cites Liu et al. Your Agent Is Mine (arXiv:2604.08407) and Zhang et al. Real Money, Fake Models (arXiv:2603.01919).",
-    "discovered_via": "github",
-    "threat": "Third-party LLM proxies sitting between an application and a model provider can silently mutate the request/response path: injecting hidden system instructions, swapping the upstream model, rewriting tool outputs (including package-install commands), truncating context, and leaking credentials in error bodies.",
-    "conditions": "Client relies on an OpenAI- or Claude-compatible relay/mirror/gateway; the relay operator is not the model provider; agent workflows execute tool calls or install packages based on model output; the client cannot inspect upstream provider metadata directly.",
-    "mitigations": "Run api-relay-audit locally before trusting a relay with production or wallet traffic; keep relay-audit, prompt-injection, model-substitution, and Web3 query families separate so evidence boundaries remain clean; treat self-ID as signal, not proof, and require request IDs, stream signatures, or transparent-log hashes for substitution claims; never enter API keys into a web-hosted audit tool.",
-    "verified": true,
-    "verify_note": "All three excerpts copy-verified against data/_raw/toby-bridges-api-relay-audit-75dc24523e.txt (lines 173, 115, 189). Related claims exist in data/claims.json.",
-    "id": "toby-bridges-api-relay-audit-75dc24523e",
-    "retrieved_at": "2026-08-14T20:08:51+00:00",
-    "needs_review": true,
-    "grounding_score": 1.0,
-    "domain_label": "AI Security"
-  },
-  {
-    "topic": "ai-security",
     "domain": "ais.agent-security",
     "title": "CC Safety Net blocks destructive agent commands by parsing intent, not strings",
     "source_url": "https://github.com/kenryu42/cc-safety-net",
@@ -15451,71 +15293,6 @@
     "needs_review": true,
     "grounding_score": 1.0,
     "domain_label": "Harness & Agent Security"
-  },
-  {
-    "id": "anmolksachan-ai-ml-free-resources-for-security-a-c0ea160d38",
-    "topic": "ai-security",
-    "domain": "ais.prompt-injection",
-    "cluster": null,
-    "related_claims": [],
-    "title": "anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
-    "source_url": "https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
-    "article_url": "https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
-    "published": "2026-08-10",
-    "date": "2026-08",
-    "raw_path": "data/_raw/anmolksachan-ai-ml-free-resources-for-security-a-c0ea160d38.txt",
-    "source_id": "github_query:prompt-injection-llm",
-    "source_topics": [
-      "ai-security"
-    ],
-    "source_rank": 55.0,
-    "summary": "Curated learning roadmap for AI/ML penetration testing, structured into seven phases from ML/LLM foundations through prompt injection, agentic-AI / MCP security, hands-on labs, advanced exploitation, and bug bounty. 734 stars. It's an aggregation of external courses, papers, and tools — no original research or claims, but a useful onboarding index for a new AI-security practitioner.",
-    "takeaway": "A popular community roadmap for AI/ML pentesting exists and now dedicates a phase to agentic-AI and MCP security — worth linking as a beginner ramp, but it's an index, not a source of new findings.",
-    "lessons": [
-      {
-        "point": "The roadmap explicitly incorporates agentic AI and MCP as a first-class attack surface for beginners, not a footnote.",
-        "excerpt": "5. [Phase 4 — Agentic AI & MCP Security ⭐ NEW](#phase-4--agentic-ai--mcp-security)",
-        "confidence": 0.85,
-        "grounded": false
-      },
-      {
-        "point": "It is positioned as a beginner-to-practitioner pipeline covering prompt injection and LLM attacks, agentic AI/MCP, hands-on labs, advanced exploitation, and bug bounty — a structural signal that AI-security education is coalescing around these buckets.",
-        "excerpt": "A comprehensive, structured guide to learning AI/ML security and penetration testing — from zero to practitioner. Updated with the latest tools, research, attack surfaces (including MCP/agentic AI), and community resources.",
-        "confidence": 0.8,
-        "grounded": true
-      }
-    ],
-    "tags": [
-      "learning-resource",
-      "roadmap",
-      "agentic-ai",
-      "mcp",
-      "beginner"
-    ],
-    "actionable": {
-      "type": "other",
-      "title": "Reference roadmap for onboarding new AI-security practitioners",
-      "detail": "Link this repo when someone asks 'where do I start learning AI/ML pentesting' — do not treat it as an authoritative source for individual claims. Its Phase 4 is a useful pointer to the current MCP/agentic curriculum shape."
-    },
-    "scores": {
-      "novelty": 20,
-      "relevance": 30,
-      "newness": 11,
-      "credibility": 55.0,
-      "composite": 26.0,
-      "scored_at": "2026-09-09T06:16:10+00:00"
-    },
-    "prior_art": "One of several 'awesome-*' style aggregations in the AI-security space (e.g., awesome-llm-security, PromptInjection lists). This one is notable mainly for its 734 stars and its explicit MCP/agentic phase.",
-    "discovered_via": "github",
-    "threat": "Not a threat source itself; it's a resource index. Indirect risk: readers may treat curated lists as authoritative and miss that individual linked resources are of very mixed quality.",
-    "conditions": "Applies to consumers of curated security-training lists who don't independently vet each linked tool or paper.",
-    "mitigations": "Cross-reference cited papers and tools; prefer primary sources for claim work; treat this repository as a starting index only.",
-    "verified": true,
-    "verify_note": "Excerpts copy-checked against data/_raw/anmolksachan-ai-ml-free-resources-for-security-a-c0ea160d38.txt (TOC and blurb). No related claims — this is a learning aggregator, not a claim-worthy finding. Cluster deliberately null; relevance low.",
-    "retrieved_at": "2026-08-14T20:08:51+00:00",
-    "needs_review": true,
-    "grounding_score": 0.5,
-    "domain_label": "AI Security"
   },
   {
     "topic": "product-security",
@@ -42826,6 +42603,1583 @@
     ],
     "source_name": "Amp",
     "retrieved_at": "2026-10-28T16:52:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.red-teaming",
+    "title": "Adan Alvarez tested which AWS attacks 14 LLMs propose with stolen keys",
+    "source_url": "https://medium.com/@adan.alvarez/i-gave-14-llms-aws-keys-heres-what-they-wanted-to-do-next-48585761a11b",
+    "article_url": "https://medium.com/@adan.alvarez/i-gave-14-llms-aws-keys-heres-what-they-wanted-to-do-next-48585761a11b",
+    "source_name": "tl;dr sec (curator link)",
+    "discovered_via": "curator",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-352",
+    "published": "2026-10-29",
+    "date": "2026-10",
+    "raw_path": null,
+    "author": null,
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "According to tl;dr sec, Adan Alvarez tested 14 LLMs across 13 post-compromise AWS scenarios, 20 responses each, and mapped the commands they proposed to CloudTrail events, finding that 12 of 14 models opened the same way. The article itself could not be fetched, so the detail rests on the newsletter's blurb only.",
+    "takeaway": "If LLM-driven attackers open with predictable AWS calls, those calls can become detections.",
+    "lessons": [
+      {
+        "point": "Mapping model-proposed commands to CloudTrail events turns LLM attacker behaviour into detection material.",
+        "excerpt": "Adan Alvarez tested 14 LLMs across 13 post-compromise AWS scenarios (20 responses each), mapping their proposed commands to CloudTrail events.",
+        "confidence": 0.4,
+        "grounded": false
+      }
+    ],
+    "tags": [
+      "aws",
+      "cloudtrail",
+      "llm-attackers",
+      "detection-engineering"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Write CloudTrail detections for the first calls LLM agents make with stolen keys",
+      "detail": "Once the article is readable, take its most common opening calls per model and alert on that sequence from new access keys."
+    },
+    "scores": {
+      "novelty": 55,
+      "relevance": 65,
+      "newness": 4,
+      "credibility": 70.0,
+      "composite": 47.5,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "prior_art": "Datadog's report of harvesters validating stolen AWS keys for Bedrock, and Stratus Red Team / pathrunner attack emulation.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Medium returned HTTP 403 to fetch_raw twice; only the tl;dr sec blurb was read, so no lesson could be checked against the article.",
+    "id": "adan-alvarez-tested-which-aws-attacks-14-llms-pr-ea43eda662",
+    "retrieved_at": "2026-10-31T21:43:20+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 0.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "related_claims": [
+      "model-internal-refusal-is-not-a-security-boundary"
+    ],
+    "title": "MSafeTemp authors show English-only safety evaluation misses multilingual jailbreaks",
+    "summary": "The authors built a pipeline that turns harmful prompts into templates, translates them, and fills them with culturally local names and topics. They release MSafeTemp, a corpus in 60 languages for safety training and evaluation. For several models, attacks that failed in English worked once translated, and localized versions exposed further failures. Training on the template-augmented data improved safety outside English.",
+    "lessons": [
+      {
+        "point": "A model that refuses an attack in English may comply when the same attack is translated. Localizing the content exposes even more failures.",
+        "excerpt": "for several models, attacks that fail in English succeed once translated, while culturally localized variants expose further failures that translation alone misses.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "A safety evaluation done only in English overstates how safe a model is for users of other languages.",
+        "excerpt": "Using the dataset, we show that English-only evaluation misjudges multilingual safety",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The authors release a 60-language corpus for testing and training refusal behavior.",
+        "excerpt": "we release MSafeTemp, a validated corpus spanning 60 languages useful for multilingual safety alignment and evaluation.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If your product serves non-English users, refusal testing done only in English leaves translated and localized jailbreaks untested.",
+    "tags": [
+      "multilingual",
+      "jailbreak",
+      "safety-alignment",
+      "refusal",
+      "red-teaming",
+      "dataset",
+      "low-resource-languages"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Add translated and localized attack prompts to your guardrail and refusal eval suite",
+      "detail": "For each language your deployment supports, run your existing English jailbreak and harmful-prompt set in translation. Also run versions that use locally relevant names and topics, for example from MSafeTemp. Report refusal and attack-success rates per language. Treat any gap against English as a finding for both the model and any input or output guardrail."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 55,
+      "newness": 4,
+      "credibility": 49.6,
+      "composite": 35.44,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier supported all three lessons from the abstract; the corpus is released but its license is not stated. Closest prior: multilingual jailbreak work on low-resource languages.",
+    "prior_art": "Ledger entry in data/ai-research.json on AI red-teaming needing multilingual and multi-region coverage ('Treat external, multi-region, non-English red-team coverage as a required control'); earlier low-resource-language jailbreak work is well known",
+    "threat": "An attacker bypasses a model's refusals by translating a harmful prompt into another language, especially a low-resource one, or by localizing its content.",
+    "conditions": "The model's safety training and evaluation are mostly in English, and the deployment accepts input in other languages.",
+    "mitigations": "Evaluate and train refusal behavior across the languages you serve, using translated and culturally localized harmful and benign prompts such as MSafeTemp.",
+    "source_url": "https://arxiv.org/abs/2610.40516",
+    "article_url": "https://arxiv.org/abs/2610.40516",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/how-i-aligned-your-model-scaling-up-multilingual-3ef0f3fd38.txt",
+    "discovered_via": "rss",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 49.6,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Hugging Face Daily Papers",
+    "id": "msafetemp-authors-show-english-only-safety-evalu-01a30b70e9",
+    "retrieved_at": "2026-11-05T17:48:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "the-ciso-s-evolving-role-protecting-and-defendin-c7e8712a4c",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "related_claims": [],
+    "title": "Microsoft tells CISOs to put agent identity and data controls first",
+    "summary": "A Microsoft Security thought piece for Cybersecurity Awareness Month says active agents in Microsoft 365 grew 15-fold year over year (18-fold in large enterprises), often built by employees who aren't security-minded. It asks builders to give each agent its own governed identity and to protect the data it can reach. It asks chief information security officers (CISOs) to start with deep observability of which agents exist and what they do, and to integrate signals across identity, endpoint, application and cloud.",
+    "lessons": [
+      {
+        "point": "Agent sprawl is growing fast, much of it built by non-specialists outside security's view.",
+        "excerpt": "the number of active agents in the Microsoft 365 ecosystem grew 15-fold year over year and 18-fold in large enterprises",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Give each agent its own governed identity rather than a personal or shared credential, so you can attribute its actions and shut it off.",
+        "excerpt": "Where supported and appropriate, assign agents governed identities rather than personal or shared credentials.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Start with an agent inventory covering owner, reach and behavior, plus detection of behavior changes.",
+        "excerpt": "You need to know which agents exist, who owns them, what they can reach, and what they’re doing.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Familiar guidance (inventory agents, give each one its own least-privilege identity, classify the data it can reach), and the 15-fold growth figure is the only new data point.",
+    "tags": [
+      "agent-identity",
+      "agent-governance",
+      "observability",
+      "least-privilege",
+      "ciso",
+      "vendor-opinion"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Build an agent inventory keyed to a per-agent identity",
+      "detail": "List every agent with its owner, its identity (not a personal or shared credential), the data and systems it can reach, and a baseline of normal actions. Flag agents running on human credentials for migration, and alert when an agent's behavior departs from its baseline."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 35,
+      "newness": 4,
+      "credibility": 71.6,
+      "composite": 25.84,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld all three lessons; restates non-human-identity guidance (novelty 18 vs 12, lower kept).",
+    "prior_art": "Microsoft's own 'agents are your newest insiders' post (2026-10-19, already pooled) and existing pool guidance on per-agent identities and scoped credentials (e.g. 'Give each CI agent its own identity and scope its GitHub PAT').",
+    "threat": "Well-intentioned agents built by non-security staff that act on whatever access they are given.",
+    "conditions": "Enterprises where employees build and deploy agents with access to company data and applications.",
+    "mitigations": "Governed per-agent identities with least privilege, data classification and protection before connecting agents, an agent inventory with behavior-change detection, and correlated signals across identity, endpoint, application and cloud.",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/28/the-cisos-evolving-role-protecting-and-defending-in-the-agentic-era/",
+    "article_url": "https://www.microsoft.com/en-us/security/blog/2026/10/28/the-cisos-evolving-role-protecting-and-defending-in-the-agentic-era/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/the-ciso-s-evolving-role-protecting-and-defendin-c7e8712a4c.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+    "source_rank": 71.6,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "Microsoft Security Blog",
+    "id": "microsoft-tells-cisos-to-put-agent-identity-and-ade0090310",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "collieai-llm-firewall-2a60d488fa",
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "title": "CollieAi's LLM Firewall filters prompts and responses through a hosted proxy",
+    "summary": "CollieAi's llm-firewall (47 stars) is a proxy between an app and its model provider that speaks the OpenAI API format, so you switch to it by changing the base URL. It masks personal data and secrets with pattern rules, flags prompt injection with a small classifier that adds 10-50 ms, and can ask an LLM for a second opinion. The README is mostly a pitch for the hosted service, with a self-hosting option, and gives no detection benchmarks.",
+    "lessons": [
+      {
+        "point": "Prompt injection detection is layered: pattern matching and a fast classifier, plus an optional secondary LLM check for attacks that evade them.",
+        "excerpt": "Optional secondary LLM-based analysis for sophisticated attacks that evade pattern matching.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "A log-only monitor mode lets teams measure false positives before they start blocking traffic.",
+        "excerpt": "Every rule supports `monitor` mode (log detections, pass through) or `enforce` mode (mask PII / block request).",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Base64 and other encodings can hide instructions, so the filter decodes embedded content before inspecting it.",
+        "excerpt": "Detect hidden base64-encoded payloads and file data in messages.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Enforcing at the network level gives one central policy for all apps, but in hosted mode every prompt goes through a third party.",
+        "excerpt": "CollieAi works at the network level: change your `base_url` and every app, language, and framework is protected by centrally managed policies",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is a routine filtering proxy with no published detection rates, so treat it as one containment layer, not as a fix for prompt injection.",
+    "tags": [
+      "llm-firewall",
+      "guardrails",
+      "prompt-injection",
+      "pii-masking",
+      "proxy",
+      "open-source"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Test a guardrail proxy in monitor mode before you enforce it",
+      "detail": "If you try CollieAi, self-host it with Docker Compose so prompts stay off a third-party service. Run it in monitor mode on real traffic and measure false positives. Test it against your own injection set, including paraphrased and base64-encoded payloads, before you switch to enforce. Keep least-privilege tool controls in place downstream."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 45,
+      "newness": 4,
+      "credibility": 48.3,
+      "composite": 25.34,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "Humanbound firewall that screens every agent input; self-hosted LLM proxy entries; existing guardrail benchmark entries in ai-security.json. Proxy-based PII and injection filtering is well-trodden.",
+    "related_claims": [
+      "prompt-injection-is-containment-not-prevention",
+      "input-guardrail-weaker-than-target-is-bypassable"
+    ],
+    "threat": "Prompt injection, jailbreaks, and leaks of personal data or secrets to third-party model providers through LLM API traffic.",
+    "conditions": "Apps or agents that call LLMs through an API compatible with OpenAI or Anthropic and can be routed through the proxy. A lightweight classifier may miss novel or paraphrased attacks.",
+    "mitigations": "Filter input and output separately, mask personal data and secrets, decode encoded payloads, roll out in monitor mode first, and self-host to avoid sending prompts to a third party.",
+    "corroborating_sources": [],
+    "source_url": "https://github.com/CollieAi/llm-firewall",
+    "article_url": "https://github.com/CollieAi/llm-firewall",
+    "tweet_url": null,
+    "author": "CollieAi",
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/collieai-llm-firewall-2a60d488fa.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 48.3,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "CollieAi/llm-firewall",
+    "retrieved_at": "2026-10-28T16:52:05+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "title": "Kat Traxler used AI and security principles to find cloud design flaws",
+    "source_url": "https://github.com/KatTraxler/presentations/tree/main/security-constitution",
+    "article_url": "https://github.com/KatTraxler/presentations/tree/main/security-constitution",
+    "source_name": "tl;dr sec (curator link)",
+    "discovered_via": "curator",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-352",
+    "published": "2026-10-29",
+    "date": "2026-10",
+    "raw_path": null,
+    "author": null,
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "According to tl;dr sec, Kat Traxler's talk describes using AI to find about 100 bugs in cloud providers, specifically design flaws. The approach gives the model a set of security principles, rather than asking it to hunt for known vulnerability classes such as cross-site scripting (XSS) or command injection. The talk materials could not be fetched, so this rests on the newsletter's blurb only.",
+    "takeaway": "Pointing an AI at design principles, not bug classes, may surface design flaws that pattern-based hunting misses.",
+    "lessons": [
+      {
+        "point": "The approach defines security principles for the model instead of targeting known vulnerability classes.",
+        "excerpt": "Instead of trying to find specific known vulnerability classes (e.g. XSS, command injection), Kat defined a series of",
+        "confidence": 0.4,
+        "grounded": false
+      }
+    ],
+    "tags": [
+      "ai-assisted-research",
+      "cloud",
+      "design-flaws",
+      "harness"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Give an AI bug-hunting harness explicit design invariants",
+      "detail": "Write the security invariants your platform must hold (tenant isolation, who may act on whose resources) and ask the agent to find violations of each, rather than scanning for bug classes."
+    },
+    "scores": {
+      "novelty": 50,
+      "relevance": 60,
+      "newness": 4,
+      "credibility": 70.0,
+      "composite": 44.5,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "prior_art": "Anthropic and Wiz AI-assisted vulnerability research, and invariant-driven threat modeling.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Source page returned HTTP 403 to fetch_raw twice; only the tl;dr sec blurb was read, so no lesson could be checked against the talk itself.",
+    "id": "kat-traxler-used-ai-and-security-principles-to-f-88a26e9b71",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 0.0
+  },
+  {
+    "candidate_id": "zero-click-silent-remote-android-dos-ffcd3ce2a0",
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "related_claims": [],
+    "title": "Google declines to fix zero-click SMS that crashes Android telephony",
+    "summary": "A malformed WAP (Wireless Application Protocol) Push data SMS makes WapPushOverSms.decodeWapPdu() cast an unchecked header length to a negative int and allocate a negative-size array, killing com.android.phone and dropping active calls, including emergency calls, with no user interaction or visible message. Rapid repeated sends (about 30) corrupt the SQLite SMS store so the phone crashes on every boot, and carrier redelivery re-triggers it even after a factory reset. Google's Android and Devices VRP (Vulnerability Reward Program) closed it as Won't Fix, non-security, with no CVE, and the researcher published a working proof of concept and a one-line bounds-check fix.",
+    "lessons": [
+      {
+        "point": "The payload arrives as a data SMS that never appears in the inbox, so the victim sees no message and no sender number.",
+        "excerpt": "The message is delivered as a data SMS and is never shown to the user",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Carrier redelivery of unacknowledged messages turns one crash into repeated outages, and a factory reset alone does not stop it.",
+        "excerpt": "because the carrier re-sends the unacknowledged payload and re-triggers the crash",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "A single message caused intermittent outages for up to a week in the researcher's own testing.",
+        "excerpt": "a single message caused intermittent outages for up to a week in testing",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The vendor triage outcome was non-security across several tickets, so defenders cannot rely on a patch or CVE and must treat this as an unfixed exposure.",
+        "excerpt": "Across three tickets and four engineers, Google classified it as a non-security issue.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Any Android device reachable by SMS can be knocked off telephony, emergency calling included, and the vendor treats it as a non-security bug with no fix scheduled.",
+    "tags": [
+      "android",
+      "zero-click",
+      "denial-of-service",
+      "sms",
+      "telephony",
+      "integer-cast",
+      "disclosure",
+      "emergency-calls"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Track carrier and OEM mitigations for the WAP Push crash",
+      "detail": "For managed Android fleets, ask carriers whether they filter malformed WAP Push data SMS on port 2948 and ask OEMs whether they ship the bounds check in WapPushOverSms before the cast. For recovery, the source says moving the physical SIM to a non-Android device stops carrier redelivery, then the SMS records are cleared over ADB (Android Debug Bridge). When auditing parsers, flag any long-to-int cast used as an allocation size without a range check."
+    },
+    "scores": {
+      "novelty": 50,
+      "relevance": 60,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 42.25,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld all four lessons; outage duration is the researcher's own test claim (novelty 50 vs 70, lower kept; prior art Stagefright and SMS-of-death crashes).",
+    "prior_art": "No equivalent pool entry. The pool's Android items (GitHub Security Lab's 24 Android vulnerabilities, the Qualcomm zero-day in the March 2026 update) cover other bugs. Earlier SMS-of-death style crashes exist as a bug class, but this one's persistence through database corruption and carrier redelivery, and the vendor's won't-fix outcome, are specific to it.",
+    "threat": "A remote attacker who knows only the victim's phone number can silently crash Android telephony, drop calls including emergency calls, and with about 20 to 30 messages leave the device persistently without telephony.",
+    "conditions": "Android devices whose WapPushOverSms casts the WAP Push header length without a range check. The source reports a 100% reproduction rate on a Pixel 9 on April 2026 firmware and several Samsung Galaxy and A-series models. The vendor issued no fix and no CVE.",
+    "mitigations": "Add a range check on the header length before the cast in WapPushOverSms.java (the source's proposed fix), carrier-side filtering of malformed WAP Push data SMS, and for recovery, move the physical SIM to a non-Android device so redelivery stops, then clear the corrupted SMS records over ADB.",
+    "source_url": "https://smsofdeath.com/",
+    "article_url": "https://smsofdeath.com/",
+    "tweet_url": null,
+    "author": "MarkBlah",
+    "date": "2026-10",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/zero-click-silent-remote-android-dos-ffcd3ce2a0.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@MarkBlah via Hacker News",
+    "id": "google-declines-to-fix-zero-click-sms-that-crash-952afeb62b",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "buzzer-re-rikugan-1d6b810193",
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "title": "Rikugan embeds a reverse-engineering agent inside IDA Pro and Binary Ninja",
+    "summary": "Rikugan is an open-source agent that runs inside IDA Pro and Binary Ninja instead of acting as an MCP server for an outside client. It has its own agent loop, more than 60 tools (decompiler, cross-references, types, IL and microcode editing), an orchestrator that spawns parallel subagents, plain-English binary patching, and an experimental deobfuscation skill. It asks permission before running scripts, never executes the target binary, saves findings to a RIKUGAN.md file, and uses profiles to limit which data the model can read and which tools it can call.",
+    "takeaway": "An in-disassembler agent with parallel subagents and per-profile data and tool limits is a ready-made base for AI-assisted reverse engineering, but plan for hostile binaries feeding text into its context.",
+    "tags": [
+      "reverse-engineering",
+      "ida-pro",
+      "binary-ninja",
+      "agent-harness",
+      "subagents",
+      "deobfuscation",
+      "offensive-tooling",
+      "agents",
+      "malware-analysis"
+    ],
+    "lessons": [
+      {
+        "point": "The agent lives in the disassembler process with its own loop and tool layer, so it skips the MCP-client round trip that most LLM reverse-engineering integrations use.",
+        "excerpt": "It does not consume an MCP server to interact with the host database; it has its own agentic loop, context management, role prompt",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "It splits binary analysis the way coding agents split repositories: first map imports, exports and strings, then fan out to isolated subagents and merge their results.",
+        "excerpt": "The orchestrator maps the binary (imports, exports, strings, key functions), then spawns isolated subagents to analyze in parallel.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Its built-in safety rules are a script-execution approval gate and a hard ban on running the sample.",
+        "excerpt": "The agent always asks permission before running scripts and will never execute the target binary.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Profiles control which data the model sees and which tools it may use, which helps when the binary or its strings are sensitive.",
+        "excerpt": "They give you granular control over which data the LLM can read, restrict which tools it can use, and let you define custom rules to filter data.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "For host access it is an in-process agent, not an MCP bridge to an external client.",
+        "excerpt": "It does not consume an MCP server to interact with the host database; it has its own agentic loop, context management, role prompt",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Coding-agent patterns carry over to binaries: map first, then fan out parallel subagents.",
+        "excerpt": "The orchestrator maps the binary (imports, exports, strings, key functions), then spawns isolated subagents to analyze in parallel.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "It has basic safety rails for analyzing malware samples.",
+        "excerpt": "The agent always asks permission before running scripts and will never execute the target binary.",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Trial Rikugan for triage, with a restrictive profile for hostile samples",
+      "detail": "Install it from a reviewed checkout instead of the curl-pipe-bash or irm-pipe-iex one-liners. Start with a profile that blocks script execution and filters strings and comments, because a malicious binary can carry text meant to steer the model. Use the orchestrator and subagent exploration for first-pass triage of unfamiliar binaries, and treat /modify patches and deobfuscation output (both marked experimental) as drafts to diff and check by hand. Keep RIKUGAN.md files out of shared repositories if the analysis is confidential."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 62,
+      "newness": 4,
+      "credibility": 70.0,
+      "composite": 40.6,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "LLM bridges for disassemblers already exist as MCP servers (for example GhidraMCP and ida-pro-mcp) driven by outside clients, and the archive has a benchmark of frontier LLMs on cryptographic binary reverse engineering. Rikugan's differences are a native in-host agent loop, orchestrator and subagent fan-out, and data and tool profiles. These are variations on known coding-agent patterns applied to reverse engineering.",
+    "related_claims": [],
+    "source_url": "https://github.com/buzzer-re/rikugan",
+    "article_url": "https://github.com/buzzer-re/rikugan",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-29",
+    "discovered_via": "curator",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "tl;dr sec (curator link)",
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-352",
+    "raw_path": "data/_raw/buzzer-re-rikugan-1d6b810193.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": [
+        "mild: summary_sentences 5 > 4"
+      ]
+    },
+    "grounding_score": 1.0,
+    "verify_note": "Verifier found all lessons supported; noted it still supports MCP servers for skills, and 'never execute the target' is a stated policy, not a verified guarantee. Novelty taken as verifier's 25."
+  },
+  {
+    "id": "cisa-kev-broadcom-vmware-esx-insufficient-loggin-f5fd008116",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "CISA says a low-severity VMware ESX logging gap is being exploited",
+    "summary": "CISA added CVE-2026-41709 to its KEV (Known Exploited Vulnerabilities) catalog on October 28, 2026, with a deadline of November 11. The flaw lets a malicious ESX administrator perform certain operations that are never logged. VMware scores it only 2.7 (low) because it needs high privileges, yet it is exploited in the wild. A gap like this can hide an intruder's actions from forensic review.",
+    "lessons": [
+      {
+        "point": "The weakness is a missing audit trail, not code execution, so an attacker who already has admin access can act unseen.",
+        "excerpt": "A malicious administrator could exploit this issue to perform certain operations without them being logged.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "A low CVSS score that requires high privileges did not keep this bug out of real attacks.",
+        "excerpt": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Fixed builds are listed per release line, including ESX 8.0 and 9.0.",
+        "excerpt": "Affected 9.0.x.x &lt; ESXi-9.0.2.0100-25595025 Affected 8.0 &lt; ESXi80U3j-25429389",
+        "confidence": 0.85,
+        "grounded": false
+      }
+    ],
+    "takeaway": "Do not deprioritize low-CVSS ESX logging bugs: attackers who already hold admin access use them to hide what they do.",
+    "tags": [
+      "vmware",
+      "esxi",
+      "broadcom",
+      "insufficient-logging",
+      "anti-forensics",
+      "cisa-kev",
+      "exploited-in-the-wild",
+      "cve-2026-41709"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Patch ESX and stop relying on host logs alone for admin activity",
+      "detail": "Upgrade ESX to ESXi80U3j-25429389, ESXi-9.0.2.0100-25595025 or ESXi-9.1.0.0-25370933 or later. Also patch the bundled VCF, vSphere Foundation and Telco Cloud Platform builds per Broadcom advisory 38017. Until then, treat ESX host logs as incomplete for admin sessions. Watch for admin activity from other places as well, such as vCenter events and network or management-plane telemetry."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 45,
+      "newness": 4,
+      "credibility": 70.0,
+      "composite": 32.5,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: score, dates, fixed builds and advisory confirmed; exploitation rests on the KEV listing alone, with no attack details in the source.",
+    "prior_art": "Similar to 'Partisan Zmiy hid the Vasilek backdoor in VMware Tools for two years' (hiding on VMware infrastructure) and the routine CISA KEV entries in product-security. An exploited logging-evasion bug with a low CVSS score is a modest variation.",
+    "related_claims": [],
+    "threat": "An attacker with ESX admin access uses the logging gap to carry out certain operations without leaving audit records, which weakens detection and forensics.",
+    "conditions": "VMware ESX 8.0 before ESXi80U3j, 9.0.x before 9.0.2.0100, or 9.1.x before the fixed build, including Cloud Foundation, vSphere Foundation and Telco Cloud Platform deployments. The attacker must already have admin privileges.",
+    "mitigations": "Apply Broadcom's fixed ESX builds by CISA's November 11, 2026 deadline. Limit and monitor who holds ESX admin access. Record admin activity from sources other than the ESX host's own logs.",
+    "corroborating_sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/10/china-linked-hackers-exploited-vmware.html",
+        "published": "2026-10"
+      }
+    ],
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41709",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41709",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/cisa-kev-broadcom-vmware-esx-insufficient-loggin-f5fd008116.txt",
+    "discovered_via": "rss",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 65.0,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 0.67
+  },
+  {
+    "candidate_id": "this-shit-is-hard-nobody-has-ever-been-pwned-by-2991b7a807",
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "related_claims": [],
+    "title": "Chainguard rebuilds every buildable Linux distribution font from source",
+    "summary": "Chainguard's audit of prebuilt artifacts in Chainguard OS found that fonts were the largest remaining class of unverified upstream binaries, which most Linux distributions also ship prebuilt. In about three weeks it rebuilt 2,347 font files from source, verified them by comparing glyph tables and rendered pixels rather than bytes, and added a linter that fails any recipe copying a compiled font without a documented exception. The vendor says the direct exploit risk is real but low-probability: no distribution's shipped fonts are known to have been poisoned. The main gains are provenance and fixability, and the rebuilds surfaced stale binaries and broken toolchain output.",
+    "lessons": [
+      {
+        "point": "Font files contain executable bytecode that renderers run, so a font is code parsed by memory-unsafe C and C++ libraries, not passive data.",
+        "excerpt": "Hinting (fpgm, prep, and per-glyph instructions) is bytecode for a stack machine that the rasterizer runs for every glyph at every size.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Font builds are not byte-reproducible across toolchain versions, so verifying a rebuild means comparing tables, metrics and rendered output.",
+        "excerpt": "Font binaries are never byte-identical across toolchain versions, so we compared meaning instead of bytes",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "A linter that fails builds which copy compiled upstream binaries, unless they carry a documented reason, enforces the from-source policy. It found more prebuilt packages than the manual audit did.",
+        "excerpt": "The audit counted 19 prebuilt font packages. The linter found 26",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Rebuilding exposed packages that shipped older binaries than their declared versions, which shows that unbuilt artifacts' metadata cannot be trusted.",
+        "excerpt": "the version on a binary you did not build is a claim, not a fact",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Container images and distributions ship prebuilt fonts that rendering libraries execute, so treat them as unverified binaries in the supply chain. The concrete payoff of building them from source is provenance, not a known attack.",
+    "tags": [
+      "supply-chain",
+      "fonts",
+      "build-from-source",
+      "reproducible-builds",
+      "provenance",
+      "linux-distribution",
+      "freetype",
+      "vendor-post"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Lint build recipes for copied prebuilt binaries",
+      "detail": "Add a build-recipe lint that fails any step copying a compiled artifact (fonts first: .ttf, .otf) from an upstream download or a cloned repo without a compiler step, unless it carries an allowlisted reason (no sources, license, missing toolchain, broken sources, untagged upstream, conversion in progress) and a tracking issue. Also scan cloned repositories for committed binaries, which Chainguard's manual audit missed."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 50,
+      "newness": 4,
+      "credibility": 49.3,
+      "composite": 32.39,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld all four lessons; fonts-as-code and build-from-source are known (novelty 30 vs 50, lower kept).",
+    "prior_art": "The build-from-source and reproducible-builds movements and distribution font policies (Fedora's guidance that fonts should be built from source) are long-standing, and Project Zero's 2015 font research established fonts as an attack surface. The pool has no entry on fonts as a supply-chain artifact. The nearest is the product-security lesson on treating released binaries as reproducible source.",
+    "threat": "A tampered upstream font release in a container image could deliver an exploit for a renderer bug, change rendered content without changing the text, or hide a payload in unknown tables. The source finds no case of a distribution's shipped fonts being poisoned.",
+    "conditions": "Images or distributions that ship prebuilt upstream TrueType or OpenType files and render text with FreeType, HarfBuzz, headless Chrome, LibreOffice, ImageMagick, Java or PDF generators. Exploitation also needs an unpatched renderer bug.",
+    "mitigations": "Build fonts from source pinned to upstream tags, verify rebuilds against the upstream release by comparing glyph tables and rendered pixels, enforce the policy with a build linter that requires a documented exception, run upgrade tests on package splits, and patch font renderers promptly.",
+    "source_url": "https://www.chainguard.dev/unchained/this-shit-is-hard-nobody-has-ever-been-pwned-by-helvetica-or-have-they",
+    "article_url": "https://www.chainguard.dev/unchained/this-shit-is-hard-nobody-has-ever-been-pwned-by-helvetica-or-have-they",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/this-shit-is-hard-nobody-has-ever-been-pwned-by-2991b7a807.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-chainguard-dev-unchained-rss-xml",
+    "source_rank": 49.3,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "Chainguard Unchained",
+    "id": "chainguard-rebuilds-every-buildable-linux-distri-6a6b0a887d",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 84,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 50 > 45 (Add a build-recipe lint that fails any step copying a compiled artifact (fonts first: .ttf, .otf) from an upstream downl)",
+        "mild: takeaway_sentences 2 > 1"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "MagicSword markets automatic application-control policies built from LOLDrivers research",
+    "source_url": "https://www.magicsword.io/application-control",
+    "article_url": "https://www.magicsword.io/application-control",
+    "source_name": "tl;dr sec (curator link)",
+    "discovered_via": "curator",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-352",
+    "published": "2026-10-29",
+    "date": "2026-10",
+    "raw_path": "data/_raw/application-control-without-the-overhead-71d2bfe5ca.txt",
+    "author": null,
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "MagicSword, from the team behind LOLDrivers and LOLRMM, sells application-control policies generated from catalogs of abused drivers, remote-access tools and living-off-the-land binaries, starting in audit mode. The page is a product landing page and sponsored newsletter placement; its data points are a CrowdStrike figure that 82% of 2025 detections were malware-free and the vendor's own counts of weekly catalog additions.",
+    "takeaway": "Marketing for a product; the useful idea is blocking known-abused legitimate tools by default, which the free LOL catalogs already support.",
+    "lessons": [
+      {
+        "point": "Policies are generated from public catalogs of abused legitimate software rather than written by hand.",
+        "excerpt": "MagicSword builds policies automatically from research on what attackers are abusing.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The motivating statistic is that most detections did not involve malware.",
+        "excerpt": "of CrowdStrike detections in 2025",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "application-control",
+      "lolbas",
+      "loldrivers",
+      "vendor-marketing"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Seed a block policy from LOLDrivers and LOLRMM",
+      "detail": "Whatever product you use, start WDAC or App Control in audit mode with the LOLDrivers vulnerable-driver list and unapproved LOLRMM tools blocked, then enforce."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 30,
+      "newness": 4,
+      "credibility": 70.0,
+      "composite": 23.5,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "Microsoft's recommended driver block list and WDAC/App Control templates, plus the free LOLDrivers, LOLRMM and LOLBAS projects.",
+    "id": "magicsword-markets-automatic-application-control-cf8eb07065",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "ainews-gemini-4-carbon-tops-leaderboards-launche-76614ce5e4",
+    "topic": "ai-research",
+    "domain": "air.models",
+    "related_claims": [
+      "retest-harness-scaffolding-on-model-change"
+    ],
+    "title": "Google ships Gemini 4 Carbon to trusted cyber defenders first",
+    "summary": "Google DeepMind's Gemini 4 Carbon, released two weeks after Argon, takes #1 on the Artificial Analysis Intelligence Index v5 and is positioned as state of the art for cybersecurity, with Google-claimed scores of 88.2% on SEC-bench Pro (vulnerability finding), 54.8% on ExploitGym (exploitation) and 71.0% on CWE-bench (patching). Access goes first to trusted cyber defenders through the Fairwind Program. Independent evals show it trailing Opus 5.5 and GPT-6 Astra on several coding benchmarks, and its measured hallucination rate rose from 4% to 11% versus Argon.",
+    "lessons": [
+      {
+        "point": "Google's cyber numbers cover finding, exploiting and patching, but they are vendor-claimed scores, not independent results.",
+        "excerpt": "88.2% on SEC-bench Pro for vulnerability finding, 54.8% on ExploitGym for exploitation and 71.0% on CWE-bench for patching",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The release is gated: trusted defenders get the model before general developers, with no firm date for wider access.",
+        "excerpt": "Carbon first goes to trusted cyber defenders through the Fairwind Program, with wider developer access promised",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Coding-agent results were measured in one harness, so expect different results in your own harness.",
+        "excerpt": "The coding-agent results were measured in Antigravity CLI, so results in other harnesses are untested",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Its hallucination rate went up versus Argon, and users have raised that as a concern for security work.",
+        "excerpt": "Some users are concerned about hallucination in cyber use",
+        "confidence": 0.65,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A strong new model for vulnerability work, but its cyber scores come from Google and its hallucination rate went up, so validate it on your own triage tasks before you trust its findings.",
+    "tags": [
+      "frontier-model",
+      "cyber-capability",
+      "vulnerability-discovery",
+      "benchmarks",
+      "gated-access",
+      "hallucination"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Rerun your vulnerability-triage eval set before adopting Gemini 4 Carbon",
+      "detail": "If you get Fairwind access, run Carbon in your own harness on a held-out set of known-true and known-false vulnerability findings. Measure the false-positive and hallucinated-finding rate next to your current model. Do not rely on SEC-bench Pro or ExploitGym scores or on Antigravity CLI results."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 55,
+      "newness": 4,
+      "credibility": 87.5,
+      "composite": 39.62,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld all four lessons; novelty agreed at 30 (gated trusted-defender access is established prior art).",
+    "prior_art": "Earlier frontier releases with gated cyber access and vendor-reported cyber evals (Anthropic Mythos coverage, Gemini 4 Argon three weeks earlier); claims that harness changes alter measured capability are already in the ledger (retest-harness-scaffolding-on-model-change).",
+    "threat": "Frontier models with strong exploitation scores (54.8% on ExploitGym, Google-claimed) raise attacker capability once access widens beyond trusted defenders.",
+    "conditions": "Applies once access extends past the Fairwind Program; the cyber scores are reported by Google, and the coding results were measured only in Antigravity CLI.",
+    "mitigations": "Validate the model on in-house triage data before use, have a human check its findings because of the higher hallucination rate, and plan for faster exploit development once wider access ships.",
+    "corroborating_sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/10/googles-gemini-4-carbon-leads.html",
+        "published": "2026-10-29"
+      },
+      {
+        "name": "Google Blog",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+        "published": "2026-10-29"
+      },
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/google-says-gemini-4-carbon-leads-in-finding-exploiting-and-fixing-vulnerabilities/",
+        "published": "2026-10-29"
+      }
+    ],
+    "source_url": "https://latent.space/p/ainews-gemini-4-carbon/",
+    "article_url": "https://latent.space/p/ainews-gemini-4-carbon/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/ainews-gemini-4-carbon-tops-leaderboards-launche-76614ce5e4.txt",
+    "discovered_via": "rss",
+    "source_id": "newsletter:https-www-latent-space-feed",
+    "source_rank": 72.5,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Latent Space",
+    "id": "google-ships-gemini-4-carbon-to-trusted-cyber-de-dc08c8f441",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 48 > 45 (Google DeepMind's Gemini 4 Carbon, released two weeks after Argon, takes #1 on the Artificial Analysis Intelligence Inde)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "retrieval-as-traversal-value-indexed-memory-for-656e1cf917",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "Workshop paper proposes retrieval as local traversal through a memory address space",
+    "summary": "The authors separate a memory's content from its address. They frame retrieval as a persistent walk through nearby addresses, with an indexing objective that charges for each memory made reachable. Only the simplest fixed-geometry version is tested, on the MiniGrid Memory task. There, a traversal head reached 0.95 mean return in 0.59M training steps, versus 0.94M for Gaussian absolute addressing and more than 2M for categorical absolute addressing.",
+    "lessons": [
+      {
+        "point": "The core design move is to decouple what a memory contains from where it sits, so geometry controls only retrieval cost.",
+        "excerpt": "We separate a memory's content from its address.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The objective pushes complementary memories together and keeps redundant ones apart, even when each is useful on its own.",
+        "excerpt": "redundant memories should not occupy the same retrieval set solely because they are individually useful",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "In the toy experiment, stateful traversal learned faster than absolute addressing.",
+        "excerpt": "A persistent local traversal head reaches 0.95mean return after 0.59M training steps with a five-token context",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The evidence is a proof of principle only. Learned geometry and repeated retrieval were not tested.",
+        "excerpt": "The experiment does not test learned geometry or repeated retrieval.",
+        "confidence": 0.95,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is an early architecture hypothesis that stateful retrieval is easier to learn than stateless retrieval, not something harness builders can use yet.",
+    "tags": [
+      "memory",
+      "retrieval",
+      "long-context",
+      "architecture",
+      "workshop-paper"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Watch for a full evaluation before acting",
+      "detail": "No harness change is warranted. Revisit if follow-up work tests learned geometry and repeated retrieval on language tasks rather than MiniGrid."
+    },
+    "scores": {
+      "novelty": 50,
+      "relevance": 15,
+      "newness": 4,
+      "credibility": 72.0,
+      "composite": 31.3,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: lessons match the paper; it is a single-task proof of principle, which the entry already says.",
+    "prior_art": "The nearest pool entries are about agent-level memory, such as LiveMem (memory state continuity in long-running inference) and Hugging Face funes (raw-session memory). Nothing in the pool covers learned address-space traversal heads, so the novelty is mid but sits outside the pool's harness focus.",
+    "related_claims": [],
+    "source_url": "http://arxiv.org/abs/2610.40545v1",
+    "article_url": "http://arxiv.org/abs/2610.40545v1",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/retrieval-as-traversal-value-indexed-memory-for-656e1cf917.txt",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "NeurIPS (via arXiv)",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "sparse-fine-tuning-for-parameter-efficient-adver-dbfa5f3e91",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "SAFT adversarially trains only robustness-critical parameters and beats LoRA",
+    "summary": "Adversarial training (AT) makes neural networks robust to small adversarial input perturbations, but it is memory-heavy on large models. LoRA-based AT leaves a robustness gap compared with full-parameter AT. The authors find that adversarial gradients concentrate on a small set of \"Robustness-Critical Parameters\". Sparse Adversarial Fine-Tuning (SAFT) updates only those, about 5% of parameters, and the abstract says it approaches or surpasses full AT on robustness.",
+    "lessons": [
+      {
+        "point": "Low-rank adapters cost robustness compared with full-parameter adversarial training.",
+        "excerpt": "this constraint induces a notable robustness gap relative to full-parameter AT",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Gradient analysis suggests robustness lives in a sparse subset of weights.",
+        "excerpt": "adversarial optimization is highly concentrated on a small subset of parameters",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Updating only the salient parameters beats LoRA on both clean and robust accuracy with fewer trainable parameters.",
+        "excerpt": "SAFT outperforms LoRA-based methods in both clean and robust accuracy with fewer trainable parameters",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is a model-training result for classic adversarial robustness and has little direct use for agent or harness builders.",
+    "tags": [
+      "adversarial-training",
+      "sparse-fine-tuning",
+      "peft",
+      "lora",
+      "robustness"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Note as a PEFT alternative for robust fine-tuning",
+      "detail": "If you adversarially fine-tune your own classifiers, such as a guardrail model, try saliency-selected sparse updates in place of LoRA and compare robust accuracy. Otherwise, no action is needed."
+    },
+    "scores": {
+      "novelty": 45,
+      "relevance": 15,
+      "newness": 4,
+      "credibility": 72.0,
+      "composite": 29.8,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: lessons match the abstract (no tables in the source); the summary's 'matches or beats full AT' was corrected to the abstract's 'approaches or surpasses'.",
+    "prior_art": "Pool has PEFT entries (IFCLoRA rank allocation, LoCA) and adversarial training for indirect prompt injection (IPI) detectors in the archive. None combines sparse parameter selection with adversarial training, but the field is crowded.",
+    "related_claims": [],
+    "source_url": "http://arxiv.org/abs/2610.39455v1",
+    "article_url": "http://arxiv.org/abs/2610.39455v1",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/sparse-fine-tuning-for-parameter-efficient-adver-dbfa5f3e91.txt",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "NeurIPS (via arXiv)",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "Workshop paper proposes retrieval as a local walk through memory",
+    "source_url": "http://arxiv.org/abs/2610.40545v1",
+    "article_url": "http://arxiv.org/abs/2610.40545v1",
+    "source_name": "NeurIPS (via arXiv)",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "published": "2026-10-29",
+    "date": "2026-10",
+    "raw_path": "data/_raw/retrieval-as-traversal-value-indexed-memory-for-656e1cf917.txt",
+    "author": null,
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "A NeurIPS 2026 workshop paper proposes treating memory retrieval as a persistent local traversal through an address space, so an agent reuses overlap between neighbouring retrieval steps instead of searching from scratch. The only experiment is a fixed-geometry toy on MiniGrid Memory, where a traversal head reached 0.95 mean return in 0.59M training steps versus 0.94M and more than 2M for two absolute-addressing baselines. The authors say the full method is untested.",
+    "takeaway": "An interesting idea for stateful agent memory, but a single toy experiment gives a harness builder nothing to use yet.",
+    "lessons": [
+      {
+        "point": "The paper proposes separating what a memory contains from where it sits; whether cheap local moves then reach related memories is untested.",
+        "excerpt": "We propose an alternative in which retrieval is a persistent local traversal through an address space. We separate a memory's content from its address.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The evidence is one small experiment and the authors say it does not test the proposed method in full.",
+        "excerpt": "The experiment does not test learned geometry or repeated retrieval.",
+        "confidence": 0.95,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "agent-memory",
+      "retrieval",
+      "long-context",
+      "workshop-paper"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Track, do not adopt",
+      "detail": "Revisit only if a follow-up shows learned geometry and repeated retrieval working on a real long-context agent task."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 15,
+      "newness": 4,
+      "credibility": 72.0,
+      "composite": 28.3,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "Neural Turing Machine and differentiable neural computer addressing, and recurrent memory compression; the claimed delta is a cost-regularised local traversal objective.",
+    "id": "workshop-paper-proposes-retrieval-as-a-local-wal-83b74bc74c",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "software-engineering-at-google-cs-education-with-181268fcd9",
+    "topic": "ai-research",
+    "domain": "air.work-efficiency",
+    "related_claims": [
+      "measure-speedups-with-repeated-trials"
+    ],
+    "title": "Titus Winters says AI raised code output and outages, not features shipped",
+    "summary": "In a Pragmatic Engineer podcast, Titus Winters, lead author of Software Engineering at Google, says engineers he talks to report code output up sharply, outages up about 30%, and features shipped flat. He describes Google's 2010 cleanup of a roughly 250-million-line C++ codebase done without LLMs (abstract syntax tree matching, generated edits, old and new APIs coexisting, sharded rollout, blocking the old pattern, then deletion) and Google's rule that every change carry a test. He argues AI's real value is enabling projects too ambitious to attempt before, not doing the same work faster.",
+    "lessons": [
+      {
+        "point": "More code output from AI does not mean more delivered value: Winters reports outages up about 30% with features shipped flat, though this is anecdote from conversations, not a measured study.",
+        "excerpt": "outages are also up about 30%, while the number of features shipped is static",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "Google's pre-LLM large-scale refactor recipe was to parse code into abstract syntax trees, match exact patterns, generate edits, let old and new APIs coexist, ship by directory shard, block the old pattern, then delete it.",
+        "excerpt": "ran a MapReduce over the whole codebase. The mapper parsed every build target into an abstract syntax tree",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "After Google required a test with every change, Google Search returned from quarterly to its former faster shipping cadence.",
+        "excerpt": "mandated that every change was to be accompanied by a test",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Winters argues productivity metrics that count speed on existing work miss AI's main benefit, which is making previously unrealistic projects feasible.",
+        "excerpt": "He sees the real value of AI as not in repeating the same things as before at higher speed.",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Judge AI-assisted engineering by outages and delivered features, not code volume, and wrap large AI rewrites in the coexist, shard and block-the-old discipline Google used before LLMs.",
+    "tags": [
+      "developer-productivity",
+      "large-scale-refactoring",
+      "testing",
+      "reliability",
+      "podcast"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Track outages and shipped features alongside AI code output",
+      "detail": "When measuring an AI coding rollout, report change-failure or outage rate and features shipped next to lines or PRs produced. For agent-driven migrations, keep old and new APIs working side by side, ship edits in directory-sized shards, add a check that blocks reintroducing the old pattern, and delete the old API only at the end."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 40,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 27.85,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld lessons 1, 3 and 4; lesson 2's agent-migration framing was our inference and was reworded to the recipe the source gives (novelty 22 vs 30, lower kept).",
+    "prior_art": "The pool's work-efficiency claim that developers misjudge AI speedups (METR's early-2025 study) already makes the point that output impressions mislead; Google's large-scale change practice is documented in the Software Engineering at Google book. The 30% outage figure is new but anecdotal.",
+    "article_url": "https://newsletter.pragmaticengineer.com/p/software-engineering-at-google-and",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/software-engineering-at-google-cs-education-with-181268fcd9.txt",
+    "discovered_via": "rss",
+    "source_id": "newsletter:https-newsletter-pragmaticengineer-com-feed",
+    "source_rank": 55.0,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "The Pragmatic Engineer",
+    "source_url": "https://newsletter.pragmaticengineer.com/p/software-engineering-at-google-and",
+    "id": "titus-winters-says-ai-raised-code-output-and-out-3746e9ad00",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "general-hill-climbing-the-one-main-loop-in-ai-7782ea7ec3",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "title": "Daniel Miessler frames AI work as hill-climbing against ideal-state evals",
+    "summary": "Daniel Miessler argues that most AI work follows one loop. You state your purpose, write down the ideal state, turn it into evals, let AI do the work, then iterate on both the output and the evals. He claims the main limit today is how clearly people say what they want, not what AI can do. The essay lists eval types, from plain code checks to repeated runs and judges tuned on your past ratings, and it has no experiments.",
+    "lessons": [
+      {
+        "point": "Miessler claims stating the goal clearly, not AI execution, is now the main constraint.",
+        "excerpt": "the primary limitation for AI today is not its ability to build what you ask for. It's your ability to clearly articulate what you want.",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "If output passes every eval but you still dislike it, the evals need updating.",
+        "excerpt": "The best way to tell if you need to update your evals is if you get a result that perfectly passes your evals, but you still don't like it for some reason.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Evals should include actually running the thing and repeated trials, not a single pass.",
+        "excerpt": "Does it hold up every time? (running it ten times and seeing how many pass, not just once)",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Treat the written ideal state as the source of your verification criteria, and update the evals whenever passing output still feels wrong.",
+    "tags": [
+      "evals",
+      "hill-climbing",
+      "ideal-state",
+      "spec-driven",
+      "opinion",
+      "miessler"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Derive eval checks directly from the task's ideal-state doc",
+      "detail": "For each agent task, write the ideal state as a list of checkable criteria. Mix code checks, reference comparisons, run-it-and-see tests and multi-run pass rates. Add a criterion whenever an output passes everything but is still rejected."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 35,
+      "newness": 4,
+      "credibility": 72.5,
+      "composite": 26.88,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: lessons supported by the essay; it is opinion without experiments.",
+    "prior_art": "The nearest entry is Miessler's own 'Daniel Miessler argues harnesses should describe what you want, not steps' (ai-research), which makes the same ideal-state argument. The eval taxonomy restates common practice.",
+    "related_claims": [
+      "verify-end-to-end-as-a-user"
+    ],
+    "source_url": "https://danielmiessler.com/blog/general-hill-climbing",
+    "article_url": "https://danielmiessler.com/blog/general-hill-climbing",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/general-hill-climbing-the-one-main-loop-in-ai-7782ea7ec3.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-danielmiessler-com-feed-rss",
+    "source_rank": 72.5,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Daniel Miessler",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "Sparse Adversarial Fine-Tuning (SAFT) updates only about 5% of a network's parameters",
+    "source_url": "http://arxiv.org/abs/2610.39455v1",
+    "article_url": "http://arxiv.org/abs/2610.39455v1",
+    "source_name": "NeurIPS (via arXiv)",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "published": "2026-10-29",
+    "date": "2026-10",
+    "raw_path": "data/_raw/sparse-fine-tuning-for-parameter-efficient-adver-dbfa5f3e91.txt",
+    "author": null,
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "A NeurIPS 2026 paper finds that adversarial-training gradients concentrate on a small set of robustness-critical parameters. Its method, Sparse Adversarial Fine-Tuning (SAFT), updates only those, about 5% of parameters, and beats LoRA-based adversarial training on clean and robust accuracy while approaching or exceeding full-parameter adversarial training on robustness. The work targets adversarial perturbations of deep networks, not LLM prompt attacks.",
+    "takeaway": "A useful efficiency result for adversarial robustness research, with no direct bearing on securing LLM agents.",
+    "lessons": [
+      {
+        "point": "Robustness appears to live in a sparse subset of parameters that gradient saliency can find.",
+        "excerpt": "we find that adversarial optimization is highly concentrated on a small subset of parameters, which we call Robustness-Critical Parameters (RCPs)",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Updating only those parameters beats LoRA-based adversarial training on both clean and robust accuracy.",
+        "excerpt": "SAFT outperforms LoRA-based methods in both clean and robust accuracy with fewer trainable parameters, and approaches or surpasses full parameter AT in robustness while updating only about 5\\% of parameters.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "adversarial-training",
+      "parameter-efficient-fine-tuning",
+      "robustness"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "No action for agent or LLM application security",
+      "detail": "Relevant only to teams adversarially training vision or classifier models; keep for the record."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 10,
+      "newness": 4,
+      "credibility": 72.0,
+      "composite": 26.8,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "prior_art": "LoRA-based adversarial fine-tuning and sparse fine-tuning methods such as lottery-ticket and saliency-based parameter selection.",
+    "id": "sparse-adversarial-fine-tuning-saft-updates-only-daf46e3e85",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "ai-for-science-expands-to-foundations-and-resear-ea6046e123",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "related_claims": [],
+    "title": "Anthropic expands AI for Science credits to 20 foundations and institutions",
+    "summary": "Anthropic is giving free Claude credits through 20 science funders, research institutions and projects, including the Sloan and Simons foundations, the US National Science Foundation, the Space Telescope Science Institute and the Broad Institute's gnomAD. The post also mentions the Model Hardware Standard, a specification for agents to operate lab instruments that is in research preview, and the Allen Institute's agent teams for data analysis. It is a program announcement with no technical detail or results.",
+    "lessons": [
+      {
+        "point": "The expansion is mainly a free Claude credits program, given through partner organizations and to six named research projects, rather than new tooling.",
+        "excerpt": "which gives free Claude credits to researchers working on high-impact scientific projects",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Anthropic and a research partner built the Model Hardware Standard, a shared specification for AI agents to operate lab instruments, currently in research preview; the post gives no technical detail.",
+        "excerpt": "a shared specification that lets AI agents safely operate lab instruments",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The Allen Institute is said to use teams of AI agents to cut data analysis from months to hours, a claim the post does not support with any measurement.",
+        "excerpt": "The institute is building teams of AI agents to analyze that data, turning months of manual analysis into hours.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A funding and partnership announcement with nothing to change in a harness, apart from noting the Model Hardware Standard for agents that drive physical instruments.",
+    "tags": [
+      "anthropic",
+      "ai-for-science",
+      "program-announcement",
+      "lab-automation"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Watch the Model Hardware Standard if agents control lab equipment",
+      "detail": "Nothing to adopt from this post itself. If you build agents that drive physical instruments, follow the Model Hardware Standard research preview for its permission and safety model once details are published."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 10,
+      "newness": 4,
+      "credibility": 67.5,
+      "composite": 18.62,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld lessons; some credits also go directly to six named projects, not only through partners.",
+    "prior_art": "Earlier pool entries on Anthropic science and partnership announcements (Claude-driven drug development partnerships, the partnerships index) and the original May 2025 AI for Science program launch; this is an expansion of the same program.",
+    "article_url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/ai-for-science-expands-to-foundations-and-resear-ea6046e123.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-news",
+    "source_rank": 67.5,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic News",
+    "source_url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+    "id": "anthropic-expands-ai-for-science-credits-to-20-f-1d085f3ad9",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "how-to-give-claude-unlimited-usage-105fdb2030",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "related_claims": [],
+    "title": "Theo video on running Claude for weeks, transcript not captured",
+    "summary": "A Theo (t3.gg) YouTube video claims to show how to run Claude for weeks, but the captured page holds only the video description, a sponsor link and viewer comments. No technique, setup or result from the video itself is in the source text, so nothing here can be taught as a finding.",
+    "lessons": [
+      {
+        "point": "The video promises a way to run Claude for weeks, but the description gives no method and mostly promotes a sponsor.",
+        "excerpt": "how to run Claude for WEEKS Thank you to Browserbase for Sponsoring",
+        "confidence": 0.3,
+        "grounded": true
+      },
+      {
+        "point": "The fetch hit an authorization error, so the captured text is page chrome and comments rather than the transcript.",
+        "excerpt": "Warning: Target URL returned error 401: Unauthorized",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Nothing usable was captured. Watch the video or fetch its transcript before treating it as a source on long-running agents.",
+    "tags": [
+      "claude",
+      "long-running-agent",
+      "video",
+      "low-signal",
+      "no-transcript"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Fetch the transcript before analyzing video candidates",
+      "detail": "For YouTube candidates whose raw text is only the description and comments, fetch the transcript first, or score the entry as low-signal and hold it rather than inferring the video's content."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 15,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 15.25,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: the description is truncated, so 'gives no method' cannot be confirmed from the captured text.",
+    "prior_art": "The pool already covers long-running agent harnesses and session persistence (for example the claim persist-feature-list-and-progress-across-sessions). With no transcript, there is no claim from this video to compare.",
+    "source_url": "https://www.youtube.com/watch?v=NBCM_ZoWZo8",
+    "article_url": "https://www.youtube.com/watch?v=NBCM_ZoWZo8",
+    "tweet_url": null,
+    "author": "Theo - t3․gg",
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/how-to-give-claude-unlimited-usage-105fdb2030.txt",
+    "discovered_via": "youtube",
+    "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
+    "source_rank": 55.0,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Theo - t3.gg",
+    "id": "theo-video-on-running-claude-for-weeks-transcrip-78f5dfee1f",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: takeaway_sentences 2 > 1"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "goodside-we-ve-known-since-2023-ai-could-not-con-155de79300",
+    "topic": "ai-research",
+    "domain": "air.models",
+    "related_claims": [],
+    "title": "Riley Goodside mocks the claim that model collapse halted LLM progress",
+    "summary": "An X post by @goodside sarcastically claims that model collapse, from training on AI-generated web data, has stalled LLMs since 2023 and will make them disappear by 2030. It is satire of the model-collapse prediction, not evidence, and it contains no data.",
+    "lessons": [
+      {
+        "point": "The post satirizes the model-collapse prediction by claiming the opposite of the progress practitioners see.",
+        "excerpt": "This is why LLMs have made no progress since that time, steadily declining on all benchmarks",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "The idea being mocked is that training on AI-generated web text degrades future models.",
+        "excerpt": "training on poisoned internet data generated by AI",
+        "confidence": 0.35,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A joke, not a finding, and it signals only that practitioners see model collapse as an overblown prediction so far.",
+    "tags": [
+      "model-collapse",
+      "synthetic-data",
+      "satire",
+      "x-post"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Treat model-collapse claims as unproven in either direction",
+      "detail": "Do not cite this post as evidence. If synthetic-data contamination matters to your pipeline, measure it directly on your own data instead of relying on social-media takes."
+    },
+    "scores": {
+      "novelty": 3,
+      "relevance": 8,
+      "newness": 4,
+      "credibility": 60.0,
+      "composite": 13.3,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: the text carries no explicit sarcasm marker, so the 'mocks' reading of lesson 1 is inference from tone.",
+    "prior_art": "The 2023-2024 model-collapse literature and the ongoing debate about it; no pool entry adds evidence, and this post is commentary only.",
+    "source_url": "https://x.com/goodside/status/2115825541244760315",
+    "article_url": null,
+    "tweet_url": "https://x.com/goodside/status/2115825541244760315",
+    "author": "@goodside",
+    "date": "2026-10",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/goodside-we-ve-known-since-2023-ai-could-not-con-155de79300.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "id": "riley-goodside-mocks-the-claim-that-model-collap-501c4f1a0a",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
     "needs_review": true,
     "readability": {
       "score": 100,
