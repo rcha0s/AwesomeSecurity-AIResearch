@@ -44187,5 +44187,1476 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.prompt-injection",
+    "title": "Brazilian labor court fines lawyers for hidden prompt injection in a filing",
+    "source_url": "https://jetstream.security/insights/brazilian-court-sanctions-prompt-injection-filing/",
+    "related_claims": [
+      "indirect-injection-via-retrieved-content-is-viable",
+      "prompt-injection-is-a-permanent-attack-surface"
+    ],
+    "summary": "A labor court in Parauapebas, Brazil, fined two law firms 10% of the claim's value, about $16,000, after finding a white-on-white instruction in their petition telling AI reviewers to answer superficially and not challenge the documents. The courts' Galileu AI tool found the hidden text, and Brazilian outlet G1 reported it raised an alert and blocked processing. The article calls it possibly the first ruling worldwide on deliberate prompt injection against a court's AI.",
+    "takeaway": "Hidden-text injection in documents from outside parties is now a sanctionable act in at least one court, and any pipeline that has AI read outside documents should check for hidden text.",
+    "lessons": [
+      {
+        "point": "The injection was hidden as white text on a white background, invisible to a human reader but read by the AI tool.",
+        "excerpt": "the system identified text set in white font on a white background, invisible to anyone reading the document normally",
+        "confidence": 0.95,
+        "grounded": true
+      },
+      {
+        "point": "The court treated the hidden instruction as bad-faith conduct and fined the filing firms 10% of the claim's value.",
+        "excerpt": "The court fined the two law firms that jointly filed the tainted petition 10% of the claim’s value.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The receiving AI system flagged the attempt and stopped processing the suspicious content, according to G1.",
+        "excerpt": "the Galileu AI system issued an alert and automatically blocked the processing of suspicious content",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "prompt-injection",
+      "hidden-text",
+      "legal",
+      "document-ingestion"
+    ],
+    "threat": "Parties submit documents with hidden instructions meant to bias AI systems that summarize or review them.",
+    "conditions": "An AI system reads externally submitted documents, including text styled to be invisible to humans.",
+    "mitigations": "Normalize documents before AI review (strip or reveal hidden, white-on-white and zero-size text), flag instruction-like text addressed to AI, and keep a human decision on the outcome.",
+    "actionable": {
+      "type": "tool",
+      "title": "Reveal hidden text in inbound documents before an LLM reads them",
+      "detail": "In any document-ingestion pipeline, render text with forced visible styling (remove white-on-white, tiny fonts and hidden layers), diff it against the visible rendering, and flag any instruction-like text addressed to an AI before the document reaches the model."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 55,
+      "newness": 19,
+      "credibility": 55.0,
+      "composite": 41.5,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier supported every lesson and matched novelty at 40; the G1 blocking detail is secondhand.",
+    "prior_art": "Tracker story s-ab5203528125, a litigant hiding a prompt injection in a court filing (404 Media, August 2026); hidden-text injections in resumes and academic papers.",
+    "article_url": "https://jetstream.security/insights/brazilian-court-sanctions-prompt-injection-filing/",
+    "tweet_url": null,
+    "author": "doodlesdev",
+    "date": "2026-11",
+    "published": "2026-11-01",
+    "raw_path": "data/_raw/brazilian-court-sanctions-lawyers-for-prompt-inj-7dfe9a5f4f.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@doodlesdev via Hacker News",
+    "id": "brazilian-labor-court-fines-lawyers-for-hidden-p-4803a841ae",
+    "retrieved_at": "2026-11-01T17:42:30+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "title": "OpenGuardrails proposes one vendor-neutral wire protocol for agent guardrails",
+    "source_url": "https://github.com/openguardrails/openguardrails",
+    "article_url": "https://github.com/openguardrails/openguardrails",
+    "author": "openguardrails",
+    "source_name": "openguardrails/openguardrails",
+    "discovered_via": "github",
+    "source_id": "github_query:ai-agent-security-guardrails",
+    "source_rank": 48.8,
+    "source_topics": [
+      "ai-security"
+    ],
+    "published": "2026-10-31",
+    "date": "2026-10",
+    "raw_path": "data/_raw/openguardrails-openguardrails-df89e4af74.txt",
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "OpenGuardrails (OGR) is an Apache-2.0 specification that defines how an agent harness or LLM gateway sends each model request and response to a guardrail runtime and gets back a verdict, so detection vendors can compete behind one interface. It models agent traffic in layers, from one model call up to sessions, and also runs a detector benchmark. Integrations fail open by default: if the runtime is unreachable, the agent keeps running.",
+    "takeaway": "A common guardrail interface could cut integration work, but its fail-open default means an attacker who can block the runtime turns the guardrail off.",
+    "lessons": [
+      {
+        "point": "The project defines the interface and referees a benchmark; it does not build detection itself.",
+        "excerpt": "OGR is **not a guardrail product**: it defines the wire and referees the",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Verdicts arrive at the two points where blocking is still possible: before the model sees a request and before the agent acts on a response.",
+        "excerpt": "the request before the model sees it, the response before the agent",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The default on runtime failure is to proceed, so availability of the guardrail becomes a security property.",
+        "excerpt": "Fail-open by\ndefault: if the runtime is unreachable, your agent keeps running.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "guardrails",
+      "protocol",
+      "standards",
+      "fail-open",
+      "agent-telemetry"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "If you adopt a remote guardrail, decide fail-open vs fail-closed per tool",
+      "detail": "For tools with side effects (writes, payments, shell), configure the integration to fail closed when the guardrail runtime is unreachable, and alert on runtime outages; keep fail-open only for read-only steps."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 55,
+      "newness": 3,
+      "credibility": 48.8,
+      "composite": 31.17,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "prior_art": "Guardrail interfaces in NeMo Guardrails and LLM gateways (LiteLLM, Higress), and the earlier agentplugins spec; OGR's delta is a vendor-neutral event/verdict wire format with a layered traffic model.",
+    "threat": "Inconsistent or bypassable guardrail enforcement across agents.",
+    "conditions": "Organizations running several agents and guardrail vendors.",
+    "mitigations": "Use a single enforcement point per agent loop and choose fail-closed for side-effecting tools.",
+    "id": "openguardrails-proposes-one-vendor-neutral-wire-2b1e95d516",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "story_corroboration": [
+      {
+        "name": "openguardrails/openguardrails-spec",
+        "url": "https://github.com/openguardrails/openguardrails-spec",
+        "tier": "medium",
+        "published": null
+      }
+    ]
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.prompt-injection",
+    "title": "Tamga's prompt-injection rules caught 27 of 203 attacks written by others",
+    "source_url": "https://github.com/yatuk/tamga",
+    "article_url": "https://github.com/yatuk/tamga",
+    "author": "yatuk",
+    "source_name": "yatuk/tamga",
+    "discovered_via": "github",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 47.9,
+    "source_topics": [
+      "ai-security"
+    ],
+    "published": "2026-10-30",
+    "date": "2026-10",
+    "raw_path": "data/_raw/yatuk-tamga-c723d79a76.txt",
+    "tweet_url": null,
+    "related_claims": [
+      "prompt-injection-is-containment-not-prevention"
+    ],
+    "summary": "Tamga is a self-hosted proxy for the OpenAI and Anthropic APIs that blocks or redacts PII, secrets and prompt injection under a YAML policy, with Turkish and English support. Its README reports that its injection rules score precision 1.000 and recall 0.910 on the author's own tuning corpus, but catch only 27 of 203 and 2 of 59 attacks in two Turkish sets written by others. The authors say the rules match wording, so attacks with no override phrase mostly get through.",
+    "takeaway": "Tamga's own numbers show a wording-based injection filter catching few attacks that someone else wrote, so test any such filter on independent attack sets.",
+    "lessons": [
+      {
+        "point": "Near-perfect scores on the author's own corpus did not transfer to attack sets written by others.",
+        "excerpt": "| Turkish sets written by others, rules alone | 27 of 203 and 2 of 59 attacks caught, no benign prompt flagged |",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The rules match phrasing, so attacks without an override phrase mostly get past them.",
+        "excerpt": "The rules match wording. Attacks with no override phrase (a persona, a task\nslipped in after a question) mostly get past them;",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The scan stage adds little latency, so cost is not the reason to skip a proxy filter.",
+        "excerpt": "**Latency.** The scan stage takes p50 0.2 ms and p95 0.7 to 0.8 ms",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "prompt-injection",
+      "llm-firewall",
+      "pii-redaction",
+      "eval-honesty",
+      "held-out-evaluation"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Measure any injection filter on attacks its authors did not write",
+      "detail": "Before buying or deploying a prompt-injection filter, run it on a held-out attack set from a different author (and in your users' languages); treat its result as a detection signal layered on containment, never as the boundary."
+    },
+    "scores": {
+      "novelty": 18,
+      "relevance": 50,
+      "newness": 3,
+      "credibility": 47.9,
+      "composite": 28.34,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": false,
+    "verify_reason": "scoring",
+    "verify_note": "Lessons hold, but the verifier judged novelty 18 vs 45: the held-out collapse of phrase-matching injection filters is known (e.g. Hackett et al. 2025 on bypassing guardrail detectors); Tamga's two held-out sets are small and Turkish-only.",
+    "prior_art": "Self-reported results for LLM Guard, NeMo Guardrails and Lakera, and the pool's claim that input filtering cannot prevent prompt injection; Tamga's delta is publishing its own held-out collapse.",
+    "threat": "Prompt injection bypassing a rule-based input filter.",
+    "conditions": "Applications relying on a wording-based proxy filter for prompt-injection defence.",
+    "mitigations": "Layer filters with privilege separation and tool-call containment, and evaluate on independent attack sets.",
+    "id": "tamga-s-prompt-injection-rules-caught-27-of-203-fd68474c67",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "dtkmn-mcp-zap-server-156b138bd3",
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "title": "MCP ZAP Server blocks private-network targets and binds scan credentials server-side",
+    "summary": "mcp-zap-server lets AI agents drive the OWASP ZAP web scanner over MCP, behind API-key or JWT authentication, tool scopes, policy bundles and rate limits. The v0.17.1 README states the defaults: target URLs on localhost, private networks or link-local addresses are blocked, and published ports bind only to loopback. When target login is enabled, the server binds a stored credential to one approved origin, and callers pass only a profile ID and target URL. The pool already covers its distroless runtime, so the only new material here is the target and credential restrictions.",
+    "lessons": [
+      {
+        "point": "An MCP server that lets an agent send scanner traffic to URLs it chooses needs a default block on internal targets. Otherwise prompt-steered agents can probe the internal network.",
+        "excerpt": "URL validation blocks localhost, private networks, and link-local targets by default.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Target credentials stay on the server and are tied to one approved origin. The agent never handles secrets and cannot point them at another site.",
+        "excerpt": "guided auth binds an exact server-side credential reference and login settings to one approved origin; callers provide only `profileId` and `targetUrl`.",
+        "confidence": 0.8,
+        "grounded": false
+      },
+      {
+        "point": "The runtime image is still digest-pinned and distroless with no shell. The pool already records this.",
+        "excerpt": "The Java 25 JVM image uses a digest-pinned distroless runtime with no shell or",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If you expose a scanner or other outbound tool to agents, block internal destinations by default and keep credentials server-side behind opaque profile IDs, so the agent chooses which approved profile to use but never what the secret is or where it goes.",
+    "tags": [
+      "mcp",
+      "owasp-zap",
+      "ssrf",
+      "credential-binding",
+      "agent-tools",
+      "hardening"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Apply target denylists and opaque credential profiles to MCP tools that make outbound calls",
+      "detail": "For any MCP tool that takes a URL, reject localhost, RFC1918 and link-local destinations unless an operator has explicitly allowlisted them. Store target credentials server-side, keyed by a profile ID that is bound to one origin, so the tool call carries only profileId and targetUrl."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 50,
+      "newness": 3,
+      "credibility": 48.8,
+      "composite": 26.67,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: all three lessons are verbatim README defaults; the repo is already in the pool, so novelty lowered to the verifier's 12.",
+    "prior_art": "The pool entry 'MCP ZAP Server Hardens Its Own Attack Surface by Shipping a Distroless Runtime With No Shell or curl' covers the same repo, including its distroless runtime and operator controls. The only new material is the private-network URL block and the origin-bound server-side credential profiles.",
+    "related_claims": [
+      "ssrf-guards-must-cover-agent-outbound-calls"
+    ],
+    "threat": "An agent driven by injected or untrusted context could point an MCP-exposed web scanner at internal hosts, or misuse target credentials against sites they were not meant for.",
+    "conditions": "The MCP ZAP server is deployed with agents allowed to choose scan targets, especially in shared or networked deployments where ports are not bound only to loopback.",
+    "mitigations": "Keep the defaults: API-key or JWT auth, loopback-bound ports and the block on localhost, private and link-local targets. Bind target credentials server-side to single approved origins. Use tool scopes, rate limits and audit events, and review the production checklist before widening access.",
+    "source_url": "https://github.com/dtkmn/mcp-zap-server",
+    "article_url": "https://github.com/dtkmn/mcp-zap-server",
+    "tweet_url": null,
+    "author": "dtkmn",
+    "date": "2026-10",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/dtkmn-mcp-zap-server-156b138bd3.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:ai-agent-security-guardrails",
+    "source_rank": 48.8,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "dtkmn/mcp-zap-server",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 0.67
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "VOLTA infostealer uses an LLM to rank victims' assets by value",
+    "source_url": "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/",
+    "article_url": "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/",
+    "author": "khalidkhair",
+    "source_name": "@khalidkhair via Hacker News",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "published": "2026-10-31",
+    "date": "2026-10",
+    "raw_path": "data/_raw/malware-uses-llms-to-rank-victims-by-how-much-th-aeab9d7902.txt",
+    "tweet_url": null,
+    "related_claims": [
+      "model-internal-refusal-is-not-a-security-boundary"
+    ],
+    "summary": "Cisco Talos describes VOLTA, a self-deleting Windows infostealer that, after stealing credentials, sessions and wallets, builds an evidence bundle about the victim and sends it through OpenRouter to an LLM that ranks the victim's assets by monetization value. If the default model refuses, VOLTA detects refusal phrases and falls back to two other models. Talos reads it as a builder sold to customers, which makes the AI triage step available to low-skill operators.",
+    "takeaway": "Crimeware now uses LLMs as the analyst who decides which victims to work first, and is built to route around refusals.",
+    "lessons": [
+      {
+        "point": "The LLM is used for post-theft triage, ranking a victim's assets by how much they are worth.",
+        "excerpt": "VOLTA sends a structured evidence bundle to an LLM to rank the victim’s assets by monetization value.",
+        "confidence": 0.95,
+        "grounded": true
+      },
+      {
+        "point": "The malware expects refusals and string-matches them to fail over to other models, so a single provider's refusal does not stop it.",
+        "excerpt": "checking each response for phrases like “I can’t” or “I’m not able,” before passing on to a chain of up to three models.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Stolen live sessions are reused to enrich the dossier, for example searching the victim's Gmail for receipts to confirm a home address.",
+        "excerpt": "using the victim's own authenticated Gmail tokens, it queries their inbox for receipts from Amazon, DoorDash, Uber Eats, Grubhub, Walmart, and PayPal",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Talos says blocking headless Chrome launches would stop the App-Bound Encryption bypass that much of the token theft relies on.",
+        "excerpt": "An application control policy that restricts which processes may launch Chrome with `--headless` would block the ABE decryption path entirely.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "infostealer",
+      "ai-integrated-malware",
+      "refusal-evasion",
+      "openrouter",
+      "llm-abuse"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Detect headless Chrome launches and outbound LLM API calls from non-developer endpoints",
+      "detail": "Alert when Chrome starts with --headless from an unexpected parent process, and flag traffic to openrouter.ai or other LLM APIs from hosts that have no business reason to call them. If compromised, preserve %APPDATA%\\volta_debug.txt, revoke tokens and treat plaintext wallet seeds as lost."
+    },
+    "scores": {
+      "novelty": 55,
+      "relevance": 68,
+      "newness": 3,
+      "credibility": 60.0,
+      "composite": 46.65,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "prior_art": "Talos's CLOSEDQUORUM AI-driven C2 implant and SOCRadar's report of INC and The Gentlemen affiliates running intrusions through OpenRouter models; VOLTA applies the LLM to post-theft victim appraisal with a refusal-fallback chain.",
+    "threat": "Infostealer operators using LLMs to prioritize and profile victims, including physical address inference.",
+    "conditions": "Windows endpoints where an infostealer can run and reach LLM APIs over the victim's own connection.",
+    "mitigations": "Application control on headless Chrome, hardware-backed credential storage, egress monitoring for LLM APIs, and fast token revocation after infection.",
+    "id": "volta-infostealer-uses-an-llm-to-rank-victims-as-4e8cd65e55",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "story_corroboration": [
+      {
+        "name": "Wired Security",
+        "url": "https://www.wired.com/story/kernel-panic-volta-autodoxer-ai-infostealer-malware/",
+        "tier": "medium",
+        "published": null
+      }
+    ]
+  },
+  {
+    "id": "beyond-sensitive-apis-detecting-access-control-f-2b34c23353",
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "title": "Callix finds 819 access-control flaws at sensitive callsites in Android firmware apps",
+    "summary": "An NDSS 2027 paper argues that prior analyses of pre-installed Android apps miss bugs because they only flag calls to a fixed list of sensitive APIs, while generic APIs like database reads become sensitive when they touch protected data. Callix scores callsite sensitivity from both the API and the data involved, recovers each security check on the path as an explicit property, and uses a 'restriction context' to judge whether those checks are sufficient. On 1,750 pre-installed apps from 10 top vendors it found 819 vulnerable paths at 95.1% sampled precision, with many confirmed through vendor bug bounties.",
+    "takeaway": "Checking that an access check exists in original equipment manufacturer (OEM) firmware apps is not enough; judge whether it is strong enough for the data a generic call operates on.",
+    "tags": [
+      "android",
+      "pre-installed-apps",
+      "oem-firmware",
+      "access-control",
+      "static-analysis",
+      "ndss",
+      "firmware",
+      "content-providers"
+    ],
+    "lessons": [
+      {
+        "point": "Sensitive-API allowlists produce a blind spot: generic operations such as database reads become dangerous only because of the data they touch, and existing tools exclude them to avoid false positives.",
+        "excerpt": "a generic API, such as a database read, appears benign in general but becomes security-sensitive when operating on protected data, yet is left without sufficient access control",
+        "confidence": 0.88,
+        "grounded": true
+      },
+      {
+        "point": "Presence of a permission check is the wrong question; the analysis has to ask whether the check matches the sensitivity of the operation at that callsite.",
+        "excerpt": "existing studies focus only on the presence of checks, not on whether those checks enforce sufficient protection for the operation at a given callsite",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The bug class is widespread in vendor firmware, and a large share of findings expose private user data through generic database operations.",
+        "excerpt": "Callix discovered 819 vulnerable paths across these vendors, 42.1% of which allow reading or modifying private user data through generic database operations",
+        "confidence": 0.82,
+        "grounded": true
+      },
+      {
+        "point": "Sensitive-API lists miss generic APIs that become sensitive because of the data they operate on.",
+        "excerpt": "this misses a class of vulnerabilities in which a generic API, such as a database read, appears benign in general but becomes security-sensitive when operating on protected data, yet is left without sufficient access control",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Prior analyses only asked whether a check exists, not whether it is strong enough for that operation.",
+        "excerpt": "existing studies focus only on the presence of checks, not on whether those checks enforce sufficient protection for the operation at a given callsite",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Of the 819 vulnerable paths found, 42.1% allow reading or modifying private user data through generic database operations.",
+        "excerpt": "Callix discovered 819 vulnerable paths across these vendors, 42.1% of which allow reading or modifying private user data through generic database operations",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Review exported components by data sensitivity, not by API name",
+      "detail": "When auditing pre-installed or privileged Android apps (or any IPC-exposed service), enumerate exported entry points that reach generic data operations (ContentProvider queries, SQLite reads/writes, file access) and check whether the guarding permission or caller check is proportionate to the data being read or modified. A signature-level permission guarding a low-value table is fine; a normal-level permission or a package-name check guarding contacts, messages or account data is a finding."
+    },
+    "scores": {
+      "novelty": 50,
+      "relevance": 66,
+      "newness": 3,
+      "credibility": 72.0,
+      "composite": 46.35,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "prior_art": "Core claim: access-control analysis of Android firmware must judge check sufficiency per callsite, including generic APIs on protected data. Nearest entries are GitHub Security Lab's AI-agent Android audit (24 Android vulns, two-stage entry-point checklist) in product-security, which is about audit workflow rather than sensitivity-aware sufficiency analysis. Academic prior work on pre-installed app analysis (sensitive-API-list approaches and permission-check presence analysis) is what this paper extends; the restriction-context sufficiency model is the delta.",
+    "related_claims": [],
+    "threat": "Malicious or compromised third-party apps on a device calling exported components of vendor pre-installed apps that perform generic database or file operations on private data behind missing or insufficient access checks.",
+    "conditions": "A pre-installed vendor app exposes a component that performs a generic operation on protected data, and the check on that path is absent or weaker than the data warrants (for example a normal-level permission or bypassable caller check).",
+    "mitigations": "Vendors should guard exported components that touch private data with signature-level permissions or strict caller verification, and review checks for sufficiency relative to the data. Users and fleet managers should apply vendor firmware updates that address bounty-reported issues.",
+    "source_url": "http://arxiv.org/abs/2611.00594v1",
+    "article_url": "http://arxiv.org/abs/2611.00594v1",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-31",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "NDSS (via arXiv)",
+    "raw_path": "data/_raw/beyond-sensitive-apis-detecting-access-control-f-2b34c23353.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "verify_note": "Verifier found lessons supported; flagged 'common in vendor firmware' as an inference beyond the 819 count. Lesson 3 restated as the measured figure. Novelty agreed at 62."
+  },
+  {
+    "id": "ohad6k-viberaven-67588eeefe",
+    "topic": "product-security",
+    "domain": "ps.ai-code",
+    "title": "VibeRaven statically checks AI-built Supabase apps for row-level security gaps",
+    "summary": "VibeRaven is a local command-line tool and MCP server that reads a Vercel and Supabase repository's migrations, code and env files. It flags tables without row level security (RLS), 'using (true)' policies, service_role keys in browser code, security definer functions callable with the anon key, and Stripe webhooks that never check signatures. Its authors scanned 512 public Lovable apps and found that 47.3% exposed at least one security definer function to signed-out callers. It is a repository check only and cannot see policy changes made in the live database dashboard.",
+    "lessons": [
+      {
+        "point": "AI app builders often expose security definer functions to the anon key. In the authors' static scan of 512 public Lovable repos, nearly half had at least one.",
+        "excerpt": "47.3% (242) define at least one security definer function in the public schema that a signed-out caller with the anon key can run at /rest/v1/rpc",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "A service_role key shipped to the browser bypasses every RLS policy. A single bundled file can undo all of the database's access control.",
+        "excerpt": "This file ships to the browser, and the service role key skips RLS entirely.",
+        "confidence": 0.8,
+        "grounded": false
+      },
+      {
+        "point": "Static migration scanning has a blind spot: policies changed in the Supabase dashboard never show up in the repository.",
+        "excerpt": "VibeRaven is a repository check, not a live database test. It reads migrations, so it cannot see a policy someone added in the Supabase dashboard.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The README says Lovable and Bolt push straight to main, so a gate that runs only on pull requests would miss those changes.",
+        "excerpt": "Lovable and Bolt push straight to `main`, so a pull request check alone misses most of their changes.",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "For AI-built Supabase apps, the common gaps are database authorization mistakes such as missing row-level security (RLS), anon-callable definer functions and leaked service_role keys, and static repository checks catch many of them before launch but you still need a live check of the deployed database.",
+    "tags": [
+      "supabase",
+      "row-level-security",
+      "vibe-coding",
+      "static-analysis",
+      "ci-gate",
+      "mcp-server",
+      "lovable"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Run VibeRaven on Supabase app repos on both push and pull request",
+      "detail": "Run 'npx -y viberaven@1.6.12 check' in CI, set fail-on-blockers, and trigger it on push to main as well as on pull requests. Add 'revoke execute ... from public, anon, authenticated' for security definer functions in public. Pair it with Supabase Security Advisor and a Playwright test where user A tries to read user B's rows, to cover live-database drift."
+    },
+    "scores": {
+      "novelty": 45,
+      "relevance": 50,
+      "newness": 3,
+      "credibility": 58.4,
+      "composite": 38.01,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": false,
+    "verify_reason": "scoring",
+    "verify_note": "Verifier rated novelty 12 vs 45: the RLS, service_role and dashboard-blind-spot points are standard Supabase docs and Security Advisor lints; only the vendor's 512-repo statistic is new, and the push-to-main point is an unsupported README assertion.",
+    "prior_art": "The pool has no Supabase, RLS or vibe-coded-app scanner entry. The nearest is the general ps.ai-code material on gating agent pull requests with automated checks. The 512-repo statistic is the vendor's own and is not independently checked here.",
+    "related_claims": [
+      "gate-agent-prs-with-automated-checks"
+    ],
+    "threat": "AI-built Vercel and Supabase apps ship tables without RLS, permissive 'using (true)' policies, service_role keys in browser bundles, or security definer functions the anon key can call. Any visitor can then read or change data, or call privileged functions at /rest/v1/rpc.",
+    "conditions": "An app built with Lovable, Bolt, Cursor or a similar tool uses Supabase's Data API with migrations that do not enable RLS, do not revoke EXECUTE from anon, or that put service keys in client-side code.",
+    "mitigations": "Enable RLS on every public table. Replace 'using (true)' policies. Keep the service_role key server-side and rotate it if it was exposed. Revoke EXECUTE on security definer functions from public, anon and authenticated. Verify Stripe webhook signatures over the raw body. Check the live project with Supabase Security Advisor.",
+    "source_url": "https://github.com/ohad6k/VibeRaven",
+    "article_url": "https://github.com/ohad6k/VibeRaven",
+    "tweet_url": null,
+    "author": "ohad6k",
+    "date": "2026-10",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/ohad6k-viberaven-67588eeefe.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:mcp-server-security-scanner",
+    "source_rank": 58.4,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "ohad6k/VibeRaven",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 84,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 46 > 45 (For AI-built Supabase apps, the common gaps are database authorization mistakes such as missing row-level security (RLS))",
+        "mild: takeaway_words 46 > 45"
+      ]
+    },
+    "grounding_score": 0.75
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.ai-code",
+    "title": "VibeRaven checks AI-built Supabase apps for missing row-level security",
+    "source_url": "https://github.com/ohad6k/VibeRaven",
+    "article_url": "https://github.com/ohad6k/VibeRaven",
+    "author": "ohad6k",
+    "source_name": "ohad6k/VibeRaven",
+    "discovered_via": "github",
+    "source_id": "github_query:mcp-server-security-scanner",
+    "source_rank": 58.4,
+    "source_topics": [
+      "ai-security"
+    ],
+    "published": "2026-10-30",
+    "date": "2026-10",
+    "raw_path": "data/_raw/ohad6k-viberaven-67588eeefe.txt",
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "VibeRaven is a local CLI and MCP server that scans Vercel and Supabase apps, a stack many AI app builders generate, for launch gaps. It flags public tables without row-level security (RLS), using (true) policies, the service_role key in browser code, anon-callable security definer functions and unverified Stripe webhooks. It reads migrations and code without connecting to the project, names file and line, and exits 1 on a blocker so it can gate CI.",
+    "takeaway": "Vibe-coded Supabase apps fail in a handful of predictable ways, and a static check in CI can catch several of them before launch.",
+    "lessons": [
+      {
+        "point": "The checks target a short list of recurring Supabase mistakes, several with no matching Supabase Security Advisor lint.",
+        "excerpt": "A policy with `using (true)` that lets anyone read or write every row",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "A security definer function left callable by anon runs with its owner's rights, so RLS does not limit it.",
+        "excerpt": "is security definer, so it runs with its owner's rights and RLS does not limit what it touches.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "It is designed as a CI gate and works offline from the repository alone.",
+        "excerpt": "It does not connect to your Supabase project or send requests to your app. It exits `1` when it finds a blocker, so it also works as a CI step.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "supabase",
+      "rls",
+      "vibe-coding",
+      "ci-gate",
+      "mcp",
+      "secrets"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Gate AI-generated Supabase apps on an RLS and secrets check",
+      "detail": "Add `npx -y viberaven@1.6.12 check` (pinned) as a required CI step for Supabase projects. Or replicate its rules: every public table has RLS, no `using (true)` write policy, no service_role key in client bundles, and `revoke execute ... from anon` on security definer functions."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 60,
+      "newness": 3,
+      "credibility": 58.4,
+      "composite": 34.11,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "prior_art": "Supabase's own Security Advisor lints (rls_disabled_in_public, anon_security_definer_function_executable) and general secret scanners; VibeRaven adds offline, migration-based checks for gaps the Advisor does not cover.",
+    "threat": "Data exposure in AI-generated apps through missing or permissive row-level security and leaked service keys.",
+    "conditions": "Supabase-backed apps, especially generated by AI app builders.",
+    "mitigations": "Enable RLS on every public table, scope policies, keep the service_role key server-side, revoke anon execute on security definer functions, verify webhook signatures.",
+    "id": "viberaven-checks-ai-built-supabase-apps-for-miss-ac709b5bd8",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.identity",
+    "title": "X post claims Mirage2FA stole 4,561 Microsoft 365 session cookies",
+    "source_url": "https://x.com/Dinosn/status/2116946099059511340",
+    "related_claims": [],
+    "summary": "A one-line X post says the Mirage2FA adversary-in-the-middle phishing proxy stole 4,561 Microsoft 365 session cookies despite multi-factor authentication, cites CVE-2026-69836 at CVSS 10.0, and mentions detection rules and a Windows Hello for Business hardening guide. The post itself gives no details, so the numbers are unverified here.",
+    "takeaway": "Adversary-in-the-middle proxies keep beating one-time-code multi-factor authentication; phishing-resistant sign-in is the fix, but this claim needs a primary source.",
+    "lessons": [
+      {
+        "point": "The post claims session-cookie theft at scale through an adversary-in-the-middle proxy, which bypasses multi-factor prompts; the source is a single social post.",
+        "excerpt": "Mirage2FA stole 4,561 M365 session cookies despite MFA via AiTM proxy",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "aitm",
+      "session-hijack",
+      "microsoft-365",
+      "phishing",
+      "mfa-bypass"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Find the primary report before acting on the Mirage2FA numbers",
+      "detail": "Treat the 4,561 figure and the CVE mapping as unverified until a primary write-up is found; meanwhile check that Conditional Access requires phishing-resistant methods such as Windows Hello for Business or FIDO2 for Microsoft 365 admins."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 40,
+      "newness": 19,
+      "credibility": 60.0,
+      "composite": 31.75,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier found the summary matches the post; it notes a CVE with CVSS 10.0 for a phishing kit is implausible, so the post stays low-confidence.",
+    "prior_art": "Evilginx, Tycoon 2FA and other adversary-in-the-middle phishing kits that steal Microsoft 365 session cookies.",
+    "article_url": null,
+    "tweet_url": "https://x.com/Dinosn/status/2116946099059511340",
+    "author": "@Dinosn",
+    "date": "2026-11",
+    "published": "2026-11-01",
+    "raw_path": "data/_raw/dinosn-mirage2fa-stole-4-561-m365-session-cookie-cd9d94c13b.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "id": "x-post-claims-mirage2fa-stole-4-561-microsoft-36-227716cb6e",
+    "retrieved_at": "2026-11-01T17:42:30+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "dinosn-fake-pdf-and-search-tools-hijacked-search-9da8fe3cbf",
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "title": "Socket finds 319 Chrome extensions that hijacked searches through operator servers",
+    "summary": "Socket researcher John Tuckner found 319 Chrome extensions with about 13.4 million installs over ten years. They took over the default search setting and sent every query through the operators' servers before passing it on to Yahoo or Bing. Ads for 'PDF converters', 'manual finders' and 'AI search' drove the installs. Most of the extensions were unlisted in Google's official store, so only people with a direct link could find them.",
+    "lessons": [
+      {
+        "point": "The campaign was large and lasted a long time: 319 extensions and about 13.4 million installs over a decade.",
+        "excerpt": "researcher John Tuckner identified 319 extensions with an estimated 13.4 million installs over a decade.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "An unlisted extension in the official store still looks trustworthy, but store search never shows it. That keeps it away from casual review while ads send victims straight to the listing.",
+        "excerpt": "The extensions were listed in Google’s official store, but most were unlisted.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The search proxy is a privacy breach, not only ad fraud. A unique identifier on each query let the operators build a search history for each user.",
+        "excerpt": "Socket says queries were often associated with a unique identifier, which could let the operators link a user’s searches over time.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "If Chrome says an extension controls the search setting, review or remove that extension. The absence of that notice does not prove the extensions are safe.",
+        "excerpt": "If Chrome says an extension is controlling a setting, review or remove that extension.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Treat an official-store listing as no trust signal for browser extensions, because unlisted, ad-promoted extensions can quietly proxy every search a user makes.",
+    "tags": [
+      "browser-extensions",
+      "chrome",
+      "search-hijacking",
+      "malvertising",
+      "extension-marketplace",
+      "privacy"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Allowlist browser extensions and check for search-setting overrides",
+      "detail": "On managed Chrome, use the ExtensionInstallAllowlist/ExtensionInstallBlocklist policies so users cannot install unlisted extensions promoted through ads. Check endpoints for extensions that control the default search engine, and compare installed IDs with Socket's published list at socket.dev/blog/searchjacked."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 40,
+      "newness": 3,
+      "credibility": 65.0,
+      "composite": 31.5,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: claims supported, the 'triage signal' lesson slightly overstated and reworded. Novelty lowered to the verifier's 30.",
+    "prior_art": "No browser-extension search-hijacking entry exists in the pool. The nearest are the archive entries on Open VSX/Cursor extension identity and the Markdown Preview Enhanced extension RCE, which are IDE extensions with a different claim. This is a Malwarebytes rewrite of Socket's research.",
+    "related_claims": [],
+    "threat": "Operators get users to install browser extensions through ads. The extensions take over the default search engine, send all queries through attacker servers that can read and link them per user, and could redirect users to phishing or malware pages, although Socket found no evidence that this happened.",
+    "conditions": "A user installs an extension advertised as a PDF, manual-finder, safe-search or AI-search tool from an ad link, usually an unlisted Chrome Web Store listing, and lets it change the default search setting.",
+    "mitigations": "Review chrome://extensions and remove unknown or unused extensions. Check Settings > Search engine for an extension-controlled notice. Compare installed extensions with Socket's list. In enterprises, enforce an extension allowlist through Chrome policy.",
+    "corroborating_sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/10/threatsday-critical-firewall-flaws.html",
+        "published": "2026-10"
+      }
+    ],
+    "source_url": "https://www.malwarebytes.com/blog/news/2026/10/fake-pdf-and-search-tools-hijacked-searches-for-13-4-million-chrome-users",
+    "article_url": "https://www.malwarebytes.com/blog/news/2026/10/fake-pdf-and-search-tools-hijacked-searches-for-13-4-million-chrome-users",
+    "tweet_url": "https://x.com/Dinosn/status/2116196388585267301",
+    "author": "@Dinosn",
+    "date": "2026-10",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/dinosn-fake-pdf-and-search-tools-hijacked-search-9da8fe3cbf.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "GoSQLX, a Go SQL parser, ships an injection scanner and MCP server",
+    "source_url": "https://github.com/ajitpratap0/GoSQLX",
+    "article_url": "https://github.com/ajitpratap0/GoSQLX",
+    "author": "ajitpratap0",
+    "source_name": "ajitpratap0/GoSQLX",
+    "discovered_via": "github",
+    "source_id": "github_query:mcp-server-security-scanner",
+    "source_rank": 58.4,
+    "source_topics": [
+      "ai-security"
+    ],
+    "published": "2026-10-31",
+    "date": "2026-10",
+    "raw_path": "data/_raw/ajitpratap0-gosqlx-d7f6e35a57.txt",
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "GoSQLX is a pure-Go SQL parsing library for 8 dialects that also ships a linter, a SQL injection scanner, and an MCP server with 7 tools. Its README reports about 349 ns to parse a simple SELECT. It is a general developer tool; the security scanner is one feature, and the README gives no detection results for it.",
+    "takeaway": "A handy SQL parser with an agent interface, but nothing new for security; its injection scanner is unmeasured.",
+    "lessons": [
+      {
+        "point": "The security piece is a SQL injection scanner built on the parser's AST, alongside lint and optimizer rules.",
+        "excerpt": "SQL injection scanner, 30 lint rules (L001-L030), 20 optimizer rules and metadata extraction.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "It exposes its features to agents through an MCP server, including a public remote endpoint.",
+        "excerpt": "MCP server with 7 tools, public remote endpoint, Streamable HTTP.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "sql",
+      "sql-injection",
+      "mcp",
+      "static-analysis",
+      "go"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Use as an AST source for SQL checks, not as a vetted injection detector",
+      "detail": "If you need SQL parsing in Go, GoSQLX's AST can back custom rules; test its injection scanner on your own corpus before relying on it."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 25,
+      "newness": 3,
+      "credibility": 58.4,
+      "composite": 21.51,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "prior_art": "sqlparser libraries (vitess, pg_query_go) and SQL linters such as SQLFluff; static SQL injection checks in Semgrep and CodeQL.",
+    "id": "gosqlx-a-go-sql-parser-ships-an-injection-scanne-7ff0fe42db",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "Northstar Security leaves stealth with $7M to find risky issue combinations",
+    "source_url": "https://www.securityweek.com/northstar-security-exits-stealth-with-7m-to-expose-toxic-risk-combinations/",
+    "related_claims": [],
+    "summary": "Northstar Security raised a $7 million seed round led by Wing Venture Capital. It builds a graph of how identities, assets, applications and vulnerabilities connect, flags combinations of issues that together expose critical systems, and uses AI agents to start fixes that people can supervise.",
+    "takeaway": "A funding announcement: the idea of scoring combined exposures, not single findings, is established, and the source has no results to judge.",
+    "lessons": [
+      {
+        "point": "The product targets combinations of individually tolerable issues that together expose a critical system.",
+        "excerpt": "Issues such as a vulnerability, an unmanaged device, or an account with excessive privileges may seem under control on their own, but together they can expose critical business systems.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Its agents can start remediation actions, with people supervising where appropriate.",
+        "excerpt": "Northstar’s agents can then kick off fixes, such as installing endpoint protection, notifying the user, or limiting their access",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "funding",
+      "exposure-management",
+      "security-graph",
+      "agents"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "No action: vendor funding news",
+      "detail": "Nothing to change; if you already run attack-path or exposure-graph tooling, this is a new vendor in that space."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 20,
+      "newness": 19,
+      "credibility": 48.8,
+      "composite": 21.07,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier supported both lessons; funding news with no results.",
+    "prior_art": "Attack-path and toxic-combination analysis in existing cloud security and exposure-management platforms (for example Wiz's security graph).",
+    "article_url": "https://www.securityweek.com/northstar-security-exits-stealth-with-7m-to-expose-toxic-risk-combinations/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-01",
+    "raw_path": "data/_raw/northstar-security-exits-stealth-with-7m-to-expo-ceec66ca1e.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-securityweek-com-feed",
+    "source_rank": 48.8,
+    "source_topics": [
+      "product-security",
+      "ai-security"
+    ],
+    "source_name": "SecurityWeek",
+    "id": "northstar-security-leaves-stealth-with-7m-to-fin-4e9222e732",
+    "retrieved_at": "2026-11-01T17:42:30+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "from-synthetic-enterprise-data-evaluations-to-re-9242b4454d",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "title": "Microsoft evaluates Copilot on fully synthetic, time-evolving enterprise tenants",
+    "summary": "Microsoft Research built synthetic enterprise workspaces (\"tenants\") for pharmaceutical, capital markets and IT companies. They are grounded in public data from O*NET (a US occupational database), job postings and SEC filings, and their meetings, emails and organizational changes evolve over time. A six-stage pipeline turns generic task templates into industry-specific queries, rewrites them to sound human, and validates them. Microsoft reports a 39% gain in its composite data-quality score and about $100,000 saved per eval dataset, with identical results when a dataset is regenerated from the same configuration.",
+    "lessons": [
+      {
+        "point": "Ground synthetic eval worlds in public statistical sources so roles, hierarchies and workflows look realistic without using customer data.",
+        "excerpt": "grounded in publicly available real-world data sources such as O*NET occupational data, online job postings, and SEC filings",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Time-aware queries need eval data with real temporal structure, not static snapshots.",
+        "excerpt": "only produce meaningful evaluations if the underlying data has a genuine temporal structure",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Generated queries are rewritten to sound natural, then validated for accuracy and uniqueness before use.",
+        "excerpt": "rewrites them to sound more natural and human, and validates each one for accuracy and uniqueness",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Config-driven generation makes eval datasets reproducible across releases and teams.",
+        "excerpt": "any team can now regenerate an evaluation dataset from the same configuration and get identical results",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "For assistants that work over private workspace data, a reproducible synthetic world with a timeline lets you regression-test without touching customer data.",
+    "tags": [
+      "synthetic-data",
+      "evals",
+      "enterprise",
+      "copilot",
+      "privacy",
+      "reproducibility"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Build a seeded synthetic workspace fixture for agent evals",
+      "detail": "Generate a small fictional org from a fixed seed and config: roles from O*NET, a reporting tree, and dated email and meeting threads spanning several weeks. Write time-relative queries against it (\"what changed since last review\") with known answers. Validate each query for answerability and uniqueness, and regenerate from the same config in CI to catch regressions between releases."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 55,
+      "newness": 3,
+      "credibility": 75.0,
+      "composite": 39.0,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: lessons are what the post states; the 39% gain, $100,000 savings and identical regeneration are Microsoft's unsupported self-reports, and no Copilot results are given.",
+    "prior_art": "Closest is SenWorld (digital-twin simulation for generating context-rich evaluation data) in the archive, plus the pointer-label retrieval-eval entry. This is a vendor-scale variation with little quantitative validation against real usage.",
+    "related_claims": [],
+    "source_url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
+    "article_url": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/from-synthetic-enterprise-data-evaluations-to-re-9242b4454d.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-microsoft-com-en-us-research-feed",
+    "source_rank": 75.0,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Microsoft Research Blog",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "title": "Arca's wealth agents run ten-day tasks while human advisors move money",
+    "source_url": "https://latent.space/p/arca/",
+    "related_claims": [
+      "persist-feature-list-and-progress-across-sessions"
+    ],
+    "summary": "Arca, an AI-native wealth manager, says agent tasks can take up to ten days with many hand-offs, so agents write to a per-client memory of what has happened and what is next. It owns its harness to pick a model per task from internal benchmarks and to switch providers. Agents only analyze and propose, trading and money movement stay with human advisors, and Arca says all its safety restrictions are deterministic.",
+    "takeaway": "For long, stop-start agent work in a regulated field, keep state in a shared memory and put every risky action behind deterministic rules, not model judgment.",
+    "lessons": [
+      {
+        "point": "Agent tasks at Arca are long-horizon and stop-start, lasting up to ten days.",
+        "excerpt": "agent tasks at Arca can take up to ten days",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Safety limits are deterministic rules that take the decision away from the agent.",
+        "excerpt": "All of our safety restrictions are fully deterministic",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Code the agent writes to query data is translated into a strict format and thrown away, and guardrails check that format before it reaches the back end.",
+        "excerpt": "So we have this thing which translates the code it [the agent] wrote into a strict format that we expect, throw away the code",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Owning the harness, not using a managed one, lets Arca change model providers.",
+        "excerpt": "Owning the harness, rather than using a managed agent harness, also means that",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "long-horizon",
+      "agent-memory",
+      "custom-harness",
+      "human-in-the-loop",
+      "fintech"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Translate agent-written queries into a checked format before execution",
+      "detail": "When an agent writes code to query sensitive data, convert it to a constrained query format you define, discard the original code, and run policy checks on that format before it touches the back end. Keep any action that moves money or changes client state behind a deterministic rule or a human."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 55,
+      "newness": 3,
+      "credibility": 70.8,
+      "composite": 34.47,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "Plan-then-execute and code-to-policy patterns such as CaMeL; durable-execution agents and persistent agent memory (Letta); Anthropic's guidance on progress files for long-running agents.",
+    "verified": true,
+    "verify_note": "Independent verifier supported every lesson; the summary's claim that deterministic rules enforce the human money-movement split was reworded to what the source says. Novelty taken as the verifier's lower 22.",
+    "article_url": "https://latent.space/p/arca/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-31",
+    "raw_path": "data/_raw/agents-prompt-people-using-agents-for-long-horiz-8b039fcb40.txt",
+    "discovered_via": "rss",
+    "source_id": "newsletter:https-www-latent-space-feed",
+    "source_rank": 70.8,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Latent Space",
+    "id": "arca-s-wealth-agents-run-ten-day-tasks-while-hum-5bd8db0f9e",
+    "retrieved_at": "2026-11-01T17:42:30+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "title": "SpecForge compiles team rules into checks that agents cannot skip",
+    "source_url": "https://github.com/leaderiop/SpecForge",
+    "article_url": "https://github.com/leaderiop/SpecForge",
+    "author": "leaderiop",
+    "source_name": "leaderiop/SpecForge",
+    "discovered_via": "github",
+    "source_id": "github_query:mcp-protocol-or-mcp-specification",
+    "source_rank": 67.0,
+    "source_topics": [
+      "ai-security"
+    ],
+    "published": "2026-10-31",
+    "date": "2026-10",
+    "raw_path": "data/_raw/leaderiop-specforge-e40ab3857d.txt",
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "SpecForge is a Rust compiler that turns small .spec files into a typed, checked graph of entities and rules, and refuses any edit that breaks a rule, whether a person or an agent made it. Agents reach it over MCP, a CLI or LSP. Its pitch is that prompts and skill files are 'soft skills' an agent can silently ignore, while deterministic checks are 'hard skills' it cannot.",
+    "takeaway": "Move the rules an agent must obey out of the prompt and into a deterministic check that fails, the same way tests gate code.",
+    "lessons": [
+      {
+        "point": "Rules written as prose in the agent's context can be skipped without any signal.",
+        "excerpt": "A **soft skill** is advice placed in the AI's context: a prompt, a Markdown spec, a policy PDF, a skill file. It\nhelps, but it's prose. The AI may follow it, or not.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "A program-enforced rule fails loudly and gives the same verdict every time.",
+        "excerpt": "A **hard skill** is a rule a program enforces. The AI can't skip it, because the check fails and says why.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "spec-driven",
+      "deterministic-checks",
+      "mcp",
+      "agent-harness",
+      "governance"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Turn each must-follow rule in your agent prompt into a check that blocks",
+      "detail": "List the rules in your CLAUDE.md or skill files that must never be broken, and enforce each one with a hook, linter, schema validator or CI check that fails with a reason; keep the prose only as a hint."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 45,
+      "newness": 3,
+      "credibility": 67.0,
+      "composite": 33.3,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "prior_art": "Policy-as-code (OPA/Rego), schema validation, and harness hooks that block tool calls; spec-driven development tools such as Kiro and spec-kit.",
+    "id": "specforge-compiles-team-rules-into-checks-that-a-6c36109c59",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "ask-hn-are-you-tired-too-in-this-ai-era-dd954b7a02",
+    "topic": "ai-research",
+    "domain": "air.work-efficiency",
+    "title": "Hacker News developers describe fatigue from AI-era coding and agent review",
+    "summary": "In an Ask HN thread, developers describe fatigue in the AI era, including from running several agent workstreams at once and reviewing large amounts of generated code. Many say generated tests and pull requests go unreviewed, and AI code-review bots post comments too hard to verify. Coping tactics include agreeing intent and design up front, letting agents verify their own changes, mutation testing, and working in short single-stream loops.",
+    "lessons": [
+      {
+        "point": "Running four or five agent workstreams at once causes constant context switching and anxiety, even when output rises.",
+        "excerpt": "I work on multple features (generally 4-5 work streams) concurrently, so am constantly context switching.",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "One commenter suggests mutation testing to find AI-written tests that cannot fail.",
+        "excerpt": "Mutation testing (Stryker, mutmut, PIT) is how you find out which tests can’t fail.",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "Agreeing intent and design with the agent first cuts the workarounds that create review load.",
+        "excerpt": "spending more time upfront working with agent on intent of the change, then design, so agent does not try to work around issues",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "Large AI-generated pull requests can ship without any human understanding them.",
+        "excerpt": "So it ships having not had a single person understand what it does or was even for.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Human review capacity, not agent output, is now the bottleneck, so harnesses should cut what humans must read and prove that tests actually test something.",
+    "tags": [
+      "developer-fatigue",
+      "code-review",
+      "agentic-coding",
+      "context-switching",
+      "mutation-testing",
+      "opinion-thread"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Gate AI-written tests with mutation testing",
+      "detail": "Run a mutation tester (Stryker, mutmut or PIT) in CI on agent-generated tests. Reject test suites that leave mutants alive, so tests no one reviews still have to be able to fail."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 30,
+      "newness": 3,
+      "credibility": 55.0,
+      "composite": 24.0,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: quotes supported; the title overstated parallel-agent review as the cause (commenters give varied reasons), retitled.",
+    "prior_art": "No close pool entry on developer fatigue. The tips repeat familiar advice on spec-first agent work and verification loops found across ai-research harness entries.",
+    "related_claims": [],
+    "source_url": "https://news.ycombinator.com/item?id=50301479",
+    "article_url": "https://news.ycombinator.com/item?id=50301479",
+    "tweet_url": null,
+    "author": "mellosty",
+    "date": "2026-10",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/ask-hn-are-you-tired-too-in-this-ai-era-dd954b7a02.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@mellosty via Hacker News",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "askalphaxiv-we-trained-a-4b-decision-model-on-ov-e83a96a016",
+    "topic": "ai-research",
+    "domain": "air.models",
+    "title": "alphaXiv says its 4B decision model nearly matches Jev except sarcasm",
+    "summary": "alphaXiv says it trained a 4-billion-parameter decision model on more than 117,000 decision-making examples using OpenResearch. It claims near-identical performance to Jev everywhere except sarcasm detection, and generalization to unseen tasks such as hate-speech severity. The post gives no benchmarks, numbers or methodology.",
+    "lessons": [
+      {
+        "point": "This is a claim of a small model distilled or trained for classification-style decisions.",
+        "excerpt": "We trained a 4B decision model on over 117k decision-making examples with OpenResearch",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "The claimed parity has a named weak spot, sarcasm detection, and no supporting data.",
+        "excerpt": "Our model performs practically identically to Jev in all areas except one: sarcasm detection",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is an unverified vendor claim, and small decision models still have to be benchmarked on your own data, as earlier pool entries showed.",
+    "tags": [
+      "decision-models",
+      "small-models",
+      "guardrails",
+      "x-post",
+      "unverified"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Do not swap in claimed Jev-equivalents without your own eval",
+      "detail": "If you consider this 4B model for routing or guardrail decisions, run it on contrast pairs from your own labeled set, DecisionPivot-style, and include sarcasm and other edge categories before replacing an existing judge."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 20,
+      "newness": 3,
+      "credibility": 60.0,
+      "composite": 21.75,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier: the lessons quote the post accurately, but the post itself gives no benchmark, metric or model details; low confidence reflects that.",
+    "prior_art": "Red Hat found Jev-style decision models not faster or more accurate than LLM-as-a-judge (ai-security). The DecisionPivot contrast-pair benchmark for decision models is in ai-research.",
+    "related_claims": [],
+    "source_url": "https://x.com/askalphaxiv/status/2116199951835582507",
+    "article_url": null,
+    "tweet_url": "https://x.com/askalphaxiv/status/2116199951835582507",
+    "author": "@askalphaxiv",
+    "date": "2026-10",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/askalphaxiv-we-trained-a-4b-decision-model-on-ov-e83a96a016.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "title": "Framework-free Colab notebooks teach the applied LLM engineering stack",
+    "source_url": "https://github.com/calmrocks/ai-engineer-notebooks",
+    "article_url": "https://github.com/calmrocks/ai-engineer-notebooks",
+    "author": "calmrocks",
+    "source_name": "calmrocks/ai-engineer-notebooks",
+    "discovered_via": "github",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 47.9,
+    "source_topics": [
+      "ai-security"
+    ],
+    "published": "2026-10-31",
+    "date": "2026-10",
+    "raw_path": "data/_raw/calmrocks-ai-engineer-notebooks-270d32bf4a.txt",
+    "tweet_url": null,
+    "related_claims": [],
+    "summary": "A 720-star set of Colab notebooks teaches the applied LLM stack from raw API calls on the free Groq API: tool calling, RAG, evals, an agent loop from scratch, guardrails, MCP and a prompt-injection module mapped to the OWASP LLM Top 10. It is training material, not new research.",
+    "takeaway": "A reasonable onboarding course for engineers new to LLM apps; no new technique.",
+    "lessons": [
+      {
+        "point": "Learners build the agent loop, RAG and evals from raw API calls before using frameworks.",
+        "excerpt": "You write the agent loop, RAG, and evals from\n  raw API calls first",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The security module demonstrates OWASP LLM Top 10 risks failing live before showing defences.",
+        "excerpt": "The OWASP LLM Top 10 risks, failing live then defended",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "training",
+      "notebooks",
+      "agents",
+      "prompt-injection",
+      "evals"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Use for onboarding, not reference",
+      "detail": "Point new team members at the agent-loop and prompt-injection notebooks as a hands-on introduction."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 30,
+      "newness": 3,
+      "credibility": 47.9,
+      "composite": 19.34,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "prior_art": "Many existing LLM engineering courses and cookbooks (OpenAI Cookbook, Anthropic courses, DeepLearning.AI short courses).",
+    "id": "framework-free-colab-notebooks-teach-the-applied-55934ea9b6",
+    "retrieved_at": "2026-10-31T21:43:19+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "title": "HackerBooks lists 16,543 books mentioned in Hacker News comments",
+    "source_url": "https://hackerbooks.org",
+    "related_claims": [],
+    "summary": "HackerBooks is a Show HN site that lists books mentioned in Hacker News comments and ranks them by how many commenters mentioned them. The fetched page is only the book list and says nothing about how it was built.",
+    "takeaway": "Off-topic for security and agent builders: a book directory with no technique to learn from.",
+    "lessons": [
+      {
+        "point": "The site lists 16,543 books mentioned on Hacker News, reshuffled daily.",
+        "excerpt": "A fresh mix of well-loved books from 16,543 mentioned on Hacker News, reshuffled daily.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "show-hn",
+      "off-topic"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "No action: off-topic",
+      "detail": "Nothing for security or agent work."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 3,
+      "newness": 19,
+      "credibility": 55.0,
+      "composite": 15.4,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier supported the lesson; off-topic.",
+    "prior_art": "HackerTube and earlier Hacker News book-mention aggregators.",
+    "article_url": "https://hackerbooks.org",
+    "tweet_url": null,
+    "author": "roansh",
+    "date": "2026-11",
+    "published": "2026-11-01",
+    "raw_path": "data/_raw/show-hn-hackerbooks-hackertube-but-for-books-rec-e4ea87d013.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@roansh via Hacker News",
+    "id": "hackerbooks-lists-16-543-books-mentioned-in-hack-682019c88f",
+    "retrieved_at": "2026-11-01T17:42:30+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]

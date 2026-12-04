@@ -24,11 +24,11 @@
     <summary type="text">Any server fleet that network-boots on EDK2-based firmware has a pre-OS code-execution hole, so disable PXE where you can and push your firmware vendors for updates.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week</id>
-    <title>Canada says an AI-assisted attack breached its export permit system</title>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week</id>
+    <title>Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation</title>
     <updated>2026-12-01T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week" rel="alternate" type="text/html" />
-    <summary type="text">Government and enterprise defenders should expect known flaws to be found and used faster by AI-enabled attackers, leaving less time to patch.</summary>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week" rel="alternate" type="text/html" />
+    <summary type="text">The useful idea is the pipeline shape (owner attribution, runtime-to-code root cause, fix as a pull request), while the ROI figures are unverified vendor claims.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb#week</id>
@@ -52,6 +52,20 @@
     <summary type="text">Defenders should expect parallel AI agents to chain low-impact bugs and weak credentials in hours, so shrink internet exposure and patch known-exploited flaws fast.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week</id>
+    <title>Canada says an AI-assisted attack breached its export permit system</title>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week" rel="alternate" type="text/html" />
+    <summary type="text">Government and enterprise defenders should expect known flaws to be found and used faster by AI-enabled attackers, leaving less time to patch.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-show-targets-can-hijack-the-artex-ai-9428264ce1#week</id>
+    <title>Researchers show targets can hijack the ARTEX AI hacking tool</title>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-show-targets-can-hijack-the-artex-ai-9428264ce1#week" rel="alternate" type="text/html" />
+    <summary type="text">Run any AI testing agent in an isolated, least-privilege, throwaway environment, because content it fetches can run code in its own container.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540#week</id>
     <title>Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates</title>
     <updated>2026-11-28T00:00:00Z</updated>
@@ -66,25 +80,18 @@
     <summary type="text">Get devices that cannot take current iOS off sensitive accounts, and enforce minimum iOS versions through device management.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aisi-shows-attack-policy-choice-swings-monitor-m-dbc85455ac#week</id>
-    <title>AISI shows attack policy choice swings monitor miss rates 100-fold</title>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=portswigger-finds-a-bug-bounty-site-prompt-injec-add4fa394b#week</id>
+    <title>PortSwigger finds a bug bounty site prompt-injecting hackbots for secrets</title>
     <updated>2026-11-30T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aisi-shows-attack-policy-choice-swings-monitor-m-dbc85455ac#week" rel="alternate" type="text/html" />
-    <summary type="text">Do not treat a monitor's synthetic-eval miss rate as assurance; stress it with stronger, more optimised attacks and keep layered controls.</summary>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=portswigger-finds-a-bug-bounty-site-prompt-injec-add4fa394b#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat every response your offensive agent reads as hostile: sandbox it, strip secrets from its environment, and red-team the harness itself.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=chainguard-shows-ai-models-chain-low-severity-fi-3ec6c5c64b#week</id>
-    <title>Chainguard shows AI models chain low-severity findings into high-severity attack paths</title>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=chainguard-shows-ai-models-chain-low-severity-fi-3ec6c5c64b#week" rel="alternate" type="text/html" />
-    <summary type="text">Shorten SLAs for low and medium findings and run an LLM chain-finding pass over your backlog before an attacker does.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c#week</id>
-    <title>Hugging Face starts a series on training small multi-agent swarms</title>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c#week" rel="alternate" type="text/html" />
-    <summary type="text">Before adding agents to a harness, measure success per token against a single agent and a best-of-N baseline, because more tries and more tokens can masquerade as cooperation.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=refusal-string-honeytokens-halt-probing-agents#claims</id>
+    <title>Refusal-string honeytokens can halt agents that probe outside their sandbox</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=refusal-string-honeytokens-halt-probing-agents#claims" rel="alternate" type="text/html" />
+    <summary type="text">Planting organization-specific honeytoken strings where an agent should never look, and aborting the model response when one appears in a prompt, stops the agent instead of merely alerting. In Anthropic's replay of recorded sandbox-escape sessions the tokens would have stopped about 93% of escapes, with no false positives in sessions that did not escape.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims</id>
@@ -99,13 +106,6 @@
     <updated>2026-11-18T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=learn-per-repo-cost-controls#claims" rel="alternate" type="text/html" />
     <summary type="text">A controller that learns from earlier runs in the same repository which tools to prune, which short notes to inject and when to stop unproductive failure loops cut coding-agent cost by 18-31% on SWE-Bench with comparable task success.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=one-hour-cache-for-paused-sessions#claims</id>
-    <title>Use one-hour cache markers when sessions pause over five minutes</title>
-    <updated>2026-11-18T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=one-hour-cache-for-paused-sessions#claims" rel="alternate" type="text/html" />
-    <summary type="text">Harnesses that write 5-minute prompt-cache markers re-buy their whole context after an idle gap longer than five minutes, while harnesses with 1-hour markers kept about 86% cache hits after a 390-second pause.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=constrained-decoding-for-structured-output#claims</id>

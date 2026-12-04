@@ -182,6 +182,22 @@ Evidence, newest first:
 
 ## Work efficiency (6 claims)
 
+### Split generating from evaluating with a separate grader
+
+`separate-grader-from-generator` · current · confidence 0.50 · updated 2026-12-03 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=separate-grader-from-generator#claims)
+
+A separate evaluator scoring against explicit criteria was part of a three-agent harness that cost over 20x a solo run and, in the author's judgment on one prompt, produced visibly better output.
+
+**Do this:** Write gradable criteria and run a fresh-context reviewer; keep it for tasks where quality justifies the spend.
+
+**Conditions:** Worth it where quality is subjective or costly to get wrong; the cost makes it a poor default for routine work.
+
+Evidence, newest first:
+- supports: [Intuit and OpenAI open-source NightFalcon to find workflow security flaws](https://openai.com/business/customer-stories/intuit) (2026-12-03) NightFalcon sends higher-severity findings to separate agents that can reject or narrow them before engineers see them; Intuit reports 87% of findings confirmed and fixed (self-reported, vendor story).
+- supports: [OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](https://openai.com/index/a-thousand-fewer-paths-to-root/) (2026-11-05) 20 of 200 exploits the agent marked successful reached root through a different 0-day, so OpenAI added an independent check that each exploit used its assigned bug.
+- supports: [Anthropic Engineering: harness design long running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24) "Building an evaluator that graded outputs reliably—and with taste—meant first developing a set of criteria that could turn subjective judgments like “is this design good?” into concrete, gradable terms."
+- supports: [Anthropic Engineering: harness design long running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24) "The harness was over 20x more expensive, but the difference in output quality was immediately apparent."
+
 ### Verify end-to-end as a user, not only with unit tests
 
 `verify-end-to-end-as-a-user` · current · confidence 0.70 · updated 2026-11-25 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=verify-end-to-end-as-a-user#claims)
@@ -211,21 +227,6 @@ Evidence, newest first:
 - supports: [OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](https://openai.com/index/a-thousand-fewer-paths-to-root/) (2026-11-05) A curated exploitation-technique library raised the older model's success from 76.2% to 88.9% but added only 1.5 points for the newer model, so OpenAI dropped it.
 - supports: [Anthropic Engineering: harness design long running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24) "This was partly common sense and partly a function of a more general principle: every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing, both because they…
 - supports: [Anthropic Engineering: effective context engineering for ai agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (2025-09-29) "We're already seeing that smarter models require less prescriptive engineering, allowing agents to operate with more autonomy."
-
-### Split generating from evaluating with a separate grader
-
-`separate-grader-from-generator` · current · confidence 0.50 · updated 2026-11-05 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=separate-grader-from-generator#claims)
-
-A separate evaluator scoring against explicit criteria was part of a three-agent harness that cost over 20x a solo run and, in the author's judgment on one prompt, produced visibly better output.
-
-**Do this:** Write gradable criteria and run a fresh-context reviewer; keep it for tasks where quality justifies the spend.
-
-**Conditions:** Worth it where quality is subjective or costly to get wrong; the cost makes it a poor default for routine work.
-
-Evidence, newest first:
-- supports: [OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](https://openai.com/index/a-thousand-fewer-paths-to-root/) (2026-11-05) 20 of 200 exploits the agent marked successful reached root through a different 0-day, so OpenAI added an independent check that each exploit used its assigned bug.
-- supports: [Anthropic Engineering: harness design long running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24) "Building an evaluator that graded outputs reliably—and with taste—meant first developing a set of criteria that could turn subjective judgments like “is this design good?” into concrete, gradable terms."
-- supports: [Anthropic Engineering: harness design long running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24) "The harness was over 20x more expensive, but the difference in output quality was immediately apparent."
 
 ### Measure speedups with repeated trials, not impressions
 
