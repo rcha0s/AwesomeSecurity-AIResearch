@@ -12,8 +12,9 @@
 
 _Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify. [Summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.md)._
 
-1. **[NGINX2Root: Unauthenticated remote code execution in nginx, chainable to root on the host](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nginx2root#week)** · _widely covered, very common software · CVE-2026-123007, CVE-2026-123633 · updated 2026-11-19_
-2. **[Java4Shell: Heap overflow in Java's Base64 decoder on AVX-512 CPUs, with claimed pre-auth RCE in Jira, Jenkins and Keycloak](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=java4shell#week)** · _widely covered, very common software · CVE-2026-114938 · updated 2026-11-19_
+1. **[Drupal Fail2Install: Drupal core installer left reachable on live sites lets anonymous attackers take over the site; exploited within a day of the patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=drupal-fail2install#week)** · _exploited in the wild, widely covered · CVE-2026-132165, CVE-2026-136716 · updated 2026-11-27_
+2. **[vCenter Armory Castle: Unauthenticated administrator access to VMware vCenter, exploited as a zero-day by a China-linked group for two months before the patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=vcenter-armory-castle#week)** · _exploited in the wild, widely covered · CVE-2026-123890 · updated 2026-11-23_
+3. **[NGINX2Root: Unauthenticated remote code execution in nginx, chainable to root on the host](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nginx2root#week)** · _widely covered, very common software · CVE-2026-123007, CVE-2026-123633 · updated 2026-11-19_
 
 ## Your focus
 

@@ -6,6 +6,34 @@ Only incidents that are critical, covered by 3+ independent outlets, and clear t
 
 Site: https://rcha0s.github.io/AwesomeSecurity-AIResearch/#week · JSON: https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.json
 
+## Drupal Fail2Install: Drupal core installer left reachable on live sites lets anonymous attackers take over the site; exploited within a day of the patch
+
+CVE-2026-132165, CVE-2026-136716 · disclosed 2026-11-18 · updated 2026-11-27 · why hot: exploited in the wild, widely covered
+
+- **Severity:** Critical. Drupal rates CVE-2026-132165 critical, 18 of 25 on its own risk scale; The Hacker News cites CVSS 9.8 from CISA, runZero lists 8.1, so the scores disagree. Drupal rates the follow-on CVE-2026-136716 higher (21 of 25 per SecurityWeek).
+- **Status:** Drupal patched Nov 18 (SA-CORE-2026-017) and said sites were attacked from about Nov 19 19:00 UTC. CISA added CVE-2026-132165 to its known-exploited list Nov 24. A second advisory on Nov 25 (SA-CORE-2026-019) fixed CVE-2026-136716, which Drupal says is also exploited in the wild.
+- **Affected:** Drupal core 10.6.x before 10.6.22, 11.3.x before 11.3.22 and 11.4.x before 11.4.13 for the first flaw. For CVE-2026-136716 the fix is 10.6.23, 11.3.23, 11.4.14: sites in an unusual or incomplete install state, or that left the installer reachable, stayed exposed after the first patch. Older branches get no fix.
+- **Root cause:** Core ships /core/install.php and leaves it on the site after installation, and the default .htaccess does not block it. Under specific conditions an attacker can make the installer treat a live site as not yet installed. Searchlight Cyber, via The Hacker News, shows one route: exhaust a system limit so the installed-site check fails, then win a race.
+- **Conditions to exploit:** No login needed, but only under specific conditions, which Drupal rates complex and the vulnerable setups uncommon. Some paths are blocked where the web server cannot write to settings.php. An installer reachable from the internet is the common thread across the outlets.
+- **How it is exploited:** An anonymous visitor reaches the installer, gets it to reinstall or reconfigure the site, and then controls the site's database settings and admin account, which can lead to code execution. A public proof of concept existed at disclosure, and in-the-wild exploitation followed within about a day.
+- **Impact:** Full takeover of the Drupal site and everything it can reach, including its database and the content and accounts in it. Check the user 1 account email and logs for unexpected changes.
+- **Fix or mitigation:** Upgrade to the fixed releases for your branch, including the Nov 25 ones for CVE-2026-136716, and run the database update hook afterwards. Block /core/install.php in the web server config or .htaccess, even after patching. Drupal Steward WAF customers are protected from the known vectors.
+- **Sources:** [The Hacker News](https://thehackernews.com/2026/11/drupal-fail2install-exploit-details.html) · [BleepingComputer](https://bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites) · [SecurityWeek](https://www.securityweek.com/drupal-installer-patch-left-a-gap-attackers-are-already-exploiting/) · [runZero](https://www.runzero.com/blog/drupal-core/)
+
+## vCenter Armory Castle: Unauthenticated administrator access to VMware vCenter, exploited as a zero-day by a China-linked group for two months before the patch
+
+CVE-2026-123890 · disclosed 2026-11-19 · updated 2026-11-23 · why hot: exploited in the wild, widely covered
+
+- **Severity:** Critical. CVSS 9.8 (Help Net Security, The Hacker News). Broadcom advisory VMSA-2026-0009.
+- **Status:** Patched Nov 19. Google's Mandiant says the suspected China-nexus group ARMORY CASTLE (formerly UNC5221) used it from early September and knew of it by July. Broadcom has not confirmed exploitation. Our own ingest of the CISA catalog lists it as known exploited from Nov 20. No workaround.
+- **Affected:** VMware vCenter Server and the vCenter builds inside VMware Cloud Foundation, vSphere Foundation and Telco Cloud platforms, plus SDDC Manager and VMware Tools for Windows in the same advisory. Enhanced Linked Mode is not needed. Versions past end of support (vSphere 6.5, 6.7, 7.0) were not cleared by the advisory, so assume they are affected.
+- **Root cause:** An authentication bypass in the VMware Directory Service (vmdir) of vCenter Server. Broadcom calls it a new and distinct issue from CVE-2026-59309, the vCenter authentication bypass disclosed July 29. The articles give no code-level cause.
+- **Conditions to exploit:** Remote and unauthenticated: the attacker needs only network access to a vulnerable vCenter. In the incidents Mandiant describes, the group was already inside the network, having first used a BeyondTrust Remote Support zero-day (CVE-2026-102764), so management-network reach is the realistic precondition.
+- **How it is exploited:** The attacker gets an authenticated session as the built-in vCenter administrator without credentials, then deploys custom tooling (BONESAW, SAWSNAKE, SLIMSAVAGE per BleepingComputer) on the appliance to stay in the environment.
+- **Impact:** Full administrative control of vCenter, and through it every ESXi host and virtual machine it manages. Espionage-grade persistence: Mandiant has investigated multiple incidents, and the exploitation predates the patch by more than two months.
+- **Fix or mitigation:** Apply the fixed builds named in Broadcom's VMSA-2026-0009 (the articles give no build numbers). No workaround exists. Until patched, keep vCenter management interfaces off untrusted networks, check the appliance's own firewall has not been disabled, and use Mandiant's VCSA hardening and logging tool.
+- **Sources:** [The Hacker News](https://thehackernews.com/2026/11/critical-vmware-vcenter-flaw-cvss-98.html) · [BleepingComputer](https://bleepingcomputer.com/news/security/vmware-patches-vcenter-zero-day-exploited-in-attacks-since-september) · [Help Net Security](https://helpnetsecurity.com/2026/11/20/vmware-vcenter-zero-day-cve-2026-123890-exploited) · [The Register](https://www.theregister.com/virtualization/2026/11/23/google-claims-last-weeks-critical-vmware-bug-was-under-attack-in-september/5311547)
+
 ## NGINX2Root: Unauthenticated remote code execution in nginx, chainable to root on the host
 
 CVE-2026-123007, CVE-2026-123633, CVE-2026-121810, CVE-2026-123634, CVE-2026-113425 · disclosed 2026-11-18 · updated 2026-11-19 · why hot: widely covered, very common software
