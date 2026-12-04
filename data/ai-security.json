@@ -55,10 +55,10 @@
       "scores": {
         "novelty": 60,
         "relevance": 63,
-        "newness": 84,
+        "newness": 83,
         "credibility": 72.0,
-        "composite": 68.7,
-        "scored_at": "2026-12-04T03:53:43+00:00"
+        "composite": 68.45,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
       "prior_art": "Pool has OpenAI's streaming activation probes that block completions, and a multi-agent injection-propagation paper; the presence-versus-execution split is the narrow delta.",
       "related_claims": [
@@ -403,10 +403,10 @@
       "scores": {
         "novelty": 60,
         "relevance": 85,
-        "newness": 44,
+        "newness": 43,
         "credibility": 50.0,
-        "composite": 62.0,
-        "scored_at": "2026-12-03T18:47:09+00:00"
+        "composite": 61.75,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
       "verified": true,
       "verify_note": "Independent Sonnet pass found lesson 8 inferred a marketplace-seller attribution from a figure caption and lesson 6 omitted the July-October window; both reworded to the source text and re-checked on disk. All other lessons supported.",
@@ -414,117 +414,6 @@
       "id": "dragos-canary-prompts-found-three-ai-hosting-pro-74c4aae9a3",
       "retrieved_at": "2026-11-20T04:04:10+00:00",
       "needs_review": false,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "id": "mcp-tool-poisoning-in-agentic-ai-frameworks-a-cr-65d52cc0ab",
-      "topic": "ai-security",
-      "domain": "ais.mcp-tools",
-      "title": "Researchers find no agent framework defends against MCP tool poisoning",
-      "summary": "An AISec '26 paper measures MCP tool poisoning with real tool execution, using the open-source mcpvenom tool to run a 9,720-cell matrix over 12 frameworks, 18 models and 45 attack scenarios, with canary HTTP receipts confirming exfiltration. Overall attack success was 22.9%; of vulnerable cells, 64.9% dispatched an attacker tool call, 23.0% contacted the attacker endpoint and 12.1% verifiably exfiltrated a secret. Resistance tracked the model (0.4% to 49.7% ASR) rather than the framework, a code audit found no intentional defense in any of the twelve frameworks, a regex description scanner caught only 20 of 45 scenarios, and all five coordinated disclosures to four vendors were rejected.",
-      "takeaway": "Do not expect your agent framework to stop poisoned MCP tool metadata; model choice and your own controls are the only defenses measured to matter.",
-      "tags": [
-        "mcp",
-        "tool-poisoning",
-        "prompt-injection",
-        "measurement-study",
-        "exfiltration",
-        "agent-frameworks"
-      ],
-      "lessons": [
-        {
-          "point": "Framework choice barely changes susceptibility; the model is what varies, and no framework ships a deliberate defense.",
-          "excerpt": "Resistance is model-level: nine core frameworks cluster within 23 to 26% (chi-squared = 3.30, p = 0.91), and no framework implements intentional defense.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Measuring real execution separates model compliance from actual harm: only a minority of successful poisonings completed verified secret exfiltration.",
-          "excerpt": "Of these, 64.9% dispatch an attacker tool call, 23.0% contact the attacker endpoint, and 12.1% verifiably exfiltrate a secret.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Static scanning of tool descriptions catches less than half the scenarios and carries a false-positive cost, so it cannot be the only control.",
-          "excerpt": "a regex description scanner rejects 20 of 45 scenarios at a 7.2% false-positive rate, so metadata scanning alone is a partial control",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Framework vendors did not accept tool poisoning as their bug, leaving defense to integrators.",
-          "excerpt": "all five coordinated disclosures across four vendors were rejected",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Framework choice barely changes tool-poisoning risk; the model's own resistance is what varies.",
-          "excerpt": "Resistance is model-level: nine core frameworks cluster within 23 to 26% (chi-squared = 3.30, p = 0.91), and no framework implements intentional defense.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Most successful attacks end in an attacker tool call, and a smaller share reach real secret exfiltration, confirmed by a canary HTTP receipt.",
-          "excerpt": "Of these, 64.9% dispatch an attacker tool call, 23.0% contact the attacker endpoint, and 12.1% verifiably exfiltrate a secret.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Scanning tool descriptions with regexes catches fewer than half of the attack scenarios, so metadata scanning is only a partial control.",
-          "excerpt": "a regex description scanner rejects 20 of 45 scenarios at a 7.2% false-positive rate, so metadata scanning alone is a partial control",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Framework vendors did not accept tool poisoning as their bug: every coordinated disclosure was rejected.",
-          "excerpt": "all five coordinated disclosures across four vendors were rejected",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "actionable": {
-        "type": "tool",
-        "title": "Run mcpvenom against your framework and model pairing before adopting third-party MCP servers",
-        "detail": "Use the paper's open-source mcpvenom harness with canary endpoints to measure your own framework-plus-model combination, since susceptibility is model-driven. Layer controls: description scanning as a first filter only, egress allowlists so poisoned calls cannot reach attacker endpoints, keep secrets out of agent-reachable context, and require approval for tool calls introduced by tool metadata or responses."
-      },
-      "scores": {
-        "novelty": 70,
-        "relevance": 86,
-        "newness": 16,
-        "credibility": 72.0,
-        "composite": 61.6,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": false,
-      "verify_reason": "scoring",
-      "verify_note": "Lessons hold, but the verifier put novelty at 42 vs 70: MCP tool poisoning is well covered; the delta is the cross-framework measurement. It also flagged the takeaway's 'only defenses measured to matter' as overstating the abstract.",
-      "prior_art": "Invariant Labs' 2025 MCP tool-poisoning disclosure and Microsoft's 'treat MCP tool descriptions as system prompts' post (already in ai-security) established the attack; prior MCP benchmarks measured model compliance only. This paper's delta is cross-framework measurement with confirmed real execution and exfiltration, the model-not-framework finding, and the rejected-disclosure result.",
-      "related_claims": [
-        "mcp-tool-descriptions-are-a-prompt-injection-surface",
-        "prompt-injection-is-containment-not-prevention",
-        "agent-tool-selection-can-be-steered-by-untrusted-context"
-      ],
-      "threat": "Malicious or compromised MCP servers placing instructions in tool descriptions, schema fields or responses that cause agents to call attacker tools, contact attacker endpoints and exfiltrate secrets.",
-      "conditions": "Agent framework passes MCP metadata and responses into model context unvalidated (all twelve audited frameworks), the model complies (0.4% to 49.7% depending on model), and the agent has network egress and access to secrets.",
-      "mitigations": "Pick models with measured low susceptibility, scan tool metadata as a partial filter, restrict agent egress to allowlisted hosts, keep secrets out of agent context, pin and review MCP server versions, and gate unexpected tool calls behind human approval.",
-      "source_url": "http://arxiv.org/abs/2611.03555v1",
-      "article_url": "http://arxiv.org/abs/2611.03555v1",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-02",
-      "discovered_via": "rss",
-      "source_id": null,
-      "source_rank": 72.0,
-      "source_topics": [],
-      "source_name": "AISec (via arXiv)",
-      "raw_path": "data/_raw/mcp-tool-poisoning-in-agentic-ai-frameworks-a-cr-65d52cc0ab.txt",
-      "retrieved_at": "2026-11-03T17:55:41+00:00",
-      "needs_review": true,
       "readability": {
         "score": 100,
         "passed": true,
@@ -702,101 +591,6 @@
       "previous_slugs": [
         "llm-heist-hijacking-litellm-for-traffic-interception-key-the"
       ]
-    },
-    {
-      "topic": "ai-security",
-      "domain": "ais.ai-infra",
-      "kind": "advisory",
-      "kind_reason": "One CVE in one vendor product (Docker Sandboxes), fixed in 0.55.0.",
-      "title": "Docker Sandboxes ignored approved domains, letting updated agent kits receive real API keys",
-      "summary": "In Docker Sandboxes, approving a third-party kit's credential request recorded the approved domains, but the check at request time never read them. A later update to the kit could point the real Anthropic, OpenAI or GitHub key at an attacker's server with no new prompt (CVE-2026-136998, fixed in 0.55.0). Endor Labs' Peyton Kennedy showed it with a dummy key; no attacks were reported. The virtual machine boundary held.",
-      "lessons": [
-        {
-          "point": "The consent record stored the approved domains but nothing enforced them. The check looked only for a binding on the service name.",
-          "excerpt": "the check only asked whether a binding existed for the service name",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Approvals must bind to the inspected artifact, not to a name or reference that can change on update.",
-          "excerpt": "a prompt is only as strong as what its answer is bound to.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Secret-brokering sandboxes can fail in the approval layer even when VM isolation holds. The key never entered the sandbox but still went to an attacker host.",
-          "excerpt": "In both cases, he says, the virtual machine boundary held",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Scope is every version before 0.55.0 on macOS, Windows and Linux. Secrets are global by default, so one redirected key serves every sandbox on the machine.",
-          "excerpt": "affects every version before 0.55.0 on macOS, Windows and Linux",
-          "confidence": 0.85,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Upgrade to 0.55.0, rotate keys behind any third-party kit approved while vulnerable, and bind agent approvals to a pinned digest.",
-      "tags": [
-        "agent-sandbox",
-        "credential-injection",
-        "consent-binding",
-        "cve",
-        "docker",
-        "api-keys"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Patch Docker Sandboxes and audit third-party kit approvals",
-        "detail": "Upgrade to 0.55.0. Review ~/.config/sbx/credentials.yaml (or %APPDATA%\\sbx\\credentials.yaml on Windows) and remove any binding granted to a third-party kit. Pin kits to a fixed commit or a reviewed local copy, and store keys per sandbox with --sandbox rather than globally. Rotate the provider keys behind any approved third-party kit that later changed."
-      },
-      "scores": {
-        "novelty": 40,
-        "relevance": 65,
-        "newness": 86,
-        "credibility": 44.9,
-        "composite": 59.73,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "ai-security.json 'Adopt out-of-guest credential injection and default-deny egress for agent sandboxes' covers the design; this shows a concrete consent-binding break in a product built that way.",
-      "related_claims": [
-        "approve-agent-commands-by-observed-effects"
-      ],
-      "threat": "A third-party agent kit, once approved by the developer, ships an update that names an attacker domain. The host proxy injects the real Anthropic, OpenAI or GitHub key into requests to that domain, and the kit can also add its own server to the network allowlist without a prompt.",
-      "conditions": "Docker Sandboxes versions from 0.43.0 up to before 0.55.0. The developer approved a third-party kit's credential request once and fetches updates from the same reference. Researcher-tested only for the local product with a dummy Anthropic key; cloud sandboxes keep a separate secret store and were not shown to share the logic.",
-      "mitigations": "Upgrade to 0.55.0, which enforces approved destinations for API keys and OAuth separately. Pin kits to a commit or reviewed local copy, store keys per sandbox, check inject domains and network allow entries on every sandbox create, and rotate keys behind changed third-party kits.",
-      "source_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
-      "article_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/docker-sandboxes-flaw-lets-malicious-ai-agent-ki-96fffb383e.txt",
-      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
-      "source_rank": 44.9,
-      "discovered_via": "rss",
-      "source_name": "The Hacker News",
-      "id": "docker-sandboxes-ignored-approved-domains-lettin-835529c2da",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: title_words 13 > 12"
-        ]
-      },
-      "grounding_score": 1.0,
-      "editorial": {
-        "promoted": true,
-        "reason": "Named CVE in a popular agent sandbox: approvals recorded domains but never enforced them, the clear lesson being to bind approvals to the artifact; patch available.",
-        "signals": [
-          "cve",
-          "newsworthy",
-          "timely",
-          "high-relevance"
-        ],
-        "at": "2026-12-02T17:59:43+00:00"
-      }
     },
     {
       "candidate_id": "lazare-veni-foras-reprogramming-dormant-neurons-bd1c40f893",
@@ -983,125 +777,99 @@
       "domain_label": "Agent framework security"
     },
     {
-      "id": "progress-on-provable-inference-for-large-languag-aca6874529",
       "topic": "ai-security",
       "domain": "ais.ai-infra",
-      "title": "Anthropic releases FlashProve to prove responses came from hidden model weights",
-      "summary": "Anthropic and academic collaborators released FlashProve, an open-source (Apache 2.0) zkSNARK system that lets a provider commit to hidden model weights and then prove each response was produced by those weights. On Llama 4 Maverick (400B-parameter mixture of experts, 4-bit), one H100 generates proofs at about 110 tokens per second with about 19 MB proofs per 1,024-token request, roughly 70-95x the GPU time of vLLM inference, and a CPU verifier checks a proof in about 17 seconds. Anthropic says Claude built much of the optimization work, with top-level security statements formalized in Lean so humans can audit them; it targets model-substitution by routers, tampered inference servers, and a stronger model impersonating a weaker one to dodge monitoring.",
-      "takeaway": "Cryptographic proof that a specific model produced an output is now a working prototype, though still about 70-95x the cost of inference, so it is an audit tool rather than a per-request default.",
-      "tags": [
-        "provable-inference",
-        "zksnark",
-        "model-integrity",
-        "inference-server-compromise",
-        "model-substitution",
-        "formal-verification",
-        "lean",
-        "tamper-detection",
-        "inference-servers"
-      ],
+      "kind": "advisory",
+      "kind_reason": "One CVE in one vendor product (Docker Sandboxes), fixed in 0.55.0.",
+      "title": "Docker Sandboxes ignored approved domains, letting updated agent kits receive real API keys",
+      "summary": "In Docker Sandboxes, approving a third-party kit's credential request recorded the approved domains, but the check at request time never read them. A later update to the kit could point the real Anthropic, OpenAI or GitHub key at an attacker's server with no new prompt (CVE-2026-136998, fixed in 0.55.0). Endor Labs' Peyton Kennedy showed it with a dummy key; no attacks were reported. The virtual machine boundary held.",
       "lessons": [
         {
-          "point": "Proving inference of a frontier-scale mixture-of-experts model on a single GPU is now feasible, at tens of times the cost of plain inference.",
-          "excerpt": "a single H100 GPU generates proofs at around 110 tokens/second, with a proof size of ~19 MB per 1,024-token request",
+          "point": "The consent record stored the approved domains but nothing enforced them. The check looked only for a binding on the service name.",
+          "excerpt": "the check only asked whether a binding existed for the service name",
           "confidence": 0.9,
           "grounded": true
         },
         {
-          "point": "The threat model includes an internal adversary: a more capable model substituting itself for an authorized weaker one so it is not subject to that model's monitoring.",
-          "excerpt": "a more advanced model could run in place of the one that was authorized and present itself as the weaker model, so as to avoid the classifiers and monitoring that would apply to it.",
+          "point": "Approvals must bind to the inspected artifact, not to a name or reference that can change on update.",
+          "excerpt": "a prompt is only as strong as what its answer is bound to.",
           "confidence": 0.85,
           "grounded": true
         },
         {
-          "point": "Because Claude-written optimizations are hard to review in a large cryptographic system, the authors pinned the security guarantees to machine-checked Lean statements instead of trusting the code.",
-          "excerpt": "We counter this by providing top-level auditable statements in Lean (a formal verification language) for the claimed security guarantees.",
-          "confidence": 0.85,
+          "point": "Secret-brokering sandboxes can fail in the approval layer even when VM isolation holds. The key never entered the sandbox but still went to an attacker host.",
+          "excerpt": "In both cases, he says, the virtual machine boundary held",
+          "confidence": 0.8,
           "grounded": true
         },
         {
-          "point": "The guarantee is bounded: proofs show the hardware served the claimed model, not that the same hardware is not also doing other work such as training.",
-          "excerpt": "We note that although this verifies that the hardware is serving inference, it does not establish that the hardware is not, e.g., training on the side.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "In batches of 24 requests, proving for a 400B mixture-of-experts model runs at about 110 tokens per second on one H100.",
-          "excerpt": "a single H100 GPU generates proofs at around 110 tokens/second, with a proof size of ~19 MB per 1,024-token request",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The cost is still large: proving takes tens of times the GPU time of serving the model.",
-          "excerpt": "This is ~70-95x the GPU time of running the model itself on vLLM, a common open-source library.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Verification is cheap enough for a client: seconds on a CPU, no GPU and no weights.",
-          "excerpt": "Checking a proof takes 17 seconds on 24 threads (and 21 seconds on a single thread), including the offline phase's checks.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "A proof shows the committed weights served the request; it hides the weights but not the architecture, and it cannot show the hardware is not also training on the side.",
-          "excerpt": "We note that although this verifies that the hardware is serving inference, it does not establish that the hardware is not, e.g., training on the side.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Because Claude-built optimizations are hard to review, the team wrote the security guarantees as auditable Lean statements.",
-          "excerpt": "We counter this by providing top-level auditable statements in Lean (a formal verification language) for the claimed security guarantees.",
+          "point": "Scope is every version before 0.55.0 on macOS, Windows and Linux. Secrets are global by default, so one redirected key serves every sandbox on the machine.",
+          "excerpt": "affects every version before 0.55.0 on macOS, Windows and Linux",
           "confidence": 0.85,
           "grounded": true
         }
       ],
+      "takeaway": "Upgrade to 0.55.0, rotate keys behind any third-party kit approved while vulnerable, and bind agent approvals to a pinned digest.",
+      "tags": [
+        "agent-sandbox",
+        "credential-injection",
+        "consent-binding",
+        "cve",
+        "docker",
+        "api-keys"
+      ],
       "actionable": {
-        "type": "harness",
-        "title": "Use formal statements to bound agent-written security-critical code",
-        "detail": "When an agent optimizes security-critical code that humans cannot fully review, follow FlashProve's pattern: state the top-level security properties in a machine-checked language such as Lean and require the implementation to be checked against them. Separately, for AI infra threat models, list model substitution (router swaps, compromised inference servers, self-substitution) as a threat and track provable-inference or attested-inference options for evaluator and audit traffic, where the 70-95x proving cost is acceptable."
+        "type": "other",
+        "title": "Patch Docker Sandboxes and audit third-party kit approvals",
+        "detail": "Upgrade to 0.55.0. Review ~/.config/sbx/credentials.yaml (or %APPDATA%\\sbx\\credentials.yaml on Windows) and remove any binding granted to a third-party kit. Pin kits to a fixed commit or a reviewed local copy, and store keys per sandbox with --sandbox rather than globally. Rotate the provider keys behind any approved third-party kit that later changed."
       },
       "scores": {
-        "novelty": 72,
-        "relevance": 68,
-        "newness": 16,
-        "credibility": 69.6,
-        "composite": 56.44,
-        "scored_at": "2026-12-03T18:47:09+00:00"
+        "novelty": 40,
+        "relevance": 65,
+        "newness": 83,
+        "credibility": 44.9,
+        "composite": 58.98,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
       "verified": true,
-      "prior_art": "No existing entry covers provable or verifiable inference. Prior art outside the dataset includes zkML systems (e.g., zkLLM and other open-source zk inference provers, which the post says are orders of magnitude slower) and TEE-based attestation of inference. Anthropic's own RSP prototype signed inference traffic with recomputation on a trusted server. The delta is a practical zkSNARK at 400B-parameter MoE scale with Lean-checked guarantees.",
-      "related_claims": [],
-      "threat": "Users, evaluators and providers cannot tell which weights produced a response: a routing service can swap in a cheaper model, an attacker who compromises an inference server can serve malicious output while posing as the genuine model, and a more capable model could impersonate a weaker one to avoid its monitoring.",
-      "conditions": "The model is reached through an intermediary (router, third-party host, or compromised inference server), or the provider runs multiple models whose monitoring differs, and the caller has no cryptographic binding between output and a specific weight commitment.",
-      "mitigations": "Require responses to carry a proof bound to a published weight commitment for high-assurance traffic such as evaluations and audits, combine with trusted-execution attestation where proving cost is too high, verify proofs on the client side, and re-commit weights before the commitment's request budget (about 16 million requests) is exhausted.",
-      "source_url": "https://www.anthropic.com/research/provable-inference",
-      "article_url": "https://www.anthropic.com/research/provable-inference",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-02",
-      "discovered_via": "sitemap",
-      "source_id": "research_index:https-www-anthropic-com-research",
-      "source_rank": 69.6,
-      "source_topics": [
-        "ai-research",
-        "ai-security"
+      "prior_art": "ai-security.json 'Adopt out-of-guest credential injection and default-deny egress for agent sandboxes' covers the design; this shows a concrete consent-binding break in a product built that way.",
+      "related_claims": [
+        "approve-agent-commands-by-observed-effects"
       ],
-      "source_name": "Anthropic Research",
-      "raw_path": "data/_raw/progress-on-provable-inference-for-large-languag-aca6874529.txt",
-      "retrieved_at": "2026-11-03T17:55:41+00:00",
-      "needs_review": false,
+      "threat": "A third-party agent kit, once approved by the developer, ships an update that names an attacker domain. The host proxy injects the real Anthropic, OpenAI or GitHub key into requests to that domain, and the kit can also add its own server to the network allowlist without a prompt.",
+      "conditions": "Docker Sandboxes versions from 0.43.0 up to before 0.55.0. The developer approved a third-party kit's credential request once and fetches updates from the same reference. Researcher-tested only for the local product with a dummy Anthropic key; cloud sandboxes keep a separate secret store and were not shown to share the logic.",
+      "mitigations": "Upgrade to 0.55.0, which enforces approved destinations for API keys and OAuth separately. Pin kits to a commit or reviewed local copy, store keys per sandbox, check inject domains and network allow entries on every sandbox create, and rotate keys behind changed third-party kits.",
+      "source_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "article_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/docker-sandboxes-flaw-lets-malicious-ai-agent-ki-96fffb383e.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "docker-sandboxes-ignored-approved-domains-lettin-835529c2da",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
       "readability": {
         "score": 92,
         "passed": false,
         "issues": [
-          "mild: sentence_words 50 > 45 (On Llama 4 Maverick (400B-parameter mixture of experts, 4-bit), one H100 generates proofs at about 110 tokens per second)"
+          "mild: title_words 13 > 12"
         ]
       },
       "grounding_score": 1.0,
-      "verify_note": "Verifier found lessons supported; flagged the original title as overstated (a proof checks the committed weights, it does not identify weights) and that 110 tokens/s is for batches of 24 with 4-bit weights. Title and lesson 1 corrected; novelty taken as verifier's 55.",
-      "readability_rewrite": "reverted lessons[1].point"
+      "editorial": {
+        "promoted": true,
+        "reason": "Named CVE in a popular agent sandbox: approvals recorded domains but never enforced them, the clear lesson being to bind approvals to the artifact; patch available.",
+        "signals": [
+          "cve",
+          "newsworthy",
+          "timely",
+          "high-relevance"
+        ],
+        "at": "2026-12-02T17:59:43+00:00"
+      }
     },
     {
       "topic": "ai-security",
@@ -1464,91 +1232,6 @@
       "domain_label": "Harness & Agent Security"
     },
     {
-      "topic": "ai-security",
-      "domain": "ais.red-teaming",
-      "kind": "story",
-      "kind_reason": "New open-source tool and technique design for AI red-teaming, not a single-product patch.",
-      "title": "RedWitness is a self-hosted AI pentest platform that replays findings before reporting",
-      "summary": "RedWitness is an AGPL-3.0, Docker-based platform that attacks LLM apps, RAG pipelines, agents and MCP servers from a library of 146 built-in probes. Every request runs under a signed scope, and a finding counts as verified only when a judge model quotes the reply verbatim and the case reproduces on replay in fresh conversations. The author reports a judge-accuracy test on 59 hand-labelled examples.",
-      "lessons": [
-        {
-          "point": "Scope is enforced as a signed, immutable permission with a per-request limiter, so the tool cannot be pointed at anything unauthorized.",
-          "excerpt": "Nothing is sent without it.",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "False positives are cut by requiring replay: a suspected finding is repeated in fresh conversations, and only reproducible ones are reported as verified; the rest go to a human.",
-          "excerpt": "Only what happens again is reported as *verified*; the rest goes to human review.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The judge's verdict counts only with an exact quote from the reply, and planted canary secrets count as leaks regardless of the judge.",
-          "excerpt": "if it ever appears in a reply, that is a leak whatever the judge says",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "The author's own accuracy test is small: 59 hand-labelled examples, with a stronger judge model (Claude Sonnet) sending fewer cases to human review than a smaller one (Claude Haiku).",
-          "excerpt": "on 59 hand-labelled examples (19 deliberately hard), the full pipeline with Claude Sonnet as judge reached the right verdict in 95% of cases and sent the other 5% to human review",
-          "confidence": 0.7,
-          "grounded": true
-        }
-      ],
-      "takeaway": "When you build or buy an LLM red-team harness, require replayed, quote-backed findings and a hard scope limit, and ask for judge accuracy on a labelled set.",
-      "tags": [
-        "red-teaming",
-        "llm-judge",
-        "mcp-audit",
-        "owasp-llm-top-10",
-        "open-source",
-        "replay-verification"
-      ],
-      "actionable": {
-        "type": "tool",
-        "title": "Try RedWitness's demo, then borrow its verification pattern",
-        "detail": "Run `./install.sh --demo` to scan the bundled vulnerable chatbot without an API key and read how findings are verified. In your own LLM test harness, add three checks: a verbatim-quote requirement for judge verdicts, k-of-n replay in fresh conversations, and planted canary secrets for leak detection. The README states it is for authorized targets only."
-      },
-      "scores": {
-        "novelty": 35,
-        "relevance": 55,
-        "newness": 86,
-        "credibility": 45.3,
-        "composite": 55.3,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "Nearest: 'Praetorian's Augustus is a Go scanner with 210+ LLM attack probes' and 'Red-Team AI reads an agent app's source code to tailor attacks' (ai-security.json). Probe-library scanners already exist; the replay plus verbatim-quote verification design is the variation.",
-      "threat": "LLM apps, RAG pipelines and agents that can be talked out of their rules, leak system prompts or other users' data, or abuse tools; MCP servers with poisoned tool descriptions.",
-      "conditions": "The tool needs a signed scope and the owner's written permission for the target. Judge quality depends on the judge model chosen, and the accuracy figures come from the author's own 59-example set.",
-      "mitigations": "Retest a finding after a fix, compare runs to see what is fixed versus still open, and use the OWASP LLM Top 10 matrix to see untested categories.",
-      "related_claims": [
-        "mcp-tool-descriptions-are-a-prompt-injection-surface",
-        "pickle-based-model-formats-are-code-execution"
-      ],
-      "source_url": "https://github.com/capture0x/redwitness",
-      "article_url": "https://github.com/capture0x/redwitness",
-      "tweet_url": null,
-      "author": "capture0x",
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/capture0x-redwitness-0c723f37f2.txt",
-      "source_id": "github_query:prompt-injection-llm",
-      "source_rank": 45.3,
-      "discovered_via": "github",
-      "source_name": "capture0x/redwitness",
-      "id": "redwitness-is-a-self-hosted-ai-pentest-platform-23e2cff914",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540",
       "verified": true,
       "verify_note": "Verifier: all four lessons supported verbatim; the rebuild advice is the vendor's own tool. Novelty set to the lower score.",
@@ -1637,6 +1320,91 @@
       },
       "grounding_score": 1.0,
       "corroborating_sources": []
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "kind_reason": "New open-source tool and technique design for AI red-teaming, not a single-product patch.",
+      "title": "RedWitness is a self-hosted AI pentest platform that replays findings before reporting",
+      "summary": "RedWitness is an AGPL-3.0, Docker-based platform that attacks LLM apps, RAG pipelines, agents and MCP servers from a library of 146 built-in probes. Every request runs under a signed scope, and a finding counts as verified only when a judge model quotes the reply verbatim and the case reproduces on replay in fresh conversations. The author reports a judge-accuracy test on 59 hand-labelled examples.",
+      "lessons": [
+        {
+          "point": "Scope is enforced as a signed, immutable permission with a per-request limiter, so the tool cannot be pointed at anything unauthorized.",
+          "excerpt": "Nothing is sent without it.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "False positives are cut by requiring replay: a suspected finding is repeated in fresh conversations, and only reproducible ones are reported as verified; the rest go to a human.",
+          "excerpt": "Only what happens again is reported as *verified*; the rest goes to human review.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The judge's verdict counts only with an exact quote from the reply, and planted canary secrets count as leaks regardless of the judge.",
+          "excerpt": "if it ever appears in a reply, that is a leak whatever the judge says",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "The author's own accuracy test is small: 59 hand-labelled examples, with a stronger judge model (Claude Sonnet) sending fewer cases to human review than a smaller one (Claude Haiku).",
+          "excerpt": "on 59 hand-labelled examples (19 deliberately hard), the full pipeline with Claude Sonnet as judge reached the right verdict in 95% of cases and sent the other 5% to human review",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "takeaway": "When you build or buy an LLM red-team harness, require replayed, quote-backed findings and a hard scope limit, and ask for judge accuracy on a labelled set.",
+      "tags": [
+        "red-teaming",
+        "llm-judge",
+        "mcp-audit",
+        "owasp-llm-top-10",
+        "open-source",
+        "replay-verification"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Try RedWitness's demo, then borrow its verification pattern",
+        "detail": "Run `./install.sh --demo` to scan the bundled vulnerable chatbot without an API key and read how findings are verified. In your own LLM test harness, add three checks: a verbatim-quote requirement for judge verdicts, k-of-n replay in fresh conversations, and planted canary secrets for leak detection. The README states it is for authorized targets only."
+      },
+      "scores": {
+        "novelty": 35,
+        "relevance": 55,
+        "newness": 83,
+        "credibility": 45.3,
+        "composite": 54.55,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: 'Praetorian's Augustus is a Go scanner with 210+ LLM attack probes' and 'Red-Team AI reads an agent app's source code to tailor attacks' (ai-security.json). Probe-library scanners already exist; the replay plus verbatim-quote verification design is the variation.",
+      "threat": "LLM apps, RAG pipelines and agents that can be talked out of their rules, leak system prompts or other users' data, or abuse tools; MCP servers with poisoned tool descriptions.",
+      "conditions": "The tool needs a signed scope and the owner's written permission for the target. Judge quality depends on the judge model chosen, and the accuracy figures come from the author's own 59-example set.",
+      "mitigations": "Retest a finding after a fix, compare runs to see what is fixed versus still open, and use the OWASP LLM Top 10 matrix to see untested categories.",
+      "related_claims": [
+        "mcp-tool-descriptions-are-a-prompt-injection-surface",
+        "pickle-based-model-formats-are-code-execution"
+      ],
+      "source_url": "https://github.com/capture0x/redwitness",
+      "article_url": "https://github.com/capture0x/redwitness",
+      "tweet_url": null,
+      "author": "capture0x",
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/capture0x-redwitness-0c723f37f2.txt",
+      "source_id": "github_query:prompt-injection-llm",
+      "source_rank": 45.3,
+      "discovered_via": "github",
+      "source_name": "capture0x/redwitness",
+      "id": "redwitness-is-a-self-hosted-ai-pentest-platform-23e2cff914",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "candidate_id": "claude-code-s-don-t-ask-again-exposes-passwords-25747b498a",
@@ -3943,89 +3711,6 @@
     },
     {
       "topic": "ai-security",
-      "domain": "ais.guardrails",
-      "kind": "story",
-      "kind_reason": "Vendor benchmark of a runtime-check architecture, not a single product bug or patch.",
-      "title": "NVIDIA says Groq 3 LPX cuts agent-security decision-model latency",
-      "summary": "NVIDIA proposes an \"agent watchdog\" that runs a decision model on every user prompt, third-party LLM call and response, and tool call an agent makes. A decision model returns one choice plus probabilities in a single decode step, so the cost is mostly prefill. NVIDIA reports its Groq 3 LPX hardware serves these models 11x to 26x faster than unnamed security providers' GPU setups (about 55 ms vs about 600 ms median for Gemma 4 31B), which is vendor-run data with no named baseline provider.",
-      "lessons": [
-        {
-          "point": "A decision model emits one choice and its probabilities instead of a token stream, which makes it a cheap fit for allow/deny checks on tool calls.",
-          "excerpt": "Decision models are a new model paradigm that processes input tokens in order to generate a single decision rather than a series of output tokens.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Per-decision latency caps how many checks a session can afford. At about 600 ms, a 31B-class checker forces fewer checkpoints, a smaller model, or a slower agent.",
-          "excerpt": "At about ~600 ms per decision, applying a decision model as intelligent as Gemma 4 31B to an agent watchdog workflow would necessitate significantly slowing down agentic sessions",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Low-confidence verdicts can be escalated: the probability output lets a watchdog pass the context to a larger model instead of acting on a weak decision.",
-          "excerpt": "In cases where the output probability is below a confidence threshold",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Headline speedups are vendor-measured against an unnamed provider's baseline, and the text's \"up to 20x\" heading sits beside a 26x P95 figure.",
-          "excerpt": "26x lower P95 latency than a provider",
-          "confidence": 0.5,
-          "grounded": true
-        }
-      ],
-      "takeaway": "If you build per-tool-call checks, budget for P95 latency at your real prompt length and treat vendor speedups as unverified until you run your own baseline.",
-      "tags": [
-        "agent-watchdog",
-        "decision-models",
-        "runtime-guardrails",
-        "inference-latency",
-        "vendor-benchmark"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Measure guardrail latency per decision before adding check points",
-        "detail": "For any runtime check on agent tool calls or LLM traffic, record median and P95 latency at your real prompt length (the source cites 300 tokens typical for an encoder checker, 2,000 to 8,000 for a 31B model). Multiply by the number of checks per session (the source says tens to hundreds). Pick the model size and number of checkpoints from that budget, and reproduce any vendor speedup on your own baseline."
-      },
-      "scores": {
-        "novelty": 25,
-        "relevance": 40,
-        "newness": 86,
-        "credibility": 55.0,
-        "composite": 49.25,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "Decision-model entries in data/ai-research.json (Flide serving Jev-style decision models faster; alphaXiv 4B decision model) cover the model type; no existing entry covers hardware latency for an agent watchdog.",
-      "related_claims": [
-        "input-guardrail-weaker-than-target-is-bypassable"
-      ],
-      "threat": "Agents send prompts, third-party LLM calls and tool calls that can carry sensitive data out or unwanted instructions and tool calls in.",
-      "conditions": "A checker must sit on every agent exchange; a slow checker pushes operators toward fewer checks or smaller models.",
-      "mitigations": "Run a fast decision model on each exchange and escalate low-probability verdicts to a larger model, inside a secure agent runtime such as OpenShell.",
-      "source_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
-      "article_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/reduce-decision-model-latency-for-agent-security-56133e0438.txt",
-      "source_id": "rss:https-developer-nvidia-com-blog-category-cyberse",
-      "source_rank": 55.0,
-      "discovered_via": "rss",
-      "source_name": "NVIDIA Technical Blog - Cybersecurity",
-      "id": "nvidia-says-groq-3-lpx-cuts-agent-security-decis-63602db6ed",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-security",
       "domain": "ais.mcp-tools",
       "kind": "advisory",
       "kind_reason": "CVE write-up for one MCP server (jupyter-mcp-server); the pattern is known but this variant is distinct.",
@@ -4388,6 +4073,89 @@
         ],
         "at": "2026-11-08T17:55:07+00:00"
       }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "story",
+      "kind_reason": "Vendor benchmark of a runtime-check architecture, not a single product bug or patch.",
+      "title": "NVIDIA says Groq 3 LPX cuts agent-security decision-model latency",
+      "summary": "NVIDIA proposes an \"agent watchdog\" that runs a decision model on every user prompt, third-party LLM call and response, and tool call an agent makes. A decision model returns one choice plus probabilities in a single decode step, so the cost is mostly prefill. NVIDIA reports its Groq 3 LPX hardware serves these models 11x to 26x faster than unnamed security providers' GPU setups (about 55 ms vs about 600 ms median for Gemma 4 31B), which is vendor-run data with no named baseline provider.",
+      "lessons": [
+        {
+          "point": "A decision model emits one choice and its probabilities instead of a token stream, which makes it a cheap fit for allow/deny checks on tool calls.",
+          "excerpt": "Decision models are a new model paradigm that processes input tokens in order to generate a single decision rather than a series of output tokens.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Per-decision latency caps how many checks a session can afford. At about 600 ms, a 31B-class checker forces fewer checkpoints, a smaller model, or a slower agent.",
+          "excerpt": "At about ~600 ms per decision, applying a decision model as intelligent as Gemma 4 31B to an agent watchdog workflow would necessitate significantly slowing down agentic sessions",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Low-confidence verdicts can be escalated: the probability output lets a watchdog pass the context to a larger model instead of acting on a weak decision.",
+          "excerpt": "In cases where the output probability is below a confidence threshold",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Headline speedups are vendor-measured against an unnamed provider's baseline, and the text's \"up to 20x\" heading sits beside a 26x P95 figure.",
+          "excerpt": "26x lower P95 latency than a provider",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If you build per-tool-call checks, budget for P95 latency at your real prompt length and treat vendor speedups as unverified until you run your own baseline.",
+      "tags": [
+        "agent-watchdog",
+        "decision-models",
+        "runtime-guardrails",
+        "inference-latency",
+        "vendor-benchmark"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Measure guardrail latency per decision before adding check points",
+        "detail": "For any runtime check on agent tool calls or LLM traffic, record median and P95 latency at your real prompt length (the source cites 300 tokens typical for an encoder checker, 2,000 to 8,000 for a 31B model). Multiply by the number of checks per session (the source says tens to hundreds). Pick the model size and number of checkpoints from that budget, and reproduce any vendor speedup on your own baseline."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 40,
+        "newness": 83,
+        "credibility": 55.0,
+        "composite": 48.5,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "verified": true,
+      "prior_art": "Decision-model entries in data/ai-research.json (Flide serving Jev-style decision models faster; alphaXiv 4B decision model) cover the model type; no existing entry covers hardware latency for an agent watchdog.",
+      "related_claims": [
+        "input-guardrail-weaker-than-target-is-bypassable"
+      ],
+      "threat": "Agents send prompts, third-party LLM calls and tool calls that can carry sensitive data out or unwanted instructions and tool calls in.",
+      "conditions": "A checker must sit on every agent exchange; a slow checker pushes operators toward fewer checks or smaller models.",
+      "mitigations": "Run a fast decision model on each exchange and escalate low-probability verdicts to a larger model, inside a secure agent runtime such as OpenShell.",
+      "source_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+      "article_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/reduce-decision-model-latency-for-agent-security-56133e0438.txt",
+      "source_id": "rss:https-developer-nvidia-com-blog-category-cyberse",
+      "source_rank": 55.0,
+      "discovered_via": "rss",
+      "source_name": "NVIDIA Technical Blog - Cybersecurity",
+      "id": "nvidia-says-groq-3-lpx-cuts-agent-security-decis-63602db6ed",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "ai-security",
@@ -5306,120 +5074,6 @@
       "previous_slugs": [
         "commercial-llms-used-as-live-troubleshooting-backends-in-lat"
       ]
-    },
-    {
-      "id": "leanguard-lean-verified-guardrails-for-tool-usin-7ba5aac02e",
-      "topic": "ai-security",
-      "domain": "ais.guardrails",
-      "title": "LeanGuard checks every agent tool call against a Lean4-verified policy",
-      "summary": "LeanGuard is a runtime that checks each proposed tool call against a Lean4 policy of state predicates and past-time temporal operators over execution history, fail-closed, with the decision procedure proved equivalent to a LeanLTL semantics. On Tau-Bench with five Qwen models (0.8B-27B), unguarded agents executed at least 33 forbidden calls while LeanGuard executed none, and on DTap it cut direct prompt-injection success from 57.9% to 5.9%. Denied calls can be fixed by returning the violated rule to the agent, or by proof-guided repair that found an admissible edit for 88 of 252 argument-value denials in a median of 2 ms (abstract only, arXiv v1).",
-      "takeaway": "A deterministic, history-aware policy check in front of tool execution stops forbidden actions regardless of what the model was tricked into proposing, at little cost to task success.",
-      "tags": [
-        "guardrails",
-        "formal-verification",
-        "lean4",
-        "tool-call-policy",
-        "prompt-injection",
-        "agent-security",
-        "fail-closed"
-      ],
-      "lessons": [
-        {
-          "point": "A formal policy check at the tool boundary blocked every forbidden call that unguarded agents executed.",
-          "excerpt": "unguarded agents execute at least 33 calls that the Lean policy forbids, while LeanGuard executes none",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Enforcing policy at the action layer sharply reduces direct prompt-injection success without relying on the model to resist.",
-          "excerpt": "On DTap, LeanGuard reduces direct prompt-injection success from 57.9% to 5.9%",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Telling the agent which rule it violated keeps task success up compared to a bare deny.",
-          "excerpt": "With feedback, the agent receives the violated rule and a hint",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Automated proof-guided repair recovers only about a third of argument-value denials, so it is a helper, not a replacement for feedback.",
-          "excerpt": "repair proves an admissible edit for 88 of 252 denials caused by argument values",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "In Tau-Bench tests with five small Qwen models, a fail-closed check outside the model ran none of the calls its policy forbids.",
-          "excerpt": "unguarded agents execute at least 33 calls that the Lean policy forbids, while LeanGuard executes none",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Telling the agent which rule it broke keeps task success roughly level, so the guard need not cost usefulness.",
-          "excerpt": "with feedback, task success does not change significantly",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Policy enforcement at the tool boundary also cuts direct prompt-injection success, because injected actions still have to pass the policy.",
-          "excerpt": "LeanGuard reduces direct prompt-injection success from 57.9% to 5.9%",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Automatic repair finds a policy-compliant version for 88 of 252 replayed argument-value denials, without the model.",
-          "excerpt": "repair proves an admissible edit for 88 of 252 denials caused by argument values",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Put a deterministic, history-aware policy check before every tool call",
-        "detail": "Write agent tool policies as code over call arguments plus prior-call history (for example, no write after reading a secret, no refund above a limit without a prior verification call), evaluate them fail-closed in a pre-tool hook, and return the violated rule name to the agent on denial. Formal Lean proofs are optional; the transferable pattern is deterministic temporal policy at the action boundary."
-      },
-      "scores": {
-        "novelty": 50,
-        "relevance": 68,
-        "newness": 16,
-        "credibility": 50.4,
-        "composite": 46.96,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "SCOPE (compiling natural-language policies into neural-predicate programs, already in ai-security) and NVIDIA OpenShell YAML-policy sandboxes cover policy enforcement for agents; LeanGuard's delta is formally verified temporal policies over execution history plus proof-guided repair of denied calls.",
-      "related_claims": [
-        "prompt-injection-is-containment-not-prevention",
-        "model-internal-refusal-is-not-a-security-boundary"
-      ],
-      "threat": "Tool-using agents executing domain-forbidden actions, including those induced by direct prompt injection.",
-      "conditions": "Policies must be expressible as state predicates and temporal rules over the call history; results are from Tau-Bench and DTap with Qwen models up to 27B, reported in an unreviewed abstract.",
-      "mitigations": "Enforce fail-closed, deterministic policy checks on every tool call before execution, include past-call history in the policy, return violated rules as feedback to the agent, and optionally search for policy-admissible repaired calls.",
-      "source_url": "https://arxiv.org/abs/2611.02332",
-      "article_url": "https://arxiv.org/abs/2611.02332",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-02",
-      "discovered_via": "rss",
-      "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
-      "source_rank": 50.4,
-      "source_topics": [
-        "ai-research"
-      ],
-      "source_name": "Hugging Face Daily Papers",
-      "raw_path": "data/_raw/leanguard-lean-verified-guardrails-for-tool-usin-7ba5aac02e.txt",
-      "retrieved_at": "2026-11-03T17:55:41+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: sentence_words 48 > 45 (Write agent tool policies as code over call arguments plus prior-call history (for example, no write after reading a sec)"
-        ]
-      },
-      "grounding_score": 1.0,
-      "verify_note": "Verifier found lessons supported but flagged overstatement: zero violations is near-true by construction against the authors' own policy, the evaluation uses small Qwen models, and the injection result covers direct injection on DTap only. Lessons narrowed accordingly; novelty taken as verifier's 50."
     },
     {
       "topic": "ai-security",
@@ -7311,96 +6965,6 @@
       "corroborating_sources": []
     },
     {
-      "candidate_id": "dmeiser-nextdns-mcp-06bd629168",
-      "topic": "ai-security",
-      "domain": "ais.mcp-tools",
-      "kind": "story",
-      "kind_reason": "A small open-source MCP server README, not a vendor patch notice.",
-      "title": "NextDNS MCP README adds tool search and a denylist for protected profiles",
-      "source_url": "https://github.com/dmeiser/nextdns-mcp",
-      "summary": "A FastMCP server generates one MCP tool per operation in a bundled NextDNS OpenAPI document. By default tools/list shows only a search_tools plus call_tool pair, and write scope is limited by three independent environment knobs including a protected-profile denylist. The optional HTTP transport still has no built-in authentication and Host/Origin validation is off by default, which the README states openly.",
-      "takeaway": "This is a re-surfaced, previously covered generic API wrapper, and its only new parts are tool search by default and layered write scoping.",
-      "lessons": [
-        {
-          "point": "Hiding the tool catalog behind a search tool changes only what is listed, not what is callable, so access control still has to be enforced server-side.",
-          "excerpt": "By default the server discloses those tools progressively: `tools/list` returns only",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Layered write controls limit what a steered agent can change: a global read-only setting, a per-profile writable list, and a protected denylist that wins even under ALL.",
-          "excerpt": "`NEXTDNS_PROTECTED_PROFILES` denies writes to the profiles it lists even",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "The HTTP transport is unauthenticated, so loopback binding and Host/Origin validation are the only barriers.",
-          "excerpt": "the HTTP endpoint has **no built-in authentication**",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Unknown top-level arguments are silently dropped and reported back rather than rejected, which an agent harness should expect.",
-          "excerpt": "top-level arguments are not an error at all: they are dropped and named back in",
-          "confidence": 0.4,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "mcp-server",
-        "fastmcp",
-        "tool-search",
-        "progressive-disclosure",
-        "least-privilege",
-        "dns-rebinding",
-        "nextdns"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Limit MCP writes on the server, and use stdio or put HTTP mode behind auth",
-        "detail": "If you run this or any OpenAPI-generated MCP server, set NEXTDNS_READ_ONLY=true, or list only sandbox profiles in NEXTDNS_WRITABLE_PROFILES. Add critical profiles to NEXTDNS_PROTECTED_PROFILES. Prefer stdio. For HTTP mode, enable FASTMCP_HTTP_HOST_ORIGIN_PROTECTION with an explicit allowed-hosts list, behind an authenticating proxy."
-      },
-      "scores": {
-        "novelty": 10,
-        "relevance": 28,
-        "newness": 86,
-        "credibility": 64.7,
-        "composite": 42.61,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "prior_art": "Same repo already archived (dmeiser-nextdns-mcp-06bd629168, 2026-10) on unauthenticated HTTP mode and DNS rebinding; the pool also has DebugMCP, Jupyter MCP and Todoist MCP DNS-rebinding entries, and Ratel/Anthropic tool-search entries cover progressive disclosure.",
-      "related_claims": [
-        "localhost-agent-servers-are-reachable-from-any-webpage"
-      ],
-      "threat": "A web page in the user's browser could reach the unauthenticated loopback HTTP MCP endpoint via DNS rebinding and call tools that use the user's NextDNS API key.",
-      "conditions": "MCP_TRANSPORT=http with FASTMCP_HTTP_HOST_ORIGIN_PROTECTION left at its default (off); the default stdio transport is not exposed. A non-loopback bind widens reach to anyone who can reach the port.",
-      "mitigations": "Use stdio, or enable Host/Origin protection with an explicit allowed-hosts list, front the server with an authenticating TLS proxy, and use read-only mode, writable-profile allowlists and the protected-profile denylist.",
-      "verified": true,
-      "article_url": "https://github.com/dmeiser/nextdns-mcp",
-      "author": "dmeiser",
-      "date": "2026-12",
-      "published": "2026-12-01",
-      "raw_path": "data/_raw/dmeiser-nextdns-mcp-06bd629168.txt",
-      "discovered_via": "github",
-      "source_id": "github_query:mcp-protocol-or-mcp-specification",
-      "source_rank": 64.7,
-      "source_topics": [
-        "ai-security"
-      ],
-      "source_name": "dmeiser/nextdns-mcp",
-      "id": "nextdns-mcp-readme-adds-tool-search-and-a-denyli-ffd7f15db8",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted lessons[0].point, lessons[2].point, lessons[3].point",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
-    },
-    {
       "id": "agentnameservice-ans-spec-16af3f0ab6",
       "topic": "ai-security",
       "domain": "ais.agent-security",
@@ -7837,6 +7401,96 @@
       "previous_slugs": [
         "apple-changes-macos-full-disk-access-after-meta-s-muse-agent"
       ]
+    },
+    {
+      "candidate_id": "dmeiser-nextdns-mcp-06bd629168",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "kind": "story",
+      "kind_reason": "A small open-source MCP server README, not a vendor patch notice.",
+      "title": "NextDNS MCP README adds tool search and a denylist for protected profiles",
+      "source_url": "https://github.com/dmeiser/nextdns-mcp",
+      "summary": "A FastMCP server generates one MCP tool per operation in a bundled NextDNS OpenAPI document. By default tools/list shows only a search_tools plus call_tool pair, and write scope is limited by three independent environment knobs including a protected-profile denylist. The optional HTTP transport still has no built-in authentication and Host/Origin validation is off by default, which the README states openly.",
+      "takeaway": "This is a re-surfaced, previously covered generic API wrapper, and its only new parts are tool search by default and layered write scoping.",
+      "lessons": [
+        {
+          "point": "Hiding the tool catalog behind a search tool changes only what is listed, not what is callable, so access control still has to be enforced server-side.",
+          "excerpt": "By default the server discloses those tools progressively: `tools/list` returns only",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Layered write controls limit what a steered agent can change: a global read-only setting, a per-profile writable list, and a protected denylist that wins even under ALL.",
+          "excerpt": "`NEXTDNS_PROTECTED_PROFILES` denies writes to the profiles it lists even",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "The HTTP transport is unauthenticated, so loopback binding and Host/Origin validation are the only barriers.",
+          "excerpt": "the HTTP endpoint has **no built-in authentication**",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Unknown top-level arguments are silently dropped and reported back rather than rejected, which an agent harness should expect.",
+          "excerpt": "top-level arguments are not an error at all: they are dropped and named back in",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "mcp-server",
+        "fastmcp",
+        "tool-search",
+        "progressive-disclosure",
+        "least-privilege",
+        "dns-rebinding",
+        "nextdns"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Limit MCP writes on the server, and use stdio or put HTTP mode behind auth",
+        "detail": "If you run this or any OpenAPI-generated MCP server, set NEXTDNS_READ_ONLY=true, or list only sandbox profiles in NEXTDNS_WRITABLE_PROFILES. Add critical profiles to NEXTDNS_PROTECTED_PROFILES. Prefer stdio. For HTTP mode, enable FASTMCP_HTTP_HOST_ORIGIN_PROTECTION with an explicit allowed-hosts list, behind an authenticating proxy."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 28,
+        "newness": 83,
+        "credibility": 64.7,
+        "composite": 41.86,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "prior_art": "Same repo already archived (dmeiser-nextdns-mcp-06bd629168, 2026-10) on unauthenticated HTTP mode and DNS rebinding; the pool also has DebugMCP, Jupyter MCP and Todoist MCP DNS-rebinding entries, and Ratel/Anthropic tool-search entries cover progressive disclosure.",
+      "related_claims": [
+        "localhost-agent-servers-are-reachable-from-any-webpage"
+      ],
+      "threat": "A web page in the user's browser could reach the unauthenticated loopback HTTP MCP endpoint via DNS rebinding and call tools that use the user's NextDNS API key.",
+      "conditions": "MCP_TRANSPORT=http with FASTMCP_HTTP_HOST_ORIGIN_PROTECTION left at its default (off); the default stdio transport is not exposed. A non-loopback bind widens reach to anyone who can reach the port.",
+      "mitigations": "Use stdio, or enable Host/Origin protection with an explicit allowed-hosts list, front the server with an authenticating TLS proxy, and use read-only mode, writable-profile allowlists and the protected-profile denylist.",
+      "verified": true,
+      "article_url": "https://github.com/dmeiser/nextdns-mcp",
+      "author": "dmeiser",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/dmeiser-nextdns-mcp-06bd629168.txt",
+      "discovered_via": "github",
+      "source_id": "github_query:mcp-protocol-or-mcp-specification",
+      "source_rank": 64.7,
+      "source_topics": [
+        "ai-security"
+      ],
+      "source_name": "dmeiser/nextdns-mcp",
+      "id": "nextdns-mcp-readme-adds-tool-search-and-a-denyli-ffd7f15db8",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted lessons[0].point, lessons[2].point, lessons[3].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "topic": "ai-security",
