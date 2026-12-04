@@ -2,7 +2,7 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_9 vetted findings · updated 2026-12-04 · ranked by composite · findings from the latest 31 days · [76 held for review](../REVIEW.md)._
+_9 vetted findings · updated 2026-12-04 · ranked by composite · findings from the latest 31 days · [74 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -199,7 +199,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## AI Infrastructure & Incident Response
 
-- **[Dragos canary prompts found three AI hosting providers breached](ai-infra/2026-11-19-dragos-canary-prompts-found-three-ai-hosting-providers-breac.md)** · composite **62.0** · Nov 19, 2026  
+- **[Dragos canary prompts found three AI hosting providers breached](ai-infra/2026-11-19-dragos-canary-prompts-found-three-ai-hosting-providers-breac.md)** · composite **61.75** · Nov 19, 2026  
   Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.  
   _[www.dragos.com](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)_
 - **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](ai-infra/undated-anthropic-s-honeytokens-could-have-stopped-about-93-of-sandb.md)** · composite **53.35** · Dec 3, 2026  
@@ -208,7 +208,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Prompt Injection & Jailbreaks
 
-- **[Probe that detects prompt injection does not predict agent execution, study finds](prompt-injection/2026-12-probe-that-detects-prompt-injection-does-not-predict-agent-e.md)** · composite **68.7** · Dec 2, 2026  
+- **[Probe that detects prompt injection does not predict agent execution, study finds](prompt-injection/2026-12-probe-that-detects-prompt-injection-does-not-predict-agent-e.md)** · composite **68.45** · Dec 2, 2026  
   Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.  
   _[NeurIPS (via arXiv)](http://arxiv.org/abs/2612.04649v1)_
 

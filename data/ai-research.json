@@ -714,10 +714,10 @@
       "scores": {
         "novelty": 22,
         "relevance": 45,
-        "newness": 84,
+        "newness": 83,
         "credibility": 65.0,
-        "composite": 50.85,
-        "scored_at": "2026-12-04T03:53:43+00:00"
+        "composite": 50.6,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
       "prior_art": "The pool already holds OpenAI's eval-versus-production gap study (eval awareness and respecting warnings) and the matching claim; this post is an overview of it.",
       "related_claims": [
@@ -737,160 +737,6 @@
       "source_rank": 65.0,
       "source_name": "OpenAI Blog",
       "id": "openai-outlines-three-ways-it-measures-model-ali-509bd44fa3",
-      "retrieved_at": "2026-12-04T03:53:42+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "candidate_id": "technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4",
-      "topic": "ai-research",
-      "domain": "air.alignment",
-      "kind": "story",
-      "kind_reason": "Policy and technical primer from a government institute, not a product notice.",
-      "title": "UK AI Security Institute primer says AI research automation could outpace oversight",
-      "source_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
-      "summary": "The UK AI Security Institute describes AI R&D automation, where AI agents write code, fix research infrastructure and run experiments, and the feedback loop it could create. It lists bottlenecks that could slow progress (hard-to-verify tasks, diminishing insights, human labour, sequential experiments, compute) and risks (less time per model generation, more AI activity to monitor, weaker monitorability). It argues that evidence sits inside companies and calls for shared reporting on capability trends, AI's research contribution, oversight and monitoring coverage.",
-      "takeaway": "As agents do more of the building, oversight must itself be reliable and meaningful, and company-reported AI-contribution figures are not comparable.",
-      "lessons": [
-        {
-          "point": "Heavy delegation to AI makes it harder to validate that a model is safe before it is used to build its successor.",
-          "excerpt": "This would make it harder to validate that a system is safe and behaves as intended before it is relied on to build its successor.",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Company-reported figures on AI's research share use differing definitions, so they show growing use, not actual contribution.",
-          "excerpt": "Companies define and report these figures in their own ways, so they demonstrate growing use, rather than how much research AI is contributing.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Human sign-off only counts as oversight if reviewers can understand and intervene.",
-          "excerpt": "Human review only helps if reviewers can genuinely understand what is happening and step in.",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "AISI reports that properties that make models monitorable are weakening with capability, which undermines AI-on-AI oversight.",
-          "excerpt": "Our recent research suggests some of the properties that make AI systems monitorable are weakening as models become more capable.",
-          "confidence": 0.55,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "ai-rd-automation",
-        "recursive-self-improvement",
-        "oversight",
-        "monitorability",
-        "ai-safety-institute",
-        "policy",
-        "transparency"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Track agent activity coverage and monitor reliability when delegating work to agents",
-        "detail": "If agents produce more code and experiments than people can review, record what share of agent activity is monitored, how reliably the monitor catches problems, and how incidents are handled. The primer's reporting questions suggest these measures. Do not count human sign-off as oversight unless reviewers can follow what the agent did."
-      },
-      "scores": {
-        "novelty": 25,
-        "relevance": 35,
-        "newness": 86,
-        "credibility": 71.9,
-        "composite": 50.28,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "prior_art": "METR AI R&D capability entry (ai-r-d-relevant-model-capabilities-are-improving) and OpenAI standards entry in ai-research.json; this is a framing primer with few new measurements.",
-      "related_claims": [
-        "monitor-agent-evals-not-just-deployment",
-        "agent-orchestrated-attacks-compress-human-attack-timelines"
-      ],
-      "verified": false,
-      "verify_note": "Verifier: one lesson states a conditional, speculative scenario as fact, and another overstates an uncited one-line aside about monitorability.",
-      "verify_reason": "factual",
-      "article_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4.txt",
-      "discovered_via": "sitemap",
-      "source_id": "research_index:https-www-aisi-gov-uk-blog",
-      "source_rank": 71.9,
-      "source_topics": [
-        "ai-security",
-        "ai-research"
-      ],
-      "source_name": "UK AI Security Institute Blog",
-      "id": "uk-ai-security-institute-primer-says-ai-research-4d77fbe745",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted takeaway, lessons[1].point, lessons[3].point",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "kind": "story",
-      "title": "Solo builder cuts 89-step AI pipeline to 15 after upgrades",
-      "source_url": "https://drawsolve.com/blog/building-with-ai",
-      "summary": "A veteran product engineer who spent five months building DrawSolve says newer models (Fable 5.2 and Carbon 4) made much of his benchmarked 89-step stateless pipeline obsolete within two weeks of launch. He rebuilt it as 15 steps with internal agentic loops, removing about 100,000 lines of code. This is a single self-reported anecdote.",
-      "lessons": [
-        {
-          "point": "After two new models shipped, a single freeform agentic step solved sections that took many hand-built pipeline steps.",
-          "excerpt": "Then Fable 5.2 and Carbon 4 dropped and were able to consistently solve multi-step sections of the pipeline with a single freeform agentic step.",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "The author rebuilt the pipeline from 89 steps to 15 using agentic loops where they beat stateless calls with deterministic checks.",
-          "excerpt": "I rebuilt the backend pipeline from 89 steps down to 15 with internal agentic loops wherever they outperformed my stateless call and deterministic check sequences.",
-          "confidence": 0.65,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Expect model releases to make hand-built scaffolding redundant; invest where model gains strengthen your product.",
-      "tags": [
-        "scaffolding",
-        "model-upgrade",
-        "harness"
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Re-test pipeline steps on each model release",
-        "detail": "Keep each hand-built step behind a measurable benchmark so that when a new model lands you can replace multi-step chains with one agentic step wherever it scores at least as well, as the author did going from 89 to 15 steps."
-      },
-      "scores": {
-        "novelty": 25,
-        "relevance": 45,
-        "newness": 84,
-        "credibility": 55.0,
-        "composite": 50.25,
-        "scored_at": "2026-12-04T03:53:43+00:00"
-      },
-      "prior_art": "Pool claim retest-harness-scaffolding-on-model-change already says to re-test scaffolding when the model changes; this is one more anecdote.",
-      "related_claims": [
-        "retest-harness-scaffolding-on-model-change"
-      ],
-      "article_url": "https://drawsolve.com/blog/building-with-ai",
-      "tweet_url": null,
-      "author": "James_Stryker_D",
-      "date": "2026-12",
-      "published": "2026-12-04",
-      "raw_path": "data/_raw/i-quit-big-tech-to-build-with-ai-e7a18cdf69.txt",
-      "discovered_via": "hackernews",
-      "source_id": null,
-      "source_rank": 55.0,
-      "source_name": "@James_Stryker_D via Hacker News",
-      "id": "solo-builder-cuts-89-step-ai-pipeline-to-15-afte-ab62fd6ce7",
       "retrieved_at": "2026-12-04T03:53:42+00:00",
       "needs_review": true,
       "readability": {
@@ -1080,6 +926,70 @@
       "grounding_score": 1.0
     },
     {
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "Solo builder cuts 89-step AI pipeline to 15 after upgrades",
+      "source_url": "https://drawsolve.com/blog/building-with-ai",
+      "summary": "A veteran product engineer who spent five months building DrawSolve says newer models (Fable 5.2 and Carbon 4) made much of his benchmarked 89-step stateless pipeline obsolete within two weeks of launch. He rebuilt it as 15 steps with internal agentic loops, removing about 100,000 lines of code. This is a single self-reported anecdote.",
+      "lessons": [
+        {
+          "point": "After two new models shipped, a single freeform agentic step solved sections that took many hand-built pipeline steps.",
+          "excerpt": "Then Fable 5.2 and Carbon 4 dropped and were able to consistently solve multi-step sections of the pipeline with a single freeform agentic step.",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "The author rebuilt the pipeline from 89 steps to 15 using agentic loops where they beat stateless calls with deterministic checks.",
+          "excerpt": "I rebuilt the backend pipeline from 89 steps down to 15 with internal agentic loops wherever they outperformed my stateless call and deterministic check sequences.",
+          "confidence": 0.65,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Expect model releases to make hand-built scaffolding redundant; invest where model gains strengthen your product.",
+      "tags": [
+        "scaffolding",
+        "model-upgrade",
+        "harness"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Re-test pipeline steps on each model release",
+        "detail": "Keep each hand-built step behind a measurable benchmark so that when a new model lands you can replace multi-step chains with one agentic step wherever it scores at least as well, as the author did going from 89 to 15 steps."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 45,
+        "newness": 83,
+        "credibility": 55.0,
+        "composite": 50.0,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "prior_art": "Pool claim retest-harness-scaffolding-on-model-change already says to re-test scaffolding when the model changes; this is one more anecdote.",
+      "related_claims": [
+        "retest-harness-scaffolding-on-model-change"
+      ],
+      "article_url": "https://drawsolve.com/blog/building-with-ai",
+      "tweet_url": null,
+      "author": "James_Stryker_D",
+      "date": "2026-12",
+      "published": "2026-12-04",
+      "raw_path": "data/_raw/i-quit-big-tech-to-build-with-ai-e7a18cdf69.txt",
+      "discovered_via": "hackernews",
+      "source_id": null,
+      "source_rank": 55.0,
+      "source_name": "@James_Stryker_D via Hacker News",
+      "id": "solo-builder-cuts-89-step-ai-pipeline-to-15-afte-ab62fd6ce7",
+      "retrieved_at": "2026-12-04T03:53:42+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "how-the-claude-code-team-thinks-about-verificati-6c752ae9b8",
       "topic": "ai-research",
       "domain": "air.work-efficiency",
@@ -1162,89 +1072,94 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4",
       "topic": "ai-research",
-      "domain": "air.tooling",
+      "domain": "air.alignment",
       "kind": "story",
-      "kind_reason": "New open-source training API and a third-party cost comparison, not a single-product bug notice.",
-      "title": "Modal releases Spindle, an open-source training API compatible with Tinker",
-      "summary": "Modal announced Spindle, an open-source training API that is compatible with Tinker and can be fully customized. In a case study of three tasks, askalphaxiv reports consistent cost wins and competitive throughput against Tinker, and quotes about 83% lower cost for some workloads. The saved text is a truncated social post, so the method behind the numbers is not visible.",
+      "kind_reason": "Policy and technical primer from a government institute, not a product notice.",
+      "title": "UK AI Security Institute primer says AI research automation could outpace oversight",
+      "source_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+      "summary": "The UK AI Security Institute describes AI R&D automation, where AI agents write code, fix research infrastructure and run experiments, and the feedback loop it could create. It lists bottlenecks that could slow progress (hard-to-verify tasks, diminishing insights, human labour, sequential experiments, compute) and risks (less time per model generation, more AI activity to monitor, weaker monitorability). It argues that evidence sits inside companies and calls for shared reporting on capability trends, AI's research contribution, oversight and monitoring coverage.",
+      "takeaway": "As agents do more of the building, oversight must itself be reliable and meaningful, and company-reported AI-contribution figures are not comparable.",
       "lessons": [
         {
-          "point": "The headline cost claim is scoped: about 83% cheaper than Tinker, and only for some workloads, not across the board.",
-          "excerpt": "~83% cheaper than Tinker for some workloads",
-          "confidence": 0.8,
+          "point": "Heavy delegation to AI makes it harder to validate that a model is safe before it is used to build its successor.",
+          "excerpt": "This would make it harder to validate that a system is safe and behaves as intended before it is relied on to build its successor.",
+          "confidence": 0.7,
           "grounded": true
         },
         {
-          "point": "The comparison covered three task types (running evals, training a decision model, a multi-run RL experiment), and the result on throughput is 'competitive', not better.",
-          "excerpt": "found consistent wins on cost and competitive throughput across running evals, training a decision model, and a multi-run RL experiment.",
+          "point": "Company-reported figures on AI's research share use differing definitions, so they show growing use, not actual contribution.",
+          "excerpt": "Companies define and report these figures in their own ways, so they demonstrate growing use, rather than how much research AI is contributing.",
           "confidence": 0.75,
           "grounded": true
         },
         {
-          "point": "Spindle is pitched as an open, configurable drop-in for Tinker's API, so switching cost may be low if compatibility holds.",
-          "excerpt": "open-source and configurable",
-          "confidence": 0.5,
+          "point": "Human sign-off only counts as oversight if reviewers can understand and intervene.",
+          "excerpt": "Human review only helps if reviewers can genuinely understand what is happening and step in.",
+          "confidence": 0.7,
           "grounded": true
         },
         {
-          "point": "The size and setup of the case study are cut off in the saved text, so the numbers cannot be checked from this source alone.",
-          "excerpt": "We did a case study between Tinker and Spindle across three tasks: benchmarking small models, training a 4B decision model, and",
-          "confidence": 0.6,
+          "point": "AISI reports that properties that make models monitorable are weakening with capability, which undermines AI-on-AI oversight.",
+          "excerpt": "Our recent research suggests some of the properties that make AI systems monitorable are weakening as models become more capable.",
+          "confidence": 0.55,
           "grounded": true
         }
       ],
-      "takeaway": "If you fine-tune or run RL on Tinker, price a Spindle run on your own workload before trusting the 83% figure.",
       "tags": [
-        "fine-tuning",
-        "training-infrastructure",
-        "open-source",
-        "cost",
-        "vendor-claim"
+        "ai-rd-automation",
+        "recursive-self-improvement",
+        "oversight",
+        "monitorability",
+        "ai-safety-institute",
+        "policy",
+        "transparency"
       ],
       "actionable": {
-        "type": "other",
-        "title": "Benchmark Spindle against your current Tinker job",
-        "detail": "Pick one real training or eval job you already run on Tinker, run it on Spindle, and compare cost per run and wall-clock throughput. Check the askalphaxiv case study for its workload sizes before comparing your result to the quoted ~83%."
+        "type": "takeaway",
+        "title": "Track agent activity coverage and monitor reliability when delegating work to agents",
+        "detail": "If agents produce more code and experiments than people can review, record what share of agent activity is monitored, how reliably the monitor catches problems, and how incidents are handled. The primer's reporting questions suggest these measures. Do not count human sign-off as oversight unless reviewers can follow what the agent did."
       },
       "scores": {
-        "novelty": 30,
-        "relevance": 30,
-        "newness": 86,
-        "credibility": 65.0,
-        "composite": 49.25,
-        "scored_at": "2026-12-03T18:47:09+00:00"
+        "novelty": 25,
+        "relevance": 35,
+        "newness": 83,
+        "credibility": 71.9,
+        "composite": 49.53,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
-      "verified": true,
-      "prior_art": "No existing entry covers a training-API release; nearest are fine-tuning recipe entries such as 'NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder' (ai-research.json), which are model-side, not infrastructure.",
-      "related_claims": [],
-      "source_url": "https://x.com/modal/status/2127822312099688800",
-      "article_url": null,
-      "tweet_url": "https://x.com/modal/status/2127822312099688800",
-      "author": "@modal",
+      "prior_art": "METR AI R&D capability entry (ai-r-d-relevant-model-capabilities-are-improving) and OpenAI standards entry in ai-research.json; this is a framing primer with few new measurements.",
+      "related_claims": [
+        "monitor-agent-evals-not-just-deployment",
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "verified": false,
+      "verify_note": "Verifier: one lesson states a conditional, speculative scenario as fact, and another overstates an uncited one-line aside about monitorability.",
+      "verify_reason": "factual",
+      "article_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
       "published": "2026-12-01",
       "date": "2026-12",
-      "raw_path": "data/_raw/modal-spindle-is-our-open-source-tinker-compatib-0ecee3f017.txt",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "discovered_via": "x-list",
-      "source_name": "X list",
-      "corroborating_sources": [
-        {
-          "name": "@AryaTschand",
-          "url": "https://x.com/AryaTschand/status/2127821319668646298",
-          "published": "2026-12-01"
-        }
+      "raw_path": "data/_raw/technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4.txt",
+      "discovered_via": "sitemap",
+      "source_id": "research_index:https-www-aisi-gov-uk-blog",
+      "source_rank": 71.9,
+      "source_topics": [
+        "ai-security",
+        "ai-research"
       ],
-      "id": "modal-releases-spindle-an-open-source-training-a-1654ed31a1",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "source_name": "UK AI Security Institute Blog",
+      "id": "uk-ai-security-institute-primer-says-ai-research-4d77fbe745",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
       "needs_review": true,
+      "readability_rewrite": "reverted takeaway, lessons[1].point, lessons[3].point",
       "readability": {
         "score": 100,
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "article_url": "https://arxiv.org/abs/2611.12122",
@@ -1398,6 +1313,91 @@
       "id": "york-university-s-flowplan-cuts-claude-code-toke-ab96ed416c",
       "retrieved_at": "2026-11-18T22:40:22+00:00",
       "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.tooling",
+      "kind": "story",
+      "kind_reason": "New open-source training API and a third-party cost comparison, not a single-product bug notice.",
+      "title": "Modal releases Spindle, an open-source training API compatible with Tinker",
+      "summary": "Modal announced Spindle, an open-source training API that is compatible with Tinker and can be fully customized. In a case study of three tasks, askalphaxiv reports consistent cost wins and competitive throughput against Tinker, and quotes about 83% lower cost for some workloads. The saved text is a truncated social post, so the method behind the numbers is not visible.",
+      "lessons": [
+        {
+          "point": "The headline cost claim is scoped: about 83% cheaper than Tinker, and only for some workloads, not across the board.",
+          "excerpt": "~83% cheaper than Tinker for some workloads",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The comparison covered three task types (running evals, training a decision model, a multi-run RL experiment), and the result on throughput is 'competitive', not better.",
+          "excerpt": "found consistent wins on cost and competitive throughput across running evals, training a decision model, and a multi-run RL experiment.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Spindle is pitched as an open, configurable drop-in for Tinker's API, so switching cost may be low if compatibility holds.",
+          "excerpt": "open-source and configurable",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "The size and setup of the case study are cut off in the saved text, so the numbers cannot be checked from this source alone.",
+          "excerpt": "We did a case study between Tinker and Spindle across three tasks: benchmarking small models, training a 4B decision model, and",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If you fine-tune or run RL on Tinker, price a Spindle run on your own workload before trusting the 83% figure.",
+      "tags": [
+        "fine-tuning",
+        "training-infrastructure",
+        "open-source",
+        "cost",
+        "vendor-claim"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Benchmark Spindle against your current Tinker job",
+        "detail": "Pick one real training or eval job you already run on Tinker, run it on Spindle, and compare cost per run and wall-clock throughput. Check the askalphaxiv case study for its workload sizes before comparing your result to the quoted ~83%."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 30,
+        "newness": 83,
+        "credibility": 65.0,
+        "composite": 48.5,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "verified": true,
+      "prior_art": "No existing entry covers a training-API release; nearest are fine-tuning recipe entries such as 'NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder' (ai-research.json), which are model-side, not infrastructure.",
+      "related_claims": [],
+      "source_url": "https://x.com/modal/status/2127822312099688800",
+      "article_url": null,
+      "tweet_url": "https://x.com/modal/status/2127822312099688800",
+      "author": "@modal",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/modal-spindle-is-our-open-source-tinker-compatib-0ecee3f017.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "corroborating_sources": [
+        {
+          "name": "@AryaTschand",
+          "url": "https://x.com/AryaTschand/status/2127821319668646298",
+          "published": "2026-12-01"
+        }
+      ],
+      "id": "modal-releases-spindle-an-open-source-training-a-1654ed31a1",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
       "readability": {
         "score": 100,
         "passed": true,
@@ -2950,93 +2950,6 @@
       "grounding_score": 1.0
     },
     {
-      "id": "building-ai-for-lawyers-jacob-lauritzen-cto-of-l-1ed6155fe8",
-      "topic": "ai-research",
-      "domain": "air.evals",
-      "title": "Legora evaluates legal agent on simulated work because it cannot read traces",
-      "summary": "Legora's CTO Jacob Lauritzen says customer documents are confidential, so the team cannot improve its legal agent by reading production traces. Instead, three engineers and three lawyers build RL environments that recreate customer work, such as a 10,000-file data room for due diligence, and plot results by practice area and task. They find that new models often improve on some legal work and regress on others. In production, Legora sorts failures into 10 to 20 known failure modes, runs cheap LLM checks behind feature flags, attaches a source citation with a highlighted bounding box to everything the agent writes, and has Tabular Review start on 10 rows so users can fix prompts before running up to a million cells.",
-      "takeaway": "When you cannot read customer traces, build simulated task worlds with domain experts and track results per task type, because a new model can regress on some tasks while improving overall.",
-      "tags": [
-        "evals",
-        "privacy-constrained-evals",
-        "rl-environments",
-        "legal-ai",
-        "citations",
-        "model-routing",
-        "failure-taxonomy"
-      ],
-      "lessons": [
-        {
-          "point": "Confidential customer data rules out the usual trace-reading improvement loop, so the team has to build eval data from scratch.",
-          "excerpt": "Most teams improve their agents by reading traces. Legora can't read any.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Mixed teams of engineers and domain experts build RL environments that recreate customer tasks, in place of real customer data.",
-          "excerpt": "Three engineers and three lawyers build RL environments to simulate the work their customers do.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Production monitoring relies on a small, fixed set of failure modes checked by cheap LLM classifiers that can be switched on and off with feature flags.",
-          "excerpt": "In production, Legora classifies failures into 10 to 20 known failure modes and runs cheap LLM-based checks behind feature flags.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "For bulk extraction, running a small sample first lets users fix prompts cheaply before scaling to the full job.",
-          "excerpt": "It supports up to a million cells, but starts with just 10 rows so you can fix your prompts before running the rest.",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Track evals per task type and pilot bulk runs on a small sample",
-        "detail": "If production traces are off-limits, have domain experts build a few realistic simulated environments, such as a seeded document room with planted issues, and score each task type separately in a per-task heat map so a model swap that regresses one area is visible. Write down a fixed list of 10 to 20 failure modes and run a cheap LLM check for each behind a feature flag. For any fan-out extraction job, run the first 10 or so items and review them before launching the rest."
-      },
-      "scores": {
-        "novelty": 22,
-        "relevance": 68,
-        "newness": 16,
-        "credibility": 69.6,
-        "composite": 41.44,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "Microsoft's synthetic, time-evolving enterprise tenants for Copilot evals (already in ai-research) cover building eval worlds without customer data. Legora adds a practitioner account: domain-expert-built RL environments, per-practice-area heat maps that show model regressions, a fixed failure taxonomy with flagged LLM checks, and a pilot-sample pattern for bulk extraction.",
-      "related_claims": [
-        "newer-model-is-always-an-upgrade",
-        "retest-harness-scaffolding-on-model-change",
-        "score-evals-on-groundedness-not-headline-f1"
-      ],
-      "source_url": "https://latent.space/p/building-ai-for-lawyers-jacob-lauritzen-cto-of-legora/",
-      "article_url": "https://latent.space/p/building-ai-for-lawyers-jacob-lauritzen-cto-of-legora/",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-02",
-      "discovered_via": "rss",
-      "source_id": "newsletter:https-www-latent-space-feed",
-      "source_rank": 69.6,
-      "source_topics": [
-        "ai-research"
-      ],
-      "source_name": "Latent Space",
-      "raw_path": "data/_raw/building-ai-for-lawyers-jacob-lauritzen-cto-of-l-1ed6155fe8.txt",
-      "retrieved_at": "2026-11-03T17:55:41+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: sentence_words 53 > 45 (In production, Legora sorts failures into 10 to 20 known failure modes, runs cheap LLM checks behind feature flags, atta)"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -3683,79 +3596,6 @@
       "grounding_score": 1.0
     },
     {
-      "candidate_id": "realwezzard-antigravity-agent-harness-agy-0845a84a8e",
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "kind": "story",
-      "kind_reason": "Terms-of-service change relayed in a short post, not a product bug notice.",
-      "title": "Antigravity terms now allow calling its agy harness from other harnesses",
-      "source_url": "https://x.com/realWeZZard/status/2127608699980239127",
-      "summary": "A short X post relays that Antigravity's updated Terms of Service now permit developers to call the AGY harness from other agent harnesses, after feedback that the earlier terms were confusing. The poster adds a joke that they had already been using agy in headless mode to score music written by another model. The post gives no technical detail on how the nesting works.",
-      "takeaway": "If you build a harness, check the vendor terms before wrapping another vendor's CLI as a sub-agent or scorer.",
-      "lessons": [
-        {
-          "point": "Antigravity's terms now explicitly allow running the agy command inside other agent harnesses.",
-          "excerpt": "现在 Antigravity 的用户协议允许大家在其他 Agent Harness 里面呼叫 agy 命令了。",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "The quoted vendor message frames the change as a clarification of acceptable use following user confusion.",
-          "excerpt": "allowing developers to call the AGY harness from other harnesses",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "antigravity",
-        "agent-harness",
-        "terms-of-service",
-        "headless-mode",
-        "interop"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Check vendor terms before nesting a CLI agent inside your harness",
-        "detail": "Before wrapping a vendor's command-line interface (CLI) agent, such as agy in headless mode, as a sub-agent or scorer inside your own harness, read the current terms of service for acceptable-use limits. Vendors have been revising their terms. The post says Antigravity's terms now allow this."
-      },
-      "scores": {
-        "novelty": 8,
-        "relevance": 20,
-        "newness": 86,
-        "credibility": 60.0,
-        "composite": 38.9,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "prior_art": "No close entry. ai-research.json mentions Antigravity CLI only as an eval harness in a Carbon model item; no entry on harness-in-harness terms.",
-      "related_claims": [],
-      "verified": true,
-      "tweet_url": "https://x.com/realWeZZard/status/2127608699980239127",
-      "author": "@realWeZZard",
-      "date": "2026-12",
-      "published": "2026-12-01",
-      "raw_path": "data/_raw/realwezzard-antigravity-agent-harness-agy-0845a84a8e.txt",
-      "discovered_via": "x-list",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "source_topics": [
-        "ai-security",
-        "product-security",
-        "ai-research"
-      ],
-      "source_name": "X list",
-      "id": "antigravity-terms-now-allow-calling-its-agy-harn-1fcf77f48d",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted takeaway, summary, lessons[1].point, actionable.title",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
-    },
-    {
       "candidate_id": "how-uk-aisi-and-evaleval-are-making-benchmark-re-31b1ab8407",
       "topic": "ai-research",
       "domain": "air.evals",
@@ -3919,73 +3759,77 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "realwezzard-antigravity-agent-harness-agy-0845a84a8e",
       "topic": "ai-research",
-      "domain": "air.tooling",
+      "domain": "air.agents",
       "kind": "story",
-      "kind_reason": "Vendor policy move plus user reaction; saved text has no transcript, only description and comments.",
-      "title": "Google updates its terms after users tie account bans to T3 Code",
-      "summary": "A Theo (t3.gg) video says Google is not banning people because of T3 Code, a third-party coding harness, but that many users believe it is, so Google updated its terms of service. The saved text has no transcript: only the description and viewer comments. The comments are unverified user reports, including one of an account disabled for having Claude call Antigravity and still not restored after the rule change.",
+      "kind_reason": "Terms-of-service change relayed in a short post, not a product bug notice.",
+      "title": "Antigravity terms now allow calling its agy harness from other harnesses",
+      "source_url": "https://x.com/realWeZZard/status/2127608699980239127",
+      "summary": "A short X post relays that Antigravity's updated Terms of Service now permit developers to call the AGY harness from other agent harnesses, after feedback that the earlier terms were confusing. The poster adds a joke that they had already been using agy in headless mode to score music written by another model. The post gives no technical detail on how the nesting works.",
+      "takeaway": "If you build a harness, check the vendor terms before wrapping another vendor's CLI as a sub-agent or scorer.",
       "lessons": [
         {
-          "point": "The video's stated claim is that the bans are not caused by T3 Code, yet users widely think they are, and Google changed its terms in response.",
-          "excerpt": "Google is not banning people because of T3 code, but a lot of people think they are",
-          "confidence": 0.6,
+          "point": "Antigravity's terms now explicitly allow running the agy command inside other agent harnesses.",
+          "excerpt": "现在 Antigravity 的用户协议允许大家在其他 Agent Harness 里面呼叫 agy 命令了。",
+          "confidence": 0.7,
           "grounded": true
         },
         {
-          "point": "One commenter reports that calling Antigravity from another agent is no longer a violation, but their already disabled account was not restored. This is a single unverified user report.",
-          "excerpt": "my gemini account is disabled for having claude call agy which is not a violation anymore but my account still doesn't work.",
-          "confidence": 0.5,
+          "point": "The quoted vendor message frames the change as a clarification of acceptable use following user confusion.",
+          "excerpt": "allowing developers to call the AGY harness from other harnesses",
+          "confidence": 0.6,
           "grounded": true
         }
       ],
-      "takeaway": "If your agent harness drives a vendor's coding tool or subscription through a third-party client, read the current terms and keep a fallback model account.",
       "tags": [
+        "antigravity",
+        "agent-harness",
         "terms-of-service",
-        "account-bans",
-        "third-party-harness",
-        "vendor-lock-in",
-        "coding-agents",
-        "antigravity"
+        "headless-mode",
+        "interop"
       ],
       "actionable": {
         "type": "takeaway",
-        "title": "Check vendor terms before routing a third-party harness through a coding-agent login",
-        "detail": "Before wiring a harness such as T3 Code to Antigravity or another vendor's subscription, read the vendor's current terms of service for third-party and agent-to-agent use. Use a separate account from your primary Google identity for experiments, and keep a second model provider configured as a fallback. The exact terms change is not in the saved text (no transcript was captured), so read Google's updated terms directly."
+        "title": "Check vendor terms before nesting a CLI agent inside your harness",
+        "detail": "Before wrapping a vendor's command-line interface (CLI) agent, such as agy in headless mode, as a sub-agent or scorer inside your own harness, read the current terms of service for acceptable-use limits. Vendors have been revising their terms. The post says Antigravity's terms now allow this."
       },
       "scores": {
-        "novelty": 10,
+        "novelty": 8,
         "relevance": 20,
-        "newness": 86,
-        "credibility": 52.5,
-        "composite": 38.38,
-        "scored_at": "2026-12-03T18:47:09+00:00"
+        "newness": 83,
+        "credibility": 60.0,
+        "composite": 38.15,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
-      "verified": false,
-      "verify_reason": "factual",
-      "verify_note": "Verifier: two lessons overstated what one viewer comment shows; both were removed. Source is a video description and comments only.",
-      "prior_art": "No existing entry covers Google's terms change for Antigravity or T3 Code bans; the nearest is a Gemini 4 Carbon release entry that only mentions Antigravity CLI as an eval harness. The saved text has no transcript, so the delta cannot be assessed beyond a short description, and the item is a creator commentary video.",
+      "prior_art": "No close entry. ai-research.json mentions Antigravity CLI only as an eval harness in a Carbon model item; no entry on harness-in-harness terms.",
       "related_claims": [],
-      "source_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
-      "article_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
-      "tweet_url": null,
-      "author": "Theo - t3․gg",
+      "verified": true,
+      "tweet_url": "https://x.com/realWeZZard/status/2127608699980239127",
+      "author": "@realWeZZard",
       "date": "2026-12",
       "published": "2026-12-01",
-      "raw_path": "data/_raw/so-about-antigravity-022917f6dc.txt",
-      "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
-      "source_rank": 52.5,
-      "discovered_via": "youtube",
-      "source_name": "Theo - t3.gg",
-      "id": "google-updates-its-terms-after-users-tie-account-510e6b2ebd",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "raw_path": "data/_raw/realwezzard-antigravity-agent-harness-agy-0845a84a8e.txt",
+      "discovered_via": "x-list",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_topics": [
+        "ai-security",
+        "product-security",
+        "ai-research"
+      ],
+      "source_name": "X list",
+      "id": "antigravity-terms-now-allow-calling-its-agy-harn-1fcf77f48d",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
       "needs_review": true,
+      "readability_rewrite": "reverted takeaway, summary, lessons[1].point, actionable.title",
       "readability": {
         "score": 100,
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "id": "hill-climbing-inkling-2-mini-inference-on-one-rt-5ac156258b",
@@ -4243,6 +4087,75 @@
         "issues": [
           "mild: sentence_words 48 > 45 (He removed rigid style bans, states each tool rule once in the JSON schema without few-shot examples, deleted most proje)"
         ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.tooling",
+      "kind": "story",
+      "kind_reason": "Vendor policy move plus user reaction; saved text has no transcript, only description and comments.",
+      "title": "Google updates its terms after users tie account bans to T3 Code",
+      "summary": "A Theo (t3.gg) video says Google is not banning people because of T3 Code, a third-party coding harness, but that many users believe it is, so Google updated its terms of service. The saved text has no transcript: only the description and viewer comments. The comments are unverified user reports, including one of an account disabled for having Claude call Antigravity and still not restored after the rule change.",
+      "lessons": [
+        {
+          "point": "The video's stated claim is that the bans are not caused by T3 Code, yet users widely think they are, and Google changed its terms in response.",
+          "excerpt": "Google is not banning people because of T3 code, but a lot of people think they are",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "One commenter reports that calling Antigravity from another agent is no longer a violation, but their already disabled account was not restored. This is a single unverified user report.",
+          "excerpt": "my gemini account is disabled for having claude call agy which is not a violation anymore but my account still doesn't work.",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If your agent harness drives a vendor's coding tool or subscription through a third-party client, read the current terms and keep a fallback model account.",
+      "tags": [
+        "terms-of-service",
+        "account-bans",
+        "third-party-harness",
+        "vendor-lock-in",
+        "coding-agents",
+        "antigravity"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Check vendor terms before routing a third-party harness through a coding-agent login",
+        "detail": "Before wiring a harness such as T3 Code to Antigravity or another vendor's subscription, read the vendor's current terms of service for third-party and agent-to-agent use. Use a separate account from your primary Google identity for experiments, and keep a second model provider configured as a fallback. The exact terms change is not in the saved text (no transcript was captured), so read Google's updated terms directly."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 20,
+        "newness": 83,
+        "credibility": 52.5,
+        "composite": 37.62,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "verified": false,
+      "verify_reason": "factual",
+      "verify_note": "Verifier: two lessons overstated what one viewer comment shows; both were removed. Source is a video description and comments only.",
+      "prior_art": "No existing entry covers Google's terms change for Antigravity or T3 Code bans; the nearest is a Gemini 4 Carbon release entry that only mentions Antigravity CLI as an eval harness. The saved text has no transcript, so the delta cannot be assessed beyond a short description, and the item is a creator commentary video.",
+      "related_claims": [],
+      "source_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+      "article_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+      "tweet_url": null,
+      "author": "Theo - t3․gg",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/so-about-antigravity-022917f6dc.txt",
+      "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
+      "source_rank": 52.5,
+      "discovered_via": "youtube",
+      "source_name": "Theo - t3.gg",
+      "id": "google-updates-its-terms-after-users-tie-account-510e6b2ebd",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
       },
       "grounding_score": 1.0
     },
@@ -4622,75 +4535,6 @@
       "corroborating_sources": []
     },
     {
-      "candidate_id": "societal-impacts-65bba0a960",
-      "topic": "ai-research",
-      "domain": "air.models",
-      "kind": "story",
-      "kind_reason": "Team index page listing posts; no single finding.",
-      "title": "Anthropic's Societal Impacts research page lists posts on how AI affects people",
-      "source_url": "https://www.anthropic.com/research/team/societal-impacts",
-      "summary": "This is an index page for Anthropic's Societal Impacts team, which says it studies how AI affects people individually and collectively. It lists post titles and one-line blurbs, including a study of agent autonomy across millions of Claude Code and API interactions. It contains no methods, results or security findings itself.",
-      "takeaway": "This is only an index, so follow the individual posts, such as the agent autonomy study, instead.",
-      "lessons": [
-        {
-          "point": "The page describes the team's remit as measuring and studying AI's effect on people, not as a technical security or agent-engineering topic.",
-          "excerpt": "The Societal Impacts team studies how AI affects people, both individually and collectively.",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "One listed post analyzes agent autonomy at scale. It is the only item of interest to agent builders, and it must be read separately.",
-          "excerpt": "We analyzed millions of human-agent interactions across both Claude Code and our public API",
-          "confidence": 0.5,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "anthropic",
-        "index-page",
-        "societal-impacts",
-        "agent-autonomy"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Read the linked agent autonomy post instead of this index",
-        "detail": "Skip this index. If you build agent harnesses, evaluate the 'Measuring AI agent autonomy in practice' post as a separate candidate."
-      },
-      "scores": {
-        "novelty": 3,
-        "relevance": 10,
-        "newness": 86,
-        "credibility": 68.8,
-        "composite": 35.72,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "prior_art": "The Anthropic Research index pages and individual posts such as the agent autonomy study are already in the pool; this page adds no new claim.",
-      "related_claims": [],
-      "verified": true,
-      "article_url": "https://www.anthropic.com/research/team/societal-impacts",
-      "date": "2026-12",
-      "published": "2026-12-01",
-      "raw_path": "data/_raw/societal-impacts-65bba0a960.txt",
-      "discovered_via": "sitemap",
-      "source_id": "research_index:https-www-anthropic-com-research",
-      "source_rank": 68.8,
-      "source_topics": [
-        "ai-research",
-        "ai-security"
-      ],
-      "source_name": "Anthropic Research",
-      "id": "anthropic-s-societal-impacts-research-page-lists-3511a5e5e3",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
-    },
-    {
       "id": "maxont-traces-md-0688a4c1b5",
       "topic": "ai-research",
       "domain": "air.tooling",
@@ -5004,6 +4848,75 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "societal-impacts-65bba0a960",
+      "topic": "ai-research",
+      "domain": "air.models",
+      "kind": "story",
+      "kind_reason": "Team index page listing posts; no single finding.",
+      "title": "Anthropic's Societal Impacts research page lists posts on how AI affects people",
+      "source_url": "https://www.anthropic.com/research/team/societal-impacts",
+      "summary": "This is an index page for Anthropic's Societal Impacts team, which says it studies how AI affects people individually and collectively. It lists post titles and one-line blurbs, including a study of agent autonomy across millions of Claude Code and API interactions. It contains no methods, results or security findings itself.",
+      "takeaway": "This is only an index, so follow the individual posts, such as the agent autonomy study, instead.",
+      "lessons": [
+        {
+          "point": "The page describes the team's remit as measuring and studying AI's effect on people, not as a technical security or agent-engineering topic.",
+          "excerpt": "The Societal Impacts team studies how AI affects people, both individually and collectively.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "One listed post analyzes agent autonomy at scale. It is the only item of interest to agent builders, and it must be read separately.",
+          "excerpt": "We analyzed millions of human-agent interactions across both Claude Code and our public API",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "anthropic",
+        "index-page",
+        "societal-impacts",
+        "agent-autonomy"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Read the linked agent autonomy post instead of this index",
+        "detail": "Skip this index. If you build agent harnesses, evaluate the 'Measuring AI agent autonomy in practice' post as a separate candidate."
+      },
+      "scores": {
+        "novelty": 3,
+        "relevance": 10,
+        "newness": 83,
+        "credibility": 68.8,
+        "composite": 34.97,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "prior_art": "The Anthropic Research index pages and individual posts such as the agent autonomy study are already in the pool; this page adds no new claim.",
+      "related_claims": [],
+      "verified": true,
+      "article_url": "https://www.anthropic.com/research/team/societal-impacts",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/societal-impacts-65bba0a960.txt",
+      "discovered_via": "sitemap",
+      "source_id": "research_index:https-www-anthropic-com-research",
+      "source_rank": 68.8,
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "source_name": "Anthropic Research",
+      "id": "anthropic-s-societal-impacts-research-page-lists-3511a5e5e3",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "id": "ai-agents-need-case-law-not-just-rules-a-potenti-22de6b12e4",
       "verified": true,
       "verify_note": "Verifier: lessons supported; the claim is an untested idea with no data, and the post partly promotes the firm's own service. Title now hedged.",
@@ -5233,98 +5146,6 @@
         "score": 100,
         "passed": true,
         "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "id": "llms-are-not-superhuman-at-reading-and-writing-n-cb4c28a596",
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "title": "Sean Goedecke argues Astra's weight editing matches what a skilled researcher would do",
-      "summary": "A recent \"Weight Space Programming\" paper reports that GPT-6 Astra can identify which game a small network (about 17k weights) was trained on by reading its weights, and can edit a 0.8B Qwen model's weights to improve its math results. Sean Goedecke argues neither result is superhuman. The game networks have labeled input channels tied to grid cells, so a three-line weight-norm heatmap reveals the game. The Qwen fix removed a loop that set in after 32k tokens, using a steering-style recipe like Heretic abliteration: contrast looping and non-looping texts, rank the weights that drive the difference, and trim them while testing.",
-      "takeaway": "Read the weight-space-programming result as an LLM running a known interpretability-and-steering recipe, not as evidence that models can now improve other models better than training does.",
-      "tags": [
-        "weight-space-programming",
-        "interpretability",
-        "steering-vectors",
-        "abliteration",
-        "recursive-self-improvement",
-        "capability-claims"
-      ],
-      "lessons": [
-        {
-          "point": "The 'improved at mathematics' result fixed one narrow failure: the Qwen model looped after 32k tokens. It was not a general capability gain.",
-          "excerpt": "It had a specific problem where after 32k tokens it would get stuck in loops, so any mathematical task that needed more than 32k tokens would automatically fail",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "The model's weight edit followed a standard steering recipe: contrast looping and non-looping residuals, then attribute the difference to individual weights.",
-          "excerpt": "calculate the difference between the looping and non-looping residuals, measure how much each weight contributed to that difference",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Reading the game from the toy networks' weights is easy because the inputs are labeled and map to grid cells, so first-layer weight norms show the layout.",
-          "excerpt": "It’s thus relatively trivial to calculate",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "The author's view is that LLMs will help AI research by improving training, not by editing weights directly, much as source code beats patching binaries. This is opinion, not a measured result.",
-          "excerpt": "Likewise, the best way to update the weights of a model is to train it normally.",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Ask what baseline a 'superhuman' capability claim beats before acting on it",
-        "detail": "When a capability claim such as 'LLMs can program weights' arrives, check three things. Do this before changing plans: what the task's inputs give away (here, labeled input channels), how narrow the reported improvement is (here, one looping bug past 32k tokens), and whether a known human method (here, steering or abliteration) reproduces it. For harness builders, the practical lesson is that an agent with Python access can run known interpretability recipes on small open-weight models. It is not a reason to replace fine-tuning or training pipelines."
-      },
-      "scores": {
-        "novelty": 45,
-        "relevance": 22,
-        "newness": 16,
-        "credibility": 65.0,
-        "composite": 33.85,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "The underlying claim comes from the 'Weight Space Programming' paper (rikiyat.github.io), covered by Latent Space AINews and Simon Willison. The critique ties it to known prior work: steering vectors, Heretic abliteration, and hand-built neural networks (AdderBoard, handmade transformers). No existing tracker entry covers LLMs editing weights directly.",
-      "related_claims": [],
-      "corroborating_sources": [
-        {
-          "name": "Latent Space AINews",
-          "url": "https://latent.space/p/ainews-llms-can-read-write-neural-network-weights-weight-space-programming-cuts-autoresearch-out-of/",
-          "published": "2026-11-03"
-        },
-        {
-          "name": "Simon Willison",
-          "url": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/",
-          "published": "2026-11-03"
-        }
-      ],
-      "source_url": "https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/",
-      "article_url": "https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/",
-      "tweet_url": null,
-      "author": "agrm",
-      "date": "2026-11",
-      "published": "2026-11-02",
-      "discovered_via": "hackernews",
-      "source_id": null,
-      "source_rank": 55.0,
-      "source_topics": [],
-      "source_name": "@agrm via Hacker News",
-      "raw_path": "data/_raw/llms-are-not-superhuman-at-reading-and-writing-n-cb4c28a596.txt",
-      "retrieved_at": "2026-11-03T17:55:41+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: title_words 13 > 12"
-        ]
       },
       "grounding_score": 1.0
     },
@@ -5910,74 +5731,6 @@
     },
     {
       "topic": "ai-research",
-      "domain": "air.ml-research",
-      "related_claims": [],
-      "title": "ICML authors certify graph neural networks against label and structure poisoning",
-      "summary": "Graph neural networks (GNNs) learn from graph data such as social or citation networks. Certified defenses against training-data poisoning for images split the training data into parts and aggregate the results. The authors show this fails on sparse graphs. Their method, deep Self-Training Graph Partition Aggregation (ST-GPA), adds pseudo-labels and synthetic edges to each partition so that certified robustness to node-label and graph-structure poisoning works again.",
-      "lessons": [
-        {
-          "point": "Partition-and-aggregate poisoning certificates designed for images break on graphs, because graphs have few labels and sparse edges.",
-          "excerpt": "we show that these methods fail when applied in the graph domain due to the inherent label and structure sparsity found in common graph datasets, making effective graph-partitioning difficult.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Adding pseudo-labels and synthetic edges to each partition makes certification work on sparse graphs.",
-          "excerpt": "enriches each graph partition with informative pseudo-labels and synthetic edges, enabling effective certification against node-label and graph-structure poisoning under sparse conditions.",
-          "confidence": 0.65,
-          "grounded": true
-        }
-      ],
-      "takeaway": "This is a theoretical robustness advance for GNN training, with little direct use for LLM, agent, or appsec defenders.",
-      "tags": [
-        "data-poisoning",
-        "certified-robustness",
-        "graph-neural-networks",
-        "icml"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Note ST-GPA only if you train GNNs on data an attacker can influence",
-        "detail": "Teams running graph neural networks on untrusted graph data, such as fraud or social graphs, can read ST-GPA for provable bounds on how many poisoned labels or edges a prediction can tolerate. Otherwise no action is needed."
-      },
-      "scores": {
-        "novelty": 45,
-        "relevance": 15,
-        "newness": 16,
-        "credibility": 72.0,
-        "composite": 32.8,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "verify_note": "Independent verifier supported both lessons; closest prior is Deep Partition Aggregation and Finite Aggregation certificates.",
-      "prior_art": "none found in the ledger; the paper extends partition-and-aggregation poisoning certificates from image classification",
-      "threat": "An attacker poisons a GNN's training data by flipping node labels or changing graph edges.",
-      "conditions": "A graph neural network trained on sparse graph data that an adversary can partly manipulate.",
-      "mitigations": "Train with a partition-aggregation scheme such as ST-GPA that gives certified bounds on how much label and structure poisoning a prediction can tolerate.",
-      "source_url": "http://arxiv.org/abs/2611.03350v1",
-      "article_url": "http://arxiv.org/abs/2611.03350v1",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-02",
-      "raw_path": "data/_raw/certifying-graph-neural-networks-against-label-a-fb3d396ff1.txt",
-      "discovered_via": "rss",
-      "source_id": null,
-      "source_rank": 72.0,
-      "source_topics": [],
-      "source_name": "ICML (via arXiv)",
-      "id": "icml-authors-certify-graph-neural-networks-again-181a9e0bce",
-      "retrieved_at": "2026-11-05T17:48:33+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-research",
       "domain": "air.work-efficiency",
       "kind": "story",
       "kind_reason": "Anthropic research publication on how companies adopt AI.",
@@ -6135,61 +5888,6 @@
       "corroborating_sources": []
     },
     {
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "kind": "story",
-      "title": "X post promotes Gemini-directed video workflow with Seedance 2.5",
-      "source_url": "https://x.com/0xMovez/status/2128609469064229347",
-      "summary": "A paid-partnership X post claims a Gemini CLI folder plus 20 GitHub repos run a video studio where Gemini directs and Seedance 2.5 shoots. It quotes Higgsfield cashback offers and gives no evidence or security content.",
-      "lessons": [
-        {
-          "point": "The post claims Gemini directs and Seedance 2.5 shoots, and is labelled a paid partnership.",
-          "excerpt": "→ Gemini directs, Seedance 2.5 shoots",
-          "confidence": 0.5,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Promotional post; nothing to act on.",
-      "tags": [
-        "promotion",
-        "video-generation"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "No action",
-        "detail": "Paid promotion with no method or results shown."
-      },
-      "scores": {
-        "novelty": 3,
-        "relevance": 5,
-        "newness": 84,
-        "credibility": 60.0,
-        "composite": 32.4,
-        "scored_at": "2026-12-04T03:53:43+00:00"
-      },
-      "prior_art": "Nothing comparable in the pool; off-topic promotion.",
-      "related_claims": [],
-      "article_url": null,
-      "tweet_url": "https://x.com/0xMovez/status/2128609469064229347",
-      "author": "@0xMovez",
-      "date": "2026-12",
-      "published": "2026-12-03",
-      "raw_path": "data/_raw/0xmovez-f-ck-i-built-a-full-motion-studio-with-g-e1289b9c64.txt",
-      "discovered_via": "x-list",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "source_name": "X list",
-      "id": "x-post-promotes-gemini-directed-video-workflow-w-7a9f5d3303",
-      "retrieved_at": "2026-12-04T03:53:42+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "fragments-november-20-852d727841",
       "topic": "ai-research",
       "domain": "air.cost-efficiency",
@@ -6263,6 +5961,61 @@
         "ai-research"
       ],
       "retrieved_at": "2026-11-21T19:42:04+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.ml-research",
+      "kind": "story",
+      "title": "X post promotes Gemini-directed video workflow with Seedance 2.5",
+      "source_url": "https://x.com/0xMovez/status/2128609469064229347",
+      "summary": "A paid-partnership X post claims a Gemini CLI folder plus 20 GitHub repos run a video studio where Gemini directs and Seedance 2.5 shoots. It quotes Higgsfield cashback offers and gives no evidence or security content.",
+      "lessons": [
+        {
+          "point": "The post claims Gemini directs and Seedance 2.5 shoots, and is labelled a paid partnership.",
+          "excerpt": "→ Gemini directs, Seedance 2.5 shoots",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Promotional post; nothing to act on.",
+      "tags": [
+        "promotion",
+        "video-generation"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "No action",
+        "detail": "Paid promotion with no method or results shown."
+      },
+      "scores": {
+        "novelty": 3,
+        "relevance": 5,
+        "newness": 83,
+        "credibility": 60.0,
+        "composite": 32.15,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "prior_art": "Nothing comparable in the pool; off-topic promotion.",
+      "related_claims": [],
+      "article_url": null,
+      "tweet_url": "https://x.com/0xMovez/status/2128609469064229347",
+      "author": "@0xMovez",
+      "date": "2026-12",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/0xmovez-f-ck-i-built-a-full-motion-studio-with-g-e1289b9c64.txt",
+      "discovered_via": "x-list",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_name": "X list",
+      "id": "x-post-promotes-gemini-directed-video-workflow-w-7a9f5d3303",
+      "retrieved_at": "2026-12-04T03:53:42+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,

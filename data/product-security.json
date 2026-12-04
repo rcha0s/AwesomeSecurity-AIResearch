@@ -247,91 +247,6 @@
       "grounding_score": 1.0
     },
     {
-      "topic": "product-security",
-      "domain": "ps.detection-response",
-      "kind": "story",
-      "kind_reason": "New malware family research with detection guidance, not a single-product patch.",
-      "title": "Unit 42 analyzes a Telegram Python RAT whose LLM autopilot picks its attacks",
-      "summary": "Neural Override is a Windows RAT controlled over Telegram. Every 300 seconds it sends host details to a free-tier OpenRouter model and runs the attack plan the model returns. Unit 42 tracked five builds over one month. The ransomware, persistence, Chrome credential theft and Defender-disable code would work. Roughly 27 of its 61 capabilities are stubs, and the SCADA protocol module has not been found.",
-      "lessons": [
-        {
-          "point": "The LLM acts as the operator: a background loop sends system state to a model and executes the JSON plan through the normal command dispatcher.",
-          "excerpt": "The function autopilot_loop() runs as a background thread and fires every 300 seconds.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The AI-generated part is inflated. Many of the 61 capabilities are stubs or delegate to the LLM at runtime, so name-based capability counts overstate the threat.",
-          "excerpt": "Of the 61 capabilities in v9, roughly 27 are stubs that either call send_msg() with a status string",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The operator reused one Telegram bot token across all five builds, and one OpenRouter key from Build 2 on; Unit 42 pivoted on the shared bot token.",
-          "excerpt": "All five use the same bot token, operator chat ID and (from Build 2 onward) the same OpenRouter API key.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "A cheap detection: the same host reaching both the Telegram API and OpenRouter, especially from a Python process, near OT networks.",
-          "excerpt": "Organizations should watch for outbound connections to both api.telegram[.]org and openrouter[.]ai from the same host, particularly from a Python process.",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Alert on Telegram plus LLM-API egress from one host; treat the SCADA claim as unproven because the protocol module was never found.",
-      "tags": [
-        "ai-powered-malware",
-        "rat",
-        "telegram-c2",
-        "openrouter",
-        "scada",
-        "detection-engineering"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Add a Telegram plus LLM-API egress detection",
-        "detail": "Alert when one host contacts both api.telegram.org and openrouter.ai, especially from a Python process, and block both on OT networks. Hunt for a Run key, scheduled tasks and a service all named SystemHelper pointing at a Python script, and for 'python scada_commander.py --command shutdown' in process-creation logs."
-      },
-      "scores": {
-        "novelty": 50,
-        "relevance": 50,
-        "newness": 86,
-        "credibility": 71.9,
-        "composite": 62.28,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "product-security.json 'Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor' (agent-driven backdoor over Telegram); this adds an LLM autopilot choosing attacks and a build-by-build timeline.",
-      "related_claims": [
-        "signature-based-detection-fails-on-llm-authored-malware"
-      ],
-      "threat": "A Python RAT for Windows with Telegram command and control uses an OpenRouter LLM to plan ransomware, DDoS, credential theft, persistence and SCADA commands. Its evolve_bot() function asks the model to rewrite its own source.",
-      "conditions": "The report's functional claims cover the ransomware, persistence, Chrome credential theft, Defender disabling, DDoS, mining and SMB scanning code. Unit 42 notes some of its own counts differ in places. SCADA impact is unproven because scada_commander.py was not found. No target is hard coded, and the Monero address is truncated and non-functional.",
-      "mitigations": "Detect outbound connections to api.telegram.org and openrouter.ai from the same host, hunt for the SystemHelper Run key, tasks and service, search process logs for scada_commander.py, and keep Telegram and LLM API traffic off OT networks.",
-      "source_url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
-      "article_url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/neural-override-the-evolution-of-a-python-rat-th-9679a823a0.txt",
-      "source_id": "rss:https-unit42-paloaltonetworks-com-feed",
-      "source_rank": 71.9,
-      "discovered_via": "rss",
-      "source_name": "Palo Alto Networks Unit 42",
-      "id": "unit-42-analyzes-a-telegram-python-rat-whose-llm-597e8f2859",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 84,
-        "passed": false,
-        "issues": [
-          "mild: title_words 13 > 12",
-          "mild: summary_sentences 5 > 4"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
       "candidate_id": "policy-and-disclosure-2026-edition-b1a8e085cc",
       "topic": "product-security",
       "domain": "ps.offensive",
@@ -503,94 +418,89 @@
       "grounding_score": 1.0
     },
     {
-      "candidate_id": "fake-meta-ads-manager-apps-passed-app-store-revi-4814d4ecb1",
       "topic": "product-security",
-      "domain": "ps.mobile",
+      "domain": "ps.detection-response",
       "kind": "story",
-      "kind_reason": "Campaign-level finding about App Store review and paid ads, reaching many apps and brands.",
-      "title": "Fake Meta Ads Manager apps pass App Review then switch on remotely",
-      "source_url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
-      "summary": "A researcher reports 19 iOS apps released November 18-30, 2026 that pass App Review as harmless business tools, then a remote switch turns them into a fake Meta Ads Manager that loads the real Facebook login in an in-app browser. Because the app owns the browser it can read session cookies such as c_user and xs, bypassing two-factor authentication. Two apps also bought Apple's top Search Ad slot above Meta's real app, and the author says Apple closed a July 2025 report as out of scope. The post is truncated near the end, so indicators and Apple's response are not fully visible.",
-      "takeaway": "Review-time checks cannot catch server-flipped behaviour, so detect post-approval behaviour and use the system sign-in sheet rather than an owned in-app browser for OAuth.",
+      "kind_reason": "New malware family research with detection guidance, not a single-product patch.",
+      "title": "Unit 42 analyzes a Telegram Python RAT whose LLM autopilot picks its attacks",
+      "summary": "Neural Override is a Windows RAT controlled over Telegram. Every 300 seconds it sends host details to a free-tier OpenRouter model and runs the attack plan the model returns. Unit 42 tracked five builds over one month. The ransomware, persistence, Chrome credential theft and Defender-disable code would work. Roughly 27 of its 61 capabilities are stubs, and the SCADA protocol module has not been found.",
       "lessons": [
         {
-          "point": "A remote switch lets an app show a harmless decoy during review, then malicious behaviour afterwards, with no update.",
-          "excerpt": "Each app carries a harmless decoy for review and a hidden part that a switch on the attacker's side turns on after approval.",
-          "confidence": 0.85,
+          "point": "The LLM acts as the operator: a background loop sends system state to a model and executes the JSON plan through the normal command dispatcher.",
+          "excerpt": "The function autopilot_loop() runs as a background thread and fires every 300 seconds.",
+          "confidence": 0.9,
           "grounded": true
         },
         {
-          "point": "Rules checked at submission cannot enforce a ban on hidden features. Live behaviour monitoring is needed.",
-          "excerpt": "A rule checked at submission can't catch a feature that's turned on afterwards.",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Loading the real login in an app-controlled web view exposes session cookies and sidesteps 2FA.",
-          "excerpt": "An app that owns its browser can read every cookie in it, including Facebook's `c_user` (the account ID) and `xs` (the session secret).",
+          "point": "The AI-generated part is inflated. Many of the 61 capabilities are stubs or delegate to the LLM at runtime, so name-based capability counts overstate the threat.",
+          "excerpt": "Of the 61 capabilities in v9, roughly 27 are stubs that either call send_msg() with a status string",
           "confidence": 0.8,
           "grounded": true
         },
         {
-          "point": "Removal of individual apps does not close the review gap because the template reappears under new developer accounts.",
-          "excerpt": "Enforcing it means watching what live apps actually do after approval.",
-          "confidence": 0.5,
+          "point": "The operator reused one Telegram bot token across all five builds, and one OpenRouter key from Build 2 on; Unit 42 pivoted on the shared bot token.",
+          "excerpt": "All five use the same bot token, operator chat ID and (from Build 2 onward) the same OpenRouter API key.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "A cheap detection: the same host reaching both the Telegram API and OpenRouter, especially from a Python process, near OT networks.",
+          "excerpt": "Organizations should watch for outbound connections to both api.telegram[.]org and openrouter[.]ai from the same host, particularly from a Python process.",
+          "confidence": 0.8,
           "grounded": true
         }
       ],
+      "takeaway": "Alert on Telegram plus LLM-API egress from one host; treat the SCADA claim as unproven because the protocol module was never found.",
       "tags": [
-        "ios",
-        "app-store",
-        "app-review-bypass",
-        "session-hijacking",
-        "cookie-theft",
-        "malvertising",
-        "meta",
-        "2fa-bypass"
+        "ai-powered-malware",
+        "rat",
+        "telegram-c2",
+        "openrouter",
+        "scada",
+        "detection-engineering"
       ],
       "actionable": {
-        "type": "takeaway",
-        "title": "Treat store listing and paid-ad placement as untrusted for brand apps",
-        "detail": "Brand and security teams should monitor App Store searches for their product names for lookalike apps and paid ads. Users and admins should download only from the publisher's own link and check the developer name. App developers using OAuth should use ASWebAuthenticationSession rather than an app-owned WKWebView so the host app cannot read cookies. For analysis, check binaries for cookie-name strings (c_user, xs, datr), WKWebsiteDataStore and WKUserScript without AuthenticationServices or a Facebook SDK."
+        "type": "other",
+        "title": "Add a Telegram plus LLM-API egress detection",
+        "detail": "Alert when one host contacts both api.telegram.org and openrouter.ai, especially from a Python process, and block both on OT networks. Hunt for a Run key, scheduled tasks and a service all named SystemHelper pointing at a Python script, and for 'python scada_commander.py --command shutdown' in process-creation logs."
       },
       "scores": {
-        "novelty": 40,
-        "relevance": 65,
-        "newness": 86,
-        "credibility": 55.0,
-        "composite": 61.25,
-        "scored_at": "2026-12-03T18:47:09+00:00"
+        "novelty": 50,
+        "relevance": 50,
+        "newness": 83,
+        "credibility": 71.9,
+        "composite": 61.53,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
-      "prior_art": "Microsoft Store app backdoor entry (trusted store as delivery channel) and iOS entries in product-security.json; no prior entry on remote-switch App Review evasion or Apple Search Ads abuse.",
+      "verified": true,
+      "prior_art": "product-security.json 'Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor' (agent-driven backdoor over Telegram); this adds an LLM autopilot choosing attacks and a build-by-build timeline.",
       "related_claims": [
-        "mobile-webviews-are-a-persistent-cross-context-attack-surface"
+        "signature-based-detection-fails-on-llm-authored-malware"
       ],
-      "threat": "Apps approved as harmless tools are remotely switched into a fake Meta Ads Manager that harvests Facebook session cookies from an in-app browser, enabling account takeover that bypasses 2FA, and are promoted via Apple's top paid search slot.",
-      "conditions": "App Review sees only the decoy while the attacker's server controls the switch; victims search App Store for 'ads manager' and tap the paid Ad result; the app loads facebook.com in its own WebKit view rather than the system sign-in sheet.",
-      "mitigations": "Apple should monitor post-approval runtime behaviour and vet ad placements against brand names; developers and users should rely on ASWebAuthenticationSession and the official publisher; victims should change passwords and log out all sessions, since the device list shows a normal login.",
-      "verified": false,
-      "verify_note": "Verifier: cookie theft and a server-controlled switch are inferred from static strings in three apps, not shown; the 19-app count and Apple's response are the author's own unverified claims.",
-      "verify_reason": "factual",
-      "article_url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
-      "author": "itshusseinsaleh",
-      "published": "2026-12-01",
+      "threat": "A Python RAT for Windows with Telegram command and control uses an OpenRouter LLM to plan ransomware, DDoS, credential theft, persistence and SCADA commands. Its evolve_bot() function asks the model to rewrite its own source.",
+      "conditions": "The report's functional claims cover the ransomware, persistence, Chrome credential theft, Defender disabling, DDoS, mining and SMB scanning code. Unit 42 notes some of its own counts differ in places. SCADA impact is unproven because scada_commander.py was not found. No target is hard coded, and the Monero address is truncated and non-functional.",
+      "mitigations": "Detect outbound connections to api.telegram.org and openrouter.ai from the same host, hunt for the SystemHelper Run key, tasks and service, search process logs for scada_commander.py, and keep Telegram and LLM API traffic off OT networks.",
+      "source_url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+      "article_url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+      "published": "2026-12-02",
       "date": "2026-12",
-      "raw_path": "data/_raw/fake-meta-ads-manager-apps-passed-app-store-revi-4814d4ecb1.txt",
-      "discovered_via": "hackernews",
-      "source_rank": 55.0,
-      "source_topics": [],
-      "source_name": "@itshusseinsaleh via Hacker News",
-      "id": "fake-meta-ads-manager-apps-pass-app-review-then-d21c58de32",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "raw_path": "data/_raw/neural-override-the-evolution-of-a-python-rat-th-9679a823a0.txt",
+      "source_id": "rss:https-unit42-paloaltonetworks-com-feed",
+      "source_rank": 71.9,
+      "discovered_via": "rss",
+      "source_name": "Palo Alto Networks Unit 42",
+      "id": "unit-42-analyzes-a-telegram-python-rat-whose-llm-597e8f2859",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
       "needs_review": true,
-      "readability_rewrite": "reverted takeaway, lessons[2].point, actionable.detail",
       "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
+        "score": 84,
+        "passed": false,
+        "issues": [
+          "mild: title_words 13 > 12",
+          "mild: summary_sentences 5 > 4"
+        ]
       },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
+      "grounding_score": 1.0
     },
     {
       "topic": "product-security",
@@ -678,6 +588,96 @@
       ]
     },
     {
+      "candidate_id": "fake-meta-ads-manager-apps-passed-app-store-revi-4814d4ecb1",
+      "topic": "product-security",
+      "domain": "ps.mobile",
+      "kind": "story",
+      "kind_reason": "Campaign-level finding about App Store review and paid ads, reaching many apps and brands.",
+      "title": "Fake Meta Ads Manager apps pass App Review then switch on remotely",
+      "source_url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+      "summary": "A researcher reports 19 iOS apps released November 18-30, 2026 that pass App Review as harmless business tools, then a remote switch turns them into a fake Meta Ads Manager that loads the real Facebook login in an in-app browser. Because the app owns the browser it can read session cookies such as c_user and xs, bypassing two-factor authentication. Two apps also bought Apple's top Search Ad slot above Meta's real app, and the author says Apple closed a July 2025 report as out of scope. The post is truncated near the end, so indicators and Apple's response are not fully visible.",
+      "takeaway": "Review-time checks cannot catch server-flipped behaviour, so detect post-approval behaviour and use the system sign-in sheet rather than an owned in-app browser for OAuth.",
+      "lessons": [
+        {
+          "point": "A remote switch lets an app show a harmless decoy during review, then malicious behaviour afterwards, with no update.",
+          "excerpt": "Each app carries a harmless decoy for review and a hidden part that a switch on the attacker's side turns on after approval.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Rules checked at submission cannot enforce a ban on hidden features. Live behaviour monitoring is needed.",
+          "excerpt": "A rule checked at submission can't catch a feature that's turned on afterwards.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Loading the real login in an app-controlled web view exposes session cookies and sidesteps 2FA.",
+          "excerpt": "An app that owns its browser can read every cookie in it, including Facebook's `c_user` (the account ID) and `xs` (the session secret).",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Removal of individual apps does not close the review gap because the template reappears under new developer accounts.",
+          "excerpt": "Enforcing it means watching what live apps actually do after approval.",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "ios",
+        "app-store",
+        "app-review-bypass",
+        "session-hijacking",
+        "cookie-theft",
+        "malvertising",
+        "meta",
+        "2fa-bypass"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Treat store listing and paid-ad placement as untrusted for brand apps",
+        "detail": "Brand and security teams should monitor App Store searches for their product names for lookalike apps and paid ads. Users and admins should download only from the publisher's own link and check the developer name. App developers using OAuth should use ASWebAuthenticationSession rather than an app-owned WKWebView so the host app cannot read cookies. For analysis, check binaries for cookie-name strings (c_user, xs, datr), WKWebsiteDataStore and WKUserScript without AuthenticationServices or a Facebook SDK."
+      },
+      "scores": {
+        "novelty": 40,
+        "relevance": 65,
+        "newness": 83,
+        "credibility": 55.0,
+        "composite": 60.5,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "prior_art": "Microsoft Store app backdoor entry (trusted store as delivery channel) and iOS entries in product-security.json; no prior entry on remote-switch App Review evasion or Apple Search Ads abuse.",
+      "related_claims": [
+        "mobile-webviews-are-a-persistent-cross-context-attack-surface"
+      ],
+      "threat": "Apps approved as harmless tools are remotely switched into a fake Meta Ads Manager that harvests Facebook session cookies from an in-app browser, enabling account takeover that bypasses 2FA, and are promoted via Apple's top paid search slot.",
+      "conditions": "App Review sees only the decoy while the attacker's server controls the switch; victims search App Store for 'ads manager' and tap the paid Ad result; the app loads facebook.com in its own WebKit view rather than the system sign-in sheet.",
+      "mitigations": "Apple should monitor post-approval runtime behaviour and vet ad placements against brand names; developers and users should rely on ASWebAuthenticationSession and the official publisher; victims should change passwords and log out all sessions, since the device list shows a normal login.",
+      "verified": false,
+      "verify_note": "Verifier: cookie theft and a server-controlled switch are inferred from static strings in three apps, not shown; the 19-app count and Apple's response are the author's own unverified claims.",
+      "verify_reason": "factual",
+      "article_url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+      "author": "itshusseinsaleh",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/fake-meta-ads-manager-apps-passed-app-store-revi-4814d4ecb1.txt",
+      "discovered_via": "hackernews",
+      "source_rank": 55.0,
+      "source_topics": [],
+      "source_name": "@itshusseinsaleh via Hacker News",
+      "id": "fake-meta-ads-manager-apps-pass-app-review-then-d21c58de32",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted takeaway, lessons[2].point, actionable.detail",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "topic": "product-security",
       "domain": "ps.cloud-infra",
       "kind": "story",
@@ -719,10 +719,10 @@
       "scores": {
         "novelty": 50,
         "relevance": 60,
-        "newness": 84,
+        "newness": 83,
         "credibility": 44.6,
-        "composite": 60.69,
-        "scored_at": "2026-12-04T03:53:43+00:00"
+        "composite": 60.44,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
       "prior_art": "Pool has other Linux kernel flaws (MPTCP, TCP) but no Netfilter conntrack entry.",
       "related_claims": [],
@@ -959,10 +959,10 @@
       "scores": {
         "novelty": 30,
         "relevance": 52,
-        "newness": 84,
+        "newness": 83,
         "credibility": 70.0,
-        "composite": 56.1,
-        "scored_at": "2026-12-04T03:53:43+00:00"
+        "composite": 55.85,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
       "prior_art": "Pool has Talos coverage of AI attackers (escaped agent swarm; lab-agent attacks) but no UAT-10147 entry; this is a second-hand newsletter summary of a separate report.",
       "related_claims": [
@@ -1604,88 +1604,6 @@
     },
     {
       "topic": "product-security",
-      "domain": "ps.mobile",
-      "kind": "story",
-      "kind_reason": "Platform-level response to wide iOS exploitation across two messengers.",
-      "title": "WhatsApp and Telegram push older iPhone users to update amid iOS attacks",
-      "summary": "Telegram and WhatsApp say iPhones on older iOS versions are being compromised at scale, and that visiting a malicious website can be enough. Telegram shows an update warning. WhatsApp logs out accounts that look compromised, and over the coming weeks will require every user on a vulnerable iOS version to update, including for new registrations. Neither company shared details of the attacks; SecurityWeek recalls the Coruna and DarkSword iOS exploit kits as background.",
-      "lessons": [
-        {
-          "point": "WhatsApp says it will require every user on a vulnerable iOS version to update.",
-          "excerpt": "all users running a vulnerable iOS version will be required to update",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "WhatsApp acts on suspected compromise by logging users out and requiring an update before sign-in.",
-          "excerpt": "it is logging users out of their WhatsApp accounts when detecting signs that their accounts might have been compromised",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The attack is described as web-delivered: a malicious page alone can infect devices on old iOS, which matches the exploit-kit pattern from earlier campaigns.",
-          "excerpt": "A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Neither company disclosed specifics, so the exact flaws in play are unconfirmed.",
-          "excerpt": "Neither Telegram nor WhatsApp has shared details on the observed malicious activity",
-          "confidence": 0.85,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Get devices that cannot take current iOS off sensitive accounts, and enforce minimum iOS versions through device management.",
-      "tags": [
-        "ios",
-        "exploit-kit",
-        "watering-hole",
-        "mobile",
-        "patch-enforcement",
-        "messaging-apps"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Enforce a minimum iOS version for staff devices",
-        "detail": "Check fleet iOS versions against the DarkSword fixes in iOS 26.3.1 and 18.7.6 or later, set a minimum OS version in device management with a short grace period, and flag devices that cannot update. WhatsApp's supported baseline is iOS 15.5 from 2026-11-30, but vulnerable versions will be blocked regardless."
-      },
-      "scores": {
-        "novelty": 30,
-        "relevance": 55,
-        "newness": 86,
-        "credibility": 45.5,
-        "composite": 53.83,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "Product-security entry 'Midnight Blizzard hit iOS and Android users through watering-hole exploit chains' and archive 'Apple patches 286 flaws and backports exploited CoreGraphics fix to iOS 18' cover the exploit kits; the new element is messengers enforcing updates.",
-      "related_claims": [],
-      "threat": "Web-delivered iOS exploit kits compromise iPhones on older iOS versions with no user action beyond visiting a page, putting all apps and data, including messaging accounts, at risk.",
-      "conditions": "Device runs an older iOS version without the DarkSword fixes; the user visits a malicious or compromised website. Exact flaws used in the new activity are not disclosed.",
-      "mitigations": "Update to iOS 26.3.1 or 18.7.6 or later, or a newer supported release; accept WhatsApp and Telegram update prompts; retire devices that cannot update.",
-      "source_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
-      "article_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/telegram-whatsapp-urge-users-to-immediately-upda-4edd2f679d.txt",
-      "source_id": "rss:https-www-securityweek-com-feed",
-      "source_rank": 45.5,
-      "discovered_via": "rss",
-      "source_name": "SecurityWeek",
-      "id": "whatsapp-and-telegram-push-older-iphone-users-to-8a15025054",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "product-security",
       "domain": "ps.detection-response",
       "related_claims": [
         "agent-orchestrated-attacks-compress-human-attack-timelines",
@@ -1793,6 +1711,88 @@
           "published": null
         }
       ]
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.mobile",
+      "kind": "story",
+      "kind_reason": "Platform-level response to wide iOS exploitation across two messengers.",
+      "title": "WhatsApp and Telegram push older iPhone users to update amid iOS attacks",
+      "summary": "Telegram and WhatsApp say iPhones on older iOS versions are being compromised at scale, and that visiting a malicious website can be enough. Telegram shows an update warning. WhatsApp logs out accounts that look compromised, and over the coming weeks will require every user on a vulnerable iOS version to update, including for new registrations. Neither company shared details of the attacks; SecurityWeek recalls the Coruna and DarkSword iOS exploit kits as background.",
+      "lessons": [
+        {
+          "point": "WhatsApp says it will require every user on a vulnerable iOS version to update.",
+          "excerpt": "all users running a vulnerable iOS version will be required to update",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "WhatsApp acts on suspected compromise by logging users out and requiring an update before sign-in.",
+          "excerpt": "it is logging users out of their WhatsApp accounts when detecting signs that their accounts might have been compromised",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The attack is described as web-delivered: a malicious page alone can infect devices on old iOS, which matches the exploit-kit pattern from earlier campaigns.",
+          "excerpt": "A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Neither company disclosed specifics, so the exact flaws in play are unconfirmed.",
+          "excerpt": "Neither Telegram nor WhatsApp has shared details on the observed malicious activity",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Get devices that cannot take current iOS off sensitive accounts, and enforce minimum iOS versions through device management.",
+      "tags": [
+        "ios",
+        "exploit-kit",
+        "watering-hole",
+        "mobile",
+        "patch-enforcement",
+        "messaging-apps"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Enforce a minimum iOS version for staff devices",
+        "detail": "Check fleet iOS versions against the DarkSword fixes in iOS 26.3.1 and 18.7.6 or later, set a minimum OS version in device management with a short grace period, and flag devices that cannot update. WhatsApp's supported baseline is iOS 15.5 from 2026-11-30, but vulnerable versions will be blocked regardless."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 55,
+        "newness": 83,
+        "credibility": 45.5,
+        "composite": 53.08,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "verified": true,
+      "prior_art": "Product-security entry 'Midnight Blizzard hit iOS and Android users through watering-hole exploit chains' and archive 'Apple patches 286 flaws and backports exploited CoreGraphics fix to iOS 18' cover the exploit kits; the new element is messengers enforcing updates.",
+      "related_claims": [],
+      "threat": "Web-delivered iOS exploit kits compromise iPhones on older iOS versions with no user action beyond visiting a page, putting all apps and data, including messaging accounts, at risk.",
+      "conditions": "Device runs an older iOS version without the DarkSword fixes; the user visits a malicious or compromised website. Exact flaws used in the new activity are not disclosed.",
+      "mitigations": "Update to iOS 26.3.1 or 18.7.6 or later, or a newer supported release; accept WhatsApp and Telegram update prompts; retire devices that cannot update.",
+      "source_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+      "article_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/telegram-whatsapp-urge-users-to-immediately-upda-4edd2f679d.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.5,
+      "discovered_via": "rss",
+      "source_name": "SecurityWeek",
+      "id": "whatsapp-and-telegram-push-older-iphone-users-to-8a15025054",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "candidate_id": "critical-rce-vulnerability-in-apache-http-server-6e264a2cbf",
@@ -2718,93 +2718,6 @@
       ]
     },
     {
-      "topic": "product-security",
-      "domain": "ps.supply-chain",
-      "kind": "story",
-      "kind_reason": "Product launch backed by a multi-incident install-time attack timeline, not one product's bug.",
-      "title": "Snyk previews a registry proxy that blocks malicious packages at install",
-      "summary": "Snyk announces Evo Dependency Firewall, a registry proxy that checks each package request against Snyk threat intelligence and policy, with cool-down periods for new releases. Open preview starts December 7 for npm, PyPI, Go and NuGet. Snyk argues code scanning is the wrong control for malicious packages because they run at install, and lists eleven install-time attacks since August 2025, several with valid build provenance.",
-      "lessons": [
-        {
-          "point": "A malicious package is the attack itself, unlike a vulnerable package that an attacker may or may not be able to exploit.",
-          "excerpt": "A vulnerable package contains a flaw that an attacker may be able to exploit",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Valid provenance did not stop these releases. Snyk lists several incidents (keyv, tensorlake, bee-js and others) whose malicious releases carried valid provenance.",
-          "excerpt": "The malicious releases carried valid build provenance, and the code could execute the moment an unsuspecting developer installed a dependency.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Coding agents install packages on their own, some never recorded in the dependency manifest, so manifest-based review misses them.",
-          "excerpt": "An agent might install a package to analyze data, manipulate files, or test an implementation",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "The window between publish and takedown is short but exploitable. One incident was removed within 41 minutes, yet dependency bots opened upgrade PRs within six minutes. A cool-down on new releases targets exactly this gap.",
-          "excerpt": "Both releases were removed within 41 minutes of publication, but automated dependency bots opened upgrade PRs within six minutes.",
-          "confidence": 0.75,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Enforce package policy at the registry, with a cooldown on new releases, for developer machines, CI and agent sandboxes alike.",
-      "tags": [
-        "registry-proxy",
-        "dependency-cooldown",
-        "malicious-packages",
-        "install-time-execution",
-        "provenance",
-        "coding-agents"
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Route agent and CI installs through a policy proxy with a cooldown",
-        "detail": "Point npm, PyPI, Go and NuGet clients in developer, CI and agent-sandbox environments at a registry proxy (Snyk's, or your existing Artifactory or Nexus with equivalent rules). Block known-malicious packages and quarantine releases newer than your chosen cool-down window. Log blocked requests, and do not rely on provenance or post-PR scans as the control."
-      },
-      "scores": {
-        "novelty": 20,
-        "relevance": 55,
-        "newness": 86,
-        "credibility": 47.2,
-        "composite": 51.08,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "Nearest: 'Snyk builds Evo agent controls and a dependency firewall into NVIDIA OpenShell' (data/ai-security.json) and the one-week dependency cooldown entry (data/archive.json); this adds an incident timeline but no new technique.",
-      "related_claims": [
-        "package-installers-run-arbitrary-code-by-default",
-        "import-time-payloads-defeat-install-time-controls"
-      ],
-      "threat": "Malicious npm and PyPI releases run preinstall, postinstall or startup-hook code that steals cloud, CI/CD and AI-agent credentials, and some spread as worms.",
-      "conditions": "Installs happen on developer, CI or agent machines with no registry-level policy, and attacker releases carry valid provenance so provenance checks pass.",
-      "mitigations": "Block known-malicious packages at the registry proxy, quarantine newly published releases for a cool-down period, and centralize dependency policy instead of leaving it to developers or agents.",
-      "source_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
-      "article_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/stop-malicious-dependencies-before-they-execute-afd4cea43f.txt",
-      "source_id": "rss:https-snyk-io-blog-feed",
-      "source_rank": 47.2,
-      "discovered_via": "rss",
-      "source_name": "Snyk Blog",
-      "id": "snyk-previews-a-registry-proxy-that-blocks-malic-3c27b2b617",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: hedges 2 > 1"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "artifactory-under-attack-in-the-wild-exploitatio-935822bf12",
       "article_url": "https://www.wiz.io/blog/artifactory-under-attack-in-the-wild-exploitation-of-cve-2026-42016-cve-2026-4201",
       "source_url": "https://www.wiz.io/blog/artifactory-under-attack-in-the-wild-exploitation-of-cve-2026-42016-cve-2026-4201",
@@ -3139,6 +3052,93 @@
         "passed": false,
         "issues": [
           "mild: sentence_words 59 > 45 (The bugs fall into three patterns of misplaced trust in unsafe code: assuming code will not panic (MapWindows::clone, BT)"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Product launch backed by a multi-incident install-time attack timeline, not one product's bug.",
+      "title": "Snyk previews a registry proxy that blocks malicious packages at install",
+      "summary": "Snyk announces Evo Dependency Firewall, a registry proxy that checks each package request against Snyk threat intelligence and policy, with cool-down periods for new releases. Open preview starts December 7 for npm, PyPI, Go and NuGet. Snyk argues code scanning is the wrong control for malicious packages because they run at install, and lists eleven install-time attacks since August 2025, several with valid build provenance.",
+      "lessons": [
+        {
+          "point": "A malicious package is the attack itself, unlike a vulnerable package that an attacker may or may not be able to exploit.",
+          "excerpt": "A vulnerable package contains a flaw that an attacker may be able to exploit",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Valid provenance did not stop these releases. Snyk lists several incidents (keyv, tensorlake, bee-js and others) whose malicious releases carried valid provenance.",
+          "excerpt": "The malicious releases carried valid build provenance, and the code could execute the moment an unsuspecting developer installed a dependency.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Coding agents install packages on their own, some never recorded in the dependency manifest, so manifest-based review misses them.",
+          "excerpt": "An agent might install a package to analyze data, manipulate files, or test an implementation",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The window between publish and takedown is short but exploitable. One incident was removed within 41 minutes, yet dependency bots opened upgrade PRs within six minutes. A cool-down on new releases targets exactly this gap.",
+          "excerpt": "Both releases were removed within 41 minutes of publication, but automated dependency bots opened upgrade PRs within six minutes.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Enforce package policy at the registry, with a cooldown on new releases, for developer machines, CI and agent sandboxes alike.",
+      "tags": [
+        "registry-proxy",
+        "dependency-cooldown",
+        "malicious-packages",
+        "install-time-execution",
+        "provenance",
+        "coding-agents"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Route agent and CI installs through a policy proxy with a cooldown",
+        "detail": "Point npm, PyPI, Go and NuGet clients in developer, CI and agent-sandbox environments at a registry proxy (Snyk's, or your existing Artifactory or Nexus with equivalent rules). Block known-malicious packages and quarantine releases newer than your chosen cool-down window. Log blocked requests, and do not rely on provenance or post-PR scans as the control."
+      },
+      "scores": {
+        "novelty": 20,
+        "relevance": 55,
+        "newness": 83,
+        "credibility": 47.2,
+        "composite": 50.33,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: 'Snyk builds Evo agent controls and a dependency firewall into NVIDIA OpenShell' (data/ai-security.json) and the one-week dependency cooldown entry (data/archive.json); this adds an incident timeline but no new technique.",
+      "related_claims": [
+        "package-installers-run-arbitrary-code-by-default",
+        "import-time-payloads-defeat-install-time-controls"
+      ],
+      "threat": "Malicious npm and PyPI releases run preinstall, postinstall or startup-hook code that steals cloud, CI/CD and AI-agent credentials, and some spread as worms.",
+      "conditions": "Installs happen on developer, CI or agent machines with no registry-level policy, and attacker releases carry valid provenance so provenance checks pass.",
+      "mitigations": "Block known-malicious packages at the registry proxy, quarantine newly published releases for a cool-down period, and centralize dependency policy instead of leaving it to developers or agents.",
+      "source_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+      "article_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/stop-malicious-dependencies-before-they-execute-afd4cea43f.txt",
+      "source_id": "rss:https-snyk-io-blog-feed",
+      "source_rank": 47.2,
+      "discovered_via": "rss",
+      "source_name": "Snyk Blog",
+      "id": "snyk-previews-a-registry-proxy-that-blocks-malic-3c27b2b617",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: hedges 2 > 1"
         ]
       },
       "grounding_score": 1.0
@@ -4485,90 +4485,6 @@
       }
     },
     {
-      "topic": "product-security",
-      "domain": "ps.cloud-infra",
-      "kind": "advisory",
-      "kind_reason": "One vendor appliance's patch bulletin; no exploitation reported.",
-      "title": "HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises",
-      "summary": "HPE fixed 13 flaws in Networking Central On-Premises (COP), two rated CVSS 10.0. Both are hard-coded credentials: one allows unauthenticated SSH login with full admin control, the other lets an unauthenticated remote attacker read or modify sensitive data. The rest include API authentication bypasses, command injection, insecure deserialization, SSRF and CSRF. All were found internally, affect versions 2.5.8.12 and below, and are fixed in 2.5.8.13. HPE is not aware of exploitation.",
-      "lessons": [
-        {
-          "point": "Hard-coded credentials gave unauthenticated network attackers SSH admin on the appliance, so management interfaces must not be reachable from untrusted networks.",
-          "excerpt": "log in to the appliance over SSH and gain full administrative control of the affected appliance",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Beyond the two 10.0 flaws, the bulletin lists many API-layer bugs (auth bypass, deserialization, SSRF, command injection), so one patch closes a broad attack surface.",
-          "excerpt": "Patches for the shortcomings have been released in version 2.5.8.13.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "HPE says no exploitation is known but still urges fast patching because of the flaws' complexity, breadth and impact.",
-          "excerpt": "The company said it's not aware of any of the flaws being exploited in the wild.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "HPE's interim guidance is network segmentation of the CLI and web management interfaces plus accounting controls.",
-          "excerpt": "HPE Networking recommends that the CLI and web-based management interfaces be restricted to a dedicated layer 2 segment/VLAN",
-          "confidence": 0.9,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Upgrade Networking Central On-Premises to 2.5.8.13 and move its management interfaces onto an isolated segment.",
-      "tags": [
-        "hard-coded-credentials",
-        "network-appliance",
-        "patch",
-        "hpe",
-        "authentication-bypass",
-        "management-plane"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Patch HPE Networking Central On-Premises to 2.5.8.13",
-        "detail": "Inventory COP instances at 2.5.8.12 or below and upgrade to 2.5.8.13. Until then, restrict the CLI and web management interfaces to a dedicated layer 2 segment or VLAN and firewall them at layer 3 and above, and turn on accounting and logging of user activity."
-      },
-      "scores": {
-        "novelty": 18,
-        "relevance": 50,
-        "newness": 86,
-        "credibility": 44.9,
-        "composite": 48.63,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "Archive entry 'HPE bulletin HPESBNW05162 lists CVSS 10.0 unauthenticated RCE flaws in ArubaOS' is the same vendor and bulletin pattern; hard-coded credential appliance flaws are a common class.",
-      "related_claims": [],
-      "threat": "Unauthenticated network attackers use hard-coded credentials or API authentication bypasses to take administrative control of Networking Central On-Premises and read or change data and managed device configuration.",
-      "conditions": "COP versions 2.5.8.12 and below with management interfaces or API reachable by the attacker. HPE reports no exploitation in the wild.",
-      "mitigations": "Upgrade to version 2.5.8.13, restrict CLI and web management to a dedicated layer 2 segment or VLAN with layer 3 firewall policies, and enable accounting controls for user activity and resource usage.",
-      "source_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
-      "article_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/hpe-patches-two-10-0-rated-flaws-that-could-allo-1d9d84d5ea.txt",
-      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
-      "source_rank": 44.9,
-      "discovered_via": "rss",
-      "source_name": "The Hacker News",
-      "id": "hpe-patches-maximum-severity-hard-coded-credenti-a023cb01c8",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: summary_sentences 5 > 4"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "malicious-bee-js-npm-release-and-swarm-desktop-r-30416a4c82",
       "topic": "product-security",
       "domain": "ps.supply-chain",
@@ -4985,6 +4901,90 @@
           "published": null
         }
       ]
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "advisory",
+      "kind_reason": "One vendor appliance's patch bulletin; no exploitation reported.",
+      "title": "HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises",
+      "summary": "HPE fixed 13 flaws in Networking Central On-Premises (COP), two rated CVSS 10.0. Both are hard-coded credentials: one allows unauthenticated SSH login with full admin control, the other lets an unauthenticated remote attacker read or modify sensitive data. The rest include API authentication bypasses, command injection, insecure deserialization, SSRF and CSRF. All were found internally, affect versions 2.5.8.12 and below, and are fixed in 2.5.8.13. HPE is not aware of exploitation.",
+      "lessons": [
+        {
+          "point": "Hard-coded credentials gave unauthenticated network attackers SSH admin on the appliance, so management interfaces must not be reachable from untrusted networks.",
+          "excerpt": "log in to the appliance over SSH and gain full administrative control of the affected appliance",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Beyond the two 10.0 flaws, the bulletin lists many API-layer bugs (auth bypass, deserialization, SSRF, command injection), so one patch closes a broad attack surface.",
+          "excerpt": "Patches for the shortcomings have been released in version 2.5.8.13.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "HPE says no exploitation is known but still urges fast patching because of the flaws' complexity, breadth and impact.",
+          "excerpt": "The company said it's not aware of any of the flaws being exploited in the wild.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "HPE's interim guidance is network segmentation of the CLI and web management interfaces plus accounting controls.",
+          "excerpt": "HPE Networking recommends that the CLI and web-based management interfaces be restricted to a dedicated layer 2 segment/VLAN",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Upgrade Networking Central On-Premises to 2.5.8.13 and move its management interfaces onto an isolated segment.",
+      "tags": [
+        "hard-coded-credentials",
+        "network-appliance",
+        "patch",
+        "hpe",
+        "authentication-bypass",
+        "management-plane"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch HPE Networking Central On-Premises to 2.5.8.13",
+        "detail": "Inventory COP instances at 2.5.8.12 or below and upgrade to 2.5.8.13. Until then, restrict the CLI and web management interfaces to a dedicated layer 2 segment or VLAN and firewall them at layer 3 and above, and turn on accounting and logging of user activity."
+      },
+      "scores": {
+        "novelty": 18,
+        "relevance": 50,
+        "newness": 83,
+        "credibility": 44.9,
+        "composite": 47.88,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "verified": true,
+      "prior_art": "Archive entry 'HPE bulletin HPESBNW05162 lists CVSS 10.0 unauthenticated RCE flaws in ArubaOS' is the same vendor and bulletin pattern; hard-coded credential appliance flaws are a common class.",
+      "related_claims": [],
+      "threat": "Unauthenticated network attackers use hard-coded credentials or API authentication bypasses to take administrative control of Networking Central On-Premises and read or change data and managed device configuration.",
+      "conditions": "COP versions 2.5.8.12 and below with management interfaces or API reachable by the attacker. HPE reports no exploitation in the wild.",
+      "mitigations": "Upgrade to version 2.5.8.13, restrict CLI and web management to a dedicated layer 2 segment or VLAN with layer 3 firewall policies, and enable accounting controls for user activity and resource usage.",
+      "source_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "article_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/hpe-patches-two-10-0-rated-flaws-that-could-allo-1d9d84d5ea.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "hpe-patches-maximum-severity-hard-coded-credenti-a023cb01c8",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: summary_sentences 5 > 4"
+        ]
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "product-security",
@@ -6591,88 +6591,6 @@
       "topic": "product-security",
       "domain": "ps.cloud-infra",
       "kind": "story",
-      "kind_reason": "Product launch with a cross-SaaS and cloud attack-path argument, not a single-vendor patch.",
-      "title": "Wiz adds SaaS apps and their AI agents to its graph",
-      "summary": "Wiz extends its Security Graph to 60+ SaaS platforms and the AI agents built inside them, so findings that span SaaS and cloud show up as one issue. Its examples are a public Salesforce portal exposing a cloud key and a public bucket holding a Salesforce secret. It is a product announcement, and the examples are illustrative rather than measured.",
-      "lessons": [
-        {
-          "point": "SaaS attack paths run both ways. A secret in a public cloud bucket can open a SaaS app, and a key in a SaaS record can open a cloud account.",
-          "excerpt": "A publicly readable cloud bucket that holds a Salesforce or Databricks secret gives anyone who finds it a way into those apps",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Prioritize SaaS misconfigurations by what they reach (sensitive data or cloud secrets), not by the setting alone.",
-          "excerpt": "it prioritizes these findings by checking which ones lead to sensitive data, or to secrets that open your cloud",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "Agents built inside SaaS platforms are identities. Inventory the identity each runs as, the data it can read and the tools it can call.",
-          "excerpt": "each agent is an identity with access to company data and tools that can act on it",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "Pasted credentials in tickets, records and chat are what data thieves search for. In the Salesloft Drift case, attackers used stolen OAuth tokens to pull Salesforce data, then searched it for AWS keys.",
-          "excerpt": "In August 2025, attackers used OAuth tokens stolen from the Salesloft Drift integration to pull data from Salesforce orgs, then searched that data for AWS keys and other credentials",
-          "confidence": 0.75,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Scan SaaS records, files and chat for cloud secrets and treat in-SaaS agents as identities with reachable data.",
-      "tags": [
-        "saas-security",
-        "toxic-combinations",
-        "secrets-in-saas",
-        "oauth-tokens",
-        "agent-identity",
-        "attack-paths"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Search SaaS data for cloud keys and review in-SaaS agents",
-        "detail": "Run a secret scan over Salesforce cases, Slack files and ticket attachments for AWS keys and OAuth consumer secrets. List every agent built in your SaaS platforms with the identity it runs as and who may invoke it. Restrict broad-use agents and rotate any key found in data they can read."
-      },
-      "scores": {
-        "novelty": 15,
-        "relevance": 30,
-        "newness": 86,
-        "credibility": 66.9,
-        "composite": 45.03,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": true,
-      "prior_art": "Nearest: Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation (data/product-security.json); the Salesloft Drift campaign is already known, and this post adds no new finding.",
-      "related_claims": [],
-      "threat": "Credentials and secrets sit in SaaS data and public cloud storage, letting attackers pivot between SaaS apps and cloud in either direction.",
-      "conditions": "Public-by-design SaaS portals with loose guest settings, shared secrets in records or files, and broadly usable in-SaaS agents with reachable keys.",
-      "mitigations": "Restrict guest access and who can use each agent, enforce MFA on admin accounts, review service accounts and connected apps, and rotate secrets found in SaaS data.",
-      "source_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
-      "article_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/introducing-wiz-for-saas-protect-critical-busine-ae9d2338b4.txt",
-      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
-      "source_rank": 66.9,
-      "discovered_via": "rss",
-      "source_name": "Wiz Research",
-      "id": "wiz-adds-saas-apps-and-their-ai-agents-to-its-gr-fb39809bcd",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "product-security",
-      "domain": "ps.cloud-infra",
-      "kind": "story",
       "title": "OpenAI and Cisco launch Shirudo, agent-written eBPF shields for unpatched Linux",
       "source_url": "https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html",
       "article_url": "https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html",
@@ -7011,6 +6929,88 @@
       "source_name": "PortSwigger Research",
       "id": "portswigger-turns-its-crlf-desync-research-into-7d245d2471",
       "retrieved_at": "2026-11-05T17:48:32+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "story",
+      "kind_reason": "Product launch with a cross-SaaS and cloud attack-path argument, not a single-vendor patch.",
+      "title": "Wiz adds SaaS apps and their AI agents to its graph",
+      "summary": "Wiz extends its Security Graph to 60+ SaaS platforms and the AI agents built inside them, so findings that span SaaS and cloud show up as one issue. Its examples are a public Salesforce portal exposing a cloud key and a public bucket holding a Salesforce secret. It is a product announcement, and the examples are illustrative rather than measured.",
+      "lessons": [
+        {
+          "point": "SaaS attack paths run both ways. A secret in a public cloud bucket can open a SaaS app, and a key in a SaaS record can open a cloud account.",
+          "excerpt": "A publicly readable cloud bucket that holds a Salesforce or Databricks secret gives anyone who finds it a way into those apps",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Prioritize SaaS misconfigurations by what they reach (sensitive data or cloud secrets), not by the setting alone.",
+          "excerpt": "it prioritizes these findings by checking which ones lead to sensitive data, or to secrets that open your cloud",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Agents built inside SaaS platforms are identities. Inventory the identity each runs as, the data it can read and the tools it can call.",
+          "excerpt": "each agent is an identity with access to company data and tools that can act on it",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "Pasted credentials in tickets, records and chat are what data thieves search for. In the Salesloft Drift case, attackers used stolen OAuth tokens to pull Salesforce data, then searched it for AWS keys.",
+          "excerpt": "In August 2025, attackers used OAuth tokens stolen from the Salesloft Drift integration to pull data from Salesforce orgs, then searched that data for AWS keys and other credentials",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Scan SaaS records, files and chat for cloud secrets and treat in-SaaS agents as identities with reachable data.",
+      "tags": [
+        "saas-security",
+        "toxic-combinations",
+        "secrets-in-saas",
+        "oauth-tokens",
+        "agent-identity",
+        "attack-paths"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Search SaaS data for cloud keys and review in-SaaS agents",
+        "detail": "Run a secret scan over Salesforce cases, Slack files and ticket attachments for AWS keys and OAuth consumer secrets. List every agent built in your SaaS platforms with the identity it runs as and who may invoke it. Restrict broad-use agents and rotate any key found in data they can read."
+      },
+      "scores": {
+        "novelty": 15,
+        "relevance": 30,
+        "newness": 83,
+        "credibility": 66.9,
+        "composite": 44.28,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation (data/product-security.json); the Salesloft Drift campaign is already known, and this post adds no new finding.",
+      "related_claims": [],
+      "threat": "Credentials and secrets sit in SaaS data and public cloud storage, letting attackers pivot between SaaS apps and cloud in either direction.",
+      "conditions": "Public-by-design SaaS portals with loose guest settings, shared secrets in records or files, and broadly usable in-SaaS agents with reachable keys.",
+      "mitigations": "Restrict guest access and who can use each agent, enforce MFA on admin accounts, review service accounts and connected apps, and rotate secrets found in SaaS data.",
+      "source_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
+      "article_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/introducing-wiz-for-saas-protect-critical-busine-ae9d2338b4.txt",
+      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
+      "source_rank": 66.9,
+      "discovered_via": "rss",
+      "source_name": "Wiz Research",
+      "id": "wiz-adds-saas-apps-and-their-ai-agents-to-its-gr-fb39809bcd",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -7895,98 +7895,6 @@
         "score": 100,
         "passed": true,
         "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "id": "stylesmuggler-exploitation-deploys-psk-agent-rat-8b9a1f0f62",
-      "topic": "product-security",
-      "domain": "ps.detection-response",
-      "title": "Imperva tracks StyleSmuggler Magento exploitation dropping the PSK Agent Go RAT",
-      "summary": "Imperva observed a September 9-13, 2026 automated campaign exploiting StyleSmuggler (CVE-2026-75650) in Magento and Adobe Commerce, where PHP in a /paypal/transparent/response/ query string is written to a var/report/ file and then evaluated via GraphQL styles parameters. Payloads pipe psk_agent.sh into bash, which installs a 10.5 MB obfuscated Go RAT (chi_down) with SOCKS5 proxying and persistence, and sometimes a 910-line AES-encrypted PHP webshell that can call libc via PHP FFI. Victims are beaconed back through hostname-bearing DNS lookups, the dropper had 0% VirusTotal detection, and Imperva assesses a likely Chinese-speaking operator with moderate confidence.",
-      "takeaway": "Patching StyleSmuggler does not evict PSK Agent, so hunt for the dropper, webshell and DNS beacons on any Magento host that was exposed.",
-      "tags": [
-        "magento",
-        "adobe-commerce",
-        "stylesmuggler",
-        "cve-2026-75650",
-        "rat",
-        "webshell",
-        "dns-beaconing",
-        "iocs"
-      ],
-      "lessons": [
-        {
-          "point": "The vulnerability is a two-step log-poisoning gadget: attacker PHP is persisted to an error report file, then a GraphQL request loads and evaluates it.",
-          "excerpt": "A second request to /graphql uses attacker-controlled styles parameters to load the poisoned report file and evaluate the embedded PHP.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "DNS lookups alone confirm successful execution to the operator, so blocking HTTP egress does not hide which hosts were compromised.",
-          "excerpt": "the lookup alone could confirm that code execution had succeeded—even if the HTTP connection was blocked or failed",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The webshell uses PHP FFI to call libc directly, which survives disable_functions hardening of the usual exec primitives.",
-          "excerpt": "One of the more notable uses PHP’s Foreign Function Interface to call functions in libc directly",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "File reputation is useless here; detection has to cover the chain from the exploit request through shell spawning, egress and persistence.",
-          "excerpt": "The dropper’s 0% VirusTotal detection rate shows why file reputation alone is insufficient.",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Hunt Magento hosts for PSK Agent artifacts after patching",
-        "detail": "Apply Adobe's VULN-39341 hotfix. Then search writable/executable dirs ($HOME, /tmp, /var/tmp, /dev/shm) for psk_agent.sh and chi_down, check cron and systemd for persistence, look for processes masquerading as kworker, fc-cache or chronyd, and look for zer4.php or other new PHP files under pub/media/. Alert on DNS lookups under 0f851bdc9d.ddns.1433.eu.org and on web-server processes contacting dynamic DNS domains or UDP/123. Disable PHP FFI where not needed, and rotate the Magento encryption key, DB, admin, payment-gateway and integration secrets on any host with indicators."
-      },
-      "scores": {
-        "novelty": 35,
-        "relevance": 60,
-        "newness": 16,
-        "credibility": 69.6,
-        "composite": 42.94,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": false,
-      "verify_reason": "factual",
-      "verify_note": "Lesson 3 says the FFI webshell survives disable_functions hardening; Imperva only says it is 'potentially preserving command execution'.",
-      "prior_art": "Core claim: StyleSmuggler is a shared access vector with multiple operators deploying distinct post-exploitation kits; this one is PSK Agent with DNS success beaconing and an FFI webshell. Nearest existing entry is product-security's 'Exploited Adobe Commerce and Magento upload flaw can lead to code execution' (CVE-2026-48356, a different bug). Earlier StyleSmuggler research documented a Rust backdoor; this post adds a new payload family and IOCs rather than a new technique class.",
-      "related_claims": [
-        "signature-based-detection-fails-on-llm-authored-malware"
-      ],
-      "threat": "Opportunistic, automated exploitation of internet-exposed Magento and Adobe Commerce stores via CVE-2026-75650 to install a persistent Go RAT, an encrypted PHP webshell and DNS-based victim tracking, with likely access to payment-gateway and store secrets.",
-      "conditions": "Magento or Adobe Commerce store without the VULN-39341 hotfix, reachable from the Internet, with writable var/report or log files and a web-server account able to execute shell commands or reach outbound HTTP/DNS.",
-      "mitigations": "Apply VULN-39341 and verify it; treat hosts with any indicator as fully compromised; hunt for psk_agent.sh, chi_down, zer4.php and masquerading processes; monitor and restrict web-server egress and dynamic-DNS lookups; disable PHP FFI and unneeded exec functions; rotate all secrets accessible to the web-server account; block listed IOCs.",
-      "source_url": "https://www.imperva.com/blog/stylesmuggler-exploitation-deploys-psk-agent-rat-against-magento-stores/",
-      "article_url": "https://www.imperva.com/blog/stylesmuggler-exploitation-deploys-psk-agent-rat-against-magento-stores/",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-02",
-      "discovered_via": "rss",
-      "source_id": "rss:https-www-imperva-com-blog-feed",
-      "source_rank": 69.6,
-      "source_topics": [
-        "product-security",
-        "ai-security"
-      ],
-      "source_name": "Imperva Threat Research",
-      "raw_path": "data/_raw/stylesmuggler-exploitation-deploys-psk-agent-rat-8b9a1f0f62.txt",
-      "retrieved_at": "2026-11-03T17:55:41+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: acronyms 9 > 3 (PSK, PHP, MB, SOCKS5, FFI, VULN, HOME, UDP, DB)"
-        ]
       },
       "grounding_score": 1.0
     },
@@ -9364,10 +9272,10 @@
       "scores": {
         "novelty": 10,
         "relevance": 25,
-        "newness": 84,
+        "newness": 83,
         "credibility": 66.2,
-        "composite": 41.43,
-        "scored_at": "2026-12-04T03:53:43+00:00"
+        "composite": 41.18,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
       "prior_art": "Pool has Trail of Bits on cryptographic agility and Wiz's own May PQC launch.",
       "related_claims": [],
@@ -9640,93 +9548,6 @@
         "score": 100,
         "passed": true,
         "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "id": "what-exploited-vulnerabilities-have-in-common-a-9dd83b663b",
-      "topic": "product-security",
-      "domain": "ps.detection-response",
-      "title": "Microsoft finds 78% of exploited CVEs are takeover-class bugs",
-      "summary": "Microsoft analyzed about 383,000 published CVEs against roughly 2,000 exploited in the wild and found exploitation concentrates in server-side RCE, local privilege escalation, client-side RCE and auth bypass, while XSS and DoS shrink sharply in the exploited set. Its own exposure-management data shows median patch times of about two weeks on Windows workstations, over a month on Windows servers, 10+ weeks on Linux servers and over a year on network appliances, while CISA KEV timelines have collapsed to a 3-day median in 2026. The second half of the post is a pitch for Defender EASM, MDVM and attack-path analysis.",
-      "takeaway": "Prioritize takeover-class bugs on exposed, highly privileged servers and appliances first, because those are both the most exploited and the slowest patched.",
-      "tags": [
-        "vulnerability-management",
-        "exploitation-data",
-        "prioritization",
-        "cisa-kev",
-        "patch-latency",
-        "vendor-blog"
-      ],
-      "lessons": [
-        {
-          "point": "The exploited set is a tiny and differently shaped slice of the CVE population, so CVSS-wide patch queues waste effort on classes attackers rarely use.",
-          "excerpt": "Server-side RCE rises from 20% of published CVEs to 37% of exploited CVEs, local privilege escalation from 11% to 18%, and client-side RCE from 4% to 13%.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Patch latency is worst exactly where exposure is highest, with network appliances lagging by more than a year at the median.",
-          "excerpt": "It stretches to 10+ weeks on Linux Servers and for applications running on MacOS, and beyond a year on network appliances.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Time from CVE publication to KEV listing has collapsed in 2026, which Microsoft partly attributes to AI-assisted exploit development.",
-          "excerpt": "2026 data up to September already have that number dropping to 20 days, with a median of only 3 days since publication.",
-          "confidence": 0.72,
-          "grounded": true
-        },
-        {
-          "point": "Takeover classes dominate real-world exploitation and are the earliest place to break an attack chain.",
-          "excerpt": "account for 78% of real-world exploited vulnerabilities",
-          "confidence": 0.78,
-          "grounded": true
-        }
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Rank patch queues by impact class and asset exposure",
-        "detail": "Score each open CVE by whether it is a takeover class (server-side RCE, auth bypass, LPE, client-side RCE) and by the exposure of the asset (internet-facing, privileged service identities, reach to critical data). Patch or compensate for takeover bugs on exposed servers and appliances first, and set explicit service-level agreements (SLAs) for appliances since their median patch time is the longest. Use KEV and exploit-availability signals rather than CVSS alone."
-      },
-      "scores": {
-        "novelty": 30,
-        "relevance": 58,
-        "newness": 16,
-        "credibility": 70.8,
-        "composite": 41.02,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "verified": false,
-      "verify_reason": "factual",
-      "verify_note": "Lesson 3 attributes faster KEV listing partly to AI-assisted exploit development as Microsoft's finding; the post only says 'industry research suggests' it, and the timing figures come from CISA data.",
-      "prior_art": "Core claim: exploitation concentrates in a small set of takeover-class CVEs, so prioritize by impact and exposure. This restates well-known findings from VulnCheck State of Exploitation, EPSS research and CISA KEV analyses (which the post itself cites). The product-security corpus has many individual KEV and exploited-CVE entries (Ivanti, F5 BIG-IP, Cisco ASA, Plex) and a 'Prioritize edge exposure' actionable, but no aggregate dataset entry; the new data is Microsoft's own patch-latency medians by platform.",
-      "related_claims": [
-        "agent-orchestrated-attacks-compress-human-attack-timelines"
-      ],
-      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/02/exploited-vulnerabilities-common-data-driven-analysis-real-world-attacks/",
-      "article_url": "https://www.microsoft.com/en-us/security/blog/2026/11/02/exploited-vulnerabilities-common-data-driven-analysis-real-world-attacks/",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-02",
-      "discovered_via": "rss",
-      "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
-      "source_rank": 70.8,
-      "source_topics": [
-        "ai-security",
-        "product-security"
-      ],
-      "source_name": "Microsoft Security Blog",
-      "raw_path": "data/_raw/what-exploited-vulnerabilities-have-in-common-a-9dd83b663b.txt",
-      "retrieved_at": "2026-11-03T17:55:41+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: sentence_words 46 > 45 (Its own exposure-management data shows median patch times of about two weeks on Windows workstations, over a month on Wi)"
-        ]
       },
       "grounding_score": 1.0
     },
@@ -10122,86 +9943,6 @@
         "issues": []
       },
       "grounding_score": 1.0
-    },
-    {
-      "candidate_id": "critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47",
-      "topic": "product-security",
-      "domain": "ps.appsec",
-      "kind": "advisory",
-      "kind_reason": "Single WordPress plugin CVE with a patch and mitigation notice.",
-      "title": "Attackers exploit WP Rocket WordPress plugin RCE six days after patch",
-      "source_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
-      "summary": "SecurityWeek, citing Patchstack, reports that CVE-2026-125812 (CVSS 9.8) in WP Rocket 3.15 through 3.24.1 lets an attacker submit a crafted page-optimization report so the site downloads attacker-controlled content and saves it as a PHP file, giving unauthenticated code execution. The fix shipped in 3.24.2 on November 19 and exploitation began November 25, becoming automated campaigns within a day.",
-      "takeaway": "Patch within days for internet-facing plugins, and after patching hunt for planted files and accounts because the update does not clean prior compromise.",
-      "lessons": [
-        {
-          "point": "Exploitation of a critical plugin flaw began within about six days of the patch, and was automated and large-scale within a day.",
-          "excerpt": "Within a day the activity had turned into automated campaigns, with tens of thousands of blocked attempts on November 26 alone,",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Exposure depends on non-default but commonly enabled features, so check actual configuration rather than assuming defaults protect you.",
-          "excerpt": "can only be triggered on deployments with the LazyLoad for CSS background images or the Self-host Google Fonts feature enabled.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Patching does not undo a prior compromise, so incident-response checks for dropped files and accounts are needed after updating.",
-          "excerpt": "The update does not remove the files or accounts the attackers created on sites compromised before patching.",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "wordpress",
-        "rce",
-        "n-day-exploitation",
-        "patch-gap",
-        "file-write"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Update WP Rocket to 3.24.2 and hunt for planted PHP files",
-        "detail": "Update to 3.24.2 or later. Where updating is not possible (for example expired licenses), disable LazyLoad for CSS background images and Self-host Google Fonts. Then check the web root and cache directories for unexpected PHP files and new admin accounts created since November 19, and review logs for crafted performance-report requests."
-      },
-      "scores": {
-        "novelty": 10,
-        "relevance": 30,
-        "newness": 86,
-        "credibility": 45.5,
-        "composite": 40.33,
-        "scored_at": "2026-12-03T18:47:09+00:00"
-      },
-      "prior_art": "Ledger already has 'Attackers exploit new WordPress remote code execution flaw within hours of patch' and other WordPress plugin exploitation items; this is another instance of the same n-day pattern.",
-      "related_claims": [],
-      "threat": "Unauthenticated remote code execution via a crafted report that makes the site fetch attacker-controlled content and store it as a PHP file.",
-      "conditions": "WP Rocket 3.15 through 3.24.1 with LazyLoad for CSS background images or Self-host Google Fonts enabled (both off by default, commonly on).",
-      "mitigations": "Update to 3.24.2; disable the two features if unable to update; remove attacker-created files and accounts on already-compromised sites; use the available mitigation helper plugin for multi-site fleets.",
-      "verified": true,
-      "article_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-www-securityweek-com-feed",
-      "source_rank": 45.5,
-      "source_topics": [
-        "product-security",
-        "ai-security"
-      ],
-      "source_name": "SecurityWeek",
-      "id": "attackers-exploit-wp-rocket-remote-code-executio-b971b40b16",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted title, takeaway, summary, lessons[0].point, lessons[1].point, lessons[2].point, actionable.detail",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
     },
     {
       "topic": "product-security",
@@ -10919,6 +10660,86 @@
         ],
         "at": "2026-10-28T16:53:07+00:00"
       }
+    },
+    {
+      "candidate_id": "critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Single WordPress plugin CVE with a patch and mitigation notice.",
+      "title": "Attackers exploit WP Rocket WordPress plugin RCE six days after patch",
+      "source_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+      "summary": "SecurityWeek, citing Patchstack, reports that CVE-2026-125812 (CVSS 9.8) in WP Rocket 3.15 through 3.24.1 lets an attacker submit a crafted page-optimization report so the site downloads attacker-controlled content and saves it as a PHP file, giving unauthenticated code execution. The fix shipped in 3.24.2 on November 19 and exploitation began November 25, becoming automated campaigns within a day.",
+      "takeaway": "Patch within days for internet-facing plugins, and after patching hunt for planted files and accounts because the update does not clean prior compromise.",
+      "lessons": [
+        {
+          "point": "Exploitation of a critical plugin flaw began within about six days of the patch, and was automated and large-scale within a day.",
+          "excerpt": "Within a day the activity had turned into automated campaigns, with tens of thousands of blocked attempts on November 26 alone,",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Exposure depends on non-default but commonly enabled features, so check actual configuration rather than assuming defaults protect you.",
+          "excerpt": "can only be triggered on deployments with the LazyLoad for CSS background images or the Self-host Google Fonts feature enabled.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Patching does not undo a prior compromise, so incident-response checks for dropped files and accounts are needed after updating.",
+          "excerpt": "The update does not remove the files or accounts the attackers created on sites compromised before patching.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "wordpress",
+        "rce",
+        "n-day-exploitation",
+        "patch-gap",
+        "file-write"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Update WP Rocket to 3.24.2 and hunt for planted PHP files",
+        "detail": "Update to 3.24.2 or later. Where updating is not possible (for example expired licenses), disable LazyLoad for CSS background images and Self-host Google Fonts. Then check the web root and cache directories for unexpected PHP files and new admin accounts created since November 19, and review logs for crafted performance-report requests."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 30,
+        "newness": 83,
+        "credibility": 45.5,
+        "composite": 39.58,
+        "scored_at": "2026-12-04T06:28:18+00:00"
+      },
+      "prior_art": "Ledger already has 'Attackers exploit new WordPress remote code execution flaw within hours of patch' and other WordPress plugin exploitation items; this is another instance of the same n-day pattern.",
+      "related_claims": [],
+      "threat": "Unauthenticated remote code execution via a crafted report that makes the site fetch attacker-controlled content and store it as a PHP file.",
+      "conditions": "WP Rocket 3.15 through 3.24.1 with LazyLoad for CSS background images or Self-host Google Fonts enabled (both off by default, commonly on).",
+      "mitigations": "Update to 3.24.2; disable the two features if unable to update; remove attacker-created files and accounts on already-compromised sites; use the available mitigation helper plugin for multi-site fleets.",
+      "verified": true,
+      "article_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.5,
+      "source_topics": [
+        "product-security",
+        "ai-security"
+      ],
+      "source_name": "SecurityWeek",
+      "id": "attackers-exploit-wp-rocket-remote-code-executio-b971b40b16",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted title, takeaway, summary, lessons[0].point, lessons[1].point, lessons[2].point, actionable.detail",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "topic": "product-security",
@@ -16849,10 +16670,10 @@
       "scores": {
         "novelty": 3,
         "relevance": 6,
-        "newness": 84,
+        "newness": 83,
         "credibility": 60.0,
-        "composite": 32.7,
-        "scored_at": "2026-12-04T03:53:43+00:00"
+        "composite": 32.45,
+        "scored_at": "2026-12-04T06:28:18+00:00"
       },
       "prior_art": "Pool claim long-lived-cloud-credentials-are-obsolete covers the topic; this adds nothing.",
       "related_claims": [],
