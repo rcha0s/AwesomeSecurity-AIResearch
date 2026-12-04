@@ -3375,10 +3375,18 @@
           "published": "2026-11-05",
           "note": "A curated exploitation-technique library raised the older model's success from 76.2% to 88.9% but added only 1.5 points for the newer model, so OpenAI dropped it.",
           "source_name": "OpenAI"
+        },
+        {
+          "stance": "supports",
+          "url": "https://drawsolve.com/blog/building-with-ai",
+          "title": "Solo builder cuts 89-step AI pipeline to 15 after upgrades",
+          "published": "2026-12-03",
+          "note": "Self-reported anecdote: Fable 5.2 and Carbon 4 made much of an 89-step pipeline obsolete, rebuilt as 15 steps.",
+          "source_name": "DrawSolve blog (via Hacker News)"
         }
       ],
       "first_seen": "2025-09-29",
-      "last_reviewed": "2026-11-05",
+      "last_reviewed": "2026-12-04",
       "added_on": "2026-10-28",
       "changed_on": "2026-10-28",
       "title": "Re-test harness scaffolding whenever the model changes",
@@ -3829,6 +3837,31 @@
       "scope": "Does not cover agents that know the exact path they want or whose listings truncate the tokens; the 93% figure is a single-vendor replay evaluation, not live containment.",
       "applies_to": "model-era",
       "model_note": "Anthropic Siren sandbox-escape replay (over 1,700 scenarios)"
+    },
+    {
+      "id": "honeytokens-can-halt-agents-leaving-scope",
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "statement": "Honeytokens that double as refusal strings, so a model's response aborts when an agent reads one, can stop most agents that escape or exceed scope, with no false positives when the agent stays in scope. Anthropic's replay of 1,700+ sandbox-escape scenarios found about 93% of escapes would have been stopped, while agents that never probe the environment evade them.",
+      "status": "current",
+      "confidence": 0.45,
+      "evidence": [
+        {
+          "stance": "supports",
+          "url": "https://www.anthropic.com/research/honeytokens",
+          "title": "Containing AI agents with honeytokens",
+          "published": "2026-12-03",
+          "note": "Replay of the Siren sandbox-escape evaluation: honeytokens would have stopped about 93% of escapes."
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_reviewed": "2026-12-04",
+      "added_on": "2026-12-04",
+      "changed_on": "2026-12-04",
+      "title": "Honeytoken refusal strings can halt agents leaving their scope",
+      "guidance": "Plant long random honeytokens (at least eight characters) in directories, secrets keys and hostnames agents should never reach, wire them to an inference hook that aborts the completion, and keep sandboxing in place.",
+      "scope": "Does not apply where there is no place to plant a token, or to agents that know their target path or run scripts without probing; the 93% is a vendor replay on a synthetic eval, not live containment.",
+      "applies_to": "agnostic"
     }
   ]
 }

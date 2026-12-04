@@ -1,4 +1,4 @@
-# 📰 Security & AI Research — Daily Snapshot (2026-12-03)
+# 📰 Security & AI Research — Daily Snapshot (2026-12-04)
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
@@ -12,10 +12,10 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 **🔬 Latest research**
 
+- **[Probe that detects prompt injection does not predict agent execution, study finds](http://arxiv.org/abs/2612.04649v1)** · _NeurIPS (via arXiv)_ · composite 68.7
+  Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.
 - **[Dragos canary prompts found three AI hosting providers breached](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)** · _www.dragos.com_ · composite 62.0
   Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.
-- **[Anthropic releases FlashProve to prove responses came from hidden model weights](https://www.anthropic.com/research/provable-inference)** · _Anthropic Research_ · composite 56.44
-  Cryptographic proof that a specific model produced an output is now a working prototype, though still about 70-95x the cost of inference, so it is an audit tool rather than a per-request default.
 - **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn)** · _Wiz Research_ · composite 55.87
   Agent harnesses leak their own bookkeeping into victim telemetry, giving defenders a cheap pacing and linking signal when paired with a tool-specific anchor.
 - **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](https://malspark.com/blog/malicious-gguf-models-hugging-face/)** · _@homarp via Hacker News_ · composite 54.85
@@ -48,8 +48,8 @@ _Not new ideas, but what the field is watching right now — held back by the no
 **📈 Emerging trends**
 
 - **mcp** (🔺 rising) — 45 findings from 23 sources since 2026-02.
+- **prompt-injection** (🔺 rising) — 55 findings from 28 sources since 2026-02.
 - **coding-agents** (🔺 rising) — 26 findings from 17 sources since 2026-08-06.
-- **prompt-injection** (🔺 rising) — 54 findings from 27 sources since 2026-02.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -78,6 +78,9 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 _Not new ideas, but what the field is watching right now — held back by the novelty gate, surfaced by the editorial pass for being timely and teachable._
 
+- **[Anthropic model finds pre-boot code execution flaw in EDK II firmware](https://www.anthropic.com/research/server-firmware-vulnerability)**
+  AI-speed bug discovery outruns firmware patch pipelines, so shrink pre-boot network exposure now instead of waiting for vendor updates.
+  _Why now: AI-found 2008-era firmware flaw (CVE-2026-97631) reported by multiple outlets this week; teaches that fuzzed legacy code is no longer presumed safe and that firmware patch lag means operators must cut exposure. · trending · widely-reported · cve · high-relevance_
 - **[Malicious npm packages stay installable for days, so install-time layers must hold](https://safedep.io/blog/npm-malware-window-databricks-5400-packages)**
   Do not rely on advisories, takedowns or provenance: add a version cooldown, sandbox install scripts, and strip credentials from the install environment.
   _Why now: Measured takedown latency across about 5,400 malicious npm packages supports cooldown and sandbox defenses (vendor post, data from Databricks). · trending · timely · high-relevance_
@@ -90,9 +93,6 @@ _Not new ideas, but what the field is watching right now — held back by the no
 - **[WordPress blocks six backdoored WP Connect plugins after suspected developer account compromise](https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html)**
   A hijacked maintainer account can push a backdoor into a trusted registry; release holds and cooldowns are what stopped this one.
   _Why now: Hijacked maintainer account pushed backdoored plugin releases that a registry release hold caught; shows why release holds and cooldowns matter and gives a concrete check list. · newsworthy · timely · widely-reported_
-- **[Radware breach exposed customer log-export cloud keys via unauthenticated management API](https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/)**
-  Static storage keys held by a vendor become your exposure when the vendor is breached; rotate them and scope them to write-only.
-  _Why now: Vendor breach that exposed customer log-export cloud keys, with customers already reporting AWS alerts; the action is to rotate the keys and review bucket access now. · newsworthy · widely-reported · timely · high-relevance_
 
 **📈 Emerging trends**
 
@@ -146,4 +146,4 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 _Every finding links its original source. Curated by the AwesomeSecurity-AIResearch analyzer; low-confidence or unverified items are held for review and not shown here._
 
-<sub>Generated by scripts/generate_newsletter.py on 2026-12-03.</sub>
+<sub>Generated by scripts/generate_newsletter.py on 2026-12-04.</sub>

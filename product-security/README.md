@@ -2,13 +2,20 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [105 held for review](../REVIEW.md)._
+_10 vetted findings · updated 2026-12-04 · ranked by composite · findings from the latest 31 days · [107 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Anthropic model finds pre-boot code execution flaw in EDK II firmware](https://www.anthropic.com/research/server-firmware-vulnerability)**
+  _Why now: AI-found 2008-era firmware flaw (CVE-2026-97631) reported by multiple outlets this week; teaches that fuzzed legacy code is no longer presumed safe and that firmware patch lag means operators must cut exposure. · trending · widely-reported · cve · high-relevance_
+- **[Linux kernel Netfilter flaw lets crafted IPv6 packets bypass firewall rules](https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/)**
 - **[Intuit and OpenAI open-source NightFalcon to find workflow security flaws](https://openai.com/business/customer-stories/intuit)**
+- **[Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)**
+- **[American Bar Association website down over a week after AI-powered attack](https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/)**
+- **[CODESYS flaw CVE-2026-127148 lets unauthenticated attackers run code on industrial controllers](https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html)**
+- **[DoorDash discloses user data theft by attackers using automated AI tools](https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/)**
 - **[JetBrains patches critical TeamCity flaw that lets attackers hijack build agents](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html)**
 - **[Lunex stealer hits European hospitality firms with new script-based delivery chain](https://thehackernews.com/2026/12/lunex-stealer-targets-european.html)**
 - **[vBulletin remote code execution flaw now has a public exploit](https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html)**
@@ -18,6 +25,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises](https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html)**
 - **[ESET finds TZRat Android malware that streams victim screens through ADB](https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html)**
 - **[GoDaddy uses OpenAI Daybreak to automate pentesting on every release](https://openai.com/business/customer-stories/godaddy)**
+- **[AI agents used to steal 737,793 payment card numbers from payment platforms](https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012)**
 - **[Google patches 229 vulnerabilities in Chrome 158, including 21 critical ones](https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/)**
 - **[Rival Security emerges from stealth with $10 million for security AI agents](https://www.securityweek.com/rival-security-launches-with-10-million-and-a-pay-for-results-pricing-model/)**
 - **[AI-assisted attacker planted PHP shells on three ISP servers in 13 minutes](https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html)**

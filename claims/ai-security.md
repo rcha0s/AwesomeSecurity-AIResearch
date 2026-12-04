@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_31 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-03_
+_32 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-04_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -677,6 +677,26 @@ A harmful goal split across several agent skills that each look benign can get p
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [Stealth Apart, Harm Together: Skill Cascading Attacks on Skill-Based Agent Systems](http://arxiv.org/abs/2609.30383v1) | Sep 24, 2026 |
+
+</details>
+
+<a id="claim-honeytokens-can-halt-agents-leaving-scope"></a>
+
+### Honeytoken refusal strings can halt agents leaving their scope
+
+`honeytokens-can-halt-agents-leaving-scope` · confidence **0.45** · model-agnostic · Agent & Harness Security · standing since Dec 4, 2026
+
+Honeytokens that double as refusal strings, so a model's response aborts when an agent reads one, can stop most agents that escape or exceed scope, with no false positives when the agent stays in scope. Anthropic's replay of 1,700+ sandbox-escape scenarios found about 93% of escapes would have been stopped, while agents that never probe the environment evade them.
+
+**Do this —** Plant long random honeytokens (at least eight characters) in directories, secrets keys and hostnames agents should never reach, wire them to an inference hook that aborts the completion, and keep sandboxing in place.
+
+**Conditions —** Does not apply where there is no place to plant a token, or to agents that know their target path or run scripts without probing; the 93% is a vendor replay on a synthetic eval, not live containment.
+
+<details><summary>Evidence (1)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Containing AI agents with honeytokens](https://www.anthropic.com/research/honeytokens) | Dec 3, 2026 |
 
 </details>
 

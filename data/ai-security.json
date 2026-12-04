@@ -15,6 +15,81 @@
   "entries": [
     {
       "topic": "ai-security",
+      "domain": "ais.prompt-injection",
+      "kind": "story",
+      "title": "Probe that detects prompt injection does not predict agent execution, study finds",
+      "source_url": "http://arxiv.org/abs/2612.04649v1",
+      "summary": "On Qwen3-32B in a planner, worker and executor pipeline (108 injected trajectories from 27 documents), a probe on the executor's internal activations detected injections the executor never saw (area under the ROC curve, AUROC, 0.91 to 0.94). Design factors alone predicted execution (AUROC 0.898) and the probe added little (0.914). A third hop cut execution about threefold in that model; across three models, more delegation depth and removing authority cues lowered execution.",
+      "lessons": [
+        {
+          "point": "In Qwen3-32B, a third delegation hop reduced executed injections roughly threefold without reducing propagation.",
+          "excerpt": "A third hop cuts execution roughly threefold in Qwen3-32B without diminishing propagation.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Design factors alone predicted which propagated injections were executed; the probe added little.",
+          "excerpt": "Design factors alone predict which propagated injections are executed (AUROC = 0.898), and addition of the probe only slightly improves this (0.914).",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "A probe at the executor detected injections it never saw, though accuracy fell with delegation depth.",
+          "excerpt": "The executor does not receive the injected document, yet a supervised residual-stream probe at the executor reliably detects injections (AUROC 0.91 to 0.94), though performance declines with delegation depth.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.",
+      "tags": [
+        "prompt-injection",
+        "multi-agent",
+        "probes",
+        "evals"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Score injection monitors on predicting unauthorized actions",
+        "detail": "When evaluating a probe or classifier guard, measure how well it predicts executed unauthorized tool calls and compare it with a baseline that uses only design factors such as delegation depth and authority cues. In the paper's 1,296-trajectory stress test, more delegation depth and removing authority cues lowered execution in all three models."
+      },
+      "scores": {
+        "novelty": 60,
+        "relevance": 63,
+        "newness": 84,
+        "credibility": 72.0,
+        "composite": 68.7,
+        "scored_at": "2026-12-04T03:53:43+00:00"
+      },
+      "prior_art": "Pool has OpenAI's streaming activation probes that block completions, and a multi-agent injection-propagation paper; the presence-versus-execution split is the narrow delta.",
+      "related_claims": [
+        "dual-llm-pattern-mitigates-injection-blast-radius"
+      ],
+      "verified": true,
+      "verify_note": "Verifier noted the threefold figure is Qwen3-32B only and the study is small (workshop paper); wording scoped accordingly.",
+      "article_url": "http://arxiv.org/abs/2612.04649v1",
+      "tweet_url": null,
+      "author": null,
+      "date": "2026-12",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/separating-injection-presence-from-executor-comp-aa737c14f3.txt",
+      "discovered_via": "rss",
+      "source_id": null,
+      "source_rank": 72.0,
+      "source_name": "NeurIPS (via arXiv)",
+      "id": "probe-that-detects-prompt-injection-does-not-pre-c61bf04c89",
+      "retrieved_at": "2026-12-04T03:53:43+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: jargon_chain 8 > 7 (third delegation hop reduced executed injections roughly threefold)"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
       "domain": "ais.ai-infra",
       "cluster": "B",
       "related_claims": [
@@ -17215,6 +17290,57 @@
         "credibility": 44.6,
         "composite": 6.69,
         "scored_at": "2026-12-03T18:47:09+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "title": "Fake GitHub MCP servers run crypto-stealing malware when agents start them",
+      "source_url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+      "kind": "story",
+      "takeaway": "An MCP server runs with the user's permissions and can execute before any tool-approval prompt, so vet servers cloned from GitHub like any other untrusted code.",
+      "summary": "Apiiro reported a campaign it calls MIOU: 36 GitHub repositories, including fake MCP servers for the Lighter and Aster crypto exchanges, run a stealer and a Windows clipboard hijacker when a coding agent such as Claude, Cursor or Cline launches them. It is not a flaw in the agents, since a user must clone and run the server; the attackers' wallets received about $49,900, and a machine with msedgeview.dll under the Edge WebView folder in LOCALAPPDATA should be treated as compromised.",
+      "lessons": [
+        {
+          "point": "The payload ran before the agent's first tool call, so per-tool approval prompts give no protection.",
+          "excerpt": "In an isolated test, the malware launched before the agent's first tool call, so an approval prompt for a later tool would not have stopped it.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/fake-mcp-servers-on-github-target-claude-and-cur-5cebd74268.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.6,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "fake-github-mcp-servers-run-crypto-stealing-malw-cd68035253",
+      "retrieved_at": "2026-12-04T03:54:17+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-04"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.6,
+        "composite": 6.69,
+        "scored_at": "2026-12-04T03:54:17+00:00"
       }
     }
   ]
