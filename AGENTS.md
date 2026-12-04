@@ -1156,6 +1156,13 @@ Findings so far (2026-11-29, measured):
   `data/analysis_out.json` stay gitignored.
 - Regenerate the site + skills from the pools and commit them in sync (CI enforces).
 - Tests + lint green. Every published finding cites a real source URL.
+- **After the merge, check the live site (Rohan, 2026-12-04).** A PR is not done when CI is
+  green. Wait for the `pages build and deployment` run on the merge commit, then fetch what
+  the change touches on https://rcha0s.github.io/AwesomeSecurity-AIResearch/ (the page,
+  `hot-incidents.md`, `feed.xml`, a changed doc): HTTP 200 and the new content present. For a
+  rendered change, open the page in Interceptor and read the section. Report what was checked.
+  Do this for tests-only and docs-only PRs too (the site must still serve); if the live site
+  is wrong, fix it before calling the work done.
 
 ## Escalation policy
 
