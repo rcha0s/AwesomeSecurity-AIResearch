@@ -82,13 +82,26 @@ COMMITTED = hot.load()  # read at import, before the sandbox fixture redirects D
 
 
 def entry() -> dict:
-    return copy.deepcopy(COMMITTED[0])
+    """NGINX2Root: wide-coverage and ubiquitous, the template the add tests reshape."""
+    return copy.deepcopy(next(r for r in COMMITTED if r["id"] == "nginx2root"))
 
 
-def test_the_committed_file_is_valid_and_leads_with_both_incidents():
+def test_the_committed_file_is_valid_and_newest_update_leads():
     rows = copy.deepcopy(COMMITTED)
     assert hot.validate(rows) == []
-    assert [r["id"] for r in rows][:2] == ["nginx2root", "java4shell"]
+    assert [r["id"] for r in rows] == [
+        "drupal-fail2install",
+        "vcenter-armory-castle",
+        "nginx2root",
+        "java4shell",
+    ]
+
+
+def test_the_hand_written_pair_clears_the_bar_on_exploitation_and_four_outlets():
+    for row in COMMITTED:
+        if row["id"] in ("drupal-fail2install", "vcenter-armory-castle"):
+            assert row["bar"] == ["exploited", "wide-coverage"]
+            assert len({hot._host(x["url"]) for x in row["sources"]}) >= 4
 
 
 def test_an_entry_off_the_bar_is_rejected():
@@ -137,16 +150,21 @@ def test_duplicate_ids_and_overlong_fields_are_rejected():
 
 def test_old_incidents_leave_the_section():
     rows = copy.deepcopy(COMMITTED)
-    assert len(hot.active(rows, "2026-11-20", 30)) == 2
+    assert len(hot.active(rows, "2026-11-20", 30)) == 4
+    assert [r["id"] for r in hot.active(rows, "2026-12-20", 30)] == [
+        "drupal-fail2install",
+        "vcenter-armory-castle",
+    ]
     assert hot.active(rows, "2027-01-30", 30) == []
 
 
 def test_readme_section_states_the_bar_and_links_each_incident():
-    lines = hot.readme_lines(COMMITTED, "https://site.example/")
+    lines = hot.readme_lines(COMMITTED, "https://site.example/", limit=4)
     text = "\n".join(lines)
     assert lines[0] == "## Hot incidents"
     assert "Routine advisories and patch roundups never qualify" in text
-    assert "?hot=nginx2root#week" in text and "?hot=java4shell#week" in text
+    for hot_id in ("nginx2root", "java4shell", "vcenter-armory-castle", "drupal-fail2install"):
+        assert f"?hot={hot_id}#week" in text
     assert hot.readme_lines([], "https://site.example/") == []
 
 
@@ -156,7 +174,12 @@ def test_feeds_carry_every_summary_field():
     for field in ("Root cause", "Conditions", "Fix"):
         assert field in md
     data = json.loads(hot.render_json(rows, "2026-11-19"))
-    assert {r["id"] for r in data["incidents"]} == {"nginx2root", "java4shell"}
+    assert {r["id"] for r in data["incidents"]} == {
+        "nginx2root",
+        "java4shell",
+        "vcenter-armory-castle",
+        "drupal-fail2install",
+    }
 
 
 # --- the scan's hot fast path -----------------------------------------------------
