@@ -1,6 +1,6 @@
 # Agent efficiency: what to change in your harness
 
-_Generated 2026-12-03 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
+_Generated 2026-12-04 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Contested claims have evidence on both sides; weigh them before acting. New research lists the last month of findings that have not necessarily changed a claim yet.
 
@@ -182,6 +182,22 @@ Evidence, newest first:
 
 ## Work efficiency (6 claims)
 
+### Re-test harness scaffolding whenever the model changes
+
+`retest-harness-scaffolding-on-model-change` · current · confidence 0.60 · updated 2026-12-03 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=retest-harness-scaffolding-on-model-change#claims)
+
+A harness should treat each component as an assumption about model weakness, stress-test it on each model upgrade, and remove it if it is no longer needed.
+
+**Do this:** Ablate one component at a time on each model upgrade and keep only what moves your eval.
+
+**Conditions:** A principle backed by Anthropic's experience, not a controlled study.
+
+Evidence, newest first:
+- supports: [Solo builder cuts 89-step AI pipeline to 15 after upgrades](https://drawsolve.com/blog/building-with-ai) (2026-12-03) Self-reported anecdote: Fable 5.2 and Carbon 4 made much of an 89-step pipeline obsolete, rebuilt as 15 steps.
+- supports: [OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](https://openai.com/index/a-thousand-fewer-paths-to-root/) (2026-11-05) A curated exploitation-technique library raised the older model's success from 76.2% to 88.9% but added only 1.5 points for the newer model, so OpenAI dropped it.
+- supports: [Anthropic Engineering: harness design long running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24) "This was partly common sense and partly a function of a more general principle: every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing, both because they…
+- supports: [Anthropic Engineering: effective context engineering for ai agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (2025-09-29) "We're already seeing that smarter models require less prescriptive engineering, allowing agents to operate with more autonomy."
+
 ### Verify end-to-end as a user, not only with unit tests
 
 `verify-end-to-end-as-a-user` · current · confidence 0.70 · updated 2026-11-25 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=verify-end-to-end-as-a-user#claims)
@@ -196,21 +212,6 @@ Evidence, newest first:
 - supports: [Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust) (2026-11-25) About 98% of tests passed in April, yet only about a quarter of inputs matched on production traffic; shadow comparison on live traffic exposed the gaps.
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "In the case of building a web app, Claude mostly did well at verifying features end-to-end once explicitly prompted to use browser automation tools and do all testing as a human user would."
 - supports: [Claude Code docs: best practices](https://code.claude.com/docs/en/best-practices) "That catches the kind of problem that tests and typechecks miss."
-
-### Re-test harness scaffolding whenever the model changes
-
-`retest-harness-scaffolding-on-model-change` · current · confidence 0.60 · updated 2026-11-05 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=retest-harness-scaffolding-on-model-change#claims)
-
-A harness should treat each component as an assumption about model weakness, stress-test it on each model upgrade, and remove it if it is no longer needed.
-
-**Do this:** Ablate one component at a time on each model upgrade and keep only what moves your eval.
-
-**Conditions:** A principle backed by Anthropic's experience, not a controlled study.
-
-Evidence, newest first:
-- supports: [OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](https://openai.com/index/a-thousand-fewer-paths-to-root/) (2026-11-05) A curated exploitation-technique library raised the older model's success from 76.2% to 88.9% but added only 1.5 points for the newer model, so OpenAI dropped it.
-- supports: [Anthropic Engineering: harness design long running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24) "This was partly common sense and partly a function of a more general principle: every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing, both because they…
-- supports: [Anthropic Engineering: effective context engineering for ai agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (2025-09-29) "We're already seeing that smarter models require less prescriptive engineering, allowing agents to operate with more autonomy."
 
 ### Split generating from evaluating with a separate grader
 
@@ -273,7 +274,7 @@ Evidence, newest first:
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions."
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file."
 
-## New research, last 30 days (8)
+## New research, last 30 days (7)
 
 - **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · 2026-11-25 · Anthropic Research
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
@@ -296,6 +297,3 @@ Evidence, newest first:
 - **[York University's FlowPlan cuts Claude Code tokens by planning edits first](https://arxiv.org/abs/2611.13241)** · 2026-11-09 · York University (Sepidband et al.)
   Replacing post-edit re-reading and re-testing with a stated plan cut coding agent tokens with no significant loss in fix rate.
   Try: Add a stated-plan check before edits. For bug-fix tasks, have the agent write down which functions it will change and how before editing, then check the diff against that plan instead of re-reading files and rerunning the full suite after each edit. Track turns and cache-read tokens per resolved issue.
-- **[Researchers find agents keep accuracy with short, frequently compacted contexts](https://arxiv.org/abs/2611.05306)** · 2026-11-03 · Belcak et al.
-  Short, frequently compacted contexts kept accuracy here; on hosted APIs, test that against the cache hits each compaction gives up.
-  Try: Test frequent compaction against your cache savings. Run the same task set with compaction at the context limit, at a lower threshold, and with long inputs moved to files the agent reads on demand. Compare accuracy and total cost including cache writes, since each compaction rewrites the prefix and loses cache hits.

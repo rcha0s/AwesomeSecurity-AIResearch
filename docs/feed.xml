@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -24,11 +24,11 @@
     <summary type="text">Any server fleet that network-boots on EDK2-based firmware has a pre-OS code-execution hole, so disable PXE where you can and push your firmware vendors for updates.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week</id>
-    <title>Canada says an AI-assisted attack breached its export permit system</title>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week" rel="alternate" type="text/html" />
-    <summary type="text">Government and enterprise defenders should expect known flaws to be found and used faster by AI-enabled attackers, leaving less time to patch.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week</id>
+    <title>Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week" rel="alternate" type="text/html" />
+    <summary type="text">An LLM-driven attack agent adapts after every blocked request, so validate outbound URLs at connection time and correlate throwaway accounts to catch it.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb#week</id>
@@ -45,11 +45,39 @@
     <summary type="text">Verify installer hashes even from official sites, and hunt for the RAT's persistence rather than just reinstalling.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week</id>
+    <title>Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation</title>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week" rel="alternate" type="text/html" />
+    <summary type="text">The useful idea is the pipeline shape (owner attribution, runtime-to-code root cause, fix as a pull request), while the ROI figures are unverified vendor claims.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swiss-and-italian-agencies-warn-of-ai-agent-atta-47fbe6df44#week</id>
     <title>Swiss and Italian agencies warn of AI agent attacks on critical infrastructure</title>
     <updated>2026-11-27T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swiss-and-italian-agencies-warn-of-ai-agent-atta-47fbe6df44#week" rel="alternate" type="text/html" />
     <summary type="text">Defenders should expect parallel AI agents to chain low-impact bugs and weak credentials in hours, so shrink internet exposure and patch known-exploited flaws fast.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week</id>
+    <title>Canada says an AI-assisted attack breached its export permit system</title>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week" rel="alternate" type="text/html" />
+    <summary type="text">Government and enterprise defenders should expect known flaws to be found and used faster by AI-enabled attackers, leaving less time to patch.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-show-targets-can-hijack-the-artex-ai-9428264ce1#week</id>
+    <title>Researchers show targets can hijack the ARTEX AI hacking tool</title>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-show-targets-can-hijack-the-artex-ai-9428264ce1#week" rel="alternate" type="text/html" />
+    <summary type="text">Run any AI testing agent in an isolated, least-privilege, throwaway environment, because content it fetches can run code in its own container.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-netfilter-flaw-lets-crafted-ipv6-pa-94bef01b89#week</id>
+    <title>Linux kernel Netfilter flaw lets crafted IPv6 packets bypass firewall rules</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-netfilter-flaw-lets-crafted-ipv6-pa-94bef01b89#week" rel="alternate" type="text/html" />
+    <summary type="text">Patch kernels as distributions ship fixes; disable IPv6 on hosts that do not need it until then.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540#week</id>
@@ -59,32 +87,11 @@
     <summary type="text">Treat model files as untrusted code carriers: scan the chat template and any bytes outside declared tensors, not just pickle content.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=whatsapp-and-telegram-push-older-iphone-users-to-8a15025054#week</id>
-    <title>WhatsApp and Telegram push older iPhone users to update amid iOS attacks</title>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=whatsapp-and-telegram-push-older-iphone-users-to-8a15025054#week" rel="alternate" type="text/html" />
-    <summary type="text">Get devices that cannot take current iOS off sensitive accounts, and enforce minimum iOS versions through device management.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aisi-shows-attack-policy-choice-swings-monitor-m-dbc85455ac#week</id>
-    <title>AISI shows attack policy choice swings monitor miss rates 100-fold</title>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aisi-shows-attack-policy-choice-swings-monitor-m-dbc85455ac#week" rel="alternate" type="text/html" />
-    <summary type="text">Do not treat a monitor's synthetic-eval miss rate as assurance; stress it with stronger, more optimised attacks and keep layered controls.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=chainguard-shows-ai-models-chain-low-severity-fi-3ec6c5c64b#week</id>
-    <title>Chainguard shows AI models chain low-severity findings into high-severity attack paths</title>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=chainguard-shows-ai-models-chain-low-severity-fi-3ec6c5c64b#week" rel="alternate" type="text/html" />
-    <summary type="text">Shorten SLAs for low and medium findings and run an LLM chain-finding pass over your backlog before an attacker does.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c#week</id>
-    <title>Hugging Face starts a series on training small multi-agent swarms</title>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swarms-flocks-gangs-how-to-build-train-and-evalu-82f3eeea0c#week" rel="alternate" type="text/html" />
-    <summary type="text">Before adding agents to a harness, measure success per token against a single agent and a best-of-N baseline, because more tries and more tokens can masquerade as cooperation.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>
+    <title>Honeytoken refusal strings can halt agents leaving their scope</title>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims" rel="alternate" type="text/html" />
+    <summary type="text">Honeytokens that double as refusal strings, so a model's response aborts when an agent reads one, can stop most agents that escape or exceed scope, with no false positives when the agent stays in scope. Anthropic's replay of 1,700+ sandbox-escape scenarios found about 93% of escapes would have been stopped, while agents that never probe the environment evade them.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims</id>
@@ -99,13 +106,6 @@
     <updated>2026-11-18T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=learn-per-repo-cost-controls#claims" rel="alternate" type="text/html" />
     <summary type="text">A controller that learns from earlier runs in the same repository which tools to prune, which short notes to inject and when to stop unproductive failure loops cut coding-agent cost by 18-31% on SWE-Bench with comparable task success.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=one-hour-cache-for-paused-sessions#claims</id>
-    <title>Use one-hour cache markers when sessions pause over five minutes</title>
-    <updated>2026-11-18T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=one-hour-cache-for-paused-sessions#claims" rel="alternate" type="text/html" />
-    <summary type="text">Harnesses that write 5-minute prompt-cache markers re-buy their whole context after an idle gap longer than five minutes, while harnesses with 1-hour markers kept about 86% cache hits after a 390-second pause.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=constrained-decoding-for-structured-output#claims</id>

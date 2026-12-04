@@ -1,6 +1,6 @@
 {
   "github_query:ai-agent-security-guardrails": {
-    "ingested": 11,
+    "ingested": 12,
     "curated": 0
   },
   "github_query:context-engineering-retrieval-llm": {
@@ -8,7 +8,7 @@
     "curated": 0
   },
   "github_query:llm-evaluation-harness-benchmark": {
-    "ingested": 4,
+    "ingested": 5,
     "curated": 0
   },
   "github_query:mcp-protocol-or-mcp-specification": {
@@ -48,8 +48,8 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 25,
-    "curated": 4
+    "ingested": 27,
+    "curated": 5
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
     "ingested": 34,
@@ -72,7 +72,7 @@
     "curated": 0
   },
   "rss:https-blog-talosintelligence-com-rss": {
-    "ingested": 6,
+    "ingested": 7,
     "curated": 1
   },
   "rss:https-blog-trailofbits-com-feed": {
@@ -80,11 +80,15 @@
     "ingested": 7
   },
   "rss:https-citizenlab-ca-feed": {
-    "ingested": 8,
+    "ingested": 9,
     "curated": 0
   },
   "rss:https-danielmiessler-com-feed-rss": {
     "ingested": 3,
+    "curated": 0
+  },
+  "rss:https-developer-nvidia-com-blog-category-cyberse": {
+    "ingested": 1,
     "curated": 0
   },
   "rss:https-embracethered-com-blog-index-xml": {
@@ -120,7 +124,7 @@
     "ingested": 7
   },
   "rss:https-machinelearning-apple-com-rss-xml": {
-    "ingested": 5,
+    "ingested": 6,
     "curated": 0
   },
   "rss:https-martinfowler-com-feed-atom": {
@@ -132,7 +136,7 @@
     "curated": 2
   },
   "rss:https-openai-com-blog-rss-xml": {
-    "ingested": 26,
+    "ingested": 28,
     "curated": 1
   },
   "rss:https-portswigger-net-research-rss": {
@@ -188,7 +192,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 20,
+    "ingested": 21,
     "curated": 0
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -212,7 +216,7 @@
     "curated": 0
   },
   "rss:https-www-imperva-com-blog-feed": {
-    "ingested": 7,
+    "ingested": 8,
     "curated": 0
   },
   "rss:https-www-insurancejournal-com-rss-news-national": {
@@ -240,7 +244,7 @@
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
-    "ingested": 6,
+    "ingested": 7,
     "curated": 0
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
@@ -252,7 +256,7 @@
     "curated": 2
   },
   "rss:https-www-wiz-io-feed-rss-xml": {
-    "ingested": 16,
+    "ingested": 18,
     "curated": 1
   },
   "rss:https-xbow-com-blog-feed-xml": {
@@ -265,10 +269,6 @@
   },
   "youtube:uce8j61abyduptdtjitd2vea": {
     "ingested": 2,
-    "curated": 0
-  },
-  "rss:https-developer-nvidia-com-blog-category-cyberse": {
-    "ingested": 1,
     "curated": 0
   }
 }
