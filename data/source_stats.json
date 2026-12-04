@@ -72,7 +72,7 @@
     "curated": 0
   },
   "rss:https-blog-talosintelligence-com-rss": {
-    "ingested": 6,
+    "ingested": 7,
     "curated": 1
   },
   "rss:https-blog-trailofbits-com-feed": {
@@ -192,7 +192,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 20,
+    "ingested": 21,
     "curated": 0
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -256,7 +256,7 @@
     "curated": 2
   },
   "rss:https-www-wiz-io-feed-rss-xml": {
-    "ingested": 17,
+    "ingested": 19,
     "curated": 1
   },
   "rss:https-xbow-com-blog-feed-xml": {

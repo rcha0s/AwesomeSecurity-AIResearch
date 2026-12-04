@@ -2,12 +2,13 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_6 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [136 held for review](../REVIEW.md)._
+_6 vetted findings · updated 2026-12-04 · ranked by composite · findings from the latest 31 days · [138 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[OpenAI outlines three ways it measures model alignment and their limits](https://openai.com/index/how-we-measure-alignment)**
 - **[IBM's CUGA agent gains on VAKRA by changing its harness, not its model](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)**
 - **[Astral's ty Python type checker reaches 1.0 and is recommended for production](https://simonwillison.net/2026/Dec/1/ty/)**
 - **[Anthropic says unreleased Claude models found a quantum attack on lattice math](https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html)**

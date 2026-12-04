@@ -678,6 +678,77 @@
       ]
     },
     {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "story",
+      "title": "Linux kernel Netfilter flaw lets crafted IPv6 packets bypass firewall rules",
+      "source_url": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
+      "summary": "CVE-2026-139281 (CVSS 9.1 per Red Hat) is a nearly 21-year-old byte-offset overflow in Linux Netfilter connection tracking, triggered by crafted IPv6 fragments with long extension headers. A packet can be logged as UDP port 53 traffic while its payload reaches port 9999. Fixed upstream in several kernel branches; Canonical rates it medium (6.9).",
+      "lessons": [
+        {
+          "point": "A critical Linux kernel flaw almost 21 years old lets remote attackers bypass firewall rules with crafted IPv6 packets.",
+          "excerpt": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Until patched, Red Hat advises disabling IPv6 where it is not needed.",
+          "excerpt": "Until patches can be installed, Red Hat recommends mitigating the vulnerability by disabling IPv6 on systems that do not require it.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Upstream fixes exist in several kernel branches.",
+          "excerpt": "The vulnerability has been fixed in Linux kernel versions 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6, and 7.4-rc1.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Patch kernels as distributions ship fixes; disable IPv6 on hosts that do not need it until then.",
+      "tags": [
+        "linux",
+        "netfilter",
+        "ipv6",
+        "firewall-bypass"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch the kernel or disable IPv6 where unneeded",
+        "detail": "Install distribution kernel updates as they ship (fixed upstream in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 and 7.3.6). On hosts that do not need IPv6, disable it as Red Hat advises, and do not rely on connection-tracking firewall rules for IPv6 traffic until patched."
+      },
+      "scores": {
+        "novelty": 50,
+        "relevance": 60,
+        "newness": 84,
+        "credibility": 44.6,
+        "composite": 60.69,
+        "scored_at": "2026-12-04T03:53:43+00:00"
+      },
+      "prior_art": "Pool has other Linux kernel flaws (MPTCP, TCP) but no Netfilter conntrack entry.",
+      "related_claims": [],
+      "verified": true,
+      "verify_note": "Verifier confirmed all claims; 'critical' is contested by Canonical's medium rating, which the summary states.",
+      "article_url": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
+      "tweet_url": null,
+      "author": null,
+      "date": "2026-12",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/critical-21-year-old-linux-flaw-lets-hackers-byp-46272edac6.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 44.6,
+      "source_name": "BleepingComputer",
+      "id": "linux-kernel-netfilter-flaw-lets-crafted-ipv6-pa-94bef01b89",
+      "retrieved_at": "2026-12-04T03:53:43+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "using-claude-to-reduce-the-attack-surface-of-cod-3e4e4199dd",
       "topic": "product-security",
       "domain": "ps.ai-code",
@@ -845,6 +916,72 @@
       "source_name": "The Hacker News",
       "retrieved_at": "2026-11-14T19:16:13+00:00",
       "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "title": "Talos newsletter reports AI-assisted UAT-10147 campaign that scanned 650,000 systems",
+      "source_url": "https://blog.talosintelligence.com/the-good-chocolate/",
+      "summary": "A Talos newsletter points to a separate report on an exposed UAT-10147 server: over 6,000 files showed LLM-assisted exploit scripting and mass scanning of more than 650,000 internet-facing systems. Broad scanning gave limited results, while AI-assisted targeting of known n-day (already disclosed) vulnerabilities worked well.",
+      "lessons": [
+        {
+          "point": "Talos reconstructed the group's operations from over 6,000 files, including mass scanning of more than 650,000 internet-facing systems.",
+          "excerpt": "Our researchers analyzed over 6,000 files to reconstruct the group's operations, which included mass scanning more than 650,000 internet-facing systems.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Broad scanning yielded little; AI-assisted targeting of specific n-day vulnerabilities proved effective at gaining access.",
+          "excerpt": "While UAT-10147’s broad \"spray and pray\" scanning yielded limited results, their AI-assisted focus on specific n-day vulnerabilities proved highly effective at establishing access.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Patch known flaws in internet-facing CyberPanel, PHP-CGI, cPanel, WordPress and ArcGIS; AI speeds up n-day exploitation.",
+      "tags": [
+        "ai-assisted-attacks",
+        "n-day",
+        "threat-intel",
+        "talos"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch the n-day targets named in the Talos campaign",
+        "detail": "Talos advises patching the n-day vulnerabilities in CyberPanel, PHP-CGI, cPanel, WordPress and ArcGIS, locking down administrative portals and reviewing the external attack surface for exposed legacy services. Read the primary Talos report for indicators."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 52,
+        "newness": 84,
+        "credibility": 70.0,
+        "composite": 56.1,
+        "scored_at": "2026-12-04T03:53:43+00:00"
+      },
+      "prior_art": "Pool has Talos coverage of AI attackers (escaped agent swarm; lab-agent attacks) but no UAT-10147 entry; this is a second-hand newsletter summary of a separate report.",
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "verified": true,
+      "article_url": "https://blog.talosintelligence.com/the-good-chocolate/",
+      "tweet_url": null,
+      "author": null,
+      "date": "2026-12",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/the-good-chocolate-4ccf63e4a3.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-blog-talosintelligence-com-rss",
+      "source_rank": 70.0,
+      "source_name": "Cisco Talos Intelligence",
+      "id": "talos-newsletter-reports-ai-assisted-uat-10147-c-88918224e9",
+      "retrieved_at": "2026-12-04T03:53:42+00:00",
+      "needs_review": true,
       "readability": {
         "score": 100,
         "passed": true,
@@ -7502,7 +7639,18 @@
           "mild: acronyms 6 > 3 (EDK, II, PXE, ICMP, OVMF, AMI)"
         ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "editorial": {
+        "promoted": true,
+        "reason": "AI-found 2008-era firmware flaw (CVE-2026-97631) reported by multiple outlets this week; teaches that fuzzed legacy code is no longer presumed safe and that firmware patch lag means operators must cut exposure.",
+        "signals": [
+          "trending",
+          "widely-reported",
+          "cve",
+          "high-relevance"
+        ],
+        "at": "2026-12-04T03:54:46+00:00"
+      }
     },
     {
       "topic": "product-security",
@@ -9173,6 +9321,69 @@
       "verify_note": "Verifier found every lesson supported.",
       "id": "watchtowr-sees-attackers-probing-two-new-geoserv-3be942f2f2",
       "retrieved_at": "2026-11-26T17:46:16+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "story",
+      "title": "Wiz adds post-quantum cryptography inventory and migration tracking to its platform",
+      "source_url": "https://www.wiz.io/blog/wiz-pqc-readiness-cryptographic-agility",
+      "summary": "Wiz markets a cryptographic inventory, exportable as a CycloneDX Cryptography Bill of Materials, and a migration board. It cites the NSA's 2 December advice to speed up the move to post-quantum cryptography and US federal deadlines of 2030 for key establishment and 2031 for signatures. Mostly product marketing.",
+      "lessons": [
+        {
+          "point": "Wiz says recent cryptanalysis results do not change NIST guidance, but make knowing where every algorithm and library lives more important.",
+          "excerpt": "None of these changes today's guidance: the NIST PQC standards remain the right destination, and hybrid key exchange remains the right transitional step.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The US federal memo calls for automated cryptographic discovery and Cryptographic Bills of Materials.",
+          "excerpt": "The memo also calls for automated cryptographic discovery and Cryptographic Bills of Materials (CBOMs).",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Inventory where cryptographic libraries, certificates and algorithms live so you can migrate and swap them later.",
+      "tags": [
+        "post-quantum",
+        "cbom",
+        "crypto-agility"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Build a cryptographic inventory before migrating",
+        "detail": "Track where cryptographic libraries, certificates and algorithms live across cloud, workloads and code, and export it as a CycloneDX Cryptography Bill of Materials, which the federal memo now calls for."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 25,
+        "newness": 84,
+        "credibility": 66.2,
+        "composite": 41.43,
+        "scored_at": "2026-12-04T03:53:43+00:00"
+      },
+      "prior_art": "Pool has Trail of Bits on cryptographic agility and Wiz's own May PQC launch.",
+      "related_claims": [],
+      "verified": true,
+      "article_url": "https://www.wiz.io/blog/wiz-pqc-readiness-cryptographic-agility",
+      "tweet_url": null,
+      "author": null,
+      "date": "2026-12",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/wiz-for-pqc-readiness-from-cryptographic-invento-4fcffef8cf.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
+      "source_rank": 66.2,
+      "source_name": "Wiz Research",
+      "id": "wiz-adds-post-quantum-cryptography-inventory-and-4aead2ef52",
+      "retrieved_at": "2026-12-04T03:53:43+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -16611,6 +16822,61 @@
       "grounding_score": 1.0
     },
     {
+      "topic": "product-security",
+      "domain": "ps.identity",
+      "kind": "story",
+      "title": "X user jokes about unrotated Slack API key before post-quantum deadline",
+      "source_url": "https://x.com/10x_er/status/2128566343259828613",
+      "summary": "A single X post jokes that half a company never rotated an API key pasted in Slack in 2023, while a post-quantum deadline looms. It offers no data or source and is a sentiment signal only.",
+      "lessons": [
+        {
+          "point": "The poster says an API key pasted in Slack in 2023 is still unrotated at their company.",
+          "excerpt": "half my company still hasnt rotated the api key someone pasted in slack in 2023",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Rotate secrets pasted into chat; the post gives no evidence.",
+      "tags": [
+        "secrets",
+        "key-rotation"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "No action",
+        "detail": "Joke post; no data."
+      },
+      "scores": {
+        "novelty": 3,
+        "relevance": 6,
+        "newness": 84,
+        "credibility": 60.0,
+        "composite": 32.7,
+        "scored_at": "2026-12-04T03:53:43+00:00"
+      },
+      "prior_art": "Pool claim long-lived-cloud-credentials-are-obsolete covers the topic; this adds nothing.",
+      "related_claims": [],
+      "article_url": null,
+      "tweet_url": "https://x.com/10x_er/status/2128566343259828613",
+      "author": "@10x_er",
+      "date": "2026-12",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/10x-er-half-my-company-still-hasnt-rotated-the-a-3e9bcc69e7.txt",
+      "discovered_via": "x-list",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_name": "X list",
+      "id": "x-user-jokes-about-unrotated-slack-api-key-befor-ade6fd77de",
+      "retrieved_at": "2026-12-04T03:53:42+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "cisa-kev-vanderbilt-university-research-electron-0eaa387b4d",
       "verified": true,
       "topic": "product-security",
@@ -23870,6 +24136,65 @@
     },
     {
       "topic": "product-security",
+      "domain": "ps.detection-response",
+      "title": "Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials",
+      "source_url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      "kind": "story",
+      "takeaway": "An LLM-driven attack agent adapts after every blocked request, so validate outbound URLs at connection time and correlate throwaway accounts to catch it.",
+      "summary": "In late October and early November 2026 an autonomous LLM-driven agent probed Perplexity for cloud and AI-service credentials, peaking at about 48,000 requests in 13 minutes on November 2. Perplexity says URL validation and authorization checks blocked every probe, and its scan of the attacker's exposed server found live campaign workspaces against two other companies, which it notified.",
+      "lessons": [
+        {
+          "point": "Perplexity says its existing controls stopped all probing, so no internal services, customer data or secrets were reached.",
+          "excerpt": "Outbound URL validation and authorization checks blocked every probe, and the attacker accessed no internal services, private customer data, or platform secrets over two weeks of activity.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/how-perplexity-defended-against-an-autonomous-ai-afd2d44389.txt",
+      "source_id": "curator:tldrsec",
+      "source_rank": 70.0,
+      "discovered_via": "curator",
+      "source_name": "tl;dr sec (curator link)",
+      "corroborating_sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
+          "published": "2026-12-03"
+        }
+      ],
+      "curated_by": "tldrsec",
+      "curator_issue": "https://tldrsec.com/p/tldr-sec-356",
+      "id": "perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19",
+      "retrieved_at": "2026-12-04T03:53:43+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-04"
+      },
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 75.0,
+        "composite": 11.25,
+        "scored_at": "2026-12-04T03:53:43+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
       "domain": "ps.appsec",
       "title": "nginx HTTP/2 flaw gets a public exploit for unauthenticated code execution",
       "source_url": "https://www.stepsecurity.io/blog/cve-2026-123007-nginx-http2-rce",
@@ -30149,6 +30474,57 @@
     },
     {
       "topic": "product-security",
+      "domain": "ps.detection-response",
+      "title": "AI agents used to steal 737,793 payment card numbers from payment platforms",
+      "source_url": "https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012",
+      "kind": "story",
+      "takeaway": "Cheap AI pentest and attack agents succeed against basic flaws, so payment processors should fix default keys, weak database passwords, leaked credentials, SQL injection and unauthenticated callbacks.",
+      "summary": "SOCRadar found an exposed attacker server holding 737,793 unique payment card numbers, 184,965 of them unexpired with matching security codes (CVVs); SOCRadar did not test whether the cards work. The attacker used the Strix pentesting agent (about $3 per target) and, SOCRadar believes with medium confidence, the Cairn offensive framework against payment processors.",
+      "lessons": [
+        {
+          "point": "SOCRadar says the successful intrusions came from basic, preventable weaknesses rather than new techniques.",
+          "excerpt": "Where the operator did succeed, the causes were familiar and preventable with existing controls: Default signing keys,",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012",
+      "published": "2026-12-02",
+      "raw_path": "data/_raw/thieves-steal-thousands-of-payment-cards-and-the-834ce9d49a.txt",
+      "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+      "source_rank": 45.8,
+      "discovered_via": "rss",
+      "source_name": "The Register — Security",
+      "id": "ai-agents-used-to-steal-737-793-payment-card-num-993d36fba7",
+      "retrieved_at": "2026-12-04T03:54:17+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-04"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.8,
+        "composite": 6.87,
+        "scored_at": "2026-12-04T03:54:17+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
       "domain": "ps.appsec",
       "title": "ASUS fixes a hard-coded key flaw in Control Center Express",
       "source_url": "https://www.bleepingcomputer.com/news/security/asus-warns-of-critical-hard-coded-key-flaw-in-control-center-express/",
@@ -31102,6 +31478,160 @@
         "credibility": 44.8,
         "composite": 6.72,
         "scored_at": "2026-12-02T17:58:08+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "title": "American Bar Association website down over a week after AI-powered attack",
+      "source_url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
+      "kind": "story",
+      "takeaway": "Organizations are now citing AI-powered attack volume as the cause of outages, but the ABA has not said how AI was used or whether data was stolen.",
+      "summary": "The American Bar Association took its website offline on November 24, 2026 after what it calls a high volume of AI-powered malicious activity, and it is still down. A source told BleepingComputer of a breach and an extortion demand, but this is unverified and the ABA did not answer questions about it.",
+      "lessons": [
+        {
+          "point": "The ABA confirms it pulled the site itself and gives no technical detail on the attack.",
+          "excerpt": "The ABA website was proactively taken offline by the association on Nov. 24, 2026 after a high volume of AI-powered malicious activity.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/american-bar-association-battles-ai-powered-cybe-453ae54465.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 44.6,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "id": "american-bar-association-website-down-over-a-wee-7de6b481fe",
+      "retrieved_at": "2026-12-04T03:53:43+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-04"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.6,
+        "composite": 6.69,
+        "scored_at": "2026-12-04T03:53:43+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "title": "CODESYS flaw CVE-2026-127148 lets unauthenticated attackers run code on industrial controllers",
+      "source_url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+      "kind": "advisory",
+      "kind_reason": "One vendor runtime bug with a patch plan; no exploitation known.",
+      "takeaway": "Half the affected CODESYS products have no fix until 4.24.0.0 and fixes reach operators through device-maker firmware, so keep controller online services off untrusted networks now.",
+      "summary": "CODESYS Control, the runtime inside programmable logic controllers (PLCs) from many manufacturers, has a CVSS 9.8 out-of-bounds write (CVE-2026-127148) that lets an attacker with network access to its online services run code without logging in. Thirteen of 26 affected products are fixed in 3.5.22.50 and the other 13 wait on 4.24.0.0, planned for December 2026, so restrict online services with firewalls until then; CISA lists no known exploitation.",
+      "lessons": [
+        {
+          "point": "Only half of the affected products have a fix today, so network restriction is the interim control.",
+          "excerpt": "Thirteen of the 26 affected products have a fixed version, 3.5.22.50, available now.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/critical-codesys-flaw-lets-hackers-take-over-ind-a482f449bc.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.6,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "codesys-flaw-cve-2026-127148-lets-unauthenticate-44b680a72c",
+      "retrieved_at": "2026-12-04T03:54:17+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "critical"
+        ],
+        "sources": 1,
+        "at": "2026-12-04"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.6,
+        "composite": 6.69,
+        "scored_at": "2026-12-04T03:54:17+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "title": "DoorDash discloses user data theft by attackers using automated AI tools",
+      "source_url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "kind": "story",
+      "takeaway": "Attackers used automated AI tools against a large consumer platform for over a month before detection, so expect targeted phishing from the stolen contact data.",
+      "summary": "DoorDash says attackers used automated AI tools to steal user information between October 22 and November 25, 2026, mostly names, emails, phone numbers and delivery addresses, with no passwords or payment card data exposed. It has not said how many users are affected or how the attackers got in, and it warns users to watch for targeted phishing.",
+      "lessons": [
+        {
+          "point": "The theft ran for over a month before DoorDash found it in November.",
+          "excerpt": "The investigation determined that the threat actors accessed and stole user information between October 22 and November 25, 2026.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/doordash-discloses-data-breach-caused-by-ai-powe-6069dffd1d.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 44.6,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "id": "doordash-discloses-user-data-theft-by-attackers-a88f9ff4f6",
+      "retrieved_at": "2026-12-04T03:54:17+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-04"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.6,
+        "composite": 6.69,
+        "scored_at": "2026-12-04T03:54:17+00:00"
       }
     },
     {

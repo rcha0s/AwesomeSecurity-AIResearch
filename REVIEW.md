@@ -2,7 +2,7 @@
 
 > Everything held back from the site, with the reason. Findings that are **not yet vetted** (low confidence/novelty/relevance, or below the composite floor (20)), and news stories whose excerpt is not grounded in its source. Nothing here is deleted; promote a finding by raising its scores or clearing `needs_review`, or fix a news story's excerpt, then regenerate.
 
-_Updated 2026-12-03._
+_Updated 2026-12-04._
 
 ## AI Security (76)
 
@@ -159,12 +159,14 @@ _Updated 2026-12-03._
 - **[Anthropic's Security news page is an index of security announcements](https://www.anthropic.com/news/security)** · composite 14.55 · _flagged needs_review (low confidence / novelty / relevance)_
   Useful only as a pointer. The linked incident and threat-report posts carry the substance.
 
-## Product Security (105)
+## Product Security (107)
 
 - **[Unit 42 analyzes a Telegram Python RAT whose LLM autopilot picks its attacks](https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/)** · composite 62.28 · _flagged needs_review (low confidence / novelty / relevance)_
   Alert on Telegram plus LLM-API egress from one host; treat the SCADA claim as unproven because the protocol module was never found.
 - **[Fake Meta Ads Manager apps pass App Review then switch on remotely](https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/)** · composite 61.25 · _failed independent verification — Verifier: cookie theft and a server-controlled switch are inferred from static strings in three apps, not shown; the 19-app count and Apple's response are the author's own unverified claims._
   Review-time checks cannot catch server-flipped behaviour, so detect post-approval behaviour and use the system sign-in sheet rather than an owned in-app browser for OAuth.
+- **[Talos newsletter reports AI-assisted UAT-10147 campaign that scanned 650,000 systems](https://blog.talosintelligence.com/the-good-chocolate/)** · composite 56.1 · _flagged needs_review (low confidence / novelty / relevance)_
+  Patch known flaws in internet-facing CyberPanel, PHP-CGI, cPanel, WordPress and ArcGIS; AI speeds up n-day exploitation.
 - **[Researchers brute-force Windows Hello PINs by rolling back firmware TPM lockout counters](http://arxiv.org/abs/2611.18126v1)** · composite 55.3 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat short device PINs as weak against anyone with physical access and lab tools; for high-risk fleets, prefer longer PINs or passphrases over short TPM-guarded ones.
 - **[Ruby case-mapping heap overflow reaches Rails and Sinatra through string upcasing](https://verialabs.com/ruby2shell/)** · composite 54.25 · _failed independent verification — Lesson 3 says the one-byte overflow gives control over what sits next to it and so is hard to exploit; the source only says the attacker controls buffer size through input length and that the byte written is S or s._
@@ -189,8 +191,6 @@ _Updated 2026-12-03._
   Scan SaaS records, files and chat for cloud secrets and treat in-SaaS agents as identities with reachable data.
 - **[PortSwigger turns its CRLF desync research into an automated Burp AT skill](https://portswigger.net/research/making-http-header-injection-critical-with-one-prompt)** · composite 44.44 · _flagged needs_review (low confidence / novelty / relevance)_
   Header injection findings used to be triaged as low severity, but tools can now escalate them to critical desyncs automatically, so they deserve full follow-up.
-- **[Anthropic model finds pre-boot code execution flaw in EDK II firmware](https://www.anthropic.com/research/server-firmware-vulnerability)** · composite 43.32 · _flagged needs_review (low confidence / novelty / relevance)_
-  AI-speed bug discovery outruns firmware patch pipelines, so shrink pre-boot network exposure now instead of waiting for vendor updates.
 - **[Check Point names Volant Manticore, an Iranian group using the KuboShell backdoor](https://research.checkpoint.com/2026/volant-manticore-flying-under-the-radar/)** · composite 43.12 · _flagged needs_review (low confidence / novelty / relevance)_
   Hunt for hidden PowerShell started by unknown PDF-themed binaries that talk to IPFS gateways such as Pinata.
 - **[A new index tracks which open-source offensive AI harnesses attackers actually used](https://offsecharnesses.ai)** · composite 43.0 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -209,6 +209,8 @@ _Updated 2026-12-03._
   Enforce the test/publish credential split by construction, and make the harness, not the agent, decide when work is done.
 - **[Engineer lists three AWS IAM anti-patterns coding agents keep writing](https://engseclabs.com/blog/things-llms-get-wrong-about-aws-iam)** · composite 41.5 · _flagged needs_review (low confidence / novelty / relevance)_
   Review agent-generated IAM for cargo-cult patterns: needless Deny, misused permissions boundaries and no-op GetCallerIdentity grants.
+- **[Wiz adds post-quantum cryptography inventory and migration tracking to its platform](https://www.wiz.io/blog/wiz-pqc-readiness-cryptographic-agility)** · composite 41.43 · _flagged needs_review (low confidence / novelty / relevance)_
+  Inventory where cryptographic libraries, certificates and algorithms live so you can migrate and swap them later.
 - **[Study finds exploitation-to-patch timelines are measurable but depend on weak published evidence](https://arxiv.org/abs/2611.22479)** · composite 41.05 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat published exploitation dates as weak: one collector's mislabeled data made up 40% of first-exploitation dates.
 - **[Microsoft finds 78% of exploited CVEs are takeover-class bugs](https://www.microsoft.com/en-us/security/blog/2026/11/02/exploited-vulnerabilities-common-data-driven-analysis-real-world-attacks/)** · composite 41.02 · _failed independent verification — Lesson 3 attributes faster KEV listing partly to AI-assisted exploit development as Microsoft's finding; the post only says 'industry research suggests' it, and the timing figures come from CISA data._
@@ -261,6 +263,8 @@ _Updated 2026-12-03._
   Pair this bypass with the same-day MiCollab file upload flaw: together they give an unauthenticated attacker both access and a way to place files.
 - **[CISA adds exploited Synology DSM code-execution flaw CVE-2024-10441 to its KEV catalog](https://nvd.nist.gov/vuln/detail/CVE-2024-10441)** · composite 33.09 · _flagged needs_review (low confidence / novelty / relevance)_
   If any Synology NAS is reachable from the internet, update DSM or BeeStation OS to the fixed builds immediately, since this is now a confirmed exploited bug.
+- **[X user jokes about unrotated Slack API key before post-quantum deadline](https://x.com/10x_er/status/2128566343259828613)** · composite 32.7 · _flagged needs_review (low confidence / novelty / relevance)_
+  Rotate secrets pasted into chat; the post gives no evidence.
 - **[CISA adds 2024 Apple pointer authentication bypass to exploited catalog](https://nvd.nist.gov/vuln/detail/CVE-2024-27834)** · composite 32.27 · _failed independent verification — The fetched source is only the NVD reference table; it does not describe the pointer authentication bypass or say APT29 exploited this CVE, and the CVE is already covered by the Midnight Blizzard entry._
   Devices still on pre-mid-2024 Apple builds are exposed to a pointer authentication bypass that a nation-state group uses in exploit chains.
 - **[F5 patches two critical NGINX HTTP/2 flaws, Imperva tells customers](https://www.imperva.com/blog/critical-nginx-http-2-vulnerabilities-cve-2026-123633-and-cve-2026-123007-what-imperva-customers-need-to-know/)** · composite 32.21 · _failed independent verification — The fetched page is truncated after the title and byline; the body says nothing about WAF coverage, customer exposure or Imperva protection. The lesson is the extractor's own generalisation, supported by neither the title nor the excerpt._
@@ -372,7 +376,7 @@ _Updated 2026-12-03._
 - **[OWASP Foundation posts a video of its October 2026 financial reports](https://www.youtube.com/watch?v=e_KSkH2dceA)** · composite 8.85 · _flagged needs_review (low confidence / novelty / relevance)_
   Off-topic organizational administrivia; nothing for a security or AI practitioner to act on.
 
-## AI Research (136)
+## AI Research (138)
 
 - **[How we use /goal to find bugs in Patch the Planet](https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/)** · composite 59.62 · _news story: excerpt not grounded in source (only 0% of quotes verified)_
   In AI bug hunting, outcome definition and per-agent scoping drive output quality most, with a threat-model file as the highest-leverage input.
@@ -380,6 +384,8 @@ _Updated 2026-12-03._
   If you build alignment or propensity evals by mocking real tasks, test whether a model can spot them, because a detectable eval may overstate how safe the model is.
 - **[UK AI Security Institute primer says AI research automation could outpace oversight](https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai)** · composite 50.28 · _failed independent verification — Verifier: one lesson states a conditional, speculative scenario as fact, and another overstates an uncited one-line aside about monitorability._
   As agents do more of the building, oversight must itself be reliable and meaningful, and company-reported AI-contribution figures are not comparable.
+- **[Solo builder cuts 89-step AI pipeline to 15 after upgrades](https://drawsolve.com/blog/building-with-ai)** · composite 50.25 · _flagged needs_review (low confidence / novelty / relevance)_
+  Expect model releases to make hand-built scaffolding redundant; invest where model gains strengthen your product.
 - **[Anthropic tests which agent memory practices help Claude across sessions](https://www.anthropic.com/research/components-of-agent-memory)** · composite 50.02 · _failed independent verification — Lessons hold, but the verifier rated novelty 33 vs 68 (sleep-time compute, Karpathy's LLM wiki, Letta tiers) and flagged single-run evidence; the summary was corrected to keep the wiki-only caveat and the small search-plus-wiki gain._
   Tell the agent what memory is for, keep the always-loaded layer small, and regularly check notes against transcripts so wrong notes do not carry forward.
 - **[Modal releases Spindle, an open-source training API compatible with Tinker](https://x.com/modal/status/2127822312099688800)** · composite 49.25 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -466,6 +472,8 @@ _Updated 2026-12-03._
   Speeding up code generation moves the bottleneck to review and decisions, so plan the surrounding workflow, not just the agent.
 - **[AlphaXiv says 165 agents made a 4B decision model 80% faster](https://x.com/askalphaxiv/status/2126745438531543221)** · composite 32.5 · _flagged needs_review (low confidence / novelty / relevance)_
   Agent swarms can be pointed at narrow, measurable inference optimizations, but this post gives no benchmark detail to confirm the 80% figure.
+- **[X post promotes Gemini-directed video workflow with Seedance 2.5](https://x.com/0xMovez/status/2128609469064229347)** · composite 32.4 · _flagged needs_review (low confidence / novelty / relevance)_
+  Promotional post; nothing to act on.
 - **[Fowler links CodeScene study on code health and agent review cost](https://martinfowler.com/fragments/2026-11-20.html)** · composite 32.35 · _flagged needs_review (low confidence / novelty / relevance)_
   Code quality may lower the cost of agent work, but this is a secondhand summary of one vendor experiment and the post does not give full method details.
 - **[EEP proposes signed push events so agents can follow entities](https://github.com/eep-dev/EEP)** · composite 32.01 · _ungrounded excerpt — only 50% of quotes verified against the source_
@@ -649,4 +657,4 @@ _Updated 2026-12-03._
 
 ---
 
-<sub>Generated by scripts/generate_review.py on 2026-12-03. 317 item(s) awaiting review.</sub>
+<sub>Generated by scripts/generate_review.py on 2026-12-04. 321 item(s) awaiting review.</sub>

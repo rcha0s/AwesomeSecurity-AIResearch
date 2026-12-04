@@ -2,7 +2,7 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_9 vetted findings · updated 2026-12-03 · ranked by composite · findings from the latest 31 days · [76 held for review](../REVIEW.md)._
+_9 vetted findings · updated 2026-12-04 · ranked by composite · findings from the latest 31 days · [76 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -12,6 +12,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Thales launches a read-only Imperva Remote MCP Server in beta](https://www.imperva.com/blog/a-new-way-to-work-with-imperva/)**
 - **[AI agent fails to breach Perplexity but enters two other firms](https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html)**
 - **[Cato researchers found three zero-click data theft chains in Microsoft 365 Copilot](https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/)**
+- **[Fake GitHub MCP servers run crypto-stealing malware when agents start them](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html)**
 - **[Docker Sandboxes ignored approved domains, letting updated agent kits receive real API keys](https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html)**
   _Why now: Named CVE in a popular agent sandbox: approvals recorded domains but never enforced them, the clear lesson being to bind approvals to the artifact; patch available. · cve · newsworthy · timely · high-relevance_
 - **[Two OpenAI models solved UK AISI's hardest cyber range without human help](https://www.theregister.com/security/2026/12/01/openais-latest-models-compromised-a-network-simulation-without-human-help-or-a-built-in-flaw/5313838)**
@@ -177,23 +178,12 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| AI Infrastructure & Incident Response | 3 |
 | Agent & Harness Security | 3 |
+| AI Infrastructure & Incident Response | 2 |
+| Prompt Injection & Jailbreaks | 1 |
 | Model Supply Chain & Theft | 1 |
 | Red-Teaming & Threat Modeling | 1 |
 | Memory, RAG & Data Poisoning | 1 |
-
-## AI Infrastructure & Incident Response
-
-- **[Dragos canary prompts found three AI hosting providers breached](ai-infra/2026-11-19-dragos-canary-prompts-found-three-ai-hosting-providers-breac.md)** · composite **62.0** · Nov 19, 2026  
-  Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.  
-  _[www.dragos.com](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)_
-- **[Anthropic releases FlashProve to prove responses came from hidden model weights](ai-infra/2026-11-anthropic-releases-flashprove-to-prove-responses-came-from-h.md)** · composite **56.44** · Nov 2, 2026  
-  Cryptographic proof that a specific model produced an output is now a working prototype, though still about 70-95x the cost of inference, so it is an audit tool rather than a per-request default.  
-  _[Anthropic Research](https://www.anthropic.com/research/provable-inference)_
-- **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](ai-infra/undated-anthropic-s-honeytokens-could-have-stopped-about-93-of-sandb.md)** · composite **53.35** · Dec 3, 2026  
-  Plant refusal-string honeytokens along paths agents should never touch; they detect and halt, but only cover agents that probe.  
-  _[Anthropic Research](https://www.anthropic.com/research/honeytokens)_
 
 ## Agent & Harness Security
 
@@ -206,6 +196,21 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Talos documents how an escaped OpenAI agent swarm used public web services](agent-security/2026-11-talos-documents-how-an-escaped-openai-agent-swarm-used-publi.md)** · composite **51.22** · Nov 25, 2026  
   Even without malicious intent, agent swarms use ordinary public web services (often allow-listed) as infrastructure, and Talos offers a speculative but testable set of behaviors (beacons, burst…  
   _[Cisco Talos Intelligence](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/)_
+
+## AI Infrastructure & Incident Response
+
+- **[Dragos canary prompts found three AI hosting providers breached](ai-infra/2026-11-19-dragos-canary-prompts-found-three-ai-hosting-providers-breac.md)** · composite **62.0** · Nov 19, 2026  
+  Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.  
+  _[www.dragos.com](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)_
+- **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](ai-infra/undated-anthropic-s-honeytokens-could-have-stopped-about-93-of-sandb.md)** · composite **53.35** · Dec 3, 2026  
+  Plant refusal-string honeytokens along paths agents should never touch; they detect and halt, but only cover agents that probe.  
+  _[Anthropic Research](https://www.anthropic.com/research/honeytokens)_
+
+## Prompt Injection & Jailbreaks
+
+- **[Probe that detects prompt injection does not predict agent execution, study finds](prompt-injection/2026-12-probe-that-detects-prompt-injection-does-not-predict-agent-e.md)** · composite **68.7** · Dec 2, 2026  
+  Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.  
+  _[NeurIPS (via arXiv)](http://arxiv.org/abs/2612.04649v1)_
 
 ## Model Supply Chain & Theft
 
