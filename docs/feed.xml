@@ -6,16 +6,9 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-05T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-drupal-core-improper-check-for-unusual-2ad4b99168#week</id>
-    <title>CISA adds an exploited Drupal core flaw to its known-exploited list</title>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-drupal-core-improper-check-for-unusual-2ad4b99168#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat Drupal installer exposure as an exploited issue: apply the vendor fix and make sure the installer is not reachable.</summary>
-  </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week</id>
     <title>EDK2 network boot flaw lets attackers run code before Secure Boot</title>
@@ -31,18 +24,18 @@
     <summary type="text">These tools add speed and lower the skill bar rather than add new techniques, so patching and credential hygiene still decide outcomes.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week</id>
+    <title>Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week" rel="alternate" type="text/html" />
+    <summary type="text">An LLM-driven attack agent adapts after every blocked request, so validate outbound URLs at connection time and correlate throwaway accounts to catch it.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb#week</id>
     <title>Unpatched Cacti zero-day gives guests remote code execution in four HTTP requests</title>
     <updated>2026-11-30T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb#week" rel="alternate" type="text/html" />
     <summary type="text">Disable Cacti's guest account and restrict the web UI now; also audit poller entries for odd commands.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week</id>
-    <title>Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT</title>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week" rel="alternate" type="text/html" />
-    <summary type="text">Verify installer hashes even from official sites, and hunt for the RAT's persistence rather than just reinstalling.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week</id>
@@ -52,18 +45,11 @@
     <summary type="text">The useful idea is the pipeline shape (owner attribution, runtime-to-code root cause, fix as a pull request), while the ROI figures are unverified vendor claims.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swiss-and-italian-agencies-warn-of-ai-agent-atta-47fbe6df44#week</id>
-    <title>Swiss and Italian agencies warn of AI agent attacks on critical infrastructure</title>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=swiss-and-italian-agencies-warn-of-ai-agent-atta-47fbe6df44#week" rel="alternate" type="text/html" />
-    <summary type="text">Defenders should expect parallel AI agents to chain low-impact bugs and weak credentials in hours, so shrink internet exposure and patch known-exploited flaws fast.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week</id>
-    <title>Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials</title>
-    <updated>2026-12-03T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week" rel="alternate" type="text/html" />
-    <summary type="text">An LLM-driven attack agent adapts after every blocked request, so validate outbound URLs at connection time and correlate throwaway accounts to catch it.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=two-openai-models-solved-uk-aisi-s-hardest-cyber-1fa2440071#week</id>
+    <title>Two OpenAI models solved UK AISI's hardest cyber range without human help</title>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=two-openai-models-solved-uk-aisi-s-hardest-cyber-1fa2440071#week" rel="alternate" type="text/html" />
+    <summary type="text">Cyber evaluations are saturating fast, and the test does not show whether the models could evade a live security team.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week</id>
@@ -80,11 +66,25 @@
     <summary type="text">Run any AI testing agent in an isolated, least-privilege, throwaway environment, because content it fetches can run code in its own container.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=italian-spyware-vendor-hid-ultramob-in-an-app-st-75f5a872e7#week</id>
+    <title>Italian spyware vendor hid UltraMob in an App Store app</title>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=italian-spyware-vendor-hid-ultramob-in-an-app-st-75f5a872e7#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat official app stores as filtered, not clean: for high-risk users, limit sideloading, review app permissions and keep iOS updated.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-netfilter-flaw-lets-crafted-ipv6-pa-94bef01b89#week</id>
     <title>Linux kernel Netfilter flaw lets crafted IPv6 packets bypass firewall rules</title>
     <updated>2026-12-03T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-netfilter-flaw-lets-crafted-ipv6-pa-94bef01b89#week" rel="alternate" type="text/html" />
     <summary type="text">Patch kernels as distributions ship fixes; disable IPv6 on hosts that do not need it until then.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540#week</id>
+    <title>Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates</title>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat model files as untrusted code carriers: scan the chat template and any bytes outside declared tensors, not just pickle content.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

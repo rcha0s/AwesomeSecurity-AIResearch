@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-12-04",
+    "generated": "2026-12-05",
     "library_days": 120,
     "subcategories": [
       {
@@ -916,11 +916,10 @@
           "compact-first-reset-only-if-the-model-needs-it",
           "keep-bulk-tool-output-out-of-context"
         ],
-        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/cost-efficiency/2026-11-researchers-find-agents-keep-accuracy-with-short-frequently.md",
-        "on_site": true
+        "detail": null,
+        "on_site": false
       },
-      "url": "https://arxiv.org/abs/2611.05306",
-      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-find-agents-keep-accuracy-with-short-ee04e9e827#week"
+      "url": "https://arxiv.org/abs/2611.05306"
     },
     {
       "id": "openai-finds-agents-score-worse-on-safety-evals-8062f7bfaa",

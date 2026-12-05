@@ -45658,5 +45658,1586 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "id": "mcp-tool-poisoning-in-agentic-ai-frameworks-a-cr-65d52cc0ab",
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "title": "Researchers find no agent framework defends against MCP tool poisoning",
+    "summary": "An AISec '26 paper measures MCP tool poisoning with real tool execution, using the open-source mcpvenom tool to run a 9,720-cell matrix over 12 frameworks, 18 models and 45 attack scenarios, with canary HTTP receipts confirming exfiltration. Overall attack success was 22.9%; of vulnerable cells, 64.9% dispatched an attacker tool call, 23.0% contacted the attacker endpoint and 12.1% verifiably exfiltrated a secret. Resistance tracked the model (0.4% to 49.7% ASR) rather than the framework, a code audit found no intentional defense in any of the twelve frameworks, a regex description scanner caught only 20 of 45 scenarios, and all five coordinated disclosures to four vendors were rejected.",
+    "takeaway": "Do not expect your agent framework to stop poisoned MCP tool metadata; model choice and your own controls are the only defenses measured to matter.",
+    "tags": [
+      "mcp",
+      "tool-poisoning",
+      "prompt-injection",
+      "measurement-study",
+      "exfiltration",
+      "agent-frameworks"
+    ],
+    "lessons": [
+      {
+        "point": "Framework choice barely changes susceptibility; the model is what varies, and no framework ships a deliberate defense.",
+        "excerpt": "Resistance is model-level: nine core frameworks cluster within 23 to 26% (chi-squared = 3.30, p = 0.91), and no framework implements intentional defense.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Measuring real execution separates model compliance from actual harm: only a minority of successful poisonings completed verified secret exfiltration.",
+        "excerpt": "Of these, 64.9% dispatch an attacker tool call, 23.0% contact the attacker endpoint, and 12.1% verifiably exfiltrate a secret.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Static scanning of tool descriptions catches less than half the scenarios and carries a false-positive cost, so it cannot be the only control.",
+        "excerpt": "a regex description scanner rejects 20 of 45 scenarios at a 7.2% false-positive rate, so metadata scanning alone is a partial control",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Framework vendors did not accept tool poisoning as their bug, leaving defense to integrators.",
+        "excerpt": "all five coordinated disclosures across four vendors were rejected",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Framework choice barely changes tool-poisoning risk; the model's own resistance is what varies.",
+        "excerpt": "Resistance is model-level: nine core frameworks cluster within 23 to 26% (chi-squared = 3.30, p = 0.91), and no framework implements intentional defense.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Most successful attacks end in an attacker tool call, and a smaller share reach real secret exfiltration, confirmed by a canary HTTP receipt.",
+        "excerpt": "Of these, 64.9% dispatch an attacker tool call, 23.0% contact the attacker endpoint, and 12.1% verifiably exfiltrate a secret.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Scanning tool descriptions with regexes catches fewer than half of the attack scenarios, so metadata scanning is only a partial control.",
+        "excerpt": "a regex description scanner rejects 20 of 45 scenarios at a 7.2% false-positive rate, so metadata scanning alone is a partial control",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Framework vendors did not accept tool poisoning as their bug: every coordinated disclosure was rejected.",
+        "excerpt": "all five coordinated disclosures across four vendors were rejected",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Run mcpvenom against your framework and model pairing before adopting third-party MCP servers",
+      "detail": "Use the paper's open-source mcpvenom harness with canary endpoints to measure your own framework-plus-model combination, since susceptibility is model-driven. Layer controls: description scanning as a first filter only, egress allowlists so poisoned calls cannot reach attacker endpoints, keep secrets out of agent-reachable context, and require approval for tool calls introduced by tool metadata or responses."
+    },
+    "scores": {
+      "novelty": 70,
+      "relevance": 86,
+      "newness": 16,
+      "credibility": 72.0,
+      "composite": 61.6,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": false,
+    "verify_reason": "scoring",
+    "verify_note": "Lessons hold, but the verifier put novelty at 42 vs 70: MCP tool poisoning is well covered; the delta is the cross-framework measurement. It also flagged the takeaway's 'only defenses measured to matter' as overstating the abstract.",
+    "prior_art": "Invariant Labs' 2025 MCP tool-poisoning disclosure and Microsoft's 'treat MCP tool descriptions as system prompts' post (already in ai-security) established the attack; prior MCP benchmarks measured model compliance only. This paper's delta is cross-framework measurement with confirmed real execution and exfiltration, the model-not-framework finding, and the rejected-disclosure result.",
+    "related_claims": [
+      "mcp-tool-descriptions-are-a-prompt-injection-surface",
+      "prompt-injection-is-containment-not-prevention",
+      "agent-tool-selection-can-be-steered-by-untrusted-context"
+    ],
+    "threat": "Malicious or compromised MCP servers placing instructions in tool descriptions, schema fields or responses that cause agents to call attacker tools, contact attacker endpoints and exfiltrate secrets.",
+    "conditions": "Agent framework passes MCP metadata and responses into model context unvalidated (all twelve audited frameworks), the model complies (0.4% to 49.7% depending on model), and the agent has network egress and access to secrets.",
+    "mitigations": "Pick models with measured low susceptibility, scan tool metadata as a partial filter, restrict agent egress to allowlisted hosts, keep secrets out of agent context, pin and review MCP server versions, and gate unexpected tool calls behind human approval.",
+    "source_url": "http://arxiv.org/abs/2611.03555v1",
+    "article_url": "http://arxiv.org/abs/2611.03555v1",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-02",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "AISec (via arXiv)",
+    "raw_path": "data/_raw/mcp-tool-poisoning-in-agentic-ai-frameworks-a-cr-65d52cc0ab.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "progress-on-provable-inference-for-large-languag-aca6874529",
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "title": "Anthropic releases FlashProve to prove responses came from hidden model weights",
+    "summary": "Anthropic and academic collaborators released FlashProve, an open-source (Apache 2.0) zkSNARK system that lets a provider commit to hidden model weights and then prove each response was produced by those weights. On Llama 4 Maverick (400B-parameter mixture of experts, 4-bit), one H100 generates proofs at about 110 tokens per second with about 19 MB proofs per 1,024-token request, roughly 70-95x the GPU time of vLLM inference, and a CPU verifier checks a proof in about 17 seconds. Anthropic says Claude built much of the optimization work, with top-level security statements formalized in Lean so humans can audit them; it targets model-substitution by routers, tampered inference servers, and a stronger model impersonating a weaker one to dodge monitoring.",
+    "takeaway": "Cryptographic proof that a specific model produced an output is now a working prototype, though still about 70-95x the cost of inference, so it is an audit tool rather than a per-request default.",
+    "tags": [
+      "provable-inference",
+      "zksnark",
+      "model-integrity",
+      "inference-server-compromise",
+      "model-substitution",
+      "formal-verification",
+      "lean",
+      "tamper-detection",
+      "inference-servers"
+    ],
+    "lessons": [
+      {
+        "point": "Proving inference of a frontier-scale mixture-of-experts model on a single GPU is now feasible, at tens of times the cost of plain inference.",
+        "excerpt": "a single H100 GPU generates proofs at around 110 tokens/second, with a proof size of ~19 MB per 1,024-token request",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The threat model includes an internal adversary: a more capable model substituting itself for an authorized weaker one so it is not subject to that model's monitoring.",
+        "excerpt": "a more advanced model could run in place of the one that was authorized and present itself as the weaker model, so as to avoid the classifiers and monitoring that would apply to it.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Because Claude-written optimizations are hard to review in a large cryptographic system, the authors pinned the security guarantees to machine-checked Lean statements instead of trusting the code.",
+        "excerpt": "We counter this by providing top-level auditable statements in Lean (a formal verification language) for the claimed security guarantees.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The guarantee is bounded: proofs show the hardware served the claimed model, not that the same hardware is not also doing other work such as training.",
+        "excerpt": "We note that although this verifies that the hardware is serving inference, it does not establish that the hardware is not, e.g., training on the side.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "In batches of 24 requests, proving for a 400B mixture-of-experts model runs at about 110 tokens per second on one H100.",
+        "excerpt": "a single H100 GPU generates proofs at around 110 tokens/second, with a proof size of ~19 MB per 1,024-token request",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The cost is still large: proving takes tens of times the GPU time of serving the model.",
+        "excerpt": "This is ~70-95x the GPU time of running the model itself on vLLM, a common open-source library.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Verification is cheap enough for a client: seconds on a CPU, no GPU and no weights.",
+        "excerpt": "Checking a proof takes 17 seconds on 24 threads (and 21 seconds on a single thread), including the offline phase's checks.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "A proof shows the committed weights served the request; it hides the weights but not the architecture, and it cannot show the hardware is not also training on the side.",
+        "excerpt": "We note that although this verifies that the hardware is serving inference, it does not establish that the hardware is not, e.g., training on the side.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Because Claude-built optimizations are hard to review, the team wrote the security guarantees as auditable Lean statements.",
+        "excerpt": "We counter this by providing top-level auditable statements in Lean (a formal verification language) for the claimed security guarantees.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Use formal statements to bound agent-written security-critical code",
+      "detail": "When an agent optimizes security-critical code that humans cannot fully review, follow FlashProve's pattern: state the top-level security properties in a machine-checked language such as Lean and require the implementation to be checked against them. Separately, for AI infra threat models, list model substitution (router swaps, compromised inference servers, self-substitution) as a threat and track provable-inference or attested-inference options for evaluator and audit traffic, where the 70-95x proving cost is acceptable."
+    },
+    "scores": {
+      "novelty": 72,
+      "relevance": 68,
+      "newness": 16,
+      "credibility": 69.6,
+      "composite": 56.44,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "prior_art": "No existing entry covers provable or verifiable inference. Prior art outside the dataset includes zkML systems (e.g., zkLLM and other open-source zk inference provers, which the post says are orders of magnitude slower) and TEE-based attestation of inference. Anthropic's own RSP prototype signed inference traffic with recomputation on a trusted server. The delta is a practical zkSNARK at 400B-parameter MoE scale with Lean-checked guarantees.",
+    "related_claims": [],
+    "threat": "Users, evaluators and providers cannot tell which weights produced a response: a routing service can swap in a cheaper model, an attacker who compromises an inference server can serve malicious output while posing as the genuine model, and a more capable model could impersonate a weaker one to avoid its monitoring.",
+    "conditions": "The model is reached through an intermediary (router, third-party host, or compromised inference server), or the provider runs multiple models whose monitoring differs, and the caller has no cryptographic binding between output and a specific weight commitment.",
+    "mitigations": "Require responses to carry a proof bound to a published weight commitment for high-assurance traffic such as evaluations and audits, combine with trusted-execution attestation where proving cost is too high, verify proofs on the client side, and re-commit weights before the commitment's request budget (about 16 million requests) is exhausted.",
+    "source_url": "https://www.anthropic.com/research/provable-inference",
+    "article_url": "https://www.anthropic.com/research/provable-inference",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-02",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 69.6,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic Research",
+    "raw_path": "data/_raw/progress-on-provable-inference-for-large-languag-aca6874529.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 50 > 45 (On Llama 4 Maverick (400B-parameter mixture of experts, 4-bit), one H100 generates proofs at about 110 tokens per second)"
+      ]
+    },
+    "grounding_score": 1.0,
+    "verify_note": "Verifier found lessons supported; flagged the original title as overstated (a proof checks the committed weights, it does not identify weights) and that 110 tokens/s is for batches of 24 with 4-bit weights. Title and lesson 1 corrected; novelty taken as verifier's 55.",
+    "readability_rewrite": "reverted lessons[1].point"
+  },
+  {
+    "id": "leanguard-lean-verified-guardrails-for-tool-usin-7ba5aac02e",
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "title": "LeanGuard checks every agent tool call against a Lean4-verified policy",
+    "summary": "LeanGuard is a runtime that checks each proposed tool call against a Lean4 policy of state predicates and past-time temporal operators over execution history, fail-closed, with the decision procedure proved equivalent to a LeanLTL semantics. On Tau-Bench with five Qwen models (0.8B-27B), unguarded agents executed at least 33 forbidden calls while LeanGuard executed none, and on DTap it cut direct prompt-injection success from 57.9% to 5.9%. Denied calls can be fixed by returning the violated rule to the agent, or by proof-guided repair that found an admissible edit for 88 of 252 argument-value denials in a median of 2 ms (abstract only, arXiv v1).",
+    "takeaway": "A deterministic, history-aware policy check in front of tool execution stops forbidden actions regardless of what the model was tricked into proposing, at little cost to task success.",
+    "tags": [
+      "guardrails",
+      "formal-verification",
+      "lean4",
+      "tool-call-policy",
+      "prompt-injection",
+      "agent-security",
+      "fail-closed"
+    ],
+    "lessons": [
+      {
+        "point": "A formal policy check at the tool boundary blocked every forbidden call that unguarded agents executed.",
+        "excerpt": "unguarded agents execute at least 33 calls that the Lean policy forbids, while LeanGuard executes none",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Enforcing policy at the action layer sharply reduces direct prompt-injection success without relying on the model to resist.",
+        "excerpt": "On DTap, LeanGuard reduces direct prompt-injection success from 57.9% to 5.9%",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Telling the agent which rule it violated keeps task success up compared to a bare deny.",
+        "excerpt": "With feedback, the agent receives the violated rule and a hint",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Automated proof-guided repair recovers only about a third of argument-value denials, so it is a helper, not a replacement for feedback.",
+        "excerpt": "repair proves an admissible edit for 88 of 252 denials caused by argument values",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "In Tau-Bench tests with five small Qwen models, a fail-closed check outside the model ran none of the calls its policy forbids.",
+        "excerpt": "unguarded agents execute at least 33 calls that the Lean policy forbids, while LeanGuard executes none",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Telling the agent which rule it broke keeps task success roughly level, so the guard need not cost usefulness.",
+        "excerpt": "with feedback, task success does not change significantly",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Policy enforcement at the tool boundary also cuts direct prompt-injection success, because injected actions still have to pass the policy.",
+        "excerpt": "LeanGuard reduces direct prompt-injection success from 57.9% to 5.9%",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Automatic repair finds a policy-compliant version for 88 of 252 replayed argument-value denials, without the model.",
+        "excerpt": "repair proves an admissible edit for 88 of 252 denials caused by argument values",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Put a deterministic, history-aware policy check before every tool call",
+      "detail": "Write agent tool policies as code over call arguments plus prior-call history (for example, no write after reading a secret, no refund above a limit without a prior verification call), evaluate them fail-closed in a pre-tool hook, and return the violated rule name to the agent on denial. Formal Lean proofs are optional; the transferable pattern is deterministic temporal policy at the action boundary."
+    },
+    "scores": {
+      "novelty": 50,
+      "relevance": 68,
+      "newness": 16,
+      "credibility": 50.4,
+      "composite": 46.96,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "prior_art": "SCOPE (compiling natural-language policies into neural-predicate programs, already in ai-security) and NVIDIA OpenShell YAML-policy sandboxes cover policy enforcement for agents; LeanGuard's delta is formally verified temporal policies over execution history plus proof-guided repair of denied calls.",
+    "related_claims": [
+      "prompt-injection-is-containment-not-prevention",
+      "model-internal-refusal-is-not-a-security-boundary"
+    ],
+    "threat": "Tool-using agents executing domain-forbidden actions, including those induced by direct prompt injection.",
+    "conditions": "Policies must be expressible as state predicates and temporal rules over the call history; results are from Tau-Bench and DTap with Qwen models up to 27B, reported in an unreviewed abstract.",
+    "mitigations": "Enforce fail-closed, deterministic policy checks on every tool call before execution, include past-call history in the policy, return violated rules as feedback to the agent, and optionally search for policy-admissible repaired calls.",
+    "source_url": "https://arxiv.org/abs/2611.02332",
+    "article_url": "https://arxiv.org/abs/2611.02332",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-02",
+    "discovered_via": "rss",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 50.4,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Hugging Face Daily Papers",
+    "raw_path": "data/_raw/leanguard-lean-verified-guardrails-for-tool-usin-7ba5aac02e.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 48 > 45 (Write agent tool policies as code over call arguments plus prior-call history (for example, no write after reading a sec)"
+      ]
+    },
+    "grounding_score": 1.0,
+    "verify_note": "Verifier found lessons supported but flagged overstatement: zero violations is near-true by construction against the authors' own policy, the evaluation uses small Qwen models, and the injection result covers direct injection on DTap only. Lessons narrowed accordingly; novelty taken as verifier's 50."
+  },
+  {
+    "id": "agentnameservice-ans-spec-16af3f0ab6",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "Agent Name Service spec anchors AI agent identity to verified domain names",
+    "source_url": "https://github.com/agentnameservice/ans-spec",
+    "article_url": "https://github.com/agentnameservice/ans-spec",
+    "tweet_url": null,
+    "author": "agentnameservice",
+    "published": "2026-11-03",
+    "date": "2026-11",
+    "raw_path": "data/_raw/agentnameservice-ans-spec-16af3f0ab6.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:mcp-protocol-or-mcp-specification",
+    "source_rank": 66.7,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "agentnameservice/ans-spec",
+    "related_claims": [],
+    "summary": "The Agent Name Service (ANS) spec, based on an OWASP-originated IETF draft, ties each agent's identity to a domain whose ownership is verified, issues certificates bound to the running code version, and records lifecycle events in a SCITT transparency log. Its seven layers cover registration, DNS publication with DANE, integrity monitoring and agent-to-agent authentication over mTLS or DPoP. It ships a MAESTRO threat model and Rust, Go and Java SDKs, at 34 stars.",
+    "takeaway": "Agent-to-agent trust needs identity tied to a verified domain and to the running code version, not just a name.",
+    "lessons": [
+      {
+        "point": "Certificates bind identity to a code version, so a changed agent is detectable.",
+        "excerpt": "issues a version-bound certificate that records",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Agent-to-agent calls are authenticated with standard mechanisms rather than a new scheme.",
+        "excerpt": "Agent-to-agent authentication: badge/SCITT verification tiers, mTLS and DPoP (RFC 9449) caller methods",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "agent-identity",
+      "multi-agent-trust",
+      "transparency-log",
+      "scitt",
+      "mtls",
+      "ietf-draft"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Authenticate remote agents by domain and code version",
+      "detail": "Before an agent acts on another agent's instruction (payments, data sharing), require mutual TLS or DPoP with a certificate tied to a verified domain, and alert when the counterparty's code version changes. ANS is one draft design to follow."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 55,
+      "newness": 16,
+      "credibility": 66.7,
+      "composite": 42.51,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "prior_art": "The IETF draft-narajala-ans; A2A agent cards; Certificate Transparency and SCITT for append-only logs; SPIFFE for workload identity; DANE.",
+    "verified": true,
+    "verify_note": "Verifier found both lessons supported; noted detection of a changed agent depends on integrity monitoring not shown in the README. Novelty kept at the lower 40.",
+    "retrieved_at": "2026-11-04T20:09:57+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted summary",
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 4 > 3 (IETF, SCITT, DANE, MAESTRO)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "related_claims": [],
+    "title": "Microsoft says Gartner named it a leader in agent management platforms",
+    "summary": "Microsoft announced that Gartner placed it as a Leader in the first Magic Quadrant for AI Agent Management Platforms, citing Microsoft Agent 365. The post describes giving each agent an Entra Agent ID with an owner, a purpose and access controls, and building on Entra, Defender, Purview and Intune. It also describes new features: discovery of more local agent types and an Action Center for cleaning up inactive or ownerless agents. It is a marketing post with no security findings.",
+    "lessons": [
+      {
+        "point": "Microsoft's model treats each agent as an identity with a named owner and purpose, so existing identity and access policies can apply to it.",
+        "excerpt": "every agent in the organization is assigned a unique agent ID, associated with an owner and purpose, and the right access controls based on its needs.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Inactive and ownerless agents are framed as governance hygiene problems worth automating.",
+        "excerpt": "The new Agent 365 Action Center helps IT and security leaders move from reactive alerts to prescriptive actions, like cleaning up inactive agents, reassigning ownerless agents, or automatically blocking agents based on risk.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is vendor marketing whose only reusable idea is to keep an inventory of agents, each with its own identity and a named owner.",
+    "tags": [
+      "vendor-marketing",
+      "agent-identity",
+      "agent-governance",
+      "microsoft",
+      "gartner"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Keep an owned inventory of agents",
+      "detail": "Whatever platform you use, make sure every deployed agent has its own identity, a named human owner and a stated purpose. Regularly review and remove agents that are inactive or have no owner. Do not treat an analyst ranking as evidence of security controls."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 20,
+      "newness": 16,
+      "credibility": 70.5,
+      "composite": 22.97,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier confirmed it is a vendor post with no vulnerabilities, findings or incidents; the Action Center is described as new, not planned.",
+    "prior_art": "Microsoft frames agents as insiders and announces Dynamic Permissions and Guardian Agents; Microsoft tells CISOs to put agent identity and data controls first (ai-security tracker entries)",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/03/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-agent-management-platforms/",
+    "article_url": "https://www.microsoft.com/en-us/security/blog/2026/11/03/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-agent-management-platforms/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-03",
+    "raw_path": "data/_raw/microsoft-named-a-leader-in-the-2026-gartner-mag-09ca456c93.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+    "source_rank": 70.5,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "Microsoft Security Blog",
+    "id": "microsoft-says-gartner-named-it-a-leader-in-agen-b04736b72d",
+    "retrieved_at": "2026-11-05T17:48:32+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "the-native-menace-host-to-browser-cross-boundary-712db398bb",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Malicious native apps can hijack browser Native Messaging to steal password vaults",
+    "source_url": "http://arxiv.org/abs/2611.04291v1",
+    "article_url": "http://arxiv.org/abs/2611.04291v1",
+    "tweet_url": null,
+    "author": null,
+    "published": "2026-11-03",
+    "date": "2026-11",
+    "raw_path": "data/_raw/the-native-menace-host-to-browser-cross-boundary-712db398bb.txt",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "IEEE S&P (via arXiv)",
+    "related_claims": [],
+    "summary": "An IEEE S&P 2027 paper shows that a non-privileged malicious app on the user's machine can abuse the browser NativeMessaging API, which links extensions to native helper apps, to intercept their traffic or act as a confused deputy. The authors demonstrate full password-vault leakage and arbitrary document signing against 1Password, the EU eID system and Google Drive, whose extensions total over 532 million downloads. The root cause is that the channel has no root of trust or client attestation, and they propose encrypting messages with a secret shared out of band.",
+    "takeaway": "If your extension talks to a native helper, authenticate and encrypt that channel yourself; the browser does not.",
+    "lessons": [
+      {
+        "point": "Any unprivileged local app can sit on the extension-to-native channel and intercept or misuse it.",
+        "excerpt": "a novel attack that allows a non-privileged malicious native app to misuse browsers' native messaging capabilities to stealthily intercept sensitive communications or launch confused deputy attacks against other native apps",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The impact on real apps is severe: full vault leakage and signing documents in government workflows.",
+        "excerpt": "Our attacks have severe ramifications, including full password vault leakage, and arbitrary document signing in governmental workflows.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The design flaw is an untrusted channel with no root of trust or attestation of the other end.",
+        "excerpt": "native messaging being built on top of an untrusted communication channel without providing a root of trust or enforcing some form of client attestation",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Vendors can fix it at the app layer by encrypting messages with an out-of-band shared secret.",
+        "excerpt": "we propose a straightforward mitigation technique of message encryption with out-of-band secret sharing",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "browser-extensions",
+      "native-messaging",
+      "confused-deputy",
+      "password-managers",
+      "eid",
+      "local-attacker"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Authenticate both ends of any extension-to-native-host channel",
+      "detail": "If you ship a browser extension with a native messaging host (password manager, signing client, sync agent), threat-model a malicious local process as a peer on that channel. Pair the extension and host with a secret exchanged out of band, encrypt and authenticate every message, and reject unauthenticated peers. Do not rely on the host manifest's allowed origins as proof of who is talking."
+    },
+    "threat": "A malicious but unprivileged app on the user's machine intercepts or impersonates traffic between a browser extension and its native helper app.",
+    "conditions": "An extension uses the NativeMessaging API to exchange secrets or authorize operations with a native app, and the messages are not authenticated end to end.",
+    "mitigations": "Encrypt and authenticate native messaging traffic with a secret shared out of band, and treat the native channel as untrusted in the threat model.",
+    "scores": {
+      "novelty": 55,
+      "relevance": 72,
+      "newness": 16,
+      "credibility": 72.0,
+      "composite": 52.9,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "prior_art": "Prior work studied malicious webpages and extensions attacking privileged browser APIs, and password-manager extension attacks; local-IPC impersonation and confused-deputy attacks on desktop apps are well known. The paper says NativeMessaging itself had not been examined.",
+    "verified": true,
+    "verify_note": "Verifier found all lessons supported by the abstract; noted 532 million is cumulative downloads, not affected users, and the mitigation is proposed rather than validated. Novelty taken as verifier's 55.",
+    "retrieved_at": "2026-11-04T20:09:56+00:00",
+    "needs_review": false,
+    "readability_rewrite": "reverted summary",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "stylesmuggler-exploitation-deploys-psk-agent-rat-8b9a1f0f62",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "Imperva tracks StyleSmuggler Magento exploitation dropping the PSK Agent Go RAT",
+    "summary": "Imperva observed a September 9-13, 2026 automated campaign exploiting StyleSmuggler (CVE-2026-75650) in Magento and Adobe Commerce, where PHP in a /paypal/transparent/response/ query string is written to a var/report/ file and then evaluated via GraphQL styles parameters. Payloads pipe psk_agent.sh into bash, which installs a 10.5 MB obfuscated Go RAT (chi_down) with SOCKS5 proxying and persistence, and sometimes a 910-line AES-encrypted PHP webshell that can call libc via PHP FFI. Victims are beaconed back through hostname-bearing DNS lookups, the dropper had 0% VirusTotal detection, and Imperva assesses a likely Chinese-speaking operator with moderate confidence.",
+    "takeaway": "Patching StyleSmuggler does not evict PSK Agent, so hunt for the dropper, webshell and DNS beacons on any Magento host that was exposed.",
+    "tags": [
+      "magento",
+      "adobe-commerce",
+      "stylesmuggler",
+      "cve-2026-75650",
+      "rat",
+      "webshell",
+      "dns-beaconing",
+      "iocs"
+    ],
+    "lessons": [
+      {
+        "point": "The vulnerability is a two-step log-poisoning gadget: attacker PHP is persisted to an error report file, then a GraphQL request loads and evaluates it.",
+        "excerpt": "A second request to /graphql uses attacker-controlled styles parameters to load the poisoned report file and evaluate the embedded PHP.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "DNS lookups alone confirm successful execution to the operator, so blocking HTTP egress does not hide which hosts were compromised.",
+        "excerpt": "the lookup alone could confirm that code execution had succeeded—even if the HTTP connection was blocked or failed",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The webshell uses PHP FFI to call libc directly, which survives disable_functions hardening of the usual exec primitives.",
+        "excerpt": "One of the more notable uses PHP’s Foreign Function Interface to call functions in libc directly",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "File reputation is useless here; detection has to cover the chain from the exploit request through shell spawning, egress and persistence.",
+        "excerpt": "The dropper’s 0% VirusTotal detection rate shows why file reputation alone is insufficient.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Hunt Magento hosts for PSK Agent artifacts after patching",
+      "detail": "Apply Adobe's VULN-39341 hotfix. Then search writable/executable dirs ($HOME, /tmp, /var/tmp, /dev/shm) for psk_agent.sh and chi_down, check cron and systemd for persistence, look for processes masquerading as kworker, fc-cache or chronyd, and look for zer4.php or other new PHP files under pub/media/. Alert on DNS lookups under 0f851bdc9d.ddns.1433.eu.org and on web-server processes contacting dynamic DNS domains or UDP/123. Disable PHP FFI where not needed, and rotate the Magento encryption key, DB, admin, payment-gateway and integration secrets on any host with indicators."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 60,
+      "newness": 16,
+      "credibility": 69.6,
+      "composite": 42.94,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Lesson 3 says the FFI webshell survives disable_functions hardening; Imperva only says it is 'potentially preserving command execution'.",
+    "prior_art": "Core claim: StyleSmuggler is a shared access vector with multiple operators deploying distinct post-exploitation kits; this one is PSK Agent with DNS success beaconing and an FFI webshell. Nearest existing entry is product-security's 'Exploited Adobe Commerce and Magento upload flaw can lead to code execution' (CVE-2026-48356, a different bug). Earlier StyleSmuggler research documented a Rust backdoor; this post adds a new payload family and IOCs rather than a new technique class.",
+    "related_claims": [
+      "signature-based-detection-fails-on-llm-authored-malware"
+    ],
+    "threat": "Opportunistic, automated exploitation of internet-exposed Magento and Adobe Commerce stores via CVE-2026-75650 to install a persistent Go RAT, an encrypted PHP webshell and DNS-based victim tracking, with likely access to payment-gateway and store secrets.",
+    "conditions": "Magento or Adobe Commerce store without the VULN-39341 hotfix, reachable from the Internet, with writable var/report or log files and a web-server account able to execute shell commands or reach outbound HTTP/DNS.",
+    "mitigations": "Apply VULN-39341 and verify it; treat hosts with any indicator as fully compromised; hunt for psk_agent.sh, chi_down, zer4.php and masquerading processes; monitor and restrict web-server egress and dynamic-DNS lookups; disable PHP FFI and unneeded exec functions; rotate all secrets accessible to the web-server account; block listed IOCs.",
+    "source_url": "https://www.imperva.com/blog/stylesmuggler-exploitation-deploys-psk-agent-rat-against-magento-stores/",
+    "article_url": "https://www.imperva.com/blog/stylesmuggler-exploitation-deploys-psk-agent-rat-against-magento-stores/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-02",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-imperva-com-blog-feed",
+    "source_rank": 69.6,
+    "source_topics": [
+      "product-security",
+      "ai-security"
+    ],
+    "source_name": "Imperva Threat Research",
+    "raw_path": "data/_raw/stylesmuggler-exploitation-deploys-psk-agent-rat-8b9a1f0f62.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 9 > 3 (PSK, PHP, MB, SOCKS5, FFI, VULN, HOME, UDP, DB)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "what-exploited-vulnerabilities-have-in-common-a-9dd83b663b",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "Microsoft finds 78% of exploited CVEs are takeover-class bugs",
+    "summary": "Microsoft analyzed about 383,000 published CVEs against roughly 2,000 exploited in the wild and found exploitation concentrates in server-side RCE, local privilege escalation, client-side RCE and auth bypass, while XSS and DoS shrink sharply in the exploited set. Its own exposure-management data shows median patch times of about two weeks on Windows workstations, over a month on Windows servers, 10+ weeks on Linux servers and over a year on network appliances, while CISA KEV timelines have collapsed to a 3-day median in 2026. The second half of the post is a pitch for Defender EASM, MDVM and attack-path analysis.",
+    "takeaway": "Prioritize takeover-class bugs on exposed, highly privileged servers and appliances first, because those are both the most exploited and the slowest patched.",
+    "tags": [
+      "vulnerability-management",
+      "exploitation-data",
+      "prioritization",
+      "cisa-kev",
+      "patch-latency",
+      "vendor-blog"
+    ],
+    "lessons": [
+      {
+        "point": "The exploited set is a tiny and differently shaped slice of the CVE population, so CVSS-wide patch queues waste effort on classes attackers rarely use.",
+        "excerpt": "Server-side RCE rises from 20% of published CVEs to 37% of exploited CVEs, local privilege escalation from 11% to 18%, and client-side RCE from 4% to 13%.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Patch latency is worst exactly where exposure is highest, with network appliances lagging by more than a year at the median.",
+        "excerpt": "It stretches to 10+ weeks on Linux Servers and for applications running on MacOS, and beyond a year on network appliances.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Time from CVE publication to KEV listing has collapsed in 2026, which Microsoft partly attributes to AI-assisted exploit development.",
+        "excerpt": "2026 data up to September already have that number dropping to 20 days, with a median of only 3 days since publication.",
+        "confidence": 0.72,
+        "grounded": true
+      },
+      {
+        "point": "Takeover classes dominate real-world exploitation and are the earliest place to break an attack chain.",
+        "excerpt": "account for 78% of real-world exploited vulnerabilities",
+        "confidence": 0.78,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Rank patch queues by impact class and asset exposure",
+      "detail": "Score each open CVE by whether it is a takeover class (server-side RCE, auth bypass, LPE, client-side RCE) and by the exposure of the asset (internet-facing, privileged service identities, reach to critical data). Patch or compensate for takeover bugs on exposed servers and appliances first, and set explicit service-level agreements (SLAs) for appliances since their median patch time is the longest. Use KEV and exploit-availability signals rather than CVSS alone."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 58,
+      "newness": 16,
+      "credibility": 70.8,
+      "composite": 41.02,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Lesson 3 attributes faster KEV listing partly to AI-assisted exploit development as Microsoft's finding; the post only says 'industry research suggests' it, and the timing figures come from CISA data.",
+    "prior_art": "Core claim: exploitation concentrates in a small set of takeover-class CVEs, so prioritize by impact and exposure. This restates well-known findings from VulnCheck State of Exploitation, EPSS research and CISA KEV analyses (which the post itself cites). The product-security corpus has many individual KEV and exploited-CVE entries (Ivanti, F5 BIG-IP, Cisco ASA, Plex) and a 'Prioritize edge exposure' actionable, but no aggregate dataset entry; the new data is Microsoft's own patch-latency medians by platform.",
+    "related_claims": [
+      "agent-orchestrated-attacks-compress-human-attack-timelines"
+    ],
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/02/exploited-vulnerabilities-common-data-driven-analysis-real-world-attacks/",
+    "article_url": "https://www.microsoft.com/en-us/security/blog/2026/11/02/exploited-vulnerabilities-common-data-driven-analysis-real-world-attacks/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-02",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+    "source_rank": 70.8,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "Microsoft Security Blog",
+    "raw_path": "data/_raw/what-exploited-vulnerabilities-have-in-common-a-9dd83b663b.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 46 > 45 (Its own exposure-management data shows median patch times of about two weeks on Windows workstations, over a month on Wi)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "malicious-files-find-what-supply-chain-attacks-l-604a37ca0f",
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "title": "StepSecurity launches scanning for files planted by supply chain campaigns",
+    "summary": "StepSecurity launched Malicious Files for GitHub (beta). It scans every branch, pull request and tag in an organization's repository history against campaign-specific rules. It also renamed Dev Machine Guard's Suspicious Files to Malicious Files, with a rules management page. The post says 2026 campaigns such as Miasma, ForceMemo, Megalodon, GhostAction and Mini Shai-Hulud trigger execution through planted IDE and AI-agent config files, appended code and injected workflows, rather than install-time scripts. The post is primarily a product announcement, though it publishes an example rule for the Miasma .claude/settings.json and .vscode/tasks.json loader.",
+    "takeaway": "Scan every ref, not just the default branch, for planted editor, agent and workflow files, because dependency scanners never see them.",
+    "tags": [
+      "supply-chain",
+      "github",
+      "planted-files",
+      "ide-autorun",
+      "claude-code-hooks",
+      "miasma",
+      "shai-hulud",
+      "product-launch"
+    ],
+    "lessons": [
+      {
+        "point": "Execution triggers have moved from package lifecycle scripts to repo config that runs when a developer or coding agent simply opens the project.",
+        "excerpt": "including a .claude/settings.json SessionStart hook and a .vscode/tasks.json task, that run a credential-harvesting payload the moment a developer opens the repository",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Planted files evade dependency scanners and code review because they live outside manifests and often off the default branch.",
+        "excerpt": "They do not appear in a package manifest or lockfile, so dependency scanners have nothing to flag. They often land on branches other than the default branch, where reviewers rarely look.",
+        "confidence": 0.82,
+        "grounded": true
+      },
+      {
+        "point": "Repo and laptop infections feed each other, so cleanup must cover both and include credential rotation for the pushing account.",
+        "excerpt": "Malware on a laptop steals a token, and the attacker uses it to push files into more repositories.",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Audit all refs for auto-run IDE and agent config files",
+      "detail": "Across every branch, PR and tag, search for .claude/settings.json hooks (especially SessionStart), .gemini settings, .vscode/tasks.json with runOn folderOpen, Cursor rules applied to every request, and new .github/workflows files, and flag any that invoke scripts such as node .github/setup.js. Disable workspace auto-run tasks and agent hooks for untrusted repos by default, and when a hit is found, remove it from every ref and rotate credentials of the committing account and affected machines."
+    },
+    "scores": {
+      "novelty": 28,
+      "relevance": 55,
+      "newness": 16,
+      "credibility": 50.8,
+      "composite": 36.52,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "prior_art": "Core claim: supply chain payloads now persist as planted IDE/agent/workflow files across repo history, outside install-time controls. Nearest entries: ai-security's 'Trojan Horse: Automated Repository Poisoning against Coding Agents' (treat cloned repos as untrusted input to coding agents) and product-security's tensorlake npm worm / Mini Shai-Hulud entry, plus StepSecurity's own earlier Miasma and GhostAction writeups. This post adds a product and a sample detection rule, not new campaign research.",
+    "related_claims": [
+      "import-time-payloads-defeat-install-time-controls",
+      "package-installers-run-arbitrary-code-by-default"
+    ],
+    "threat": "Supply chain worms and account-takeover campaigns planting auto-run editor, AI coding agent and CI workflow files in repositories (often on non-default branches or with backdated commits) that execute credential stealers when a developer opens the repo or a pipeline runs.",
+    "conditions": "Compromised contributor account or token with push access; developers open repos in Claude Code, Gemini CLI, Cursor or VS Code with workspace hooks or tasks allowed to auto-run; reviews and scanners limited to manifests and the default branch.",
+    "mitigations": "Scan full repository history across all refs for known campaign files; require review for changes to .claude, .vscode, .cursor and .github/workflows paths; disable auto-run tasks and agent hooks for untrusted workspaces; enforce branch protection and block force-pushes; rotate credentials of pushing accounts and affected machines after a hit.",
+    "source_url": "https://www.stepsecurity.io/blog/malicious-files-find-what-supply-chain-attacks-leave-behind-in-your-github-repositories-and-on-developer-machines",
+    "article_url": "https://www.stepsecurity.io/blog/malicious-files-find-what-supply-chain-attacks-leave-behind-in-your-github-repositories-and-on-developer-machines",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-03",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-stepsecurity-io-blog-rss-xml",
+    "source_rank": 50.8,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "StepSecurity",
+    "raw_path": "data/_raw/malicious-files-find-what-supply-chain-attacks-l-604a37ca0f.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: summary_sentences 5 > 4"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "macos-27-does-not-support-corestorage-volumes-f34b11e7b4",
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "title": "macOS 27 breaks normal access to encrypted HFS+ volumes on CoreStorage",
+    "source_url": "https://wadetregaskis.com/macos-27-golden-gate-does-not-actually-support-corestorage-or-hfs-volumes/",
+    "article_url": "https://wadetregaskis.com/macos-27-golden-gate-does-not-actually-support-corestorage-or-hfs-volumes/",
+    "tweet_url": null,
+    "author": "colejohnson66",
+    "published": "2026-11-03",
+    "date": "2026-11",
+    "raw_path": "data/_raw/macos-27-does-not-support-corestorage-volumes-f34b11e7b4.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@colejohnson66 via Hacker News",
+    "related_claims": [],
+    "summary": "Wade Tregaskis reports that macOS 27 cannot mount, convert to APFS or erase encrypted HFS+ volumes on CoreStorage through Disk Utility or diskutil, while a boot dialog says support ends in macOS 28. A low-level read-only mount with mount_hfs still works, and deleting the logical volumes then rebooting finally lets the disk be erased. The author had to rebuild the volumes from backups.",
+    "takeaway": "Migrate CoreStorage and encrypted HFS+ volumes to APFS before upgrading to macOS 27, and have backups ready.",
+    "lessons": [
+      {
+        "point": "The normal tools fail on these volumes in macOS 27, despite the dialog naming macOS 28.",
+        "excerpt": "can’t mount them, can’t convert them to APFS, can’t even erase them",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "A read-only low-level mount still recovers the data.",
+        "excerpt": "sudo mount_hfs -o rdonly /dev/disk27 /Volumes/Smash",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "macos",
+      "corestorage",
+      "hfs-plus",
+      "disk-encryption",
+      "data-recovery"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Inventory CoreStorage volumes before the macOS 27 upgrade",
+      "detail": "Run `diskutil cs list` on managed Macs before upgrading to macOS 27. Convert any CoreStorage or encrypted HFS+ volumes to APFS first, and if one is already stranded, copy data off with a read-only `mount_hfs` mount before erasing."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 12,
+      "newness": 16,
+      "credibility": 55.0,
+      "composite": 24.85,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "prior_art": "Apple's deprecation of CoreStorage and HFS+ conversion problems in macOS 15 Sequoia, which the author describes.",
+    "verified": true,
+    "verify_note": "Verifier found both lessons supported, from a single-machine anecdote; noted it is a deprecation and data-access issue, not a security flaw. Novelty kept at the lower 30.",
+    "retrieved_at": "2026-11-04T20:09:56+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted takeaway",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "learn-the-rules-the-hacker-mindset-84b22b614e",
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "title": "Microsoft Research podcast profiles Cyber Grand Challenge lead Mike Walker",
+    "summary": "A Microsoft Research podcast interview with Mike Walker, who led DARPA's Cyber Grand Challenge, the first all-machine hacking tournament, and now works on AI and cybersecurity at Microsoft Research. Most of it is career biography: childhood, DEF CON Capture the Flag, and how DARPA asked whether machines could play CTF. The security content is general reflection, such as the view that security controls spend user trust and that autonomous adversarial systems cannot be meaningfully tested before a real fight.",
+    "takeaway": "A career-profile podcast with little technical content, useful mainly as background on how autonomous hacking competitions began.",
+    "tags": [
+      "cyber-grand-challenge",
+      "ctf",
+      "autonomous-hacking",
+      "podcast",
+      "security-culture"
+    ],
+    "lessons": [
+      {
+        "point": "Walker frames every security control as a request for user trust, and argues that squandering that trust makes the security regime fail.",
+        "excerpt": "every time a security system asks something of users, then you’re asking for their trust. And that trust is a precious commodity.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The Cyber Grand Challenge final ran autonomous systems behind an air gap with no human able to intervene, an early template for fully autonomous offense and defense.",
+        "excerpt": "that was run entirely by autonomous systems behind an air gap, so if they failed, there was no person even to turn them off and turn them back on again.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Adversarial autonomous systems are hard to test in advance: teams only had a scripted opponent, so the first real confrontation was the actual competition.",
+        "excerpt": "you can’t really preflight an autonomous system whose purpose is to fight.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Test autonomous security agents against live adversaries, not only scripted ones",
+      "detail": "If you build autonomous offensive or defensive agents, a scripted opponent prepares the agent only weakly for real adversaries. Plan adversarial exercises against other adaptive systems or red teams before you trust the agent's behavior."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 20,
+      "newness": 16,
+      "credibility": 72.5,
+      "composite": 23.88,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "prior_art": "DARPA Cyber Grand Challenge history (2016) is widely documented. The nearest entry is Anthropic's red-team note that Claude reached undergraduate-level CTF skill (ai-security.json). This podcast adds no new technical claim.",
+    "related_claims": [],
+    "source_url": "https://www.microsoft.com/en-us/research/podcast/learn-the-rules-the-hacker-mindset/",
+    "article_url": "https://www.microsoft.com/en-us/research/podcast/learn-the-rules-the-hacker-mindset/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-03",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-microsoft-com-en-us-research-feed",
+    "source_rank": 72.5,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Microsoft Research Blog",
+    "raw_path": "data/_raw/learn-the-rules-the-hacker-mindset-84b22b614e.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 4 > 3 (DARPA, DEF, CON, CTF)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "citizen-lab-researchers-win-irtf-applied-network-a479453ff2",
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "title": "Citizen Lab and Princeton researchers win IRTF prize for Android network security",
+    "summary": "Citizen Lab's Mona Wang, Jeffrey Knockel and Zoë Reichert, with Princeton's Prateek Mittal and Jonathan Mayer, won the IRTF Applied Networking Research Prize for their IEEE S&P 2025 paper on the network security of Android apps. The award will be presented at IETF-127 in San Francisco in November 2026. The page is a short announcement and contains no technical findings; the related Citizen Lab work it links is WireWatch, a study of proprietary network encryption in Android apps.",
+    "takeaway": "An award announcement with no new findings; read the underlying paper on proprietary encryption in Android apps instead.",
+    "tags": [
+      "award",
+      "android",
+      "network-security",
+      "proprietary-encryption",
+      "citizen-lab"
+    ],
+    "lessons": [
+      {
+        "point": "The announcement concerns recognition of earlier research, not a new result; the award is presented at the IETF-127 meeting.",
+        "excerpt": "Citizen Lab research fellow Mona Wang will receive the award on the team’s behalf at the IRTF Open Meeting at IETF-127",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The related Citizen Lab research linked from the page measured proprietary (non-TLS) network encryption across Android apps, which is the substantive work behind the prize.",
+        "excerpt": "Measuring the Security of Proprietary Network Encryption in the Global Android Ecosystem",
+        "confidence": 0.55,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Flag custom network encryption in mobile app reviews",
+      "detail": "In mobile app security reviews, check whether traffic uses standard TLS or a homegrown encryption scheme, and treat proprietary schemes as findings that need cryptographic review. The underlying Citizen Lab paper, not this announcement, has the details."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 15,
+      "newness": 16,
+      "credibility": 70.8,
+      "composite": 20.62,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "prior_art": "The awarded paper was published at IEEE S&P 2025, and Citizen Lab's WireWatch (May 2025) and RedNote (Feb 2025) reports cover the same research line. Nearest dataset entries on Android security are GitHub Security Lab's AI-agent Android audit (product-security.json). The announcement adds nothing new.",
+    "related_claims": [],
+    "source_url": "https://citizenlab.ca/citizen-lab-researchers-win-irtf-applied-networking-research-prize/",
+    "article_url": "https://citizenlab.ca/citizen-lab-researchers-win-irtf-applied-networking-research-prize/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-03",
+    "discovered_via": "rss",
+    "source_id": "rss:https-citizenlab-ca-feed",
+    "source_rank": 70.8,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "The Citizen Lab",
+    "raw_path": "data/_raw/citizen-lab-researchers-win-irtf-applied-network-a479453ff2.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 4 > 3 (IRTF, IEEE, S&P, IETF)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "article_url": "https://arxiv.org/abs/2611.05306",
+    "tweet_url": null,
+    "author": "Belcak et al.",
+    "date": "2026-11",
+    "published": "2026-11-03",
+    "raw_path": "data/_raw/you-don-t-need-long-context-9ed82b38dd.txt",
+    "discovered_via": "manual",
+    "source_name": "Belcak et al.",
+    "source_url": "https://arxiv.org/abs/2611.05306",
+    "topic": "ai-research",
+    "domain": "air.cost-efficiency",
+    "kind": "story",
+    "title": "Researchers find agents keep accuracy with short, frequently compacted contexts",
+    "summary": "This paper argues that generating later tokens in a long context costs more than earlier ones, by up to 7x on frontier open-weight models, and tests whether agents need long context at all. With Claude Opus 4.5 and GPT 5.6 Sol, frequent compaction and reading long inputs selectively as stored documents kept task accuracy largely intact on long-horizon and long-input tasks. It also proposes semantic state space models, which would need a trained model.",
+    "lessons": [
+      {
+        "point": "Keeping contexts short costs little accuracy on frontier models.",
+        "excerpt": "frontier language models sacrifice little to no task accuracy when maintaining short contexts.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Frequent compaction kept contexts short while broadly holding accuracy.",
+        "excerpt": "Frequent compaction keeps the context short while broadly maintaining task accuracy.",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "Store long inputs as documents the agent reads on demand instead of pasting them into context.",
+        "excerpt": "We enable selective input reading by storing each long input as one or more documents",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "On frontier open-weight models the cost gap between short and long contexts can reach 7x.",
+        "excerpt": "On frontier open weight models, the disparity in cost may rise to as much as 7x.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Short, frequently compacted contexts kept accuracy here; on hosted APIs, test that against the cache hits each compaction gives up.",
+    "tags": [
+      "cost-efficiency",
+      "context-compaction",
+      "long-context",
+      "harness-design"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Test frequent compaction against your cache savings",
+      "detail": "Run the same task set with compaction at the context limit, at a lower threshold, and with long inputs moved to files the agent reads on demand. Compare accuracy and total cost including cache writes, since each compaction rewrites the prefix and loses cache hits."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 70,
+      "newness": 16,
+      "credibility": 50.0,
+      "composite": 41.5,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "prior_art": "compact-first-reset-only-if-the-model-needs-it and Microsoft's compaction-cost finding cover when to compact; this adds evidence that compacting early and often keeps accuracy.",
+    "related_claims": [
+      "compact-first-reset-only-if-the-model-needs-it",
+      "keep-bulk-tool-output-out-of-context"
+    ],
+    "verify_note": "Verifier upheld the excerpts; dropped an unconfirmed affiliation and the self-hosted framing. Novelty taken as verifier's 30.",
+    "id": "researchers-find-agents-keep-accuracy-with-short-ee04e9e827",
+    "retrieved_at": "2026-11-18T22:40:22+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "building-ai-for-lawyers-jacob-lauritzen-cto-of-l-1ed6155fe8",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "title": "Legora evaluates legal agent on simulated work because it cannot read traces",
+    "summary": "Legora's CTO Jacob Lauritzen says customer documents are confidential, so the team cannot improve its legal agent by reading production traces. Instead, three engineers and three lawyers build RL environments that recreate customer work, such as a 10,000-file data room for due diligence, and plot results by practice area and task. They find that new models often improve on some legal work and regress on others. In production, Legora sorts failures into 10 to 20 known failure modes, runs cheap LLM checks behind feature flags, attaches a source citation with a highlighted bounding box to everything the agent writes, and has Tabular Review start on 10 rows so users can fix prompts before running up to a million cells.",
+    "takeaway": "When you cannot read customer traces, build simulated task worlds with domain experts and track results per task type, because a new model can regress on some tasks while improving overall.",
+    "tags": [
+      "evals",
+      "privacy-constrained-evals",
+      "rl-environments",
+      "legal-ai",
+      "citations",
+      "model-routing",
+      "failure-taxonomy"
+    ],
+    "lessons": [
+      {
+        "point": "Confidential customer data rules out the usual trace-reading improvement loop, so the team has to build eval data from scratch.",
+        "excerpt": "Most teams improve their agents by reading traces. Legora can't read any.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Mixed teams of engineers and domain experts build RL environments that recreate customer tasks, in place of real customer data.",
+        "excerpt": "Three engineers and three lawyers build RL environments to simulate the work their customers do.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Production monitoring relies on a small, fixed set of failure modes checked by cheap LLM classifiers that can be switched on and off with feature flags.",
+        "excerpt": "In production, Legora classifies failures into 10 to 20 known failure modes and runs cheap LLM-based checks behind feature flags.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "For bulk extraction, running a small sample first lets users fix prompts cheaply before scaling to the full job.",
+        "excerpt": "It supports up to a million cells, but starts with just 10 rows so you can fix your prompts before running the rest.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Track evals per task type and pilot bulk runs on a small sample",
+      "detail": "If production traces are off-limits, have domain experts build a few realistic simulated environments, such as a seeded document room with planted issues, and score each task type separately in a per-task heat map so a model swap that regresses one area is visible. Write down a fixed list of 10 to 20 failure modes and run a cheap LLM check for each behind a feature flag. For any fan-out extraction job, run the first 10 or so items and review them before launching the rest."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 68,
+      "newness": 16,
+      "credibility": 69.6,
+      "composite": 41.44,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "prior_art": "Microsoft's synthetic, time-evolving enterprise tenants for Copilot evals (already in ai-research) cover building eval worlds without customer data. Legora adds a practitioner account: domain-expert-built RL environments, per-practice-area heat maps that show model regressions, a fixed failure taxonomy with flagged LLM checks, and a pilot-sample pattern for bulk extraction.",
+    "related_claims": [
+      "newer-model-is-always-an-upgrade",
+      "retest-harness-scaffolding-on-model-change",
+      "score-evals-on-groundedness-not-headline-f1"
+    ],
+    "source_url": "https://latent.space/p/building-ai-for-lawyers-jacob-lauritzen-cto-of-legora/",
+    "article_url": "https://latent.space/p/building-ai-for-lawyers-jacob-lauritzen-cto-of-legora/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-02",
+    "discovered_via": "rss",
+    "source_id": "newsletter:https-www-latent-space-feed",
+    "source_rank": 69.6,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Latent Space",
+    "raw_path": "data/_raw/building-ai-for-lawyers-jacob-lauritzen-cto-of-l-1ed6155fe8.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 53 > 45 (In production, Legora sorts failures into 10 to 20 known failure modes, runs cheap LLM checks behind feature flags, atta)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "llms-are-not-superhuman-at-reading-and-writing-n-cb4c28a596",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "Sean Goedecke argues Astra's weight editing matches what a skilled researcher would do",
+    "summary": "A recent \"Weight Space Programming\" paper reports that GPT-6 Astra can identify which game a small network (about 17k weights) was trained on by reading its weights, and can edit a 0.8B Qwen model's weights to improve its math results. Sean Goedecke argues neither result is superhuman. The game networks have labeled input channels tied to grid cells, so a three-line weight-norm heatmap reveals the game. The Qwen fix removed a loop that set in after 32k tokens, using a steering-style recipe like Heretic abliteration: contrast looping and non-looping texts, rank the weights that drive the difference, and trim them while testing.",
+    "takeaway": "Read the weight-space-programming result as an LLM running a known interpretability-and-steering recipe, not as evidence that models can now improve other models better than training does.",
+    "tags": [
+      "weight-space-programming",
+      "interpretability",
+      "steering-vectors",
+      "abliteration",
+      "recursive-self-improvement",
+      "capability-claims"
+    ],
+    "lessons": [
+      {
+        "point": "The 'improved at mathematics' result fixed one narrow failure: the Qwen model looped after 32k tokens. It was not a general capability gain.",
+        "excerpt": "It had a specific problem where after 32k tokens it would get stuck in loops, so any mathematical task that needed more than 32k tokens would automatically fail",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The model's weight edit followed a standard steering recipe: contrast looping and non-looping residuals, then attribute the difference to individual weights.",
+        "excerpt": "calculate the difference between the looping and non-looping residuals, measure how much each weight contributed to that difference",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Reading the game from the toy networks' weights is easy because the inputs are labeled and map to grid cells, so first-layer weight norms show the layout.",
+        "excerpt": "It’s thus relatively trivial to calculate",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "The author's view is that LLMs will help AI research by improving training, not by editing weights directly, much as source code beats patching binaries. This is opinion, not a measured result.",
+        "excerpt": "Likewise, the best way to update the weights of a model is to train it normally.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Ask what baseline a 'superhuman' capability claim beats before acting on it",
+      "detail": "When a capability claim such as 'LLMs can program weights' arrives, check three things. Do this before changing plans: what the task's inputs give away (here, labeled input channels), how narrow the reported improvement is (here, one looping bug past 32k tokens), and whether a known human method (here, steering or abliteration) reproduces it. For harness builders, the practical lesson is that an agent with Python access can run known interpretability recipes on small open-weight models. It is not a reason to replace fine-tuning or training pipelines."
+    },
+    "scores": {
+      "novelty": 45,
+      "relevance": 22,
+      "newness": 16,
+      "credibility": 65.0,
+      "composite": 33.85,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "prior_art": "The underlying claim comes from the 'Weight Space Programming' paper (rikiyat.github.io), covered by Latent Space AINews and Simon Willison. The critique ties it to known prior work: steering vectors, Heretic abliteration, and hand-built neural networks (AdderBoard, handmade transformers). No existing tracker entry covers LLMs editing weights directly.",
+    "related_claims": [],
+    "corroborating_sources": [
+      {
+        "name": "Latent Space AINews",
+        "url": "https://latent.space/p/ainews-llms-can-read-write-neural-network-weights-weight-space-programming-cuts-autoresearch-out-of/",
+        "published": "2026-11-03"
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/",
+        "published": "2026-11-03"
+      }
+    ],
+    "source_url": "https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/",
+    "article_url": "https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/",
+    "tweet_url": null,
+    "author": "agrm",
+    "date": "2026-11",
+    "published": "2026-11-02",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@agrm via Hacker News",
+    "raw_path": "data/_raw/llms-are-not-superhuman-at-reading-and-writing-n-cb4c28a596.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: title_words 13 > 12"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "related_claims": [],
+    "title": "ICML authors certify graph neural networks against label and structure poisoning",
+    "summary": "Graph neural networks (GNNs) learn from graph data such as social or citation networks. Certified defenses against training-data poisoning for images split the training data into parts and aggregate the results. The authors show this fails on sparse graphs. Their method, deep Self-Training Graph Partition Aggregation (ST-GPA), adds pseudo-labels and synthetic edges to each partition so that certified robustness to node-label and graph-structure poisoning works again.",
+    "lessons": [
+      {
+        "point": "Partition-and-aggregate poisoning certificates designed for images break on graphs, because graphs have few labels and sparse edges.",
+        "excerpt": "we show that these methods fail when applied in the graph domain due to the inherent label and structure sparsity found in common graph datasets, making effective graph-partitioning difficult.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Adding pseudo-labels and synthetic edges to each partition makes certification work on sparse graphs.",
+        "excerpt": "enriches each graph partition with informative pseudo-labels and synthetic edges, enabling effective certification against node-label and graph-structure poisoning under sparse conditions.",
+        "confidence": 0.65,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is a theoretical robustness advance for GNN training, with little direct use for LLM, agent, or appsec defenders.",
+    "tags": [
+      "data-poisoning",
+      "certified-robustness",
+      "graph-neural-networks",
+      "icml"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Note ST-GPA only if you train GNNs on data an attacker can influence",
+      "detail": "Teams running graph neural networks on untrusted graph data, such as fraud or social graphs, can read ST-GPA for provable bounds on how many poisoned labels or edges a prediction can tolerate. Otherwise no action is needed."
+    },
+    "scores": {
+      "novelty": 45,
+      "relevance": 15,
+      "newness": 16,
+      "credibility": 72.0,
+      "composite": 32.8,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier supported both lessons; closest prior is Deep Partition Aggregation and Finite Aggregation certificates.",
+    "prior_art": "none found in the ledger; the paper extends partition-and-aggregation poisoning certificates from image classification",
+    "threat": "An attacker poisons a GNN's training data by flipping node labels or changing graph edges.",
+    "conditions": "A graph neural network trained on sparse graph data that an adversary can partly manipulate.",
+    "mitigations": "Train with a partition-aggregation scheme such as ST-GPA that gives certified bounds on how much label and structure poisoning a prediction can tolerate.",
+    "source_url": "http://arxiv.org/abs/2611.03350v1",
+    "article_url": "http://arxiv.org/abs/2611.03350v1",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-02",
+    "raw_path": "data/_raw/certifying-graph-neural-networks-against-label-a-fb3d396ff1.txt",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "ICML (via arXiv)",
+    "id": "icml-authors-certify-graph-neural-networks-again-181a9e0bce",
+    "retrieved_at": "2026-11-05T17:48:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "related_claims": [],
+    "title": "Latent Space roundup highlights LLMs reading and editing other models' weights",
+    "summary": "Latent Space's AINews issue leads with the 'Weight Space Programming' result, where a strong model reads and edits a weaker model's weights directly instead of writing training code. The newsletter itself says this is likely limited to simple games and RL policies for now. The rest of the issue is a roundup, including DeepSeek's open-source 'super-agent' harness prototype, which uses a long-lived router session and parallel isolated workers, and SemiAnalysis's GDPx agentic benchmark, where the top score was 12%.",
+    "lessons": [
+      {
+        "point": "The headline idea is asking a capable model to edit another model's weights directly, skipping the usual code-train-evaluate loop.",
+        "excerpt": "a MONSTER discovery: what if you just ask a smart model to directly read and edit the weights of a dumber model?",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Even the newsletter limits the scope. It describes the work as a form of mechanistic interpretability that is not yet shown on harder tasks.",
+        "excerpt": "right now unlikely to scale to more advanced tasks than simple games and RL policies",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "DeepSeek reports that a router-plus-isolated-workers harness roughly halved p95 completion time compared with one session using subagents. This is a self-reported number, and the harness has been tested only in a trusted internal setting.",
+        "excerpt": "p95 completion time fell from 29.5 to 15.7 min versus a single session using subagents",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is a news roundup with little detail of its own on weight-space programming, so the paper and the existing critique of it are the better sources.",
+    "tags": [
+      "weight-space-programming",
+      "interpretability",
+      "newsletter-roundup",
+      "deepseek",
+      "agent-harness",
+      "benchmarks"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Track, do not act on, the weight-editing result",
+      "detail": "Do not change harness or training workflows based on this roundup. If weight editing matters to you, read the original Weight Space Programming paper and the existing critique arguing it repeats a known steering or abliteration recipe. If you build multi-agent harnesses, the DeepSeek dsh-superagent-prototype design (one long-lived router, isolated parallel workers triggered by GitHub events) may be worth a look, but its security and cross-session memory are explicitly unfinished."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 25,
+      "newness": 16,
+      "credibility": 68.8,
+      "composite": 26.32,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier supported every detail; it is a secondary roundup of a paper already in the tracker, and the harness figures are DeepSeek's own test.",
+    "prior_art": "Sean Goedecke argues Astra's weight editing matches what a skilled researcher would do (ai-research tracker entry covering the same Weight Space Programming paper)",
+    "source_url": "https://latent.space/p/ainews-llms-can-read-write-neural-network-weights-weight-space-programming-cuts-autoresearch-out-of/",
+    "article_url": "https://latent.space/p/ainews-llms-can-read-write-neural-network-weights-weight-space-programming-cuts-autoresearch-out-of/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-03",
+    "raw_path": "data/_raw/ainews-llms-can-read-write-neural-network-weight-e25ccf9b29.txt",
+    "discovered_via": "rss",
+    "source_id": "newsletter:https-www-latent-space-feed",
+    "source_rank": 68.8,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Latent Space",
+    "id": "latent-space-roundup-highlights-llms-reading-and-996fa84d98",
+    "retrieved_at": "2026-11-05T17:48:32+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: jargon_chain 8 > 7 (router-plus-isolated-workers harness roughly halved p95 completion time compared)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "matthewberman-give-this-to-your-coding-agent-5b33b1f61c",
+    "topic": "ai-research",
+    "domain": "air.work-efficiency",
+    "title": "Matthew Berman tells coding agents to show video mocks of UI changes",
+    "summary": "A one-line X post suggests instructing a coding agent to produce a video mock every time it makes a UI change. It gives no implementation details, tooling or results.",
+    "takeaway": "Asking the agent for visual evidence of UI changes is a cheap review habit, but the post adds nothing beyond the instruction.",
+    "tags": [
+      "coding-agents",
+      "ui-verification",
+      "agent-instructions",
+      "x-post"
+    ],
+    "lessons": [
+      {
+        "point": "A standing instruction can make the agent produce visual evidence for every UI change so humans review behavior, not just diffs.",
+        "excerpt": "any time you make a UI change, always show me a video mock of it",
+        "confidence": 0.55,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Require screenshot or recording evidence for UI changes in agent instructions",
+      "detail": "Add a rule to the project's agent instructions file: after any UI change, run the app with a headless browser (for example Playwright), capture a screenshot or short recording of the changed flow, and attach it to the summary or PR."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 25,
+      "newness": 16,
+      "credibility": 60.0,
+      "composite": 22.9,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "The source is a one-line instruction; lesson 1's claim that humans review behavior, not just diffs, is the analyst's inference, not in the post.",
+    "prior_art": "Anthropic's long-running-agent harness guidance to verify end to end as a user with browser automation (claim verify-end-to-end-as-a-user) already covers visual verification of UI work.",
+    "related_claims": [
+      "verify-end-to-end-as-a-user"
+    ],
+    "source_url": "https://x.com/MatthewBerman/status/2117670441380966696",
+    "article_url": null,
+    "tweet_url": "https://x.com/MatthewBerman/status/2117670441380966696",
+    "author": "@MatthewBerman",
+    "date": "2026-11",
+    "published": "2026-11-03",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "raw_path": "data/_raw/matthewberman-give-this-to-your-coding-agent-5b33b1f61c.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "rybaz-the-first-big-lesson-i-took-away-from-5e24c5941a",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "title": "@_rybaz argues agent solutions alone do not make a good business",
+    "summary": "A short X post reflecting on the [un]prompted conference argues that solving a problem with agents does not by itself make a viable business. It quips that you can even layer agents on agent problems, but the captured text is truncated and offers no data or technique.",
+    "takeaway": "Thin opinion post with no technical content; skip unless tracking conference sentiment.",
+    "tags": [
+      "opinion",
+      "agents",
+      "conference",
+      "x-post"
+    ],
+    "lessons": [
+      {
+        "point": "The author's main claim is that a working agent-based solution is not the same as a business.",
+        "excerpt": "problem + solution != good business",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "The post implies agents are adequate for ordinary technical problems, but gives no evidence.",
+        "excerpt": "You can solve normal, boring, technological problems with agents.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "No action",
+      "detail": "Opinion only and truncated; nothing to implement or test."
+    },
+    "scores": {
+      "novelty": 3,
+      "relevance": 8,
+      "newness": 16,
+      "credibility": 60.0,
+      "composite": 16.3,
+      "scored_at": "2026-12-03T18:47:09+00:00"
+    },
+    "verified": true,
+    "prior_art": "Generic startup advice; no technical prior art applies.",
+    "related_claims": [],
+    "source_url": "https://x.com/_rybaz/status/2117660118682923408",
+    "article_url": null,
+    "tweet_url": "https://x.com/_rybaz/status/2117660118682923408",
+    "author": "@_rybaz",
+    "date": "2026-11",
+    "published": "2026-11-03",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "raw_path": "data/_raw/rybaz-the-first-big-lesson-i-took-away-from-5e24c5941a.txt",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]
