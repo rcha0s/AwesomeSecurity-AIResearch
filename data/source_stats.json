@@ -12,7 +12,7 @@
     "curated": 0
   },
   "github_query:mcp-protocol-or-mcp-specification": {
-    "ingested": 20,
+    "ingested": 21,
     "curated": 0
   },
   "github_query:mcp-server-security-scanner": {
@@ -24,11 +24,11 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 35,
+    "ingested": 36,
     "curated": 4
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 46,
+    "ingested": 49,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -48,7 +48,7 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 27,
+    "ingested": 29,
     "curated": 5
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -100,7 +100,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 32,
+    "ingested": 34,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -136,7 +136,7 @@
     "curated": 2
   },
   "rss:https-openai-com-blog-rss-xml": {
-    "ingested": 28,
+    "ingested": 29,
     "curated": 1
   },
   "rss:https-portswigger-net-research-rss": {
@@ -148,7 +148,7 @@
     "curated": 1
   },
   "rss:https-research-google-blog-rss": {
-    "ingested": 3,
+    "ingested": 4,
     "curated": 0
   },
   "rss:https-safedep-io-rss-xml": {
@@ -164,7 +164,7 @@
     "curated": 0
   },
   "rss:https-simonwillison-net-atom-everything": {
-    "ingested": 29,
+    "ingested": 30,
     "curated": 6
   },
   "rss:https-snyk-io-blog-feed": {
@@ -240,11 +240,11 @@
     "curated": 0
   },
   "rss:https-www-securityweek-com-feed": {
-    "ingested": 22,
+    "ingested": 23,
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
-    "ingested": 7,
+    "ingested": 8,
     "curated": 0
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
