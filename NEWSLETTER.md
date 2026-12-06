@@ -1,8 +1,8 @@
-# 📰 Security & AI Research — Daily Snapshot (2026-12-05)
+# 📰 Security & AI Research — Daily Snapshot (2026-12-06)
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-23 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+24 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -12,18 +12,18 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 **🔬 Latest research**
 
-- **[Probe that detects prompt injection does not predict agent execution, study finds](http://arxiv.org/abs/2612.04649v1)** · _NeurIPS (via arXiv)_ · composite 66.95
+- **[Probe that detects prompt injection does not predict agent execution, study finds](http://arxiv.org/abs/2612.04649v1)** · _NeurIPS (via arXiv)_ · composite 65.7
   Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.
-- **[Dragos canary prompts found three AI hosting providers breached](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)** · _www.dragos.com_ · composite 60.75
+- **[Dragos canary prompts found three AI hosting providers breached](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)** · _www.dragos.com_ · composite 60.25
   Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.
-- **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn)** · _Wiz Research_ · composite 55.62
+- **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn)** · _Wiz Research_ · composite 55.37
   Agent harnesses leak their own bookkeeping into victim telemetry, giving defenders a cheap pacing and linking signal when paired with a tool-specific anchor.
-- **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](https://malspark.com/blog/malicious-gguf-models-hugging-face/)** · _@homarp via Hacker News_ · composite 54.6
+- **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](https://malspark.com/blog/malicious-gguf-models-hugging-face/)** · _@homarp via Hacker News_ · composite 54.35
   Treat model files as untrusted code carriers: scan the chat template and any bytes outside declared tensors, not just pickle content.
-- **[Apiiro finds Claude Code permission allowlists leak secrets into public GitHub repos](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again)** · _@shmulc via Hacker News_ · composite 54.0
+- **[Apiiro finds Claude Code permission allowlists leak secrets into public GitHub repos](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again)** · _@shmulc via Hacker News_ · composite 53.75
   Treat agent permission files, transcripts and memory files as secret-bearing like .env, and approve command patterns that reference $VARS rather than literal commands with secrets in them.
-- **[MobileProbe red-teams mobile GUI agents by placing injections along their actual route](http://arxiv.org/abs/2611.16693v1)** · _NDSS (via arXiv)_ · composite 53.55
-  If your mobile or GUI agent security eval injects payloads at fixed steps, it probably undercounts risk, because injections must follow each agent's actual route to test it.
+- **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://www.anthropic.com/research/honeytokens)** · _Anthropic Research_ · composite 53.35
+  Plant refusal-string honeytokens along paths agents should never touch; they detect and halt, but only cover agents that probe.
 
 **📈 Trending & In the News**
 
@@ -48,8 +48,8 @@ _Not new ideas, but what the field is watching right now — held back by the no
 **📈 Emerging trends**
 
 - **mcp** (🔺 rising) — 46 findings from 24 sources since 2026-02.
-- **prompt-injection** (🔺 rising) — 55 findings from 28 sources since 2026-02.
-- **coding-agents** (🔺 rising) — 26 findings from 17 sources since 2026-08-06.
+- **prompt-injection** (🔺 rising) — 56 findings from 28 sources since 2026-02.
+- **coding-agents** (🔺 rising) — 27 findings from 18 sources since 2026-08-06.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -61,23 +61,26 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 **🔬 Latest research**
 
-- **[OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs](https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/)** · _Datadog Security Labs_ · composite 64.97
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://www.anthropic.com/research/finding-logic-bugs)** · _Anthropic Research_ · composite 70.17
+  Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.
+- **[OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs](https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/)** · _Datadog Security Labs_ · composite 64.72
   Patch JDK 17, 21, 25 and 27 (including bundled runtimes and container images), prioritizing x86-64 hosts whose CPUs report avx512vbmi.
-- **[OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](https://openai.com/index/a-thousand-fewer-paths-to-root/)** · _tl;dr sec (curator link)_ · composite 63.6
+- **[OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](https://openai.com/index/a-thousand-fewer-paths-to-root/)** · _tl;dr sec (curator link)_ · composite 63.35
   Kernel LPE discovery and exploitation is now cheap and fast, so local-user access on an unpatched Linux host should be treated as close to root, and AI vulnerability pipelines need independent checks on how each result…
-- **[Google Project Zero shortens its disclosure deadline to 30 days by 2028](https://projectzero.google/2026/11/disclosure-policy.html)** · _Google Project Zero_ · composite 61.5
+- **[Google Project Zero shortens its disclosure deadline to 30 days by 2028](https://projectzero.google/2026/11/disclosure-policy.html)** · _Google Project Zero_ · composite 61.25
   A major research team now treats AI-accelerated exploitation as the default, so vendors need to fix every reported bug within 30 to 60 days and close the patch gap, whatever the bug's severity.
-- **[Masato Kinugawa solves PortSwigger's impossible innerHTML-without-equals XSS using the selectedcontent element](https://portswigger.net/research/achieving-the-impossible-xss-in-innerhtml-without-equals)** · _PortSwigger Research_ · composite 61.29
+- **[Masato Kinugawa solves PortSwigger's impossible innerHTML-without-equals XSS using the selectedcontent element](https://portswigger.net/research/achieving-the-impossible-xss-in-innerhtml-without-equals)** · _PortSwigger Research_ · composite 61.04
   New HTML elements create new XSS paths; sanitizers and filters that block characters or script tags need re-testing against them.
-- **[Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor)** · _SafeDep_ · composite 54.26
+- **[Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor)** · _SafeDep_ · composite 54.01
   A malicious package can drop a legitimate AI agent as the implant, so treat unexpected agent installs and agent services as compromise signals.
-- **[OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](https://opensec.in/blog/nfs2root-cve-2026-99362)** · _@dm via Hacker News_ · composite 52.35
-  Patch and reboot every Linux NFS server on the fixed kernel branches (or confirm your distribution backport), and until then limit tcp/2049 to the storage network or turn off NFSv4.1 and 4.2.
 
 **📈 Trending & In the News**
 
 _Not new ideas, but what the field is watching right now — held back by the novelty gate, surfaced by the editorial pass for being timely and teachable._
 
+- **[Fake Telegram exploit repo pulls malicious PyPI package that installs Epsilon Stealer](https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer)**
+  Never run a public exploit proof of concept outside a throwaway sandbox, and read its dependency list before installing anything.
+  _Why now: A live campaign teaches a concrete habit: a fake exploit proof of concept hides its malware in a pinned dependency, and the operator re-uploaded it within hours of PyPI's takedown. · newsworthy · timely · high-relevance_
 - **[Italian spyware vendor hid UltraMob in an App Store app](https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html)**
   Treat official app stores as filtered, not clean: for high-risk users, limit sideloading, review app permissions and keep iOS updated.
   _Why now: Commercial spyware sat in the App Store for six months using redeem-code gating and fake-feature permission prompts; concrete hardening steps for at-risk users. · newsworthy · timely · high-relevance_
@@ -90,15 +93,12 @@ _Not new ideas, but what the field is watching right now — held back by the no
 - **[Malicious npm packages stay installable for days, so install-time layers must hold](https://safedep.io/blog/npm-malware-window-databricks-5400-packages)**
   Do not rely on advisories, takedowns or provenance: add a version cooldown, sandbox install scripts, and strip credentials from the install environment.
   _Why now: Measured takedown latency across about 5,400 malicious npm packages supports cooldown and sandbox defenses (vendor post, data from Databricks). · trending · timely · high-relevance_
-- **[CISA adds an exploited Drupal core flaw to its known-exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-136716)**
-  Treat Drupal installer exposure as an exploited issue: apply the vendor fix and make sure the installer is not reachable.
-  _Why now: Drupal core flaw now confirmed exploited (CISA KEV, covered by 5+ outlets); the concrete action is to patch and keep the installer unreachable, especially on never-finished installs. · newsworthy · widely-reported · cve · active-exploitation · timely_
 
 **📈 Emerging trends**
 
-- **exploited-in-the-wild** (🔺 rising) — 39 findings from 4 sources since 2026-09-23.
-- **supply-chain** (🔺 rising) — 56 findings from 28 sources since 2026-06-30.
-- **artex** (🔺 rising) — 9 findings from 8 sources since 2026-10-21.
+- **exploited-in-the-wild** (🔺 rising) — 40 findings from 4 sources since 2026-09-23.
+- **supply-chain** (🔺 rising) — 57 findings from 28 sources since 2026-06-30.
+- **credential-theft** (🔺 rising) — 15 findings from 10 sources since 2026-09-23.
 
 [→ Full Product Security database](product-security/README.md)
 
@@ -110,15 +110,15 @@ _Practitioner AI: improving your harness, understanding, and architecture for us
 
 **🔬 Latest research**
 
-- **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · _Anthropic Research_ · composite 52.94
+- **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · _Anthropic Research_ · composite 52.69
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
-- **[Microsoft finds 8% of coding sessions account for 44% of costs](https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/)** · _Microsoft Research Blog_ · composite 50.73
+- **[Microsoft finds 8% of coding sessions account for 44% of costs](https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/)** · _Microsoft Research Blog_ · composite 50.48
   If you run long coding agent sessions, measure what compaction costs you and consider building summaries ahead of time in the background.
-- **[Claude Code team explains how it verifies agent-written code at scale](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)** · _@craigmart via Hacker News_ · composite 49.5
+- **[Claude Code team explains how it verifies agent-written code at scale](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)** · _@craigmart via Hacker News_ · composite 49.25
   Treat the verification layer as a system of its own: run the real app, keep the checks out of reach of the change, and measure the checks against past incidents.
-- **[UC Berkeley finds harness overhead can double agent cost at similar accuracy](https://arxiv.org/abs/2611.12122)** · _UC Berkeley Sky Lab (Park et al.)_ · composite 48.75
+- **[UC Berkeley finds harness overhead can double agent cost at similar accuracy](https://arxiv.org/abs/2611.12122)** · _UC Berkeley Sky Lab (Park et al.)_ · composite 48.5
   Measure how much of your agent spend is context rereads and harness overhead before tuning anything else.
-- **[York University's FlowPlan cuts Claude Code tokens by planning edits first](https://arxiv.org/abs/2611.13241)** · _York University (Sepidband et al.)_ · composite 48.75
+- **[York University's FlowPlan cuts Claude Code tokens by planning edits first](https://arxiv.org/abs/2611.13241)** · _York University (Sepidband et al.)_ · composite 48.5
   Replacing post-edit re-reading and re-testing with a stated plan cut coding agent tokens with no significant loss in fix rate.
 
 **📈 Trending & In the News**
@@ -144,4 +144,4 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 _Every finding links its original source. Curated by the AwesomeSecurity-AIResearch analyzer; low-confidence or unverified items are held for review and not shown here._
 
-<sub>Generated by scripts/generate_newsletter.py on 2026-12-05.</sub>
+<sub>Generated by scripts/generate_newsletter.py on 2026-12-06.</sub>

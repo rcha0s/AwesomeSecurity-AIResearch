@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-12-05",
+    "generated": "2026-12-06",
     "library_days": 120,
     "subcategories": [
       {
@@ -61,9 +61,9 @@
       "cost-efficiency": 8,
       "work-efficiency": 2,
       "speed-latency": 0,
-      "reliability": 2,
+      "reliability": 1,
       "context-memory": 1,
-      "tools-interfaces": 3,
+      "tools-interfaces": 2,
       "orchestration": 1,
       "harness-evals": 7,
       "harness-design": 5
@@ -1366,76 +1366,6 @@
         "on_site": false
       },
       "url": "https://arxiv.org/abs/2608.27439"
-    },
-    {
-      "id": "when-history-lies-evaluating-and-improving-tool-858a5b43f3",
-      "title": "When History Lies: Evaluating and Improving Tool Use under Misleading Multi-Turn Histories",
-      "summary": "History reliability is a distinct tool-use bottleneck: harnesses that just accumulate turns are silently letting old, wrong state overwrite the current task.",
-      "content_text": "Stale-but-plausible tool traces in a persistent agent history hijack the model even when the current request is unchanged. On Qwen3-1.7B, polluted history flips 32.1% of decisions that were correct under the original trajectory. A teacher-student distillation from an oracle-state policy recovers most of the lost accuracy and transfers across models and benchmarks.",
-      "date_published": "2026-08-07T00:00:00Z",
-      "tags": [
-        "Tools and interfaces",
-        "tool-use",
-        "multi-turn",
-        "agent-evals",
-        "history-poisoning",
-        "distillation"
-      ],
-      "_stream": {
-        "subcategory": "tools-interfaces",
-        "tier": "vetted",
-        "domain": "air.agents",
-        "source": null,
-        "takeaway": "History reliability is a distinct tool-use bottleneck: harnesses that just accumulate turns are silently letting old, wrong state overwrite the current task.",
-        "action": {
-          "type": "harness",
-          "title": "Add a stale-history eval slice to your agent harness",
-          "detail": "Fork or reimplement the paper's Original / Polluted / Oracle triad: for each production task, generate a corrupted-history variant that keeps the current request and system policy identical but swaps in stale entities and interface conventions, then track decision-flip rate as a first-class harness metric."
-        },
-        "related_claims": [
-          "tool-count-degrades-agent-performance",
-          "chain-of-thought-does-not-transfer-to-multi-turn",
-          "agent-memory-is-a-persistent-attack-surface"
-        ],
-        "detail": null,
-        "on_site": false
-      },
-      "url": "https://arxiv.org/abs/2608.06057"
-    },
-    {
-      "id": "orchestrabench-evaluating-multi-agent-orchestrat-02cae376d2",
-      "title": "OrchestraBench evaluates multi-agent orchestration failures and recovery",
-      "summary": "Multi-agent orchestration failures are not uniform: tool faults recover, ambiguous delegation partially recovers, latent/semantic faults essentially never self-heal. Blind retry hides latent faults and delays detection, so containment requires an external trusted-state signal, not just per-agent detection. Keyword/flag routers collapse on adversarially framed inputs where an intent-reasoning rout…",
-      "content_text": "OrchestraBench is a seed-reproducible failure-injection harness for multi-agent orchestration that introduces cascade radius and per-failure-mode recovery as primary metrics. On a 26-case diagnostic, a keyword/flag router scored 0% on adversarial cases with misleading or missing surface flags while an intent-reasoning model router scored 100%. Mechanism probes with a real Claude agent revealed three failure-handling tiers across five MAST modes: tool faults recovered fully (1.0), ambiguous delegation recovered partially (0.30), and three latent or semantic modes never recovered (0.0). Cascade radius grew from ~0.9 at depth 3 to ~4.7 at depth 7. A trusted-state ablation showed apparent containment gains came from the trusted-state signal, not autonomous detection.",
-      "date_published": "2026-08-07T00:00:00Z",
-      "tags": [
-        "Reliability and recovery",
-        "multi-agent",
-        "orchestration",
-        "failure-modes",
-        "cascade-radius",
-        "routing"
-      ],
-      "_stream": {
-        "subcategory": "reliability",
-        "tier": "vetted",
-        "domain": "air.agents",
-        "source": null,
-        "takeaway": "Multi-agent orchestration failures are not uniform: tool faults recover, ambiguous delegation partially recovers, latent/semantic faults essentially never self-heal. Blind retry hides latent faults and delays detection, so containment requires an external trusted-state signal, not just per-agent detection. Keyword/flag routers collapse on adversarially framed inputs where an intent-reasoning router does not.",
-        "action": {
-          "type": "harness",
-          "title": "Add failure-mode breakdown and cascade radius to agent evals",
-          "detail": "For internal multi-agent evals, separate tool-fault, ambiguous-delegation, and latent/semantic-error rates instead of reporting a single task-success number, and record cascade radius across pipeline depths. Do not rely on blind-retry for containment; add a trusted-state signal (external verifier or ground-truth check) at the boundary between agents."
-        },
-        "related_claims": [
-          "tool-count-degrades-agent-performance",
-          "score-evals-on-groundedness-not-headline-f1",
-          "chain-of-thought-does-not-transfer-to-multi-turn"
-        ],
-        "detail": null,
-        "on_site": false
-      },
-      "url": "https://arxiv.org/abs/2608.05263"
     }
   ]
 }

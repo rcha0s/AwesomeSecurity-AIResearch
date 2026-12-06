@@ -2,18 +2,18 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-12-05 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-12-06 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 14 vetted findings, 15 worth a look.
+33 live claims, 12 vetted findings, 15 worth a look.
 
 - [Cost efficiency](#cost-efficiency): 11 claims, 8 findings
 - [Work efficiency](#work-efficiency): 6 claims, 2 findings
 - [Speed and latency](#speed-latency): 0 claims, 0 findings
-- [Reliability and recovery](#reliability): 0 claims, 2 findings
+- [Reliability and recovery](#reliability): 0 claims, 1 finding
 - [Context and memory](#context-memory): 5 claims, 1 finding
-- [Tools and interfaces](#tools-interfaces): 3 claims, 3 findings
+- [Tools and interfaces](#tools-interfaces): 3 claims, 2 findings
 - [Orchestration and multi-agent](#orchestration): 0 claims, 1 finding
 - [Evaluating harnesses](#harness-evals): 2 claims, 7 findings
 - [Harness design](#harness-design): 6 claims, 5 findings
@@ -351,12 +351,6 @@ _Nothing yet: no live claim or finding in the window._
 
 _Getting runs to finish correctly - error recovery, loop and stall detection, long-horizon drift, failure taxonomies, tracing, run-to-run variance._
 
-**New research** (1)
-
-- **[OrchestraBench evaluates multi-agent orchestration failures and recovery](https://arxiv.org/abs/2608.05263)** · 2026-08-07
-  Multi-agent orchestration failures are not uniform: tool faults recover, ambiguous delegation partially recovers, latent/semantic faults essentially never self-heal. Blind retry hides latent faults and delays detection, so containment requires an external trusted-state signal, not just per-agent detection. Keyword/flag routers collapse on adversarially framed inputs where an intent-reasoning rout…
-  Try: Add failure-mode breakdown and cascade radius to agent evals. For internal multi-agent evals, separate tool-fault, ambiguous-delegation, and latent/semantic-error rates instead of reporting a single task-success number, and record cascade radius across pipeline depths. Do not rely on blind-retry for containment; add a trusted-state signal (external verifier or ground-truth check) at the boundary between agents.
-
 **Worth a look** (1)
 
 - **[Philipp Schmid says MCP will anchor agent harnesses in 2027](https://www.philschmid.de/mcp-2027)** · 2026-11-26 · Philipp Schmid
@@ -486,14 +480,11 @@ For structured model OUTPUT, constrained decoding gives the lowest token usage a
 Evidence, newest first:
 - supports: [Token-Oriented Object Notation vs JSON: A Benchmark of Plain and Constrained Decoding Generation](https://arxiv.org/abs/2603.03306) (2026-02-08)
 
-**New research** (2)
+**New research** (1)
 
 - **[GRSE credits multi-agent skills by contrasting repeated runs, not presence](https://arxiv.org/abs/2610.27227)** · 2026-10-19 · Hugging Face Daily Papers
   If your harness edits skills automatically, assign credit by comparing repeated runs (group-relative), not by co-occurrence with success, or harmful skills will survive.
   Try: Group-relative credit check before promoting or retiring a skill. For each candidate skill edit, run the same task batch N times with and without the skill (same seeds and library otherwise). Use the outcome difference as the skill's credit, and require a consistent sign before committing. Include deliberately harmful skills as canaries to confirm the credit signal flags them.
-- **[When History Lies: Evaluating and Improving Tool Use under Misleading Multi-Turn Histories](https://arxiv.org/abs/2608.06057)** · 2026-08-07
-  History reliability is a distinct tool-use bottleneck: harnesses that just accumulate turns are silently letting old, wrong state overwrite the current task.
-  Try: Add a stale-history eval slice to your agent harness. Fork or reimplement the paper's Original / Polluted / Oracle triad: for each production task, generate a corrupted-history variant that keeps the current request and system policy identical but swaps in stale entities and interface conventions, then track decision-flip rate as a first-class harness metric.
 
 **Worth a look** (1)
 

@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--05-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-23-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--06-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-24-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -29,16 +29,16 @@ _Your focus areas, last 7 days: most areas matched first, then newest._
 _From the last 14 days: each has proof (the work itself or a measured comparison) and serves one of your goals; more independent sources rank first._
 
 1. **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-honeytokens-could-have-stopped-about-30d5c10ab5#week)** · _AI Security · Dec 3, 2026_
-2. **[Anthropic verified its Python-to-Rust API migration against production traffic](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=migrating-our-messages-api-to-rust-f6d6d4f77d#week)** · _AI Research · Nov 25, 2026_
-3. **[Probe that detects prompt injection does not predict agent execution, study finds](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=probe-that-detects-prompt-injection-does-not-pre-c61bf04c89#week)** · _AI Security · Dec 2, 2026_
+2. **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-finds-plain-agentic-code-review-beats-f85afa612c#week)** · _Product Security · Dec 2, 2026_
+3. **[Anthropic verified its Python-to-Rust API migration against production traffic](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=migrating-our-messages-api-to-rust-f6d6d4f77d#week)** · _AI Research · Nov 25, 2026_
 
 ## Biggest this week
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[EDK2 network boot flaw lets attackers run code before Secure Boot](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week)** · _Product Security · Dec 1, 2026 · 3 sources_
-2. **[Criminals adopt ARTEX AI hacking tool to attack banks and governments](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week)** · _AI Security · Dec 1, 2026 · 3 sources_
-3. **[Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week)** · _Product Security · Dec 3, 2026 · 2 sources_
+1. **[Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week)** · _Product Security · Dec 3, 2026 · 3 sources_
+2. **[EDK2 network boot flaw lets attackers run code before Secure Boot](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week)** · _Product Security · Dec 1, 2026 · 3 sources_
+3. **[Criminals adopt ARTEX AI hacking tool to attack banks and governments](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week)** · _AI Security · Dec 1, 2026 · 3 sources_
 
 ## This week's top stories
 
@@ -46,7 +46,7 @@ _The last 7 days, most covered first._
 
 1. **[Unpatched Cacti zero-day gives guests remote code execution in four HTTP requests](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb#week)** · _Product Security · Nov 30, 2026 · 2 sources_
 2. **[Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week)** · _Product Security · Dec 1, 2026 · 2 sources_
-3. **[Two OpenAI models solved UK AISI's hardest cyber range without human help](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=two-openai-models-solved-uk-aisi-s-hardest-cyber-1fa2440071#week)** · _AI Security · Dec 2, 2026 · 2 sources_
+3. **[Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week)** · _Product Security · Dec 3, 2026 · 2 sources_
 
 ## Claim changes
 
@@ -84,4 +84,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-05 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-06 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>

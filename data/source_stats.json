@@ -36,7 +36,7 @@
     "curated": 0
   },
   "newsletter:https-www-latent-space-feed": {
-    "ingested": 11,
+    "ingested": 12,
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
@@ -48,8 +48,8 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 29,
-    "curated": 5
+    "ingested": 31,
+    "curated": 6
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
     "ingested": 34,
@@ -100,7 +100,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 34,
+    "ingested": 35,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -128,7 +128,7 @@
     "curated": 0
   },
   "rss:https-martinfowler-com-feed-atom": {
-    "ingested": 1,
+    "ingested": 2,
     "curated": 0
   },
   "rss:https-metr-org-feed-xml": {
@@ -152,7 +152,7 @@
     "curated": 0
   },
   "rss:https-safedep-io-rss-xml": {
-    "ingested": 12,
+    "ingested": 14,
     "curated": 1
   },
   "rss:https-securitylabs-datadoghq-com-rss-feed-xml": {
@@ -175,6 +175,10 @@
     "ingested": 2,
     "curated": 0
   },
+  "rss:https-sourcegraph-com-blog-rss-xml": {
+    "ingested": 1,
+    "curated": 0
+  },
   "rss:https-specterops-io-blog-category-research-feed": {
     "ingested": 1,
     "curated": 0
@@ -192,7 +196,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 21,
+    "ingested": 23,
     "curated": 0
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -264,7 +268,7 @@
     "curated": 0
   },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
-    "ingested": 2,
+    "ingested": 3,
     "curated": 0
   },
   "youtube:uce8j61abyduptdtjitd2vea": {

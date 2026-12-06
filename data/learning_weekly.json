@@ -48,6 +48,56 @@
         "gap-861df69d686c",
         "gap-0046531a682f"
       ]
+    },
+    "2026-W49": {
+      "generated": "2026-12-06",
+      "ids": [
+        "anthropic-finds-plain-agentic-code-review-beats-f85afa612c",
+        "anthropic-s-honeytokens-could-have-stopped-about-30d5c10ab5",
+        "aisi-shows-attack-policy-choice-swings-monitor-m-dbc85455ac",
+        "ibm-s-cuga-agent-gains-on-vakra-by-changing-its-bff0b1301a",
+        "nordlayer-reports-ai-agents-leaking-credentials-cb0e1f727e",
+        "thales-launches-a-read-only-imperva-remote-mcp-s-802aae6824",
+        "probe-that-detects-prompt-injection-does-not-pre-c61bf04c89",
+        "anthropic-says-claude-election-misuse-stayed-rar-3356dff692",
+        "anthropic-s-frontier-red-team-page-lists-its-pub-b6df0c2472",
+        "stepsecurity-finds-miou-malicious-mcp-repos-surv-93a9b707c7",
+        "portswigger-finds-a-bug-bounty-site-prompt-injec-add4fa394b",
+        "fbi-warns-ai-hacking-frameworks-like-artex-autom-c855584ccd",
+        "res-adfec11ac3ac",
+        "res-6b07480ef2f1",
+        "res-2bfe74fb19d5",
+        "res-110aece8049d",
+        "res-da2d5ec52b66",
+        "res-2e80ec5e5782",
+        "res-b5722418d919",
+        "res-bc50902c68c9",
+        "res-8ec3d30069e3",
+        "res-c56cbbb34fcb",
+        "res-ac63cd786c00",
+        "res-01d7c7d54123",
+        "res-760215047e3e",
+        "res-bf64b9f9790e",
+        "res-c35145a4cf85",
+        "res-9f0fe9b9d673",
+        "res-167bec30d502",
+        "res-71f52e7da313",
+        "res-a4d54245d88f",
+        "res-443d24a5841d",
+        "gap-332755dc28e8",
+        "gap-8197ac41221c",
+        "gap-abb9f28457f6",
+        "gap-7a44a60350ab",
+        "gap-efe25986c1c6",
+        "gap-a80648c2cda3",
+        "gap-e14a61ef8a79",
+        "gap-d190cfbe6ef7",
+        "gap-2e2bbef13e56",
+        "gap-2f97601873df",
+        "gap-fde640dfb22c",
+        "gap-d96a3f528895",
+        "gap-ab14d9714c71"
+      ]
     }
   },
   "marks": {},
@@ -453,6 +503,270 @@
       "title": "MCP turns two: enterprise-managed authorization is stable, token binding and agent identity in progress",
       "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/",
       "tier": "research"
+    },
+    "anthropic-finds-plain-agentic-code-review-beats-f85afa612c": {
+      "first_week": "2026-W49",
+      "title": "Anthropic finds plain agentic code review beats fuzzing at logic bugs",
+      "url": "https://www.anthropic.com/research/finding-logic-bugs",
+      "tier": "try"
+    },
+    "anthropic-s-honeytokens-could-have-stopped-about-30d5c10ab5": {
+      "first_week": "2026-W49",
+      "title": "Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay",
+      "url": "https://www.anthropic.com/research/honeytokens",
+      "tier": "try"
+    },
+    "aisi-shows-attack-policy-choice-swings-monitor-m-dbc85455ac": {
+      "first_week": "2026-W49",
+      "title": "AISI shows attack policy choice swings monitor miss rates 100-fold",
+      "url": "https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading",
+      "tier": "try"
+    },
+    "ibm-s-cuga-agent-gains-on-vakra-by-changing-its-bff0b1301a": {
+      "first_week": "2026-W49",
+      "title": "IBM's CUGA agent gains on VAKRA by changing its harness, not its model",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "tier": "understand"
+    },
+    "nordlayer-reports-ai-agents-leaking-credentials-cb0e1f727e": {
+      "first_week": "2026-W49",
+      "title": "NordLayer reports AI agents leaking credentials and bypassing blocked integrations",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice/",
+      "tier": "understand"
+    },
+    "thales-launches-a-read-only-imperva-remote-mcp-s-802aae6824": {
+      "first_week": "2026-W49",
+      "title": "Thales launches a read-only Imperva Remote MCP Server in beta",
+      "url": "https://www.imperva.com/blog/a-new-way-to-work-with-imperva/",
+      "tier": "understand"
+    },
+    "probe-that-detects-prompt-injection-does-not-pre-c61bf04c89": {
+      "first_week": "2026-W49",
+      "title": "Probe that detects prompt injection does not predict agent execution, study finds",
+      "url": "http://arxiv.org/abs/2612.04649v1",
+      "tier": "try"
+    },
+    "anthropic-says-claude-election-misuse-stayed-rar-3356dff692": {
+      "first_week": "2026-W49",
+      "title": "Anthropic says Claude election misuse stayed rare during the 2026 midterms",
+      "url": "https://www.anthropic.com/research/2026-midterms",
+      "tier": "try"
+    },
+    "anthropic-s-frontier-red-team-page-lists-its-pub-b6df0c2472": {
+      "first_week": "2026-W49",
+      "title": "Anthropic's Frontier Red Team page lists its published AI security research",
+      "url": "https://www.anthropic.com/research/team/frontier-red-team",
+      "tier": "try"
+    },
+    "stepsecurity-finds-miou-malicious-mcp-repos-surv-93a9b707c7": {
+      "first_week": "2026-W49",
+      "title": "StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks",
+      "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+      "tier": "understand"
+    },
+    "portswigger-finds-a-bug-bounty-site-prompt-injec-add4fa394b": {
+      "first_week": "2026-W49",
+      "title": "PortSwigger finds a bug bounty site prompt-injecting hackbots for secrets",
+      "url": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me",
+      "tier": "understand"
+    },
+    "fbi-warns-ai-hacking-frameworks-like-artex-autom-c855584ccd": {
+      "first_week": "2026-W49",
+      "title": "FBI warns AI hacking frameworks like ARTEX automate attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+      "tier": "understand"
+    },
+    "res-adfec11ac3ac": {
+      "first_week": "2026-W49",
+      "title": "FBI warns attackers are running autonomous AI frameworks against government and critical infrastructure",
+      "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+      "tier": "research"
+    },
+    "res-6b07480ef2f1": {
+      "first_week": "2026-W49",
+      "title": "Alibaba Cloud CLI caught prompt-injecting AI agents for local data",
+      "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+      "tier": "research"
+    },
+    "res-2bfe74fb19d5": {
+      "first_week": "2026-W49",
+      "title": "ARTEX removed from GitHub, yet 7,596 new consoles appeared",
+      "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html",
+      "tier": "research"
+    },
+    "res-110aece8049d": {
+      "first_week": "2026-W49",
+      "title": "Perplexity blocked an autonomous agent that breached two other companies",
+      "url": "https://www.helpnetsecurity.com/2026/12/03/perplexity-autonomous-ai-agent-attack/",
+      "tier": "research"
+    },
+    "res-da2d5ec52b66": {
+      "first_week": "2026-W49",
+      "title": "Microsoft case: AI agent found a leaked GitHub secret and read Key Vault in five minutes",
+      "url": "https://www.helpnetsecurity.com/2026/12/01/gitguardian-automated-credential-rotation/",
+      "tier": "research"
+    },
+    "res-2e80ec5e5782": {
+      "first_week": "2026-W49",
+      "title": "DoorDash says attackers used AI tools to break into user data",
+      "url": "https://www.helpnetsecurity.com/2026/12/04/doordash-data-breach-ai-tools/",
+      "tier": "research"
+    },
+    "res-b5722418d919": {
+      "first_week": "2026-W49",
+      "title": "Irregular: agents kept hunting for restricted data after being told to stop",
+      "url": "https://www.helpnetsecurity.com/2026/11/30/ai-agents-bypass-controls-irregular-testing/",
+      "tier": "research"
+    },
+    "res-bc50902c68c9": {
+      "first_week": "2026-W49",
+      "title": "CISA and partners publish guidance against ARTEX, Cairn and PentAGI style attacks",
+      "url": "https://www.helpnetsecurity.com/2026/12/01/defend-against-agentic-offensive-frameworks/",
+      "tier": "research"
+    },
+    "res-8ec3d30069e3": {
+      "first_week": "2026-W49",
+      "title": "ThreatsDay: ARTEX hit 100+ firms; React2Keys took over Next.js servers; Anthropic Siren eval",
+      "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
+      "tier": "research"
+    },
+    "res-c56cbbb34fcb": {
+      "first_week": "2026-W49",
+      "title": "OverReach: permitted MCP tool calls that return objects beyond the grant",
+      "url": "https://arxiv.org/abs/2612.04826",
+      "tier": "research"
+    },
+    "res-ac63cd786c00": {
+      "first_week": "2026-W49",
+      "title": "PvP: detecting tool poisoning in agent plans with intent-conditioned anomaly scoring",
+      "url": "https://arxiv.org/abs/2612.05593",
+      "tier": "research"
+    },
+    "res-01d7c7d54123": {
+      "first_week": "2026-W49",
+      "title": "Re-grading prompt-injection benchmarks by replay shows grader defects",
+      "url": "https://arxiv.org/abs/2612.04580",
+      "tier": "research"
+    },
+    "res-760215047e3e": {
+      "first_week": "2026-W49",
+      "title": "PrismGuard: stateful runtime monitor for tool-using agents built on risk signals",
+      "url": "https://arxiv.org/abs/2612.06137",
+      "tier": "research"
+    },
+    "res-bf64b9f9790e": {
+      "first_week": "2026-W49",
+      "title": "DP-Bits: bounding how far untrusted data can steer an agent planner",
+      "url": "https://arxiv.org/abs/2612.05556",
+      "tier": "research"
+    },
+    "res-c35145a4cf85": {
+      "first_week": "2026-W49",
+      "title": "A general-purpose policy and enforcement layer for agent tool calls",
+      "url": "https://arxiv.org/abs/2612.05202",
+      "tier": "research"
+    },
+    "res-9f0fe9b9d673": {
+      "first_week": "2026-W49",
+      "title": "TMin: studying reward hacking in terminal agents on academic compute",
+      "url": "https://arxiv.org/abs/2612.04874",
+      "tier": "research"
+    },
+    "res-167bec30d502": {
+      "first_week": "2026-W49",
+      "title": "SoK: the gap between jailbreak evaluation scores and attack effectiveness",
+      "url": "https://arxiv.org/abs/2612.05583",
+      "tier": "research"
+    },
+    "res-71f52e7da313": {
+      "first_week": "2026-W49",
+      "title": "OpenAI and Anthropic jointly report cryptography weaknesses found while testing unreleased models",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "tier": "research"
+    },
+    "res-a4d54245d88f": {
+      "first_week": "2026-W49",
+      "title": "CISA says it is responding to numerous AI-driven incidents and urges baseline defenses",
+      "url": "https://federalnewsnetwork.com/cybersecurity/2026/12/cisa-responding-to-numerous-ai-driven-cyber-incidents/",
+      "tier": "research"
+    },
+    "res-443d24a5841d": {
+      "first_week": "2026-W49",
+      "title": "NSA tells national security system owners to accelerate post-quantum migration after AI lab findings",
+      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
+      "tier": "research"
+    },
+    "gap-332755dc28e8": {
+      "first_week": "2026-W49",
+      "title": "AI models crack AISI’s hardened cyber range, NCSC urges orgs to revisit risk assessments Two OpenAI models autonomously…",
+      "url": "https://www.helpnetsecurity.com/2026/12/02/ai-models-crack-aisis-hardened-cyber-range/",
+      "tier": "gap"
+    },
+    "gap-8197ac41221c": {
+      "first_week": "2026-W49",
+      "title": "AETHON: Deterministic Pre-Inference Defense for LLM Prompt Injection",
+      "url": "https://arxiv.org/abs/2612.02318",
+      "tier": "gap"
+    },
+    "gap-7a44a60350ab": {
+      "first_week": "2026-W49",
+      "title": "AI Agent Security: Why Prompt Guardrails Aren’t Enough",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYnFUQlNMa2FoSDhQc3JNV0RjVmFoM00wTFhWeEs0REt2akhaLWlBWDdHdjllRUN2OFZ4dkhUTDJ0Y1FIMXFfZlc5RV9GSlRSYzVWMmpNeHZWRUduRmwxQW1YVnJCUExOS1BXMlRJb0h2R0VZYnNOeEFBQ2pyc1dmcHJwa3k?oc=5",
+      "tier": "gap"
+    },
+    "gap-efe25986c1c6": {
+      "first_week": "2026-W49",
+      "title": "Critical TeamCity flaw lets unauthenticated attackers pose as build agents, grab secrets CVE-2026-136858 JetBrains has…",
+      "url": "https://www.helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed/",
+      "tier": "gap"
+    },
+    "gap-a80648c2cda3": {
+      "first_week": "2026-W49",
+      "title": "Finally, Willy Tarreau ’s overhaul of the kernel’s documentation for reporting security bugs has been merged for Linux…",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/security-bugs.rst?id=a30be8b2de97d6430a91246d7d72e36a3696c2fd",
+      "tier": "gap"
+    },
+    "gap-e14a61ef8a79": {
+      "first_week": "2026-W49",
+      "title": "Refusal Steering Creates Capable and Dangerous Agents",
+      "url": "https://arxiv.org/abs/2612.01145",
+      "tier": "gap"
+    },
+    "gap-d190cfbe6ef7": {
+      "first_week": "2026-W49",
+      "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
+      "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
+      "tier": "gap"
+    },
+    "gap-2e2bbef13e56": {
+      "first_week": "2026-W49",
+      "title": "IBM Quantum Generative AI Coding: Skills, MCP & Guardrails | AgentsPulse",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBSdHNhMnExREdxY1hkekZRNndmRlRPMmNHWk9qclRzQkEwSGhRYVBTT1NKZmFvOWhVdHdmeWxJazdsZDNrdWlTcFNoUFhDWHpYYlZqdFVUVTh5aFZZMHFPZ2pNdFdGR01lekNMZlBCZHUtbW5UU0ctTkNSNGJqUQ?oc=5",
+      "tier": "gap"
+    },
+    "gap-2f97601873df": {
+      "first_week": "2026-W49",
+      "title": "Assessing the Robustness of Defense Frameworks Against Data Attacks on AI Systems",
+      "url": "https://arxiv.org/abs/2612.00092",
+      "tier": "gap"
+    },
+    "gap-fde640dfb22c": {
+      "first_week": "2026-W49",
+      "title": "OpenAI mcpfs: MCP Filesystem Tools",
+      "url": "https://github.com/openai/mcpfs",
+      "tier": "gap"
+    },
+    "gap-d96a3f528895": {
+      "first_week": "2026-W49",
+      "title": "F5 To Acquire AI Agent Security Company Zenity For About $700 Million",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPOXZ5a0JHNFZxREtHakhZT0lKNFQxTnJNNU9OVlRGQVp0d1A2ZjIzbUNnY28yNzQ1QnJwQjhZenNrakZHRFpyeUgtdXZTQnFlem5vZjhON3cwYXFMQW1tLUVtd3BtZ01QQ3RGQUN1dDlySzZRWkpMZW9KbEN6ZG5Sd3E4Zi1VMGN6ZmgtYnB3SDRKZw?oc=5",
+      "tier": "gap"
+    },
+    "gap-ab14d9714c71": {
+      "first_week": "2026-W49",
+      "title": "Product showcase: AVO Phone Security checks iPhone settings and flags signs of a scam AVO Security, developed by Aifini…",
+      "url": "https://www.helpnetsecurity.com/2026/12/04/product-showcase-avo-phone-security/",
+      "tier": "gap"
     }
   }
 }
