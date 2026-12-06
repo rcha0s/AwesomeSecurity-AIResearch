@@ -19,7 +19,7 @@ Trail of Bits reanalyzed 1Password's FLAWED benchmark and found its 26% clean-fi
 
 **Topic:** AI Research  ·  **Domain:** Evaluation & Benchmarks  
 **Source:** [Trail of Bits](https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/)  ·  **Retrieved:** 2026-10-24  
-**Scores:** Newness 1 · Novelty 55 · Relevance 75 · Credibility 72 · **Composite 50** _(each 0-100)_  
+**Scores:** Newness 0 · Novelty 55 · Relevance 75 · Credibility 72 · **Composite 50** _(each 0-100)_  
 **Tags:** `ai-patching`, `benchmark-critique`, `patch-validation`, `agent-skills`, `evals`, `patch-the-planet`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Closest pool entries are the archive piece 'Prove security patches instead of trusting them' and the ai-research entry 'How we use /goal to find bugs in Patch the Planet'; the benchmark-critique plus real-world human and maintainer baseline data is new. Verifier: archive: 'Prove security patches instead of trusting them'; ai-research: 'How we use /goal to find bugs in Patch the Planet'
 

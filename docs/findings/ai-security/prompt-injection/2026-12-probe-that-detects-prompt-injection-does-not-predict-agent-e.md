@@ -18,7 +18,7 @@ On Qwen3-32B in a planner, worker and executor pipeline (108 injected trajectori
 
 **Topic:** AI Security  ·  **Domain:** Prompt Injection & Jailbreaks  
 **Source:** [NeurIPS (via arXiv)](http://arxiv.org/abs/2612.04649v1)  ·  **Retrieved:** 2026-12-04  
-**Scores:** Newness 84 · Novelty 60 · Relevance 63 · Credibility 72 · **Composite 69** _(each 0-100)_  
+**Scores:** Newness 77 · Novelty 60 · Relevance 63 · Credibility 72 · **Composite 67** _(each 0-100)_  
 **Tags:** `prompt-injection`, `multi-agent`, `probes`, `evals`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Pool has OpenAI's streaming activation probes that block completions, and a multi-agent injection-propagation paper; the presence-versus-execution split is the narrow delta.
 
