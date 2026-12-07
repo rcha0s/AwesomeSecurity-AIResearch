@@ -138,6 +138,23 @@ def test_an_entry_without_a_readable_retrieved_at_is_still_rechecked(sandbox, st
     assert any("not found in its raw source text" in p for p in ei.run()["problems"])
 
 
+@pytest.mark.parametrize(
+    "retrieved, fetched, rechecked",
+    [
+        ("2026-12-05T12:00:00Z", "2026-12-06T11:00:00+00:00", True),  # 23h later, Z suffix
+        ("2026-12-05T12:00:00Z", "2026-12-06T13:00:00+00:00", False),  # 25h later
+        ("2026-12-05T12:00:00", "2026-12-06T13:00:00+00:00", False),  # naive stamp reads as UTC
+        ("2026-12-05T12:00:00", "2026-12-06T11:00:00+00:00", True),
+        ("2026-12-07T12:00:00+00:00", "2026-12-06T13:00:00+00:00", True),  # future stamp: rechecked
+    ],
+)
+def test_the_one_day_slack_boundary_and_stamp_forms(sandbox, retrieved, fetched, rechecked):
+    _raw_page(sandbox, CHANGED, fetched)
+    publish(sandbox, [good_entry(raw_path="data/_raw/good.txt", retrieved_at=retrieved)])
+    failed = any("not found in its raw source text" in p for p in ei.run()["problems"])
+    assert failed is rechecked
+
+
 def test_the_persisted_verdict_still_fails_a_stale_entry_whose_page_was_refetched(sandbox):
     """Skipping the re-check never excuses an excerpt marked ungrounded at merge time."""
     _raw_page(sandbox, CHANGED, "2026-12-06T09:41:00+00:00")
