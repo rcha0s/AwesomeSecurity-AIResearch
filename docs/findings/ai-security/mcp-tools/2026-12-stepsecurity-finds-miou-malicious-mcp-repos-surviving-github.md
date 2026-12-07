@@ -25,7 +25,7 @@ Eight days after Apiiro disclosed MIOU, a malware operation that hides a Windows
 
 **Topic:** AI Security  ·  **Domain:** MCP, Tools & Skills  
 **Source:** [StepSecurity](https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure)  ·  **Retrieved:** 2026-12-05  
-**Scores:** Newness 77 · Novelty 52 · Relevance 82 · Credibility 47 · **Composite 66** _(each 0-100)_  
+**Scores:** Newness 72 · Novelty 52 · Relevance 82 · Credibility 47 · **Composite 65** _(each 0-100)_  
 **Tags:** `mcp`, `supply-chain`, `malware`, `github`, `crypto-stealer`, `fork-networks`, `mcp-directories`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: ais.mcp-tools entry 'Fake GitHub MCP servers run crypto-stealing malware when agents start them' (Apiiro MIOU disclosure); this adds measured fork survival, repeat uploads and directory ranking.
 
