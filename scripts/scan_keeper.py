@@ -4,24 +4,30 @@ scan_keeper.py — the hands of the scan-keeper loop (.claude/skills/scan-keeper
 
 The loop looks at the open `claude/scan-*` PRs after the daily scan and does the one
 safe thing for each. All the rules live here, in code with tests; the skill only
-runs these commands and does the part that needs a model (fixing a failing PR).
+runs these commands and does the part that needs a model, a fix.
 
   plan        one line per scan PR: the action and why (wait, reopen, merge, fix, report)
-  round       the loop's brake: exit 3 (STOP) after two rounds with nothing new
-  merge N S   merge PR N at head S, only if the rules still say merge
-  reopen N S  close and reopen PR N so its `pull_request` run fires (the documented
-              workaround for a PR whose pytest check never ran)
+  round       the loop's brake: exit 3 (STOP) after two rounds with nothing to do
+  merge N S   merge PR N at head S, only if every rule still says merge
+  reopen N S  close and reopen PR N at head S, only if the rules say reopen
   fix-attempt count a fix attempt; exit 1 once today's budget (3) is spent
+  fix-opened S N   remember that PR N is the fix for head S (one fix per head)
   live-check SHA DATE   wait for the Pages build of the merge commit, fetch the site and
               require the page's `generated` stamp to equal the scan date
   log TEXT    append a line to STATE.md
 
-It never merges a PR the auto-merge gate refused: the gate holds the checks that exist
-to force a human look (claim changes, editorial demotions, readability holds, history),
-and a pytest-green PR is not one that passed them. The only PR it merges is one the gate
-passed and GitHub then refused to merge (`merge FAILED`, `unblock request FAILED`).
-A fix goes to a branch and a PR for review; nothing here pushes to main, and the keeper
-never merges its own fix.
+What the real stall is. Main's protection needs the `pytest` check, and a run started by
+`workflow_dispatch` (which automerge uses to unblock a head) does NOT satisfy it, so GitHub
+refuses the merge of a head the gate passed (`merge FAILED`). Closing and reopening the PR
+as its owner fires a `pull_request` run, which does (#170, #229). So only a
+`pull_request`-triggered test run counts here, and a head without one is reopened.
+
+It never merges a PR the auto-merge gate refused: the gate holds the checks that exist to
+force a human look (claim changes, editorial demotions, readability holds, history), and a
+pytest-green PR has not passed them. The only PR it merges is one the gate passed and
+GitHub then refused to merge on the current main, and only while automerge is in `merge`
+mode and this checkout is origin/main. A fix goes to a branch and a PR for review; nothing
+here pushes to main, and the keeper never merges its own fix.
 
 State lives outside the repo (a daily write to main would itself need a PR):
 $KEEPER_DIR, default ~/.local/share/awesomesec-runner/keeper/ (keeper.json, STATE.md).
@@ -53,47 +59,78 @@ QUIET_ROUNDS_TO_STOP = 2
 STOP_EXIT = 3
 STUCK_HOURS = 8  # the watchdog's own line
 UNJUDGED_HOURS = 2  # automerge runs every 30 minutes; two hours of silence is a fault
+KEEP_HEADS = 50  # per-head records kept in keeper.json
 GENERATED = re.compile(r'"generated"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
 RUN_NAME = "pages build and deployment"
+EMPTY_INCIDENTS = "No hot incidents"  # hot_incidents.py renders `_No hot incidents yet._`
 
 
 @dataclass(frozen=True)
 class Facts:
     number: int
     sha: str
-    age_h: float
+    age_h: float  # of the head commit, not the PR
     guard_ok: bool
     guard_reasons: tuple[str, ...]
-    refused: tuple[str, ...]  # the gate's own refusal lines for this exact head
-    gate_stalled: bool  # the gate passed it and GitHub refused the merge
-    pytest: str  # success | failure | pending | missing
+    refused: tuple[str, ...]  # the gate's refusal lines for this exact head
+    gate_stalled: bool  # the gate passed it and GitHub refused the merge on this main
+    pytest: str  # success | failure | pending | missing (pull_request runs only)
     conflicts: bool
     behind: bool
     reopened: bool  # this head was already closed and reopened by the keeper
+    fix_pr: int  # the PR that fixes this head, 0 if none
     fixes_left: int
+    merge_enabled: bool  # automerge mode is `merge` and this checkout is origin/main
 
 
 def decide(f: Facts) -> tuple[str, str]:
-    """(action, reason). Fails closed: any doubt is a report to a human."""
+    """(action, reason). Fails closed: any doubt is a report to a human. A wait that has
+    lasted as long as the watchdog's line is a report too."""
+    action, why = _decide(f)
+    if action == "wait" and f.age_h >= STUCK_HOURS:
+        return "report", f"still waiting after {f.age_h:.0f}h: {why}"
+    return action, why
+
+
+def _decide(f: Facts) -> tuple[str, str]:
     if not f.guard_ok:
         return "report", "not a plain scan PR: " + "; ".join(f.guard_reasons[:3])
     if f.refused:
         return "report", f"the gate refused this head ({refusal_reason(f.refused)})"
     if f.conflicts:
-        if f.age_h >= STUCK_HOURS:
-            return "report", "conflicts with main and automerge has not rebuilt it"
         return "wait", "conflicts with main; automerge rebuilds it"
     if f.pytest == "failure":
-        if f.fixes_left > 0:
-            return "fix", "pytest failed on this head"
-        return "report", "pytest failed and today's fix attempts are spent"
+        return _failing(f)
     if f.pytest == "missing":
         if f.reopened:
-            return "report", "pytest never ran, even after a close and reopen"
-        return "reopen", "pytest never ran on this head"
+            return "report", "no pull_request test run, even after a close and reopen"
+        return "reopen", "no pull_request test run on this head (a dispatched run does not count)"
     if f.pytest == "pending":
         return "wait", "pytest is running"
     return _after_green(f)
+
+
+def _failing(f: Facts) -> tuple[str, str]:
+    if f.fix_pr:
+        return "report", f"pytest failed; fix PR #{f.fix_pr} is open for this head"
+    if f.fixes_left > 0:
+        return "fix", "pytest failed on this head"
+    return "report", "pytest failed and today's fix attempts are spent"
+
+
+def _after_green(f: Facts) -> tuple[str, str]:
+    if f.gate_stalled and not f.behind:
+        if not f.merge_enabled:
+            return (
+                "report",
+                "merge is off (automerge mode is not `merge`, or this is not origin/main)",
+            )
+        return "merge", "the gate passed this head and GitHub refused the merge on this main"
+    if f.behind:
+        return "wait", "behind main; automerge updates the branch"
+    if f.age_h >= UNJUDGED_HOURS:
+        return "report", f"green for {f.age_h:.0f}h and the gate never judged this head"
+    return "wait", "green; waiting for the next automerge run"
 
 
 def refusal_reason(lines: tuple[str, ...]) -> str:
@@ -101,16 +138,6 @@ def refusal_reason(lines: tuple[str, ...]) -> str:
     skip = ("<!--", "**Auto-merge gate**", "Evaluated head", "job log:", "```")
     keep = [x for x in lines if x and not x.startswith(skip)]
     return "; ".join(keep)[:200] or "see the PR comment"
-
-
-def _after_green(f: Facts) -> tuple[str, str]:
-    if f.gate_stalled and not f.behind:
-        return "merge", "the gate passed this head and GitHub refused the merge"
-    if f.behind:
-        return "wait", "behind main; automerge updates the branch"
-    if f.age_h >= UNJUDGED_HOURS:
-        return "report", f"green for {f.age_h:.0f}h and the gate never judged this head"
-    return "wait", "green; waiting for the next automerge run"
 
 
 # ---------------------------------------------------------------- state
@@ -126,25 +153,39 @@ def today(now: datetime | None = None) -> str:
     return (now or datetime.now().astimezone()).strftime("%Y-%m-%d")
 
 
+def _int(value: object) -> int:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else 0
+
+
+def _heads(value: object) -> dict:
+    """A per-head record map, keeping only the newest KEEP_HEADS entries."""
+    if not isinstance(value, dict):
+        return {}
+    return dict(list(value.items())[-KEEP_HEADS:])
+
+
 def load_state(now: datetime | None = None) -> dict:
-    """The day's counters; a new day starts clean (reopened heads are kept, they are per head)."""
+    """The day's counters, every field type-checked (a damaged file reads as empty). A new
+    day starts the counters clean; the per-head records (reopened, fixing) are kept."""
     try:
-        state = json.loads((keeper_dir() / "keeper.json").read_text())
+        raw = json.loads((keeper_dir() / "keeper.json").read_text())
     except (OSError, ValueError):
-        state = {}
-    if not isinstance(state, dict):
-        state = {}
-    reopened = state.get("reopened") if isinstance(state.get("reopened"), dict) else {}
-    if state.get("day") != today(now):
-        state = {"day": today(now), "fix_attempts": 0, "fingerprint": "", "quiet": 0}
-    state["reopened"] = reopened
+        raw = {}
+    raw = raw if isinstance(raw, dict) else {}
+    state = {"reopened": _heads(raw.get("reopened")), "fixing": _heads(raw.get("fixing"))}
+    same_day = raw.get("day") == today(now)
+    state["day"] = today(now)
+    state["fix_attempts"] = _int(raw.get("fix_attempts")) if same_day else 0
+    state["quiet"] = _int(raw.get("quiet")) if same_day else 0
+    fingerprint = raw.get("fingerprint")
+    state["fingerprint"] = fingerprint if same_day and isinstance(fingerprint, str) else ""
     return state
 
 
 def save_state(state: dict) -> None:
     d = keeper_dir()
     d.mkdir(parents=True, exist_ok=True)
-    tmp = d / "keeper.json.tmp"
+    tmp = d / f"keeper.json.{os.getpid()}.tmp"
     tmp.write_text(json.dumps(state, indent=1, sort_keys=True))
     tmp.replace(d / "keeper.json")
 
@@ -167,13 +208,20 @@ def fingerprint(rows: list[tuple[int, str, str]]) -> str:
 
 
 def note_round(rows: list[tuple[int, str, str]], now: datetime | None = None) -> bool:
-    """Record this round; True when two rounds in a row found nothing new (STOP)."""
+    """Record this round; True (STOP) after two rounds in a row that changed nothing AND had
+    nothing the keeper could still do: no open scan PR, or every one already a report.
+    A PR that is waiting or being worked is progress, so the loop keeps going until it
+    becomes a report. The count restarts after a STOP."""
     state = load_state(now)
     fp = fingerprint(rows)
-    state["quiet"] = state.get("quiet", 0) + 1 if fp == state.get("fingerprint") else 0
+    idle = all(action == "report" for _, _, action in rows)
+    state["quiet"] = state["quiet"] + 1 if idle and fp == state["fingerprint"] else 0
     state["fingerprint"] = fp
+    stop = state["quiet"] >= QUIET_ROUNDS_TO_STOP
+    if stop:
+        state["quiet"] = 0
     save_state(state)
-    return state["quiet"] >= QUIET_ROUNDS_TO_STOP
+    return stop
 
 
 def take_fix_attempt(now: datetime | None = None) -> bool:
@@ -185,42 +233,69 @@ def take_fix_attempt(now: datetime | None = None) -> bool:
     return True
 
 
+def record_head(kind: str, sha: str, value: object, now: datetime | None = None) -> None:
+    state = load_state(now)
+    state[kind].pop(sha, None)
+    state[kind][sha] = value
+    state[kind] = _heads(state[kind])
+    save_state(state)
+
+
 # ---------------------------------------------------------------- GitHub
 
 
 def pytest_state(repo: str, sha: str) -> str:
-    runs = am.gh(f"repos/{repo}/commits/{sha}/check-runs?check_name=pytest&per_page=100") or {}
-    mine = [
-        r for r in runs.get("check_runs", []) if (r.get("app") or {}).get("id") == am.PYTEST_APP_ID
-    ]
-    if not mine:
-        return "missing"
-    if any(r.get("conclusion") == "success" for r in mine):
+    """The head's `pull_request`-triggered test run. A dispatched run (automerge starts
+    one to unblock a head) is not counted: main's protection does not accept it."""
+    path = f"repos/{repo}/actions/workflows/tests.yml/runs?head_sha={sha}&event=pull_request&per_page=20"
+    runs = [r for r in (am.gh(path) or {}).get("workflow_runs", []) if r.get("head_sha") == sha]
+    if any(r.get("conclusion") == "success" for r in runs):
         return "success"
-    if any(r.get("status") != "completed" for r in mine):
+    if any(r.get("status") != "completed" for r in runs):
         return "pending"
-    return "failure"
+    failed = {"failure", "timed_out", "cancelled", "startup_failure"}
+    return "failure" if any(r.get("conclusion") in failed for r in runs) else "missing"
 
 
-def gate_lines(repo: str, number: int, sha: str) -> tuple[tuple[str, ...], bool]:
-    """(refusal lines, stalled) from the gate's own comments on this exact head."""
+def gate_lines(repo: str, number: int, sha: str, main: str) -> tuple[tuple[str, ...], bool]:
+    """(refusal lines, stalled) from the gate's own comments on this exact head. A refusal
+    that only says it could not evaluate (an API blip) is not a verdict. `stalled` needs
+    the gate's `refused on main <current main>` line, so an old comment never counts."""
     lines = am.refusals(repo, number, sha)
     refused = any("): refused" in line for line in lines)
-    stalled = any("): merge FAILED" in line or "unblock request FAILED" in line for line in lines)
-    return (tuple(sorted(lines)) if refused else ()), stalled and not refused
+    if refused and refusal_reason(tuple(sorted(lines))).startswith("could not evaluate"):
+        refused = False
+    hit = any("): merge FAILED" in x or "unblock request FAILED" in x for x in lines)
+    stalled = hit and am.stalled_on(main) in lines and not refused
+    return (tuple(sorted(lines)) if refused else ()), stalled
 
 
-def gather(repo: str, pr: dict, main_sha: str, now: datetime | None = None) -> Facts:
+def head_age_hours(repo: str, sha: str, now: datetime | None = None) -> float:
+    commit = am.gh(f"repos/{repo}/commits/{sha}") or {}
+    stamp = ((commit.get("commit") or {}).get("committer") or {}).get("date") or ""
+    made = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    return ((now or datetime.now(UTC)) - made).total_seconds() / 3600
+
+
+def merge_enabled(main: str) -> bool:
+    """The kill switch: automerge's own mode must be `merge`, and the code and config this
+    process reads must be origin/main's (a stale or feature-branch checkout is not)."""
+    try:
+        mode = am.settings(am.ROOT / "config.yaml")["mode"]
+        return mode == "merge" and am.git("rev-parse", "HEAD").strip() == main
+    except (subprocess.CalledProcessError, OSError):
+        return False
+
+
+def gather(repo: str, pr: dict, main: str, now: datetime | None = None) -> Facts:
     number, sha = pr["number"], pr["head"]["sha"]
-    verdict = am.judge(repo, number, sha, main_sha)
-    refused, stalled = gate_lines(repo, number, sha)
-    created = datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00"))
-    age = ((now or datetime.now(UTC)) - created).total_seconds() / 3600
+    verdict = am.judge(repo, number, sha, main)
+    refused, stalled = gate_lines(repo, number, sha, main)
     state = load_state(now)
     return Facts(
         number=number,
         sha=sha,
-        age_h=age,
+        age_h=head_age_hours(repo, sha, now),
         guard_ok=verdict.ok,
         guard_reasons=tuple(verdict.reasons),
         refused=refused,
@@ -229,7 +304,9 @@ def gather(repo: str, pr: dict, main_sha: str, now: datetime | None = None) -> F
         conflicts=am.conflicts_with_main(repo, number),
         behind=am.behind_main(repo, sha),
         reopened=sha in state["reopened"],
+        fix_pr=_int(state["fixing"].get(sha)),
         fixes_left=FIXES_PER_DAY - state["fix_attempts"],
+        merge_enabled=merge_enabled(main),
     )
 
 
@@ -250,35 +327,45 @@ def plan(repo: str) -> list[tuple[Facts, str, str]]:
 # ---------------------------------------------------------------- actions
 
 
+def _current(repo: str, number: int, sha: str, want: str, now: datetime | None) -> str | None:
+    """None when PR `number` is open at `sha` and every rule still says `want`; else why not."""
+    pr = am.gh(f"repos/{repo}/pulls/{number}") or {}
+    if (pr.get("head") or {}).get("sha") != sha or pr.get("state") != "open":
+        return "head moved or PR closed"
+    action, why = decide(gather(repo, pr, main_sha(), now))
+    return None if action == want else f"{action} ({why})"
+
+
 def do_merge(repo: str, number: int, sha: str, now: datetime | None = None) -> str:
     """Merge exactly `sha`, and only if every rule still says merge."""
-    pr = am.gh(f"repos/{repo}/pulls/{number}") or {}
-    if (pr.get("head") or {}).get("sha") != sha:
-        return "head moved; not merging"
-    action, why = decide(gather(repo, pr, main_sha(), now))
-    if action != "merge":
-        return f"not merging: {action} ({why})"
+    problem = _current(repo, number, sha, "merge", now)
+    if problem:
+        return f"not merging: {problem}"
     return am.merge(repo, number, sha, am.settings(am.ROOT / "config.yaml")["merge_method"])
 
 
 def do_reopen(repo: str, number: int, sha: str, now: datetime | None = None) -> str:
-    """Close and reopen as the signed-in user: that fires the `pull_request` run a
-    bot-opened PR never gets. Once per head."""
-    state = load_state(now)
-    if sha in state["reopened"]:
-        return "already reopened for this head"
-    pr = am.gh(f"repos/{repo}/pulls/{number}") or {}
-    if (pr.get("head") or {}).get("sha") != sha or pr.get("state") != "open":
-        return "head moved or PR closed; not reopening"
-    state["reopened"][sha] = today(now)
-    save_state(state)
-    for new in ("closed", "open"):
-        am.gh(f"repos/{repo}/pulls/{number}", "-X", "PATCH", "-f", f"state={new}")
-    return "reopened"
+    """Close and reopen as the signed-in user, which fires the `pull_request` run a
+    dispatched or bot-opened PR lacks. Only when the rules say reopen, once per head,
+    and a reopen that fails is retried so the PR is never left closed."""
+    problem = _current(repo, number, sha, "reopen", now)
+    if problem:
+        return f"not reopening: {problem}"
+    am.gh(f"repos/{repo}/pulls/{number}", "-X", "PATCH", "-f", "state=closed")
+    for attempt in range(3):
+        try:
+            am.gh(f"repos/{repo}/pulls/{number}", "-X", "PATCH", "-f", "state=open")
+            record_head("reopened", sha, today(now), now)
+            return "reopened"
+        except subprocess.CalledProcessError:
+            time.sleep(2 * (attempt + 1))
+    message = f"LEFT CLOSED: PR #{number} was closed and could not be reopened; reopen it by hand"
+    log(message, now)
+    return message
 
 
 def http_get(url: str) -> tuple[int, str]:
-    if not url.startswith(SITE):
+    if not url.startswith(SITE + "/") and url != SITE:
         raise ValueError("live-check only fetches the project's own site")
     try:
         with urllib.request.urlopen(url, timeout=20) as r:  # noqa: S310  (fixed https base)
@@ -290,11 +377,15 @@ def http_get(url: str) -> tuple[int, str]:
 
 
 def pages_build_ok(repo: str, sha: str, tries: int = 24, pause: float = 10.0) -> bool:
+    """The Pages build of `sha`: True once one run succeeded, False when every run has
+    finished without one (a cancelled duplicate does not end the wait while another runs)."""
     for _ in range(tries):
         runs = (am.gh(f"repos/{repo}/actions/runs?head_sha={sha}") or {}).get("workflow_runs", [])
-        done = [r for r in runs if r.get("name") == RUN_NAME and r.get("status") == "completed"]
-        if done:
-            return any(r.get("conclusion") == "success" for r in done)
+        builds = [r for r in runs if r.get("name") == RUN_NAME]
+        if any(r.get("conclusion") == "success" for r in builds):
+            return True
+        if builds and all(r.get("status") == "completed" for r in builds):
+            return False
         time.sleep(pause)
     return False
 
@@ -311,8 +402,10 @@ def live_check(repo: str, sha: str, date: str, tries: int = 24, pause: float = 1
             problems.append(f"{path} -> {status}")
         elif path == "/" and (stamp.group(1) if stamp else "") != date:
             problems.append(f"/ generated stamp is not {date}")
-        elif path == "/hot-incidents.md" and not re.search(r"^## ", body, re.M):
-            problems.append("/hot-incidents.md has no incidents")
+        elif path == "/hot-incidents.md" and not (
+            re.search(r"^## ", body, re.M) or EMPTY_INCIDENTS in body
+        ):
+            problems.append("/hot-incidents.md has neither an incident nor the empty notice")
     return problems
 
 
@@ -330,9 +423,11 @@ def cmd_plan(repo: str) -> int:
 
 
 def cmd_round(repo: str) -> int:
-    rows = [(f.number, f.sha, a) for f, a, _ in plan(repo)]
-    if note_round(rows):
-        print("STOP: two rounds in a row found nothing new")
+    rows = plan(repo)
+    if note_round([(f.number, f.sha, a) for f, a, _ in rows]):
+        print("STOP: two rounds in a row with nothing left for the keeper to do")
+        for f, action, why in rows:  # whatever is still open goes to Rohan
+            print(f"STILL OPEN #{f.number} {f.sha[:8]} {action.upper()} {why}")
         return STOP_EXIT
     print("CONTINUE")
     return 0
@@ -349,6 +444,9 @@ def main(argv: list[str] | None = None) -> int:
         p = sub.add_parser(name)
         p.add_argument("number", type=int)
         p.add_argument("sha")
+    fo = sub.add_parser("fix-opened")
+    fo.add_argument("sha")
+    fo.add_argument("number", type=int)
     lc = sub.add_parser("live-check")
     lc.add_argument("sha")
     lc.add_argument("date")
@@ -371,9 +469,12 @@ def _run(a: argparse.Namespace) -> int:
         ok = take_fix_attempt()
         print("ok" if ok else f"no fix attempts left today ({FIXES_PER_DAY} used)")
         return 0 if ok else 1
+    if a.cmd == "fix-opened":
+        record_head("fixing", a.sha, a.number)
+        print("recorded")
+        return 0
     if a.cmd in ("merge", "reopen"):
-        fn = do_merge if a.cmd == "merge" else do_reopen
-        result = fn(a.repo, a.number, a.sha)
+        result = (do_merge if a.cmd == "merge" else do_reopen)(a.repo, a.number, a.sha)
         print(result)
         return 0 if result.startswith(("merged", "reopened")) else 1
     if a.cmd == "live-check":
