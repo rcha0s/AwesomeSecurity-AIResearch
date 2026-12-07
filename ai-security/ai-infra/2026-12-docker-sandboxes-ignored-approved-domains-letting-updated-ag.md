@@ -25,7 +25,7 @@ In Docker Sandboxes, approving a third-party kit's credential request recorded t
 
 **Topic:** AI Security  ·  **Domain:** AI Infrastructure & Incident Response  
 **Source:** [The Hacker News](https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html)  ·  **Retrieved:** 2026-12-02  
-**Scores:** Newness 72 · Novelty 40 · Relevance 65 · Credibility 45 · **Composite 56** _(each 0-100)_  
+**Scores:** Newness 69 · Novelty 40 · Relevance 65 · Credibility 45 · **Composite 55** _(each 0-100)_  
 **Tags:** `agent-sandbox`, `credential-injection`, `consent-binding`, `cve`, `docker`, `api-keys`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: ai-security.json 'Adopt out-of-guest credential injection and default-deny egress for agent sandboxes' covers the design; this shows a concrete consent-binding break in a product built that way.
 

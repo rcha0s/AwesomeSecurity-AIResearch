@@ -6,9 +6,16 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week</id>
+    <title>Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access</title>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week" rel="alternate" type="text/html" />
+    <summary type="text">Confirm the Exchange emergency mitigation is actually applied on every server, especially any where it was removed or blocked after the July update, and retire unsupported 2016/2019 servers.</summary>
+  </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week</id>
     <title>Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT</title>
@@ -78,13 +85,6 @@
     <updated>2026-12-01T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-show-targets-can-hijack-the-artex-ai-9428264ce1#week" rel="alternate" type="text/html" />
     <summary type="text">Run any AI testing agent in an isolated, least-privilege, throwaway environment, because content it fetches can run code in its own container.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=probe-that-detects-prompt-injection-does-not-pre-c61bf04c89#week</id>
-    <title>Probe that detects prompt injection does not predict agent execution, study finds</title>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=probe-that-detects-prompt-injection-does-not-pre-c61bf04c89#week" rel="alternate" type="text/html" />
-    <summary type="text">Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>
