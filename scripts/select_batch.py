@@ -80,7 +80,7 @@ published in the last `batch_story_days`, is not on the news deny list, and is
               critical in a well-known package, which the must-not-miss lane
               had no slot for
     marker    a severity or AI-incident marker from a publisher outside
-              GitHub/HN whose source ranks `batch_news_min_rank` or more (40:
+              GitHub/HN whose source ranks `batch_news_min_rank` or more (30:
               The Register, Dark Reading; the lane keeps its own 55), and not
               a story the ledger already holds
 

@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-12-06 · ranked by composite · findings from the latest 31 days · [101 held for review](../REVIEW.md)._
+_9 vetted findings · updated 2026-12-07 · ranked by composite · findings from the latest 31 days · [101 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -403,7 +403,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | Domain | Findings |
 | --- | --- |
 | Application Security | 6 |
-| Vulnerability Research & Red Teaming | 3 |
+| Vulnerability Research & Red Teaming | 2 |
 | Software Supply Chain | 1 |
 
 ## Application Security
@@ -432,9 +432,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **70.17** · Dec 2, 2026  
   Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.  
   _[Anthropic Research](https://www.anthropic.com/research/finding-logic-bugs)_
-- **[OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](offensive/2026-11-openai-pipeline-finds-exploits-and-patches-hundreds-of-linux.md)** · composite **63.35** · Nov 5, 2026 · 🔗 +1 sources  
-  Kernel LPE discovery and exploitation is now cheap and fast, so local-user access on an unpatched Linux host should be treated as close to root, and AI vulnerability pipelines need independent checks…  
-  _[tl;dr sec (curator link)](https://openai.com/index/a-thousand-fewer-paths-to-root/)_
 - **[Google Project Zero shortens its disclosure deadline to 30 days by 2028](offensive/2026-11-google-project-zero-shortens-its-disclosure-deadline-to-30-d.md)** · composite **61.25** · Nov 13, 2026  
   A major research team now treats AI-accelerated exploitation as the default, so vendors need to fix every reported bug within 30 to 60 days and close the patch gap, whatever the bug's severity.  
   _[Google Project Zero](https://projectzero.google/2026/11/disclosure-policy.html)_

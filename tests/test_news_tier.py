@@ -522,7 +522,9 @@ def test_containment_allows_exactly_the_named_scripts():
     text = (REPO / "scripts/scan_containment.sh").read_text()
     assert '"Edit(data/_scan*)"' in text  # the tier record is session-proof
     assert '"Edit(data/arguments.json)"' in text  # rows arrive only through arguments.py merge
-    assert '"Edit(data/hot_incidents.json)"' in text  # rows arrive only through hot_incidents.py add
+    assert (
+        '"Edit(data/hot_incidents.json)"' in text
+    )  # rows arrive only through hot_incidents.py add
 
 
 def test_post_refuses_more_briefs_than_the_news_cap(scan_repo):
@@ -554,7 +556,7 @@ def test_news_reason_refuses_deny_listed_text_even_past_the_prefilter():
 
 
 def test_the_news_tier_has_its_own_rank_floor(sandbox):
-    """A brief needs batch_news_min_rank (The Register 49, Dark Reading 40
+    """A brief needs batch_news_min_rank (The Register 49, Dark Reading 34.6
     qualify); the big-story lane keeps batch_story_min_rank; unset falls back."""
     sig = select_batch.nw.Signal(markers=frozenset({"compromise"}), matches=(), sources=1)
     dr = news("dr", "Hackers abuse AI pen-test tool Cairn in a compromise spree", "dr", rank=40.0)
@@ -564,7 +566,17 @@ def test_the_news_tier_has_its_own_rank_floor(sandbox):
     assert select_batch.news_reason(low, sig, None, c) is None
     assert select_batch.news_reason(dr, sig, None, conf(3, 0, **TIER)) is None  # lane's 55
     real = common.load_config().limits
-    assert (real["batch_news_min_rank"], real["batch_story_min_rank"]) == (40, 55)
+    assert (real["batch_news_min_rank"], real["batch_story_min_rank"]) == (30, 55)
+
+
+def test_a_credible_outlet_whose_rank_decayed_still_gets_a_brief(sandbox):
+    """2026-12-07: Dark Reading's hit-rate decay put it at 34.6, under the old floor of 40, so
+    "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw" (critical, exploited,
+    unauthenticated) never got a brief. The floor is 30 now."""
+    sig = select_batch.nw.Signal(markers=frozenset({"exploited"}), matches=(), sources=1)
+    dr = news("dr", "Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw", "dr", rank=34.6)
+    c = conf(3, 0, **{**TIER, "batch_news_min_rank": 30})
+    assert select_batch.news_reason(dr, sig, None, c) == "marker"
 
 
 def test_a_story_carries_a_marker_any_of_its_copies_carries(sandbox):
