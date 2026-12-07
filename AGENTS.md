@@ -81,6 +81,7 @@ scripts/hot_watch.py      # hourly between-scan watch (.github/workflows/hot-wat
 scripts/promote_editorial.py # applies the editorial agent's promotions (integrity floor enforced)
 scripts/merge_guard.py    # auto-merge security boundary: is this PR content-only? (pure)
 scripts/automerge.py      # drives .github/workflows/automerge.yml (REST gh api only)
+scripts/scan_keeper.py    # the scan-keeper loop's rules: wait / reopen / merge / fix / report (see Scan keeper)
 scripts/merge_gate.py     # checks a scan PR must pass to auto-merge; the Phase 3 eval hook
 scripts/content_checks.py # http(s)-only URLs, render equality, claim history (used by the gate)
 .claude/skills/           # /research-scan /add-resource /add-source /editorial-review — the LLM stages
@@ -999,6 +1000,40 @@ on a `claude/scan-*` branch.
   oldest such PR was re-picked every 30 minutes and no newer one was ever tested. A head
   waiting on a dispatched `pytest` check is not skipped: that check turning green is what
   merges it.
+
+### Scan keeper (Rohan, 2026-12-06): the loop that unsticks a scan PR
+
+Six watchdog issues in a week (#231, #232, #236-#238, #249) were each closed by hand after a
+scan PR sat open. `.claude/skills/scan-keeper/SKILL.md` is one tick of a loop (run it with
+`/loop`, once the day's scan PR exists) and `scripts/scan_keeper.py` holds every rule, tested
+in `tests/test_scan_keeper.py`. It reuses `automerge.py`'s own guard, gate comments and
+merge call, and decides one action per open scan PR:
+
+- **wait** (pytest running, branch behind main, a conflict automerge will rebuild, automerge
+  not yet run), **reopen** (pytest never ran: close and reopen as the signed-in user, once
+  per head), **merge**, **fix** (pytest failed), **report**.
+- **It never merges a head the gate refused.** Pytest green is not the gate: the gate holds
+  the checks that exist to force a human look (claim changes, editorial demotions,
+  readability holds, history). Merge happens only for a head the gate *passed* and GitHub
+  then refused to merge (`merge FAILED`, `unblock request FAILED`), pinned to that head
+  and re-checked first. A gate refusal is reported, never overridden. The merge is followed
+  by `live-check`: the Pages build of the merge commit succeeded, the page, `hot-incidents.md`
+  and `feed.xml` return 200, and the page's `generated` stamp equals the scan's date.
+- **Fix** goes to a worktree off main and a PR for review (Opus if it touches the merge
+  boundary). The keeper never merges its own fix and never pushes to main.
+- **Brakes:** 3 fix attempts a day; STOP after two rounds in a row that find nothing new
+  (`scan_keeper.py round` exits 3); anything that is not a plain scan PR is reported and left
+  alone.
+- **State** is `~/.local/share/awesomesec-runner/keeper/` (`keeper.json`, `STATE.md`), outside
+  the repo because a daily write to main would itself need a PR. STATE.md is one line per
+  action: after a week it says which failure keeps sticking scans.
+- **Why scan PRs stuck from 2026-12-02** (the first thing the keeper's report found): the
+  gate refused every one with `history: the new row's integrity disagrees with the merged
+  tree`. The Mac re-grounded an old entry against a page a scan had re-fetched and recorded a
+  failed integrity row; CI has no raw text and recomputed a pass. Fixed in
+  `eval_integrity.raw_postdates_entry` (PR #251).
+- It runs only while the session and the Mac are alive. A durable version is a launchd job
+  that runs `scan_keeper.py plan` and pings on a report, with a model only for a fix.
 
 ## Evals (Phase 3: the reviewer nobody has to be)
 
