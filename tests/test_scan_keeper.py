@@ -19,7 +19,7 @@ def facts(**over) -> sk.Facts:
     base = dict(
         number=250, sha=SHA, age_h=0.5, guard_ok=True, guard_reasons=(), refused=(),
         gate_stalled=False, pytest="success", conflicts=False, behind=False,
-        reopened=False, fix_pr=0, fixes_left=3, merge_enabled=True,
+        reopened=False, merge_tried=False, fix_pr=0, fixes_left=3, merge_enabled=True,
     )  # fmt: skip
     base.update(over)
     return sk.Facts(**base)
@@ -36,6 +36,7 @@ DECISIONS = {
     "green, gate silent and young": (dict(), "wait"),
     "green, gate silent for hours": (dict(age_h=3), "report"),
     "the gate passed, GitHub refused the merge": (dict(gate_stalled=True), "merge"),
+    "stalled, a merge was already tried on this main": (dict(gate_stalled=True, merge_tried=True), "report"),
     "stalled but behind main": (dict(gate_stalled=True, behind=True), "wait"),
     "stalled but merging is switched off": (dict(gate_stalled=True, merge_enabled=False), "report"),
     "behind main": (dict(behind=True), "wait"),
@@ -134,30 +135,78 @@ def test_an_api_blip_refusal_is_not_a_verdict(monkeypatch):
     assert sk.gate_lines("r", 250, SHA, MAIN) == ((), False)
 
 
+def test_a_blip_comment_never_hides_a_real_refusal_on_the_same_head(monkeypatch):
+    """Each comment is judged on its own: 'could not evaluate' sorts before the real reason."""
+    blip = gate_comment("refused", ["could not evaluate: CalledProcessError"])
+    real = gate_comment("refused", ["in-workflow tests or integrity checks failed"])
+    for order in ((blip, real), (real, blip)):
+        comments(monkeypatch, *order)
+        refused, stalled = sk.gate_lines("r", 250, SHA, MAIN)
+        assert refused and not stalled
+        assert "integrity checks failed" in sk.refusal_reason(refused)
+
+
 # --- pull_request test runs only ------------------------------------------------------
-def run(conclusion, status="completed", sha=SHA):
-    return {"head_sha": sha, "status": status, "conclusion": conclusion}
+def run(conclusion, status="completed", sha=SHA, jobs=("pytest",), run_id=1):
+    return {
+        "head_sha": sha,
+        "status": status,
+        "conclusion": conclusion,
+        "id": run_id,
+        "_jobs": jobs,
+    }
+
+
+def runs_api(monkeypatch, runs):
+    """A fake gh: the runs list for tests.yml, and each run's jobs by id."""
+    seen: list[str] = []
+
+    def gh(path, *a):
+        seen.append(path)
+        if "/jobs" in path:
+            rid = int(path.split("/runs/")[1].split("/")[0])
+            return {"jobs": [{"name": n} for r in runs if r["id"] == rid for n in r["_jobs"]]}
+        return {"workflow_runs": runs}
+
+    monkeypatch.setattr(sk.am, "gh", gh)
+    return seen
 
 
 @pytest.mark.parametrize(
     "runs,want",
     [
         ([], "missing"),  # a dispatched run is not returned: the query asks for pull_request
-        ([run("action_required")], "missing"),  # a bot-opened PR's run waiting for approval
+        (
+            [run("action_required", jobs=())],
+            "missing",
+        ),  # a bot-opened PR's run waiting for approval
         ([run(None, status="in_progress")], "pending"),
         ([run("success")], "success"),
         ([run("failure")], "failure"),
-        ([run("failure"), run("success")], "success"),  # a rerun passed
+        ([run("timed_out")], "failure"),
+        ([run("failure", jobs=())], "missing"),  # #170, #229: the bot's run, failed with no jobs
+        ([run("cancelled")], "missing"),  # superseded, not a test failure
+        (
+            [run("failure", jobs=(), run_id=1), run("success", run_id=2)],
+            "success",
+        ),  # #229 after the reopen
+        ([run("failure", jobs=(), run_id=1), run("failure", run_id=2)], "failure"),
+        ([run("failure"), run("success", run_id=2)], "success"),  # a rerun passed
         ([run("success", sha="d" * 40)], "missing"),  # another head's run
     ],
 )
 def test_pytest_state(monkeypatch, runs, want):
-    seen = []
-    monkeypatch.setattr(sk.am, "gh", lambda path, *a: seen.append(path) or {"workflow_runs": runs})
+    seen = runs_api(monkeypatch, runs)
     assert sk.pytest_state("r", SHA) == want
     assert (
         "event=pull_request" in seen[0] and f"head_sha={SHA}" in seen[0] and "tests.yml" in seen[0]
     )
+
+
+def test_a_head_whose_only_pull_request_run_had_no_jobs_is_reopened_not_fixed(monkeypatch):
+    """The observed stall (#170, #229): the decision must be reopen, never a fix attempt."""
+    runs_api(monkeypatch, [run("failure", jobs=())])
+    assert sk.decide(facts(pytest=sk.pytest_state("r", SHA), gate_stalled=True))[0] == "reopen"
 
 
 def test_head_age_is_the_head_commits_not_the_prs(monkeypatch):
@@ -167,10 +216,15 @@ def test_head_age_is_the_head_commits_not_the_prs(monkeypatch):
 
 
 def test_merge_is_enabled_only_in_merge_mode_on_origin_main(monkeypatch):
+    dirty = []
     monkeypatch.setattr(sk.am, "settings", lambda p: {"mode": "merge"})
-    monkeypatch.setattr(sk.am, "git", lambda *a: MAIN + "\n")
+    monkeypatch.setattr(sk.am, "git", lambda *a: " M scripts/x.py\n" if a[0] == "status" and dirty else
+                        "" if a[0] == "status" else MAIN + "\n")  # fmt: skip
     assert sk.merge_enabled(MAIN)
     assert not sk.merge_enabled("c" * 40)  # a feature-branch checkout
+    dirty.append(1)  # scripts/ or config.yaml edited on top of origin/main
+    assert not sk.merge_enabled(MAIN)
+    dirty.clear()
     monkeypatch.setattr(sk.am, "settings", lambda p: {"mode": "shadow"})  # the documented stop
     assert not sk.merge_enabled(MAIN)
 
@@ -182,24 +236,55 @@ def test_merge_is_enabled_only_in_merge_mode_on_origin_main(monkeypatch):
     assert not sk.merge_enabled(MAIN)
 
 
-def test_gather_assembles_every_fact(monkeypatch):
-    pr = {"number": 250, "head": {"sha": SHA}}
+@pytest.fixture
+def github(monkeypatch):
+    """gather's GitHub reads stubbed: a green pull_request run, a head commit an hour old."""
     monkeypatch.setattr(sk.am, "judge", lambda *a: sk.am.mg.Verdict(ok=True, reasons=[]))
-    monkeypatch.setattr(
-        sk.am, "refusals", lambda *a: {"(merge mode): merge FAILED", sk.am.stalled_on(MAIN)}
-    )
     monkeypatch.setattr(sk.am, "gh", lambda path, *a: {"workflow_runs": [run("success")]} if "runs" in path else
                         {"commit": {"committer": {"date": "2026-12-06T18:00:00Z"}}})  # fmt: skip
     monkeypatch.setattr(sk.am, "conflicts_with_main", lambda *a: False)
     monkeypatch.setattr(sk.am, "behind_main", lambda *a: False)
     monkeypatch.setattr(sk, "merge_enabled", lambda m: True)
+
+
+PR = {"number": 250, "head": {"sha": SHA}}
+
+
+def test_gather_assembles_every_fact(monkeypatch, github):
+    comments(
+        monkeypatch, gate_comment("merge FAILED (GitHub refused it)", [sk.am.stalled_on(MAIN)])
+    )
     sk.record_head("reopened", SHA, "2026-12-06", NOW)
     sk.record_head("fixing", SHA, 253, NOW)
     sk.take_fix_attempt(NOW)
-    f = sk.gather("r", pr, MAIN, NOW)
+    f = sk.gather("r", PR, MAIN, NOW)
     assert (f.number, f.sha, f.pytest, f.guard_ok) == (250, SHA, "success", True)
     assert f.gate_stalled and not f.refused and f.reopened and f.fix_pr == 253
     assert f.fixes_left == 2 and f.age_h == pytest.approx(1.0) and f.merge_enabled
+    assert not f.merge_tried
+
+
+def test_gather_carries_a_gate_refusal_through_to_the_decision(monkeypatch, github):
+    """Mutation survivor: gather passing refused=() would let a refused head be merged."""
+    comments(
+        monkeypatch,
+        gate_comment("refused", ["claim change needs human review"]),
+        gate_comment("merge FAILED", [sk.am.stalled_on(MAIN)]),
+    )
+    f = sk.gather("r", PR, MAIN, NOW)
+    assert f.refused and not f.gate_stalled
+    action, why = sk.decide(f)
+    assert action == "report" and "claim change needs human review" in why
+
+
+def test_gather_knows_a_merge_was_already_tried_on_this_main_only(monkeypatch, github):
+    comments(monkeypatch, gate_comment("merge FAILED", [sk.am.stalled_on(MAIN)]))
+    sk.record_head("merging", SHA, MAIN, NOW)
+    f = sk.gather("r", PR, MAIN, NOW)
+    assert f.merge_tried and sk.decide(f)[0] == "report"
+    comments(monkeypatch, gate_comment("merge FAILED", [sk.am.stalled_on("c" * 40)]))
+    moved = sk.gather("r", PR, "c" * 40, NOW)  # main moved: GitHub is judging something new
+    assert not moved.merge_tried and sk.decide(moved)[0] == "merge"
 
 
 # --- the brakes and the state --------------------------------------------------
@@ -307,6 +392,7 @@ def test_merge_only_when_the_rules_still_say_merge(monkeypatch, stubbed):
     monkeypatch.setattr(sk, "gather", lambda *a, **k: facts(gate_stalled=True))
     assert sk.do_merge("r", 250, SHA, NOW).startswith("merged")
     assert merged == [("r", 250, SHA, "squash")]  # pinned to the tested head
+    assert sk.load_state(NOW)["merging"][SHA] == MAIN  # the attempt is on record, against this main
     monkeypatch.setattr(sk, "gather", lambda *a, **k: facts())  # now only waiting
     assert sk.do_merge("r", 250, SHA, NOW).startswith("not merging: wait")
     monkeypatch.setattr(
@@ -344,6 +430,36 @@ def test_reopen_re_runs_the_rules_and_will_not_reopen_what_decide_would_not(monk
         monkeypatch.setattr(sk, "gather", lambda *a, _o=over, **k: facts(**_o))
         assert sk.do_reopen("r", 250, SHA, NOW).startswith("not reopening")
     assert "state=closed" not in stubbed  # nothing was ever closed
+    assert SHA not in sk.load_state(NOW)["reopened"]
+
+
+def test_a_close_that_errors_after_github_applied_it_still_reaches_the_reopen(monkeypatch, stubbed):
+    """The close call can time out after GitHub closed the PR: re-read it, and reopen."""
+    monkeypatch.setattr(sk, "gather", lambda *a, **k: facts(pytest="missing"))
+    sent: list = []
+
+    def gh(path, *args, **k):
+        sent.append(args[-1] if args else "GET")
+        if args and args[-1] == "state=closed":
+            raise subprocess.CalledProcessError(1, "gh")
+        return pr_json(state="closed" if sent.count("GET") > 1 else "open")
+
+    monkeypatch.setattr(sk.am, "gh", gh)
+    assert sk.do_reopen("r", 250, SHA, NOW) == "reopened"
+    assert sent == ["GET", "state=closed", "GET", "state=open"]
+
+
+def test_a_close_that_never_happened_is_an_error_not_a_reopen(monkeypatch, stubbed):
+    monkeypatch.setattr(sk, "gather", lambda *a, **k: facts(pytest="missing"))
+
+    def gh(path, *args, **k):
+        if args and args[-1] == "state=closed":
+            raise subprocess.CalledProcessError(1, "gh")
+        return pr_json()  # still open
+
+    monkeypatch.setattr(sk.am, "gh", gh)
+    with pytest.raises(subprocess.CalledProcessError):
+        sk.do_reopen("r", 250, SHA, NOW)
     assert SHA not in sk.load_state(NOW)["reopened"]
 
 

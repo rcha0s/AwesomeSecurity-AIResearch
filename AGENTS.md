@@ -1015,17 +1015,25 @@ merge call, and decides one action per open scan PR: **wait**, **reopen**, **mer
   automerge uses to unblock a head) does not satisfy it, so GitHub refuses the merge of a
   head the gate passed (`merge FAILED`). Closing and reopening the PR as its owner fires a
   `pull_request` run (#170, #229). The keeper counts only `pull_request`-triggered runs of
-  `tests.yml`; a head without one is reopened, once per head, with the rules re-checked and
-  the reopen retried so a PR is never left closed. After that run is green, a head the gate
+  `tests.yml` that actually started the `pytest` job: the bot's run on a PR it opened ends
+  `failure` with no jobs at all (#170, #229), which is a missing run, not a test failure. A
+  head without a real run is reopened, once per head, with the rules re-checked; the close
+  and the reopen are retried, and a PR that stays closed is reported loudly (`LEFT CLOSED`).
+  After that run is green, a head the gate
   passed is merged.
 - **It never merges a head the gate refused.** Pytest green is not the gate: the gate holds
   the checks that exist to force a human look (claim changes, editorial demotions,
   readability holds, history). Merge happens only for a head the gate *passed* and GitHub
   then refused to merge on the current main (the gate's own comment must name this main),
   pinned to that head and re-checked first, while `automerge.mode` is `merge` and the
-  checkout is `origin/main` (the kill switch: `shadow` or `automerge:hold` stops it). A gate
-  refusal is reported, never overridden. A refusal comment that only says the gate could not
-  evaluate (an API blip) is not a verdict. After a merge, `live-check`: the Pages build of
+  checkout is `origin/main` with `scripts/` and `config.yaml` unmodified (the kill switch:
+  `shadow` or `automerge:hold` stops it). The attempt is recorded against that main, so a
+  merge GitHub refuses again is reported on the next plan instead of retried every tick. A gate
+  refusal is reported, never overridden. Each gate comment is judged on its own: one that
+  only says the gate could not evaluate (an API blip) is not a verdict and never hides a
+  real refusal on the same head. Residual: the gate's comments are trusted by author and
+  marker, so a workflow on a same-repo branch could post a forged one; that needs push
+  access to a workflow file, and a required status posted by the gate is the structural fix. After a merge, `live-check`: the Pages build of
   the merge commit succeeded, the page, `hot-incidents.md` and `feed.xml` return 200, the
   page's `generated` stamp equals the scan's date, and `hot-incidents.md` has an incident or
   the empty notice.

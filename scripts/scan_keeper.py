@@ -78,6 +78,7 @@ class Facts:
     conflicts: bool
     behind: bool
     reopened: bool  # this head was already closed and reopened by the keeper
+    merge_tried: bool  # a merge of this head was already attempted on this main
     fix_pr: int  # the PR that fixes this head, 0 if none
     fixes_left: int
     merge_enabled: bool  # automerge mode is `merge` and this checkout is origin/main
@@ -125,6 +126,8 @@ def _after_green(f: Facts) -> tuple[str, str]:
                 "report",
                 "merge is off (automerge mode is not `merge`, or this is not origin/main)",
             )
+        if f.merge_tried:
+            return "report", "a merge of this head was already tried on this main and did not land"
         return "merge", "the gate passed this head and GitHub refused the merge on this main"
     if f.behind:
         return "wait", "behind main; automerge updates the branch"
@@ -133,11 +136,14 @@ def _after_green(f: Facts) -> tuple[str, str]:
     return "wait", "green; waiting for the next automerge run"
 
 
-def refusal_reason(lines: tuple[str, ...]) -> str:
-    """The reason lines of a gate refusal comment, without its marker, header or log link."""
+def reason_lines(lines: tuple[str, ...] | list[str]) -> list[str]:
+    """The reason lines of a gate comment, without its marker, header or log link."""
     skip = ("<!--", "**Auto-merge gate**", "Evaluated head", "job log:", "```")
-    keep = [x for x in lines if x and not x.startswith(skip)]
-    return "; ".join(keep)[:200] or "see the PR comment"
+    return [x for x in lines if x and not x.startswith(skip)]
+
+
+def refusal_reason(lines: tuple[str, ...]) -> str:
+    return "; ".join(reason_lines(lines))[:200] or "see the PR comment"
 
 
 # ---------------------------------------------------------------- state
@@ -172,7 +178,7 @@ def load_state(now: datetime | None = None) -> dict:
     except (OSError, ValueError):
         raw = {}
     raw = raw if isinstance(raw, dict) else {}
-    state = {"reopened": _heads(raw.get("reopened")), "fixing": _heads(raw.get("fixing"))}
+    state = {kind: _heads(raw.get(kind)) for kind in ("reopened", "fixing", "merging")}
     same_day = raw.get("day") == today(now)
     state["day"] = today(now)
     state["fix_attempts"] = _int(raw.get("fix_attempts")) if same_day else 0
@@ -253,21 +259,51 @@ def pytest_state(repo: str, sha: str) -> str:
         return "success"
     if any(r.get("status") != "completed" for r in runs):
         return "pending"
-    failed = {"failure", "timed_out", "cancelled", "startup_failure"}
-    return "failure" if any(r.get("conclusion") in failed for r in runs) else "missing"
+    # Only a run that started the pytest job is a test failure. The bot's run on a PR it
+    # opened ends `failure` with no jobs at all (#170, #229): that is a missing run.
+    failed = [r for r in runs if r.get("conclusion") in ("failure", "timed_out")]
+    return "failure" if any(_ran_pytest(repo, r.get("id")) for r in failed) else "missing"
+
+
+def _ran_pytest(repo: str, run_id: object) -> bool:
+    jobs = (am.gh(f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=30") or {}).get("jobs", [])
+    return any(j.get("name") == "pytest" for j in jobs)
+
+
+def gate_comments(repo: str, number: int, sha: str) -> list[list[str]]:
+    """The lines of each of the gate's own recorded comments on this exact head (the same
+    author, marker, head and verdict test as automerge.refusals, kept per comment)."""
+    try:
+        found = am.gh_pages(f"repos/{repo}/issues/{number}/comments")
+    except (subprocess.CalledProcessError, RuntimeError, ValueError, json.JSONDecodeError):
+        return []
+    out = []
+    for c in found:
+        body = c.get("body") or ""
+        gate = (c.get("user") or {}).get("login") == am.GATE_AUTHOR and body.startswith(am.MARKER)
+        if gate and f"Evaluated head `{sha[:12]}`" in body and any(m in body for m in am.RECORDED):
+            out.append([x.strip() for x in body.splitlines()])
+    return out
+
+
+def _blip(lines: list[str]) -> bool:
+    """A refusal whose every reason is an API blip (`could not evaluate`) is not a verdict."""
+    reasons = reason_lines(lines)
+    return bool(reasons) and all(r.startswith("could not evaluate") for r in reasons)
 
 
 def gate_lines(repo: str, number: int, sha: str, main: str) -> tuple[tuple[str, ...], bool]:
-    """(refusal lines, stalled) from the gate's own comments on this exact head. A refusal
-    that only says it could not evaluate (an API blip) is not a verdict. `stalled` needs
+    """(refusal lines, stalled) from the gate's own comments on this exact head, each judged
+    on its own: a blip comment never hides a real refusal on the same head. `stalled` needs
     the gate's `refused on main <current main>` line, so an old comment never counts."""
-    lines = am.refusals(repo, number, sha)
-    refused = any("): refused" in line for line in lines)
-    if refused and refusal_reason(tuple(sorted(lines))).startswith("could not evaluate"):
-        refused = False
-    hit = any("): merge FAILED" in x or "unblock request FAILED" in x for x in lines)
-    stalled = hit and am.stalled_on(main) in lines and not refused
-    return (tuple(sorted(lines)) if refused else ()), stalled
+    refusal: set[str] = set()
+    stalled = False
+    for lines in gate_comments(repo, number, sha):
+        if any("): refused" in x for x in lines) and not _blip(lines):
+            refusal.update(lines)
+        hit = any("): merge FAILED" in x or "unblock request FAILED" in x for x in lines)
+        stalled = stalled or (hit and am.stalled_on(main) in lines)
+    return (tuple(sorted(refusal)) if refusal else ()), stalled and not refusal
 
 
 def head_age_hours(repo: str, sha: str, now: datetime | None = None) -> float:
@@ -282,7 +318,8 @@ def merge_enabled(main: str) -> bool:
     process reads must be origin/main's (a stale or feature-branch checkout is not)."""
     try:
         mode = am.settings(am.ROOT / "config.yaml")["mode"]
-        return mode == "merge" and am.git("rev-parse", "HEAD").strip() == main
+        clean = am.git("status", "--porcelain", "--", "scripts", "config.yaml").strip() == ""
+        return mode == "merge" and clean and am.git("rev-parse", "HEAD").strip() == main
     except (subprocess.CalledProcessError, OSError):
         return False
 
@@ -304,6 +341,7 @@ def gather(repo: str, pr: dict, main: str, now: datetime | None = None) -> Facts
         conflicts=am.conflicts_with_main(repo, number),
         behind=am.behind_main(repo, sha),
         reopened=sha in state["reopened"],
+        merge_tried=state["merging"].get(sha) == main,
         fix_pr=_int(state["fixing"].get(sha)),
         fixes_left=FIXES_PER_DAY - state["fix_attempts"],
         merge_enabled=merge_enabled(main),
@@ -327,31 +365,42 @@ def plan(repo: str) -> list[tuple[Facts, str, str]]:
 # ---------------------------------------------------------------- actions
 
 
-def _current(repo: str, number: int, sha: str, want: str, now: datetime | None) -> str | None:
+def _current(
+    repo: str, number: int, sha: str, want: str, now: datetime | None, main: str
+) -> str | None:
     """None when PR `number` is open at `sha` and every rule still says `want`; else why not."""
     pr = am.gh(f"repos/{repo}/pulls/{number}") or {}
     if (pr.get("head") or {}).get("sha") != sha or pr.get("state") != "open":
         return "head moved or PR closed"
-    action, why = decide(gather(repo, pr, main_sha(), now))
+    action, why = decide(gather(repo, pr, main, now))
     return None if action == want else f"{action} ({why})"
 
 
 def do_merge(repo: str, number: int, sha: str, now: datetime | None = None) -> str:
-    """Merge exactly `sha`, and only if every rule still says merge."""
-    problem = _current(repo, number, sha, "merge", now)
+    """Merge exactly `sha`, and only if every rule still says merge. The attempt is
+    recorded first, against this main, so a merge GitHub refuses again is not retried
+    every tick: the next plan reports it."""
+    main = main_sha()
+    problem = _current(repo, number, sha, "merge", now, main)
     if problem:
         return f"not merging: {problem}"
+    record_head("merging", sha, main, now)
     return am.merge(repo, number, sha, am.settings(am.ROOT / "config.yaml")["merge_method"])
 
 
 def do_reopen(repo: str, number: int, sha: str, now: datetime | None = None) -> str:
     """Close and reopen as the signed-in user, which fires the `pull_request` run a
-    dispatched or bot-opened PR lacks. Only when the rules say reopen, once per head,
-    and a reopen that fails is retried so the PR is never left closed."""
-    problem = _current(repo, number, sha, "reopen", now)
+    dispatched or bot-opened PR lacks. Only when the rules say reopen, once per head.
+    The reopen is retried (and the close, if GitHub applied it before the call errored),
+    and a PR that stays closed is reported loudly."""
+    problem = _current(repo, number, sha, "reopen", now, main_sha())
     if problem:
         return f"not reopening: {problem}"
-    am.gh(f"repos/{repo}/pulls/{number}", "-X", "PATCH", "-f", "state=closed")
+    try:
+        am.gh(f"repos/{repo}/pulls/{number}", "-X", "PATCH", "-f", "state=closed")
+    except subprocess.CalledProcessError:
+        if (am.gh(f"repos/{repo}/pulls/{number}") or {}).get("state") != "closed":
+            raise  # the close never happened: nothing to undo
     for attempt in range(3):
         try:
             am.gh(f"repos/{repo}/pulls/{number}", "-X", "PATCH", "-f", "state=open")
