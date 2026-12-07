@@ -73,7 +73,7 @@ DEFAULTS = {
     "wide_outlets": 4,  # independent outlets for `wide-coverage` (3 let routine exploited-bug news in)
     "min_outlets": 3,  # never fewer, whatever else holds (2 let weekly KEV news in)
     "min_reach": 2,  # how many REACH reasons it needs
-    "show_days": 30,  # the Briefing shows an incident this long after its last update
+    "show_days": 7,  # the Briefing shows an incident this long after its last update
     "ubiquitous": [],
 }
 SUMMARY_FIELDS = (

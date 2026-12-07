@@ -256,3 +256,23 @@ def test_two_low_rank_feeds_cannot_qualify_on_markers_alone():
     assert sigs[0].sources == 2 and sigs[0].best_rank == 49.0
     assert not nw.is_big(sigs[0], 2, 4, 55)
     assert nw.is_big(sigs[0], 2, 4, 45)
+
+
+@pytest.mark.parametrize(
+    "title, marker",
+    [
+        (
+            "Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Secrets",
+            "ai-incident",
+        ),
+        (
+            "Pipedream Security Incident: Development Environment Breach, Stolen API Keys",
+            "compromise",
+        ),
+        ("US Power Giant NRG Reveals Customer Data Theft", "compromise"),
+        ("Mixpanel Resets Credentials in Response to Cyberattack", "compromise"),
+    ],
+)
+def test_the_2026_12_07_breach_headlines_carry_a_marker(title, marker):
+    """These four sat in the backlog with no marker, so no news brief was written."""
+    assert marker in nw.markers(cand(title))

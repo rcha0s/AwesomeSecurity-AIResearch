@@ -83,6 +83,7 @@ SEVERITY = {
     r"|\b0[- ]?day\b|exploitation (?:began|attempts|activity)|under (?:active )?attack"
     r"|broadly exploited|being exploited",
     "compromise": r"supply[- ]chain (?:attack|compromise)|\bcompromised\b|backdoor"
+    r"|security incident|cyber-?attack|data (?:theft|breach)|\bbreached\b"
     r"|credential[- ]stealer|infostealer|malicious (?:version|package|release|wheels?)",
 }
 AI_SUBJECT = (
@@ -93,7 +94,7 @@ AI_SUBJECT = (
 )
 AI_INCIDENT = (
     r"hijack|exfiltrat|\bleak|\bsteal|\bstole|credential|\brces?\b|code execution"
-    r"|prompt injection|\babus|weaponi|\bbreach|\bcompromis|malicious|\bexploit"
+    r"|prompt[- ]?inject|\babus|weaponi|\bbreach|\bcompromis|malicious|\bexploit"
     r"|\battack|backdoor|bypass|\bhack|rogue|sabotag|unsanctioned|deceiv"
     r"|safety monitoring"
 )

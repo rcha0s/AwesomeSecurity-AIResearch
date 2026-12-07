@@ -254,7 +254,7 @@ limits:
                           # News tab, still on the Archive tab. A held or ungrounded brief
                           # ages out at max_age_days like a finding. At up to 80 briefs a
                           # run, keeping every one forever would add ~2.4k entries a month
-  batch_news_min_rank: 40 # source rank a single-source marker needs for a news brief.
+  batch_news_min_rank: 30 # source rank a single-source marker needs for a news brief.
                           # 40, not the lane's 55 (batch_story_min_rank): a brief is one
                           # grounded quote, not a lane slot, and The Register (49) and
                           # Dark Reading (40) carried 10-23's Cairn-abuse and AI-agent
@@ -800,7 +800,7 @@ hot_incidents:
     - rss:https-www-theregister-com-security-headlines-ato
     - rss:https-www-darkreading-com-rss-xml
     - rss:https-www-wiz-io-feed-rss-xml
-  show_days: 30           # the Briefing and README show an incident this long after its
+  show_days: 7            # the Briefing and README show an incident this long after its
                           # last update; docs/hot-incidents.md keeps every one
   ubiquitous:             # software on a large share of servers, desktops or phones.
                           # Whole-word, case-insensitive, in a copy's headline. Keep it
