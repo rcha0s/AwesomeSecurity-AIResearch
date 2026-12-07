@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+from datetime import datetime
 
 import common
 import eval_integrity as ei
@@ -93,6 +95,57 @@ def test_an_excerpt_missing_from_its_raw_source_text_fails(sandbox):
     assert any("not found in its raw source text" in p for p in problems)
     (raw / "good.txt").write_text("Compaction cut token use by 40% on long tasks.")
     assert ei.run()["passed"]
+
+
+def _raw_page(sandbox, text: str, fetched: str) -> None:
+    """A cached page whose mtime is `fetched` (ISO, UTC)."""
+    raw = sandbox / "data" / "_raw"
+    raw.mkdir(parents=True, exist_ok=True)
+    page = raw / "good.txt"
+    page.write_text(text)
+    stamp = datetime.fromisoformat(fetched).timestamp()
+    os.utime(page, (stamp, stamp))
+
+
+CHANGED = "The page was rewritten and no longer says that."
+
+
+def test_a_page_refetched_long_after_the_entry_was_checked_is_not_held_against_it(sandbox):
+    """A scan re-fetches a repo it already holds; its changed README must not fail the
+    entry whose excerpts were checked against the old one (2026-12-02 onwards: every
+    history row recorded a failed integrity the gate, with no raw text, never saw)."""
+    _raw_page(sandbox, CHANGED, "2026-12-06T09:41:00+00:00")
+    publish(
+        sandbox,
+        [good_entry(raw_path="data/_raw/good.txt", retrieved_at="2026-08-14T20:08:47+00:00")],
+    )
+    assert ei.run()["passed"]
+
+
+def test_a_page_fetched_with_the_entry_is_still_rechecked(sandbox):
+    _raw_page(sandbox, CHANGED, "2026-08-14T21:00:00+00:00")
+    publish(
+        sandbox,
+        [good_entry(raw_path="data/_raw/good.txt", retrieved_at="2026-08-14T20:08:47+00:00")],
+    )
+    assert any("not found in its raw source text" in p for p in ei.run()["problems"])
+
+
+@pytest.mark.parametrize("stamp", [None, "", "yesterday", "2026-13-45"])
+def test_an_entry_without_a_readable_retrieved_at_is_still_rechecked(sandbox, stamp):
+    _raw_page(sandbox, CHANGED, "2026-12-06T09:41:00+00:00")
+    publish(sandbox, [good_entry(raw_path="data/_raw/good.txt", retrieved_at=stamp)])
+    assert any("not found in its raw source text" in p for p in ei.run()["problems"])
+
+
+def test_the_persisted_verdict_still_fails_a_stale_entry_whose_page_was_refetched(sandbox):
+    """Skipping the re-check never excuses an excerpt marked ungrounded at merge time."""
+    _raw_page(sandbox, CHANGED, "2026-12-06T09:41:00+00:00")
+    bad = good_entry(
+        raw_path="data/_raw/good.txt", retrieved_at="2026-08-14T20:08:47+00:00", grounding_score=0.5
+    )
+    publish(sandbox, [bad], findings=[site_row(good_entry())])
+    assert any("grounding_score 0.5" in p for p in ei.run()["problems"])
 
 
 def test_a_story_rendered_twice_fails_in_one_lane_or_across_both(sandbox):
