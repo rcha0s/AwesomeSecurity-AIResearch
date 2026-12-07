@@ -1042,7 +1042,8 @@ Every eval is a CLI: exit 0 = pass, and its last stdout line is
 
 - **Integrity** (`scripts/eval_integrity.py`, ISC-24): deterministic, no network. Every
   story the site shows has grounded excerpts (re-checked against `data/_raw/` when the
-  text is on disk), an article citation (not a homepage), a taxonomy ID of its topic,
+  text is on disk, unless that page was fetched more than a day after the entry's
+  `retrieved_at`: a re-fetch of a page that has since changed), an article citation (not a homepage), a taxonomy ID of its topic,
   and no duplicate id/URL in its lane; every pool + archive entry has a valid ID and
   http(s) URLs. Runs in the Tests workflow on every PR and in `merge_gate.py`
   (`automerge.evals`, required).

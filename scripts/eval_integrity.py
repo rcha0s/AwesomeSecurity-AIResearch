@@ -11,7 +11,9 @@ block in docs/index.html and joined back to their pool entries) must be clean:
   grounded  no lesson is marked `grounded: false`, no `grounding_score` is below
             1.0, and where the raw source text is on disk (data/_raw/, i.e. a
             scan's own candidates) every excerpt is re-checked against it with
-            verify_citations.ground_entry
+            verify_citations.ground_entry, unless that text was fetched more than a
+            day after the entry's `retrieved_at` (a re-fetch of a page that has
+            since changed; see raw_postdates_entry)
   article   the citation is an article, not a homepage or site root
   domain    the domain is a taxonomy ID of the entry's own topic
   unique    every rendered row carries a story_id and no story is rendered twice,
@@ -37,6 +39,8 @@ import copy
 import json
 import re
 from collections import Counter
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from urllib.parse import urlparse
 
 import common as c
@@ -63,6 +67,27 @@ def citation(entry: dict) -> str:
     return entry.get("article_url") or entry.get("source_url") or entry.get("url") or ""
 
 
+RAW_NEWER_SLACK = timedelta(days=1)
+
+
+def raw_postdates_entry(entry: dict, raw: Path) -> bool:
+    """True when the cached page was fetched well after the entry was written.
+
+    A scan re-fetches a repo or post it already holds, and the page may have changed
+    since the entry's excerpts were checked against it (its verify_note says so). The
+    new text proves nothing about the old excerpts, and it made every scan's history
+    row record a failed integrity the CI gate (no raw text) never reproduces, so the
+    gate refused every scan PR from 2026-12-02. An entry with no readable
+    `retrieved_at` is still re-checked."""
+    try:
+        got = datetime.fromisoformat(str(entry.get("retrieved_at")).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if got.tzinfo is None:
+        got = got.replace(tzinfo=UTC)
+    return datetime.fromtimestamp(raw.stat().st_mtime, UTC) - got > RAW_NEWER_SLACK
+
+
 def grounding_problems(entry: dict) -> list[str]:
     """Persisted verdicts first; then a re-check against raw text if it's on disk."""
     out = [
@@ -73,7 +98,7 @@ def grounding_problems(entry: dict) -> list[str]:
     if not vc.fully_grounded(entry):
         out.append(f"grounding_score {entry.get('grounding_score')} < 1.0")
     raw = c.raw_file(entry.get("raw_path"))
-    if raw is not None and raw.exists():
+    if raw is not None and raw.exists() and not raw_postdates_entry(entry, raw):
         fresh = vc.ground_entry(
             copy.deepcopy(entry), raw.read_text(encoding="utf-8", errors="replace")
         )
