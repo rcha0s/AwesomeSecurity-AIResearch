@@ -255,9 +255,10 @@ limits:
                           # ages out at max_age_days like a finding. At up to 80 briefs a
                           # run, keeping every one forever would add ~2.4k entries a month
   batch_news_min_rank: 30 # source rank a single-source marker needs for a news brief.
-                          # 40, not the lane's 55 (batch_story_min_rank): a brief is one
+                          # 30, not the lane's 55 (batch_story_min_rank): a brief is one
                           # grounded quote, not a lane slot, and The Register (49) and
-                          # Dark Reading (40) carried 10-23's Cairn-abuse and AI-agent
+                          # Dark Reading (40 on 10-23, 34.6 by 12-07 as its hit rate
+                          # decayed) carried Cairn-abuse, AI-agent and Exchange zero-day
                           # stories. GitHub/HN still never qualify on a marker
   batch_margin: 4         # extra candidates in the session's batch for ones the story
                           # judge finds same/update (scripts/select_batch.py)

@@ -276,3 +276,25 @@ def test_two_low_rank_feeds_cannot_qualify_on_markers_alone():
 def test_the_2026_12_07_breach_headlines_carry_a_marker(title, marker):
     """These four sat in the backlog with no marker, so no news brief was written."""
     assert marker in nw.markers(cand(title))
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Cost of a Data Breach Report 2026",
+        "10 biggest data breaches of 2026",
+        "How to respond to a security incident",
+        "Cyber-attack insurance market grows",
+        "Webinar: avoid a data breach",
+    ],
+)
+def test_reports_and_listicles_about_breaches_carry_no_marker(title):
+    """Review of #254: these would otherwise take big-story slots."""
+    assert "compromise" not in nw.markers(cand(title))
+
+
+def test_the_hot_incident_window_is_seven_days():
+    import hot_incidents as hot
+
+    assert hot.DEFAULTS["show_days"] == 7
+    assert hot.settings(__import__("common").load_config())["show_days"] == 7

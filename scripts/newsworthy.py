@@ -83,9 +83,20 @@ SEVERITY = {
     r"|\b0[- ]?day\b|exploitation (?:began|attempts|activity)|under (?:active )?attack"
     r"|broadly exploited|being exploited",
     "compromise": r"supply[- ]chain (?:attack|compromise)|\bcompromised\b|backdoor"
-    r"|security incident|cyber-?attack|data (?:theft|breach)|\bbreached\b"
     r"|credential[- ]stealer|infostealer|malicious (?:version|package|release|wheels?)",
 }
+# A breach in the headline or excerpt ("Mixpanel resets credentials after cyberattack"). Kept out
+# of SEVERITY so a report, a listicle or a how-to ("Cost of a Data Breach Report", "10 biggest
+# breaches of 2026") cannot earn the `compromise` marker and take a big-story slot: the title
+# must not read like one.
+BREACH = r"security incident|cyber-?attack|data (?:theft|breach)|\bbreached\b"
+NOT_A_STORY = (
+    r"\breports?\b|\bwebinars?\b|\bhow to\b|\bguide\b|\btop \d+|\b\d+ (?:biggest|worst|best)"
+    r"|\bbiggest\b|\bcost of\b|\binsurance\b|\bsurvey\b|\bwhat is\b|\bchecklist\b"
+    r"|\bplaybook\b|\bwhat to do\b"
+)
+_BREACH_RE = re.compile(BREACH, re.I)
+_NOT_A_STORY_RE = re.compile(NOT_A_STORY, re.I)
 AI_SUBJECT = (
     r"\bgpt-?\d|\bopenai\b|\banthropic\b|\bclaude\b|\bgemini\b|\bdeepseek\b"
     r"|\bai agents?\b|\bagentic\b|\bcoding agents?\b|\bai assistants?\b|\bai bots?\b"
@@ -123,6 +134,8 @@ def markers(cand: dict) -> frozenset[str]:
     """Severity markers plus `ai-incident`, read from the title + excerpt."""
     text = _text(cand)
     found = {name for name, rx in _SEVERITY_RE.items() if rx.search(text)}
+    if _BREACH_RE.search(text) and not _NOT_A_STORY_RE.search(cand.get("title") or ""):
+        found.add("compromise")
     if _AI_SUBJECT_RE.search(text) and _AI_INCIDENT_RE.search(text):
         found.add("ai-incident")
     return frozenset(found)

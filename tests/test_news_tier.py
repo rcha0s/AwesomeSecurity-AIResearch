@@ -556,7 +556,7 @@ def test_news_reason_refuses_deny_listed_text_even_past_the_prefilter():
 
 
 def test_the_news_tier_has_its_own_rank_floor(sandbox):
-    """A brief needs batch_news_min_rank (The Register 49, Dark Reading 40
+    """A brief needs batch_news_min_rank (The Register 49, Dark Reading 34.6
     qualify); the big-story lane keeps batch_story_min_rank; unset falls back."""
     sig = select_batch.nw.Signal(markers=frozenset({"compromise"}), matches=(), sources=1)
     dr = news("dr", "Hackers abuse AI pen-test tool Cairn in a compromise spree", "dr", rank=40.0)
