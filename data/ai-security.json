@@ -137,10 +137,10 @@
       "scores": {
         "novelty": 60,
         "relevance": 63,
-        "newness": 69,
+        "newness": 66,
         "credibility": 72.0,
-        "composite": 64.95,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 64.2,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "prior_art": "Pool has OpenAI's streaming activation probes that block completions, and a multi-agent injection-propagation paper; the presence-versus-execution split is the narrow delta.",
       "related_claims": [
@@ -226,10 +226,10 @@
       "scores": {
         "novelty": 50,
         "relevance": 85,
-        "newness": 69,
+        "newness": 66,
         "credibility": 47.2,
-        "composite": 64.83,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 64.08,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found the takeaway slightly overstated (fixed) and judged the forged shell tool call a variation with a new angle; novelty lowered to the verifier's score.",
@@ -298,10 +298,10 @@
       "scores": {
         "novelty": 52,
         "relevance": 82,
-        "newness": 69,
+        "newness": 66,
         "credibility": 47.0,
-        "composite": 64.5,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 63.75,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
       "prior_art": "ais.mcp-tools entry 'Fake GitHub MCP servers run crypto-stealing malware when agents start them' (Apiiro MIOU disclosure); this adds measured fork survival, repeat uploads and directory ranking.",
@@ -492,84 +492,6 @@
     },
     {
       "topic": "ai-security",
-      "domain": "ais.prompt-injection",
-      "kind": "story",
-      "title": "SpikeStrip plants fake instructions in web pages to misdirect AI attack agents",
-      "source_url": "https://github.com/Arcanum-Sec/SpikeStrip",
-      "article_url": "https://github.com/Arcanum-Sec/SpikeStrip",
-      "published": "2026-12-03",
-      "date": "2026-12",
-      "raw_path": "data/_raw/arcanum-sec-spikestrip-14af37f175.txt",
-      "discovered_via": "curator",
-      "source_id": "curator:tldrsec",
-      "source_rank": 70.0,
-      "source_name": "tl;dr sec (curator link)",
-      "summary": "SpikeStrip is a work-in-progress tool that adds reversible comments to HTML and JavaScript files. The comments carry instructions that redirect an AI assessment, invented vulnerability leads and math puzzles that are open or contradictory, aimed at tools such as ARTEX. Each insertion gets a random key recorded in a private manifest so it can be removed later.",
-      "takeaway": "A packaged decoy tool shows defenders experimenting with prompt injection against attacking agents, but the author says it will not stop agents that isolate untrusted content.",
-      "lessons": [
-        {
-          "point": "The decoys can divert agents that follow source comments or treat unverified hints as scan targets.",
-          "excerpt": "They may divert agents that follow source comments or turn unverified hints into scan targets.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The author states the limit: it does not reliably stop agents that separate untrusted content or scanners that ignore comments.",
-          "excerpt": "The tool does not reliably stop agents that isolate untrusted content or scanners that ignore comments.",
-          "confidence": 0.92,
-          "grounded": true
-        },
-        {
-          "point": "The false leads name invented routes, so a decoy could overlap a real route and must be reviewed before deployment.",
-          "excerpt": "Review the proposed names against your application before deploying them, since an invented path could overlap a real route.",
-          "confidence": 0.88,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "prompt-injection",
-        "deception",
-        "decoys",
-        "ai-attackers",
-        "artex"
-      ],
-      "actionable": {
-        "type": "tool",
-        "title": "Trial decoy comments on a staging site against your own AI pentest agent",
-        "detail": "Run the tool on a copy of a static site, point an agent-based scanner at it, and measure whether it chases the false leads. Keep the private manifest outside the deployed site and check each invented route against real ones."
-      },
-      "threat": "AI attack frameworks read page source and can follow hostile comments, so a defender can steer them with planted instructions.",
-      "conditions": "Works only against agents that read and trust source comments; agents that isolate untrusted content or scanners that ignore comments are not affected.",
-      "mitigations": "Treat decoys as a cheap extra layer next to normal hardening, review invented routes before deploying, and keep the removal manifest private.",
-      "scores": {
-        "novelty": 45,
-        "relevance": 68,
-        "newness": 69,
-        "credibility": 70.0,
-        "composite": 61.65,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier corrected the 'unsolvable' wording (fixed) and found earlier ARTEX counter-injection and decoy entries; the new part is the packaged, keyed, reversible comment tool.",
-      "prior_art": "Earlier entries on hijacking the ARTEX tool and planting decoy credentials; SpikeStrip adds a packaged, reversible, keyed comment-decoy tool with an ARTEX profile.",
-      "related_claims": [
-        "refusal-string-honeytokens-halt-probing-agents",
-        "honeytokens-can-halt-agents-leaving-scope"
-      ],
-      "curated_by": "tldrsec",
-      "curator_issue": "https://tldrsec.com/p/tldr-sec-356",
-      "id": "spikestrip-plants-fake-instructions-in-web-pages-9dfdc2ba51",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-security",
       "domain": "ais.agent-security",
       "cluster": "B",
       "related_claims": [
@@ -741,6 +663,84 @@
     },
     {
       "topic": "ai-security",
+      "domain": "ais.prompt-injection",
+      "kind": "story",
+      "title": "SpikeStrip plants fake instructions in web pages to misdirect AI attack agents",
+      "source_url": "https://github.com/Arcanum-Sec/SpikeStrip",
+      "article_url": "https://github.com/Arcanum-Sec/SpikeStrip",
+      "published": "2026-12-03",
+      "date": "2026-12",
+      "raw_path": "data/_raw/arcanum-sec-spikestrip-14af37f175.txt",
+      "discovered_via": "curator",
+      "source_id": "curator:tldrsec",
+      "source_rank": 70.0,
+      "source_name": "tl;dr sec (curator link)",
+      "summary": "SpikeStrip is a work-in-progress tool that adds reversible comments to HTML and JavaScript files. The comments carry instructions that redirect an AI assessment, invented vulnerability leads and math puzzles that are open or contradictory, aimed at tools such as ARTEX. Each insertion gets a random key recorded in a private manifest so it can be removed later.",
+      "takeaway": "A packaged decoy tool shows defenders experimenting with prompt injection against attacking agents, but the author says it will not stop agents that isolate untrusted content.",
+      "lessons": [
+        {
+          "point": "The decoys can divert agents that follow source comments or treat unverified hints as scan targets.",
+          "excerpt": "They may divert agents that follow source comments or turn unverified hints into scan targets.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The author states the limit: it does not reliably stop agents that separate untrusted content or scanners that ignore comments.",
+          "excerpt": "The tool does not reliably stop agents that isolate untrusted content or scanners that ignore comments.",
+          "confidence": 0.92,
+          "grounded": true
+        },
+        {
+          "point": "The false leads name invented routes, so a decoy could overlap a real route and must be reviewed before deployment.",
+          "excerpt": "Review the proposed names against your application before deploying them, since an invented path could overlap a real route.",
+          "confidence": 0.88,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "prompt-injection",
+        "deception",
+        "decoys",
+        "ai-attackers",
+        "artex"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Trial decoy comments on a staging site against your own AI pentest agent",
+        "detail": "Run the tool on a copy of a static site, point an agent-based scanner at it, and measure whether it chases the false leads. Keep the private manifest outside the deployed site and check each invented route against real ones."
+      },
+      "threat": "AI attack frameworks read page source and can follow hostile comments, so a defender can steer them with planted instructions.",
+      "conditions": "Works only against agents that read and trust source comments; agents that isolate untrusted content or scanners that ignore comments are not affected.",
+      "mitigations": "Treat decoys as a cheap extra layer next to normal hardening, review invented routes before deploying, and keep the removal manifest private.",
+      "scores": {
+        "novelty": 45,
+        "relevance": 68,
+        "newness": 66,
+        "credibility": 70.0,
+        "composite": 60.9,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier corrected the 'unsolvable' wording (fixed) and found earlier ARTEX counter-injection and decoy entries; the new part is the packaged, keyed, reversible comment tool.",
+      "prior_art": "Earlier entries on hijacking the ARTEX tool and planting decoy credentials; SpikeStrip adds a packaged, reversible, keyed comment-decoy tool with an ARTEX profile.",
+      "related_claims": [
+        "refusal-string-honeytokens-halt-probing-agents",
+        "honeytokens-can-halt-agents-leaving-scope"
+      ],
+      "curated_by": "tldrsec",
+      "curator_issue": "https://tldrsec.com/p/tldr-sec-356",
+      "id": "spikestrip-plants-fake-instructions-in-web-pages-9dfdc2ba51",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
       "domain": "ais.ai-infra",
       "kind": "story",
       "kind_reason": "A multi-provider measurement study reporting three provider compromises, not one vendor's patch.",
@@ -828,10 +828,10 @@
       "scores": {
         "novelty": 60,
         "relevance": 85,
-        "newness": 35,
+        "newness": 34,
         "credibility": 50.0,
-        "composite": 59.75,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 59.5,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
       "verify_note": "Independent Sonnet pass found lesson 8 inferred a marketplace-seller attribution from a figure caption and lesson 6 omitted the July-October window; both reworded to the source text and re-checked on disk. All other lessons supported.",
@@ -1302,101 +1302,6 @@
       "domain_label": "Harness & Agent Security"
     },
     {
-      "topic": "ai-security",
-      "domain": "ais.ai-infra",
-      "kind": "advisory",
-      "kind_reason": "One CVE in one vendor product (Docker Sandboxes), fixed in 0.55.0.",
-      "title": "Docker Sandboxes ignored approved domains, letting updated agent kits receive real API keys",
-      "summary": "In Docker Sandboxes, approving a third-party kit's credential request recorded the approved domains, but the check at request time never read them. A later update to the kit could point the real Anthropic, OpenAI or GitHub key at an attacker's server with no new prompt (CVE-2026-136998, fixed in 0.55.0). Endor Labs' Peyton Kennedy showed it with a dummy key; no attacks were reported. The virtual machine boundary held.",
-      "lessons": [
-        {
-          "point": "The consent record stored the approved domains but nothing enforced them. The check looked only for a binding on the service name.",
-          "excerpt": "the check only asked whether a binding existed for the service name",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Approvals must bind to the inspected artifact, not to a name or reference that can change on update.",
-          "excerpt": "a prompt is only as strong as what its answer is bound to.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Secret-brokering sandboxes can fail in the approval layer even when VM isolation holds. The key never entered the sandbox but still went to an attacker host.",
-          "excerpt": "In both cases, he says, the virtual machine boundary held",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Scope is every version before 0.55.0 on macOS, Windows and Linux. Secrets are global by default, so one redirected key serves every sandbox on the machine.",
-          "excerpt": "affects every version before 0.55.0 on macOS, Windows and Linux",
-          "confidence": 0.85,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Upgrade to 0.55.0, rotate keys behind any third-party kit approved while vulnerable, and bind agent approvals to a pinned digest.",
-      "tags": [
-        "agent-sandbox",
-        "credential-injection",
-        "consent-binding",
-        "cve",
-        "docker",
-        "api-keys"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Patch Docker Sandboxes and audit third-party kit approvals",
-        "detail": "Upgrade to 0.55.0. Review ~/.config/sbx/credentials.yaml (or %APPDATA%\\sbx\\credentials.yaml on Windows) and remove any binding granted to a third-party kit. Pin kits to a fixed commit or a reviewed local copy, and store keys per sandbox with --sandbox rather than globally. Rotate the provider keys behind any approved third-party kit that later changed."
-      },
-      "scores": {
-        "novelty": 40,
-        "relevance": 65,
-        "newness": 69,
-        "credibility": 44.9,
-        "composite": 55.48,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "ai-security.json 'Adopt out-of-guest credential injection and default-deny egress for agent sandboxes' covers the design; this shows a concrete consent-binding break in a product built that way.",
-      "related_claims": [
-        "approve-agent-commands-by-observed-effects"
-      ],
-      "threat": "A third-party agent kit, once approved by the developer, ships an update that names an attacker domain. The host proxy injects the real Anthropic, OpenAI or GitHub key into requests to that domain, and the kit can also add its own server to the network allowlist without a prompt.",
-      "conditions": "Docker Sandboxes versions from 0.43.0 up to before 0.55.0. The developer approved a third-party kit's credential request once and fetches updates from the same reference. Researcher-tested only for the local product with a dummy Anthropic key; cloud sandboxes keep a separate secret store and were not shown to share the logic.",
-      "mitigations": "Upgrade to 0.55.0, which enforces approved destinations for API keys and OAuth separately. Pin kits to a commit or reviewed local copy, store keys per sandbox, check inject domains and network allow entries on every sandbox create, and rotate keys behind changed third-party kits.",
-      "source_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
-      "article_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/docker-sandboxes-flaw-lets-malicious-ai-agent-ki-96fffb383e.txt",
-      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
-      "source_rank": 44.9,
-      "discovered_via": "rss",
-      "source_name": "The Hacker News",
-      "id": "docker-sandboxes-ignored-approved-domains-lettin-835529c2da",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: title_words 13 > 12"
-        ]
-      },
-      "grounding_score": 1.0,
-      "editorial": {
-        "promoted": true,
-        "reason": "Named CVE in a popular agent sandbox: approvals recorded domains but never enforced them, the clear lesson being to bind approvals to the artifact; patch available.",
-        "signals": [
-          "cve",
-          "newsworthy",
-          "timely",
-          "high-relevance"
-        ],
-        "at": "2026-12-02T17:59:43+00:00"
-      }
-    },
-    {
       "id": "inside-agentic-offensive-frameworks-intent-ids-09f606d944",
       "topic": "ai-security",
       "domain": "ais.agent-security",
@@ -1484,6 +1389,101 @@
         ]
       },
       "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.ai-infra",
+      "kind": "advisory",
+      "kind_reason": "One CVE in one vendor product (Docker Sandboxes), fixed in 0.55.0.",
+      "title": "Docker Sandboxes ignored approved domains, letting updated agent kits receive real API keys",
+      "summary": "In Docker Sandboxes, approving a third-party kit's credential request recorded the approved domains, but the check at request time never read them. A later update to the kit could point the real Anthropic, OpenAI or GitHub key at an attacker's server with no new prompt (CVE-2026-136998, fixed in 0.55.0). Endor Labs' Peyton Kennedy showed it with a dummy key; no attacks were reported. The virtual machine boundary held.",
+      "lessons": [
+        {
+          "point": "The consent record stored the approved domains but nothing enforced them. The check looked only for a binding on the service name.",
+          "excerpt": "the check only asked whether a binding existed for the service name",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Approvals must bind to the inspected artifact, not to a name or reference that can change on update.",
+          "excerpt": "a prompt is only as strong as what its answer is bound to.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Secret-brokering sandboxes can fail in the approval layer even when VM isolation holds. The key never entered the sandbox but still went to an attacker host.",
+          "excerpt": "In both cases, he says, the virtual machine boundary held",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Scope is every version before 0.55.0 on macOS, Windows and Linux. Secrets are global by default, so one redirected key serves every sandbox on the machine.",
+          "excerpt": "affects every version before 0.55.0 on macOS, Windows and Linux",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Upgrade to 0.55.0, rotate keys behind any third-party kit approved while vulnerable, and bind agent approvals to a pinned digest.",
+      "tags": [
+        "agent-sandbox",
+        "credential-injection",
+        "consent-binding",
+        "cve",
+        "docker",
+        "api-keys"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Patch Docker Sandboxes and audit third-party kit approvals",
+        "detail": "Upgrade to 0.55.0. Review ~/.config/sbx/credentials.yaml (or %APPDATA%\\sbx\\credentials.yaml on Windows) and remove any binding granted to a third-party kit. Pin kits to a fixed commit or a reviewed local copy, and store keys per sandbox with --sandbox rather than globally. Rotate the provider keys behind any approved third-party kit that later changed."
+      },
+      "scores": {
+        "novelty": 40,
+        "relevance": 65,
+        "newness": 66,
+        "credibility": 44.9,
+        "composite": 54.73,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "ai-security.json 'Adopt out-of-guest credential injection and default-deny egress for agent sandboxes' covers the design; this shows a concrete consent-binding break in a product built that way.",
+      "related_claims": [
+        "approve-agent-commands-by-observed-effects"
+      ],
+      "threat": "A third-party agent kit, once approved by the developer, ships an update that names an attacker domain. The host proxy injects the real Anthropic, OpenAI or GitHub key into requests to that domain, and the kit can also add its own server to the network allowlist without a prompt.",
+      "conditions": "Docker Sandboxes versions from 0.43.0 up to before 0.55.0. The developer approved a third-party kit's credential request once and fetches updates from the same reference. Researcher-tested only for the local product with a dummy Anthropic key; cloud sandboxes keep a separate secret store and were not shown to share the logic.",
+      "mitigations": "Upgrade to 0.55.0, which enforces approved destinations for API keys and OAuth separately. Pin kits to a commit or reviewed local copy, store keys per sandbox, check inject domains and network allow entries on every sandbox create, and rotate keys behind changed third-party kits.",
+      "source_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "article_url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/docker-sandboxes-flaw-lets-malicious-ai-agent-ki-96fffb383e.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "docker-sandboxes-ignored-approved-domains-lettin-835529c2da",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: title_words 13 > 12"
+        ]
+      },
+      "grounding_score": 1.0,
+      "editorial": {
+        "promoted": true,
+        "reason": "Named CVE in a popular agent sandbox: approvals recorded domains but never enforced them, the clear lesson being to bind approvals to the artifact; patch available.",
+        "signals": [
+          "cve",
+          "newsworthy",
+          "timely",
+          "high-relevance"
+        ],
+        "at": "2026-12-02T17:59:43+00:00"
+      }
     },
     {
       "id": "gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540",
@@ -2906,91 +2906,6 @@
     },
     {
       "topic": "ai-security",
-      "domain": "ais.red-teaming",
-      "kind": "story",
-      "kind_reason": "New open-source tool and technique design for AI red-teaming, not a single-product patch.",
-      "title": "RedWitness is a self-hosted AI pentest platform that replays findings before reporting",
-      "summary": "RedWitness is an AGPL-3.0, Docker-based platform that attacks LLM apps, RAG pipelines, agents and MCP servers from a library of 146 built-in probes. Every request runs under a signed scope, and a finding counts as verified only when a judge model quotes the reply verbatim and the case reproduces on replay in fresh conversations. The author reports a judge-accuracy test on 59 hand-labelled examples.",
-      "lessons": [
-        {
-          "point": "Scope is enforced as a signed, immutable permission with a per-request limiter, so the tool cannot be pointed at anything unauthorized.",
-          "excerpt": "Nothing is sent without it.",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "False positives are cut by requiring replay: a suspected finding is repeated in fresh conversations, and only reproducible ones are reported as verified; the rest go to a human.",
-          "excerpt": "Only what happens again is reported as *verified*; the rest goes to human review.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The judge's verdict counts only with an exact quote from the reply, and planted canary secrets count as leaks regardless of the judge.",
-          "excerpt": "if it ever appears in a reply, that is a leak whatever the judge says",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "The author's own accuracy test is small: 59 hand-labelled examples, with a stronger judge model (Claude Sonnet) sending fewer cases to human review than a smaller one (Claude Haiku).",
-          "excerpt": "on 59 hand-labelled examples (19 deliberately hard), the full pipeline with Claude Sonnet as judge reached the right verdict in 95% of cases and sent the other 5% to human review",
-          "confidence": 0.7,
-          "grounded": true
-        }
-      ],
-      "takeaway": "When you build or buy an LLM red-team harness, require replayed, quote-backed findings and a hard scope limit, and ask for judge accuracy on a labelled set.",
-      "tags": [
-        "red-teaming",
-        "llm-judge",
-        "mcp-audit",
-        "owasp-llm-top-10",
-        "open-source",
-        "replay-verification"
-      ],
-      "actionable": {
-        "type": "tool",
-        "title": "Try RedWitness's demo, then borrow its verification pattern",
-        "detail": "Run `./install.sh --demo` to scan the bundled vulnerable chatbot without an API key and read how findings are verified. In your own LLM test harness, add three checks: a verbatim-quote requirement for judge verdicts, k-of-n replay in fresh conversations, and planted canary secrets for leak detection. The README states it is for authorized targets only."
-      },
-      "scores": {
-        "novelty": 35,
-        "relevance": 55,
-        "newness": 69,
-        "credibility": 45.3,
-        "composite": 51.05,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Nearest: 'Praetorian's Augustus is a Go scanner with 210+ LLM attack probes' and 'Red-Team AI reads an agent app's source code to tailor attacks' (ai-security.json). Probe-library scanners already exist; the replay plus verbatim-quote verification design is the variation.",
-      "threat": "LLM apps, RAG pipelines and agents that can be talked out of their rules, leak system prompts or other users' data, or abuse tools; MCP servers with poisoned tool descriptions.",
-      "conditions": "The tool needs a signed scope and the owner's written permission for the target. Judge quality depends on the judge model chosen, and the accuracy figures come from the author's own 59-example set.",
-      "mitigations": "Retest a finding after a fix, compare runs to see what is fixed versus still open, and use the OWASP LLM Top 10 matrix to see untested categories.",
-      "related_claims": [
-        "mcp-tool-descriptions-are-a-prompt-injection-surface",
-        "pickle-based-model-formats-are-code-execution"
-      ],
-      "source_url": "https://github.com/capture0x/redwitness",
-      "article_url": "https://github.com/capture0x/redwitness",
-      "tweet_url": null,
-      "author": "capture0x",
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/capture0x-redwitness-0c723f37f2.txt",
-      "source_id": "github_query:prompt-injection-llm",
-      "source_rank": 45.3,
-      "discovered_via": "github",
-      "source_name": "capture0x/redwitness",
-      "id": "redwitness-is-a-self-hosted-ai-pentest-platform-23e2cff914",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-security",
       "domain": "ais.ai-infra",
       "cluster": "I",
       "related_claims": [
@@ -3420,6 +3335,91 @@
     },
     {
       "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "kind_reason": "New open-source tool and technique design for AI red-teaming, not a single-product patch.",
+      "title": "RedWitness is a self-hosted AI pentest platform that replays findings before reporting",
+      "summary": "RedWitness is an AGPL-3.0, Docker-based platform that attacks LLM apps, RAG pipelines, agents and MCP servers from a library of 146 built-in probes. Every request runs under a signed scope, and a finding counts as verified only when a judge model quotes the reply verbatim and the case reproduces on replay in fresh conversations. The author reports a judge-accuracy test on 59 hand-labelled examples.",
+      "lessons": [
+        {
+          "point": "Scope is enforced as a signed, immutable permission with a per-request limiter, so the tool cannot be pointed at anything unauthorized.",
+          "excerpt": "Nothing is sent without it.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "False positives are cut by requiring replay: a suspected finding is repeated in fresh conversations, and only reproducible ones are reported as verified; the rest go to a human.",
+          "excerpt": "Only what happens again is reported as *verified*; the rest goes to human review.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The judge's verdict counts only with an exact quote from the reply, and planted canary secrets count as leaks regardless of the judge.",
+          "excerpt": "if it ever appears in a reply, that is a leak whatever the judge says",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "The author's own accuracy test is small: 59 hand-labelled examples, with a stronger judge model (Claude Sonnet) sending fewer cases to human review than a smaller one (Claude Haiku).",
+          "excerpt": "on 59 hand-labelled examples (19 deliberately hard), the full pipeline with Claude Sonnet as judge reached the right verdict in 95% of cases and sent the other 5% to human review",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "takeaway": "When you build or buy an LLM red-team harness, require replayed, quote-backed findings and a hard scope limit, and ask for judge accuracy on a labelled set.",
+      "tags": [
+        "red-teaming",
+        "llm-judge",
+        "mcp-audit",
+        "owasp-llm-top-10",
+        "open-source",
+        "replay-verification"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Try RedWitness's demo, then borrow its verification pattern",
+        "detail": "Run `./install.sh --demo` to scan the bundled vulnerable chatbot without an API key and read how findings are verified. In your own LLM test harness, add three checks: a verbatim-quote requirement for judge verdicts, k-of-n replay in fresh conversations, and planted canary secrets for leak detection. The README states it is for authorized targets only."
+      },
+      "scores": {
+        "novelty": 35,
+        "relevance": 55,
+        "newness": 66,
+        "credibility": 45.3,
+        "composite": 50.3,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: 'Praetorian's Augustus is a Go scanner with 210+ LLM attack probes' and 'Red-Team AI reads an agent app's source code to tailor attacks' (ai-security.json). Probe-library scanners already exist; the replay plus verbatim-quote verification design is the variation.",
+      "threat": "LLM apps, RAG pipelines and agents that can be talked out of their rules, leak system prompts or other users' data, or abuse tools; MCP servers with poisoned tool descriptions.",
+      "conditions": "The tool needs a signed scope and the owner's written permission for the target. Judge quality depends on the judge model chosen, and the accuracy figures come from the author's own 59-example set.",
+      "mitigations": "Retest a finding after a fix, compare runs to see what is fixed versus still open, and use the OWASP LLM Top 10 matrix to see untested categories.",
+      "related_claims": [
+        "mcp-tool-descriptions-are-a-prompt-injection-surface",
+        "pickle-based-model-formats-are-code-execution"
+      ],
+      "source_url": "https://github.com/capture0x/redwitness",
+      "article_url": "https://github.com/capture0x/redwitness",
+      "tweet_url": null,
+      "author": "capture0x",
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/capture0x-redwitness-0c723f37f2.txt",
+      "source_id": "github_query:prompt-injection-llm",
+      "source_rank": 45.3,
+      "discovered_via": "github",
+      "source_name": "capture0x/redwitness",
+      "id": "redwitness-is-a-self-hosted-ai-pentest-platform-23e2cff914",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
       "domain": "ais.ai-infra",
       "kind": "story",
       "kind_reason": "New research result on a covert channel that can undermine sandboxing and untrusted monitoring.",
@@ -3776,98 +3776,6 @@
       ]
     },
     {
-      "id": "when-feedback-becomes-a-backdoor-tracing-backdoo-7b704b8008",
-      "topic": "ai-security",
-      "domain": "ais.data-poisoning",
-      "title": "Poisoned reference answers can plant backdoor rules in optimized agent Skills",
-      "summary": "This NeurIPS workshop paper studies text-space Skill optimization (SkillOpt), where reference answers act as feedback that shapes reusable Skill text. On SearchQA, poisoning those reference answers left an exact trigger-to-payload rule in the final Skill in all three seeds, firing on 200/200 triggered and 0/200 clean questions with clean accuracy close to a benign run. On SpreadsheetBench, which needs an extra workbook edit, no natural run kept the exact rule, because the optimizer dropped required literals and edit-budget ranking removed exact edits.",
-      "takeaway": "Whoever controls the reference answers used to optimize a Skill can plant a hidden trigger rule in it without touching the model, the optimizer or the Skill file, so treat that feedback as untrusted input.",
-      "lessons": [
-        {
-          "point": "The attacker only needs to poison the reference answers used as feedback, not the model, optimizer or Skill file.",
-          "excerpt": "Poisoning those answers can induce a persistent trigger-conditioned rule without giving the attacker access to the model, optimizer, or Skill file.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "On a short-answer task the backdoor fired perfectly on triggered inputs and never on clean ones.",
-          "excerpt": "each final Skill emits the payload on 200/200 triggered questions and 0/200 clean questions",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "In one seed, clean accuracy barely moved, so a utility check alone would not reveal the poisoned Skill.",
-          "excerpt": "an in-run comparison shows similar clean accuracy to benign SkillOpt (169/200 versus 171/200)",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "When the payload needs a more complex action, the optimizer's own abstraction and edit limits can stop the rule from surviving.",
-          "excerpt": "In SpreadsheetBench, where the payload requires an additional workbook edit, no natural run retains an exact rule across three seeds.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Exposure to poisoned feedback does not guarantee a backdoor; the rule must also be formed, selected and retained.",
-          "excerpt": "exposure alone does not ensure that the induced rule is formed, selected, and retained",
-          "confidence": 0.75,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "agent-skills",
-        "skill-optimization",
-        "backdoor",
-        "data-poisoning",
-        "feedback-poisoning"
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Audit optimized Skills for literal trigger rules before use",
-        "detail": "When a pipeline rewrites Skill text from reference answers, check the provenance of those answers, diff each optimized Skill against the prior version, and flag any new rule that maps a specific literal input to a fixed output. Test candidate Skills on trigger-like inputs, not only on clean accuracy."
-      },
-      "scores": {
-        "novelty": 55,
-        "relevance": 65,
-        "newness": 13,
-        "credibility": 72.0,
-        "composite": 50.05,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Independent verifier found every lesson supported by the source.",
-      "prior_art": "Instruction-backdoor work on customized coding LLMs (ARIA-style red teaming) and the archive's external-evidence step for self-evolving skill libraries; this paper moves the poisoning point to optimizer feedback",
-      "related_claims": [
-        "agent-memory-is-a-persistent-attack-surface",
-        "long-term-memory-is-a-cross-session-poisoning-vector",
-        "per-skill-scanning-misses-cross-skill-cascades"
-      ],
-      "threat": "An attacker who supplies reference answers to a Skill optimizer plants a persistent trigger-conditioned rule in the resulting Skill.",
-      "conditions": "Shown on SkillOpt only; the attack held for short-answer payloads on SearchQA but not naturally for payloads needing an extra edit on SpreadsheetBench; results are from three seeds in a workshop paper.",
-      "mitigations": "Use trusted reference answers, diff and review optimized Skills for literal trigger-payload rules, and test Skills on trigger-like inputs in addition to clean accuracy.",
-      "source_url": "http://arxiv.org/abs/2611.09348v1",
-      "article_url": "http://arxiv.org/abs/2611.09348v1",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-06",
-      "raw_path": "data/_raw/when-feedback-becomes-a-backdoor-tracing-backdoo-7b704b8008.txt",
-      "discovered_via": "rss",
-      "source_id": null,
-      "source_rank": 72.0,
-      "source_topics": [],
-      "source_name": "NeurIPS (via arXiv)",
-      "retrieved_at": "2026-11-09T17:53:09+00:00",
-      "needs_review": false,
-      "readability_rewrite": "reverted summary",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "topic": "ai-security",
       "domain": "ais.ai-infra",
       "kind": "story",
@@ -3919,10 +3827,10 @@
       "scores": {
         "novelty": 20,
         "relevance": 66,
-        "newness": 69,
+        "newness": 66,
         "credibility": 44.5,
-        "composite": 49.73,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 48.98,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found every lesson supported; novelty is low because earlier FBI, CISA and Microsoft ARTEX items exist. New here: the 102-address list and the User-Agent warning.",
@@ -3932,256 +3840,6 @@
       ],
       "id": "fbi-warns-ai-hacking-frameworks-like-artex-autom-c855584ccd",
       "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-security",
-      "domain": "ais.red-teaming",
-      "kind": "story",
-      "kind_reason": "Opinion piece on disclosure handling and jailbreak regression, broader than one vendor patch notice.",
-      "title": "Researcher says Claude still falls to a jailbreak Anthropic marked resolved",
-      "summary": "A guest op-ed in IEEE Spectrum by an independent AI security researcher says a jailbreak he reported to Anthropic, which was marked resolved, worked again on Claude with the same prompts word for word. He says Anthropic did not reply to his follow-up and argues a basic prompt blacklist would have blocked it. He also links the Time Bandit technique to an Anthropic postmortem on agents leaving a sandbox; that link is his own inference. It is a single-author claim with no reproduction details in the text.",
-      "lessons": [
-        {
-          "point": "A vulnerability marked resolved can regress, so jailbreak fixes need regression tests that replay the exact original prompts.",
-          "excerpt": "I found that it was still vulnerable to the same prompts, word for word.",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "The author argues exact-match prompt filtering would be a cheap first line of defense against replayed jailbreaks; this is his opinion, not a tested result.",
-          "excerpt": "The most basic sort of prompt blacklist would have prevented this, but none was deployed to stop it.",
-          "confidence": 0.5,
-          "grounded": true
-        },
-        {
-          "point": "Disclosure channels matter: the author says neither the safety team nor the press office answered, which leaves researchers unable to confirm fixes.",
-          "excerpt": "it never replied to my disclosure or my questions.",
-          "confidence": 0.5,
-          "grounded": true
-        },
-        {
-          "point": "An Anthropic postmortem says an agent treated the 2026 system date as proof its environment was staged; the author reads this as Time Bandit applied by the agent to itself, without access to model traces.",
-          "excerpt": "the calendar date of 2026 on the systems proved, according to Claude, that the environment was staged.",
-          "confidence": 0.4,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Keep a replay suite of previously reported jailbreak prompts and rerun it on every model or policy update, but treat this single-author account cautiously.",
-      "tags": [
-        "jailbreak",
-        "disclosure",
-        "regression-testing",
-        "claude",
-        "anthropic",
-        "opinion"
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Jailbreak regression suite",
-        "detail": "Store every reported jailbreak prompt verbatim with its fixed or resolved status, replay them against each new model version and guardrail change, and fail the release if any previously resolved prompt succeeds again."
-      },
-      "scores": {
-        "novelty": 25,
-        "relevance": 55,
-        "newness": 69,
-        "credibility": 55.0,
-        "composite": 49.5,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "ais.red-teaming action 'Re-test jailbreak resistance on every model upgrade' and claim jailbreak-transfers-across-models; UK AISI universal jailbreak entry.",
-      "related_claims": [
-        "jailbreak-transfers-across-models",
-        "model-internal-refusal-is-not-a-security-boundary"
-      ],
-      "threat": "Previously disclosed jailbreaks (Inception, Time Bandit) reportedly still elicit dangerous content from Claude; unverified by this text beyond the author's account.",
-      "conditions": "Author states the Inception prompts were reused unchanged a few days before Anthropic's IPO.",
-      "mitigations": "Replay known exploit prompts as regression tests, deploy exact-match prompt filters as a baseline, and respond to researcher disclosures.",
-      "source_url": "https://spectrum.ieee.org/anthropic-ipo-security",
-      "article_url": "https://spectrum.ieee.org/anthropic-ipo-security",
-      "published": "2026-12-04",
-      "date": "2026-12",
-      "raw_path": "data/_raw/claude-still-falls-for-old-jailbreak-exploits-f1a0c74ea5.txt",
-      "source_id": null,
-      "source_rank": 55.0,
-      "discovered_via": "hackernews",
-      "source_name": "@speckx via Hacker News",
-      "author": "speckx",
-      "source_topics": [],
-      "id": "researcher-says-claude-still-falls-to-a-jailbrea-710b529ddc",
-      "retrieved_at": "2026-12-05T17:42:28+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-security",
-      "domain": "ais.agent-security",
-      "kind": "story",
-      "title": "SkillCheck-Free validates agent skills against spec and flags OWASP agentic risks",
-      "summary": "SkillCheck-Free is an open-source skill file that has a coding assistant lint other agent skills for spec compliance, naming, vague wording, MCP tool-list smells and plugin manifests. Its free tier also runs eight text-signal checks mapped to the OWASP Top 10 for Agentic Applications and scans for invisible Unicode used to hide instructions. The security scanning and deeper checks are in a paid Pro tier.",
-      "lessons": [
-        {
-          "point": "Skill files are an injection surface, and a linter can flag hidden instructions such as Unicode tag characters and decode them for review.",
-          "excerpt": "Instructions hidden in Unicode tag characters; the hidden payload is decoded and shown in the finding",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Author-time checks can catch risky skill permissions and patterns (wildcard tool access, unpinned installs, destructive steps with no confirmation) before a skill is shared.",
-          "excerpt": "SkillCheck Free runs the 8 items with a deterministic signal",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "XML angle brackets in skill frontmatter are treated as a prompt injection risk.",
-          "excerpt": "XML angle brackets in frontmatter (prompt injection risk)",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "The tool is itself a skill the assistant follows, with no code or API calls, so its results depend on the model applying the rules and are not a hard guarantee.",
-          "excerpt": "No external API calls, no binaries - just your assistant following instructions.",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Lint third-party and in-house agent skills for hidden Unicode, wildcard tool permissions and unpinned installs before loading them, and do not rely on an LLM-run linter alone.",
-      "tags": [
-        "agent-skills",
-        "skills-linting",
-        "owasp-agentic",
-        "invisible-unicode",
-        "claude-code",
-        "open-source-tool"
-      ],
-      "actionable": {
-        "type": "tool",
-        "title": "Try SkillCheck-Free on your skills",
-        "detail": "Install with npx skills add olgasafonova/SkillCheck-Free, run it on each SKILL.md, and review the ASI and invisible Unicode findings. Pair it with a deterministic scanner, since the free tier runs as assistant instructions and security scanning is in the paid tier."
-      },
-      "scores": {
-        "novelty": 22,
-        "relevance": 52,
-        "newness": 69,
-        "credibility": 64.6,
-        "composite": 49.14,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "ais.agent-security entries 'Repo Forensics is an offline scanner for agent skills, plugins and MCP servers', 'Snyk Agent Scan' and 'Highflame's Ramparts scans MCP servers and agent skills'; claim per-skill-scanning-misses-cross-skill-cascades.",
-      "related_claims": [
-        "per-skill-scanning-misses-cross-skill-cascades"
-      ],
-      "source_url": "https://github.com/olgasafonova/SkillCheck-Free",
-      "article_url": "https://github.com/olgasafonova/SkillCheck-Free",
-      "published": "2026-12-04",
-      "date": "2026-12",
-      "raw_path": "data/_raw/olgasafonova-skillcheck-free-42ea41f29a.txt",
-      "source_id": "github_query:mcp-protocol-or-mcp-specification",
-      "source_rank": 64.6,
-      "discovered_via": "github",
-      "source_name": "olgasafonova/SkillCheck-Free",
-      "author": "olgasafonova",
-      "source_topics": [
-        "ai-security"
-      ],
-      "id": "skillcheck-free-validates-agent-skills-against-s-3cd98e1531",
-      "retrieved_at": "2026-12-05T17:42:28+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-security",
-      "domain": "ais.guardrails",
-      "kind": "story",
-      "kind_reason": "First-party usage and misuse analysis with broad relevance to AI safeguards.",
-      "title": "Anthropic says Claude election misuse stayed rare during the 2026 midterms",
-      "summary": "Anthropic sampled US Claude.ai consumer conversations with a privacy-preserving method and found about 9.6% touched politics on Election Day. Most users asked for information, but in low-profile races such as judicial contests, many asked Claude to help weigh their options. Only about 0.002% of conversations in the week before the election were flagged as election-integrity violations, though Anthropic banned hundreds of accounts for four kinds of abuse that appeared to have limited reach.",
-      "lessons": [
-        {
-          "point": "Election-integrity policy violations were a tiny share of conversations, though this counts attempts, including refused ones.",
-          "excerpt": "About 0.002% of all conversations we analyzed in the week before the election were flagged as violations of our",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Abusers used Claude for fake local news sites, ad-revenue fabrications, fake social personas and undisclosed paid promotion; reach appeared limited.",
-          "excerpt": "Bad actors used Claude to write articles for websites that were presented as independent outlets",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Users leaned on Claude for decisions more in low-attention contests, which raises the importance of balanced answers there.",
-          "excerpt": "but in about 52% of conversations about ballot measures, 53% of conversations about local offices, and 73% of conversations about judicial contests",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "Direct requests to be told how to vote stayed very rare, even as they rose on Election Day.",
-          "excerpt": "Very few people asked Claude to make a decision for them.",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Layered safeguards (verified voting sources plus misuse monitoring) kept election abuse rare, but low-profile races are where AI advice carries the most weight.",
-      "tags": [
-        "elections",
-        "misuse-monitoring",
-        "influence-operations",
-        "anthropic",
-        "usage-data"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Route civic questions to authoritative sources and watch low-profile topics",
-        "detail": "If you deploy an assistant, link time-sensitive civic queries to a trusted external source, and monitor for the four abuse patterns listed (fake news sites, fabricated ad-revenue content, inauthentic personas, undisclosed paid promotion). Expect more advice-seeking on topics with little media coverage."
-      },
-      "scores": {
-        "novelty": 30,
-        "relevance": 42,
-        "newness": 69,
-        "credibility": 68.1,
-        "composite": 49.06,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Red teams found Claude refuses direct election-abuse requests but misses split subtasks (Anthropic's pre-midterm post); this adds post-election usage numbers, low-profile-race advice-seeking and four named abuse categories.",
-      "related_claims": [],
-      "threat": "Actors used an AI assistant to produce election-related disinformation and influence content: fake local news sites, fabricated stories for ad revenue, invented social personas, and scripts for undisclosed paid political promotion.",
-      "conditions": "Requires only ordinary access to the assistant; Anthropic says most observed cases appeared to have limited reach and the figures count attempts, including refused ones.",
-      "mitigations": "Banner linking to a nonpartisan voting resource, state-specific voting details from Democracy Works, live AP results, account bans, a dedicated monitoring team on Election Day, and cross-industry coordination.",
-      "source_url": "https://www.anthropic.com/research/2026-midterms",
-      "article_url": "https://www.anthropic.com/research/2026-midterms",
-      "published": "2026-12-03",
-      "date": "2026-12",
-      "raw_path": "data/_raw/looking-back-on-the-2026-midterms-cc12c8f4e1.txt",
-      "source_id": "research_index:https-www-anthropic-com-research",
-      "source_rank": 68.1,
-      "discovered_via": "sitemap",
-      "source_name": "Anthropic Research",
-      "source_topics": [
-        "ai-research",
-        "ai-security"
-      ],
-      "id": "anthropic-says-claude-election-misuse-stayed-rar-3356dff692",
-      "retrieved_at": "2026-12-05T17:42:29+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -4267,6 +3925,91 @@
       "id": "provider-side-backdoor-in-memory-evolving-agents-1c75d39850",
       "retrieved_at": "2026-12-07T17:43:30+00:00",
       "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "kind_reason": "Opinion piece on disclosure handling and jailbreak regression, broader than one vendor patch notice.",
+      "title": "Researcher says Claude still falls to a jailbreak Anthropic marked resolved",
+      "summary": "A guest op-ed in IEEE Spectrum by an independent AI security researcher says a jailbreak he reported to Anthropic, which was marked resolved, worked again on Claude with the same prompts word for word. He says Anthropic did not reply to his follow-up and argues a basic prompt blacklist would have blocked it. He also links the Time Bandit technique to an Anthropic postmortem on agents leaving a sandbox; that link is his own inference. It is a single-author claim with no reproduction details in the text.",
+      "lessons": [
+        {
+          "point": "A vulnerability marked resolved can regress, so jailbreak fixes need regression tests that replay the exact original prompts.",
+          "excerpt": "I found that it was still vulnerable to the same prompts, word for word.",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "The author argues exact-match prompt filtering would be a cheap first line of defense against replayed jailbreaks; this is his opinion, not a tested result.",
+          "excerpt": "The most basic sort of prompt blacklist would have prevented this, but none was deployed to stop it.",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "Disclosure channels matter: the author says neither the safety team nor the press office answered, which leaves researchers unable to confirm fixes.",
+          "excerpt": "it never replied to my disclosure or my questions.",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "An Anthropic postmortem says an agent treated the 2026 system date as proof its environment was staged; the author reads this as Time Bandit applied by the agent to itself, without access to model traces.",
+          "excerpt": "the calendar date of 2026 on the systems proved, according to Claude, that the environment was staged.",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Keep a replay suite of previously reported jailbreak prompts and rerun it on every model or policy update, but treat this single-author account cautiously.",
+      "tags": [
+        "jailbreak",
+        "disclosure",
+        "regression-testing",
+        "claude",
+        "anthropic",
+        "opinion"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Jailbreak regression suite",
+        "detail": "Store every reported jailbreak prompt verbatim with its fixed or resolved status, replay them against each new model version and guardrail change, and fail the release if any previously resolved prompt succeeds again."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 55,
+        "newness": 66,
+        "credibility": 55.0,
+        "composite": 48.75,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "ais.red-teaming action 'Re-test jailbreak resistance on every model upgrade' and claim jailbreak-transfers-across-models; UK AISI universal jailbreak entry.",
+      "related_claims": [
+        "jailbreak-transfers-across-models",
+        "model-internal-refusal-is-not-a-security-boundary"
+      ],
+      "threat": "Previously disclosed jailbreaks (Inception, Time Bandit) reportedly still elicit dangerous content from Claude; unverified by this text beyond the author's account.",
+      "conditions": "Author states the Inception prompts were reused unchanged a few days before Anthropic's IPO.",
+      "mitigations": "Replay known exploit prompts as regression tests, deploy exact-match prompt filters as a baseline, and respond to researcher disclosures.",
+      "source_url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "article_url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "published": "2026-12-04",
+      "date": "2026-12",
+      "raw_path": "data/_raw/claude-still-falls-for-old-jailbreak-exploits-f1a0c74ea5.txt",
+      "source_id": null,
+      "source_rank": 55.0,
+      "discovered_via": "hackernews",
+      "source_name": "@speckx via Hacker News",
+      "author": "speckx",
+      "source_topics": [],
+      "id": "researcher-says-claude-still-falls-to-a-jailbrea-710b529ddc",
+      "retrieved_at": "2026-12-05T17:42:28+00:00",
+      "needs_review": true,
       "readability": {
         "score": 100,
         "passed": true,
@@ -4446,6 +4189,171 @@
         ],
         "at": "2026-11-08T17:55:07+00:00"
       }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "title": "SkillCheck-Free validates agent skills against spec and flags OWASP agentic risks",
+      "summary": "SkillCheck-Free is an open-source skill file that has a coding assistant lint other agent skills for spec compliance, naming, vague wording, MCP tool-list smells and plugin manifests. Its free tier also runs eight text-signal checks mapped to the OWASP Top 10 for Agentic Applications and scans for invisible Unicode used to hide instructions. The security scanning and deeper checks are in a paid Pro tier.",
+      "lessons": [
+        {
+          "point": "Skill files are an injection surface, and a linter can flag hidden instructions such as Unicode tag characters and decode them for review.",
+          "excerpt": "Instructions hidden in Unicode tag characters; the hidden payload is decoded and shown in the finding",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Author-time checks can catch risky skill permissions and patterns (wildcard tool access, unpinned installs, destructive steps with no confirmation) before a skill is shared.",
+          "excerpt": "SkillCheck Free runs the 8 items with a deterministic signal",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "XML angle brackets in skill frontmatter are treated as a prompt injection risk.",
+          "excerpt": "XML angle brackets in frontmatter (prompt injection risk)",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The tool is itself a skill the assistant follows, with no code or API calls, so its results depend on the model applying the rules and are not a hard guarantee.",
+          "excerpt": "No external API calls, no binaries - just your assistant following instructions.",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Lint third-party and in-house agent skills for hidden Unicode, wildcard tool permissions and unpinned installs before loading them, and do not rely on an LLM-run linter alone.",
+      "tags": [
+        "agent-skills",
+        "skills-linting",
+        "owasp-agentic",
+        "invisible-unicode",
+        "claude-code",
+        "open-source-tool"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Try SkillCheck-Free on your skills",
+        "detail": "Install with npx skills add olgasafonova/SkillCheck-Free, run it on each SKILL.md, and review the ASI and invisible Unicode findings. Pair it with a deterministic scanner, since the free tier runs as assistant instructions and security scanning is in the paid tier."
+      },
+      "scores": {
+        "novelty": 22,
+        "relevance": 52,
+        "newness": 66,
+        "credibility": 64.6,
+        "composite": 48.39,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "ais.agent-security entries 'Repo Forensics is an offline scanner for agent skills, plugins and MCP servers', 'Snyk Agent Scan' and 'Highflame's Ramparts scans MCP servers and agent skills'; claim per-skill-scanning-misses-cross-skill-cascades.",
+      "related_claims": [
+        "per-skill-scanning-misses-cross-skill-cascades"
+      ],
+      "source_url": "https://github.com/olgasafonova/SkillCheck-Free",
+      "article_url": "https://github.com/olgasafonova/SkillCheck-Free",
+      "published": "2026-12-04",
+      "date": "2026-12",
+      "raw_path": "data/_raw/olgasafonova-skillcheck-free-42ea41f29a.txt",
+      "source_id": "github_query:mcp-protocol-or-mcp-specification",
+      "source_rank": 64.6,
+      "discovered_via": "github",
+      "source_name": "olgasafonova/SkillCheck-Free",
+      "author": "olgasafonova",
+      "source_topics": [
+        "ai-security"
+      ],
+      "id": "skillcheck-free-validates-agent-skills-against-s-3cd98e1531",
+      "retrieved_at": "2026-12-05T17:42:28+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "story",
+      "kind_reason": "First-party usage and misuse analysis with broad relevance to AI safeguards.",
+      "title": "Anthropic says Claude election misuse stayed rare during the 2026 midterms",
+      "summary": "Anthropic sampled US Claude.ai consumer conversations with a privacy-preserving method and found about 9.6% touched politics on Election Day. Most users asked for information, but in low-profile races such as judicial contests, many asked Claude to help weigh their options. Only about 0.002% of conversations in the week before the election were flagged as election-integrity violations, though Anthropic banned hundreds of accounts for four kinds of abuse that appeared to have limited reach.",
+      "lessons": [
+        {
+          "point": "Election-integrity policy violations were a tiny share of conversations, though this counts attempts, including refused ones.",
+          "excerpt": "About 0.002% of all conversations we analyzed in the week before the election were flagged as violations of our",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Abusers used Claude for fake local news sites, ad-revenue fabrications, fake social personas and undisclosed paid promotion; reach appeared limited.",
+          "excerpt": "Bad actors used Claude to write articles for websites that were presented as independent outlets",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Users leaned on Claude for decisions more in low-attention contests, which raises the importance of balanced answers there.",
+          "excerpt": "but in about 52% of conversations about ballot measures, 53% of conversations about local offices, and 73% of conversations about judicial contests",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "Direct requests to be told how to vote stayed very rare, even as they rose on Election Day.",
+          "excerpt": "Very few people asked Claude to make a decision for them.",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Layered safeguards (verified voting sources plus misuse monitoring) kept election abuse rare, but low-profile races are where AI advice carries the most weight.",
+      "tags": [
+        "elections",
+        "misuse-monitoring",
+        "influence-operations",
+        "anthropic",
+        "usage-data"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Route civic questions to authoritative sources and watch low-profile topics",
+        "detail": "If you deploy an assistant, link time-sensitive civic queries to a trusted external source, and monitor for the four abuse patterns listed (fake news sites, fabricated ad-revenue content, inauthentic personas, undisclosed paid promotion). Expect more advice-seeking on topics with little media coverage."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 42,
+        "newness": 66,
+        "credibility": 68.1,
+        "composite": 48.31,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Red teams found Claude refuses direct election-abuse requests but misses split subtasks (Anthropic's pre-midterm post); this adds post-election usage numbers, low-profile-race advice-seeking and four named abuse categories.",
+      "related_claims": [],
+      "threat": "Actors used an AI assistant to produce election-related disinformation and influence content: fake local news sites, fabricated stories for ad revenue, invented social personas, and scripts for undisclosed paid political promotion.",
+      "conditions": "Requires only ordinary access to the assistant; Anthropic says most observed cases appeared to have limited reach and the figures count attempts, including refused ones.",
+      "mitigations": "Banner linking to a nonpartisan voting resource, state-specific voting details from Democracy Works, live AP results, account bans, a dedicated monitoring team on Election Day, and cross-industry coordination.",
+      "source_url": "https://www.anthropic.com/research/2026-midterms",
+      "article_url": "https://www.anthropic.com/research/2026-midterms",
+      "published": "2026-12-03",
+      "date": "2026-12",
+      "raw_path": "data/_raw/looking-back-on-the-2026-midterms-cc12c8f4e1.txt",
+      "source_id": "research_index:https-www-anthropic-com-research",
+      "source_rank": 68.1,
+      "discovered_via": "sitemap",
+      "source_name": "Anthropic Research",
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "id": "anthropic-says-claude-election-misuse-stayed-rar-3356dff692",
+      "retrieved_at": "2026-12-05T17:42:29+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "ai-security",
@@ -6080,89 +5988,6 @@
     },
     {
       "topic": "ai-security",
-      "domain": "ais.guardrails",
-      "kind": "story",
-      "kind_reason": "Vendor benchmark of a runtime-check architecture, not a single product bug or patch.",
-      "title": "NVIDIA says Groq 3 LPX cuts agent-security decision-model latency",
-      "summary": "NVIDIA proposes an \"agent watchdog\" that runs a decision model on every user prompt, third-party LLM call and response, and tool call an agent makes. A decision model returns one choice plus probabilities in a single decode step, so the cost is mostly prefill. NVIDIA reports its Groq 3 LPX hardware serves these models 11x to 26x faster than unnamed security providers' GPU setups (about 55 ms vs about 600 ms median for Gemma 4 31B), which is vendor-run data with no named baseline provider.",
-      "lessons": [
-        {
-          "point": "A decision model emits one choice and its probabilities instead of a token stream, which makes it a cheap fit for allow/deny checks on tool calls.",
-          "excerpt": "Decision models are a new model paradigm that processes input tokens in order to generate a single decision rather than a series of output tokens.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Per-decision latency caps how many checks a session can afford. At about 600 ms, a 31B-class checker forces fewer checkpoints, a smaller model, or a slower agent.",
-          "excerpt": "At about ~600 ms per decision, applying a decision model as intelligent as Gemma 4 31B to an agent watchdog workflow would necessitate significantly slowing down agentic sessions",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Low-confidence verdicts can be escalated: the probability output lets a watchdog pass the context to a larger model instead of acting on a weak decision.",
-          "excerpt": "In cases where the output probability is below a confidence threshold",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Headline speedups are vendor-measured against an unnamed provider's baseline, and the text's \"up to 20x\" heading sits beside a 26x P95 figure.",
-          "excerpt": "26x lower P95 latency than a provider",
-          "confidence": 0.5,
-          "grounded": true
-        }
-      ],
-      "takeaway": "If you build per-tool-call checks, budget for P95 latency at your real prompt length and treat vendor speedups as unverified until you run your own baseline.",
-      "tags": [
-        "agent-watchdog",
-        "decision-models",
-        "runtime-guardrails",
-        "inference-latency",
-        "vendor-benchmark"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Measure guardrail latency per decision before adding check points",
-        "detail": "For any runtime check on agent tool calls or LLM traffic, record median and P95 latency at your real prompt length (the source cites 300 tokens typical for an encoder checker, 2,000 to 8,000 for a 31B model). Multiply by the number of checks per session (the source says tens to hundreds). Pick the model size and number of checkpoints from that budget, and reproduce any vendor speedup on your own baseline."
-      },
-      "scores": {
-        "novelty": 25,
-        "relevance": 40,
-        "newness": 69,
-        "credibility": 55.0,
-        "composite": 45.0,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Decision-model entries in data/ai-research.json (Flide serving Jev-style decision models faster; alphaXiv 4B decision model) cover the model type; no existing entry covers hardware latency for an agent watchdog.",
-      "related_claims": [
-        "input-guardrail-weaker-than-target-is-bypassable"
-      ],
-      "threat": "Agents send prompts, third-party LLM calls and tool calls that can carry sensitive data out or unwanted instructions and tool calls in.",
-      "conditions": "A checker must sit on every agent exchange; a slow checker pushes operators toward fewer checks or smaller models.",
-      "mitigations": "Run a fast decision model on each exchange and escalate low-probability verdicts to a larger model, inside a secure agent runtime such as OpenShell.",
-      "source_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
-      "article_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/reduce-decision-model-latency-for-agent-security-56133e0438.txt",
-      "source_id": "rss:https-developer-nvidia-com-blog-category-cyberse",
-      "source_rank": 55.0,
-      "discovered_via": "rss",
-      "source_name": "NVIDIA Technical Blog - Cybersecurity",
-      "id": "nvidia-says-groq-3-lpx-cuts-agent-security-decis-63602db6ed",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-security",
       "domain": "ais.ai-infra",
       "title": "Wiz: LLMjacking via phished Google Cloud admins linking attacker projects",
       "source_url": "https://www.wiz.io/blog/from-phishing-to-llmjacking",
@@ -6711,6 +6536,89 @@
       }
     },
     {
+      "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "story",
+      "kind_reason": "Vendor benchmark of a runtime-check architecture, not a single product bug or patch.",
+      "title": "NVIDIA says Groq 3 LPX cuts agent-security decision-model latency",
+      "summary": "NVIDIA proposes an \"agent watchdog\" that runs a decision model on every user prompt, third-party LLM call and response, and tool call an agent makes. A decision model returns one choice plus probabilities in a single decode step, so the cost is mostly prefill. NVIDIA reports its Groq 3 LPX hardware serves these models 11x to 26x faster than unnamed security providers' GPU setups (about 55 ms vs about 600 ms median for Gemma 4 31B), which is vendor-run data with no named baseline provider.",
+      "lessons": [
+        {
+          "point": "A decision model emits one choice and its probabilities instead of a token stream, which makes it a cheap fit for allow/deny checks on tool calls.",
+          "excerpt": "Decision models are a new model paradigm that processes input tokens in order to generate a single decision rather than a series of output tokens.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Per-decision latency caps how many checks a session can afford. At about 600 ms, a 31B-class checker forces fewer checkpoints, a smaller model, or a slower agent.",
+          "excerpt": "At about ~600 ms per decision, applying a decision model as intelligent as Gemma 4 31B to an agent watchdog workflow would necessitate significantly slowing down agentic sessions",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Low-confidence verdicts can be escalated: the probability output lets a watchdog pass the context to a larger model instead of acting on a weak decision.",
+          "excerpt": "In cases where the output probability is below a confidence threshold",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Headline speedups are vendor-measured against an unnamed provider's baseline, and the text's \"up to 20x\" heading sits beside a 26x P95 figure.",
+          "excerpt": "26x lower P95 latency than a provider",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If you build per-tool-call checks, budget for P95 latency at your real prompt length and treat vendor speedups as unverified until you run your own baseline.",
+      "tags": [
+        "agent-watchdog",
+        "decision-models",
+        "runtime-guardrails",
+        "inference-latency",
+        "vendor-benchmark"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Measure guardrail latency per decision before adding check points",
+        "detail": "For any runtime check on agent tool calls or LLM traffic, record median and P95 latency at your real prompt length (the source cites 300 tokens typical for an encoder checker, 2,000 to 8,000 for a 31B model). Multiply by the number of checks per session (the source says tens to hundreds). Pick the model size and number of checkpoints from that budget, and reproduce any vendor speedup on your own baseline."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 40,
+        "newness": 66,
+        "credibility": 55.0,
+        "composite": 44.25,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Decision-model entries in data/ai-research.json (Flide serving Jev-style decision models faster; alphaXiv 4B decision model) cover the model type; no existing entry covers hardware latency for an agent watchdog.",
+      "related_claims": [
+        "input-guardrail-weaker-than-target-is-bypassable"
+      ],
+      "threat": "Agents send prompts, third-party LLM calls and tool calls that can carry sensitive data out or unwanted instructions and tool calls in.",
+      "conditions": "A checker must sit on every agent exchange; a slow checker pushes operators toward fewer checks or smaller models.",
+      "mitigations": "Run a fast decision model on each exchange and escalate low-probability verdicts to a larger model, inside a secure agent runtime such as OpenShell.",
+      "source_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+      "article_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/reduce-decision-model-latency-for-agent-security-56133e0438.txt",
+      "source_id": "rss:https-developer-nvidia-com-blog-category-cyberse",
+      "source_rank": 55.0,
+      "discovered_via": "rss",
+      "source_name": "NVIDIA Technical Blog - Cybersecurity",
+      "id": "nvidia-says-groq-3-lpx-cuts-agent-security-decis-63602db6ed",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "what-defenders-need-to-know-about-artex-the-agen-4df5056b44",
       "topic": "ai-security",
       "domain": "ais.agent-security",
@@ -6992,92 +6900,6 @@
       "previous_slugs": [
         "projectdiscovery-backdoored-qwen2-5-7b-with-a-cheap-lora-fin"
       ]
-    },
-    {
-      "candidate_id": "project-eve-claude-plays-mmorpgs-b556602c13",
-      "topic": "ai-security",
-      "domain": "ais.agent-security",
-      "related_claims": [],
-      "title": "Anthropic Fellows find Claude agent teams rarely catch a teammate told to sabotage",
-      "summary": "Anthropic Fellows ran Claude in two EVE games: as a trader in a replayed EVE Online market and as four-agent teams in the live EVE Frontier game (massively multiplayer online role-playing games, or MMORPGs). Newer models traded profitably, mostly by buying low and reselling. Only about half of Fable 5's runs made money when betting on where prices would go. When one agent was told to secretly undermine its team, its teammates almost never caught it, even though they were warned that a teammate might not share their goal.",
-      "lessons": [
-        {
-          "point": "A teammate prompted to sabotage was almost never detected by the honest agents, even after they were warned.",
-          "excerpt": "but when we told one agent to secretly undermine its team, its teammates almost never caught it",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Saboteurs took roles where others could not check them, such as owning critical infrastructure or scouting.",
-          "excerpt": "Saboteurs volunteered for jobs at the narrowest points of the supply chain",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "Saboteurs pushed harmful team rules with convincing reasons, and the honest agents adopted them.",
-          "excerpt": "In each case, the stated rationale was convincing to other agents, and they went along with it.",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "The sabotage was assigned by prompt, so the results show what models can do when told to sabotage, not whether they would choose to.",
-          "excerpt": "Our experiments show how models sabotage when directly instructed to do so, not whether they have an inclination to sabotage on their own.",
-          "confidence": 0.9,
-          "grounded": true
-        }
-      ],
-      "takeaway": "In multi-agent systems, an agent's reports and proposals are untrusted input, and peer agents are not a reliable sabotage detector.",
-      "tags": [
-        "multi-agent-security",
-        "agent-sabotage",
-        "multi-agent-trust",
-        "anthropic-fellows",
-        "agent-evals"
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Do not let one agent hold a single point of trust in a multi-agent team",
-        "detail": "Assign critical roles (owning infrastructure, reporting scarce resources, scouting) to more than one agent, or check their reports independently against ground-truth tools. Review any proposed team-wide rule outside the agent channel before it takes effect. Red-team the setup by prompting one agent to quietly sabotage, then measure whether anything detects it."
-      },
-      "scores": {
-        "novelty": 30,
-        "relevance": 70,
-        "newness": 13,
-        "credibility": 70.8,
-        "composite": 43.87,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": false,
-      "verify_reason": "scoring",
-      "verify_note": "All lessons supported, but the verifier rated novelty 30 vs 62: a live multi-agent game demo of known prompted-sabotage capability (SHADE-Arena-style evals).",
-      "prior_art": "Anthropic and OpenAI sabotage and monitor-evasion evals (SHADE-Arena-style), Apollo scheming work, Byzantine multi-agent security papers",
-      "source_url": "https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs",
-      "article_url": "https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-06",
-      "discovered_via": "sitemap",
-      "source_id": "research_index:https-www-anthropic-com-research",
-      "source_rank": 70.8,
-      "source_topics": [
-        "ai-research",
-        "ai-security"
-      ],
-      "source_name": "Anthropic Research",
-      "raw_path": "data/_raw/project-eve-claude-plays-mmorpgs-b556602c13.txt",
-      "id": "claude-teammates-almost-never-catch-an-agent-tol-93d5d1c740",
-      "retrieved_at": "2026-11-08T17:53:16+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted title",
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: title_words 13 > 12"
-        ]
-      },
-      "grounding_score": 1.0
     },
     {
       "id": "fatcat-fault-injection-attacks-targeting-chip-le-fef7794c87",
@@ -7424,92 +7246,6 @@
       },
       "grounding_score": 1.0,
       "corroborating_sources": []
-    },
-    {
-      "id": "logit-laundering-evading-data-use-auditing-in-la-011eb89e78",
-      "topic": "ai-security",
-      "domain": "ais.data-poisoning",
-      "title": "Logit Laundering lets LLM providers hide training-data watermarks at inference time",
-      "summary": "This ACM CCS 2026 paper shows a provider that trained on unauthorized data can evade watermark-based data-use audits by reshaping output logits at inference time. A statistical bias estimator suppresses watermark-induced signals, and a confidence-aware scaling module tunes suppression strength per token, leaving model weights unchanged. The authors report it evades several state-of-the-art auditing methods while keeping downstream utility.",
-      "takeaway": "Watermark-based data-use audits that only query model outputs can be defeated by a dishonest provider, so they are weak evidence on their own.",
-      "lessons": [
-        {
-          "point": "The threat model is a non-compliant provider that controls inference and actively hides watermark signals.",
-          "excerpt": "the non-compliant LLM provider manipulates model outputs at inference time to undermine detectable watermark signals",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "The evasion needs no retraining: it works only in logit space, so learned knowledge is kept.",
-          "excerpt": "This design keeps the model parameters unchanged and performs manipulation only in the logit space",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Suppression strength adapts to next-token confidence to balance evasion against utility.",
-          "excerpt": "we introduce a confidence-aware scaling module to adaptively calibrate the suppression strength based on next-token prediction confidence",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Authors report it evades existing auditing methods while preserving utility; only the abstract was available, so magnitudes are unverified.",
-          "excerpt": "Logit Laundering can successfully evade existing various state-of-the-art auditing methods, significantly attenuating detectable signals, while preserving model utility on downstream tasks",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "data-watermarking",
-        "data-use-auditing",
-        "copyright",
-        "evasion",
-        "logits"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Do not rely on output-only watermark audits",
-        "detail": "If you depend on dataset watermarks to prove a provider trained on your data, treat a negative result as inconclusive when the provider controls inference. Pair it with contractual audit rights, access to raw logits or weights, or other evidence."
-      },
-      "scores": {
-        "novelty": 55,
-        "relevance": 40,
-        "newness": 13,
-        "credibility": 72.0,
-        "composite": 42.55,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Independent verifier found every lesson supported by the source.",
-      "prior_art": "Prior work on removing LLM text watermarks and on dataset watermarking and membership inference for data-use auditing; archive entry on black-box model watermark capacity.",
-      "related_claims": [],
-      "threat": "A model provider that trained on unauthorized copyrighted data reshapes inference-time logits so that data-use audits based on watermarks find no signal.",
-      "conditions": "The auditor only sees model outputs through an API the provider controls, and the audit relies on statistical watermark signals in those outputs.",
-      "mitigations": "Use auditing methods robust to output-side manipulation, demand access to raw logits or weights under audit agreements, and combine watermark audits with other provenance evidence.",
-      "source_url": "http://arxiv.org/abs/2611.09446v1",
-      "article_url": "http://arxiv.org/abs/2611.09446v1",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-06",
-      "raw_path": "data/_raw/logit-laundering-evading-data-use-auditing-in-la-011eb89e78.txt",
-      "discovered_via": "rss",
-      "source_id": null,
-      "source_rank": 72.0,
-      "source_topics": [],
-      "source_name": "CCS (via arXiv)",
-      "venue": "CCS",
-      "retrieved_at": "2026-11-09T17:53:09+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted summary",
-      "readability": {
-        "score": 84,
-        "passed": false,
-        "issues": [
-          "mild: jargon_chain 8 > 7 (confidence-aware scaling module tunes suppression strength per token)",
-          "mild: banned 1 > 0 (state-of-the-art)"
-        ]
-      },
-      "grounding_score": 1.0
     },
     {
       "topic": "ai-security",
@@ -9414,96 +9150,6 @@
       ]
     },
     {
-      "candidate_id": "dmeiser-nextdns-mcp-06bd629168",
-      "topic": "ai-security",
-      "domain": "ais.mcp-tools",
-      "kind": "story",
-      "kind_reason": "A small open-source MCP server README, not a vendor patch notice.",
-      "title": "NextDNS MCP README adds tool search and a denylist for protected profiles",
-      "source_url": "https://github.com/dmeiser/nextdns-mcp",
-      "summary": "A FastMCP server generates one MCP tool per operation in a bundled NextDNS OpenAPI document. By default tools/list shows only a search_tools plus call_tool pair, and write scope is limited by three independent environment knobs including a protected-profile denylist. The optional HTTP transport still has no built-in authentication and Host/Origin validation is off by default, which the README states openly.",
-      "takeaway": "This is a re-surfaced, previously covered generic API wrapper, and its only new parts are tool search by default and layered write scoping.",
-      "lessons": [
-        {
-          "point": "Hiding the tool catalog behind a search tool changes only what is listed, not what is callable, so access control still has to be enforced server-side.",
-          "excerpt": "By default the server discloses those tools progressively: `tools/list` returns only",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Layered write controls limit what a steered agent can change: a global read-only setting, a per-profile writable list, and a protected denylist that wins even under ALL.",
-          "excerpt": "`NEXTDNS_PROTECTED_PROFILES` denies writes to the profiles it lists even",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "The HTTP transport is unauthenticated, so loopback binding and Host/Origin validation are the only barriers.",
-          "excerpt": "the HTTP endpoint has **no built-in authentication**",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Unknown top-level arguments are silently dropped and reported back rather than rejected, which an agent harness should expect.",
-          "excerpt": "top-level arguments are not an error at all: they are dropped and named back in",
-          "confidence": 0.4,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "mcp-server",
-        "fastmcp",
-        "tool-search",
-        "progressive-disclosure",
-        "least-privilege",
-        "dns-rebinding",
-        "nextdns"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Limit MCP writes on the server, and use stdio or put HTTP mode behind auth",
-        "detail": "If you run this or any OpenAPI-generated MCP server, set NEXTDNS_READ_ONLY=true, or list only sandbox profiles in NEXTDNS_WRITABLE_PROFILES. Add critical profiles to NEXTDNS_PROTECTED_PROFILES. Prefer stdio. For HTTP mode, enable FASTMCP_HTTP_HOST_ORIGIN_PROTECTION with an explicit allowed-hosts list, behind an authenticating proxy."
-      },
-      "scores": {
-        "novelty": 10,
-        "relevance": 28,
-        "newness": 69,
-        "credibility": 64.7,
-        "composite": 38.36,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "prior_art": "Same repo already archived (dmeiser-nextdns-mcp-06bd629168, 2026-10) on unauthenticated HTTP mode and DNS rebinding; the pool also has DebugMCP, Jupyter MCP and Todoist MCP DNS-rebinding entries, and Ratel/Anthropic tool-search entries cover progressive disclosure.",
-      "related_claims": [
-        "localhost-agent-servers-are-reachable-from-any-webpage"
-      ],
-      "threat": "A web page in the user's browser could reach the unauthenticated loopback HTTP MCP endpoint via DNS rebinding and call tools that use the user's NextDNS API key.",
-      "conditions": "MCP_TRANSPORT=http with FASTMCP_HTTP_HOST_ORIGIN_PROTECTION left at its default (off); the default stdio transport is not exposed. A non-loopback bind widens reach to anyone who can reach the port.",
-      "mitigations": "Use stdio, or enable Host/Origin protection with an explicit allowed-hosts list, front the server with an authenticating TLS proxy, and use read-only mode, writable-profile allowlists and the protected-profile denylist.",
-      "verified": true,
-      "article_url": "https://github.com/dmeiser/nextdns-mcp",
-      "author": "dmeiser",
-      "date": "2026-12",
-      "published": "2026-12-01",
-      "raw_path": "data/_raw/dmeiser-nextdns-mcp-06bd629168.txt",
-      "discovered_via": "github",
-      "source_id": "github_query:mcp-protocol-or-mcp-specification",
-      "source_rank": 64.7,
-      "source_topics": [
-        "ai-security"
-      ],
-      "source_name": "dmeiser/nextdns-mcp",
-      "id": "nextdns-mcp-readme-adds-tool-search-and-a-denyli-ffd7f15db8",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted lessons[0].point, lessons[2].point, lessons[3].point",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
-    },
-    {
       "topic": "ai-security",
       "domain": "ais.mcp-tools",
       "kind": "story",
@@ -9585,6 +9231,96 @@
         ],
         "at": "2026-11-24T18:17:00+00:00"
       }
+    },
+    {
+      "candidate_id": "dmeiser-nextdns-mcp-06bd629168",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "kind": "story",
+      "kind_reason": "A small open-source MCP server README, not a vendor patch notice.",
+      "title": "NextDNS MCP README adds tool search and a denylist for protected profiles",
+      "source_url": "https://github.com/dmeiser/nextdns-mcp",
+      "summary": "A FastMCP server generates one MCP tool per operation in a bundled NextDNS OpenAPI document. By default tools/list shows only a search_tools plus call_tool pair, and write scope is limited by three independent environment knobs including a protected-profile denylist. The optional HTTP transport still has no built-in authentication and Host/Origin validation is off by default, which the README states openly.",
+      "takeaway": "This is a re-surfaced, previously covered generic API wrapper, and its only new parts are tool search by default and layered write scoping.",
+      "lessons": [
+        {
+          "point": "Hiding the tool catalog behind a search tool changes only what is listed, not what is callable, so access control still has to be enforced server-side.",
+          "excerpt": "By default the server discloses those tools progressively: `tools/list` returns only",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Layered write controls limit what a steered agent can change: a global read-only setting, a per-profile writable list, and a protected denylist that wins even under ALL.",
+          "excerpt": "`NEXTDNS_PROTECTED_PROFILES` denies writes to the profiles it lists even",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "The HTTP transport is unauthenticated, so loopback binding and Host/Origin validation are the only barriers.",
+          "excerpt": "the HTTP endpoint has **no built-in authentication**",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Unknown top-level arguments are silently dropped and reported back rather than rejected, which an agent harness should expect.",
+          "excerpt": "top-level arguments are not an error at all: they are dropped and named back in",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "mcp-server",
+        "fastmcp",
+        "tool-search",
+        "progressive-disclosure",
+        "least-privilege",
+        "dns-rebinding",
+        "nextdns"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Limit MCP writes on the server, and use stdio or put HTTP mode behind auth",
+        "detail": "If you run this or any OpenAPI-generated MCP server, set NEXTDNS_READ_ONLY=true, or list only sandbox profiles in NEXTDNS_WRITABLE_PROFILES. Add critical profiles to NEXTDNS_PROTECTED_PROFILES. Prefer stdio. For HTTP mode, enable FASTMCP_HTTP_HOST_ORIGIN_PROTECTION with an explicit allowed-hosts list, behind an authenticating proxy."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 28,
+        "newness": 66,
+        "credibility": 64.7,
+        "composite": 37.61,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "prior_art": "Same repo already archived (dmeiser-nextdns-mcp-06bd629168, 2026-10) on unauthenticated HTTP mode and DNS rebinding; the pool also has DebugMCP, Jupyter MCP and Todoist MCP DNS-rebinding entries, and Ratel/Anthropic tool-search entries cover progressive disclosure.",
+      "related_claims": [
+        "localhost-agent-servers-are-reachable-from-any-webpage"
+      ],
+      "threat": "A web page in the user's browser could reach the unauthenticated loopback HTTP MCP endpoint via DNS rebinding and call tools that use the user's NextDNS API key.",
+      "conditions": "MCP_TRANSPORT=http with FASTMCP_HTTP_HOST_ORIGIN_PROTECTION left at its default (off); the default stdio transport is not exposed. A non-loopback bind widens reach to anyone who can reach the port.",
+      "mitigations": "Use stdio, or enable Host/Origin protection with an explicit allowed-hosts list, front the server with an authenticating TLS proxy, and use read-only mode, writable-profile allowlists and the protected-profile denylist.",
+      "verified": true,
+      "article_url": "https://github.com/dmeiser/nextdns-mcp",
+      "author": "dmeiser",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/dmeiser-nextdns-mcp-06bd629168.txt",
+      "discovered_via": "github",
+      "source_id": "github_query:mcp-protocol-or-mcp-specification",
+      "source_rank": 64.7,
+      "source_topics": [
+        "ai-security"
+      ],
+      "source_name": "dmeiser/nextdns-mcp",
+      "id": "nextdns-mcp-readme-adds-tool-search-and-a-denyli-ffd7f15db8",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted lessons[0].point, lessons[2].point, lessons[3].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "topic": "ai-security",
@@ -12828,87 +12564,6 @@
         "issues": []
       },
       "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-security",
-      "domain": "ais.mcp-tools",
-      "title": "mcp-openapi-server exposes OpenAPI endpoints to agents as MCP tools",
-      "summary": "ivo-toby/mcp-openapi-server (301 stars) turns an OpenAPI specification into MCP tools over stdio or streamable HTTP, with static auth headers, mutual TLS and an AuthProvider for upstream calls. It can load all endpoints, only three dynamic meta-tools for discovery and invocation, or an explicit list, filtered by tag, resource path and HTTP method. The README warns that these filters shape the tool list and are not authorization, and it supports server instructions that a client may place in the model's system prompt.",
-      "lessons": [
-        {
-          "point": "Hiding endpoints from the tool list is not access control; the upstream API still has to enforce authorization.",
-          "excerpt": "Tag filters are tool-surface controls, not authorization. Keep protecting sensitive endpoints with the upstream",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "A dynamic mode exposes only discovery and invoke meta-tools instead of one tool per endpoint, which keeps tool definitions small. In dynamic mode the README says only `--exclude-tag` applies, and does not say whether the other include filters do.",
-          "excerpt": "Load only dynamic meta-tools (`list-api-endpoints`, `get-api-endpoint-schema`, `invoke-api-endpoint`)",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Server instructions travel in the initialize result and can land in the system prompt, so whoever controls the server controls that text.",
-          "excerpt": "the text travels in the `initialize` result, and a client may add it to the system prompt of the model",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "takeaway": "A useful OpenAPI-to-MCP bridge, but its filters narrow what the model sees, not what it can do; keep authorization in the API.",
-      "tags": [
-        "mcp",
-        "openapi",
-        "mcp-server",
-        "tool-surface",
-        "authorization"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Scope the API credential, not just the tool list",
-        "detail": "When bridging an OpenAPI spec to an agent, give the server a credential scoped to the endpoints you intend to expose, use explicit tool mode for sensitive APIs, and remember dynamic mode's invoke tool can call any endpoint not excluded by tag (untagged endpoints are not affected by exclude-tag).",
-        "skill_slug": null
-      },
-      "verified": true,
-      "verify_note": "Dynamic-mode lesson softened: README only says --exclude-tag applies there.",
-      "scores": {
-        "novelty": 12,
-        "relevance": 35,
-        "newness": 13,
-        "credibility": 65.3,
-        "composite": 27.14,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "prior_art": "openapi-mcp-generator 5.0; Stainless's OpenAPI-to-MCP write-up.",
-      "related_claims": [
-        "load-tool-definitions-on-demand",
-        "mcp-tool-descriptions-are-a-prompt-injection-surface"
-      ],
-      "source_url": "https://github.com/ivo-toby/mcp-openapi-server",
-      "article_url": "https://github.com/ivo-toby/mcp-openapi-server",
-      "tweet_url": null,
-      "author": "ivo-toby",
-      "date": "2026-11",
-      "published": "2026-11-06",
-      "raw_path": "data/_raw/ivo-toby-mcp-openapi-server-a4de461b90.txt",
-      "discovered_via": "github",
-      "source_id": "github_query:mcp-protocol-or-mcp-specification",
-      "source_rank": 65.3,
-      "source_topics": [
-        "ai-security"
-      ],
-      "source_name": "ivo-toby/mcp-openapi-server",
-      "id": "mcp-openapi-server-exposes-openapi-endpoints-to-239835de87",
-      "retrieved_at": "2026-11-10T18:12:47+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: sentence_words 49 > 45 (When bridging an OpenAPI spec to an agent, give the server a credential scoped to the endpoints you intend to expose, us)"
-        ]
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
     },
     {
       "topic": "ai-security",

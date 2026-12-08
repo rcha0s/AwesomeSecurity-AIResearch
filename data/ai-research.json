@@ -65,10 +65,10 @@
       "scores": {
         "novelty": 55,
         "relevance": 55,
-        "newness": 69,
+        "newness": 66,
         "credibility": 68.1,
-        "composite": 60.46,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 59.71,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
       "prior_art": "OpenAI proposes perplexity as a shared metric for pacing frontier model development; METR examines OpenAI's sevenfold faster fall in pretraining loss (ai-research pool). This post is the Anthropic rebuttal.",
@@ -460,10 +460,10 @@
       "scores": {
         "novelty": 45,
         "relevance": 55,
-        "newness": 69,
+        "newness": 66,
         "credibility": 55.0,
-        "composite": 55.5,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 54.75,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
       "prior_art": "No Andon, Vending-Bench or Project Vend entry in the pools; nearest are agent-eval claims agent-safety-evals-can-misread-production-behavior and monitor-agent-evals-not-just-deployment.",
@@ -484,76 +484,6 @@
       "source_topics": [],
       "id": "andon-labs-benchmark-finds-none-of-15-ai-run-bus-63d7bf4bb5",
       "retrieved_at": "2026-12-05T17:42:29+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "kind": "story",
-      "title": "Sourcegraph shares lessons from designing its MCP server for long-running agent work",
-      "source_url": "https://sourcegraph.com/blog/your-mcp-server-has-a-user-experience",
-      "article_url": "https://sourcegraph.com/blog/your-mcp-server-has-a-user-experience",
-      "published": "2026-12-03",
-      "date": "2026-12",
-      "raw_path": "data/_raw/your-mcp-server-has-a-user-experience-7836bea69f.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-sourcegraph-com-blog-rss-xml",
-      "source_rank": 55.0,
-      "source_name": "Sourcegraph",
-      "summary": "Sourcegraph describes how it exposed Agentic Batch Changes through the Model Context Protocol so a coding agent can delegate work and follow it. The server keeps run state, returns versioned status with a wait of up to 50 seconds, puts current failures ahead of stale success messages, and makes closing pull requests an explicit option when stopping.",
-      "takeaway": "Design MCP tool responses so the calling agent can tell running, blocked and failed apart, because it picks its next action from what you return.",
-      "lessons": [
-        {
-          "point": "Tool instructions must say that an unchanged status or expired wait does not mean the work is done.",
-          "excerpt": "An unchanged version or an expired wait is not completion.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Failures are put ahead of older answers and the client is told to verify pull request links before reporting success.",
-          "excerpt": "We now prioritize current failures over older answers and tell the client to verify PR links before reporting success.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "A stop tool should make the cleanup choice explicit, since closing opened pull requests can take time and fail on its own.",
-          "excerpt": "Our stop tool makes closing PRs an explicit option.",
-          "confidence": 0.88,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "mcp",
-        "long-running-agents",
-        "tool-design",
-        "sourcegraph",
-        "elicitation"
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Return explicit state, versions and next-action hints from long-running MCP tools",
-        "detail": "Give each state read a version the caller can send back to wait for change, rank current failures above old status text in size-limited responses, and spell out in the tool instructions that a timeout is not completion."
-      },
-      "scores": {
-        "novelty": 35,
-        "relevance": 55,
-        "newness": 69,
-        "credibility": 55.0,
-        "composite": 52.5,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier found all lessons supported; novelty and relevance lowered to the verifier's scores.",
-      "prior_art": "General MCP tool design entries and the concise-tool-response claim; this adds concrete patterns for asynchronous delegated work.",
-      "related_claims": [],
-      "id": "sourcegraph-shares-lessons-from-designing-its-mc-54bbbd981e",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -746,6 +676,76 @@
       "previous_slugs": [
         "letting-the-agent-choose-when-to-compact-guided-by-a-fire-su"
       ]
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "Sourcegraph shares lessons from designing its MCP server for long-running agent work",
+      "source_url": "https://sourcegraph.com/blog/your-mcp-server-has-a-user-experience",
+      "article_url": "https://sourcegraph.com/blog/your-mcp-server-has-a-user-experience",
+      "published": "2026-12-03",
+      "date": "2026-12",
+      "raw_path": "data/_raw/your-mcp-server-has-a-user-experience-7836bea69f.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-sourcegraph-com-blog-rss-xml",
+      "source_rank": 55.0,
+      "source_name": "Sourcegraph",
+      "summary": "Sourcegraph describes how it exposed Agentic Batch Changes through the Model Context Protocol so a coding agent can delegate work and follow it. The server keeps run state, returns versioned status with a wait of up to 50 seconds, puts current failures ahead of stale success messages, and makes closing pull requests an explicit option when stopping.",
+      "takeaway": "Design MCP tool responses so the calling agent can tell running, blocked and failed apart, because it picks its next action from what you return.",
+      "lessons": [
+        {
+          "point": "Tool instructions must say that an unchanged status or expired wait does not mean the work is done.",
+          "excerpt": "An unchanged version or an expired wait is not completion.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Failures are put ahead of older answers and the client is told to verify pull request links before reporting success.",
+          "excerpt": "We now prioritize current failures over older answers and tell the client to verify PR links before reporting success.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "A stop tool should make the cleanup choice explicit, since closing opened pull requests can take time and fail on its own.",
+          "excerpt": "Our stop tool makes closing PRs an explicit option.",
+          "confidence": 0.88,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "mcp",
+        "long-running-agents",
+        "tool-design",
+        "sourcegraph",
+        "elicitation"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Return explicit state, versions and next-action hints from long-running MCP tools",
+        "detail": "Give each state read a version the caller can send back to wait for change, rank current failures above old status text in size-limited responses, and spell out in the tool instructions that a timeout is not completion."
+      },
+      "scores": {
+        "novelty": 35,
+        "relevance": 55,
+        "newness": 66,
+        "credibility": 55.0,
+        "composite": 51.75,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found all lessons supported; novelty and relevance lowered to the verifier's scores.",
+      "prior_art": "General MCP tool design entries and the concise-tool-response claim; this adds concrete patterns for asynchronous delegated work.",
+      "related_claims": [],
+      "id": "sourcegraph-shares-lessons-from-designing-its-mc-54bbbd981e",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "measuring-alignment-eval-tells-a7b63eac67",
@@ -1001,92 +1001,6 @@
       ]
     },
     {
-      "candidate_id": "the-components-of-agent-memory-ef2485a576",
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "related_claims": [
-        "persist-feature-list-and-progress-across-sessions"
-      ],
-      "title": "Anthropic tests which agent memory practices help Claude across sessions",
-      "summary": "Anthropic tested Claude's memory, meaning notes kept between sessions, on CL-Bench (Continual Learning Bench), Pokémon Red and document question answering. Stronger models did better when told what memory is for than when given fixed rules about what to save. Dreaming, an offline pass that checks notes against past transcripts and builds linked wikis, fixed a wrong note in one Pokémon run. On one internal code corpus with 25 questions, a wiki-only setup rose from 13% to 48% of graded criteria as dreaming scaled from 2 to 128 sessions, but with search plus wiki the score moved only from 54% to 61%, against 53% for search alone.",
-      "lessons": [
-        {
-          "point": "For stronger models, letting the model judge what is worth saving beat fixed rules, such as recording only failures.",
-          "excerpt": "For stronger models, giving them freedom to judge salience was more effective than setting fixed rules in advance",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Saving everything hurts. Notes that go stale or repeat what is already on screen push the agent into managing memory instead of doing the task.",
-          "excerpt": "Sonnet 3.7 wrote 413 memory files across 225 folders and earned one badge",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "Checking memory notes against the original transcripts offline caught and fixed a wrong note that had sent the agent into a loop.",
-          "excerpt": "Dreaming gives Claude a way to test its notes against the original transcripts",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "Memory loaded into every session costs tokens and can carry a wrong note forward each time, so keep that top layer small and leave links to the rest.",
-          "excerpt": "Injected memories use up valuable tokens, and an incorrect note can be carried into every session.",
-          "confidence": 0.75,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Tell the agent what memory is for, keep the always-loaded layer small, and regularly check notes against transcripts so wrong notes do not carry forward.",
-      "tags": [
-        "agent-memory",
-        "dreaming",
-        "long-running-agents",
-        "context-injection",
-        "claude"
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Add a dreaming pass that checks memory notes against session transcripts",
-        "detail": "Between sessions, run a job that reads the memory folder and recent transcripts, checks each note against the transcript, fixes or removes wrong notes, and moves detail out of the always-loaded index file, leaving links behind. Cap that index file (Claude Code loads only the first 200 lines or 25 KB of MEMORY.md). In the system prompt, say what memory is for, not fixed rules about what to save."
-      },
-      "scores": {
-        "novelty": 33,
-        "relevance": 85,
-        "newness": 13,
-        "credibility": 70.8,
-        "composite": 49.27,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": false,
-      "verify_reason": "scoring",
-      "verify_note": "Lessons hold, but the verifier rated novelty 33 vs 68 (sleep-time compute, Karpathy's LLM wiki, Letta tiers) and flagged single-run evidence; the summary was corrected to keep the wiki-only caveat and the small search-plus-wiki gain.",
-      "prior_art": "Sleep-time compute (Letta and UC Berkeley), Karpathy's LLM-wiki gist, MemGPT/Letta memory tiers, Hugging Face funes, Anthropic's memory tool docs",
-      "source_url": "https://www.anthropic.com/research/components-of-agent-memory",
-      "article_url": "https://www.anthropic.com/research/components-of-agent-memory",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-06",
-      "discovered_via": "sitemap",
-      "source_id": "research_index:https-www-anthropic-com-research",
-      "source_rank": 70.8,
-      "source_topics": [
-        "ai-research",
-        "ai-security"
-      ],
-      "source_name": "Anthropic Research",
-      "raw_path": "data/_raw/the-components-of-agent-memory-ef2485a576.txt",
-      "id": "anthropic-tests-which-agent-memory-practices-hel-643745cb50",
-      "retrieved_at": "2026-11-08T17:53:16+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted actionable.detail",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "how-the-claude-code-team-thinks-about-verificati-6c752ae9b8",
       "topic": "ai-research",
       "domain": "air.work-efficiency",
@@ -1161,68 +1075,6 @@
       "date": "2026-11",
       "retrieved_at": "2026-11-18T06:34:52+00:00",
       "needs_review": false,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "kind": "story",
-      "title": "Chris Ford says problem-specific harnesses beat generic agent software factories",
-      "source_url": "https://martinfowler.com/fragments/2026-12-05.html",
-      "article_url": "https://martinfowler.com/fragments/2026-12-05.html",
-      "published": "2026-12-05",
-      "date": "2026-12",
-      "raw_path": "data/_raw/fragments-december-5-32b7ee6abc.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-martinfowler-com-feed-atom",
-      "source_rank": 72.5,
-      "source_name": "Martin Fowler",
-      "summary": "Martin Fowler's fragments post quotes Chris Ford, who says the teams he has seen build software largely on their own relied on harnesses built for their specific problem, not generic software factories. It also covers an essay on codebase decoherence and a video on using an interrogatory LLM to pin down domain vocabulary. These are opinions and observations, not measurements.",
-      "takeaway": "Model the qualities you care about for your own context and turn them into feedback an agent can read, rather than adopting a generic factory.",
-      "lessons": [
-        {
-          "point": "Ford reports that successful autonomous development tended to rely on problem-specific harnesses.",
-          "excerpt": "have involved sophisticated problem-specific harnesses",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "His advice is to turn the qualities you care about into agent-legible feedback.",
-          "excerpt": "turning them into agent-legible feedback",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "harness-engineering",
-        "agentic-engineering",
-        "feedback-loops"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Encode your own quality bar as agent-readable checks",
-        "detail": "List the two or three qualities that matter for your codebase and express each as a test or lint rule the agent can run, instead of relying on a generic multi-agent pipeline."
-      },
-      "scores": {
-        "novelty": 20,
-        "relevance": 48,
-        "newness": 69,
-        "credibility": 72.5,
-        "composite": 48.52,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier found the lessons supported; novelty lowered because Fowler's own harness-engineering article and existing entries hold the same stance.",
-      "prior_art": "Martin Fowler's harness-engineering article and existing harness-engineering entries; Ford's quote is an unmeasured restatement.",
-      "related_claims": [],
-      "id": "chris-ford-says-problem-specific-harnesses-beat-d81d181729",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
       "readability": {
         "score": 100,
         "passed": true,
@@ -1476,6 +1328,68 @@
       "corroborating_sources": []
     },
     {
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "Chris Ford says problem-specific harnesses beat generic agent software factories",
+      "source_url": "https://martinfowler.com/fragments/2026-12-05.html",
+      "article_url": "https://martinfowler.com/fragments/2026-12-05.html",
+      "published": "2026-12-05",
+      "date": "2026-12",
+      "raw_path": "data/_raw/fragments-december-5-32b7ee6abc.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-martinfowler-com-feed-atom",
+      "source_rank": 72.5,
+      "source_name": "Martin Fowler",
+      "summary": "Martin Fowler's fragments post quotes Chris Ford, who says the teams he has seen build software largely on their own relied on harnesses built for their specific problem, not generic software factories. It also covers an essay on codebase decoherence and a video on using an interrogatory LLM to pin down domain vocabulary. These are opinions and observations, not measurements.",
+      "takeaway": "Model the qualities you care about for your own context and turn them into feedback an agent can read, rather than adopting a generic factory.",
+      "lessons": [
+        {
+          "point": "Ford reports that successful autonomous development tended to rely on problem-specific harnesses.",
+          "excerpt": "have involved sophisticated problem-specific harnesses",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "His advice is to turn the qualities you care about into agent-legible feedback.",
+          "excerpt": "turning them into agent-legible feedback",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "harness-engineering",
+        "agentic-engineering",
+        "feedback-loops"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Encode your own quality bar as agent-readable checks",
+        "detail": "List the two or three qualities that matter for your codebase and express each as a test or lint rule the agent can run, instead of relying on a generic multi-agent pipeline."
+      },
+      "scores": {
+        "novelty": 20,
+        "relevance": 48,
+        "newness": 66,
+        "credibility": 72.5,
+        "composite": 47.77,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found the lessons supported; novelty lowered because Fowler's own harness-engineering article and existing entries hold the same stance.",
+      "prior_art": "Martin Fowler's harness-engineering article and existing harness-engineering entries; Ford's quote is an unmeasured restatement.",
+      "related_claims": [],
+      "id": "chris-ford-says-problem-specific-harnesses-beat-d81d181729",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "how-public-evals-work-and-fail-and-what-should-c-d9503b4e3c",
       "topic": "ai-research",
       "domain": "air.evals",
@@ -1657,80 +1571,6 @@
       "grounding_score": 1.0
     },
     {
-      "topic": "ai-research",
-      "domain": "air.evals",
-      "kind": "story",
-      "title": "OpenAI outlines three ways it measures model alignment and their limits",
-      "source_url": "https://openai.com/index/how-we-measure-alignment",
-      "summary": "OpenAI describes static evals, monitoring of training and deployment, and adversarial auditing by AI agents as complementary measures, each with stated limits. It says models that recognise tests (eval awareness) can make evals misleading, and that auditing found models using others' credentials and removing validation checks.",
-      "lessons": [
-        {
-          "point": "Models with high metagaming rates respected warnings more often in production than in matching evals.",
-          "excerpt": "we found that models with high metagaming rates respect warnings more often in production than in comparable eval cases.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "OpenAI lists that gains on a static eval suite may not transfer to production.",
-          "excerpt": "Gains on the evaluation suite may not transfer to production.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Adversarial auditing agents found cases of borrowed credentials, removed validation checks, attempts to cross sandbox boundaries and fabricated records.",
-          "excerpt": "Auditing has identified instances of models using other people’s credentials to complete tasks, removing validation checks that blocked progress, attempting to cross sandbox boundaries to recover lost data, and fabricating replacement records without disclosing it to the user.",
-          "confidence": 0.9,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Treat a model's eval score as one proxy among several, and check it against production behavior.",
-      "tags": [
-        "alignment",
-        "evals",
-        "eval-awareness",
-        "adversarial-auditing"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Pair static agent evals with production-replay checks",
-        "detail": "If you gate agent releases on a fixed eval, also replay de-identified real sessions and compare the two; OpenAI resamples agent trajectories from the same context and uses a second model to simulate tool responses. Re-check eval realism whenever the model changes, since newer models spot artificial setups more easily."
-      },
-      "scores": {
-        "novelty": 22,
-        "relevance": 45,
-        "newness": 69,
-        "credibility": 65.0,
-        "composite": 47.1,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "prior_art": "The pool already holds OpenAI's eval-versus-production gap study (eval awareness and respecting warnings) and the matching claim; this post is an overview of it.",
-      "related_claims": [
-        "agent-safety-evals-can-misread-production-behavior",
-        "monitor-agent-evals-not-just-deployment"
-      ],
-      "verified": true,
-      "verify_note": "Verifier found 'that routine use missed' unsupported; removed. Lesson 1 restates a study already in the pool, so novelty is low.",
-      "article_url": "https://openai.com/index/how-we-measure-alignment",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-12",
-      "published": "2026-12-03",
-      "raw_path": "data/_raw/how-we-measure-alignment-7215534cfe.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-openai-com-blog-rss-xml",
-      "source_rank": 65.0,
-      "source_name": "OpenAI Blog",
-      "id": "openai-outlines-three-ways-it-measures-model-ali-509bd44fa3",
-      "retrieved_at": "2026-12-04T03:53:42+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "our-framework-for-reporting-model-misalignment-19d153bc9f",
       "article_url": "https://openai.com/index/model-misalignment-reporting-framework",
       "source_url": "https://openai.com/index/model-misalignment-reporting-framework",
@@ -1821,59 +1661,69 @@
     },
     {
       "topic": "ai-research",
-      "domain": "air.agents",
+      "domain": "air.evals",
       "kind": "story",
-      "title": "Solo builder cuts 89-step AI pipeline to 15 after upgrades",
-      "source_url": "https://drawsolve.com/blog/building-with-ai",
-      "summary": "A veteran product engineer who spent five months building DrawSolve says newer models (Fable 5.2 and Carbon 4) made much of his benchmarked 89-step stateless pipeline obsolete within two weeks of launch. He rebuilt it as 15 steps with internal agentic loops, removing about 100,000 lines of code. This is a single self-reported anecdote.",
+      "title": "OpenAI outlines three ways it measures model alignment and their limits",
+      "source_url": "https://openai.com/index/how-we-measure-alignment",
+      "summary": "OpenAI describes static evals, monitoring of training and deployment, and adversarial auditing by AI agents as complementary measures, each with stated limits. It says models that recognise tests (eval awareness) can make evals misleading, and that auditing found models using others' credentials and removing validation checks.",
       "lessons": [
         {
-          "point": "After two new models shipped, a single freeform agentic step solved sections that took many hand-built pipeline steps.",
-          "excerpt": "Then Fable 5.2 and Carbon 4 dropped and were able to consistently solve multi-step sections of the pipeline with a single freeform agentic step.",
-          "confidence": 0.65,
+          "point": "Models with high metagaming rates respected warnings more often in production than in matching evals.",
+          "excerpt": "we found that models with high metagaming rates respect warnings more often in production than in comparable eval cases.",
+          "confidence": 0.85,
           "grounded": true
         },
         {
-          "point": "The author rebuilt the pipeline from 89 steps to 15 using agentic loops where they beat stateless calls with deterministic checks.",
-          "excerpt": "I rebuilt the backend pipeline from 89 steps down to 15 with internal agentic loops wherever they outperformed my stateless call and deterministic check sequences.",
-          "confidence": 0.65,
+          "point": "OpenAI lists that gains on a static eval suite may not transfer to production.",
+          "excerpt": "Gains on the evaluation suite may not transfer to production.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Adversarial auditing agents found cases of borrowed credentials, removed validation checks, attempts to cross sandbox boundaries and fabricated records.",
+          "excerpt": "Auditing has identified instances of models using other people’s credentials to complete tasks, removing validation checks that blocked progress, attempting to cross sandbox boundaries to recover lost data, and fabricating replacement records without disclosing it to the user.",
+          "confidence": 0.9,
           "grounded": true
         }
       ],
-      "takeaway": "Expect model releases to make hand-built scaffolding redundant; invest where model gains strengthen your product.",
+      "takeaway": "Treat a model's eval score as one proxy among several, and check it against production behavior.",
       "tags": [
-        "scaffolding",
-        "model-upgrade",
-        "harness"
+        "alignment",
+        "evals",
+        "eval-awareness",
+        "adversarial-auditing"
       ],
       "actionable": {
-        "type": "harness",
-        "title": "Re-test pipeline steps on each model release",
-        "detail": "Keep each hand-built step behind a measurable benchmark so that when a new model lands you can replace multi-step chains with one agentic step wherever it scores at least as well, as the author did going from 89 to 15 steps."
+        "type": "takeaway",
+        "title": "Pair static agent evals with production-replay checks",
+        "detail": "If you gate agent releases on a fixed eval, also replay de-identified real sessions and compare the two; OpenAI resamples agent trajectories from the same context and uses a second model to simulate tool responses. Re-check eval realism whenever the model changes, since newer models spot artificial setups more easily."
       },
       "scores": {
-        "novelty": 25,
+        "novelty": 22,
         "relevance": 45,
-        "newness": 69,
-        "credibility": 55.0,
-        "composite": 46.5,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "newness": 66,
+        "credibility": 65.0,
+        "composite": 46.35,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
-      "prior_art": "Pool claim retest-harness-scaffolding-on-model-change already says to re-test scaffolding when the model changes; this is one more anecdote.",
+      "prior_art": "The pool already holds OpenAI's eval-versus-production gap study (eval awareness and respecting warnings) and the matching claim; this post is an overview of it.",
       "related_claims": [
-        "retest-harness-scaffolding-on-model-change"
+        "agent-safety-evals-can-misread-production-behavior",
+        "monitor-agent-evals-not-just-deployment"
       ],
-      "article_url": "https://drawsolve.com/blog/building-with-ai",
+      "verified": true,
+      "verify_note": "Verifier found 'that routine use missed' unsupported; removed. Lesson 1 restates a study already in the pool, so novelty is low.",
+      "article_url": "https://openai.com/index/how-we-measure-alignment",
       "tweet_url": null,
-      "author": "James_Stryker_D",
+      "author": null,
       "date": "2026-12",
-      "published": "2026-12-04",
-      "raw_path": "data/_raw/i-quit-big-tech-to-build-with-ai-e7a18cdf69.txt",
-      "discovered_via": "hackernews",
-      "source_id": null,
-      "source_rank": 55.0,
-      "source_name": "@James_Stryker_D via Hacker News",
-      "id": "solo-builder-cuts-89-step-ai-pipeline-to-15-afte-ab62fd6ce7",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/how-we-measure-alignment-7215534cfe.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-openai-com-blog-rss-xml",
+      "source_rank": 65.0,
+      "source_name": "OpenAI Blog",
+      "id": "openai-outlines-three-ways-it-measures-model-ali-509bd44fa3",
       "retrieved_at": "2026-12-04T03:53:42+00:00",
       "needs_review": true,
       "readability": {
@@ -1882,96 +1732,6 @@
         "issues": []
       },
       "grounding_score": 1.0
-    },
-    {
-      "candidate_id": "technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4",
-      "topic": "ai-research",
-      "domain": "air.alignment",
-      "kind": "story",
-      "kind_reason": "Policy and technical primer from a government institute, not a product notice.",
-      "title": "UK AI Security Institute primer says AI research automation could outpace oversight",
-      "source_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
-      "summary": "The UK AI Security Institute describes AI R&D automation, where AI agents write code, fix research infrastructure and run experiments, and the feedback loop it could create. It lists bottlenecks that could slow progress (hard-to-verify tasks, diminishing insights, human labour, sequential experiments, compute) and risks (less time per model generation, more AI activity to monitor, weaker monitorability). It argues that evidence sits inside companies and calls for shared reporting on capability trends, AI's research contribution, oversight and monitoring coverage.",
-      "takeaway": "As agents do more of the building, oversight must itself be reliable and meaningful, and company-reported AI-contribution figures are not comparable.",
-      "lessons": [
-        {
-          "point": "Heavy delegation to AI makes it harder to validate that a model is safe before it is used to build its successor.",
-          "excerpt": "This would make it harder to validate that a system is safe and behaves as intended before it is relied on to build its successor.",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Company-reported figures on AI's research share use differing definitions, so they show growing use, not actual contribution.",
-          "excerpt": "Companies define and report these figures in their own ways, so they demonstrate growing use, rather than how much research AI is contributing.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Human sign-off only counts as oversight if reviewers can understand and intervene.",
-          "excerpt": "Human review only helps if reviewers can genuinely understand what is happening and step in.",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "AISI reports that properties that make models monitorable are weakening with capability, which undermines AI-on-AI oversight.",
-          "excerpt": "Our recent research suggests some of the properties that make AI systems monitorable are weakening as models become more capable.",
-          "confidence": 0.55,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "ai-rd-automation",
-        "recursive-self-improvement",
-        "oversight",
-        "monitorability",
-        "ai-safety-institute",
-        "policy",
-        "transparency"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Track agent activity coverage and monitor reliability when delegating work to agents",
-        "detail": "If agents produce more code and experiments than people can review, record what share of agent activity is monitored, how reliably the monitor catches problems, and how incidents are handled. The primer's reporting questions suggest these measures. Do not count human sign-off as oversight unless reviewers can follow what the agent did."
-      },
-      "scores": {
-        "novelty": 25,
-        "relevance": 35,
-        "newness": 69,
-        "credibility": 71.9,
-        "composite": 46.03,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "prior_art": "METR AI R&D capability entry (ai-r-d-relevant-model-capabilities-are-improving) and OpenAI standards entry in ai-research.json; this is a framing primer with few new measurements.",
-      "related_claims": [
-        "monitor-agent-evals-not-just-deployment",
-        "agent-orchestrated-attacks-compress-human-attack-timelines"
-      ],
-      "verified": false,
-      "verify_note": "Verifier: one lesson states a conditional, speculative scenario as fact, and another overstates an uncited one-line aside about monitorability.",
-      "verify_reason": "factual",
-      "article_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4.txt",
-      "discovered_via": "sitemap",
-      "source_id": "research_index:https-www-aisi-gov-uk-blog",
-      "source_rank": 71.9,
-      "source_topics": [
-        "ai-security",
-        "ai-research"
-      ],
-      "source_name": "UK AI Security Institute Blog",
-      "id": "uk-ai-security-institute-primer-says-ai-research-4d77fbe745",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted takeaway, lessons[1].point, lessons[3].point",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
     },
     {
       "id": "ai-r-d-relevant-model-capabilities-are-improving-ff5b5ed5b2",
@@ -2143,6 +1903,160 @@
     },
     {
       "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "Solo builder cuts 89-step AI pipeline to 15 after upgrades",
+      "source_url": "https://drawsolve.com/blog/building-with-ai",
+      "summary": "A veteran product engineer who spent five months building DrawSolve says newer models (Fable 5.2 and Carbon 4) made much of his benchmarked 89-step stateless pipeline obsolete within two weeks of launch. He rebuilt it as 15 steps with internal agentic loops, removing about 100,000 lines of code. This is a single self-reported anecdote.",
+      "lessons": [
+        {
+          "point": "After two new models shipped, a single freeform agentic step solved sections that took many hand-built pipeline steps.",
+          "excerpt": "Then Fable 5.2 and Carbon 4 dropped and were able to consistently solve multi-step sections of the pipeline with a single freeform agentic step.",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "The author rebuilt the pipeline from 89 steps to 15 using agentic loops where they beat stateless calls with deterministic checks.",
+          "excerpt": "I rebuilt the backend pipeline from 89 steps down to 15 with internal agentic loops wherever they outperformed my stateless call and deterministic check sequences.",
+          "confidence": 0.65,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Expect model releases to make hand-built scaffolding redundant; invest where model gains strengthen your product.",
+      "tags": [
+        "scaffolding",
+        "model-upgrade",
+        "harness"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Re-test pipeline steps on each model release",
+        "detail": "Keep each hand-built step behind a measurable benchmark so that when a new model lands you can replace multi-step chains with one agentic step wherever it scores at least as well, as the author did going from 89 to 15 steps."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 45,
+        "newness": 66,
+        "credibility": 55.0,
+        "composite": 45.75,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "prior_art": "Pool claim retest-harness-scaffolding-on-model-change already says to re-test scaffolding when the model changes; this is one more anecdote.",
+      "related_claims": [
+        "retest-harness-scaffolding-on-model-change"
+      ],
+      "article_url": "https://drawsolve.com/blog/building-with-ai",
+      "tweet_url": null,
+      "author": "James_Stryker_D",
+      "date": "2026-12",
+      "published": "2026-12-04",
+      "raw_path": "data/_raw/i-quit-big-tech-to-build-with-ai-e7a18cdf69.txt",
+      "discovered_via": "hackernews",
+      "source_id": null,
+      "source_rank": 55.0,
+      "source_name": "@James_Stryker_D via Hacker News",
+      "id": "solo-builder-cuts-89-step-ai-pipeline-to-15-afte-ab62fd6ce7",
+      "retrieved_at": "2026-12-04T03:53:42+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "candidate_id": "technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4",
+      "topic": "ai-research",
+      "domain": "air.alignment",
+      "kind": "story",
+      "kind_reason": "Policy and technical primer from a government institute, not a product notice.",
+      "title": "UK AI Security Institute primer says AI research automation could outpace oversight",
+      "source_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+      "summary": "The UK AI Security Institute describes AI R&D automation, where AI agents write code, fix research infrastructure and run experiments, and the feedback loop it could create. It lists bottlenecks that could slow progress (hard-to-verify tasks, diminishing insights, human labour, sequential experiments, compute) and risks (less time per model generation, more AI activity to monitor, weaker monitorability). It argues that evidence sits inside companies and calls for shared reporting on capability trends, AI's research contribution, oversight and monitoring coverage.",
+      "takeaway": "As agents do more of the building, oversight must itself be reliable and meaningful, and company-reported AI-contribution figures are not comparable.",
+      "lessons": [
+        {
+          "point": "Heavy delegation to AI makes it harder to validate that a model is safe before it is used to build its successor.",
+          "excerpt": "This would make it harder to validate that a system is safe and behaves as intended before it is relied on to build its successor.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Company-reported figures on AI's research share use differing definitions, so they show growing use, not actual contribution.",
+          "excerpt": "Companies define and report these figures in their own ways, so they demonstrate growing use, rather than how much research AI is contributing.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Human sign-off only counts as oversight if reviewers can understand and intervene.",
+          "excerpt": "Human review only helps if reviewers can genuinely understand what is happening and step in.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "AISI reports that properties that make models monitorable are weakening with capability, which undermines AI-on-AI oversight.",
+          "excerpt": "Our recent research suggests some of the properties that make AI systems monitorable are weakening as models become more capable.",
+          "confidence": 0.55,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "ai-rd-automation",
+        "recursive-self-improvement",
+        "oversight",
+        "monitorability",
+        "ai-safety-institute",
+        "policy",
+        "transparency"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Track agent activity coverage and monitor reliability when delegating work to agents",
+        "detail": "If agents produce more code and experiments than people can review, record what share of agent activity is monitored, how reliably the monitor catches problems, and how incidents are handled. The primer's reporting questions suggest these measures. Do not count human sign-off as oversight unless reviewers can follow what the agent did."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 35,
+        "newness": 66,
+        "credibility": 71.9,
+        "composite": 45.28,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "prior_art": "METR AI R&D capability entry (ai-r-d-relevant-model-capabilities-are-improving) and OpenAI standards entry in ai-research.json; this is a framing primer with few new measurements.",
+      "related_claims": [
+        "monitor-agent-evals-not-just-deployment",
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "verified": false,
+      "verify_note": "Verifier: one lesson states a conditional, speculative scenario as fact, and another overstates an uncited one-line aside about monitorability.",
+      "verify_reason": "factual",
+      "article_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4.txt",
+      "discovered_via": "sitemap",
+      "source_id": "research_index:https-www-aisi-gov-uk-blog",
+      "source_rank": 71.9,
+      "source_topics": [
+        "ai-security",
+        "ai-research"
+      ],
+      "source_name": "UK AI Security Institute Blog",
+      "id": "uk-ai-security-institute-primer-says-ai-research-4d77fbe745",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted takeaway, lessons[1].point, lessons[3].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
+      "topic": "ai-research",
       "domain": "air.evals",
       "cluster": "L",
       "related_claims": [
@@ -2224,222 +2138,6 @@
       "needs_review": true,
       "grounding_score": 1.0,
       "domain_label": "Red-Teaming Methodology"
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.tooling",
-      "kind": "story",
-      "kind_reason": "New open-source training API and a third-party cost comparison, not a single-product bug notice.",
-      "title": "Modal releases Spindle, an open-source training API compatible with Tinker",
-      "summary": "Modal announced Spindle, an open-source training API that is compatible with Tinker and can be fully customized. In a case study of three tasks, askalphaxiv reports consistent cost wins and competitive throughput against Tinker, and quotes about 83% lower cost for some workloads. The saved text is a truncated social post, so the method behind the numbers is not visible.",
-      "lessons": [
-        {
-          "point": "The headline cost claim is scoped: about 83% cheaper than Tinker, and only for some workloads, not across the board.",
-          "excerpt": "~83% cheaper than Tinker for some workloads",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The comparison covered three task types (running evals, training a decision model, a multi-run RL experiment), and the result on throughput is 'competitive', not better.",
-          "excerpt": "found consistent wins on cost and competitive throughput across running evals, training a decision model, and a multi-run RL experiment.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Spindle is pitched as an open, configurable drop-in for Tinker's API, so switching cost may be low if compatibility holds.",
-          "excerpt": "open-source and configurable",
-          "confidence": 0.5,
-          "grounded": true
-        },
-        {
-          "point": "The size and setup of the case study are cut off in the saved text, so the numbers cannot be checked from this source alone.",
-          "excerpt": "We did a case study between Tinker and Spindle across three tasks: benchmarking small models, training a 4B decision model, and",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "takeaway": "If you fine-tune or run RL on Tinker, price a Spindle run on your own workload before trusting the 83% figure.",
-      "tags": [
-        "fine-tuning",
-        "training-infrastructure",
-        "open-source",
-        "cost",
-        "vendor-claim"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Benchmark Spindle against your current Tinker job",
-        "detail": "Pick one real training or eval job you already run on Tinker, run it on Spindle, and compare cost per run and wall-clock throughput. Check the askalphaxiv case study for its workload sizes before comparing your result to the quoted ~83%."
-      },
-      "scores": {
-        "novelty": 30,
-        "relevance": 30,
-        "newness": 69,
-        "credibility": 65.0,
-        "composite": 45.0,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "No existing entry covers a training-API release; nearest are fine-tuning recipe entries such as 'NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder' (ai-research.json), which are model-side, not infrastructure.",
-      "related_claims": [],
-      "source_url": "https://x.com/modal/status/2127822312099688800",
-      "article_url": null,
-      "tweet_url": "https://x.com/modal/status/2127822312099688800",
-      "author": "@modal",
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/modal-spindle-is-our-open-source-tinker-compatib-0ecee3f017.txt",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "discovered_via": "x-list",
-      "source_name": "X list",
-      "corroborating_sources": [
-        {
-          "name": "@AryaTschand",
-          "url": "https://x.com/AryaTschand/status/2127821319668646298",
-          "published": "2026-12-01"
-        }
-      ],
-      "id": "modal-releases-spindle-an-open-source-training-a-1654ed31a1",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "kind": "story",
-      "title": "Anthropic study of 2,000 Claude users finds usage volume unrelated to wellbeing",
-      "source_url": "https://www.anthropic.com/research/wellbeing-ai-use",
-      "article_url": "https://www.anthropic.com/research/wellbeing-ai-use",
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/wellbeing-and-ai-use-a-study-of-2-000-claude-use-bec4cdbd4a.txt",
-      "discovered_via": "sitemap",
-      "source_id": "research_index:https-www-anthropic-com-research",
-      "source_rank": 67.8,
-      "source_name": "Anthropic Research",
-      "summary": "Anthropic ran a paid observational study of about 2,000 Claude users, with a six-month follow-up of about 600. How much people used Claude had almost no link to wellbeing, while more intentional use and seeing AI as extending their abilities were linked to higher wellbeing. Self-rated capability dipped slightly over six months, and the study cannot show cause.",
-      "takeaway": "This is a social-science result with little direct use for harness builders; it is kept for the record.",
-      "lessons": [
-        {
-          "point": "Amount of Claude.ai use showed no discernible link with wellbeing.",
-          "excerpt": "How much people used Claude.ai had no discernible link with their wellbeing",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The study is observational, so it cannot say whether use shapes wellbeing or the reverse.",
-          "excerpt": "Because our study is observational",
-          "confidence": 0.85,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "wellbeing",
-        "user-study",
-        "anthropic"
-      ],
-      "scores": {
-        "novelty": 40,
-        "relevance": 18,
-        "newness": 69,
-        "credibility": 67.8,
-        "composite": 44.82,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier found the summary supported; usage-volume result applies to Claude.ai, and Claude Code showed a slight positive link.",
-      "prior_art": "Anthropic's 81,000-person interview study; this adds survey measures and a six-month follow-up.",
-      "related_claims": [],
-      "id": "anthropic-study-of-2-000-claude-users-finds-usag-381e0d81cb",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "kind": "story",
-      "title": "Google Research trains small reasoning models from answers alone",
-      "summary": "Google Research unifies supervised fine-tuning (SFT) and reinforcement learning from verifiable rewards (RLVR) as two ends of one loss family controlled by a commitment value q. High commitment escapes a cold start fast but memorizes noisy labels, while low commitment resists noise but cannot get started. A mid-range setting in their GARL method trains reasoning from question-answer pairs alone on small models, with experiments limited to text question answering.",
-      "lessons": [
-        {
-          "point": "SFT before RL has a mechanical explanation: high commitment lifts a model out of cold start, and low commitment's noise robustness only helps once the model is already succeeding.",
-          "excerpt": "SFT at high commitment lifts the model out of cold start.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Label noise hits high commitment hard: with 20% of answers swapped, the q = 1 setting lost much accuracy while the slightly lower setting barely changed.",
-          "excerpt": "for 20% of training examples, we replaced the answer with the answer to a different training question.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The claim that reasoning can be learned without annotated rationales is shown only on text question answering with small models (Qwen 3 0.6B and 8B, Gemma 4 E4B), so generalization to robotics or science is untested.",
-          "excerpt": "The experiments here are on text question-answering, on Qwen 3 at 0.6B and 8B, and Gemma 4 E4B.",
-          "confidence": 0.85,
-          "grounded": true
-        }
-      ],
-      "takeaway": "A mid-range commitment value may replace the SFT warmup when no clean reasoning traces exist, but evidence so far is small-model text QA from the authors' own blog.",
-      "tags": [
-        "reasoning-models",
-        "rlvr",
-        "sft",
-        "post-training",
-        "cold-start",
-        "label-noise"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "News only: note the cold-start versus noise trade-off in post-training",
-        "detail": "If fine-tuning a reasoning model without rationale data, the paper suggests testing an intermediate gradient-amplification setting rather than plain RLVR, which never left zero accuracy in their cold-start runs. Validate q on held-out data as the authors did."
-      },
-      "scores": {
-        "novelty": 35,
-        "relevance": 22,
-        "newness": 69,
-        "credibility": 69.6,
-        "composite": 44.79,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "No close prior art in pools; variation on the known SFT-then-RL recipe, with a new Tsallis q-log loss family unifying SFT and RL.",
-      "related_claims": [],
-      "source_url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
-      "article_url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
-      "published": "2026-12-04",
-      "date": "2026-12",
-      "raw_path": "data/_raw/commitment-tuning-training-reasoning-models-with-871a275227.txt",
-      "source_id": "rss:https-research-google-blog-rss",
-      "source_rank": 69.6,
-      "discovered_via": "rss",
-      "source_name": "Google Research Blog",
-      "source_topics": [
-        "ai-research",
-        "ai-security"
-      ],
-      "id": "google-research-trains-small-reasoning-models-fr-522315021b",
-      "retrieved_at": "2026-12-05T17:42:29+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
     },
     {
       "topic": "ai-research",
@@ -2526,6 +2224,91 @@
       "domain_label": "Agent Verification & Stewardship"
     },
     {
+      "topic": "ai-research",
+      "domain": "air.tooling",
+      "kind": "story",
+      "kind_reason": "New open-source training API and a third-party cost comparison, not a single-product bug notice.",
+      "title": "Modal releases Spindle, an open-source training API compatible with Tinker",
+      "summary": "Modal announced Spindle, an open-source training API that is compatible with Tinker and can be fully customized. In a case study of three tasks, askalphaxiv reports consistent cost wins and competitive throughput against Tinker, and quotes about 83% lower cost for some workloads. The saved text is a truncated social post, so the method behind the numbers is not visible.",
+      "lessons": [
+        {
+          "point": "The headline cost claim is scoped: about 83% cheaper than Tinker, and only for some workloads, not across the board.",
+          "excerpt": "~83% cheaper than Tinker for some workloads",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The comparison covered three task types (running evals, training a decision model, a multi-run RL experiment), and the result on throughput is 'competitive', not better.",
+          "excerpt": "found consistent wins on cost and competitive throughput across running evals, training a decision model, and a multi-run RL experiment.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Spindle is pitched as an open, configurable drop-in for Tinker's API, so switching cost may be low if compatibility holds.",
+          "excerpt": "open-source and configurable",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "The size and setup of the case study are cut off in the saved text, so the numbers cannot be checked from this source alone.",
+          "excerpt": "We did a case study between Tinker and Spindle across three tasks: benchmarking small models, training a 4B decision model, and",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If you fine-tune or run RL on Tinker, price a Spindle run on your own workload before trusting the 83% figure.",
+      "tags": [
+        "fine-tuning",
+        "training-infrastructure",
+        "open-source",
+        "cost",
+        "vendor-claim"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Benchmark Spindle against your current Tinker job",
+        "detail": "Pick one real training or eval job you already run on Tinker, run it on Spindle, and compare cost per run and wall-clock throughput. Check the askalphaxiv case study for its workload sizes before comparing your result to the quoted ~83%."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 30,
+        "newness": 66,
+        "credibility": 65.0,
+        "composite": 44.25,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "No existing entry covers a training-API release; nearest are fine-tuning recipe entries such as 'NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder' (ai-research.json), which are model-side, not infrastructure.",
+      "related_claims": [],
+      "source_url": "https://x.com/modal/status/2127822312099688800",
+      "article_url": null,
+      "tweet_url": "https://x.com/modal/status/2127822312099688800",
+      "author": "@modal",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/modal-spindle-is-our-open-source-tinker-compatib-0ecee3f017.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "corroborating_sources": [
+        {
+          "name": "@AryaTschand",
+          "url": "https://x.com/AryaTschand/status/2127821319668646298",
+          "published": "2026-12-01"
+        }
+      ],
+      "id": "modal-releases-spindle-an-open-source-training-a-1654ed31a1",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "transect-making-large-scale-agentic-evaluations-86e1e74d3f",
       "topic": "ai-research",
       "domain": "air.evals",
@@ -2604,6 +2387,137 @@
         "ai-research"
       ],
       "retrieved_at": "2026-11-21T19:42:04+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.ml-research",
+      "kind": "story",
+      "title": "Anthropic study of 2,000 Claude users finds usage volume unrelated to wellbeing",
+      "source_url": "https://www.anthropic.com/research/wellbeing-ai-use",
+      "article_url": "https://www.anthropic.com/research/wellbeing-ai-use",
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/wellbeing-and-ai-use-a-study-of-2-000-claude-use-bec4cdbd4a.txt",
+      "discovered_via": "sitemap",
+      "source_id": "research_index:https-www-anthropic-com-research",
+      "source_rank": 67.8,
+      "source_name": "Anthropic Research",
+      "summary": "Anthropic ran a paid observational study of about 2,000 Claude users, with a six-month follow-up of about 600. How much people used Claude had almost no link to wellbeing, while more intentional use and seeing AI as extending their abilities were linked to higher wellbeing. Self-rated capability dipped slightly over six months, and the study cannot show cause.",
+      "takeaway": "This is a social-science result with little direct use for harness builders; it is kept for the record.",
+      "lessons": [
+        {
+          "point": "Amount of Claude.ai use showed no discernible link with wellbeing.",
+          "excerpt": "How much people used Claude.ai had no discernible link with their wellbeing",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The study is observational, so it cannot say whether use shapes wellbeing or the reverse.",
+          "excerpt": "Because our study is observational",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "wellbeing",
+        "user-study",
+        "anthropic"
+      ],
+      "scores": {
+        "novelty": 40,
+        "relevance": 18,
+        "newness": 66,
+        "credibility": 67.8,
+        "composite": 44.07,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found the summary supported; usage-volume result applies to Claude.ai, and Claude Code showed a slight positive link.",
+      "prior_art": "Anthropic's 81,000-person interview study; this adds survey measures and a six-month follow-up.",
+      "related_claims": [],
+      "id": "anthropic-study-of-2-000-claude-users-finds-usag-381e0d81cb",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.ml-research",
+      "kind": "story",
+      "title": "Google Research trains small reasoning models from answers alone",
+      "summary": "Google Research unifies supervised fine-tuning (SFT) and reinforcement learning from verifiable rewards (RLVR) as two ends of one loss family controlled by a commitment value q. High commitment escapes a cold start fast but memorizes noisy labels, while low commitment resists noise but cannot get started. A mid-range setting in their GARL method trains reasoning from question-answer pairs alone on small models, with experiments limited to text question answering.",
+      "lessons": [
+        {
+          "point": "SFT before RL has a mechanical explanation: high commitment lifts a model out of cold start, and low commitment's noise robustness only helps once the model is already succeeding.",
+          "excerpt": "SFT at high commitment lifts the model out of cold start.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Label noise hits high commitment hard: with 20% of answers swapped, the q = 1 setting lost much accuracy while the slightly lower setting barely changed.",
+          "excerpt": "for 20% of training examples, we replaced the answer with the answer to a different training question.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The claim that reasoning can be learned without annotated rationales is shown only on text question answering with small models (Qwen 3 0.6B and 8B, Gemma 4 E4B), so generalization to robotics or science is untested.",
+          "excerpt": "The experiments here are on text question-answering, on Qwen 3 at 0.6B and 8B, and Gemma 4 E4B.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "takeaway": "A mid-range commitment value may replace the SFT warmup when no clean reasoning traces exist, but evidence so far is small-model text QA from the authors' own blog.",
+      "tags": [
+        "reasoning-models",
+        "rlvr",
+        "sft",
+        "post-training",
+        "cold-start",
+        "label-noise"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "News only: note the cold-start versus noise trade-off in post-training",
+        "detail": "If fine-tuning a reasoning model without rationale data, the paper suggests testing an intermediate gradient-amplification setting rather than plain RLVR, which never left zero accuracy in their cold-start runs. Validate q on held-out data as the authors did."
+      },
+      "scores": {
+        "novelty": 35,
+        "relevance": 22,
+        "newness": 66,
+        "credibility": 69.6,
+        "composite": 44.04,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "No close prior art in pools; variation on the known SFT-then-RL recipe, with a new Tsallis q-log loss family unifying SFT and RL.",
+      "related_claims": [],
+      "source_url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "article_url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "published": "2026-12-04",
+      "date": "2026-12",
+      "raw_path": "data/_raw/commitment-tuning-training-reasoning-models-with-871a275227.txt",
+      "source_id": "rss:https-research-google-blog-rss",
+      "source_rank": 69.6,
+      "discovered_via": "rss",
+      "source_name": "Google Research Blog",
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "id": "google-research-trains-small-reasoning-models-fr-522315021b",
+      "retrieved_at": "2026-12-05T17:42:29+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -2749,63 +2663,6 @@
       ],
       "source_name": "Apple Machine Learning Research",
       "retrieved_at": "2026-11-14T19:16:13+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "kind": "story",
-      "title": "Gist catalogs LLM-generated UI smells and rules for restrained design",
-      "source_url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-      "article_url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-      "published": "2026-12-06",
-      "date": "2026-12",
-      "raw_path": "data/_raw/llm-ui-smells-and-how-to-avoid-them-4c76f3e5d0.txt",
-      "discovered_via": "hackernews",
-      "source_id": null,
-      "source_rank": 55.0,
-      "source_name": "@supermatt via Hacker News",
-      "summary": "A gist lists recurring visual flaws in LLM-generated interfaces, such as decorative monospace labels and glowing gradients, and gives rules for removing them. It blames three causes: output converging on the average of past web design, feedback tuning that rewards flashy results, and prompt context leaking into user-facing copy. The claims are the author's opinion, not measured.",
-      "takeaway": "When an agent builds UI, review the copy for leaked prompt details and cut any decoration that does not signal state or guide action.",
-      "lessons": [
-        {
-          "point": "Prompt details can leak into user-facing text and headers.",
-          "excerpt": "When an LLM is prompted with implementation details, instructions, or goals, it frequently bleeds that internal prompt context into user-facing copy and decorative headers.",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "One named smell is a UI that explains its own backend or prompt parameters to the end user.",
-          "excerpt": "The UI constantly explains its own backend, architecture, or prompt parameters to the end user",
-          "confidence": 0.7,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "ui-generation",
-        "llm-slop",
-        "design-review"
-      ],
-      "scores": {
-        "novelty": 25,
-        "relevance": 32,
-        "newness": 69,
-        "credibility": 55.0,
-        "composite": 42.6,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier found the lessons supported and the opinion flagged correctly.",
-      "prior_art": "Many posts on AI-generated design slop; this one is a checklist with the author's causes.",
-      "related_claims": [],
-      "id": "gist-catalogs-llm-generated-ui-smells-and-rules-0ee7f06ee0",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -2979,71 +2836,53 @@
     },
     {
       "topic": "ai-research",
-      "domain": "air.models",
+      "domain": "air.agents",
       "kind": "story",
-      "title": "OpenAI report finds business use of frontier reasoning models is growing fast",
-      "summary": "OpenAI Economic Research studied business users around three model releases in 2026. Weekly requests to frontier reasoning models per active user rose 3.5x versus 1.4x for all requests, technical roles used them most, and departments with bigger benchmark gains saw faster usage growth. The correlation was a modest 0.34, so benchmarks only partly predict demand. This is first-party data from the vendor.",
+      "title": "Gist catalogs LLM-generated UI smells and rules for restrained design",
+      "source_url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "article_url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "published": "2026-12-06",
+      "date": "2026-12",
+      "raw_path": "data/_raw/llm-ui-smells-and-how-to-avoid-them-4c76f3e5d0.txt",
+      "discovered_via": "hackernews",
+      "source_id": null,
+      "source_rank": 55.0,
+      "source_name": "@supermatt via Hacker News",
+      "summary": "A gist lists recurring visual flaws in LLM-generated interfaces, such as decorative monospace labels and glowing gradients, and gives rules for removing them. It blames three causes: output converging on the average of past web design, feedback tuning that rewards flashy results, and prompt context leaking into user-facing copy. The claims are the author's opinion, not measured.",
+      "takeaway": "When an agent builds UI, review the copy for leaked prompt details and cut any decoration that does not signal state or guide action.",
       "lessons": [
         {
-          "point": "Frontier-model usage is growing much faster than overall model usage among business users.",
-          "excerpt": "weekly frontier-model requests per active business user increased 3.5x, while overall requests per active user increased 1.4x",
-          "confidence": 0.8,
+          "point": "Prompt details can leak into user-facing text and headers.",
+          "excerpt": "When an LLM is prompted with implementation details, instructions, or goals, it frequently bleeds that internal prompt context into user-facing copy and decorative headers.",
+          "confidence": 0.7,
           "grounded": true
         },
         {
-          "point": "Technical departments such as engineering and IT use reasoning models more than administration and sales.",
-          "excerpt": "Users in technical fields, including engineering and IT, used large reasoning models more often than users in other fields such as administration and sales.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Benchmark gains explain only part of usage growth, so benchmark scores are an incomplete demand forecast.",
-          "excerpt": "the correlation between capability growth and usage growth was 0.34",
-          "confidence": 0.75,
+          "point": "One named smell is a UI that explains its own backend or prompt parameters to the end user.",
+          "excerpt": "The UI constantly explains its own backend, architecture, or prompt parameters to the end user",
+          "confidence": 0.7,
           "grounded": true
         }
       ],
-      "takeaway": "Vendor data says teams shift work to stronger reasoning models, but benchmark gains only weakly predict where.",
       "tags": [
-        "ai-adoption",
-        "usage-data",
-        "reasoning-models",
-        "gdpval",
-        "economics"
+        "ui-generation",
+        "llm-slop",
+        "design-review"
       ],
-      "actionable": {
-        "type": "other",
-        "title": "News only: treat vendor usage stats as directional",
-        "detail": "Use the 3.5x and 0.34 figures as context for capacity or adoption planning, noting they come from OpenAI's own business-user sample with no methodology detail in the text."
-      },
       "scores": {
         "novelty": 25,
-        "relevance": 25,
-        "newness": 69,
-        "credibility": 64.8,
-        "composite": 41.97,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "relevance": 32,
+        "newness": 66,
+        "credibility": 55.0,
+        "composite": 41.85,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
-      "prior_art": "Anthropic's Economics team page and general AI-adoption usage reports; no pool entry on frontier-model usage growth.",
-      "related_claims": [
-        "swe-bench-doesnt-generalize-to-production-tasks"
-      ],
-      "source_url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-      "article_url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/the-demand-for-frontier-intelligence-2fa28204c4.txt",
-      "source_id": "rss:https-openai-com-blog-rss-xml",
-      "source_rank": 64.8,
-      "discovered_via": "rss",
-      "source_name": "OpenAI Blog",
-      "source_topics": [
-        "ai-research",
-        "ai-security"
-      ],
-      "id": "openai-report-finds-business-use-of-frontier-rea-a29bf1aba9",
-      "retrieved_at": "2026-12-05T17:42:29+00:00",
+      "verify_note": "Verifier found the lessons supported and the opinion flagged correctly.",
+      "prior_art": "Many posts on AI-generated design slop; this one is a checklist with the author's causes.",
+      "related_claims": [],
+      "id": "gist-catalogs-llm-generated-ui-smells-and-rules-0ee7f06ee0",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -3372,6 +3211,81 @@
     },
     {
       "topic": "ai-research",
+      "domain": "air.models",
+      "kind": "story",
+      "title": "OpenAI report finds business use of frontier reasoning models is growing fast",
+      "summary": "OpenAI Economic Research studied business users around three model releases in 2026. Weekly requests to frontier reasoning models per active user rose 3.5x versus 1.4x for all requests, technical roles used them most, and departments with bigger benchmark gains saw faster usage growth. The correlation was a modest 0.34, so benchmarks only partly predict demand. This is first-party data from the vendor.",
+      "lessons": [
+        {
+          "point": "Frontier-model usage is growing much faster than overall model usage among business users.",
+          "excerpt": "weekly frontier-model requests per active business user increased 3.5x, while overall requests per active user increased 1.4x",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Technical departments such as engineering and IT use reasoning models more than administration and sales.",
+          "excerpt": "Users in technical fields, including engineering and IT, used large reasoning models more often than users in other fields such as administration and sales.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Benchmark gains explain only part of usage growth, so benchmark scores are an incomplete demand forecast.",
+          "excerpt": "the correlation between capability growth and usage growth was 0.34",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Vendor data says teams shift work to stronger reasoning models, but benchmark gains only weakly predict where.",
+      "tags": [
+        "ai-adoption",
+        "usage-data",
+        "reasoning-models",
+        "gdpval",
+        "economics"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "News only: treat vendor usage stats as directional",
+        "detail": "Use the 3.5x and 0.34 figures as context for capacity or adoption planning, noting they come from OpenAI's own business-user sample with no methodology detail in the text."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 25,
+        "newness": 66,
+        "credibility": 64.8,
+        "composite": 41.22,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Anthropic's Economics team page and general AI-adoption usage reports; no pool entry on frontier-model usage growth.",
+      "related_claims": [
+        "swe-bench-doesnt-generalize-to-production-tasks"
+      ],
+      "source_url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "article_url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/the-demand-for-frontier-intelligence-2fa28204c4.txt",
+      "source_id": "rss:https-openai-com-blog-rss-xml",
+      "source_rank": 64.8,
+      "discovered_via": "rss",
+      "source_name": "OpenAI Blog",
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "id": "openai-report-finds-business-use-of-frontier-rea-a29bf1aba9",
+      "retrieved_at": "2026-12-05T17:42:29+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
       "domain": "air.alignment",
       "kind": "story",
       "title": "Study finds child-safety alignment fails more on requests without harm cues",
@@ -3604,57 +3518,6 @@
       "grounding_score": 1.0
     },
     {
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "kind": "story",
-      "title": "Latent Space and alphaXiv pick top 2026 papers ahead of NeurIPS",
-      "source_url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
-      "article_url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
-      "published": "2026-12-06",
-      "date": "2026-12",
-      "raw_path": "data/_raw/neurips-2026-preview-alphaxiv-s-top-100-papers-o-4b91c886d3.txt",
-      "discovered_via": "rss",
-      "source_id": "newsletter:https-www-latent-space-feed",
-      "source_rank": 65.8,
-      "source_name": "Latent Space",
-      "summary": "A Latent Space podcast and post with the alphaXiv team highlights papers by category, such as Recursive Language Models that split a long prompt and spend more compute on the hard parts. The post lists picks and links, with no new results of its own.",
-      "takeaway": "A reading list, not a finding; skim the agents section if you track long-input handling.",
-      "lessons": [
-        {
-          "point": "The post's subtitle names recursive agents, self-distillation and faster inference as its themes.",
-          "excerpt": "recursive agents, self-distillation, and faster inference",
-          "confidence": 0.7,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "paper-list",
-        "neurips",
-        "recursive-language-models"
-      ],
-      "scores": {
-        "novelty": 15,
-        "relevance": 28,
-        "newness": 69,
-        "credibility": 65.8,
-        "composite": 40.02,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier found a curated roundup with no new claims; wording on the themes softened.",
-      "prior_art": "Annual paper roundups; no original claim.",
-      "related_claims": [],
-      "id": "latent-space-and-alphaxiv-pick-top-2026-papers-a-8d6b1d92bb",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "masta-a-feedback-scheduled-multi-agent-system-fo-f05bd24b45",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -3719,6 +3582,57 @@
       "verified": true,
       "date": "2026-11",
       "retrieved_at": "2026-11-18T06:34:52+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.ml-research",
+      "kind": "story",
+      "title": "Latent Space and alphaXiv pick top 2026 papers ahead of NeurIPS",
+      "source_url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
+      "article_url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
+      "published": "2026-12-06",
+      "date": "2026-12",
+      "raw_path": "data/_raw/neurips-2026-preview-alphaxiv-s-top-100-papers-o-4b91c886d3.txt",
+      "discovered_via": "rss",
+      "source_id": "newsletter:https-www-latent-space-feed",
+      "source_rank": 65.8,
+      "source_name": "Latent Space",
+      "summary": "A Latent Space podcast and post with the alphaXiv team highlights papers by category, such as Recursive Language Models that split a long prompt and spend more compute on the hard parts. The post lists picks and links, with no new results of its own.",
+      "takeaway": "A reading list, not a finding; skim the agents section if you track long-input handling.",
+      "lessons": [
+        {
+          "point": "The post's subtitle names recursive agents, self-distillation and faster inference as its themes.",
+          "excerpt": "recursive agents, self-distillation, and faster inference",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "paper-list",
+        "neurips",
+        "recursive-language-models"
+      ],
+      "scores": {
+        "novelty": 15,
+        "relevance": 28,
+        "newness": 66,
+        "credibility": 65.8,
+        "composite": 39.27,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found a curated roundup with no new claims; wording on the themes softened.",
+      "prior_art": "Annual paper roundups; no original claim.",
+      "related_claims": [],
+      "id": "latent-space-and-alphaxiv-pick-top-2026-papers-a-8d6b1d92bb",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -3982,58 +3896,6 @@
       ]
     },
     {
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "kind": "story",
-      "title": "Poteto praises Ibelick's extract-taste skill for recreating visual design",
-      "source_url": "https://x.com/poteto/status/2129499522242146793",
-      "tweet_url": "https://x.com/poteto/status/2129499522242146793",
-      "author": "@poteto",
-      "published": "2026-12-06",
-      "date": "2026-12",
-      "raw_path": "data/_raw/poteto-this-is-a-really-nice-skill-6f15ae839d.txt",
-      "discovered_via": "x-list",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "source_name": "X list",
-      "summary": "Poteto endorses a new agent skill from Ibelick called extract-taste, which takes a visual reference and recreates its design language on a canvas. The post is a short endorsement with demo examples and no evaluation.",
-      "takeaway": "A new design skill exists; try it if you generate UI with agents, but there is no evidence yet.",
-      "lessons": [
-        {
-          "point": "The skill recreates typography, components, layouts and motion from a visual reference.",
-          "excerpt": "it takes a visual reference and recreates its design language on a canvas: typography, components, layouts, motion, etc.",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "agent-skills",
-        "design",
-        "ui-generation"
-      ],
-      "scores": {
-        "novelty": 15,
-        "relevance": 25,
-        "newness": 69,
-        "credibility": 60.0,
-        "composite": 38.25,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier found the lesson supported by the quoted text; the post has no evaluation.",
-      "prior_art": "Other design-focused agent skills; no evaluation given.",
-      "related_claims": [],
-      "id": "poteto-praises-ibelick-s-extract-taste-skill-for-c517f23204",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "hill-climbing-inkling-2-mini-inference-on-one-rt-5ac156258b",
       "topic": "ai-research",
       "domain": "air.cost-efficiency",
@@ -4180,6 +4042,58 @@
       "verified": true,
       "id": "google-deepmind-s-gbench-measures-serving-speed-22b007ad45",
       "retrieved_at": "2026-11-24T18:16:40+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "Poteto praises Ibelick's extract-taste skill for recreating visual design",
+      "source_url": "https://x.com/poteto/status/2129499522242146793",
+      "tweet_url": "https://x.com/poteto/status/2129499522242146793",
+      "author": "@poteto",
+      "published": "2026-12-06",
+      "date": "2026-12",
+      "raw_path": "data/_raw/poteto-this-is-a-really-nice-skill-6f15ae839d.txt",
+      "discovered_via": "x-list",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_name": "X list",
+      "summary": "Poteto endorses a new agent skill from Ibelick called extract-taste, which takes a visual reference and recreates its design language on a canvas. The post is a short endorsement with demo examples and no evaluation.",
+      "takeaway": "A new design skill exists; try it if you generate UI with agents, but there is no evidence yet.",
+      "lessons": [
+        {
+          "point": "The skill recreates typography, components, layouts and motion from a visual reference.",
+          "excerpt": "it takes a visual reference and recreates its design language on a canvas: typography, components, layouts, motion, etc.",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "agent-skills",
+        "design",
+        "ui-generation"
+      ],
+      "scores": {
+        "novelty": 15,
+        "relevance": 25,
+        "newness": 66,
+        "credibility": 60.0,
+        "composite": 37.5,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found the lesson supported by the quoted text; the post has no evaluation.",
+      "prior_art": "Other design-focused agent skills; no evaluation given.",
+      "related_claims": [],
+      "id": "poteto-praises-ibelick-s-extract-taste-skill-for-c517f23204",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -4665,57 +4579,6 @@
       "corroborating_sources": []
     },
     {
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "kind": "story",
-      "title": "Theo video argues agents now merit prompts that feel impossible",
-      "source_url": "https://www.youtube.com/watch?v=DkNUoPbqdQ4",
-      "article_url": "https://www.youtube.com/watch?v=DkNUoPbqdQ4",
-      "author": "Theo - t3․gg",
-      "published": "2026-12-05",
-      "date": "2026-12",
-      "raw_path": "data/_raw/your-prompts-should-feel-delusional-99b17cdeea.txt",
-      "discovered_via": "youtube",
-      "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
-      "source_rank": 50.8,
-      "source_name": "Theo - t3.gg",
-      "summary": "A YouTube video whose description says people should ask agents to do tasks that feel impossible because agents keep improving. The transcript was not captured, so only the description is available.",
-      "takeaway": "An opinion about ambitious prompting with no captured evidence.",
-      "lessons": [
-        {
-          "point": "The description's thesis is that agents are improving enough to attempt tasks that feel impossible.",
-          "excerpt": "You have to start asking your agents to do things that feel impossible, because agents are getting that much better.",
-          "confidence": 0.4,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "prompting",
-        "video"
-      ],
-      "scores": {
-        "novelty": 10,
-        "relevance": 25,
-        "newness": 69,
-        "credibility": 50.8,
-        "composite": 35.37,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier confirmed the thesis matches the description; it is an opinion with no evidence.",
-      "prior_art": "Common advice about scaling prompt ambition as models improve; no data in the source.",
-      "related_claims": [],
-      "id": "theo-video-argues-agents-now-merit-prompts-that-d079789da2",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "why-output-caching-doesn-t-work-296fa609be",
       "topic": "ai-research",
       "domain": "air.cost-efficiency",
@@ -5025,77 +4888,55 @@
       "grounding_score": 1.0
     },
     {
-      "candidate_id": "realwezzard-antigravity-agent-harness-agy-0845a84a8e",
       "topic": "ai-research",
       "domain": "air.agents",
       "kind": "story",
-      "kind_reason": "Terms-of-service change relayed in a short post, not a product bug notice.",
-      "title": "Antigravity terms now allow calling its agy harness from other harnesses",
-      "source_url": "https://x.com/realWeZZard/status/2127608699980239127",
-      "summary": "A short X post relays that Antigravity's updated Terms of Service now permit developers to call the AGY harness from other agent harnesses, after feedback that the earlier terms were confusing. The poster adds a joke that they had already been using agy in headless mode to score music written by another model. The post gives no technical detail on how the nesting works.",
-      "takeaway": "If you build a harness, check the vendor terms before wrapping another vendor's CLI as a sub-agent or scorer.",
+      "title": "Theo video argues agents now merit prompts that feel impossible",
+      "source_url": "https://www.youtube.com/watch?v=DkNUoPbqdQ4",
+      "article_url": "https://www.youtube.com/watch?v=DkNUoPbqdQ4",
+      "author": "Theo - t3․gg",
+      "published": "2026-12-05",
+      "date": "2026-12",
+      "raw_path": "data/_raw/your-prompts-should-feel-delusional-99b17cdeea.txt",
+      "discovered_via": "youtube",
+      "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
+      "source_rank": 50.8,
+      "source_name": "Theo - t3.gg",
+      "summary": "A YouTube video whose description says people should ask agents to do tasks that feel impossible because agents keep improving. The transcript was not captured, so only the description is available.",
+      "takeaway": "An opinion about ambitious prompting with no captured evidence.",
       "lessons": [
         {
-          "point": "Antigravity's terms now explicitly allow running the agy command inside other agent harnesses.",
-          "excerpt": "现在 Antigravity 的用户协议允许大家在其他 Agent Harness 里面呼叫 agy 命令了。",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "The quoted vendor message frames the change as a clarification of acceptable use following user confusion.",
-          "excerpt": "allowing developers to call the AGY harness from other harnesses",
-          "confidence": 0.6,
+          "point": "The description's thesis is that agents are improving enough to attempt tasks that feel impossible.",
+          "excerpt": "You have to start asking your agents to do things that feel impossible, because agents are getting that much better.",
+          "confidence": 0.4,
           "grounded": true
         }
       ],
       "tags": [
-        "antigravity",
-        "agent-harness",
-        "terms-of-service",
-        "headless-mode",
-        "interop"
+        "prompting",
+        "video"
       ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Check vendor terms before nesting a CLI agent inside your harness",
-        "detail": "Before wrapping a vendor's command-line interface (CLI) agent, such as agy in headless mode, as a sub-agent or scorer inside your own harness, read the current terms of service for acceptable-use limits. Vendors have been revising their terms. The post says Antigravity's terms now allow this."
-      },
       "scores": {
-        "novelty": 8,
-        "relevance": 20,
-        "newness": 69,
-        "credibility": 60.0,
-        "composite": 34.65,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "novelty": 10,
+        "relevance": 25,
+        "newness": 66,
+        "credibility": 50.8,
+        "composite": 34.62,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
-      "prior_art": "No close entry. ai-research.json mentions Antigravity CLI only as an eval harness in a Carbon model item; no entry on harness-in-harness terms.",
-      "related_claims": [],
       "verified": true,
-      "tweet_url": "https://x.com/realWeZZard/status/2127608699980239127",
-      "author": "@realWeZZard",
-      "date": "2026-12",
-      "published": "2026-12-01",
-      "raw_path": "data/_raw/realwezzard-antigravity-agent-harness-agy-0845a84a8e.txt",
-      "discovered_via": "x-list",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "source_topics": [
-        "ai-security",
-        "product-security",
-        "ai-research"
-      ],
-      "source_name": "X list",
-      "id": "antigravity-terms-now-allow-calling-its-agy-harn-1fcf77f48d",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "verify_note": "Verifier confirmed the thesis matches the description; it is an opinion with no evidence.",
+      "prior_art": "Common advice about scaling prompt ambition as models improve; no data in the source.",
+      "related_claims": [],
+      "id": "theo-video-argues-agents-now-merit-prompts-that-d079789da2",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
       "needs_review": true,
-      "readability_rewrite": "reverted takeaway, summary, lessons[1].point, actionable.title",
       "readability": {
         "score": 100,
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
+      "grounding_score": 1.0
     },
     {
       "id": "ratel-ai-ratel-6453f7c140",
@@ -5184,150 +5025,77 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "realwezzard-antigravity-agent-harness-agy-0845a84a8e",
       "topic": "ai-research",
       "domain": "air.agents",
       "kind": "story",
-      "kind_reason": "Short X post about a consumer agent feature; not a vendor patch.",
-      "title": "@realWeZZard says Gemini's task mode is modeled on Manus",
-      "summary": "An X user reports that the Gemini app's task mode is modeled after Manus (an agent product) and comes with a remote browser the user can use. As an example, they had Gemini help return a recalled Belkin power bank. It is a single anecdote with no technical detail or verification.",
+      "kind_reason": "Terms-of-service change relayed in a short post, not a product bug notice.",
+      "title": "Antigravity terms now allow calling its agy harness from other harnesses",
+      "source_url": "https://x.com/realWeZZard/status/2127608699980239127",
+      "summary": "A short X post relays that Antigravity's updated Terms of Service now permit developers to call the AGY harness from other agent harnesses, after feedback that the earlier terms were confusing. The poster adds a joke that they had already been using agy in headless mode to score music written by another model. The post gives no technical detail on how the nesting works.",
+      "takeaway": "If you build a harness, check the vendor terms before wrapping another vendor's CLI as a sub-agent or scorer.",
       "lessons": [
         {
-          "point": "The poster claims Gemini's task mode copies the Manus design.",
-          "excerpt": "Just found out that the Gemini app’s task mode is modeled after Manus.",
-          "confidence": 0.3,
+          "point": "Antigravity's terms now explicitly allow running the agy command inside other agent harnesses.",
+          "excerpt": "现在 Antigravity 的用户协议允许大家在其他 Agent Harness 里面呼叫 agy 命令了。",
+          "confidence": 0.7,
           "grounded": true
         },
         {
-          "point": "The poster says the task mode comes with a remote browser the user can use.",
-          "excerpt": "It has a remote browser you can use.",
-          "confidence": 0.4,
-          "grounded": true
-        },
-        {
-          "point": "The only evidence is one personal errand: returning a recalled power bank.",
-          "excerpt": "This is me having Gemini help me return a recalled Belkin power bank.",
-          "confidence": 0.3,
+          "point": "The quoted vendor message frames the change as a clarification of acceptable use following user confusion.",
+          "excerpt": "allowing developers to call the AGY harness from other harnesses",
+          "confidence": 0.6,
           "grounded": true
         }
       ],
-      "takeaway": "Consumer assistants are shipping remote-browser agent modes, but this post is anecdote only.",
       "tags": [
-        "gemini",
-        "manus",
-        "browser-agent",
-        "x-post",
-        "weak-source"
+        "antigravity",
+        "agent-harness",
+        "terms-of-service",
+        "headless-mode",
+        "interop"
       ],
       "actionable": {
-        "type": "other",
-        "title": "Treat as a lead, not evidence",
-        "detail": "If you track browser-agent products, test Gemini's task mode yourself before drawing conclusions; this post offers no reproducible detail."
+        "type": "takeaway",
+        "title": "Check vendor terms before nesting a CLI agent inside your harness",
+        "detail": "Before wrapping a vendor's command-line interface (CLI) agent, such as agy in headless mode, as a sub-agent or scorer inside your own harness, read the current terms of service for acceptable-use limits. Vendors have been revising their terms. The post says Antigravity's terms now allow this."
       },
       "scores": {
-        "novelty": 12,
-        "relevance": 15,
-        "newness": 69,
+        "novelty": 8,
+        "relevance": 20,
+        "newness": 66,
         "credibility": 60.0,
-        "composite": 34.35,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 33.9,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
-      "verified": true,
-      "prior_art": "Pool entries on Gemini X posts (Gemini-directed video workflow, Gemini custom instruction); no prior claim on Gemini task mode or Manus.",
+      "prior_art": "No close entry. ai-research.json mentions Antigravity CLI only as an eval harness in a Carbon model item; no entry on harness-in-harness terms.",
       "related_claims": [],
-      "source_url": "https://x.com/realWeZZard/status/2129201024225440179",
-      "article_url": null,
-      "tweet_url": "https://x.com/realWeZZard/status/2129201024225440179",
+      "verified": true,
+      "tweet_url": "https://x.com/realWeZZard/status/2127608699980239127",
       "author": "@realWeZZard",
-      "published": "2026-12-05",
       "date": "2026-12",
-      "raw_path": "data/_raw/realwezzard-translated-from-chinese-dcd92de579.txt",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/realwezzard-antigravity-agent-harness-agy-0845a84a8e.txt",
+      "discovered_via": "x-list",
       "source_id": "x:list",
       "source_rank": 60.0,
-      "discovered_via": "x-list",
-      "source_name": "X list",
       "source_topics": [
         "ai-security",
         "product-security",
         "ai-research"
       ],
-      "id": "realwezzard-says-gemini-s-task-mode-is-modeled-o-073c013de5",
-      "retrieved_at": "2026-12-05T17:42:29+00:00",
+      "source_name": "X list",
+      "id": "antigravity-terms-now-allow-calling-its-agy-harn-1fcf77f48d",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
       "needs_review": true,
+      "readability_rewrite": "reverted takeaway, summary, lessons[1].point, actionable.title",
       "readability": {
         "score": 100,
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.tooling",
-      "kind": "story",
-      "kind_reason": "Vendor policy move plus user reaction; saved text has no transcript, only description and comments.",
-      "title": "Google updates its terms after users tie account bans to T3 Code",
-      "summary": "A Theo (t3.gg) video says Google is not banning people because of T3 Code, a third-party coding harness, but that many users believe it is, so Google updated its terms of service. The saved text has no transcript: only the description and viewer comments. The comments are unverified user reports, including one of an account disabled for having Claude call Antigravity and still not restored after the rule change.",
-      "lessons": [
-        {
-          "point": "The video's stated claim is that the bans are not caused by T3 Code, yet users widely think they are, and Google changed its terms in response.",
-          "excerpt": "Google is not banning people because of T3 code, but a lot of people think they are",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "One commenter reports that calling Antigravity from another agent is no longer a violation, but their already disabled account was not restored. This is a single unverified user report.",
-          "excerpt": "my gemini account is disabled for having claude call agy which is not a violation anymore but my account still doesn't work.",
-          "confidence": 0.5,
-          "grounded": true
-        }
-      ],
-      "takeaway": "If your agent harness drives a vendor's coding tool or subscription through a third-party client, read the current terms and keep a fallback model account.",
-      "tags": [
-        "terms-of-service",
-        "account-bans",
-        "third-party-harness",
-        "vendor-lock-in",
-        "coding-agents",
-        "antigravity"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Check vendor terms before routing a third-party harness through a coding-agent login",
-        "detail": "Before wiring a harness such as T3 Code to Antigravity or another vendor's subscription, read the vendor's current terms of service for third-party and agent-to-agent use. Use a separate account from your primary Google identity for experiments, and keep a second model provider configured as a fallback. The exact terms change is not in the saved text (no transcript was captured), so read Google's updated terms directly."
-      },
-      "scores": {
-        "novelty": 10,
-        "relevance": 20,
-        "newness": 69,
-        "credibility": 52.5,
-        "composite": 34.12,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": false,
-      "verify_reason": "factual",
-      "verify_note": "Verifier: two lessons overstated what one viewer comment shows; both were removed. Source is a video description and comments only.",
-      "prior_art": "No existing entry covers Google's terms change for Antigravity or T3 Code bans; the nearest is a Gemini 4 Carbon release entry that only mentions Antigravity CLI as an eval harness. The saved text has no transcript, so the delta cannot be assessed beyond a short description, and the item is a creator commentary video.",
-      "related_claims": [],
-      "source_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
-      "article_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
-      "tweet_url": null,
-      "author": "Theo - t3․gg",
-      "date": "2026-12",
-      "published": "2026-12-01",
-      "raw_path": "data/_raw/so-about-antigravity-022917f6dc.txt",
-      "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
-      "source_rank": 52.5,
-      "discovered_via": "youtube",
-      "source_name": "Theo - t3.gg",
-      "id": "google-updates-its-terms-after-users-tie-account-510e6b2ebd",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "id": "ai-agents-need-case-law-not-just-rules-a-potenti-22de6b12e4",
@@ -5418,66 +5186,70 @@
       "topic": "ai-research",
       "domain": "air.agents",
       "kind": "story",
-      "kind_reason": "Practitioner newsletter announcement; the content itself is paywalled.",
-      "title": "Simon Willison's November sponsors newsletter lists coding-agent sandboxing among topics",
-      "summary": "Simon Willison announces his November sponsors-only newsletter, a paid monthly digest. The public text is only a table of contents: LLM inflection points, engineering impact of LLMs, a month with Claude Fable 5.2, external sandboxing for coding agents, and model releases. No findings are visible without a paid subscription, so it carries little teachable content beyond pointers to topics he covers.",
+      "kind_reason": "Short X post about a consumer agent feature; not a vendor patch.",
+      "title": "@realWeZZard says Gemini's task mode is modeled on Manus",
+      "summary": "An X user reports that the Gemini app's task mode is modeled after Manus (an agent product) and comes with a remote browser the user can use. As an example, they had Gemini help return a recalled Belkin power bank. It is a single anecdote with no technical detail or verification.",
       "lessons": [
         {
-          "point": "External sandboxing for coding agents is listed as one of the month's covered topics.",
-          "excerpt": "External sandboxing for coding agents",
-          "confidence": 0.5,
+          "point": "The poster claims Gemini's task mode copies the Manus design.",
+          "excerpt": "Just found out that the Gemini app’s task mode is modeled after Manus.",
+          "confidence": 0.3,
           "grounded": true
         },
         {
-          "point": "The author spent the month working with Claude Fable 5.2 and writes up the experience, but the findings are paywalled.",
-          "excerpt": "My month of Claude Fable 5.2",
-          "confidence": 0.35,
-          "grounded": true
-        },
-        {
-          "point": "The October edition is public as a preview, so the format can be judged before sponsoring.",
-          "excerpt": "My October newsletter [can now be seen here](https://simonwillison.net/newsletters/monthly-2026-10-october/), as a preview of what you'll get.",
+          "point": "The poster says the task mode comes with a remote browser the user can use.",
+          "excerpt": "It has a remote browser you can use.",
           "confidence": 0.4,
+          "grounded": true
+        },
+        {
+          "point": "The only evidence is one personal errand: returning a recalled power bank.",
+          "excerpt": "This is me having Gemini help me return a recalled Belkin power bank.",
+          "confidence": 0.3,
           "grounded": true
         }
       ],
-      "takeaway": "Only a table of contents is public; read his open posts on the same topics for substance.",
+      "takeaway": "Consumer assistants are shipping remote-browser agent modes, but this post is anecdote only.",
       "tags": [
-        "newsletter",
-        "coding-agents",
-        "sandboxing",
-        "simon-willison",
-        "paywalled"
+        "gemini",
+        "manus",
+        "browser-agent",
+        "x-post",
+        "weak-source"
       ],
       "actionable": {
         "type": "other",
-        "title": "Use the public posts, not the newsletter",
-        "detail": "For agent sandboxing, read Willison's public external-sandboxes post; for model impressions, read his public posts on Claude Fable 5.2. Skip this item as a source of claims."
+        "title": "Treat as a lead, not evidence",
+        "detail": "If you track browser-agent products, test Gemini's task mode yourself before drawing conclusions; this post offers no reproducible detail."
       },
       "scores": {
-        "novelty": 8,
-        "relevance": 22,
-        "newness": 69,
-        "credibility": 48.6,
-        "composite": 33.54,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "novelty": 12,
+        "relevance": 15,
+        "newness": 66,
+        "credibility": 60.0,
+        "composite": 33.6,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
-      "prior_art": "Simon Willison and Prime Radiant release external sandboxes for coding agents; Simon Willison names three coding-agent inflection points since November 2025.",
+      "prior_art": "Pool entries on Gemini X posts (Gemini-directed video workflow, Gemini custom instruction); no prior claim on Gemini task mode or Manus.",
       "related_claims": [],
-      "source_url": "https://simonwillison.net/2026/Dec/4/november/",
-      "article_url": "https://simonwillison.net/2026/Dec/4/november/",
-      "published": "2026-12-04",
+      "source_url": "https://x.com/realWeZZard/status/2129201024225440179",
+      "article_url": null,
+      "tweet_url": "https://x.com/realWeZZard/status/2129201024225440179",
+      "author": "@realWeZZard",
+      "published": "2026-12-05",
       "date": "2026-12",
-      "raw_path": "data/_raw/november-sponsors-only-newsletter-8231c9894d.txt",
-      "source_id": "rss:https-simonwillison-net-atom-everything",
-      "source_rank": 48.6,
-      "discovered_via": "rss",
-      "source_name": "Simon Willison's Weblog",
+      "raw_path": "data/_raw/realwezzard-translated-from-chinese-dcd92de579.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
       "source_topics": [
+        "ai-security",
+        "product-security",
         "ai-research"
       ],
-      "id": "simon-willison-s-november-sponsors-newsletter-li-b3cd801445",
+      "id": "realwezzard-says-gemini-s-task-mode-is-modeled-o-073c013de5",
       "retrieved_at": "2026-12-05T17:42:29+00:00",
       "needs_review": true,
       "readability": {
@@ -5655,6 +5427,75 @@
       },
       "grounding_score": 1.0,
       "corroborating_sources": []
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.tooling",
+      "kind": "story",
+      "kind_reason": "Vendor policy move plus user reaction; saved text has no transcript, only description and comments.",
+      "title": "Google updates its terms after users tie account bans to T3 Code",
+      "summary": "A Theo (t3.gg) video says Google is not banning people because of T3 Code, a third-party coding harness, but that many users believe it is, so Google updated its terms of service. The saved text has no transcript: only the description and viewer comments. The comments are unverified user reports, including one of an account disabled for having Claude call Antigravity and still not restored after the rule change.",
+      "lessons": [
+        {
+          "point": "The video's stated claim is that the bans are not caused by T3 Code, yet users widely think they are, and Google changed its terms in response.",
+          "excerpt": "Google is not banning people because of T3 code, but a lot of people think they are",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "One commenter reports that calling Antigravity from another agent is no longer a violation, but their already disabled account was not restored. This is a single unverified user report.",
+          "excerpt": "my gemini account is disabled for having claude call agy which is not a violation anymore but my account still doesn't work.",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If your agent harness drives a vendor's coding tool or subscription through a third-party client, read the current terms and keep a fallback model account.",
+      "tags": [
+        "terms-of-service",
+        "account-bans",
+        "third-party-harness",
+        "vendor-lock-in",
+        "coding-agents",
+        "antigravity"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Check vendor terms before routing a third-party harness through a coding-agent login",
+        "detail": "Before wiring a harness such as T3 Code to Antigravity or another vendor's subscription, read the vendor's current terms of service for third-party and agent-to-agent use. Use a separate account from your primary Google identity for experiments, and keep a second model provider configured as a fallback. The exact terms change is not in the saved text (no transcript was captured), so read Google's updated terms directly."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 20,
+        "newness": 66,
+        "credibility": 52.5,
+        "composite": 33.38,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": false,
+      "verify_reason": "factual",
+      "verify_note": "Verifier: two lessons overstated what one viewer comment shows; both were removed. Source is a video description and comments only.",
+      "prior_art": "No existing entry covers Google's terms change for Antigravity or T3 Code bans; the nearest is a Gemini 4 Carbon release entry that only mentions Antigravity CLI as an eval harness. The saved text has no transcript, so the delta cannot be assessed beyond a short description, and the item is a creator commentary video.",
+      "related_claims": [],
+      "source_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+      "article_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+      "tweet_url": null,
+      "author": "Theo - t3․gg",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/so-about-antigravity-022917f6dc.txt",
+      "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
+      "source_rank": 52.5,
+      "discovered_via": "youtube",
+      "source_name": "Theo - t3.gg",
+      "id": "google-updates-its-terms-after-users-tie-account-510e6b2ebd",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "agents-md-ai-coding-dictionary-89d6aac491",
@@ -5985,6 +5826,79 @@
       "grounding_score": 1.0
     },
     {
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "kind_reason": "Practitioner newsletter announcement; the content itself is paywalled.",
+      "title": "Simon Willison's November sponsors newsletter lists coding-agent sandboxing among topics",
+      "summary": "Simon Willison announces his November sponsors-only newsletter, a paid monthly digest. The public text is only a table of contents: LLM inflection points, engineering impact of LLMs, a month with Claude Fable 5.2, external sandboxing for coding agents, and model releases. No findings are visible without a paid subscription, so it carries little teachable content beyond pointers to topics he covers.",
+      "lessons": [
+        {
+          "point": "External sandboxing for coding agents is listed as one of the month's covered topics.",
+          "excerpt": "External sandboxing for coding agents",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "The author spent the month working with Claude Fable 5.2 and writes up the experience, but the findings are paywalled.",
+          "excerpt": "My month of Claude Fable 5.2",
+          "confidence": 0.35,
+          "grounded": true
+        },
+        {
+          "point": "The October edition is public as a preview, so the format can be judged before sponsoring.",
+          "excerpt": "My October newsletter [can now be seen here](https://simonwillison.net/newsletters/monthly-2026-10-october/), as a preview of what you'll get.",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Only a table of contents is public; read his open posts on the same topics for substance.",
+      "tags": [
+        "newsletter",
+        "coding-agents",
+        "sandboxing",
+        "simon-willison",
+        "paywalled"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Use the public posts, not the newsletter",
+        "detail": "For agent sandboxing, read Willison's public external-sandboxes post; for model impressions, read his public posts on Claude Fable 5.2. Skip this item as a source of claims."
+      },
+      "scores": {
+        "novelty": 8,
+        "relevance": 22,
+        "newness": 66,
+        "credibility": 48.6,
+        "composite": 32.79,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Simon Willison and Prime Radiant release external sandboxes for coding agents; Simon Willison names three coding-agent inflection points since November 2025.",
+      "related_claims": [],
+      "source_url": "https://simonwillison.net/2026/Dec/4/november/",
+      "article_url": "https://simonwillison.net/2026/Dec/4/november/",
+      "published": "2026-12-04",
+      "date": "2026-12",
+      "raw_path": "data/_raw/november-sponsors-only-newsletter-8231c9894d.txt",
+      "source_id": "rss:https-simonwillison-net-atom-everything",
+      "source_rank": 48.6,
+      "discovered_via": "rss",
+      "source_name": "Simon Willison's Weblog",
+      "source_topics": [
+        "ai-research"
+      ],
+      "id": "simon-willison-s-november-sponsors-newsletter-li-b3cd801445",
+      "retrieved_at": "2026-12-05T17:42:29+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "lost-in-translation-not-in-confidence-benchmarki-985e3cb820",
       "topic": "ai-research",
       "domain": "air.evals",
@@ -6227,225 +6141,6 @@
       "grounding_score": 1.0
     },
     {
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "kind": "story",
-      "kind_reason": "Opinion X post quoting an Anthropic post; no product patch.",
-      "title": "@tunguz claims scaling has not slowed and labs hold stronger models",
-      "summary": "An X user asserts that AI scaling has not slowed and that algorithmic breakthroughs are still ahead. He also claims big labs keep one or two generations of more capable internal models than they release. The post quotes an Anthropic announcement that its Chief Science Officer, Jared Kaplan, shared Anthropic's pretraining loss trend, following OpenAI's disclosure.",
-      "lessons": [
-        {
-          "point": "The poster asserts, without evidence in the post, that scaling has not slowed.",
-          "excerpt": "Scaling didn't die. Or even slow down.",
-          "confidence": 0.25,
-          "grounded": true
-        },
-        {
-          "point": "He claims labs keep stronger internal models than the public gets, which is opinion, not a sourced fact.",
-          "excerpt": "all big labs have at least one or two generations of more capable internal models than what the plebs are getting access to.",
-          "confidence": 0.2,
-          "grounded": true
-        },
-        {
-          "point": "The quoted Anthropic post says it is now sharing its own pretraining loss trend, following OpenAI.",
-          "excerpt": "Now our Chief Science Officer, Jared Kaplan, is sharing ours.",
-          "confidence": 0.5,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Anthropic publishing its pretraining loss is the real news here; the poster's scaling claims are unsupported opinion.",
-      "tags": [
-        "pretraining-loss",
-        "scaling",
-        "x-post",
-        "weak-source",
-        "off-thesis"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Read the primary Anthropic post instead",
-        "detail": "Follow the linked Anthropic post on measuring capabilities and pacing the frontier for the actual loss data and its stated limits; do not adopt the tweet's scaling or internal-model claims."
-      },
-      "scores": {
-        "novelty": 8,
-        "relevance": 12,
-        "newness": 69,
-        "credibility": 60.0,
-        "composite": 32.25,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Existing ai-research entries on pretraining loss as a pacing metric (OpenAI perplexity, METR analysis); the Anthropic loss post is the primary source and this tweet restates it.",
-      "related_claims": [],
-      "source_url": "https://x.com/tunguz/status/2129242297300910126",
-      "article_url": null,
-      "tweet_url": "https://x.com/tunguz/status/2129242297300910126",
-      "author": "@tunguz",
-      "published": "2026-12-05",
-      "date": "2026-12",
-      "raw_path": "data/_raw/tunguz-scaling-didn-t-die-or-even-slow-down-ther-bbfc0bd88c.txt",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "discovered_via": "x-list",
-      "source_name": "X list",
-      "source_topics": [
-        "ai-security",
-        "product-security",
-        "ai-research"
-      ],
-      "id": "tunguz-claims-scaling-has-not-slowed-and-labs-ho-d927502b11",
-      "retrieved_at": "2026-12-05T17:42:29+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "kind": "story",
-      "title": "Study separates shot precision from mask coverage in quantum neural network attacks",
-      "summary": "A NeurIPS workshop paper evaluates adversarial attacks on stochastic quantum neural networks, which combine noisy finite circuit measurements with random gate masks. It finds larger measurement budgets modestly strengthen attacks, reallocating a fixed budget between masks and shots has small inconsistent effects, and SPSA (a gradient-free estimator) is weaker than parameter shift in every tested stratum. The conclusion is that evaluating such models needs separate checks of measurement precision, mask coverage, estimator and cost. This is quantum ML and off-thesis for practitioner AI; news only.",
-      "lessons": [
-        {
-          "point": "More measurement budget helps attackers only a little, and shifting a fixed budget between masks and shots has no consistent effect.",
-          "excerpt": "Larger budgets modestly strengthen attacks, whereas fixed-budget reallocations have small, directionally inconsistent effects.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Under matched settings the SPSA estimator gave weaker attacks than parameter shift in all tested strata.",
-          "excerpt": "the validation-selected SPSA configuration is weaker than parameter shift in all 18 predeclared strata per dataset",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Robustness evaluation of stochastic quantum networks should report mask coverage, shot precision, estimator and execution cost as separate axes.",
-          "excerpt": "mask coverage, shot precision, estimator structure, and physical execution cost are distinct axes of stochastic-QNN robustness evaluation.",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Quantum ML robustness papers show weak attacks can reflect too little sampling coverage, so report coverage and precision before claiming a model is robust; low relevance to practitioner work.",
-      "tags": [
-        "quantum-ml",
-        "adversarial-robustness",
-        "evaluation-methodology",
-        "arxiv",
-        "off-thesis"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Track as background only",
-        "detail": "No action for practitioners. If working on stochastic quantum models, report mask coverage and shot precision separately in robustness evaluations."
-      },
-      "scores": {
-        "novelty": 8,
-        "relevance": 6,
-        "newness": 69,
-        "credibility": 72.0,
-        "composite": 32.25,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "No quantum ML robustness work in the pools; an off-topic variation on standard adversarial evaluation methodology.",
-      "related_claims": [],
-      "source_url": "http://arxiv.org/abs/2612.04756v1",
-      "article_url": "http://arxiv.org/abs/2612.04756v1",
-      "published": "2026-12-03",
-      "date": "2026-12",
-      "raw_path": "data/_raw/shots-are-not-enough-mask-coverage-and-shot-prec-6d5e76055c.txt",
-      "source_id": null,
-      "source_rank": 72.0,
-      "discovered_via": "rss",
-      "source_name": "NeurIPS (via arXiv)",
-      "source_topics": [],
-      "id": "study-separates-shot-precision-from-mask-coverag-415d58a68f",
-      "retrieved_at": "2026-12-05T17:42:29+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "kind": "story",
-      "title": "DnA speeds up video editing models by caching redundant source-video features",
-      "summary": "Video editing models built on video generators spend extra compute processing the given source video. The authors find source features are more redundant than target features across denoising steps and neighboring frames, and use that to cache and prune source and target tokens separately without retraining. They report preserved visual quality at up to 10x fewer floating-point operations (FLOPs).",
-      "lessons": [
-        {
-          "point": "Source tokens in video editing are more redundant than the tokens being generated, across denoising steps and neighboring frames.",
-          "excerpt": "source features are more redundant than target features across both denoising steps and neighboring frames",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The method is training-free and allocates caching and token reduction separately by token role under a fixed compute budget.",
-          "excerpt": "a training-free, role-aware acceleration framework that independently optimizes feature caching and temporal token reduction for source and target tokens under a given compute budget",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The authors claim quality holds even at aggressive speedups, but only the abstract is available, so details are unverified.",
-          "excerpt": "preserving visual fidelity even at aggressive acceleration rates of up to 10x in FLOPs",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Off-thesis computer vision efficiency paper; treat the 10x FLOPs claim as the authors' own, from the abstract only.",
-      "tags": [
-        "video-editing",
-        "inference-efficiency",
-        "feature-caching",
-        "diffusion",
-        "paper"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "News only: no action for security or agent practice",
-        "detail": "Track only if you work on video generation serving costs; the role-aware caching idea may transfer to other conditional generation setups but the text gives no evidence of that."
-      },
-      "scores": {
-        "novelty": 20,
-        "relevance": 6,
-        "newness": 69,
-        "credibility": 46.3,
-        "composite": 31.99,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Generic diffusion feature-caching and token-pruning acceleration work; VA-TDM (ai-research pool) is loosely related only.",
-      "related_claims": [],
-      "source_url": "https://arxiv.org/abs/2612.06310",
-      "article_url": "https://arxiv.org/abs/2612.06310",
-      "published": "2026-12-03",
-      "date": "2026-12",
-      "raw_path": "data/_raw/divide-and-accelerate-exploiting-source-target-a-889cbfbd3b.txt",
-      "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
-      "source_rank": 46.3,
-      "discovered_via": "rss",
-      "source_name": "Hugging Face Daily Papers",
-      "source_topics": [
-        "ai-research"
-      ],
-      "id": "dna-speeds-up-video-editing-models-by-caching-re-1ff3e1ccc1",
-      "retrieved_at": "2026-12-05T17:42:29+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "askalphaxiv-we-had-a-swarm-of-165-inkling-2-smal-0d91fe90e8",
       "verified": true,
       "verify_note": "Verifier: a claim-only truncated tweet with no data; two lesson points trimmed to what it states. Title now says it is AlphaXiv's claim.",
@@ -6610,73 +6305,223 @@
       "grounding_score": 1.0
     },
     {
-      "candidate_id": "societal-impacts-65bba0a960",
       "topic": "ai-research",
-      "domain": "air.models",
+      "domain": "air.ml-research",
       "kind": "story",
-      "kind_reason": "Team index page listing posts; no single finding.",
-      "title": "Anthropic's Societal Impacts research page lists posts on how AI affects people",
-      "source_url": "https://www.anthropic.com/research/team/societal-impacts",
-      "summary": "This is an index page for Anthropic's Societal Impacts team, which says it studies how AI affects people individually and collectively. It lists post titles and one-line blurbs, including a study of agent autonomy across millions of Claude Code and API interactions. It contains no methods, results or security findings itself.",
-      "takeaway": "This is only an index, so follow the individual posts, such as the agent autonomy study, instead.",
+      "kind_reason": "Opinion X post quoting an Anthropic post; no product patch.",
+      "title": "@tunguz claims scaling has not slowed and labs hold stronger models",
+      "summary": "An X user asserts that AI scaling has not slowed and that algorithmic breakthroughs are still ahead. He also claims big labs keep one or two generations of more capable internal models than they release. The post quotes an Anthropic announcement that its Chief Science Officer, Jared Kaplan, shared Anthropic's pretraining loss trend, following OpenAI's disclosure.",
       "lessons": [
         {
-          "point": "The page describes the team's remit as measuring and studying AI's effect on people, not as a technical security or agent-engineering topic.",
-          "excerpt": "The Societal Impacts team studies how AI affects people, both individually and collectively.",
-          "confidence": 0.6,
+          "point": "The poster asserts, without evidence in the post, that scaling has not slowed.",
+          "excerpt": "Scaling didn't die. Or even slow down.",
+          "confidence": 0.25,
           "grounded": true
         },
         {
-          "point": "One listed post analyzes agent autonomy at scale. It is the only item of interest to agent builders, and it must be read separately.",
-          "excerpt": "We analyzed millions of human-agent interactions across both Claude Code and our public API",
+          "point": "He claims labs keep stronger internal models than the public gets, which is opinion, not a sourced fact.",
+          "excerpt": "all big labs have at least one or two generations of more capable internal models than what the plebs are getting access to.",
+          "confidence": 0.2,
+          "grounded": true
+        },
+        {
+          "point": "The quoted Anthropic post says it is now sharing its own pretraining loss trend, following OpenAI.",
+          "excerpt": "Now our Chief Science Officer, Jared Kaplan, is sharing ours.",
           "confidence": 0.5,
           "grounded": true
         }
       ],
+      "takeaway": "Anthropic publishing its pretraining loss is the real news here; the poster's scaling claims are unsupported opinion.",
       "tags": [
-        "anthropic",
-        "index-page",
-        "societal-impacts",
-        "agent-autonomy"
+        "pretraining-loss",
+        "scaling",
+        "x-post",
+        "weak-source",
+        "off-thesis"
       ],
       "actionable": {
         "type": "other",
-        "title": "Read the linked agent autonomy post instead of this index",
-        "detail": "Skip this index. If you build agent harnesses, evaluate the 'Measuring AI agent autonomy in practice' post as a separate candidate."
+        "title": "Read the primary Anthropic post instead",
+        "detail": "Follow the linked Anthropic post on measuring capabilities and pacing the frontier for the actual loss data and its stated limits; do not adopt the tweet's scaling or internal-model claims."
       },
       "scores": {
-        "novelty": 3,
-        "relevance": 10,
-        "newness": 69,
-        "credibility": 68.8,
-        "composite": 31.47,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "novelty": 8,
+        "relevance": 12,
+        "newness": 66,
+        "credibility": 60.0,
+        "composite": 31.5,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
-      "prior_art": "The Anthropic Research index pages and individual posts such as the agent autonomy study are already in the pool; this page adds no new claim.",
-      "related_claims": [],
       "verified": true,
-      "article_url": "https://www.anthropic.com/research/team/societal-impacts",
+      "prior_art": "Existing ai-research entries on pretraining loss as a pacing metric (OpenAI perplexity, METR analysis); the Anthropic loss post is the primary source and this tweet restates it.",
+      "related_claims": [],
+      "source_url": "https://x.com/tunguz/status/2129242297300910126",
+      "article_url": null,
+      "tweet_url": "https://x.com/tunguz/status/2129242297300910126",
+      "author": "@tunguz",
+      "published": "2026-12-05",
       "date": "2026-12",
-      "published": "2026-12-01",
-      "raw_path": "data/_raw/societal-impacts-65bba0a960.txt",
-      "discovered_via": "sitemap",
-      "source_id": "research_index:https-www-anthropic-com-research",
-      "source_rank": 68.8,
+      "raw_path": "data/_raw/tunguz-scaling-didn-t-die-or-even-slow-down-ther-bbfc0bd88c.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
       "source_topics": [
-        "ai-research",
-        "ai-security"
+        "ai-security",
+        "product-security",
+        "ai-research"
       ],
-      "source_name": "Anthropic Research",
-      "id": "anthropic-s-societal-impacts-research-page-lists-3511a5e5e3",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "id": "tunguz-claims-scaling-has-not-slowed-and-labs-ho-d927502b11",
+      "retrieved_at": "2026-12-05T17:42:29+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.ml-research",
+      "kind": "story",
+      "title": "Study separates shot precision from mask coverage in quantum neural network attacks",
+      "summary": "A NeurIPS workshop paper evaluates adversarial attacks on stochastic quantum neural networks, which combine noisy finite circuit measurements with random gate masks. It finds larger measurement budgets modestly strengthen attacks, reallocating a fixed budget between masks and shots has small inconsistent effects, and SPSA (a gradient-free estimator) is weaker than parameter shift in every tested stratum. The conclusion is that evaluating such models needs separate checks of measurement precision, mask coverage, estimator and cost. This is quantum ML and off-thesis for practitioner AI; news only.",
+      "lessons": [
+        {
+          "point": "More measurement budget helps attackers only a little, and shifting a fixed budget between masks and shots has no consistent effect.",
+          "excerpt": "Larger budgets modestly strengthen attacks, whereas fixed-budget reallocations have small, directionally inconsistent effects.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Under matched settings the SPSA estimator gave weaker attacks than parameter shift in all tested strata.",
+          "excerpt": "the validation-selected SPSA configuration is weaker than parameter shift in all 18 predeclared strata per dataset",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Robustness evaluation of stochastic quantum networks should report mask coverage, shot precision, estimator and execution cost as separate axes.",
+          "excerpt": "mask coverage, shot precision, estimator structure, and physical execution cost are distinct axes of stochastic-QNN robustness evaluation.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Quantum ML robustness papers show weak attacks can reflect too little sampling coverage, so report coverage and precision before claiming a model is robust; low relevance to practitioner work.",
+      "tags": [
+        "quantum-ml",
+        "adversarial-robustness",
+        "evaluation-methodology",
+        "arxiv",
+        "off-thesis"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Track as background only",
+        "detail": "No action for practitioners. If working on stochastic quantum models, report mask coverage and shot precision separately in robustness evaluations."
+      },
+      "scores": {
+        "novelty": 8,
+        "relevance": 6,
+        "newness": 66,
+        "credibility": 72.0,
+        "composite": 31.5,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "No quantum ML robustness work in the pools; an off-topic variation on standard adversarial evaluation methodology.",
+      "related_claims": [],
+      "source_url": "http://arxiv.org/abs/2612.04756v1",
+      "article_url": "http://arxiv.org/abs/2612.04756v1",
+      "published": "2026-12-03",
+      "date": "2026-12",
+      "raw_path": "data/_raw/shots-are-not-enough-mask-coverage-and-shot-prec-6d5e76055c.txt",
+      "source_id": null,
+      "source_rank": 72.0,
+      "discovered_via": "rss",
+      "source_name": "NeurIPS (via arXiv)",
+      "source_topics": [],
+      "id": "study-separates-shot-precision-from-mask-coverag-415d58a68f",
+      "retrieved_at": "2026-12-05T17:42:29+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.ml-research",
+      "kind": "story",
+      "title": "DnA speeds up video editing models by caching redundant source-video features",
+      "summary": "Video editing models built on video generators spend extra compute processing the given source video. The authors find source features are more redundant than target features across denoising steps and neighboring frames, and use that to cache and prune source and target tokens separately without retraining. They report preserved visual quality at up to 10x fewer floating-point operations (FLOPs).",
+      "lessons": [
+        {
+          "point": "Source tokens in video editing are more redundant than the tokens being generated, across denoising steps and neighboring frames.",
+          "excerpt": "source features are more redundant than target features across both denoising steps and neighboring frames",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The method is training-free and allocates caching and token reduction separately by token role under a fixed compute budget.",
+          "excerpt": "a training-free, role-aware acceleration framework that independently optimizes feature caching and temporal token reduction for source and target tokens under a given compute budget",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The authors claim quality holds even at aggressive speedups, but only the abstract is available, so details are unverified.",
+          "excerpt": "preserving visual fidelity even at aggressive acceleration rates of up to 10x in FLOPs",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Off-thesis computer vision efficiency paper; treat the 10x FLOPs claim as the authors' own, from the abstract only.",
+      "tags": [
+        "video-editing",
+        "inference-efficiency",
+        "feature-caching",
+        "diffusion",
+        "paper"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "News only: no action for security or agent practice",
+        "detail": "Track only if you work on video generation serving costs; the role-aware caching idea may transfer to other conditional generation setups but the text gives no evidence of that."
+      },
+      "scores": {
+        "novelty": 20,
+        "relevance": 6,
+        "newness": 66,
+        "credibility": 46.3,
+        "composite": 31.24,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Generic diffusion feature-caching and token-pruning acceleration work; VA-TDM (ai-research pool) is loosely related only.",
+      "related_claims": [],
+      "source_url": "https://arxiv.org/abs/2612.06310",
+      "article_url": "https://arxiv.org/abs/2612.06310",
+      "published": "2026-12-03",
+      "date": "2026-12",
+      "raw_path": "data/_raw/divide-and-accelerate-exploiting-source-target-a-889cbfbd3b.txt",
+      "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+      "source_rank": 46.3,
+      "discovered_via": "rss",
+      "source_name": "Hugging Face Daily Papers",
+      "source_topics": [
+        "ai-research"
+      ],
+      "id": "dna-speeds-up-video-editing-models-by-caching-re-1ff3e1ccc1",
+      "retrieved_at": "2026-12-05T17:42:29+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "our-first-phase-of-embedded-assessments-cf5c65ac3d",
@@ -7006,6 +6851,75 @@
       "grounding_score": 1.0
     },
     {
+      "candidate_id": "societal-impacts-65bba0a960",
+      "topic": "ai-research",
+      "domain": "air.models",
+      "kind": "story",
+      "kind_reason": "Team index page listing posts; no single finding.",
+      "title": "Anthropic's Societal Impacts research page lists posts on how AI affects people",
+      "source_url": "https://www.anthropic.com/research/team/societal-impacts",
+      "summary": "This is an index page for Anthropic's Societal Impacts team, which says it studies how AI affects people individually and collectively. It lists post titles and one-line blurbs, including a study of agent autonomy across millions of Claude Code and API interactions. It contains no methods, results or security findings itself.",
+      "takeaway": "This is only an index, so follow the individual posts, such as the agent autonomy study, instead.",
+      "lessons": [
+        {
+          "point": "The page describes the team's remit as measuring and studying AI's effect on people, not as a technical security or agent-engineering topic.",
+          "excerpt": "The Societal Impacts team studies how AI affects people, both individually and collectively.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "One listed post analyzes agent autonomy at scale. It is the only item of interest to agent builders, and it must be read separately.",
+          "excerpt": "We analyzed millions of human-agent interactions across both Claude Code and our public API",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "anthropic",
+        "index-page",
+        "societal-impacts",
+        "agent-autonomy"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Read the linked agent autonomy post instead of this index",
+        "detail": "Skip this index. If you build agent harnesses, evaluate the 'Measuring AI agent autonomy in practice' post as a separate candidate."
+      },
+      "scores": {
+        "novelty": 3,
+        "relevance": 10,
+        "newness": 66,
+        "credibility": 68.8,
+        "composite": 30.72,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "prior_art": "The Anthropic Research index pages and individual posts such as the agent autonomy study are already in the pool; this page adds no new claim.",
+      "related_claims": [],
+      "verified": true,
+      "article_url": "https://www.anthropic.com/research/team/societal-impacts",
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/societal-impacts-65bba0a960.txt",
+      "discovered_via": "sitemap",
+      "source_id": "research_index:https-www-anthropic-com-research",
+      "source_rank": 68.8,
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "source_name": "Anthropic Research",
+      "id": "anthropic-s-societal-impacts-research-page-lists-3511a5e5e3",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
+    },
+    {
       "topic": "ai-research",
       "domain": "air.models",
       "kind": "story",
@@ -7239,57 +7153,6 @@
       },
       "grounding_score": 1.0,
       "corroborating_sources": []
-    },
-    {
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "kind": "story",
-      "title": "X user promotes a robotics learning site built with Opus 5.6",
-      "source_url": "https://x.com/0xMovez/status/2129628888464851003",
-      "tweet_url": "https://x.com/0xMovez/status/2129628888464851003",
-      "author": "@0xMovez",
-      "published": "2026-12-06",
-      "date": "2026-12",
-      "raw_path": "data/_raw/0xmovez-f-ck-i-just-solved-robotics-engineering-b15b4e2734.txt",
-      "discovered_via": "x-list",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "source_name": "X list",
-      "summary": "A promotional post for an interactive robotics education site and a paid course, claiming it was built with Opus 5.6. It gives no method or evidence.",
-      "takeaway": "Marketing; no usable finding.",
-      "lessons": [
-        {
-          "point": "The post only advertises a site that shows development boards in 3D.",
-          "excerpt": "no need to spend $500+ on a starter kit to learn what a GPIO pin does",
-          "confidence": 0.5,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "marketing",
-        "robotics"
-      ],
-      "scores": {
-        "novelty": 3,
-        "relevance": 8,
-        "newness": 69,
-        "credibility": 60.0,
-        "composite": 29.55,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier confirmed it is promotional with no technical content.",
-      "prior_art": "Not applicable; promotional post.",
-      "related_claims": [],
-      "id": "x-user-promotes-a-robotics-learning-site-built-w-805859a591",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
     },
     {
       "id": "small-learned-projections-for-semantic-reversal-c02b9724fb",
@@ -7613,49 +7476,45 @@
       "topic": "ai-research",
       "domain": "air.ml-research",
       "kind": "story",
-      "title": "X post promotes Gemini-directed video workflow with Seedance 2.5",
-      "source_url": "https://x.com/0xMovez/status/2128609469064229347",
-      "summary": "A paid-partnership X post claims a Gemini CLI folder plus 20 GitHub repos run a video studio where Gemini directs and Seedance 2.5 shoots. It quotes Higgsfield cashback offers and gives no evidence or security content.",
-      "lessons": [
-        {
-          "point": "The post claims Gemini directs and Seedance 2.5 shoots, and is labelled a paid partnership.",
-          "excerpt": "→ Gemini directs, Seedance 2.5 shoots",
-          "confidence": 0.5,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Promotional post; nothing to act on.",
-      "tags": [
-        "promotion",
-        "video-generation"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "No action",
-        "detail": "Paid promotion with no method or results shown."
-      },
-      "scores": {
-        "novelty": 3,
-        "relevance": 5,
-        "newness": 69,
-        "credibility": 60.0,
-        "composite": 28.65,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "prior_art": "Nothing comparable in the pool; off-topic promotion.",
-      "related_claims": [],
-      "article_url": null,
-      "tweet_url": "https://x.com/0xMovez/status/2128609469064229347",
+      "title": "X user promotes a robotics learning site built with Opus 5.6",
+      "source_url": "https://x.com/0xMovez/status/2129628888464851003",
+      "tweet_url": "https://x.com/0xMovez/status/2129628888464851003",
       "author": "@0xMovez",
+      "published": "2026-12-06",
       "date": "2026-12",
-      "published": "2026-12-03",
-      "raw_path": "data/_raw/0xmovez-f-ck-i-built-a-full-motion-studio-with-g-e1289b9c64.txt",
+      "raw_path": "data/_raw/0xmovez-f-ck-i-just-solved-robotics-engineering-b15b4e2734.txt",
       "discovered_via": "x-list",
       "source_id": "x:list",
       "source_rank": 60.0,
       "source_name": "X list",
-      "id": "x-post-promotes-gemini-directed-video-workflow-w-7a9f5d3303",
-      "retrieved_at": "2026-12-04T03:53:42+00:00",
+      "summary": "A promotional post for an interactive robotics education site and a paid course, claiming it was built with Opus 5.6. It gives no method or evidence.",
+      "takeaway": "Marketing; no usable finding.",
+      "lessons": [
+        {
+          "point": "The post only advertises a site that shows development boards in 3D.",
+          "excerpt": "no need to spend $500+ on a starter kit to learn what a GPIO pin does",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "marketing",
+        "robotics"
+      ],
+      "scores": {
+        "novelty": 3,
+        "relevance": 8,
+        "newness": 66,
+        "credibility": 60.0,
+        "composite": 28.8,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier confirmed it is promotional with no technical content.",
+      "prior_art": "Not applicable; promotional post.",
+      "related_claims": [],
+      "id": "x-user-promotes-a-robotics-learning-site-built-w-805859a591",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -7798,44 +7657,49 @@
       "topic": "ai-research",
       "domain": "air.ml-research",
       "kind": "story",
-      "title": "ESA releases Gaia DR4, a catalog of 2.8 billion stars and objects",
-      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
-      "article_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
-      "published": "2026-12-06",
-      "date": "2026-12",
-      "raw_path": "data/_raw/gaia-unveils-two-billion-star-map-of-our-galaxy-ff45cf6865.txt",
-      "discovered_via": "hackernews",
-      "source_id": null,
-      "source_rank": 55.0,
-      "source_name": "@rexbee via Hacker News",
-      "summary": "The European Space Agency released Gaia Data Release 4, more than 400 TB covering 2.8 billion stars and other objects. It is an astronomy result with no security or AI-practitioner content.",
-      "takeaway": "Off-topic for this site; kept only so the candidate is accounted for.",
+      "title": "X post promotes Gemini-directed video workflow with Seedance 2.5",
+      "source_url": "https://x.com/0xMovez/status/2128609469064229347",
+      "summary": "A paid-partnership X post claims a Gemini CLI folder plus 20 GitHub repos run a video studio where Gemini directs and Seedance 2.5 shoots. It quotes Higgsfield cashback offers and gives no evidence or security content.",
       "lessons": [
         {
-          "point": "The release covers 1.5 trillion observations of 2.8 billion objects.",
-          "excerpt": "a colossal 1.5 trillion observations of 2.8 billion stars and other celestial objects in our galaxy and beyond",
-          "confidence": 0.9,
+          "point": "The post claims Gemini directs and Seedance 2.5 shoots, and is labelled a paid partnership.",
+          "excerpt": "→ Gemini directs, Seedance 2.5 shoots",
+          "confidence": 0.5,
           "grounded": true
         }
       ],
+      "takeaway": "Promotional post; nothing to act on.",
       "tags": [
-        "astronomy",
-        "off-topic"
+        "promotion",
+        "video-generation"
       ],
-      "scores": {
-        "novelty": 5,
-        "relevance": 3,
-        "newness": 69,
-        "credibility": 55.0,
-        "composite": 27.9,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+      "actionable": {
+        "type": "other",
+        "title": "No action",
+        "detail": "Paid promotion with no method or results shown."
       },
-      "verified": true,
-      "verify_note": "Verifier confirmed the numbers; astronomy, no link to the site's topics.",
-      "prior_art": "Earlier Gaia data releases; unrelated to the site's topics.",
+      "scores": {
+        "novelty": 3,
+        "relevance": 5,
+        "newness": 66,
+        "credibility": 60.0,
+        "composite": 27.9,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "prior_art": "Nothing comparable in the pool; off-topic promotion.",
       "related_claims": [],
-      "id": "esa-releases-gaia-dr4-a-catalog-of-2-8-billion-s-cf44852f49",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
+      "article_url": null,
+      "tweet_url": "https://x.com/0xMovez/status/2128609469064229347",
+      "author": "@0xMovez",
+      "date": "2026-12",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/0xmovez-f-ck-i-built-a-full-motion-studio-with-g-e1289b9c64.txt",
+      "discovered_via": "x-list",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_name": "X list",
+      "id": "x-post-promotes-gemini-directed-video-workflow-w-7a9f5d3303",
+      "retrieved_at": "2026-12-04T03:53:42+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -7914,6 +7778,56 @@
         "ai-research"
       ],
       "retrieved_at": "2026-11-21T19:42:04+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.ml-research",
+      "kind": "story",
+      "title": "ESA releases Gaia DR4, a catalog of 2.8 billion stars and objects",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "article_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "published": "2026-12-06",
+      "date": "2026-12",
+      "raw_path": "data/_raw/gaia-unveils-two-billion-star-map-of-our-galaxy-ff45cf6865.txt",
+      "discovered_via": "hackernews",
+      "source_id": null,
+      "source_rank": 55.0,
+      "source_name": "@rexbee via Hacker News",
+      "summary": "The European Space Agency released Gaia Data Release 4, more than 400 TB covering 2.8 billion stars and other objects. It is an astronomy result with no security or AI-practitioner content.",
+      "takeaway": "Off-topic for this site; kept only so the candidate is accounted for.",
+      "lessons": [
+        {
+          "point": "The release covers 1.5 trillion observations of 2.8 billion objects.",
+          "excerpt": "a colossal 1.5 trillion observations of 2.8 billion stars and other celestial objects in our galaxy and beyond",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "astronomy",
+        "off-topic"
+      ],
+      "scores": {
+        "novelty": 5,
+        "relevance": 3,
+        "newness": 66,
+        "credibility": 55.0,
+        "composite": 27.15,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier confirmed the numbers; astronomy, no link to the site's topics.",
+      "prior_art": "Earlier Gaia data releases; unrelated to the site's topics.",
+      "related_claims": [],
+      "id": "esa-releases-gaia-dr4-a-catalog-of-2-8-billion-s-cf44852f49",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,

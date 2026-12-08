@@ -65,10 +65,10 @@
       "scores": {
         "novelty": 62,
         "relevance": 78,
-        "newness": 69,
+        "newness": 66,
         "credibility": 67.8,
-        "composite": 69.42,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 68.67,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
       "verify_note": "Verifier corrected the claim about current code and noted informal proofs performed about as well as agentic review (both fixed in the summary); novelty lowered to the verifier's score.",
@@ -525,10 +525,10 @@
       "scores": {
         "novelty": 50,
         "relevance": 70,
-        "newness": 69,
+        "newness": 66,
         "credibility": 44.6,
-        "composite": 59.94,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 59.19,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
       "prior_art": "product-security.json 'Fake Meta Ads Manager apps pass App Review then switch on remotely'; new here is UltraMob's redeem-code and Shortcut activation, fake-feature permission prompts and Android dropper.",
@@ -713,10 +713,10 @@
       "scores": {
         "novelty": 50,
         "relevance": 50,
-        "newness": 69,
+        "newness": 66,
         "credibility": 71.9,
-        "composite": 58.03,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 57.28,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "verified": true,
       "prior_art": "product-security.json 'Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor' (agent-driven backdoor over Telegram); this adds an LLM autopilot choosing attacks and a build-by-build timeline.",
@@ -802,10 +802,10 @@
       "scores": {
         "novelty": 40,
         "relevance": 65,
-        "newness": 69,
+        "newness": 66,
         "credibility": 55.0,
-        "composite": 57.0,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 56.25,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "prior_art": "Microsoft Store app backdoor entry (trusted store as delivery channel) and iOS entries in product-security.json; no prior entry on remote-switch App Review evasion or Apple Search Ads abuse.",
       "related_claims": [
@@ -880,10 +880,10 @@
       "scores": {
         "novelty": 50,
         "relevance": 60,
-        "newness": 69,
+        "newness": 66,
         "credibility": 44.6,
-        "composite": 56.94,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "composite": 56.19,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
       "prior_art": "Pool has other Linux kernel flaws (MPTCP, TCP) but no Netfilter conntrack entry.",
       "related_claims": [],
@@ -908,88 +908,6 @@
         "issues": []
       },
       "grounding_score": 1.0
-    },
-    {
-      "topic": "product-security",
-      "domain": "ps.supply-chain",
-      "kind": "story",
-      "kind_reason": "A multi-month operator campaign across npm and PyPI with replacement packages after each takedown.",
-      "title": "Fake Telegram exploit repo pulls malicious PyPI package that installs Epsilon Stealer",
-      "source_url": "https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer",
-      "article_url": "https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer",
-      "published": "2026-12-04",
-      "date": "2026-12",
-      "raw_path": "data/_raw/fake-telegram-cve-exploit-installs-epsilon-steal-0aa2133110.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-safedep-io-rss-xml",
-      "source_rank": 47.2,
-      "source_name": "SafeDep",
-      "summary": "A GitHub repository offers a proof of concept for a Telegram Desktop remote code execution bug, CVE-2026-148392, that does not exist. Its requirements file pins pyparserdecode, a malicious PyPI package that hijacks the pyparsing import name and runs a hidden PowerShell command to install Epsilon Stealer. The same operator has published at least 25 malicious npm and PyPI packages since May 2026 and re-uploaded the malware under a new name within hours of the takedown.",
-      "takeaway": "Never run a public exploit proof of concept outside a throwaway sandbox, and read its dependency list before installing anything.",
-      "lessons": [
-        {
-          "point": "The malware is in the dependency list, not in the exploit code you would read.",
-          "excerpt": "not in the exploit code",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Once installed, every Python program in that environment that imports pyparsing starts the malware again.",
-          "excerpt": "After the install, every Python program in that environment that imports `pyparsing` starts the malware again.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "After PyPI quarantined the package the operator replaced it with a renamed copy within hours.",
-          "excerpt": "the operator replaced it with `py-parsedecode` within hours",
-          "confidence": 0.9,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "pypi",
-        "typosquatting",
-        "fake-poc",
-        "infostealer",
-        "supply-chain",
-        "telegram"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Vet exploit proofs of concept like untrusted code",
-        "detail": "Run public proofs of concept only in a disposable virtual machine, diff the pinned dependencies against the real packages first, and use the post's file-path checks, not pip or python, to see whether you already ran it."
-      },
-      "scores": {
-        "novelty": 42,
-        "relevance": 64,
-        "newness": 69,
-        "credibility": 47.2,
-        "composite": 56.13,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier found the lessons supported and noted the payload runs only on Windows; novelty lowered to the verifier's score.",
-      "prior_art": "Fake-PoC repositories carrying infostealers and earlier malicious PyPI and npm entries; new here are the import-name hijack of an installed library, the JPEG-hidden command and the re-upload within hours.",
-      "related_claims": [],
-      "id": "fake-telegram-exploit-repo-pulls-malicious-pypi-fadc355663",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "editorial": {
-        "promoted": true,
-        "reason": "A live campaign teaches a concrete habit: a fake exploit proof of concept hides its malware in a pinned dependency, and the operator re-uploaded it within hours of PyPI's takedown.",
-        "signals": [
-          "newsworthy",
-          "timely",
-          "high-relevance"
-        ],
-        "at": "2026-12-06T20:40:15+00:00"
-      }
     },
     {
       "id": "postgresql-patches-52-flaws-including-22-year-ol-8ac53b1e91",
@@ -1075,6 +993,88 @@
         "issues": []
       },
       "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "A multi-month operator campaign across npm and PyPI with replacement packages after each takedown.",
+      "title": "Fake Telegram exploit repo pulls malicious PyPI package that installs Epsilon Stealer",
+      "source_url": "https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer",
+      "article_url": "https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer",
+      "published": "2026-12-04",
+      "date": "2026-12",
+      "raw_path": "data/_raw/fake-telegram-cve-exploit-installs-epsilon-steal-0aa2133110.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-safedep-io-rss-xml",
+      "source_rank": 47.2,
+      "source_name": "SafeDep",
+      "summary": "A GitHub repository offers a proof of concept for a Telegram Desktop remote code execution bug, CVE-2026-148392, that does not exist. Its requirements file pins pyparserdecode, a malicious PyPI package that hijacks the pyparsing import name and runs a hidden PowerShell command to install Epsilon Stealer. The same operator has published at least 25 malicious npm and PyPI packages since May 2026 and re-uploaded the malware under a new name within hours of the takedown.",
+      "takeaway": "Never run a public exploit proof of concept outside a throwaway sandbox, and read its dependency list before installing anything.",
+      "lessons": [
+        {
+          "point": "The malware is in the dependency list, not in the exploit code you would read.",
+          "excerpt": "not in the exploit code",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Once installed, every Python program in that environment that imports pyparsing starts the malware again.",
+          "excerpt": "After the install, every Python program in that environment that imports `pyparsing` starts the malware again.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "After PyPI quarantined the package the operator replaced it with a renamed copy within hours.",
+          "excerpt": "the operator replaced it with `py-parsedecode` within hours",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "pypi",
+        "typosquatting",
+        "fake-poc",
+        "infostealer",
+        "supply-chain",
+        "telegram"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Vet exploit proofs of concept like untrusted code",
+        "detail": "Run public proofs of concept only in a disposable virtual machine, diff the pinned dependencies against the real packages first, and use the post's file-path checks, not pip or python, to see whether you already ran it."
+      },
+      "scores": {
+        "novelty": 42,
+        "relevance": 64,
+        "newness": 66,
+        "credibility": 47.2,
+        "composite": 55.38,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found the lessons supported and noted the payload runs only on Windows; novelty lowered to the verifier's score.",
+      "prior_art": "Fake-PoC repositories carrying infostealers and earlier malicious PyPI and npm entries; new here are the import-name hijack of an installed library, the JPEG-hidden command and the re-upload within hours.",
+      "related_claims": [],
+      "id": "fake-telegram-exploit-repo-pulls-malicious-pypi-fadc355663",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "editorial": {
+        "promoted": true,
+        "reason": "A live campaign teaches a concrete habit: a fake exploit proof of concept hides its malware in a pinned dependency, and the operator re-uploaded it within hours of PyPI's takedown.",
+        "signals": [
+          "newsworthy",
+          "timely",
+          "high-relevance"
+        ],
+        "at": "2026-12-06T20:40:15+00:00"
+      }
     },
     {
       "id": "backdoor-in-claude-code-for-vs-code-extension-on-66a4e71dfe",
@@ -1933,72 +1933,6 @@
       ]
     },
     {
-      "topic": "product-security",
-      "domain": "ps.detection-response",
-      "kind": "story",
-      "title": "Talos newsletter reports AI-assisted UAT-10147 campaign that scanned 650,000 systems",
-      "source_url": "https://blog.talosintelligence.com/the-good-chocolate/",
-      "summary": "A Talos newsletter points to a separate report on an exposed UAT-10147 server: over 6,000 files showed LLM-assisted exploit scripting and mass scanning of more than 650,000 internet-facing systems. Broad scanning gave limited results, while AI-assisted targeting of known n-day (already disclosed) vulnerabilities worked well.",
-      "lessons": [
-        {
-          "point": "Talos reconstructed the group's operations from over 6,000 files, including mass scanning of more than 650,000 internet-facing systems.",
-          "excerpt": "Our researchers analyzed over 6,000 files to reconstruct the group's operations, which included mass scanning more than 650,000 internet-facing systems.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Broad scanning yielded little; AI-assisted targeting of specific n-day vulnerabilities proved effective at gaining access.",
-          "excerpt": "While UAT-10147’s broad \"spray and pray\" scanning yielded limited results, their AI-assisted focus on specific n-day vulnerabilities proved highly effective at establishing access.",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Patch known flaws in internet-facing CyberPanel, PHP-CGI, cPanel, WordPress and ArcGIS; AI speeds up n-day exploitation.",
-      "tags": [
-        "ai-assisted-attacks",
-        "n-day",
-        "threat-intel",
-        "talos"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Patch the n-day targets named in the Talos campaign",
-        "detail": "Talos advises patching the n-day vulnerabilities in CyberPanel, PHP-CGI, cPanel, WordPress and ArcGIS, locking down administrative portals and reviewing the external attack surface for exposed legacy services. Read the primary Talos report for indicators."
-      },
-      "scores": {
-        "novelty": 30,
-        "relevance": 52,
-        "newness": 69,
-        "credibility": 70.0,
-        "composite": 52.35,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "prior_art": "Pool has Talos coverage of AI attackers (escaped agent swarm; lab-agent attacks) but no UAT-10147 entry; this is a second-hand newsletter summary of a separate report.",
-      "related_claims": [
-        "agent-orchestrated-attacks-compress-human-attack-timelines"
-      ],
-      "verified": true,
-      "article_url": "https://blog.talosintelligence.com/the-good-chocolate/",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-12",
-      "published": "2026-12-03",
-      "raw_path": "data/_raw/the-good-chocolate-4ccf63e4a3.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-blog-talosintelligence-com-rss",
-      "source_rank": 70.0,
-      "source_name": "Cisco Talos Intelligence",
-      "id": "talos-newsletter-reports-ai-assisted-uat-10147-c-88918224e9",
-      "retrieved_at": "2026-12-04T03:53:42+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "candidate_id": "critical-rce-vulnerability-in-apache-http-server-6e264a2cbf",
       "topic": "product-security",
       "domain": "ps.appsec",
@@ -2272,6 +2206,72 @@
       ]
     },
     {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "title": "Talos newsletter reports AI-assisted UAT-10147 campaign that scanned 650,000 systems",
+      "source_url": "https://blog.talosintelligence.com/the-good-chocolate/",
+      "summary": "A Talos newsletter points to a separate report on an exposed UAT-10147 server: over 6,000 files showed LLM-assisted exploit scripting and mass scanning of more than 650,000 internet-facing systems. Broad scanning gave limited results, while AI-assisted targeting of known n-day (already disclosed) vulnerabilities worked well.",
+      "lessons": [
+        {
+          "point": "Talos reconstructed the group's operations from over 6,000 files, including mass scanning of more than 650,000 internet-facing systems.",
+          "excerpt": "Our researchers analyzed over 6,000 files to reconstruct the group's operations, which included mass scanning more than 650,000 internet-facing systems.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Broad scanning yielded little; AI-assisted targeting of specific n-day vulnerabilities proved effective at gaining access.",
+          "excerpt": "While UAT-10147’s broad \"spray and pray\" scanning yielded limited results, their AI-assisted focus on specific n-day vulnerabilities proved highly effective at establishing access.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Patch known flaws in internet-facing CyberPanel, PHP-CGI, cPanel, WordPress and ArcGIS; AI speeds up n-day exploitation.",
+      "tags": [
+        "ai-assisted-attacks",
+        "n-day",
+        "threat-intel",
+        "talos"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch the n-day targets named in the Talos campaign",
+        "detail": "Talos advises patching the n-day vulnerabilities in CyberPanel, PHP-CGI, cPanel, WordPress and ArcGIS, locking down administrative portals and reviewing the external attack surface for exposed legacy services. Read the primary Talos report for indicators."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 52,
+        "newness": 66,
+        "credibility": 70.0,
+        "composite": 51.6,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "prior_art": "Pool has Talos coverage of AI attackers (escaped agent swarm; lab-agent attacks) but no UAT-10147 entry; this is a second-hand newsletter summary of a separate report.",
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "verified": true,
+      "article_url": "https://blog.talosintelligence.com/the-good-chocolate/",
+      "tweet_url": null,
+      "author": null,
+      "date": "2026-12",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/the-good-chocolate-4ccf63e4a3.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-blog-talosintelligence-com-rss",
+      "source_rank": 70.0,
+      "source_name": "Cisco Talos Intelligence",
+      "id": "talos-newsletter-reports-ai-assisted-uat-10147-c-88918224e9",
+      "retrieved_at": "2026-12-04T03:53:42+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "microsoft-warns-of-exchange-server-zero-day-expl-3ecbc64aff",
       "topic": "product-security",
       "domain": "ps.appsec",
@@ -2365,104 +2365,6 @@
         ]
       },
       "grounding_score": 1.0
-    },
-    {
-      "topic": "product-security",
-      "domain": "ps.appsec",
-      "kind": "story",
-      "title": "Attackers exploit Rejetto HFS flaw to relay attacks on Check Point servers",
-      "summary": "CISA added two exploited flaws to its list: a weak random number generator in Rejetto HTTP File Server that lets an unauthenticated attacker forge an administrator cookie and run code, and a TYPO3 error-message leak. The Rejetto bug was first seen in small-scale reconnaissance, then a threat actor tracked as GT13 used a compromised HFS server as a relay to attack Check Point management servers with AI-driven tooling, according to GreyNoise.",
-      "lessons": [
-        {
-          "point": "Session secrets derived from a weak random source can be recovered from normal responses, so an attacker forges an admin session and reaches code execution without a password.",
-          "excerpt": "recover the session-cookie signing key from predictable values in login responses",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Low-profile compromised servers are valuable as relays: the actor used an HFS host to launch attacks on other targets, so even small file servers matter.",
-          "excerpt": "turning it into an operational relay",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Exploitation can be known well before the CISA listing; the KEV entry came almost two months after reconnaissance-level exploitation was reported.",
-          "excerpt": "The addition of CVE-2026-61500 to the KEV catalog comes nearly two months after VulnCheck",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "For the TYPO3 leak, the article advises a restrictive Content-Security-Policy on the upload folder as hardening alongside patching; Apache gets it by default and nginx needs it configured by hand.",
-          "excerpt": "Installations are advised to ensure that files in the form upload target folder are delivered with a restrictive Content-Security-Policy",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Patch Rejetto HFS (fixed July 2026) and TYPO3, and treat any internet-facing HFS host as a possible relay into your other systems.",
-      "tags": [
-        "kev",
-        "exploited-in-the-wild",
-        "weak-prng",
-        "rce",
-        "rejetto-hfs",
-        "typo3",
-        "ai-driven-offensive-tooling",
-        "check-point"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Patch HFS and TYPO3, check for HFS relays",
-        "detail": "Find internet-facing Rejetto HFS servers and apply the fix for CVE-2026-61500; on TYPO3 update to the versions named in the advisory and set a restrictive Content-Security-Policy on upload folders (manual on nginx). Review outbound connections from HFS hosts toward management systems."
-      },
-      "scores": {
-        "novelty": 30,
-        "relevance": 60,
-        "newness": 69,
-        "credibility": 44.6,
-        "composite": 50.94,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "product-security.json 'Attackers exploit TYPO3 CMS upload errors...' and 'GreyNoise reports suspected AI-driven campaign against Check Point management servers' already cover the TYPO3 and GT13 parts; new here is the Rejetto weak-PRNG detail and the KEV timing.",
-      "related_claims": [
-        "agent-orchestrated-attacks-compress-human-attack-timelines"
-      ],
-      "threat": "Unauthenticated attacker forges an administrator session cookie on Rejetto HFS, runs code via the server_code feature, and can use the host as a relay; TYPO3 leaks upload paths, potentially enabling cross-site scripting.",
-      "conditions": "Unpatched Rejetto HFS (CVE-2026-61500, fixed July 2026) reachable from the internet; TYPO3 CMS below 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS or 14.3.12 LTS in affected configurations.",
-      "mitigations": "Apply the fixes (federal deadlines December 3 and December 14, 2026); set a restrictive Content-Security-Policy on TYPO3 upload folders.",
-      "source_url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
-      "article_url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/hackers-exploit-rejetto-hfs-to-target-check-poin-83570568a4.txt",
-      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
-      "source_rank": 44.6,
-      "discovered_via": "rss",
-      "source_name": "The Hacker News",
-      "source_topics": [
-        "product-security",
-        "ai-security"
-      ],
-      "id": "attackers-exploit-rejetto-hfs-flaw-to-relay-atta-3ebc6b7222",
-      "retrieved_at": "2026-12-05T17:42:28+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "editorial": {
-        "promoted": true,
-        "reason": "CISA-listed exploited flaws (Rejetto HFS weak-PRNG admin-cookie forgery, TYPO3) with a compromised HFS host used as a relay against Check Point servers; teaches that small file servers are attack relays.",
-        "signals": [
-          "cve",
-          "active-exploitation",
-          "widely-reported",
-          "timely"
-        ],
-        "at": "2026-12-05T17:43:56+00:00"
-      }
     },
     {
       "id": "artifactory-under-attack-in-the-wild-exploitatio-935822bf12",
@@ -3087,6 +2989,104 @@
       "topic": "product-security",
       "domain": "ps.appsec",
       "kind": "story",
+      "title": "Attackers exploit Rejetto HFS flaw to relay attacks on Check Point servers",
+      "summary": "CISA added two exploited flaws to its list: a weak random number generator in Rejetto HTTP File Server that lets an unauthenticated attacker forge an administrator cookie and run code, and a TYPO3 error-message leak. The Rejetto bug was first seen in small-scale reconnaissance, then a threat actor tracked as GT13 used a compromised HFS server as a relay to attack Check Point management servers with AI-driven tooling, according to GreyNoise.",
+      "lessons": [
+        {
+          "point": "Session secrets derived from a weak random source can be recovered from normal responses, so an attacker forges an admin session and reaches code execution without a password.",
+          "excerpt": "recover the session-cookie signing key from predictable values in login responses",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Low-profile compromised servers are valuable as relays: the actor used an HFS host to launch attacks on other targets, so even small file servers matter.",
+          "excerpt": "turning it into an operational relay",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Exploitation can be known well before the CISA listing; the KEV entry came almost two months after reconnaissance-level exploitation was reported.",
+          "excerpt": "The addition of CVE-2026-61500 to the KEV catalog comes nearly two months after VulnCheck",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "For the TYPO3 leak, the article advises a restrictive Content-Security-Policy on the upload folder as hardening alongside patching; Apache gets it by default and nginx needs it configured by hand.",
+          "excerpt": "Installations are advised to ensure that files in the form upload target folder are delivered with a restrictive Content-Security-Policy",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Patch Rejetto HFS (fixed July 2026) and TYPO3, and treat any internet-facing HFS host as a possible relay into your other systems.",
+      "tags": [
+        "kev",
+        "exploited-in-the-wild",
+        "weak-prng",
+        "rce",
+        "rejetto-hfs",
+        "typo3",
+        "ai-driven-offensive-tooling",
+        "check-point"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch HFS and TYPO3, check for HFS relays",
+        "detail": "Find internet-facing Rejetto HFS servers and apply the fix for CVE-2026-61500; on TYPO3 update to the versions named in the advisory and set a restrictive Content-Security-Policy on upload folders (manual on nginx). Review outbound connections from HFS hosts toward management systems."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 60,
+        "newness": 66,
+        "credibility": 44.6,
+        "composite": 50.19,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "product-security.json 'Attackers exploit TYPO3 CMS upload errors...' and 'GreyNoise reports suspected AI-driven campaign against Check Point management servers' already cover the TYPO3 and GT13 parts; new here is the Rejetto weak-PRNG detail and the KEV timing.",
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "threat": "Unauthenticated attacker forges an administrator session cookie on Rejetto HFS, runs code via the server_code feature, and can use the host as a relay; TYPO3 leaks upload paths, potentially enabling cross-site scripting.",
+      "conditions": "Unpatched Rejetto HFS (CVE-2026-61500, fixed July 2026) reachable from the internet; TYPO3 CMS below 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS or 14.3.12 LTS in affected configurations.",
+      "mitigations": "Apply the fixes (federal deadlines December 3 and December 14, 2026); set a restrictive Content-Security-Policy on TYPO3 upload folders.",
+      "source_url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
+      "article_url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/hackers-exploit-rejetto-hfs-to-target-check-poin-83570568a4.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.6,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "source_topics": [
+        "product-security",
+        "ai-security"
+      ],
+      "id": "attackers-exploit-rejetto-hfs-flaw-to-relay-atta-3ebc6b7222",
+      "retrieved_at": "2026-12-05T17:42:28+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "editorial": {
+        "promoted": true,
+        "reason": "CISA-listed exploited flaws (Rejetto HFS weak-PRNG admin-cookie forgery, TYPO3) with a compromised HFS host used as a relay against Check Point servers; teaches that small file servers are attack relays.",
+        "signals": [
+          "cve",
+          "active-exploitation",
+          "widely-reported",
+          "timely"
+        ],
+        "at": "2026-12-05T17:43:56+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
       "kind_reason": "PHP runs a large share of web servers, and the release fixes several critical remote code execution bugs.",
       "related_claims": [],
       "title": "PHP releases fix 18 flaws, including critical remote code execution bugs",
@@ -3427,232 +3427,6 @@
     {
       "topic": "product-security",
       "domain": "ps.mobile",
-      "kind": "story",
-      "kind_reason": "Platform-level response to wide iOS exploitation across two messengers.",
-      "title": "WhatsApp and Telegram push older iPhone users to update amid iOS attacks",
-      "summary": "Telegram and WhatsApp say iPhones on older iOS versions are being compromised at scale, and that visiting a malicious website can be enough. Telegram shows an update warning. WhatsApp logs out accounts that look compromised, and over the coming weeks will require every user on a vulnerable iOS version to update, including for new registrations. Neither company shared details of the attacks; SecurityWeek recalls the Coruna and DarkSword iOS exploit kits as background.",
-      "lessons": [
-        {
-          "point": "WhatsApp says it will require every user on a vulnerable iOS version to update.",
-          "excerpt": "all users running a vulnerable iOS version will be required to update",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "WhatsApp acts on suspected compromise by logging users out and requiring an update before sign-in.",
-          "excerpt": "it is logging users out of their WhatsApp accounts when detecting signs that their accounts might have been compromised",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The attack is described as web-delivered: a malicious page alone can infect devices on old iOS, which matches the exploit-kit pattern from earlier campaigns.",
-          "excerpt": "A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Neither company disclosed specifics, so the exact flaws in play are unconfirmed.",
-          "excerpt": "Neither Telegram nor WhatsApp has shared details on the observed malicious activity",
-          "confidence": 0.85,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Get devices that cannot take current iOS off sensitive accounts, and enforce minimum iOS versions through device management.",
-      "tags": [
-        "ios",
-        "exploit-kit",
-        "watering-hole",
-        "mobile",
-        "patch-enforcement",
-        "messaging-apps"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Enforce a minimum iOS version for staff devices",
-        "detail": "Check fleet iOS versions against the DarkSword fixes in iOS 26.3.1 and 18.7.6 or later, set a minimum OS version in device management with a short grace period, and flag devices that cannot update. WhatsApp's supported baseline is iOS 15.5 from 2026-11-30, but vulnerable versions will be blocked regardless."
-      },
-      "scores": {
-        "novelty": 30,
-        "relevance": 55,
-        "newness": 69,
-        "credibility": 45.5,
-        "composite": 49.58,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Product-security entry 'Midnight Blizzard hit iOS and Android users through watering-hole exploit chains' and archive 'Apple patches 286 flaws and backports exploited CoreGraphics fix to iOS 18' cover the exploit kits; the new element is messengers enforcing updates.",
-      "related_claims": [],
-      "threat": "Web-delivered iOS exploit kits compromise iPhones on older iOS versions with no user action beyond visiting a page, putting all apps and data, including messaging accounts, at risk.",
-      "conditions": "Device runs an older iOS version without the DarkSword fixes; the user visits a malicious or compromised website. Exact flaws used in the new activity are not disclosed.",
-      "mitigations": "Update to iOS 26.3.1 or 18.7.6 or later, or a newer supported release; accept WhatsApp and Telegram update prompts; retire devices that cannot update.",
-      "source_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
-      "article_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/telegram-whatsapp-urge-users-to-immediately-upda-4edd2f679d.txt",
-      "source_id": "rss:https-www-securityweek-com-feed",
-      "source_rank": 45.5,
-      "discovered_via": "rss",
-      "source_name": "SecurityWeek",
-      "id": "whatsapp-and-telegram-push-older-iphone-users-to-8a15025054",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "product-security",
-      "domain": "ps.appsec",
-      "kind": "advisory",
-      "kind_reason": "Exploitation notices for two vendors' products, Veeam and OpenEMR.",
-      "title": "Attackers exploit two Veeam Service Provider Console flaws and eight OpenEMR flaws",
-      "source_url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
-      "article_url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
-      "published": "2026-12-05",
-      "date": "2026-12",
-      "raw_path": "data/_raw/hackers-exploit-10-veeam-and-openemr-vulnerabili-f6c6600d54.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
-      "source_rank": 44.5,
-      "source_name": "The Hacker News",
-      "summary": "The Canadian Centre for Cyber Security says two Veeam Service Provider Console flaws, CVE-2026-58072 and CVE-2026-58073, are being exploited; both were patched in August 2026. VulnCheck separately recorded more than 1,000 attacks on eight OpenEMR flaws from 12 IP addresses since November 9.",
-      "takeaway": "Patch Veeam Service Provider Console to 9.3.0.35057 and OpenEMR to 8.5.0, and check exposed OpenEMR hosts for web shells and SSH keys.",
-      "lessons": [
-        {
-          "point": "Two patched Veeam Service Provider Console flaws are now reported as exploited in the wild.",
-          "excerpt": "Open-source reporting indicates that CVE-2026-58072 and CVE-2026-58073 are being exploited in the wild",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "In the OpenEMR web shell campaign, attackers went from stealing database credentials to a verified web shell in under four minutes.",
-          "excerpt": "progressed from database credential theft to web shell deployment to verification of the payload on disk",
-          "confidence": 0.88,
-          "grounded": true
-        },
-        {
-          "point": "VulnCheck counted more than 1,000 OpenEMR attacks on its honeypots from 12 IP addresses.",
-          "excerpt": "more than 1,000 OpenEMR-specific attacks have been recorded against its honeypot network starting November 9, 2026, from 12 IP addresses",
-          "confidence": 0.9,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "veeam",
-        "openemr",
-        "exploited-in-the-wild",
-        "web-shell",
-        "patching"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Patch Veeam and OpenEMR and hunt for web shells",
-        "detail": "Update Veeam Service Provider Console to 9.3.0.35057 and OpenEMR to 8.5.0. If you cannot patch now, remove direct internet access, then check public OpenEMR instances for web shells and unknown SSH keys."
-      },
-      "scores": {
-        "novelty": 30,
-        "relevance": 55,
-        "newness": 69,
-        "credibility": 44.5,
-        "composite": 49.42,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier found the lessons supported; the Veeam exploitation rests on a Cyber Centre statement citing open-source reporting. An earlier SecurityWeek roundup entry already covers the Veeam part.",
-      "prior_art": "An earlier SecurityWeek roundup entry on exploited Veeam bugs; new here are the eight OpenEMR CVEs, the 1,000-plus honeypot attacks and the four-minute web shell timeline.",
-      "related_claims": [],
-      "id": "attackers-exploit-two-veeam-service-provider-con-391fbca236",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "product-security",
-      "domain": "ps.detection-response",
-      "kind": "story",
-      "kind_reason": "A breach at an analytics vendor used by many companies, its second in just over a year.",
-      "title": "Mixpanel discloses new breach through a flaw in third-party open-source software",
-      "source_url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
-      "article_url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
-      "published": "2026-12-05",
-      "date": "2026-12",
-      "raw_path": "data/_raw/mixpanel-discloses-new-security-breach-impacting-8397b02d76.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-www-bleepingcomputer-com-feed",
-      "source_rank": 44.5,
-      "source_name": "BleepingComputer",
-      "summary": "Mixpanel says attackers exploited a flaw in third-party open-source software used by its web application earlier this week and affected a subset of customers. It patched the flaw, signed out all users, rotated internal credentials and revoked OAuth access for connected apps. It has not said which flaw, how many customers or what data was exposed.",
-      "takeaway": "Mixpanel customers should check whether they were notified, review OAuth apps and service accounts tied to it, and watch for phishing.",
-      "lessons": [
-        {
-          "point": "Mixpanel attributes the breach to a vulnerability in third-party open-source software in its web application.",
-          "excerpt": "the issue stemmed from a vulnerability in third-party, open-source software used by our web application, which has since been addressed",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "As a response it moved its export and query APIs to service-account authentication only.",
-          "excerpt": "disabled project API secret authentication for its export and query APIs, which now accept only service accounts for authentication",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Key facts are still undisclosed: the flaw, the number of customers and the data exposed.",
-          "excerpt": "Mixpanel has not disclosed what software vulnerability was exploited, how many customers were impacted, or what data may have been exposed.",
-          "confidence": 0.92,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "mixpanel",
-        "vendor-breach",
-        "third-party-risk",
-        "oauth",
-        "open-source"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Check Mixpanel notices and review third-party analytics access",
-        "detail": "If you use Mixpanel, look for a direct notice from the company, move automation to service accounts since project secret authentication is now off for export and query APIs, review OAuth apps connected to it, and warn staff about phishing that asks for credentials or payment."
-      },
-      "scores": {
-        "novelty": 35,
-        "relevance": 50,
-        "newness": 69,
-        "credibility": 44.5,
-        "composite": 49.42,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier found the takeaway went beyond the source (fixed) and noted key facts are still undisclosed; novelty lowered to the verifier's score.",
-      "prior_art": "Mixpanel's November 2025 breach via SMS phishing; this is a second, different incident through open-source software with sparse detail.",
-      "related_claims": [],
-      "id": "mixpanel-discloses-new-breach-through-a-flaw-in-d42885fad6",
-      "retrieved_at": "2026-12-06T20:39:50+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: sentence_words 46 > 45 (If you use Mixpanel, look for a direct notice from the company, move automation to service accounts since project secret)"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "product-security",
-      "domain": "ps.mobile",
       "title": "GitHub Security Lab found 24 Android vulnerabilities with its AI agent",
       "source_url": "https://github.blog/security/how-we-found-24-android-vulnerabilities-using-our-open-source-ai-security-agent/",
       "article_url": "https://github.blog/security/how-we-found-24-android-vulnerabilities-using-our-open-source-ai-security-agent/",
@@ -3862,90 +3636,6 @@
           "published": null
         }
       ]
-    },
-    {
-      "topic": "product-security",
-      "domain": "ps.cloud-infra",
-      "kind": "advisory",
-      "kind_reason": "One vendor cloud service's authorization bug added to the exploited list; reach limited to affected APIM instances.",
-      "title": "Azure API Management authorization flaw added to CISA exploited list",
-      "summary": "CISA added an incorrect-authorization flaw in Microsoft Azure API Management (APIM) to its exploited-vulnerabilities list on December 4, 2026. Microsoft rates it as a network-reachable privilege escalation needing no login, with high impact on confidentiality, integrity and availability. Federal agencies were given only three days to act.",
-      "lessons": [
-        {
-          "point": "The flaw is an authorization check failure that lets an outsider raise privileges over the network.",
-          "excerpt": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Microsoft's own CVSS vector shows no privileges or user interaction needed and high impact across confidentiality, integrity and availability.",
-          "excerpt": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The remediation window is only three days, from December 4 to December 7, 2026.",
-          "excerpt": "December 04, 2026 | December 07, 2026",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "For cloud services CISA's action is to follow vendor mitigations and, if none exist, stop using the product.",
-          "excerpt": "Apply mitigations in accordance with vendor instructions",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Check your Azure API Management instances against Microsoft's guidance now, and rotate any secrets stored in them if you are affected.",
-      "tags": [
-        "kev",
-        "exploited-in-the-wild",
-        "azure",
-        "api-management",
-        "incorrect-authorization",
-        "cloud",
-        "privilege-escalation"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Check Azure APIM exposure and secrets",
-        "detail": "Read the Microsoft advisory for CVE-2026-139934, confirm each APIM instance has the fix or mitigation, and review administrative operations and secret or named-value changes in the audit logs. The saved text does not say which tiers are affected, so confirm that with Microsoft."
-      },
-      "scores": {
-        "novelty": 20,
-        "relevance": 55,
-        "newness": 69,
-        "credibility": 63.5,
-        "composite": 49.27,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "product-security.json 'Azure API Management flaw exposed secrets, tied to Norwegian energy firm incidents' already covers the Classic secrets exposure; this adds the KEV listing and short deadline.",
-      "related_claims": [],
-      "threat": "An unauthorized network attacker escalates privileges in Azure API Management.",
-      "conditions": "Affected Azure API Management instances; the saved NVD page lists the product only as affected, without versions or tiers.",
-      "mitigations": "Apply Microsoft's mitigations per the vendor advisory and CISA's required action; verify with MSRC guidance.",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
-      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
-      "published": "2026-12-04",
-      "date": "2026-12",
-      "raw_path": "data/_raw/cisa-kev-microsoft-azure-api-management-incorrec-1660026ec2.txt",
-      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
-      "source_rank": 63.5,
-      "discovered_via": "rss",
-      "source_name": "CISA Known Exploited Vulnerabilities",
-      "source_topics": [
-        "product-security"
-      ],
-      "id": "azure-api-management-authorization-flaw-added-to-4efd757837",
-      "retrieved_at": "2026-12-05T17:42:28+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
     },
     {
       "topic": "product-security",
@@ -4346,6 +4036,88 @@
       ]
     },
     {
+      "topic": "product-security",
+      "domain": "ps.mobile",
+      "kind": "story",
+      "kind_reason": "Platform-level response to wide iOS exploitation across two messengers.",
+      "title": "WhatsApp and Telegram push older iPhone users to update amid iOS attacks",
+      "summary": "Telegram and WhatsApp say iPhones on older iOS versions are being compromised at scale, and that visiting a malicious website can be enough. Telegram shows an update warning. WhatsApp logs out accounts that look compromised, and over the coming weeks will require every user on a vulnerable iOS version to update, including for new registrations. Neither company shared details of the attacks; SecurityWeek recalls the Coruna and DarkSword iOS exploit kits as background.",
+      "lessons": [
+        {
+          "point": "WhatsApp says it will require every user on a vulnerable iOS version to update.",
+          "excerpt": "all users running a vulnerable iOS version will be required to update",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "WhatsApp acts on suspected compromise by logging users out and requiring an update before sign-in.",
+          "excerpt": "it is logging users out of their WhatsApp accounts when detecting signs that their accounts might have been compromised",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The attack is described as web-delivered: a malicious page alone can infect devices on old iOS, which matches the exploit-kit pattern from earlier campaigns.",
+          "excerpt": "A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Neither company disclosed specifics, so the exact flaws in play are unconfirmed.",
+          "excerpt": "Neither Telegram nor WhatsApp has shared details on the observed malicious activity",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Get devices that cannot take current iOS off sensitive accounts, and enforce minimum iOS versions through device management.",
+      "tags": [
+        "ios",
+        "exploit-kit",
+        "watering-hole",
+        "mobile",
+        "patch-enforcement",
+        "messaging-apps"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Enforce a minimum iOS version for staff devices",
+        "detail": "Check fleet iOS versions against the DarkSword fixes in iOS 26.3.1 and 18.7.6 or later, set a minimum OS version in device management with a short grace period, and flag devices that cannot update. WhatsApp's supported baseline is iOS 15.5 from 2026-11-30, but vulnerable versions will be blocked regardless."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 55,
+        "newness": 66,
+        "credibility": 45.5,
+        "composite": 48.83,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Product-security entry 'Midnight Blizzard hit iOS and Android users through watering-hole exploit chains' and archive 'Apple patches 286 flaws and backports exploited CoreGraphics fix to iOS 18' cover the exploit kits; the new element is messengers enforcing updates.",
+      "related_claims": [],
+      "threat": "Web-delivered iOS exploit kits compromise iPhones on older iOS versions with no user action beyond visiting a page, putting all apps and data, including messaging accounts, at risk.",
+      "conditions": "Device runs an older iOS version without the DarkSword fixes; the user visits a malicious or compromised website. Exact flaws used in the new activity are not disclosed.",
+      "mitigations": "Update to iOS 26.3.1 or 18.7.6 or later, or a newer supported release; accept WhatsApp and Telegram update prompts; retire devices that cannot update.",
+      "source_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+      "article_url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/telegram-whatsapp-urge-users-to-immediately-upda-4edd2f679d.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.5,
+      "discovered_via": "rss",
+      "source_name": "SecurityWeek",
+      "id": "whatsapp-and-telegram-push-older-iphone-users-to-8a15025054",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "cve-2026-118383-use-after-free-vulnerability-in-83f5201b0d",
       "topic": "product-security",
       "domain": "ps.appsec",
@@ -4538,6 +4310,150 @@
     },
     {
       "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Exploitation notices for two vendors' products, Veeam and OpenEMR.",
+      "title": "Attackers exploit two Veeam Service Provider Console flaws and eight OpenEMR flaws",
+      "source_url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "article_url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "published": "2026-12-05",
+      "date": "2026-12",
+      "raw_path": "data/_raw/hackers-exploit-10-veeam-and-openemr-vulnerabili-f6c6600d54.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.5,
+      "source_name": "The Hacker News",
+      "summary": "The Canadian Centre for Cyber Security says two Veeam Service Provider Console flaws, CVE-2026-58072 and CVE-2026-58073, are being exploited; both were patched in August 2026. VulnCheck separately recorded more than 1,000 attacks on eight OpenEMR flaws from 12 IP addresses since November 9.",
+      "takeaway": "Patch Veeam Service Provider Console to 9.3.0.35057 and OpenEMR to 8.5.0, and check exposed OpenEMR hosts for web shells and SSH keys.",
+      "lessons": [
+        {
+          "point": "Two patched Veeam Service Provider Console flaws are now reported as exploited in the wild.",
+          "excerpt": "Open-source reporting indicates that CVE-2026-58072 and CVE-2026-58073 are being exploited in the wild",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "In the OpenEMR web shell campaign, attackers went from stealing database credentials to a verified web shell in under four minutes.",
+          "excerpt": "progressed from database credential theft to web shell deployment to verification of the payload on disk",
+          "confidence": 0.88,
+          "grounded": true
+        },
+        {
+          "point": "VulnCheck counted more than 1,000 OpenEMR attacks on its honeypots from 12 IP addresses.",
+          "excerpt": "more than 1,000 OpenEMR-specific attacks have been recorded against its honeypot network starting November 9, 2026, from 12 IP addresses",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "veeam",
+        "openemr",
+        "exploited-in-the-wild",
+        "web-shell",
+        "patching"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch Veeam and OpenEMR and hunt for web shells",
+        "detail": "Update Veeam Service Provider Console to 9.3.0.35057 and OpenEMR to 8.5.0. If you cannot patch now, remove direct internet access, then check public OpenEMR instances for web shells and unknown SSH keys."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 55,
+        "newness": 66,
+        "credibility": 44.5,
+        "composite": 48.67,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found the lessons supported; the Veeam exploitation rests on a Cyber Centre statement citing open-source reporting. An earlier SecurityWeek roundup entry already covers the Veeam part.",
+      "prior_art": "An earlier SecurityWeek roundup entry on exploited Veeam bugs; new here are the eight OpenEMR CVEs, the 1,000-plus honeypot attacks and the four-minute web shell timeline.",
+      "related_claims": [],
+      "id": "attackers-exploit-two-veeam-service-provider-con-391fbca236",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "kind_reason": "A breach at an analytics vendor used by many companies, its second in just over a year.",
+      "title": "Mixpanel discloses new breach through a flaw in third-party open-source software",
+      "source_url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+      "article_url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+      "published": "2026-12-05",
+      "date": "2026-12",
+      "raw_path": "data/_raw/mixpanel-discloses-new-security-breach-impacting-8397b02d76.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 44.5,
+      "source_name": "BleepingComputer",
+      "summary": "Mixpanel says attackers exploited a flaw in third-party open-source software used by its web application earlier this week and affected a subset of customers. It patched the flaw, signed out all users, rotated internal credentials and revoked OAuth access for connected apps. It has not said which flaw, how many customers or what data was exposed.",
+      "takeaway": "Mixpanel customers should check whether they were notified, review OAuth apps and service accounts tied to it, and watch for phishing.",
+      "lessons": [
+        {
+          "point": "Mixpanel attributes the breach to a vulnerability in third-party open-source software in its web application.",
+          "excerpt": "the issue stemmed from a vulnerability in third-party, open-source software used by our web application, which has since been addressed",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "As a response it moved its export and query APIs to service-account authentication only.",
+          "excerpt": "disabled project API secret authentication for its export and query APIs, which now accept only service accounts for authentication",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Key facts are still undisclosed: the flaw, the number of customers and the data exposed.",
+          "excerpt": "Mixpanel has not disclosed what software vulnerability was exploited, how many customers were impacted, or what data may have been exposed.",
+          "confidence": 0.92,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "mixpanel",
+        "vendor-breach",
+        "third-party-risk",
+        "oauth",
+        "open-source"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Check Mixpanel notices and review third-party analytics access",
+        "detail": "If you use Mixpanel, look for a direct notice from the company, move automation to service accounts since project secret authentication is now off for export and query APIs, review OAuth apps connected to it, and warn staff about phishing that asks for credentials or payment."
+      },
+      "scores": {
+        "novelty": 35,
+        "relevance": 50,
+        "newness": 66,
+        "credibility": 44.5,
+        "composite": 48.67,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found the takeaway went beyond the source (fixed) and noted key facts are still undisclosed; novelty lowered to the verifier's score.",
+      "prior_art": "Mixpanel's November 2025 breach via SMS phishing; this is a second, different incident through open-source software with sparse detail.",
+      "related_claims": [],
+      "id": "mixpanel-discloses-new-breach-through-a-flaw-in-d42885fad6",
+      "retrieved_at": "2026-12-06T20:39:50+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 46 > 45 (If you use Mixpanel, look for a direct notice from the company, move automation to service accounts since project secret)"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
       "domain": "ps.cloud-infra",
       "title": "Unit 42: ransomware groups try PAN-OS CVE-2026-0257 to bypass GlobalProtect MFA",
       "source_url": "https://unit42.paloaltonetworks.com/active-exploitation-of-pan-os-cve-2026-0257/",
@@ -4630,6 +4546,90 @@
           "published": null
         }
       ]
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "advisory",
+      "kind_reason": "One vendor cloud service's authorization bug added to the exploited list; reach limited to affected APIM instances.",
+      "title": "Azure API Management authorization flaw added to CISA exploited list",
+      "summary": "CISA added an incorrect-authorization flaw in Microsoft Azure API Management (APIM) to its exploited-vulnerabilities list on December 4, 2026. Microsoft rates it as a network-reachable privilege escalation needing no login, with high impact on confidentiality, integrity and availability. Federal agencies were given only three days to act.",
+      "lessons": [
+        {
+          "point": "The flaw is an authorization check failure that lets an outsider raise privileges over the network.",
+          "excerpt": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Microsoft's own CVSS vector shows no privileges or user interaction needed and high impact across confidentiality, integrity and availability.",
+          "excerpt": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The remediation window is only three days, from December 4 to December 7, 2026.",
+          "excerpt": "December 04, 2026 | December 07, 2026",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "For cloud services CISA's action is to follow vendor mitigations and, if none exist, stop using the product.",
+          "excerpt": "Apply mitigations in accordance with vendor instructions",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Check your Azure API Management instances against Microsoft's guidance now, and rotate any secrets stored in them if you are affected.",
+      "tags": [
+        "kev",
+        "exploited-in-the-wild",
+        "azure",
+        "api-management",
+        "incorrect-authorization",
+        "cloud",
+        "privilege-escalation"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Check Azure APIM exposure and secrets",
+        "detail": "Read the Microsoft advisory for CVE-2026-139934, confirm each APIM instance has the fix or mitigation, and review administrative operations and secret or named-value changes in the audit logs. The saved text does not say which tiers are affected, so confirm that with Microsoft."
+      },
+      "scores": {
+        "novelty": 20,
+        "relevance": 55,
+        "newness": 66,
+        "credibility": 63.5,
+        "composite": 48.52,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "product-security.json 'Azure API Management flaw exposed secrets, tied to Norwegian energy firm incidents' already covers the Classic secrets exposure; this adds the KEV listing and short deadline.",
+      "related_claims": [],
+      "threat": "An unauthorized network attacker escalates privileges in Azure API Management.",
+      "conditions": "Affected Azure API Management instances; the saved NVD page lists the product only as affected, without versions or tiers.",
+      "mitigations": "Apply Microsoft's mitigations per the vendor advisory and CISA's required action; verify with MSRC guidance.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+      "published": "2026-12-04",
+      "date": "2026-12",
+      "raw_path": "data/_raw/cisa-kev-microsoft-azure-api-management-incorrec-1660026ec2.txt",
+      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+      "source_rank": 63.5,
+      "discovered_via": "rss",
+      "source_name": "CISA Known Exploited Vulnerabilities",
+      "source_topics": [
+        "product-security"
+      ],
+      "id": "azure-api-management-authorization-flaw-added-to-4efd757837",
+      "retrieved_at": "2026-12-05T17:42:28+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "product-security",
@@ -5489,107 +5489,6 @@
       ]
     },
     {
-      "topic": "product-security",
-      "domain": "ps.appsec",
-      "kind": "advisory",
-      "kind_reason": "One vendor's backup plugin authorization bug listed as exploited; reach limited to cPanel and Plesk hosts.",
-      "title": "Acronis Backup plugins for cPanel and Plesk have an exploited authorization flaw",
-      "summary": "CISA added an incorrect-authorization flaw in the Acronis Backup plugin for cPanel & WHM and the Acronis Backup extension for Plesk to its list of vulnerabilities exploited in the wild. The bug lets a remote caller without a login read sensitive information, and affected builds include the 1.9.4 release of the cPanel plugin. Federal agencies must apply the vendor's mitigations by December 17, 2026.",
-      "lessons": [
-        {
-          "point": "The flaw is a sensitive-information disclosure caused by improper authorization, in both the cPanel and Plesk Acronis integrations.",
-          "excerpt": "Sensitive information disclosure due to improper authorization.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The newest cPanel plugin line (1.9.4) is affected, so the interim fix for those users is to downgrade to 1.9.3 until a fixed build is installed.",
-          "excerpt": "Acronis Backup plugin for cPanel & WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3)",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "The CVSS vector scores high confidentiality impact with network access, low complexity, and no privileges or user interaction needed, so internet-facing hosting panels are the exposure to check.",
-          "excerpt": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "CISA's required action is to apply vendor mitigations and to check asset internet exposure, with a two-week deadline.",
-          "excerpt": "Apply mitigations in accordance with vendor instructions",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "takeaway": "If you run cPanel or Plesk servers with the Acronis Backup add-on, update it to the fixed build or downgrade from 1.9.4 now.",
-      "tags": [
-        "kev",
-        "exploited-in-the-wild",
-        "incorrect-authorization",
-        "cpanel",
-        "plesk",
-        "backup",
-        "information-disclosure"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Patch Acronis Backup on cPanel and Plesk hosts",
-        "detail": "List every cPanel & WHM and Plesk server with the Acronis Backup add-on. Update the cPanel plugin to at least build 1.9.3.1031 (or later fixed build) and the Plesk extension to at least 1.8.12.659; if 1.9.4 is installed and no fixed build is available, downgrade to 1.9.3 as the advisory allows. Review what data the plugin can expose and check access logs."
-      },
-      "scores": {
-        "novelty": 15,
-        "relevance": 45,
-        "newness": 69,
-        "credibility": 78.5,
-        "composite": 47.02,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "archive.json 'Acronis Backup plugins have insecure file permissions exploited for privilege escalation' (an earlier Acronis Backup plugin KEV entry) and generic KEV listings.",
-      "related_claims": [],
-      "threat": "Remote caller without credentials reads sensitive information from the Acronis Backup plugin on cPanel & WHM or Plesk servers.",
-      "conditions": "Acronis Backup plugin for cPanel & WHM before build 1.9.3.1031 or version 1.9.4, or the Plesk extension before build 1.8.12.659, on Linux.",
-      "mitigations": "Install the fixed builds or downgrade 1.9.4 to 1.9.3 as the advisory says; follow the vendor advisory SEC-12645.",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-      "published": "2026-12-03",
-      "date": "2026-12",
-      "raw_path": "data/_raw/cisa-kev-acronis-acronis-backup-incorrect-author-54a6e0b355.txt",
-      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
-      "source_rank": 63.5,
-      "discovered_via": "rss",
-      "source_name": "CISA Known Exploited Vulnerabilities",
-      "source_topics": [
-        "product-security"
-      ],
-      "corroborating_sources": [
-        {
-          "name": "bleepingcomputer.com",
-          "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
-          "published": ""
-        },
-        {
-          "name": "securityweek.com",
-          "url": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
-          "published": ""
-        },
-        {
-          "name": "thehackernews.com",
-          "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-          "published": ""
-        }
-      ],
-      "id": "acronis-backup-plugins-for-cpanel-and-plesk-have-0467fbaac3",
-      "retrieved_at": "2026-12-05T17:42:28+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "agentic-hacks-real-proofs-inside-google-s-pagebr-2b6c249a2a",
       "topic": "product-security",
       "domain": "ps.offensive",
@@ -5783,93 +5682,6 @@
     },
     {
       "topic": "product-security",
-      "domain": "ps.supply-chain",
-      "kind": "story",
-      "kind_reason": "Product launch backed by a multi-incident install-time attack timeline, not one product's bug.",
-      "title": "Snyk previews a registry proxy that blocks malicious packages at install",
-      "summary": "Snyk announces Evo Dependency Firewall, a registry proxy that checks each package request against Snyk threat intelligence and policy, with cool-down periods for new releases. Open preview starts December 7 for npm, PyPI, Go and NuGet. Snyk argues code scanning is the wrong control for malicious packages because they run at install, and lists eleven install-time attacks since August 2025, several with valid build provenance.",
-      "lessons": [
-        {
-          "point": "A malicious package is the attack itself, unlike a vulnerable package that an attacker may or may not be able to exploit.",
-          "excerpt": "A vulnerable package contains a flaw that an attacker may be able to exploit",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Valid provenance did not stop these releases. Snyk lists several incidents (keyv, tensorlake, bee-js and others) whose malicious releases carried valid provenance.",
-          "excerpt": "The malicious releases carried valid build provenance, and the code could execute the moment an unsuspecting developer installed a dependency.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Coding agents install packages on their own, some never recorded in the dependency manifest, so manifest-based review misses them.",
-          "excerpt": "An agent might install a package to analyze data, manipulate files, or test an implementation",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "The window between publish and takedown is short but exploitable. One incident was removed within 41 minutes, yet dependency bots opened upgrade PRs within six minutes. A cool-down on new releases targets exactly this gap.",
-          "excerpt": "Both releases were removed within 41 minutes of publication, but automated dependency bots opened upgrade PRs within six minutes.",
-          "confidence": 0.75,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Enforce package policy at the registry, with a cooldown on new releases, for developer machines, CI and agent sandboxes alike.",
-      "tags": [
-        "registry-proxy",
-        "dependency-cooldown",
-        "malicious-packages",
-        "install-time-execution",
-        "provenance",
-        "coding-agents"
-      ],
-      "actionable": {
-        "type": "harness",
-        "title": "Route agent and CI installs through a policy proxy with a cooldown",
-        "detail": "Point npm, PyPI, Go and NuGet clients in developer, CI and agent-sandbox environments at a registry proxy (Snyk's, or your existing Artifactory or Nexus with equivalent rules). Block known-malicious packages and quarantine releases newer than your chosen cool-down window. Log blocked requests, and do not rely on provenance or post-PR scans as the control."
-      },
-      "scores": {
-        "novelty": 20,
-        "relevance": 55,
-        "newness": 69,
-        "credibility": 47.2,
-        "composite": 46.83,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Nearest: 'Snyk builds Evo agent controls and a dependency firewall into NVIDIA OpenShell' (data/ai-security.json) and the one-week dependency cooldown entry (data/archive.json); this adds an incident timeline but no new technique.",
-      "related_claims": [
-        "package-installers-run-arbitrary-code-by-default",
-        "import-time-payloads-defeat-install-time-controls"
-      ],
-      "threat": "Malicious npm and PyPI releases run preinstall, postinstall or startup-hook code that steals cloud, CI/CD and AI-agent credentials, and some spread as worms.",
-      "conditions": "Installs happen on developer, CI or agent machines with no registry-level policy, and attacker releases carry valid provenance so provenance checks pass.",
-      "mitigations": "Block known-malicious packages at the registry proxy, quarantine newly published releases for a cool-down period, and centralize dependency policy instead of leaving it to developers or agents.",
-      "source_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
-      "article_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/stop-malicious-dependencies-before-they-execute-afd4cea43f.txt",
-      "source_id": "rss:https-snyk-io-blog-feed",
-      "source_rank": 47.2,
-      "discovered_via": "rss",
-      "source_name": "Snyk Blog",
-      "id": "snyk-previews-a-registry-proxy-that-blocks-malic-3c27b2b617",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: hedges 2 > 1"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "product-security",
       "domain": "ps.identity",
       "title": "Sentry's tunnelRoute skipped middleware for the whole tunnel path, not just rewrites",
       "source_url": "https://github.com/advisories/GHSA-mchm-gjx6-7h55",
@@ -5965,6 +5777,107 @@
     },
     {
       "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "One vendor's backup plugin authorization bug listed as exploited; reach limited to cPanel and Plesk hosts.",
+      "title": "Acronis Backup plugins for cPanel and Plesk have an exploited authorization flaw",
+      "summary": "CISA added an incorrect-authorization flaw in the Acronis Backup plugin for cPanel & WHM and the Acronis Backup extension for Plesk to its list of vulnerabilities exploited in the wild. The bug lets a remote caller without a login read sensitive information, and affected builds include the 1.9.4 release of the cPanel plugin. Federal agencies must apply the vendor's mitigations by December 17, 2026.",
+      "lessons": [
+        {
+          "point": "The flaw is a sensitive-information disclosure caused by improper authorization, in both the cPanel and Plesk Acronis integrations.",
+          "excerpt": "Sensitive information disclosure due to improper authorization.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The newest cPanel plugin line (1.9.4) is affected, so the interim fix for those users is to downgrade to 1.9.3 until a fixed build is installed.",
+          "excerpt": "Acronis Backup plugin for cPanel & WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3)",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The CVSS vector scores high confidentiality impact with network access, low complexity, and no privileges or user interaction needed, so internet-facing hosting panels are the exposure to check.",
+          "excerpt": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "CISA's required action is to apply vendor mitigations and to check asset internet exposure, with a two-week deadline.",
+          "excerpt": "Apply mitigations in accordance with vendor instructions",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If you run cPanel or Plesk servers with the Acronis Backup add-on, update it to the fixed build or downgrade from 1.9.4 now.",
+      "tags": [
+        "kev",
+        "exploited-in-the-wild",
+        "incorrect-authorization",
+        "cpanel",
+        "plesk",
+        "backup",
+        "information-disclosure"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch Acronis Backup on cPanel and Plesk hosts",
+        "detail": "List every cPanel & WHM and Plesk server with the Acronis Backup add-on. Update the cPanel plugin to at least build 1.9.3.1031 (or later fixed build) and the Plesk extension to at least 1.8.12.659; if 1.9.4 is installed and no fixed build is available, downgrade to 1.9.3 as the advisory allows. Review what data the plugin can expose and check access logs."
+      },
+      "scores": {
+        "novelty": 15,
+        "relevance": 45,
+        "newness": 66,
+        "credibility": 78.5,
+        "composite": 46.27,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "archive.json 'Acronis Backup plugins have insecure file permissions exploited for privilege escalation' (an earlier Acronis Backup plugin KEV entry) and generic KEV listings.",
+      "related_claims": [],
+      "threat": "Remote caller without credentials reads sensitive information from the Acronis Backup plugin on cPanel & WHM or Plesk servers.",
+      "conditions": "Acronis Backup plugin for cPanel & WHM before build 1.9.3.1031 or version 1.9.4, or the Plesk extension before build 1.8.12.659, on Linux.",
+      "mitigations": "Install the fixed builds or downgrade 1.9.4 to 1.9.3 as the advisory says; follow the vendor advisory SEC-12645.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+      "published": "2026-12-03",
+      "date": "2026-12",
+      "raw_path": "data/_raw/cisa-kev-acronis-acronis-backup-incorrect-author-54a6e0b355.txt",
+      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+      "source_rank": 63.5,
+      "discovered_via": "rss",
+      "source_name": "CISA Known Exploited Vulnerabilities",
+      "source_topics": [
+        "product-security"
+      ],
+      "corroborating_sources": [
+        {
+          "name": "bleepingcomputer.com",
+          "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+          "published": ""
+        },
+        {
+          "name": "securityweek.com",
+          "url": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
+          "published": ""
+        },
+        {
+          "name": "thehackernews.com",
+          "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+          "published": ""
+        }
+      ],
+      "id": "acronis-backup-plugins-for-cpanel-and-plesk-have-0467fbaac3",
+      "retrieved_at": "2026-12-05T17:42:28+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
       "domain": "ps.offensive",
       "title": "NorForge found exposed Cairn AI-pentest panels used by criminals and red teams",
       "source_url": "https://norforge.com/blog/inside_cairn",
@@ -6057,6 +5970,93 @@
       "previous_slugs": [
         "norforge-exposed-cairn-ai-pentest-panels-show-criminals-and"
       ]
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Product launch backed by a multi-incident install-time attack timeline, not one product's bug.",
+      "title": "Snyk previews a registry proxy that blocks malicious packages at install",
+      "summary": "Snyk announces Evo Dependency Firewall, a registry proxy that checks each package request against Snyk threat intelligence and policy, with cool-down periods for new releases. Open preview starts December 7 for npm, PyPI, Go and NuGet. Snyk argues code scanning is the wrong control for malicious packages because they run at install, and lists eleven install-time attacks since August 2025, several with valid build provenance.",
+      "lessons": [
+        {
+          "point": "A malicious package is the attack itself, unlike a vulnerable package that an attacker may or may not be able to exploit.",
+          "excerpt": "A vulnerable package contains a flaw that an attacker may be able to exploit",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Valid provenance did not stop these releases. Snyk lists several incidents (keyv, tensorlake, bee-js and others) whose malicious releases carried valid provenance.",
+          "excerpt": "The malicious releases carried valid build provenance, and the code could execute the moment an unsuspecting developer installed a dependency.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Coding agents install packages on their own, some never recorded in the dependency manifest, so manifest-based review misses them.",
+          "excerpt": "An agent might install a package to analyze data, manipulate files, or test an implementation",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The window between publish and takedown is short but exploitable. One incident was removed within 41 minutes, yet dependency bots opened upgrade PRs within six minutes. A cool-down on new releases targets exactly this gap.",
+          "excerpt": "Both releases were removed within 41 minutes of publication, but automated dependency bots opened upgrade PRs within six minutes.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Enforce package policy at the registry, with a cooldown on new releases, for developer machines, CI and agent sandboxes alike.",
+      "tags": [
+        "registry-proxy",
+        "dependency-cooldown",
+        "malicious-packages",
+        "install-time-execution",
+        "provenance",
+        "coding-agents"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Route agent and CI installs through a policy proxy with a cooldown",
+        "detail": "Point npm, PyPI, Go and NuGet clients in developer, CI and agent-sandbox environments at a registry proxy (Snyk's, or your existing Artifactory or Nexus with equivalent rules). Block known-malicious packages and quarantine releases newer than your chosen cool-down window. Log blocked requests, and do not rely on provenance or post-PR scans as the control."
+      },
+      "scores": {
+        "novelty": 20,
+        "relevance": 55,
+        "newness": 66,
+        "credibility": 47.2,
+        "composite": 46.08,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: 'Snyk builds Evo agent controls and a dependency firewall into NVIDIA OpenShell' (data/ai-security.json) and the one-week dependency cooldown entry (data/archive.json); this adds an incident timeline but no new technique.",
+      "related_claims": [
+        "package-installers-run-arbitrary-code-by-default",
+        "import-time-payloads-defeat-install-time-controls"
+      ],
+      "threat": "Malicious npm and PyPI releases run preinstall, postinstall or startup-hook code that steals cloud, CI/CD and AI-agent credentials, and some spread as worms.",
+      "conditions": "Installs happen on developer, CI or agent machines with no registry-level policy, and attacker releases carry valid provenance so provenance checks pass.",
+      "mitigations": "Block known-malicious packages at the registry proxy, quarantine newly published releases for a cool-down period, and centralize dependency policy instead of leaving it to developers or agents.",
+      "source_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+      "article_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/stop-malicious-dependencies-before-they-execute-afd4cea43f.txt",
+      "source_id": "rss:https-snyk-io-blog-feed",
+      "source_rank": 47.2,
+      "discovered_via": "rss",
+      "source_name": "Snyk Blog",
+      "id": "snyk-previews-a-registry-proxy-that-blocks-malic-3c27b2b617",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: hedges 2 > 1"
+        ]
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "product-security",
@@ -7086,90 +7086,6 @@
       "grounding_score": 1.0
     },
     {
-      "topic": "product-security",
-      "domain": "ps.cloud-infra",
-      "kind": "advisory",
-      "kind_reason": "One vendor appliance's patch bulletin; no exploitation reported.",
-      "title": "HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises",
-      "summary": "HPE fixed 13 flaws in Networking Central On-Premises (COP), two rated CVSS 10.0. Both are hard-coded credentials: one allows unauthenticated SSH login with full admin control, the other lets an unauthenticated remote attacker read or modify sensitive data. The rest include API authentication bypasses, command injection, insecure deserialization, SSRF and CSRF. All were found internally, affect versions 2.5.8.12 and below, and are fixed in 2.5.8.13. HPE is not aware of exploitation.",
-      "lessons": [
-        {
-          "point": "Hard-coded credentials gave unauthenticated network attackers SSH admin on the appliance, so management interfaces must not be reachable from untrusted networks.",
-          "excerpt": "log in to the appliance over SSH and gain full administrative control of the affected appliance",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Beyond the two 10.0 flaws, the bulletin lists many API-layer bugs (auth bypass, deserialization, SSRF, command injection), so one patch closes a broad attack surface.",
-          "excerpt": "Patches for the shortcomings have been released in version 2.5.8.13.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "HPE says no exploitation is known but still urges fast patching because of the flaws' complexity, breadth and impact.",
-          "excerpt": "The company said it's not aware of any of the flaws being exploited in the wild.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "HPE's interim guidance is network segmentation of the CLI and web management interfaces plus accounting controls.",
-          "excerpt": "HPE Networking recommends that the CLI and web-based management interfaces be restricted to a dedicated layer 2 segment/VLAN",
-          "confidence": 0.9,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Upgrade Networking Central On-Premises to 2.5.8.13 and move its management interfaces onto an isolated segment.",
-      "tags": [
-        "hard-coded-credentials",
-        "network-appliance",
-        "patch",
-        "hpe",
-        "authentication-bypass",
-        "management-plane"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Patch HPE Networking Central On-Premises to 2.5.8.13",
-        "detail": "Inventory COP instances at 2.5.8.12 or below and upgrade to 2.5.8.13. Until then, restrict the CLI and web management interfaces to a dedicated layer 2 segment or VLAN and firewall them at layer 3 and above, and turn on accounting and logging of user activity."
-      },
-      "scores": {
-        "novelty": 18,
-        "relevance": 50,
-        "newness": 69,
-        "credibility": 44.9,
-        "composite": 44.38,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Archive entry 'HPE bulletin HPESBNW05162 lists CVSS 10.0 unauthenticated RCE flaws in ArubaOS' is the same vendor and bulletin pattern; hard-coded credential appliance flaws are a common class.",
-      "related_claims": [],
-      "threat": "Unauthenticated network attackers use hard-coded credentials or API authentication bypasses to take administrative control of Networking Central On-Premises and read or change data and managed device configuration.",
-      "conditions": "COP versions 2.5.8.12 and below with management interfaces or API reachable by the attacker. HPE reports no exploitation in the wild.",
-      "mitigations": "Upgrade to version 2.5.8.13, restrict CLI and web management to a dedicated layer 2 segment or VLAN with layer 3 firewall policies, and enable accounting controls for user activity and resource usage.",
-      "source_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
-      "article_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/hpe-patches-two-10-0-rated-flaws-that-could-allo-1d9d84d5ea.txt",
-      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
-      "source_rank": 44.9,
-      "discovered_via": "rss",
-      "source_name": "The Hacker News",
-      "id": "hpe-patches-maximum-severity-hard-coded-credenti-a023cb01c8",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: summary_sentences 5 > 4"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
       "candidate_id": "rce-exploit-in-teamviewer-8780ded88a",
       "topic": "product-security",
       "domain": "ps.appsec",
@@ -7780,6 +7696,90 @@
         ],
         "at": "2026-11-12T17:58:03+00:00"
       }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "advisory",
+      "kind_reason": "One vendor appliance's patch bulletin; no exploitation reported.",
+      "title": "HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises",
+      "summary": "HPE fixed 13 flaws in Networking Central On-Premises (COP), two rated CVSS 10.0. Both are hard-coded credentials: one allows unauthenticated SSH login with full admin control, the other lets an unauthenticated remote attacker read or modify sensitive data. The rest include API authentication bypasses, command injection, insecure deserialization, SSRF and CSRF. All were found internally, affect versions 2.5.8.12 and below, and are fixed in 2.5.8.13. HPE is not aware of exploitation.",
+      "lessons": [
+        {
+          "point": "Hard-coded credentials gave unauthenticated network attackers SSH admin on the appliance, so management interfaces must not be reachable from untrusted networks.",
+          "excerpt": "log in to the appliance over SSH and gain full administrative control of the affected appliance",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Beyond the two 10.0 flaws, the bulletin lists many API-layer bugs (auth bypass, deserialization, SSRF, command injection), so one patch closes a broad attack surface.",
+          "excerpt": "Patches for the shortcomings have been released in version 2.5.8.13.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "HPE says no exploitation is known but still urges fast patching because of the flaws' complexity, breadth and impact.",
+          "excerpt": "The company said it's not aware of any of the flaws being exploited in the wild.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "HPE's interim guidance is network segmentation of the CLI and web management interfaces plus accounting controls.",
+          "excerpt": "HPE Networking recommends that the CLI and web-based management interfaces be restricted to a dedicated layer 2 segment/VLAN",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Upgrade Networking Central On-Premises to 2.5.8.13 and move its management interfaces onto an isolated segment.",
+      "tags": [
+        "hard-coded-credentials",
+        "network-appliance",
+        "patch",
+        "hpe",
+        "authentication-bypass",
+        "management-plane"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch HPE Networking Central On-Premises to 2.5.8.13",
+        "detail": "Inventory COP instances at 2.5.8.12 or below and upgrade to 2.5.8.13. Until then, restrict the CLI and web management interfaces to a dedicated layer 2 segment or VLAN and firewall them at layer 3 and above, and turn on accounting and logging of user activity."
+      },
+      "scores": {
+        "novelty": 18,
+        "relevance": 50,
+        "newness": 66,
+        "credibility": 44.9,
+        "composite": 43.63,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Archive entry 'HPE bulletin HPESBNW05162 lists CVSS 10.0 unauthenticated RCE flaws in ArubaOS' is the same vendor and bulletin pattern; hard-coded credential appliance flaws are a common class.",
+      "related_claims": [],
+      "threat": "Unauthenticated network attackers use hard-coded credentials or API authentication bypasses to take administrative control of Networking Central On-Premises and read or change data and managed device configuration.",
+      "conditions": "COP versions 2.5.8.12 and below with management interfaces or API reachable by the attacker. HPE reports no exploitation in the wild.",
+      "mitigations": "Upgrade to version 2.5.8.13, restrict CLI and web management to a dedicated layer 2 segment or VLAN with layer 3 firewall policies, and enable accounting controls for user activity and resource usage.",
+      "source_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "article_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/hpe-patches-two-10-0-rated-flaws-that-could-allo-1d9d84d5ea.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.9,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "hpe-patches-maximum-severity-hard-coded-credenti-a023cb01c8",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: summary_sentences 5 > 4"
+        ]
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "php-shares-mitigation-for-new-rce-vulnerability-17a56684d0",
@@ -8988,90 +8988,6 @@
       "grounding_score": 1.0
     },
     {
-      "topic": "product-security",
-      "domain": "ps.identity",
-      "kind": "advisory",
-      "kind_reason": "One vendor identity product's permissions bug added to the exploited list; limited to PingIDM deployments.",
-      "title": "CISA adds exploited PingIDM permissions flaw to its catalog",
-      "summary": "CISA added a PingIDM improper-preservation-of-permissions flaw to its exploited-vulnerabilities list on December 4, 2026, with a December 7 deadline. The saved NVD page has only the entry name, dates, required action and reference links, so what the flaw lets an attacker do is not confirmed in the text.",
-      "lessons": [
-        {
-          "point": "CISA classes the issue as improper preservation of permissions in PingIDM, an identity-management product.",
-          "excerpt": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "The deadline is three days after the listing, from December 4 to December 7, 2026.",
-          "excerpt": "December 04, 2026 | December 07, 2026",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "The vendor publishes a security advisory (SECADV202607) for the fix, but it sits behind a support login; the required action is vendor mitigations.",
-          "excerpt": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
-          "confidence": 0.55,
-          "grounded": true
-        }
-      ],
-      "takeaway": "If you run PingIDM, read Ping Identity's advisory SECADV202607 and apply its fix right away.",
-      "tags": [
-        "kev",
-        "exploited-in-the-wild",
-        "pingidm",
-        "identity-management",
-        "access-control"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Patch PingIDM per advisory SECADV202607",
-        "detail": "Pull the fixed release named in the Ping Identity advisory, apply it, and review accounts with elevated rights in PingIDM for unexpected changes."
-      },
-      "scores": {
-        "novelty": 10,
-        "relevance": 38,
-        "newness": 69,
-        "credibility": 68.5,
-        "composite": 41.92,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "No PingIDM entry in the pools; generic KEV listing, same low novelty as other KEV-only entries.",
-      "related_claims": [],
-      "threat": "Details are not in the saved text; CISA lists it as an exploited improper-preservation-of-permissions flaw in PingIDM.",
-      "conditions": "Unpatched PingIDM deployments; versions are not in the saved text.",
-      "mitigations": "Apply Ping Identity's advisory fix and CISA's required action by December 7, 2026.",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
-      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
-      "published": "2026-12-04",
-      "date": "2026-12",
-      "raw_path": "data/_raw/cisa-kev-ping-identity-pingidm-improper-preserva-cdf864d4f8.txt",
-      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
-      "source_rank": 63.5,
-      "discovered_via": "rss",
-      "source_name": "CISA Known Exploited Vulnerabilities",
-      "source_topics": [
-        "product-security"
-      ],
-      "id": "cisa-adds-exploited-pingidm-permissions-flaw-to-a36525e2bd",
-      "retrieved_at": "2026-12-05T17:42:28+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "story_corroboration": [
-        {
-          "name": "SecurityWeek",
-          "url": "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
-          "tier": "medium",
-          "published": null
-        }
-      ]
-    },
-    {
       "candidate_id": "the-take-home-test-that-runs-on-your-work-laptop-56b0bb295f",
       "topic": "product-security",
       "domain": "ps.supply-chain",
@@ -9379,6 +9295,90 @@
         ],
         "at": "2026-11-28T21:13:54+00:00"
       }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.identity",
+      "kind": "advisory",
+      "kind_reason": "One vendor identity product's permissions bug added to the exploited list; limited to PingIDM deployments.",
+      "title": "CISA adds exploited PingIDM permissions flaw to its catalog",
+      "summary": "CISA added a PingIDM improper-preservation-of-permissions flaw to its exploited-vulnerabilities list on December 4, 2026, with a December 7 deadline. The saved NVD page has only the entry name, dates, required action and reference links, so what the flaw lets an attacker do is not confirmed in the text.",
+      "lessons": [
+        {
+          "point": "CISA classes the issue as improper preservation of permissions in PingIDM, an identity-management product.",
+          "excerpt": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The deadline is three days after the listing, from December 4 to December 7, 2026.",
+          "excerpt": "December 04, 2026 | December 07, 2026",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The vendor publishes a security advisory (SECADV202607) for the fix, but it sits behind a support login; the required action is vendor mitigations.",
+          "excerpt": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
+          "confidence": 0.55,
+          "grounded": true
+        }
+      ],
+      "takeaway": "If you run PingIDM, read Ping Identity's advisory SECADV202607 and apply its fix right away.",
+      "tags": [
+        "kev",
+        "exploited-in-the-wild",
+        "pingidm",
+        "identity-management",
+        "access-control"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch PingIDM per advisory SECADV202607",
+        "detail": "Pull the fixed release named in the Ping Identity advisory, apply it, and review accounts with elevated rights in PingIDM for unexpected changes."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 38,
+        "newness": 66,
+        "credibility": 68.5,
+        "composite": 41.17,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "No PingIDM entry in the pools; generic KEV listing, same low novelty as other KEV-only entries.",
+      "related_claims": [],
+      "threat": "Details are not in the saved text; CISA lists it as an exploited improper-preservation-of-permissions flaw in PingIDM.",
+      "conditions": "Unpatched PingIDM deployments; versions are not in the saved text.",
+      "mitigations": "Apply Ping Identity's advisory fix and CISA's required action by December 7, 2026.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+      "published": "2026-12-04",
+      "date": "2026-12",
+      "raw_path": "data/_raw/cisa-kev-ping-identity-pingidm-improper-preserva-cdf864d4f8.txt",
+      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+      "source_rank": 63.5,
+      "discovered_via": "rss",
+      "source_name": "CISA Known Exploited Vulnerabilities",
+      "source_topics": [
+        "product-security"
+      ],
+      "id": "cisa-adds-exploited-pingidm-permissions-flaw-to-a36525e2bd",
+      "retrieved_at": "2026-12-05T17:42:28+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "story_corroboration": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
+          "tier": "medium",
+          "published": null
+        }
+      ]
     },
     {
       "id": "dogfooding-checks-and-workspaces-hard-lessons-fr-4068a8d84e",
@@ -9726,88 +9726,6 @@
       },
       "grounding_score": 1.0,
       "corroborating_sources": []
-    },
-    {
-      "topic": "product-security",
-      "domain": "ps.cloud-infra",
-      "kind": "story",
-      "kind_reason": "Product launch with a cross-SaaS and cloud attack-path argument, not a single-vendor patch.",
-      "title": "Wiz adds SaaS apps and their AI agents to its graph",
-      "summary": "Wiz extends its Security Graph to 60+ SaaS platforms and the AI agents built inside them, so findings that span SaaS and cloud show up as one issue. Its examples are a public Salesforce portal exposing a cloud key and a public bucket holding a Salesforce secret. It is a product announcement, and the examples are illustrative rather than measured.",
-      "lessons": [
-        {
-          "point": "SaaS attack paths run both ways. A secret in a public cloud bucket can open a SaaS app, and a key in a SaaS record can open a cloud account.",
-          "excerpt": "A publicly readable cloud bucket that holds a Salesforce or Databricks secret gives anyone who finds it a way into those apps",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Prioritize SaaS misconfigurations by what they reach (sensitive data or cloud secrets), not by the setting alone.",
-          "excerpt": "it prioritizes these findings by checking which ones lead to sensitive data, or to secrets that open your cloud",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "Agents built inside SaaS platforms are identities. Inventory the identity each runs as, the data it can read and the tools it can call.",
-          "excerpt": "each agent is an identity with access to company data and tools that can act on it",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "Pasted credentials in tickets, records and chat are what data thieves search for. In the Salesloft Drift case, attackers used stolen OAuth tokens to pull Salesforce data, then searched it for AWS keys.",
-          "excerpt": "In August 2025, attackers used OAuth tokens stolen from the Salesloft Drift integration to pull data from Salesforce orgs, then searched that data for AWS keys and other credentials",
-          "confidence": 0.75,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Scan SaaS records, files and chat for cloud secrets and treat in-SaaS agents as identities with reachable data.",
-      "tags": [
-        "saas-security",
-        "toxic-combinations",
-        "secrets-in-saas",
-        "oauth-tokens",
-        "agent-identity",
-        "attack-paths"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Search SaaS data for cloud keys and review in-SaaS agents",
-        "detail": "Run a secret scan over Salesforce cases, Slack files and ticket attachments for AWS keys and OAuth consumer secrets. List every agent built in your SaaS platforms with the identity it runs as and who may invoke it. Restrict broad-use agents and rotate any key found in data they can read."
-      },
-      "scores": {
-        "novelty": 15,
-        "relevance": 30,
-        "newness": 69,
-        "credibility": 66.9,
-        "composite": 40.78,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Nearest: Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation (data/product-security.json); the Salesloft Drift campaign is already known, and this post adds no new finding.",
-      "related_claims": [],
-      "threat": "Credentials and secrets sit in SaaS data and public cloud storage, letting attackers pivot between SaaS apps and cloud in either direction.",
-      "conditions": "Public-by-design SaaS portals with loose guest settings, shared secrets in records or files, and broadly usable in-SaaS agents with reachable keys.",
-      "mitigations": "Restrict guest access and who can use each agent, enforce MFA on admin accounts, review service accounts and connected apps, and rotate secrets found in SaaS data.",
-      "source_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
-      "article_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
-      "tweet_url": null,
-      "author": null,
-      "published": "2026-12-02",
-      "date": "2026-12",
-      "raw_path": "data/_raw/introducing-wiz-for-saas-protect-critical-busine-ae9d2338b4.txt",
-      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
-      "source_rank": 66.9,
-      "discovered_via": "rss",
-      "source_name": "Wiz Research",
-      "id": "wiz-adds-saas-apps-and-their-ai-agents-to-its-gr-fb39809bcd",
-      "retrieved_at": "2026-12-02T17:58:07+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
     },
     {
       "candidate_id": "things-llms-get-wrong-about-aws-iam-9b6b688e3b",
@@ -10383,6 +10301,88 @@
       "related_claims": [],
       "id": "study-finds-exploitation-to-patch-timelines-are-01a126f843",
       "retrieved_at": "2026-11-23T17:44:08+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "story",
+      "kind_reason": "Product launch with a cross-SaaS and cloud attack-path argument, not a single-vendor patch.",
+      "title": "Wiz adds SaaS apps and their AI agents to its graph",
+      "summary": "Wiz extends its Security Graph to 60+ SaaS platforms and the AI agents built inside them, so findings that span SaaS and cloud show up as one issue. Its examples are a public Salesforce portal exposing a cloud key and a public bucket holding a Salesforce secret. It is a product announcement, and the examples are illustrative rather than measured.",
+      "lessons": [
+        {
+          "point": "SaaS attack paths run both ways. A secret in a public cloud bucket can open a SaaS app, and a key in a SaaS record can open a cloud account.",
+          "excerpt": "A publicly readable cloud bucket that holds a Salesforce or Databricks secret gives anyone who finds it a way into those apps",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Prioritize SaaS misconfigurations by what they reach (sensitive data or cloud secrets), not by the setting alone.",
+          "excerpt": "it prioritizes these findings by checking which ones lead to sensitive data, or to secrets that open your cloud",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Agents built inside SaaS platforms are identities. Inventory the identity each runs as, the data it can read and the tools it can call.",
+          "excerpt": "each agent is an identity with access to company data and tools that can act on it",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "Pasted credentials in tickets, records and chat are what data thieves search for. In the Salesloft Drift case, attackers used stolen OAuth tokens to pull Salesforce data, then searched it for AWS keys.",
+          "excerpt": "In August 2025, attackers used OAuth tokens stolen from the Salesloft Drift integration to pull data from Salesforce orgs, then searched that data for AWS keys and other credentials",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Scan SaaS records, files and chat for cloud secrets and treat in-SaaS agents as identities with reachable data.",
+      "tags": [
+        "saas-security",
+        "toxic-combinations",
+        "secrets-in-saas",
+        "oauth-tokens",
+        "agent-identity",
+        "attack-paths"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Search SaaS data for cloud keys and review in-SaaS agents",
+        "detail": "Run a secret scan over Salesforce cases, Slack files and ticket attachments for AWS keys and OAuth consumer secrets. List every agent built in your SaaS platforms with the identity it runs as and who may invoke it. Restrict broad-use agents and rotate any key found in data they can read."
+      },
+      "scores": {
+        "novelty": 15,
+        "relevance": 30,
+        "newness": 66,
+        "credibility": 66.9,
+        "composite": 40.03,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "verified": true,
+      "prior_art": "Nearest: Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation (data/product-security.json); the Salesloft Drift campaign is already known, and this post adds no new finding.",
+      "related_claims": [],
+      "threat": "Credentials and secrets sit in SaaS data and public cloud storage, letting attackers pivot between SaaS apps and cloud in either direction.",
+      "conditions": "Public-by-design SaaS portals with loose guest settings, shared secrets in records or files, and broadly usable in-SaaS agents with reachable keys.",
+      "mitigations": "Restrict guest access and who can use each agent, enforce MFA on admin accounts, review service accounts and connected apps, and rotate secrets found in SaaS data.",
+      "source_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
+      "article_url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-02",
+      "date": "2026-12",
+      "raw_path": "data/_raw/introducing-wiz-for-saas-protect-critical-busine-ae9d2338b4.txt",
+      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
+      "source_rank": 66.9,
+      "discovered_via": "rss",
+      "source_name": "Wiz Research",
+      "id": "wiz-adds-saas-apps-and-their-ai-agents-to-its-gr-fb39809bcd",
+      "retrieved_at": "2026-12-02T17:58:07+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -11271,93 +11271,6 @@
       ]
     },
     {
-      "topic": "product-security",
-      "domain": "ps.appsec",
-      "kind": "story",
-      "kind_reason": "Weekly roundup of several unrelated items; no single finding dominates.",
-      "title": "SecurityWeek roundup covers exploited Veeam bugs and AI-assisted Linux intrusions",
-      "summary": "SecurityWeek's weekly roundup lists 13 items. They include exploited Veeam Service Provider Console bugs, OpenEMR attacks that began about a day after new CVEs, a critical Gemini CLI workflow flaw, an unauthenticated local-server chain in the Bito code review extension, and a Microsoft report on a fast Linux intrusion with AI assistance. No item is analysed in depth, and each links to a primary source.",
-      "lessons": [
-        {
-          "point": "Exploitation can start within about a day of CVE publication, shrinking the patch window for any internet-facing software.",
-          "excerpt": "attacks on OpenEMR, an open source electronic health record platform, began on November 9, about a day after the first of more than 100 new OpenEMR CVEs were published.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "A fixed flaw still bites when users copied vulnerable example code, since projects must update copied workflow files themselves.",
-          "excerpt": "projects that copied the example workflows must update those files themselves.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Patched bugs get exploited later: the Veeam console flaws were fixed in August but are reported exploited by December.",
-          "excerpt": "two Veeam Service Provider Console flaws, CVE-2026-58072 and CVE-2026-58073, are under active exploitation.",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "An AI code review extension exposed local server endpoints with no authentication, a recurring risk for developer-workstation tooling.",
-          "excerpt": "abusing local server endpoints that require no authentication",
-          "confidence": 0.7,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Patch internet-facing and developer tooling quickly, and re-check copied example workflows, because exploitation often follows disclosure within days.",
-      "tags": [
-        "weekly-roundup",
-        "patch-management",
-        "exploited-vulnerabilities",
-        "github-actions",
-        "developer-tools",
-        "ai-assisted-attacks"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Audit copied example workflows and Veeam consoles",
-        "detail": "Check whether any repo copied the Gemini CLI or run-gemini-cli example triage workflows and update those files by hand. Confirm Veeam Service Provider Console is at 9.3.0.35057 or later and review local-server endpoints in IDE extensions such as Bito."
-      },
-      "scores": {
-        "novelty": 10,
-        "relevance": 38,
-        "newness": 69,
-        "credibility": 45.4,
-        "composite": 38.46,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": true,
-      "prior_art": "Items are already in the pools as separate entries: Gemini CLI triage workflows, Perplexity/AI agent breach, ESET TZRat, CODESYS CVE-2026-127148; a roundup adds no new claim.",
-      "related_claims": [
-        "localhost-agent-servers-are-reachable-from-any-webpage",
-        "agent-orchestrated-attacks-compress-human-attack-timelines"
-      ],
-      "source_url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
-      "article_url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
-      "published": "2026-12-04",
-      "date": "2026-12",
-      "raw_path": "data/_raw/in-other-news-exploited-veeam-bugs-ai-assisted-l-d942875abf.txt",
-      "source_id": "rss:https-www-securityweek-com-feed",
-      "source_rank": 45.4,
-      "discovered_via": "rss",
-      "source_name": "SecurityWeek",
-      "source_topics": [
-        "product-security",
-        "ai-security"
-      ],
-      "id": "securityweek-roundup-covers-exploited-veeam-bugs-c0a345d7cf",
-      "retrieved_at": "2026-12-05T17:43:37+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: sentence_words 46 > 45 (They include exploited Veeam Service Provider Console bugs, OpenEMR attacks that began about a day after new CVEs, a cri)"
-        ]
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
-    },
-    {
       "id": "cisa-kev-apache-axis-unsafe-reflection-vulnerabi-f895d821ad",
       "verified": true,
       "topic": "product-security",
@@ -12179,145 +12092,90 @@
     },
     {
       "topic": "product-security",
-      "domain": "ps.cloud-infra",
+      "domain": "ps.appsec",
       "kind": "story",
-      "title": "Wiz adds post-quantum cryptography inventory and migration tracking to its platform",
-      "source_url": "https://www.wiz.io/blog/wiz-pqc-readiness-cryptographic-agility",
-      "summary": "Wiz markets a cryptographic inventory, exportable as a CycloneDX Cryptography Bill of Materials, and a migration board. It cites the NSA's 2 December advice to speed up the move to post-quantum cryptography and US federal deadlines of 2030 for key establishment and 2031 for signatures. Mostly product marketing.",
+      "kind_reason": "Weekly roundup of several unrelated items; no single finding dominates.",
+      "title": "SecurityWeek roundup covers exploited Veeam bugs and AI-assisted Linux intrusions",
+      "summary": "SecurityWeek's weekly roundup lists 13 items. They include exploited Veeam Service Provider Console bugs, OpenEMR attacks that began about a day after new CVEs, a critical Gemini CLI workflow flaw, an unauthenticated local-server chain in the Bito code review extension, and a Microsoft report on a fast Linux intrusion with AI assistance. No item is analysed in depth, and each links to a primary source.",
       "lessons": [
         {
-          "point": "Wiz says recent cryptanalysis results do not change NIST guidance, but make knowing where every algorithm and library lives more important.",
-          "excerpt": "None of these changes today's guidance: the NIST PQC standards remain the right destination, and hybrid key exchange remains the right transitional step.",
+          "point": "Exploitation can start within about a day of CVE publication, shrinking the patch window for any internet-facing software.",
+          "excerpt": "attacks on OpenEMR, an open source electronic health record platform, began on November 9, about a day after the first of more than 100 new OpenEMR CVEs were published.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "A fixed flaw still bites when users copied vulnerable example code, since projects must update copied workflow files themselves.",
+          "excerpt": "projects that copied the example workflows must update those files themselves.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Patched bugs get exploited later: the Veeam console flaws were fixed in August but are reported exploited by December.",
+          "excerpt": "two Veeam Service Provider Console flaws, CVE-2026-58072 and CVE-2026-58073, are under active exploitation.",
           "confidence": 0.7,
           "grounded": true
         },
         {
-          "point": "The US federal memo calls for automated cryptographic discovery and Cryptographic Bills of Materials.",
-          "excerpt": "The memo also calls for automated cryptographic discovery and Cryptographic Bills of Materials (CBOMs).",
-          "confidence": 0.8,
+          "point": "An AI code review extension exposed local server endpoints with no authentication, a recurring risk for developer-workstation tooling.",
+          "excerpt": "abusing local server endpoints that require no authentication",
+          "confidence": 0.7,
           "grounded": true
         }
       ],
-      "takeaway": "Inventory where cryptographic libraries, certificates and algorithms live so you can migrate and swap them later.",
+      "takeaway": "Patch internet-facing and developer tooling quickly, and re-check copied example workflows, because exploitation often follows disclosure within days.",
       "tags": [
-        "post-quantum",
-        "cbom",
-        "crypto-agility"
+        "weekly-roundup",
+        "patch-management",
+        "exploited-vulnerabilities",
+        "github-actions",
+        "developer-tools",
+        "ai-assisted-attacks"
       ],
       "actionable": {
         "type": "takeaway",
-        "title": "Build a cryptographic inventory before migrating",
-        "detail": "Track where cryptographic libraries, certificates and algorithms live across cloud, workloads and code, and export it as a CycloneDX Cryptography Bill of Materials, which the federal memo now calls for."
+        "title": "Audit copied example workflows and Veeam consoles",
+        "detail": "Check whether any repo copied the Gemini CLI or run-gemini-cli example triage workflows and update those files by hand. Confirm Veeam Service Provider Console is at 9.3.0.35057 or later and review local-server endpoints in IDE extensions such as Bito."
       },
       "scores": {
         "novelty": 10,
-        "relevance": 25,
-        "newness": 69,
-        "credibility": 66.2,
-        "composite": 37.68,
-        "scored_at": "2026-12-07T17:43:31+00:00"
+        "relevance": 38,
+        "newness": 66,
+        "credibility": 45.4,
+        "composite": 37.71,
+        "scored_at": "2026-12-08T09:02:31+00:00"
       },
-      "prior_art": "Pool has Trail of Bits on cryptographic agility and Wiz's own May PQC launch.",
-      "related_claims": [],
       "verified": true,
-      "article_url": "https://www.wiz.io/blog/wiz-pqc-readiness-cryptographic-agility",
-      "tweet_url": null,
-      "author": null,
+      "prior_art": "Items are already in the pools as separate entries: Gemini CLI triage workflows, Perplexity/AI agent breach, ESET TZRat, CODESYS CVE-2026-127148; a roundup adds no new claim.",
+      "related_claims": [
+        "localhost-agent-servers-are-reachable-from-any-webpage",
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "source_url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
+      "article_url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
+      "published": "2026-12-04",
       "date": "2026-12",
-      "published": "2026-12-03",
-      "raw_path": "data/_raw/wiz-for-pqc-readiness-from-cryptographic-invento-4fcffef8cf.txt",
+      "raw_path": "data/_raw/in-other-news-exploited-veeam-bugs-ai-assisted-l-d942875abf.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.4,
       "discovered_via": "rss",
-      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
-      "source_rank": 66.2,
-      "source_name": "Wiz Research",
-      "id": "wiz-adds-post-quantum-cryptography-inventory-and-4aead2ef52",
-      "retrieved_at": "2026-12-04T03:53:43+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "candidate_id": "cisa-kev-sonicwall-sonicos-sslvpn-use-of-single-59404f70c6",
-      "topic": "product-security",
-      "domain": "ps.identity",
-      "related_claims": [],
-      "title": "SonicWall SonicOS SSLVPN flaw lets alternate credentials bypass SAML-enforced MFA",
-      "summary": "CISA added CVE-2026-19868 in SonicWall SonicOS SSLVPN to its Known Exploited Vulnerabilities (KEV) catalog on November 6, 2026. The catalog record says a user with valid credentials for another login method can skip SAML login checks, and with them the multi-factor authentication (MFA) that SAML enforces. Federal agencies must apply the vendor's mitigations by November 20, 2026, or stop using the product.",
-      "lessons": [
-        {
-          "point": "CISA lists this SSLVPN single-factor authentication flaw as exploited in the wild, with a two-week deadline to fix it.",
-          "excerpt": "SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability | November 06, 2026 | November 20, 2026",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "If no mitigation exists for an affected deployment, CISA's required action is to stop using the product.",
-          "excerpt": "discontinue use of the product if mitigations are unavailable",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "Owners are expected to check how exposed each SSLVPN appliance is to the internet when deciding priority.",
-          "excerpt": "Stakeholders are responsible for evaluating each asset's internet exposure",
-          "confidence": 0.7,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Enforcing MFA through SAML on a SonicWall SSLVPN does not protect you if another login method on the same VPN still accepts just a password.",
-      "tags": [
-        "sonicwall",
-        "sslvpn",
-        "mfa-bypass",
-        "saml",
-        "cisa-kev"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Close alternate login paths on SonicOS SSLVPN and apply advisory SNWLID-2026-0014",
-        "detail": "List every SonicOS SSLVPN appliance and check which authentication methods it allows next to SAML, such as local or LDAP accounts. Apply the mitigations in SonicWall advisory SNWLID-2026-0014 by November 20, 2026. Until then, turn off the non-SAML methods and review VPN logins that did not go through the SAML identity provider."
-      },
-      "scores": {
-        "novelty": 12,
-        "relevance": 70,
-        "newness": 13,
-        "credibility": 64.5,
-        "composite": 37.52,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "verified": false,
-      "verify_reason": "factual",
-      "verify_note": "The fetched source is only the KEV listing table; the SAML and MFA bypass mechanism in the summary, title and takeaway is not in it.",
-      "prior_art": "Earlier SonicWall entries (end-of-life GMS won't-fix flaws); no prior entry for this SonicOS SSLVPN SAML/MFA bypass",
-      "threat": "An attacker with valid credentials for a non-SAML login method can get past SAML authentication and the MFA it enforces on SonicOS SSLVPN.",
-      "conditions": "SonicOS SSLVPN set up with SAML (and SAML-enforced MFA) while another authentication method still works.",
-      "mitigations": "Apply the vendor mitigations from SNWLID-2026-0014 by the KEV due date, or stop using the product if no mitigation is available.",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19868",
-      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19868",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-06",
-      "discovered_via": "rss",
-      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
-      "source_rank": 64.5,
+      "source_name": "SecurityWeek",
       "source_topics": [
-        "product-security"
+        "product-security",
+        "ai-security"
       ],
-      "source_name": "CISA Known Exploited Vulnerabilities",
-      "raw_path": "data/_raw/cisa-kev-sonicwall-sonicos-sslvpn-use-of-single-59404f70c6.txt",
-      "id": "sonicwall-sonicos-sslvpn-flaw-lets-alternate-cre-8844fb3820",
-      "retrieved_at": "2026-11-08T17:53:16+00:00",
+      "id": "securityweek-roundup-covers-exploited-veeam-bugs-c0a345d7cf",
+      "retrieved_at": "2026-12-05T17:43:37+00:00",
       "needs_review": true,
       "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 46 > 45 (They include exploited Veeam Service Provider Console bugs, OpenEMR attacks that began about a day after new CVEs, a cri)"
+        ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "topic": "product-security",
@@ -13183,6 +13041,69 @@
       "grounding_score": 1.0
     },
     {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "story",
+      "title": "Wiz adds post-quantum cryptography inventory and migration tracking to its platform",
+      "source_url": "https://www.wiz.io/blog/wiz-pqc-readiness-cryptographic-agility",
+      "summary": "Wiz markets a cryptographic inventory, exportable as a CycloneDX Cryptography Bill of Materials, and a migration board. It cites the NSA's 2 December advice to speed up the move to post-quantum cryptography and US federal deadlines of 2030 for key establishment and 2031 for signatures. Mostly product marketing.",
+      "lessons": [
+        {
+          "point": "Wiz says recent cryptanalysis results do not change NIST guidance, but make knowing where every algorithm and library lives more important.",
+          "excerpt": "None of these changes today's guidance: the NIST PQC standards remain the right destination, and hybrid key exchange remains the right transitional step.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The US federal memo calls for automated cryptographic discovery and Cryptographic Bills of Materials.",
+          "excerpt": "The memo also calls for automated cryptographic discovery and Cryptographic Bills of Materials (CBOMs).",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Inventory where cryptographic libraries, certificates and algorithms live so you can migrate and swap them later.",
+      "tags": [
+        "post-quantum",
+        "cbom",
+        "crypto-agility"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Build a cryptographic inventory before migrating",
+        "detail": "Track where cryptographic libraries, certificates and algorithms live across cloud, workloads and code, and export it as a CycloneDX Cryptography Bill of Materials, which the federal memo now calls for."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 25,
+        "newness": 66,
+        "credibility": 66.2,
+        "composite": 36.93,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "prior_art": "Pool has Trail of Bits on cryptographic agility and Wiz's own May PQC launch.",
+      "related_claims": [],
+      "verified": true,
+      "article_url": "https://www.wiz.io/blog/wiz-pqc-readiness-cryptographic-agility",
+      "tweet_url": null,
+      "author": null,
+      "date": "2026-12",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/wiz-for-pqc-readiness-from-cryptographic-invento-4fcffef8cf.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
+      "source_rank": 66.2,
+      "source_name": "Wiz Research",
+      "id": "wiz-adds-post-quantum-cryptography-inventory-and-4aead2ef52",
+      "retrieved_at": "2026-12-04T03:53:43+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "age-of-entitlement-privileges-in-entra-s-access-6bbb762c91",
       "topic": "product-security",
       "domain": "ps.identity",
@@ -13939,86 +13860,6 @@
         ],
         "at": "2026-11-18T06:36:07+00:00"
       }
-    },
-    {
-      "candidate_id": "critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47",
-      "topic": "product-security",
-      "domain": "ps.appsec",
-      "kind": "advisory",
-      "kind_reason": "Single WordPress plugin CVE with a patch and mitigation notice.",
-      "title": "Attackers exploit WP Rocket WordPress plugin RCE six days after patch",
-      "source_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
-      "summary": "SecurityWeek, citing Patchstack, reports that CVE-2026-125812 (CVSS 9.8) in WP Rocket 3.15 through 3.24.1 lets an attacker submit a crafted page-optimization report so the site downloads attacker-controlled content and saves it as a PHP file, giving unauthenticated code execution. The fix shipped in 3.24.2 on November 19 and exploitation began November 25, becoming automated campaigns within a day.",
-      "takeaway": "Patch within days for internet-facing plugins, and after patching hunt for planted files and accounts because the update does not clean prior compromise.",
-      "lessons": [
-        {
-          "point": "Exploitation of a critical plugin flaw began within about six days of the patch, and was automated and large-scale within a day.",
-          "excerpt": "Within a day the activity had turned into automated campaigns, with tens of thousands of blocked attempts on November 26 alone,",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Exposure depends on non-default but commonly enabled features, so check actual configuration rather than assuming defaults protect you.",
-          "excerpt": "can only be triggered on deployments with the LazyLoad for CSS background images or the Self-host Google Fonts feature enabled.",
-          "confidence": 0.75,
-          "grounded": true
-        },
-        {
-          "point": "Patching does not undo a prior compromise, so incident-response checks for dropped files and accounts are needed after updating.",
-          "excerpt": "The update does not remove the files or accounts the attackers created on sites compromised before patching.",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "wordpress",
-        "rce",
-        "n-day-exploitation",
-        "patch-gap",
-        "file-write"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Update WP Rocket to 3.24.2 and hunt for planted PHP files",
-        "detail": "Update to 3.24.2 or later. Where updating is not possible (for example expired licenses), disable LazyLoad for CSS background images and Self-host Google Fonts. Then check the web root and cache directories for unexpected PHP files and new admin accounts created since November 19, and review logs for crafted performance-report requests."
-      },
-      "scores": {
-        "novelty": 10,
-        "relevance": 30,
-        "newness": 69,
-        "credibility": 45.5,
-        "composite": 36.08,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "prior_art": "Ledger already has 'Attackers exploit new WordPress remote code execution flaw within hours of patch' and other WordPress plugin exploitation items; this is another instance of the same n-day pattern.",
-      "related_claims": [],
-      "threat": "Unauthenticated remote code execution via a crafted report that makes the site fetch attacker-controlled content and store it as a PHP file.",
-      "conditions": "WP Rocket 3.15 through 3.24.1 with LazyLoad for CSS background images or Self-host Google Fonts enabled (both off by default, commonly on).",
-      "mitigations": "Update to 3.24.2; disable the two features if unable to update; remove attacker-created files and accounts on already-compromised sites; use the available mitigation helper plugin for multi-site fleets.",
-      "verified": true,
-      "article_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
-      "published": "2026-12-01",
-      "date": "2026-12",
-      "raw_path": "data/_raw/critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-www-securityweek-com-feed",
-      "source_rank": 45.5,
-      "source_topics": [
-        "product-security",
-        "ai-security"
-      ],
-      "source_name": "SecurityWeek",
-      "id": "attackers-exploit-wp-rocket-remote-code-executio-b971b40b16",
-      "retrieved_at": "2026-12-01T18:08:56+00:00",
-      "needs_review": true,
-      "readability_rewrite": "reverted title, takeaway, summary, lessons[0].point, lessons[1].point, lessons[2].point, actionable.detail",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
     },
     {
       "topic": "product-security",
@@ -15107,6 +14948,86 @@
       "previous_slugs": [
         "cisa-kev-plex-media-server-encoded-uri-scheme-flaw-cve-2026"
       ]
+    },
+    {
+      "candidate_id": "critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Single WordPress plugin CVE with a patch and mitigation notice.",
+      "title": "Attackers exploit WP Rocket WordPress plugin RCE six days after patch",
+      "source_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+      "summary": "SecurityWeek, citing Patchstack, reports that CVE-2026-125812 (CVSS 9.8) in WP Rocket 3.15 through 3.24.1 lets an attacker submit a crafted page-optimization report so the site downloads attacker-controlled content and saves it as a PHP file, giving unauthenticated code execution. The fix shipped in 3.24.2 on November 19 and exploitation began November 25, becoming automated campaigns within a day.",
+      "takeaway": "Patch within days for internet-facing plugins, and after patching hunt for planted files and accounts because the update does not clean prior compromise.",
+      "lessons": [
+        {
+          "point": "Exploitation of a critical plugin flaw began within about six days of the patch, and was automated and large-scale within a day.",
+          "excerpt": "Within a day the activity had turned into automated campaigns, with tens of thousands of blocked attempts on November 26 alone,",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Exposure depends on non-default but commonly enabled features, so check actual configuration rather than assuming defaults protect you.",
+          "excerpt": "can only be triggered on deployments with the LazyLoad for CSS background images or the Self-host Google Fonts feature enabled.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Patching does not undo a prior compromise, so incident-response checks for dropped files and accounts are needed after updating.",
+          "excerpt": "The update does not remove the files or accounts the attackers created on sites compromised before patching.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "wordpress",
+        "rce",
+        "n-day-exploitation",
+        "patch-gap",
+        "file-write"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Update WP Rocket to 3.24.2 and hunt for planted PHP files",
+        "detail": "Update to 3.24.2 or later. Where updating is not possible (for example expired licenses), disable LazyLoad for CSS background images and Self-host Google Fonts. Then check the web root and cache directories for unexpected PHP files and new admin accounts created since November 19, and review logs for crafted performance-report requests."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 30,
+        "newness": 66,
+        "credibility": 45.5,
+        "composite": 35.33,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "prior_art": "Ledger already has 'Attackers exploit new WordPress remote code execution flaw within hours of patch' and other WordPress plugin exploitation items; this is another instance of the same n-day pattern.",
+      "related_claims": [],
+      "threat": "Unauthenticated remote code execution via a crafted report that makes the site fetch attacker-controlled content and store it as a PHP file.",
+      "conditions": "WP Rocket 3.15 through 3.24.1 with LazyLoad for CSS background images or Self-host Google Fonts enabled (both off by default, commonly on).",
+      "mitigations": "Update to 3.24.2; disable the two features if unable to update; remove attacker-created files and accounts on already-compromised sites; use the available mitigation helper plugin for multi-site fleets.",
+      "verified": true,
+      "article_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+      "published": "2026-12-01",
+      "date": "2026-12",
+      "raw_path": "data/_raw/critical-wordpress-wp-rocket-vulnerability-explo-a9e2b48d47.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.5,
+      "source_topics": [
+        "product-security",
+        "ai-security"
+      ],
+      "source_name": "SecurityWeek",
+      "id": "attackers-exploit-wp-rocket-remote-code-executio-b971b40b16",
+      "retrieved_at": "2026-12-01T18:08:56+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted title, takeaway, summary, lessons[0].point, lessons[1].point, lessons[2].point, actionable.detail",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "candidate_id": "cisa-kev-ping-identity-pingidm-incorrect-permiss-0a444fd6d0",
@@ -19722,61 +19643,6 @@
     },
     {
       "topic": "product-security",
-      "domain": "ps.identity",
-      "kind": "story",
-      "title": "X user jokes about unrotated Slack API key before post-quantum deadline",
-      "source_url": "https://x.com/10x_er/status/2128566343259828613",
-      "summary": "A single X post jokes that half a company never rotated an API key pasted in Slack in 2023, while a post-quantum deadline looms. It offers no data or source and is a sentiment signal only.",
-      "lessons": [
-        {
-          "point": "The poster says an API key pasted in Slack in 2023 is still unrotated at their company.",
-          "excerpt": "half my company still hasnt rotated the api key someone pasted in slack in 2023",
-          "confidence": 0.4,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Rotate secrets pasted into chat; the post gives no evidence.",
-      "tags": [
-        "secrets",
-        "key-rotation"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "No action",
-        "detail": "Joke post; no data."
-      },
-      "scores": {
-        "novelty": 3,
-        "relevance": 6,
-        "newness": 69,
-        "credibility": 60.0,
-        "composite": 28.95,
-        "scored_at": "2026-12-07T17:43:31+00:00"
-      },
-      "prior_art": "Pool claim long-lived-cloud-credentials-are-obsolete covers the topic; this adds nothing.",
-      "related_claims": [],
-      "article_url": null,
-      "tweet_url": "https://x.com/10x_er/status/2128566343259828613",
-      "author": "@10x_er",
-      "date": "2026-12",
-      "published": "2026-12-03",
-      "raw_path": "data/_raw/10x-er-half-my-company-still-hasnt-rotated-the-a-3e9bcc69e7.txt",
-      "discovered_via": "x-list",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "source_name": "X list",
-      "id": "x-user-jokes-about-unrotated-slack-api-key-befor-ade6fd77de",
-      "retrieved_at": "2026-12-04T03:53:42+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "product-security",
       "domain": "ps.appsec",
       "kind": "advisory",
       "kind_reason": "One vendor's patch roundup across its own products, with no exploitation reported.",
@@ -19940,6 +19806,61 @@
         "issues": [
           "mild: sentence_words 47 > 45 (When wrapping a scanner or exploit tool as an MCP server, enforce a target allowlist in the server (reject out-of-scope )"
         ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.identity",
+      "kind": "story",
+      "title": "X user jokes about unrotated Slack API key before post-quantum deadline",
+      "source_url": "https://x.com/10x_er/status/2128566343259828613",
+      "summary": "A single X post jokes that half a company never rotated an API key pasted in Slack in 2023, while a post-quantum deadline looms. It offers no data or source and is a sentiment signal only.",
+      "lessons": [
+        {
+          "point": "The poster says an API key pasted in Slack in 2023 is still unrotated at their company.",
+          "excerpt": "half my company still hasnt rotated the api key someone pasted in slack in 2023",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Rotate secrets pasted into chat; the post gives no evidence.",
+      "tags": [
+        "secrets",
+        "key-rotation"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "No action",
+        "detail": "Joke post; no data."
+      },
+      "scores": {
+        "novelty": 3,
+        "relevance": 6,
+        "newness": 66,
+        "credibility": 60.0,
+        "composite": 28.2,
+        "scored_at": "2026-12-08T09:02:31+00:00"
+      },
+      "prior_art": "Pool claim long-lived-cloud-credentials-are-obsolete covers the topic; this adds nothing.",
+      "related_claims": [],
+      "article_url": null,
+      "tweet_url": "https://x.com/10x_er/status/2128566343259828613",
+      "author": "@10x_er",
+      "date": "2026-12",
+      "published": "2026-12-03",
+      "raw_path": "data/_raw/10x-er-half-my-company-still-hasnt-rotated-the-a-3e9bcc69e7.txt",
+      "discovered_via": "x-list",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_name": "X list",
+      "id": "x-user-jokes-about-unrotated-slack-api-key-befor-ade6fd77de",
+      "retrieved_at": "2026-12-04T03:53:42+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
       },
       "grounding_score": 1.0
     },
