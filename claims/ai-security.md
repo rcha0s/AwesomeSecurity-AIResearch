@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_32 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-06_
+_32 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-08_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -180,12 +180,13 @@ Once an LLM assistant persists user-provided information to a long-term memory s
 
 _Tags: `memory`, `persistence`, `prompt-injection`_
 
-<details><summary>Evidence (2)</summary>
+<details><summary>Evidence (3)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [ChatGPT: Hacking Memories with Prompt Injection](https://embracethered.com/blog/posts/2024/chatgpt-hacking-memories/) | May 22, 2024 |
 | supports | [MemoryTrap: persistent memory poisoning in AI coding agents (OWASP ASI06)](https://genai.owasp.org/2026/05/13/memory-is-a-feature-it-is-also-an-attack-surface/) | May 14, 2026 |
+| supports | [Asynchronous Agentic Poisoning](http://arxiv.org/abs/2612.06851v1) | Dec 4, 2026 |
 
 </details>
 

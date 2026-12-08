@@ -12,7 +12,7 @@
     "curated": 0
   },
   "github_query:mcp-protocol-or-mcp-specification": {
-    "ingested": 21,
+    "ingested": 22,
     "curated": 0
   },
   "github_query:mcp-server-security-scanner": {
@@ -24,11 +24,11 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 36,
-    "curated": 4
+    "ingested": 37,
+    "curated": 5
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 49,
+    "ingested": 51,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -100,7 +100,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 35,
+    "ingested": 37,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -108,7 +108,7 @@
     "ingested": 2
   },
   "rss:https-github-blog-tag-github-security-lab-feed": {
-    "ingested": 2,
+    "ingested": 3,
     "curated": 0
   },
   "rss:https-googleprojectzero-blogspot-com-feeds-posts": {
@@ -196,15 +196,15 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 23,
-    "curated": 0
+    "ingested": 25,
+    "curated": 1
   },
   "rss:https-www-carriermanagement-com-feed": {
     "ingested": 1,
     "curated": 0
   },
   "rss:https-www-chainguard-dev-unchained-rss-xml": {
-    "ingested": 16,
+    "ingested": 17,
     "curated": 2
   },
   "rss:https-www-darkreading-com-rss-xml": {
@@ -248,12 +248,12 @@
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
-    "ingested": 8,
+    "ingested": 9,
     "curated": 0
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
-    "ingested": 20,
-    "curated": 1
+    "ingested": 21,
+    "curated": 2
   },
   "rss:https-www-wired-com-feed-category-security-lates": {
     "ingested": 6,
