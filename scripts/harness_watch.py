@@ -7,12 +7,12 @@ one of the main things the pipeline must catch early. The daily scan runs once a
 Mac, so a post published just after it waits up to a day. This watch is the fast path that
 needs no model and no Mac: a GitHub Actions job (.github/workflows/harness-watch.yml, every
 3 hours) reads the registered feeds named in config.yaml `limits.harness_watch_sources`,
-keeps items of the last `harness_watch_days` days that name a `batch_eff_terms` phrase and
-pass `select_batch.eff_relevant` (a lab host, or a source at the story floor), and drops
-what the pools, the archive or the story ledger already hold (`common.known_urls`).
+keeps items of the last `harness_watch_days` days that name a `batch_eff_terms` phrase, and
+drops what the pools, the archive or an entry's covering sources already hold
+(`held_urls`). The feeds are a hand-picked allowlist, so no source-rank floor applies.
 
 With --alert, each new post opens one GitHub issue labelled `harness-radar` (at most
-`harness_watch_max` a run), so Rohan is notified within hours. One issue per post: its body
+`harness_watch_max` a run and `harness_watch_daily_max` in 24 hours), so Rohan is notified within hours. One issue per post: its body
 carries a key built from the post's URL, and a URL already in any harness-radar issue (open
 or closed) never opens a second. The next daily scan ingests and analyzes the post; nothing
 is written to the pools or the site here.
@@ -35,16 +35,22 @@ import json
 import os
 import re
 import sys
+from datetime import timedelta
+from urllib.parse import urlparse
 
 import common as c
+import hot_incidents as hot
 import hot_watch as hw
 import select_batch as sb
 import sources_registry as sr
 
 LABEL = "harness-radar"
-KEY_RE = re.compile(r"<!-- harness-key: ([a-f0-9]{16}) -->")
+KEY_RE = re.compile(
+    r"^<!-- harness-key: ([a-f0-9]{16}) -->$", re.M
+)  # a whole line: a link cannot forge one
 DEFAULT_DAYS = 3
 DEFAULT_MAX = 5
+DEFAULT_DAILY_MAX = 10
 
 
 def watch_sources(conf: c.Config) -> list[dict]:
@@ -62,17 +68,35 @@ def key_for(url: str) -> str:
     return hashlib.sha256(c.normalize_url(url).encode()).hexdigest()[:16]
 
 
+def swamps(cand: dict) -> bool:
+    """A GitHub repo or a Hacker News item: their volume would swamp the watch. Not
+    github.blog, which newsworthy.publisher also files under GitHub."""
+    sid = str(cand.get("source_id") or "")
+    host = urlparse(str(cand.get("source_url") or "")).hostname or ""
+    return (
+        sid.split(":", 1)[0] in ("github_query", "github_user", "hackernews")
+        or cand.get("discovered_via") == "hackernews"
+        or host in ("github.com", "www.github.com", "news.ycombinator.com")
+    )
+
+
 def detect(cands: list[dict], conf: c.Config, known: set[str]) -> list[dict]:
     """New harness posts among `cands`, newest first: [{key, title, url, source, published}].
-    Only an https link is kept, one item per URL."""
+    The watched feeds are a hand-picked allowlist, so there is no rank floor (a source's rank
+    decays with its hit rate and would mute half the list); an item needs a `batch_eff_terms`
+    phrase, an independent publisher (not GitHub or HN) and a link `hot_incidents._https`
+    accepts (https, no whitespace, quotes, angle brackets or backticks), one item per URL."""
     out: list[dict] = []
     seen: set[str] = set()
     for cand in cands:
         url = str(cand.get("source_url") or "")
         nurl = c.normalize_url(url)
-        if not url.startswith("https://") or not nurl or nurl in known or nurl in seen:
+        if not hot._https(url) or not nurl or nurl in known or nurl in seen:
             continue
-        if c.news_denylist_hit(cand) or not sb.eff_relevant(cand, conf):
+        text = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower()
+        if c.news_denylist_hit(cand) or swamps(cand):
+            continue
+        if not sb.lab_terms_hit(text, conf, "batch_eff_terms"):
             continue
         seen.add(nurl)
         out.append(
@@ -86,6 +110,23 @@ def detect(cands: list[dict], conf: c.Config, known: set[str]) -> list[dict]:
         )
     out.sort(key=lambda x: x["published"], reverse=True)
     return out
+
+
+def held_urls() -> set[str]:
+    """What the pipeline already holds: the pools, the archive, and the covering sources of
+    every entry (a post the scan folded into a story as a copy)."""
+    urls = set(c.known_urls())
+    for entry in c.load_json(c.ARCHIVE_FILE, default=[]) or []:
+        if isinstance(entry, dict):
+            urls |= {
+                c.normalize_url(str(entry.get(k) or "")) for k in ("source_url", "article_url")
+            }
+    for entry in c.all_pool_entries():
+        for src in entry.get("corroborating_sources") or []:
+            if isinstance(src, dict):
+                urls.add(c.normalize_url(str(src.get("url") or "")))
+    urls.discard("")
+    return urls
 
 
 def issue_body(item: dict) -> str:
@@ -104,20 +145,24 @@ def issue_body(item: dict) -> str:
     )
 
 
-def known_keys(repo: str) -> set[str]:
-    """Every key in every `harness-radar` issue, open or closed, all pages."""
+def known_keys(repo: str) -> tuple[set[str], int]:
+    """(every key in every `harness-radar` issue, open or closed, all pages; how many of
+    those issues were opened in the last 24 hours)."""
     raw = hw._gh(
         f"repos/{repo}/issues?state=all&labels={LABEL}&per_page=100",
         "--paginate",
         "--jq",
-        ".[].body | @json",
+        ".[] | {c: .created_at, b: .body} | @json",
     )
-    bodies = [json.loads(line) for line in raw.splitlines() if line.strip()]
-    return {m for body in bodies for m in KEY_RE.findall(body or "")}
+    rows = [json.loads(json.loads(line)) for line in raw.splitlines() if line.strip()]
+    cutoff = (c.utcnow() - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    keys = {m for row in rows for m in KEY_RE.findall(row.get("b") or "")}
+    return keys, sum(1 for row in rows if str(row.get("c") or "") >= cutoff)
 
 
-def alert(items: list[dict], repo: str, limit: int) -> int:
-    """Open one `harness-radar` issue per new item (at most `limit`); returns how many."""
+def alert(items: list[dict], repo: str, limit: int, daily: int = DEFAULT_DAILY_MAX) -> int:
+    """Open one `harness-radar` issue per new item: at most `limit` a run and `daily` in any
+    24 hours (an unexpected flood must not become 40 notifications); returns how many."""
     if not items:
         return 0
     try:
@@ -126,10 +171,10 @@ def alert(items: list[dict], repo: str, limit: int) -> int:
     except RuntimeError as exc:
         if "already_exists" not in str(exc):
             raise
-    seen = known_keys(repo)
+    seen, last_day = known_keys(repo)
     opened = 0
     for item in items:
-        if opened >= limit:
+        if opened >= limit or last_day + opened >= daily:
             break
         if item["key"] in seen:
             continue
@@ -148,15 +193,22 @@ def main(argv: list[str] | None = None) -> int:
     conf = c.load_config()
     sources = watch_sources(conf)
     if not sources:
+        if conf.limits.get("harness_watch_sources"):
+            print("harness watch: none of the configured watch sources is active; failing")
+            return 1
         print("harness watch: no harness_watch_sources in config.yaml; nothing to do")
         return 0
-    days = int(conf.limits.get("harness_watch_days") or DEFAULT_DAYS)
-    limit = int(conf.limits.get("harness_watch_max") or DEFAULT_MAX)
+    days = int(conf.limits.get("harness_watch_days", DEFAULT_DAYS))
+    limit = int(conf.limits.get("harness_watch_max", DEFAULT_MAX))
+    daily = int(conf.limits.get("harness_watch_daily_max", DEFAULT_DAILY_MAX))
+    if limit <= 0 or days <= 0:
+        print("harness watch: switched off (harness_watch_max or harness_watch_days is 0)")
+        return 0
     cands, answered = hw.fetch(sources, days)
     if not answered:
         print(f"harness watch: none of the {len(sources)} watched sources answered; failing")
         return 1
-    items = detect(cands, conf, c.known_urls())
+    items = detect(cands, conf, held_urls())
     for item in items:
         print(f"HARNESS: {item['title']} [{item['source']}, {item['published']}]")
     print(f"harness watch: {len(items)} new post(s) from {len(sources)} sources")
@@ -165,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
         if not re.match(r"^[\w.-]+/[\w.-]+$", repo):
             print("harness watch: --alert needs --repo owner/name or GITHUB_REPOSITORY")
             return 2
-        print(f"harness watch: opened {alert(items, repo, limit)} issue(s)")
+        print(f"harness watch: opened {alert(items, repo, limit, daily)} issue(s)")
     return 0
 
 

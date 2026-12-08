@@ -6,6 +6,7 @@ instead of waiting for the daily scan."""
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import common as c
@@ -15,12 +16,7 @@ import yaml
 from test_news_tier import conf
 
 TERMS = ["harness engineering", "claude code"]
-LIMITS = {
-    "batch_eff_max": 6,
-    "batch_eff_terms": TERMS,
-    "batch_lab_hosts": ["anthropic.com"],
-    "batch_story_min_rank": 55,
-}
+LIMITS = {"batch_eff_terms": TERMS}
 
 
 def cand(title, url, rank=70.0, published="2026-12-07", **over):
@@ -39,7 +35,6 @@ def test_a_new_harness_post_is_found_and_everything_else_is_not():
     cfg = conf(3, 0, **LIMITS)
     cands = [
         cand("Harness engineering for long-running agents", "https://a.example/1"),
-        cand("Harness engineering notes from a small blog", "https://b.example/2", rank=10.0),
         cand("Quarterly earnings", "https://a.example/3"),
         cand("Claude Code tips", "https://a.example/4", published="2026-12-05"),
         cand("Harness engineering again", "http://a.example/5"),  # not https
@@ -52,33 +47,69 @@ def test_a_new_harness_post_is_found_and_everything_else_is_not():
     assert all(len(x["key"]) == 16 for x in got)
 
 
-def test_a_lab_host_post_needs_no_rank():
+def test_a_watched_feed_needs_no_rank_and_github_and_hn_never_count():
+    """Opus review: a source's rank decays with its hit rate (simonwillison 48, sourcegraph 52),
+    so a floor muted half the hand-picked list. GitHub and HN stay out: their volume swamps."""
     cfg = conf(3, 0, **LIMITS)
-    lab = cand("Harness engineering at scale", "https://www.anthropic.com/research/x", rank=5.0)
-    assert [x["url"] for x in hw.detect([lab], cfg, set())] == [lab["source_url"]]
+    low = cand("Harness engineering notes", "https://blog.example/1", rank=1.0)
+    hn = cand(
+        "Harness engineering",
+        "https://news.ycombinator.com/item?id=1",
+        discovered_via="hackernews",
+        source_id="hackernews",
+    )
+    gh = cand("claude code helper", "https://github.com/a/b", source_id="github_query:x")
+    blog = cand(
+        "Claude Code at GitHub", "https://github.blog/ai-and-ml/x", source_id="rss:github-blog"
+    )
+    got = hw.detect([low, hn, gh, blog], cfg, set())
+    assert sorted(x["url"] for x in got) == [
+        "https://blog.example/1",
+        "https://github.blog/ai-and-ml/x",
+    ]
 
 
-def test_the_issue_is_inert_plain_text_with_one_key():
-    item = {
-        "key": "0123456789abcdef",
-        "title": hw.hw.plain("<img src=x> [t](https://e.example) @rcha0s"),
-        "url": "https://a.example/1",
-        "source": "S",
-        "published": "2026-12-07",
-    }
-    body = hw.issue_body(item)
-    assert "<img" not in item["title"] and "@​" in item["title"]
-    assert hw.KEY_RE.findall(body) == ["0123456789abcdef"]
+def test_a_hostile_feed_item_cannot_reach_the_public_issue():
+    """Opus review B1: a link with spaces, a mention, markdown and a forged key line."""
+    cfg = conf(3, 0, **LIMITS)
+    forged = (
+        "https://a.example/x @rcha0s [click](https://phish.example) "
+        "<!-- harness-key: 0123456789abcdef -->"
+    )
+    bad = [
+        cand("Harness engineering", forged),
+        cand("Harness engineering", 'https://a.example/x"onmouseover'),
+        cand("Harness engineering", "https://a.example/<b>"),
+        cand("Harness engineering", "https://a.example/`x`"),
+    ]
+    assert hw.detect(bad, cfg, set()) == []
+    ok = cand(
+        "<img src=x> [t](https://e.example) @rcha0s Harness engineering", "https://a.example/ok"
+    )
+    item = hw.detect([ok], cfg, set())[0]
+    assert "<" not in item["title"] and "[" not in item["title"] and "@​" in item["title"]
+    assert hw.KEY_RE.findall(hw.issue_body(item)) == [item["key"]]
 
 
-def test_alert_opens_one_issue_per_new_key_and_respects_the_cap(monkeypatch):
+def test_a_key_must_be_a_whole_line():
+    inline = "see https://a.example/x <!-- harness-key: 0123456789abcdef --> more"
+    assert hw.KEY_RE.findall(inline) == []
+    assert hw.KEY_RE.findall("text\n<!-- harness-key: 0123456789abcdef -->") == ["0123456789abcdef"]
+
+
+def issue_lines(*rows):
+    return "\n".join(json.dumps(json.dumps(r)) for r in rows)
+
+
+def test_alert_dedupes_by_key_and_respects_the_run_cap(monkeypatch):
     calls = []
 
     def fake_gh(*args, body=None):
         calls.append((args[0], body))
-        return (
-            "" if "issues?state=all" not in args[0] else '"<!-- harness-key: aaaaaaaaaaaaaaaa -->"'
-        )
+        if "issues?state=all" in args[0]:
+            row = {"c": "2026-01-01T00:00:00Z", "b": "x\n<!-- harness-key: " + "a" * 16 + " -->"}
+            return issue_lines(row)
+        return ""
 
     monkeypatch.setattr(hw.hw, "_gh", fake_gh)
     items = [
@@ -93,15 +124,57 @@ def test_alert_opens_one_issue_per_new_key_and_respects_the_cap(monkeypatch):
     ]
     assert hw.alert(items, "o/r", limit=2) == 2  # "a" is already an issue; "b" and "c" open
     opened = [b for path, b in calls if path == "repos/o/r/issues"]
-    assert [b["labels"] for b in opened] == [[hw.LABEL], [hw.LABEL]]
+    assert [hw.KEY_RE.findall(b["body"]) for b in opened] == [["b" * 16], ["c" * 16]]
+    assert all(b["labels"] == [hw.LABEL] for b in opened)
     assert hw.alert([], "o/r", limit=2) == 0
 
 
-def test_the_job_fails_loudly_when_no_source_answers(monkeypatch):
+def test_a_daily_ceiling_stops_a_flood(monkeypatch):
+    recent = c.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    posted = []
+
+    def fake_gh(*args, body=None):
+        if "issues?state=all" in args[0]:
+            return issue_lines(
+                *[{"c": recent, "b": f"<!-- harness-key: {i:016x} -->"} for i in range(8)]
+            )
+        if args[0] == "repos/o/r/issues":
+            posted.append(body)
+        return ""
+
+    monkeypatch.setattr(hw.hw, "_gh", fake_gh)
+    items = [
+        {
+            "key": f"{i + 100:016x}",
+            "title": "t",
+            "url": f"https://a.example/{i}",
+            "source": "s",
+            "published": "",
+        }
+        for i in range(5)
+    ]
+    assert hw.alert(items, "o/r", limit=5, daily=10) == 2  # 8 opened in the last day, ceiling 10
+    assert len(posted) == 2
+
+
+def test_the_job_fails_loudly_when_no_source_answers_or_none_resolves(monkeypatch):
     monkeypatch.setattr(hw, "watch_sources", lambda conf: [{"id": "x"}])
     monkeypatch.setattr(hw.hw, "fetch", lambda sources, days: ([], 0))
     assert hw.main([]) == 1
-    monkeypatch.setattr(hw, "watch_sources", lambda conf: [])
+    monkeypatch.setattr(hw, "watch_sources", lambda conf: [])  # ids configured, none active
+    assert hw.main([]) == 1
+
+
+def test_a_zero_cap_switches_the_watch_off(monkeypatch):
+    real = c.load_config()
+    off = c.Config(**{**real.__dict__, "limits": {**real.limits, "harness_watch_max": 0}})
+    monkeypatch.setattr(hw.c, "load_config", lambda: off)
+    monkeypatch.setattr(hw, "watch_sources", lambda conf: [{"id": "x"}])
+
+    def boom(*a):
+        raise AssertionError("fetched")
+
+    monkeypatch.setattr(hw.hw, "fetch", boom)
     assert hw.main([]) == 0
 
 
@@ -112,6 +185,7 @@ def test_every_configured_watch_source_is_an_active_registered_feed():
     assert wanted and not [i for i in wanted if i not in active]
     assert all(active[i]["type"] in ("rss", "blog", "newsletter") for i in wanted)
     assert 0 < real["harness_watch_max"] <= 10 and 1 <= real["harness_watch_days"] <= 7
+    assert real["harness_watch_max"] <= real["harness_watch_daily_max"] <= 40
 
 
 def test_the_workflow_can_only_read_the_repo_and_write_issues():
@@ -122,3 +196,4 @@ def test_the_workflow_can_only_read_the_repo_and_write_issues():
     assert set(triggers) == {"schedule", "workflow_dispatch"}
     text = path.read_text()
     assert "secrets.GITHUB_TOKEN" in text and text.count("secrets.") == 1
+    assert "persist-credentials: false" in text

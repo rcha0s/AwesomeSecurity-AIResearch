@@ -495,6 +495,7 @@ limits:
                           # batch_eff_terms phrase and is not already held opens a
                           # `harness-radar` issue, at most harness_watch_max per run
   harness_watch_max: 5
+  harness_watch_daily_max: 10  # most issues opened in any 24 hours
   harness_watch_sources:  # registry ids (data/sources.json); feeds only
     - rss:https-openai-com-blog-rss-xml
     - rss:https-alignment-openai-com-rss-xml
