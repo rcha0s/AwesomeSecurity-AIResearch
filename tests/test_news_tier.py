@@ -767,3 +767,27 @@ def test_the_real_config_widens_the_efficiency_lane_and_names_harness_phrases():
     for phrase in ("harness engineering", "coding agent", "claude code", "agent sdk", "mcpfs"):
         assert phrase in real["batch_eff_terms"]
     assert "efficiency" in select_batch.NEWS_ORDER
+
+
+def test_a_lab_harness_post_the_prefilter_dropped_as_a_catch_all_is_rescued(sandbox):
+    """A lab harness post names no security word and no marker, so the prefilter's
+    catch-all dropped it before any lane could see it."""
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["harness engineering"],
+                      "batch_lab_max": 6, "batch_lab_hosts": ["anthropic.com"],
+                      "batch_lab_terms": ["security"]})  # fmt: skip
+    post = news(1, "Effective harness engineering for agents", "x", rank=20.0)
+    post["article_url"] = post["source_url"] = "https://www.anthropic.com/research/harness-posts"
+    post["prefilter"] = {"reason": "catch-all:no-marker"}
+    blog = news(2, "Harness engineering notes", "someblog")
+    blog["prefilter"] = {"reason": "catch-all:no-marker"}
+    assert select_batch.lab_rescue([post, blog], c) == [post]
+
+
+def test_the_efficiency_lane_takes_lab_hosts_first(sandbox):
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 1, "batch_eff_per_source": 2,
+                      "batch_eff_terms": ["harness engineering"], "batch_lab_hosts": ["anthropic.com"]})  # fmt: skip
+    blog = news(1, "Harness engineering notes", "someblog", rank=90.0)
+    lab = news(2, "Harness engineering at scale", "x", rank=30.0)
+    lab["article_url"] = lab["source_url"] = "https://www.anthropic.com/research/scale"
+    got = select_batch.eff_lane([blog, lab], c, 1, select_batch.Counter(), set())
+    assert got == [lab]

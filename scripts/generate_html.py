@@ -25,7 +25,7 @@ import math
 import re
 import shutil
 import xml.etree.ElementTree as ET
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime
 from html import escape
 from json import dumps
 from pathlib import Path
@@ -745,10 +745,9 @@ def harness_rows(conf: c.Config, now: str, archive: list, ctx) -> list[dict]:
         when = c.utcnow()
     pools = {topic: c.load_pool(topic)["entries"] for topic in c.TOPICS}
     found = gs.collect(stream, conf, when, pools, archive, ctx[1])
-    cutoff = (when - timedelta(days=HARNESS_DAYS)).strftime("%Y-%m-%d")
     out = []
     for row in found:
-        if st.item_date(row) < cutoff or not gs.entry_url(row):
+        if not c.is_fresh(row, HARNESS_DAYS, when) or not gs.entry_url(row):
             continue
         sub = stream.subcategory(row["_sub"])
         out.append(

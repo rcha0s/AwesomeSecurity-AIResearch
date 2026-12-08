@@ -274,3 +274,37 @@ def test_a_page_without_its_data_block_cannot_pass(sandbox, capsys):
     (sandbox / "docs" / "index.html").write_text("<html></html>")
     assert ei.main([]) == 1
     assert "could not run" in capsys.readouterr().out
+
+
+def publish_harness(sandbox, entries, harness, archive=None):
+    publish(sandbox, entries, archive=archive)
+    data = {"findings": [site_row(e) for e in entries], "editorial": [], "harness": harness}
+    page = (
+        f'<html><script id="site-data" type="application/json">{json.dumps(data)}</script></html>'
+    )
+    (sandbox / "docs" / "index.html").write_text(page)
+
+
+def harness_row(entry: dict, **over) -> dict:
+    return {"id": entry["id"], "url": entry["source_url"], "title": "t", "tier": "watch", **over}
+
+
+def test_the_harness_lane_is_held_to_the_published_floor(sandbox):
+    held = good_entry(id="held", needs_review=True)
+    publish_harness(sandbox, [], [harness_row(held)], archive=[held])
+    assert ei.run()["passed"], ei.run()["problems"]
+    publish_harness(sandbox, [], [harness_row(good_entry(id="ghost"))], archive=[held])
+    assert any("is in no pool or archive" in p for p in ei.run()["problems"])
+    bad = good_entry(id="held", lessons=[{"point": "p", "excerpt": "x", "grounded": False}])
+    publish_harness(sandbox, [], [harness_row(held)], archive=[bad])
+    assert any("marked ungrounded" in p for p in ei.run()["problems"])
+    publish_harness(sandbox, [], [harness_row(held, url="http://example.com/a")], archive=[held])
+    assert any("not an https article" in p for p in ei.run()["problems"])
+    publish_harness(sandbox, [], [harness_row(held, url="https://example.com/")], archive=[held])
+    assert any("not an https article" in p for p in ei.run()["problems"])
+
+
+def test_a_malformed_harness_array_fails_instead_of_crashing(sandbox):
+    for bad in ({"a": 1}, "x", 7, ["junk"]):
+        publish_harness(sandbox, [], bad, archive=[])
+        assert not ei.run()["passed"]

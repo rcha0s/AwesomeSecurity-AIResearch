@@ -809,25 +809,58 @@ def test_feed_does_not_touch_the_global_namespace_registry():
     assert first.count("xmlns=") == 1 and "ns0" not in first
 
 
+def _harness_entry(eid, published, **over):
+    base = {
+        "id": eid,
+        "title": f"Harness post {eid}",
+        "domain": "air.agents",
+        "published": published,
+        "date": published[:7],
+        "source_name": "Example Lab",
+        "source_url": f"https://example.com/{eid}",
+        "article_url": f"https://example.com/{eid}",
+        "source_rank": 80,
+        "grounding_score": 1.0,
+        "verified": True,
+        "scores": {"novelty": 80, "relevance": 85, "newness": 90, "credibility": 80},
+    }
+    return make_entry(**{**base, **over})
+
+
 def test_the_harness_section_lists_stream_findings_the_novelty_gate_held(sandbox):
     """2026-12-07: every harness post of the fortnight sat in REVIEW.md (novelty 20-40,
     scored against our own pools), so the site showed none. The payload now carries the
     Harness Engineering stream's vetted and grounded 'watch' findings, newest first."""
-    payload = gh.build_payload(ledger_of(make_claim()), common.load_config(), NOW)
+    held = {"needs_review": True, "scores": {"novelty": 30, "relevance": 70, "credibility": 80}}
+    entries = [
+        _harness_entry("vetted-new", "2026-07-25"),
+        _harness_entry("watch-mid", "2026-07-20", **held),
+        _harness_entry("too-old", "2026-06-01"),  # inside the stream's library, outside 30 days
+        _harness_entry("ungrounded", "2026-07-24", grounding_score=0.5, **held),
+        _harness_entry(
+            "low-relevance", "2026-07-24", **{**held, "scores": {"novelty": 30, "relevance": 40}}
+        ),
+    ]
+    payload = payload_of(sandbox, entries)
     rows = payload["harness"]
-    assert isinstance(rows, list) and len(rows) <= gh.HARNESS_MAX
-    for row in rows:
-        assert set(row) == {
-            "id",
-            "title",
-            "url",
-            "source_name",
-            "published",
-            "takeaway",
-            "sub",
-            "tier",
-        }
-        assert row["tier"] in ("vetted", "watch") and row["url"].startswith("https://")
-    assert [r["published"] for r in rows] == sorted((r["published"] for r in rows), reverse=True)
-    html = gh.render(payload, NOW)
-    assert "function harnessHTML" in html
+    assert [(r["id"], r["tier"]) for r in rows] == [
+        ("vetted-new", "vetted"),
+        ("watch-mid", "watch"),
+    ]
+    assert set(rows[0]) == {
+        "id",
+        "title",
+        "url",
+        "source_name",
+        "published",
+        "takeaway",
+        "sub",
+        "tier",
+    }
+    assert rows[0]["url"].startswith("https://") and rows[0]["sub"]
+    assert "function harnessHTML" in gh.render(payload, NOW)
+
+
+def test_a_month_only_harness_date_counts_from_the_end_of_its_month(sandbox):
+    payload = payload_of(sandbox, [_harness_entry("monthly", "2026-07", date="2026-07")])
+    assert [r["id"] for r in payload["harness"]] == ["monthly"]

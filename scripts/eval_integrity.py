@@ -196,6 +196,35 @@ def learn_problems(payload: dict, by_id: dict, tax: tx.Taxonomy) -> list[str]:
     return out
 
 
+def harness_problems(payload: dict, by_id: dict) -> list[str]:
+    """The Harness section's rows (generate_html.harness_rows). Some are findings the
+    novelty gate held, so each must still be a real pool or archive entry with grounded
+    excerpts and an https article link, never a homepage. The page is compared with its
+    own payload, so without this a scan PR could embed any rows."""
+    rows = payload.get("harness")
+    if rows is None:
+        return []
+    if not isinstance(rows, list):
+        return ["[site] harness is not a list"]
+    out: list[str] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            out.append("[site] a harness row is not an object")
+            continue
+        entry = by_id.get(row.get("id"))
+        if entry is None:
+            out.append(f"[site] harness row {row.get('id')} is in no pool or archive")
+            continue
+        url = row.get("url")
+        found = grounding_problems(entry)
+        if not isinstance(url, str) or not url.startswith("https://") or is_homepage(url):
+            found.append(f"harness link {url!r} is not an https article")
+        if entry.get("verified") is False:
+            found.append("the verifier refuted this entry")
+        out += [f"[site] {row.get('id')}: {p}" for p in found]
+    return out
+
+
 def data_warnings(pools: list[tuple[str, dict]], archive: list[dict]) -> list[str]:
     live = {e.get("id") for _, e in pools}
     out = [f"{label(e)}: in a pool and in the archive" for e in archive if e.get("id") in live]
@@ -226,7 +255,9 @@ def run(page: str | None = None) -> dict:
         found = published_problems(lane, row, by_id.get(row.get("id")), tax)
         problems += [f"[site] {row.get('id')}: {p}" for p in found]
     problems += [f"[site] {p}" for p in cc.site_story_problems(payload)]
-    problems += learn_problems(payload, {**{e.get("id"): e for e in archive}, **by_id}, tax)
+    every = {**{e.get("id"): e for e in archive}, **by_id}
+    problems += learn_problems(payload, every, tax)
+    problems += harness_problems(payload, every)
     warnings = data_warnings(pools, archive)
     return {
         "passed": not problems,

@@ -302,6 +302,8 @@ def reddit_shown_problems(payload: dict) -> list[str]:
     # A Learn row renders only its own link, so a `corroborators` key on it counts for nothing.
     learn = payload.get("learn")
     learn = learn if isinstance(learn, list) else []  # a bad shape is eval_integrity's refusal
+    harness = payload.get("harness")  # renders only its own link, like a Learn row
+    learn = learn + (harness if isinstance(harness, list) else [])
     for lane, row in [(0, r) for r in shown] + [(1, r) for r in learn]:
         if not isinstance(row, dict):
             continue
