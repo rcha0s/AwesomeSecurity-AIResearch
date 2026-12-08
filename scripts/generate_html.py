@@ -725,6 +725,15 @@ HARNESS_DAYS = 30
 HARNESS_MAX = 15
 
 
+def harness_link_ok(url: object) -> bool:
+    """The merge gate's rule for a harness row's link (eval_integrity.harness_problems):
+    https and an article, not a homepage. The pools hold http arXiv citations and a few
+    homepage citations, so the generator must not emit what the gate refuses."""
+    import eval_integrity as ei
+
+    return isinstance(url, str) and url.startswith("https://") and not ei.is_homepage(url)
+
+
 def harness_rows(conf: c.Config, now: str, archive: list, ctx) -> list[dict]:
     """The Harness section (Briefing and Learn): the Harness Engineering stream's newest
     findings, last HARNESS_DAYS days, at most HARNESS_MAX. Tier `vetted` passed the curated
@@ -747,14 +756,15 @@ def harness_rows(conf: c.Config, now: str, archive: list, ctx) -> list[dict]:
     found = gs.collect(stream, conf, when, pools, archive, ctx[1])
     out = []
     for row in found:
-        if not c.is_fresh(row, HARNESS_DAYS, when) or not gs.entry_url(row):
+        url = gs.entry_url(row)
+        if not c.is_fresh(row, HARNESS_DAYS, when) or not harness_link_ok(url):
             continue
         sub = stream.subcategory(row["_sub"])
         out.append(
             {
                 "id": row.get("id"),
                 "title": row.get("title") or "",
-                "url": gs.entry_url(row),
+                "url": url,
                 "source_name": row.get("source_name") or "",
                 "published": st.item_date(row),
                 "takeaway": row.get("takeaway") or "",

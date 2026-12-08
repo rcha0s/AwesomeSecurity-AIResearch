@@ -198,30 +198,45 @@ def learn_problems(payload: dict, by_id: dict, tax: tx.Taxonomy) -> list[str]:
 
 def harness_problems(payload: dict, by_id: dict) -> list[str]:
     """The Harness section's rows (generate_html.harness_rows). Some are findings the
-    novelty gate held, so each must still be a real pool or archive entry with grounded
-    excerpts and an https article link, never a homepage. The page is compared with its
-    own payload, so without this a scan PR could embed any rows."""
+    novelty gate held, so each row must be tied to a real pool or archive entry: its link,
+    title, takeaway and date are the entry's own, its tier is the one the stream assigns
+    it now (so a Reddit-only, domain-held, readability-held, ungrounded or refuted entry
+    never shows), and its link is an https article. The page is compared with its own
+    payload, so without this a scan PR could embed any rows."""
     rows = payload.get("harness")
     if rows is None:
         return []
     if not isinstance(rows, list):
         return ["[site] harness is not a list"]
+    import generate_stream as gs
+    import streams as st
+
+    conf = c.load_config()
+    stream = st.load(known_domains=set(tx.get().domains)).get("harness-engineering")
     out: list[str] = []
     for row in rows:
-        if not isinstance(row, dict):
-            out.append("[site] a harness row is not an object")
+        rid = row.get("id") if isinstance(row, dict) else None
+        if not isinstance(rid, str):
+            out.append("[site] a harness row is not an object with a string id")
             continue
-        entry = by_id.get(row.get("id"))
+        entry = by_id.get(rid)
         if entry is None:
-            out.append(f"[site] harness row {row.get('id')} is in no pool or archive")
+            out.append(f"[site] harness row {rid} is in no pool or archive")
             continue
-        url = row.get("url")
         found = grounding_problems(entry)
+        url = row.get("url")
         if not isinstance(url, str) or not url.startswith("https://") or is_homepage(url):
             found.append(f"harness link {url!r} is not an https article")
-        if entry.get("verified") is False:
-            found.append("the verifier refuted this entry")
-        out += [f"[site] {row.get('id')}: {p}" for p in found]
+        if url != gs.entry_url(entry):
+            found.append("harness link is not the entry's own")
+        for key, want in (("title", entry.get("title")), ("takeaway", entry.get("takeaway"))):
+            if _dashed(row.get(key) or "") != _dashed(want or ""):
+                found.append(f"harness {key} is not the entry's own")
+        if row.get("published") != st.item_date(entry):
+            found.append("harness date is not the entry's own")
+        if stream is None or row.get("tier") != gs.tier_of(entry, conf, stream):
+            found.append(f"harness tier {row.get('tier')!r} is not the one the stream gives it")
+        out += [f"[site] {rid}: {p}" for p in found]
     return out
 
 

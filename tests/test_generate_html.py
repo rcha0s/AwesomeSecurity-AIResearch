@@ -864,3 +864,24 @@ def test_the_harness_section_lists_stream_findings_the_novelty_gate_held(sandbox
 def test_a_month_only_harness_date_counts_from_the_end_of_its_month(sandbox):
     payload = payload_of(sandbox, [_harness_entry("monthly", "2026-07", date="2026-07")])
     assert [r["id"] for r in payload["harness"]] == ["monthly"]
+
+
+def test_the_harness_section_leaves_out_links_the_gate_would_refuse(sandbox):
+    """Opus review of #255: the pools hold http arXiv citations and homepage citations. The
+    generator must not emit rows eval_integrity.harness_problems refuses, or a scan PR stalls."""
+    entries = [
+        _harness_entry("okpost", "2026-07-25"),
+        _harness_entry(
+            "http",
+            "2026-07-25",
+            source_url="http://arxiv.org/abs/2607.1",
+            article_url="http://arxiv.org/abs/2607.1",
+        ),
+        _harness_entry(
+            "home",
+            "2026-07-25",
+            source_url="https://lab.example/",
+            article_url="https://lab.example/",
+        ),
+    ]
+    assert [r["id"] for r in payload_of(sandbox, entries)["harness"]] == ["okpost"]

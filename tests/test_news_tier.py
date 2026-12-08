@@ -791,3 +791,19 @@ def test_the_efficiency_lane_takes_lab_hosts_first(sandbox):
     lab["article_url"] = lab["source_url"] = "https://www.anthropic.com/research/scale"
     got = select_batch.eff_lane([blog, lab], c, 1, select_batch.Counter(), set())
     assert got == [lab]
+
+
+def test_a_github_or_hn_harness_item_at_the_story_floor_gets_no_efficiency_brief(sandbox):
+    """Opus review of #255: HN ranks 55 and GitHub queries 55 to 58, so the story floor alone
+    let every recent "claude code" repo and HN post into the news lane."""
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["claude code"]})
+    hn = news(1, "Show HN: Claude Code harness", "news.ycombinator.com", rank=55.0)
+    hn["source_url"] = hn["article_url"] = "https://news.ycombinator.com/item?id=1"
+    hn.update(discovered_via="hackernews", source_id="hackernews")
+    gh = news(2, "claude code helper", "github.com", rank=58.0)
+    gh["source_url"] = gh["article_url"] = "https://github.com/a/b"
+    gh.update(source_id="github_query:x")
+    blog = news(3, "Claude Code in practice", "goodblog", rank=60.0)
+    assert select_batch.news_reason(hn, None, None, c) is None
+    assert select_batch.news_reason(gh, None, None, c) is None
+    assert select_batch.news_reason(blog, None, None, c) == "efficiency"

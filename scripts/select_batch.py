@@ -366,9 +366,13 @@ def eff_relevant(cand: dict, conf: c.Config) -> bool:
     text = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower()
     if not lab_terms_hit(text, conf, "batch_eff_terms"):
         return False
-    return lab_source(cand, conf) or float(cand.get("source_rank") or 0.0) >= float(
-        setting(conf, "batch_story_min_rank")
-    )
+    if lab_source(cand, conf):
+        return True
+    # GitHub and HN rank near the floor and their volume would swamp the news lane: the
+    # marker path refuses them as sole publishers too.
+    return nw.publisher(cand) not in nw.NON_INDEPENDENT and float(
+        cand.get("source_rank") or 0.0
+    ) >= float(setting(conf, "batch_story_min_rank"))
 
 
 def std_on(conf: c.Config) -> bool:

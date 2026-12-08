@@ -285,26 +285,74 @@ def publish_harness(sandbox, entries, harness, archive=None):
     (sandbox / "docs" / "index.html").write_text(page)
 
 
+def held_harness_entry(**over) -> dict:
+    return good_entry(
+        id="held",
+        needs_review=True,
+        published="2026-07-20",
+        domain="air.agents",
+        source_rank=80,
+        scores={"novelty": 30, "relevance": 70, "credibility": 80},
+        **over,
+    )
+
+
 def harness_row(entry: dict, **over) -> dict:
-    return {"id": entry["id"], "url": entry["source_url"], "title": "t", "tier": "watch", **over}
+    row = {
+        "id": entry["id"],
+        "url": entry["source_url"],
+        "title": entry.get("title"),
+        "takeaway": entry.get("takeaway"),
+        "published": entry.get("published"),
+        "tier": "watch",
+    }
+    return {**row, **over}
 
 
 def test_the_harness_lane_is_held_to_the_published_floor(sandbox):
-    held = good_entry(id="held", needs_review=True)
+    held = held_harness_entry()
     publish_harness(sandbox, [], [harness_row(held)], archive=[held])
     assert ei.run()["passed"], ei.run()["problems"]
     publish_harness(sandbox, [], [harness_row(good_entry(id="ghost"))], archive=[held])
     assert any("is in no pool or archive" in p for p in ei.run()["problems"])
-    bad = good_entry(id="held", lessons=[{"point": "p", "excerpt": "x", "grounded": False}])
+    bad = held_harness_entry(lessons=[{"point": "p", "excerpt": "x", "grounded": False}])
     publish_harness(sandbox, [], [harness_row(held)], archive=[bad])
     assert any("marked ungrounded" in p for p in ei.run()["problems"])
-    publish_harness(sandbox, [], [harness_row(held, url="http://example.com/a")], archive=[held])
-    assert any("not an https article" in p for p in ei.run()["problems"])
-    publish_harness(sandbox, [], [harness_row(held, url="https://example.com/")], archive=[held])
-    assert any("not an https article" in p for p in ei.run()["problems"])
+    for url in ("http://example.com/posts/compact", "https://example.com/"):
+        publish_harness(sandbox, [], [harness_row(held, url=url)], archive=[held])
+        assert any("not an https article" in p for p in ei.run()["problems"])
+
+
+def test_a_harness_row_must_be_its_entrys_own(sandbox):
+    """Opus review of #255: the id alone tied a row to an entry, so a scan PR could show
+    its own link, text, date or 'Vetted' label under a real entry's id."""
+    held = held_harness_entry()
+    forged = {
+        "url": "https://evil.example/x",
+        "title": "Forged",
+        "takeaway": "Forged",
+        "published": "2026-07-21",
+        "tier": "vetted",
+    }
+    for key, value in forged.items():
+        publish_harness(sandbox, [], [harness_row(held, **{key: value})], archive=[held])
+        word = {"published": "date", "url": "link"}.get(key, key)
+        assert any(f"harness {word}" in p for p in ei.run()["problems"]), key
+    reddit_url = "https://www.reddit.com/r/x/comments/1/t/"
+    reddit = held_harness_entry(source_url=reddit_url, article_url=reddit_url)
+    publish_harness(
+        sandbox,
+        [],
+        [harness_row(reddit, url="https://example.com/posts/compact")],
+        archive=[reddit],
+    )
+    assert not ei.run()["passed"]
+    refuted = held_harness_entry(verified=False)
+    publish_harness(sandbox, [], [harness_row(refuted)], archive=[refuted])
+    assert any("tier" in p for p in ei.run()["problems"])
 
 
 def test_a_malformed_harness_array_fails_instead_of_crashing(sandbox):
-    for bad in ({"a": 1}, "x", 7, ["junk"]):
+    for bad in ({"a": 1}, "x", 7, ["junk"], [{"id": []}], [{"id": {"a": 1}}], [{"title": "no id"}]):
         publish_harness(sandbox, [], bad, archive=[])
         assert not ei.run()["passed"]
