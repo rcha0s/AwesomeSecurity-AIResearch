@@ -807,3 +807,27 @@ def test_feed_does_not_touch_the_global_namespace_registry():
     assert ET._namespace_map == before
     assert first == gh.render_feed(FEED_PAYLOAD, "2026-10-27")
     assert first.count("xmlns=") == 1 and "ns0" not in first
+
+
+def test_the_harness_section_lists_stream_findings_the_novelty_gate_held(sandbox):
+    """2026-12-07: every harness post of the fortnight sat in REVIEW.md (novelty 20-40,
+    scored against our own pools), so the site showed none. The payload now carries the
+    Harness Engineering stream's vetted and grounded 'watch' findings, newest first."""
+    payload = gh.build_payload(ledger_of(make_claim()), common.load_config(), NOW)
+    rows = payload["harness"]
+    assert isinstance(rows, list) and len(rows) <= gh.HARNESS_MAX
+    for row in rows:
+        assert set(row) == {
+            "id",
+            "title",
+            "url",
+            "source_name",
+            "published",
+            "takeaway",
+            "sub",
+            "tier",
+        }
+        assert row["tier"] in ("vetted", "watch") and row["url"].startswith("https://")
+    assert [r["published"] for r in rows] == sorted((r["published"] for r in rows), reverse=True)
+    html = gh.render(payload, NOW)
+    assert "function harnessHTML" in html

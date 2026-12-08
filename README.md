@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--07-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-23-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--08-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-22-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -36,9 +36,9 @@ _Most covered in the last 7 days; single-outlet patch notices are left out._
 
 _The last 7 days, most covered first._
 
-1. **[Unpatched Cacti zero-day gives guests remote code execution in four HTTP requests](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-cacti-zero-day-enables-rce-in-just-fou-2596969bfb#week)** · _Product Security · Nov 30, 2026 · 2 sources_
-2. **[Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week)** · _Product Security · Dec 1, 2026 · 2 sources_
-3. **[Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week)** · _Product Security · Dec 3, 2026 · 2 sources_
+1. **[Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week)** · _Product Security · Dec 1, 2026 · 2 sources_
+2. **[Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week)** · _Product Security · Dec 3, 2026 · 2 sources_
+3. **[Two OpenAI models solved UK AISI's hardest cyber range without human help](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=two-openai-models-solved-uk-aisi-s-hardest-cyber-1fa2440071#week)** · _AI Security · Dec 2, 2026 · 2 sources_
 
 ## Claim changes
 
@@ -76,4 +76,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-07 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-08 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>

@@ -654,7 +654,11 @@ that write failed the next tick ran a paid catch-up that force-pushed over the o
   catch-all without a marker is let back in; excluded-term and duplicate drops stand. Then an efficiency lane of up to
   `batch_eff_max` slots (at most `batch_eff_per_source` per feed) takes recent candidates whose
   title or excerpt name one of `batch_eff_terms` (token usage, prompt caching, subagents,
-  parallel agents, harness, cost per task, ...), tagged `batch_priority: efficiency`. It
+  parallel agents, harness, coding agent, claude code, agent sdk, ...; 6 slots, 2 per feed since
+  2026-12-07), tagged `batch_priority: efficiency`. A leftover from a lab host or a source at the
+  brief floor gets a news brief with reason `efficiency` (`select_batch.eff_relevant`). The
+  site's Harness section (Briefing 5, Learn 15; `generate_html.harness_rows`) lists the Harness
+  Engineering stream's last 30 days, vetted and grounded "worth a look" rows alike. It
   runs after the must-not-miss, standards and lab lanes and never takes a candidate they took. These
   practitioner posts (the `air.cost-efficiency` and `air.work-efficiency` domains) carry no
   severity marker, so they used to sink below the cut. Next, `batch_class_min`

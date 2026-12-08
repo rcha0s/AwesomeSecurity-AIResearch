@@ -355,6 +355,20 @@ def lab_relevant(cand: dict, conf: c.Config) -> bool:
     return lab_terms_hit(f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower(), conf)
 
 
+def eff_relevant(cand: dict, conf: c.Config) -> bool:
+    """A harness-engineering post (a `batch_eff_terms` phrase in its title or excerpt)
+    worth a news brief when the deep lane had no slot: from a lab host, or from a source
+    ranked at the brief floor. Rohan, 2026-12-07: harness research from the labs is one of
+    the main things the pipeline must catch early; before this a leftover got no brief
+    unless it also named a security term."""
+    if int(setting(conf, "batch_eff_max")) <= 0:
+        return False
+    text = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower()
+    if not lab_terms_hit(text, conf, "batch_eff_terms"):
+        return False
+    return lab_source(cand, conf) or float(cand.get("source_rank") or 0.0) >= news_rank_floor(conf)
+
+
 def std_on(conf: c.Config) -> bool:
     return int(setting(conf, "batch_std_max")) > 0
 
@@ -797,7 +811,7 @@ def lane_tag(cand: dict, eff_ids: set[int], std_ids: set[int], conf: c.Config) -
 
 
 # --- the news tier -------------------------------------------------------------
-NEWS_ORDER = ("story", "priority", "standard", "marker", "lab")  # reasons, strongest first
+NEWS_ORDER = ("story", "priority", "standard", "marker", "lab", "efficiency")  # strongest first
 
 
 def news_reason(
@@ -814,6 +828,8 @@ def news_reason(
     if std_on(conf) and not held and std_relevant(cand, conf):
         return "standard"
     lab = "lab" if lab_on(conf) and not held and lab_relevant(cand, conf) else None
+    if lab is None and not held and eff_relevant(cand, conf):
+        lab = "efficiency"  # a harness post the eff lane had no slot for still gets a brief
     if sig is None or not sig.markers or sig.known or nw.publisher(cand) in nw.NON_INDEPENDENT:
         return lab
     return "marker" if float(cand.get("source_rank") or 0.0) >= news_rank_floor(conf) else lab

@@ -728,3 +728,42 @@ def test_any_other_session_failure_still_skips_post(scan_repo, tmp_path):
                        FAKE_ANALYSIS="1")  # fmt: skip
     assert res.returncode != 0
     assert [r["kind"] for r in ledger_rows(origin)] == ["reserve", "actual"]  # no post
+
+
+def test_a_lab_harness_post_with_no_security_word_gets_a_brief(sandbox):
+    """2026-12-07, Rohan: harness research from the labs must be caught early. A lab post
+    about agent harnesses names no security term, so the lab lane skipped it, and the
+    efficiency lane's 3 slots were the only way in: a leftover got no brief at all."""
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["harness engineering"],
+                      "batch_lab_max": 6, "batch_lab_hosts": ["anthropic.com"],
+                      "batch_lab_terms": ["security"]})  # fmt: skip
+    post = news(
+        1,
+        "Effective harness engineering for long-running agents",
+        "www.anthropic.com/engineering",
+        rank=20.0,
+    )
+    post["article_url"] = post["source_url"] = (
+        "https://www.anthropic.com/engineering/effective-harnesses"
+    )
+    assert select_batch.news_reason(post, None, None, c) == "efficiency"
+    held = select_batch.nw.Signal(markers=frozenset(), matches=(), sources=1, known=True)
+    assert select_batch.news_reason(post, held, None, c) is None  # the ledger has the story
+
+
+def test_an_unranked_blog_harness_post_is_not_a_brief_and_the_lane_can_be_off(sandbox):
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["harness engineering"]})
+    blog = news(2, "Harness engineering notes", "someblog", rank=10.0)
+    assert select_batch.news_reason(blog, None, None, c) is None  # below the brief floor
+    ranked = news(3, "Harness engineering notes", "goodblog", rank=60.0)
+    assert select_batch.news_reason(ranked, None, None, c) == "efficiency"
+    off = conf(3, 0, **{**TIER, "batch_eff_max": 0, "batch_eff_terms": ["harness engineering"]})
+    assert select_batch.news_reason(ranked, None, None, off) is None
+
+
+def test_the_real_config_widens_the_efficiency_lane_and_names_harness_phrases():
+    real = common.load_config().limits
+    assert (real["batch_eff_max"], real["batch_eff_per_source"]) == (6, 2)
+    for phrase in ("harness engineering", "coding agent", "claude code", "agent sdk", "mcpfs"):
+        assert phrase in real["batch_eff_terms"]
+    assert "efficiency" in select_batch.NEWS_ORDER

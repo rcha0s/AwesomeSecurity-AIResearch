@@ -2,7 +2,7 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_9 vetted findings · updated 2026-12-07 · ranked by composite · findings from the latest 31 days · [75 held for review](../REVIEW.md)._
+_8 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [75 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -188,7 +188,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | Prompt Injection & Jailbreaks | 1 |
 | Model Supply Chain & Theft | 1 |
 | Red-Teaming & Threat Modeling | 1 |
-| Memory, RAG & Data Poisoning | 1 |
 
 ## Agent & Harness Security
 
@@ -228,12 +227,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[MobileProbe red-teams mobile GUI agents by placing injections along their actual route](red-teaming/2026-11-mobileprobe-red-teams-mobile-gui-agents-by-placing-injection.md)** · composite **53.3** · Nov 12, 2026  
   If your mobile or GUI agent security eval injects payloads at fixed steps, it probably undercounts risk, because injections must follow each agent's actual route to test it.  
   _[NDSS (via arXiv)](http://arxiv.org/abs/2611.16693v1)_
-
-## Memory, RAG & Data Poisoning
-
-- **[Poisoned reference answers can plant backdoor rules in optimized agent Skills](data-poisoning/2026-11-poisoned-reference-answers-can-plant-backdoor-rules-in-optim.md)** · composite **50.3** · Nov 6, 2026  
-  Whoever controls the reference answers used to optimize a Skill can plant a hidden trigger rule in it without touching the model, the optimizer or the Skill file, so treat that feedback as untrusted…  
-  _[NeurIPS (via arXiv)](http://arxiv.org/abs/2611.09348v1)_
 
 ---
 
