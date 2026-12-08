@@ -490,7 +490,32 @@ limits:
     - code execution with mcp
     - multi-agent system
     - effective agents
-  batch_marker_bonus: 4  # deal score points for any severity / AI-incident marker
+  harness_watch_days: 3   # scripts/harness_watch.py (.github/workflows/harness-watch.yml, every
+                          # 3 hours): a watched feed's item this recent that names a
+                          # batch_eff_terms phrase and is not already held opens a
+                          # `harness-radar` issue, at most harness_watch_max per run
+  harness_watch_max: 5
+  harness_watch_sources:  # registry ids (data/sources.json); feeds only
+    - rss:https-openai-com-blog-rss-xml
+    - rss:https-alignment-openai-com-rss-xml
+    - rss:https-claude-com-blog-rss-xml
+    - rss:https-github-blog-ai-and-ml-feed
+    - rss:https-deepmind-google-blog-rss-xml
+    - rss:https-www-microsoft-com-en-us-research-feed
+    - rss:https-huggingface-co-blog-feed-xml
+    - rss:https-blog-langchain-dev-rss
+    - rss:https-www-llamaindex-ai-blog-rss-xml
+    - rss:https-sourcegraph-com-blog-rss-xml
+    - rss:https-ampcode-com-news-rss
+    - rss:https-simonwillison-net-atom-everything
+    - newsletter:https-www-latent-space-feed
+    - rss:https-www-philschmid-de-rss
+    - rss:https-hamel-dev-index-xml
+    - rss:https-eugeneyan-com-rss
+    - rss:https-martinfowler-com-feed-atom
+    - rss:https-lucumr-pocoo-org-feed-atom
+    - rss:https-ghuntley-com-rss
+  batch_marker_bonus: 4 # deal score points for any severity / AI-incident marker
   batch_corroboration_bonus: 3  # ...plus this per extra source covering the story (max 3)
   max_turns: 360          # hard turn cap on the local model session. Sized for 25 deep
                           # + 80 news: ~4 turns a deep story (fetch, read, verifier, write)
