@@ -41,6 +41,13 @@
 # and can't change them (scan_containment.sh). The cloud routine has no such
 # lockdown, so budget.py refuses every cloud backfill and merge_gate refuses a
 # backfill-marked history row that isn't a local run's.
+#
+# The day's second scan (budget.daily_runs: 2, 2026-12-08): SCAN_SLOT=2 makes this run
+# slot 2, local only. The guard asks GitHub whether slot 1's PR is merged and hands that
+# fact and the local date to budget.py, which decides (slot 1 finished, slot 2 not, the
+# local date is still the UTC budget day). The reservation carries `slot: 2`, and post
+# pushes claude/scan-<the day it reserved>-local-2. Unset or 1 is the day's first scan,
+# exactly as before.
 set -Eeuo pipefail # -E: the ERR trap fires inside functions too
 cd "$(dirname "$0")/.."
 source scripts/lib.sh
@@ -64,6 +71,21 @@ BACKFILL_ARGS=()
 if [[ -n "${SCAN_BACKFILL_FROM:-}${SCAN_BACKFILL_TO:-}" ]]; then
   BACKFILL="${SCAN_BACKFILL_FROM:-}..${SCAN_BACKFILL_TO:-}"
   BACKFILL_ARGS=(--backfill "$BACKFILL") # budget.py validates the window itself
+fi
+
+SLOT="${SCAN_SLOT:-1}"
+SLOT_ARGS=() # slot 1 passes nothing, so its budget.py calls are unchanged
+case "$SLOT" in
+  1) ;;
+  2) SLOT_ARGS=(--slot 2) ;;
+  *)
+    echo "run_scan: SCAN_SLOT must be 1 or 2" >&2
+    exit 2
+    ;;
+esac
+if [[ "$SLOT" == 2 && ( -n "$BACKFILL" || "$RUNNER" != local ) ]]; then
+  echo "run_scan: the second daily scan (SCAN_SLOT=2) is a local daily run, never a backfill" >&2
+  exit 2
 fi
 
 # ingest_curator_links goes first: it records the arXiv ids tl;dr sec's issues
@@ -173,7 +195,13 @@ scan_recovered() {
   scripts/scan_recovered.sh "$RUNNER" | tee -a "$LOG" || log "recovery WARN: scan-failure issue not closed"
 }
 
-# True when today's daily scan PR exists for this runner, open or merged. The day was
+# A daily scan's branch: claude/scan-<day>-<runner>, and -2 for the day's second scan.
+# Exact names: slot 1's lookups never match slot 2's branch, nor slot 2's slot 1's.
+scan_branch() {
+  if [[ "$SLOT" == 2 ]]; then echo "claude/scan-$1-$RUNNER-2"; else echo "claude/scan-$1-$RUNNER"; fi
+}
+
+# True when today's daily scan PR exists for this runner and slot, open or merged. The day was
 # scanned even if its `done` ledger row never landed (the append runs after the PR opens):
 # without this, the next hourly tick ran a paid catch-up that force-pushed over the open
 # PR. A closed-unmerged PR does not count (the day still needs a scan). An unreadable
@@ -181,23 +209,49 @@ scan_recovered() {
 scan_pr_today() {
   local repo branch n
   repo="$(repo_slug)" || return 1
-  branch="claude/scan-$(date -u +%Y-%m-%d)-$RUNNER"
+  branch="$(scan_branch "$(date -u +%Y-%m-%d)")"
   n="$(gh api "repos/$repo/pulls?state=all&head=${repo%%/*}:$branch" \
     --jq 'map(select(.state == "open" or .merged_at != null)) | length' 2>/dev/null)" || return 1
   [[ "$n" =~ ^[0-9]+$ && "$n" != 0 ]]
 }
 
+# "yes" when today's first scan PR is merged: claude/scan-<day>-<runner>, or the copy
+# automerge rebuilt on main and merged in its place (...-rebuilt-<sha8>; the original is
+# then closed unmerged). The pattern ends at <runner> or -rebuilt-<sha8>, so slot 2's own
+# ...-<runner>-2 branch never counts. Anything else, an unreadable answer included, is
+# "no": the opposite of scan_pr_today, because here "no" only delays the second scan.
+first_scan_merged() {
+  local repo lower day n
+  repo="$(repo_slug)" || { echo no; return 0; }
+  [[ "$repo" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]] || { echo no; return 0; }
+  # GitHub names are case-insensitive; the slug comes from the remote URL as typed.
+  lower="$(printf '%s' "$repo" | tr '[:upper:]' '[:lower:]')"
+  day="$(date -u +%Y-%m-%d)"
+  n="$(gh api "repos/$repo/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=100" \
+    --jq "map(select(.merged_at != null and ((.head.repo.full_name // \"\") | ascii_downcase) == \"$lower\" and (.head.ref | test(\"^claude/scan-$day-$RUNNER(-rebuilt-[0-9a-f]{8})?\$\")))) | length" \
+    2>/dev/null)" || n=""
+  if [[ "$n" =~ ^[0-9]+$ && "$n" != 0 ]]; then echo yes; else echo no; fi
+}
+
 # The spend check alone (exit 0 go, 3 skip, else error).
 guard() {
-  local repeat=() rc=0
+  local repeat=() rc=0 slot=()
   [[ "${SCAN_ALLOW_REPEAT:-}" == 1 ]] && repeat=(--allow-repeat)
   main_config || return 1
   ledger_fetch || return 1
+  if [[ "$SLOT" == 2 ]]; then
+    # budget.py refuses --allow-repeat with --slot 2: the second scan keeps every rule.
+    slot=(--slot 2 --local-day "$(date +%F)" --slot1-merged "$(first_scan_merged)")
+  fi
   budget check --runner "$RUNNER" ${repeat[@]+"${repeat[@]}"} \
-    ${BACKFILL_ARGS[@]+"${BACKFILL_ARGS[@]}"} | tee -a "$LOG" || rc=$?
+    ${BACKFILL_ARGS[@]+"${BACKFILL_ARGS[@]}"} ${slot[@]+"${slot[@]}"} | tee -a "$LOG" || rc=$?
   # Asked only when the ledger says GO, so a finished day costs no GitHub call.
   if [[ "$rc" == 0 && -z "$BACKFILL" && "${SCAN_ALLOW_REPEAT:-}" != 1 ]] && scan_pr_today; then
-    log "budget: SKIP: today's scan PR already exists for the $RUNNER runner (open or merged)"
+    if [[ "$SLOT" == 2 ]]; then
+      log "budget: SKIP: today's second scan PR already exists for the $RUNNER runner (open or merged)"
+    else
+      log "budget: SKIP: today's scan PR already exists for the $RUNNER runner (open or merged)"
+    fi
     return 3
   fi
   return "$rc"
@@ -213,7 +267,7 @@ check_and_reserve() {
     guard || rc=$?
     [[ "$rc" == 0 ]] || return "$rc"
     budget reserve --runner "$RUNNER" --run-id "$run_id" \
-      ${BACKFILL_ARGS[@]+"${BACKFILL_ARGS[@]}"} | tee -a "$LOG" || return 1
+      ${BACKFILL_ARGS[@]+"${BACKFILL_ARGS[@]}"} ${SLOT_ARGS[@]+"${SLOT_ARGS[@]}"} | tee -a "$LOG" || return 1
     if ledger_commit "$run_id"; then
       log "ledger: reserve recorded for $run_id"
       return 0
@@ -330,8 +384,12 @@ phase_post() {
   fi
   run_evals "$run_id" "$stories" || log "evals WARN: history not updated"
   day="$(date -u +%Y-%m-%d)"
-  branch="claude/scan-$day-$RUNNER"
   local kind="daily scan" what="$day" lead="Daily scan"
+  if [[ "$SLOT" == 2 ]]; then
+    day="$(slot2_day "$run_id")" || return 1
+    what="$day, second scan" lead="Daily scan (the day's second)"
+  fi
+  branch="$(scan_branch "$day")"
   if [[ -n "$BACKFILL" ]]; then
     # Validated by the guard before pre reserved; checked again because it
     # becomes a ref name.
@@ -372,6 +430,22 @@ phase_post() {
   ledger_append "$run_id" done --run-id "$run_id" --stories "$stories"
   # The day's scan reached its PR: the outage the `scan-failure` issue tracks is over.
   scan_recovered
+}
+
+# The day a second scan reserved, read from a fresh ledger copy (never a data/ file the
+# session shares). Its branch is named by that day, not by post's clock: a run that starts
+# before the UTC day turns and posts after it must not push tomorrow's -2 branch, which
+# would make tomorrow's second scan skip as "already exists". Fails unless the run's
+# reservation says slot 2.
+slot2_day() {
+  local info
+  ledger_fetch || return 1
+  info="$(budget run-info --run-id "$1")" || return 1
+  if [[ ! "$info" =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2})\ 2$ ]]; then
+    log "run $1's reservation is not a second-scan reservation ($info)"
+    return 1
+  fi
+  echo "${BASH_REMATCH[1]}"
 }
 
 # Phase 3 evals (ISC-22..26). data/evals/ is reset to main's copy first, so a
@@ -434,7 +508,8 @@ main() {
     session-limits)
       main_config
       ledger_fetch
-      budget session-limits --runner "$RUNNER" ${BACKFILL_ARGS[@]+"${BACKFILL_ARGS[@]}"}
+      budget session-limits --runner "$RUNNER" ${BACKFILL_ARGS[@]+"${BACKFILL_ARGS[@]}"} \
+        ${SLOT_ARGS[@]+"${SLOT_ARGS[@]}"}
       ;;
     pre | post)
       trap "on_error $phase \$LINENO" ERR

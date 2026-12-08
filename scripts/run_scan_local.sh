@@ -85,6 +85,29 @@ if [[ -z "$BACKFILL" && -n "$NOT_BEFORE" ]]; then
   [[ "$(date +%H%M)" < "${NOT_BEFORE/:/}" ]] && exit 0
   [[ "$(date +%F)" == "$(date -u +%F)" ]] || exit 0
 fi
+# The day's second scan (config.yaml budget.daily_runs: 2). From SCAN_SLOT2_NOT_BEFORE
+# (local HH:MM, set by install_launchd.sh SLOT2=HH:MM) a tick whose first-scan guard says
+# skip asks the guard about slot 2, and the guard decides: slot 1 finished and its PR
+# merged, slot 2 not finished, the local date still the UTC budget day. Without the
+# variable, or with a malformed one, no tick ever asks. SCAN_SLOT=2 by hand runs slot 2
+# directly (the guard still decides). The weekly digest, learn list and research pass
+# belong to slot 1 only.
+export SCAN_SLOT="${SCAN_SLOT:-1}"
+[[ "$SCAN_SLOT" == 1 || "$SCAN_SLOT" == 2 ]] || {
+  echo "run_scan_local: SCAN_SLOT must be 1 or 2" >&2
+  exit 1
+}
+if [[ -n "$BACKFILL" && "$SCAN_SLOT" == 2 ]]; then
+  echo "run_scan_local: a backfill chunk is never the second daily scan" >&2
+  exit 1
+fi
+SLOT2_NOT_BEFORE="${SCAN_SLOT2_NOT_BEFORE:-}"
+
+# True once the slot 2 time has come today (a malformed time never comes).
+slot2_due() {
+  [[ "$SLOT2_NOT_BEFORE" =~ ^([01][0-9]|2[0-3]):[0-5][0-9]$ ]] || return 1
+  ! [[ "$(date +%H%M)" < "${SLOT2_NOT_BEFORE/:/}" ]]
+}
 RUN_STARTED="" # set once the guard says go: only then is a kill worth an alert
 
 # TOOLS, ALLOWED_TOOLS, SETTINGS and contained_claude: one lockdown, shared
@@ -161,6 +184,7 @@ record_actual() {
 DIGEST_MSG=""
 weekly_digest() {
   DIGEST_MSG=""
+  [[ "${SCAN_SLOT:-1}" == 1 ]] || return 0 # slot 1's job; --due is weekday-based, fires twice
   "$PYTHON" scripts/weekly_digest.py --due >/dev/null 2>&1 || return 0
   DIGEST_MSG="$("$PYTHON" scripts/weekly_digest.py 2>>"$LOG" | tail -n 1)" ||
     echo "[local] weekly digest failed (ignored)" | tee -a "$LOG"
@@ -173,10 +197,11 @@ weekly_digest() {
 # contained, capped Sonnet session whose findings code re-checks against their own pages),
 # then builds the list, whose gap sweep (arXiv, Hacker News, Google News, two roundups) is
 # hard-capped at 150 s of new requests; its one-line message joins the digest's. Never for a
-# backfill chunk (its PR would collide with the day's scan on the same files).
+# backfill chunk (its PR would collide with the day's scan on the same files), and never in
+# the day's second scan (no second paid research pass; slot 1 owns the weekly files).
 # Soft: a failure here never fails the scan.
 weekly_learn() {
-  [[ -z "$BACKFILL" ]] || return 0
+  [[ -z "$BACKFILL" && "${SCAN_SLOT:-1}" == 1 ]] || return 0
   local due_rc=0
   "$PYTHON" scripts/weekly_learn.py --due >/dev/null 2>>"$LOG" || due_rc=$?
   [[ "$due_rc" == 0 ]] || {
@@ -332,6 +357,18 @@ mkdir -p "$REPO/data"
 if [[ -z "$BACKFILL" && -n "$NOT_BEFORE" ]]; then
   tick_rc=0
   SCAN_LOG=/dev/null scripts/run_scan.sh check >/dev/null 2>&1 || tick_rc=$?
+  # The first scan's guard said skip: past the slot 2 time, ask about the second scan.
+  if [[ "$tick_rc" == 3 && "$SCAN_SLOT" == 1 ]] && slot2_due; then
+    tick_rc=0
+    slot2_says="$(SCAN_SLOT=2 SCAN_LOG=/dev/null scripts/run_scan.sh check 2>/dev/null)" || tick_rc=$?
+    if [[ "$tick_rc" == 0 ]]; then
+      SCAN_SLOT=2
+    elif [[ "$tick_rc" == 3 ]]; then
+      # No alert (waiting for slot 1's merge, or both done, is routine); the Mac keeps the why.
+      why="$(printf '%s\n' "$slot2_says" | grep -m1 'budget: SKIP' || echo 'no reason printed')"
+      echo "[$(date -u +%H:%M:%S)] tick: second scan not started: ${why#*budget: SKIP: }" >>"$LOG"
+    fi
+  fi
   if [[ "$tick_rc" != 0 && "$tick_rc" != 3 ]]; then
     # No alert (a wake-time network blip is common), but the Mac keeps the why.
     echo "[$(date -u +%H:%M:%S)] tick: guard check failed (rc $tick_rc); no alert, the watchdog covers the day" >>"$LOG"

@@ -31,6 +31,7 @@ echo "$*" >> "$GH_LOG"
 case "$*" in
   *"issues?state=open"*) echo "${GH_OPEN_ISSUE:-0}" ;;
   *"pulls?state=all"*) echo "${GH_SCAN_PRS:-0}" ;;
+  *"pulls?state=closed"*) echo "${GH_SLOT1_MERGED:-0}" ;;
   *"pulls?state=open"*) echo 0 ;;
   *"/labels"*) echo '{"errors":[{"code":"already_exists"}]}'; exit 1 ;;
   *"-X POST"*) echo https://github.com/o/r/pull/1 ;;
@@ -60,7 +61,7 @@ CLOSED = {
 }
 # ...and from the per-run caps these tests count against (10 stories, the news
 # tier off), whatever the real config ships; news-tier tests open it themselves.
-PINNED = {"max_stories_per_run": "10", "max_news_per_run": "0"}
+PINNED = {"max_stories_per_run": "10", "max_news_per_run": "0", "daily_runs": "1"}
 
 
 def commit_main(work: Path, msg: str) -> None:
@@ -479,6 +480,104 @@ def test_post_without_analysis_fails_and_opens_no_pr(scan_repo):
     assert "claude/scan-" not in git(origin, "branch", "-a")
     assert [r["kind"] for r in ledger_rows(origin)] == ["reserve"]  # the day isn't done
     assert "SCAN_FAILED" in (work / "data/_scan.log").read_text()
+
+
+# ---------------------------------------------------------------- the day's second scan (2026-12-08)
+
+
+def utc_today() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%d")
+
+
+def seed_ledger(work: Path, tmp: Path, rows: list[dict]) -> None:
+    """Put `rows` on origin's budget-ledger branch, as earlier runs would have."""
+    seed = tmp / "seed-ledger.json"
+    seed.write_text(json.dumps({"runs": rows}))
+    blob = git(work, "hash-object", "-w", str(seed))
+    tree = subprocess.run(
+        ["git", "mktree"], cwd=work, input=f"100644 blob {blob}\tbudget.json\n",
+        check=True, capture_output=True, text=True,
+    ).stdout.strip()  # fmt: skip
+    commit = git(work, "commit-tree", tree, "-m", "seed ledger")
+    git(work, "push", "-q", "origin", f"+{commit}:refs/heads/budget-ledger")
+
+
+def finished_first_scan(day: str, run_id: str = "F1") -> list[dict]:
+    base = {"run_id": run_id, "date": day, "runner": "local", "stories": 0, "cost_usd": 2.0}
+    return [{**base, "kind": "reserve"}, {**base, "kind": "done", "cost_usd": 0, "stories": 3}]
+
+
+# The local date must be the UTC budget day for slot 2, whatever the clock says here.
+SLOT2_ENV = {"SCAN_SLOT": "2", "TZ": "UTC"}
+
+
+def test_the_second_scan_waits_for_the_first_scans_merged_pr(scan_repo, tmp_path):
+    work, origin, env = scan_repo
+    open_budget(work, monthly_cap_usd="10.0", uncalibrated_run_usd="2.0", daily_runs="2")
+    day = utc_today()
+    seed_ledger(work, tmp_path, finished_first_scan(day))
+    res = run_scan(work, env, "check", runner="local", **SLOT2_ENV)
+    assert res.returncode == 3 and "PR is not merged" in res.stdout, res.stdout + res.stderr
+    assert "pulls?state=closed" in gh_calls(env)
+    res = run_scan(work, env, "check", runner="local")  # slot 1 is finished
+    assert res.returncode == 3 and "already finished" in res.stdout, res.stdout
+    res = run_scan(work, env, "check", runner="local", GH_SLOT1_MERGED="1", **SLOT2_ENV)
+    assert res.returncode == 0 and "second scan:" in res.stdout, res.stdout + res.stderr
+    # A scan PR on slot 1's branch is not slot 2's: the open-PR lookup names -local-2 exactly.
+    calls = gh_calls(env)
+    assert f":claude/scan-{day}-local-2 --jq" in calls
+    assert f":claude/scan-{day}-local --jq" not in calls
+    res = run_scan(
+        work, env, "pre", runner="local", GH_SLOT1_MERGED="1", SCAN_RUN_ID="S1", **SLOT2_ENV
+    )
+    assert res.returncode == 0 and not (work / "data/_scan_skip").exists(), res.stdout
+    reserve = ledger_rows(origin)[-1]
+    assert (reserve["run_id"], reserve["kind"], reserve.get("slot")) == ("S1", "reserve", 2)
+
+
+def test_the_second_scan_is_only_a_local_daily_run(scan_repo):
+    work, _, env = scan_repo
+    assert run_scan(work, env, "check", runner="cloud", SCAN_SLOT="2").returncode == 2
+    assert run_scan(work, env, "check", runner="local", SCAN_SLOT="3").returncode == 2
+    backfill = {"SCAN_BACKFILL_FROM": "2026-07-01", "SCAN_BACKFILL_TO": "2026-07-07"}
+    res = run_scan(work, env, "check", runner="local", SCAN_SLOT="2", **backfill)
+    assert res.returncode == 2 and "never a backfill" in res.stderr
+
+
+def test_the_second_scan_pushes_its_own_branch_named_by_its_reservation_day(scan_repo, tmp_path):
+    """A second scan that reserved before the UTC day turned and posts after it keeps its
+    day: a branch named by post's clock would make tomorrow's second scan skip."""
+    work, origin, env = scan_repo
+    (work / "scripts" / "cross_review.py").write_text("print('stub')\n")
+    open_budget(work, monthly_cap_usd="10.0", uncalibrated_run_usd="2.0", daily_runs="2")
+    reserved_on = "2026-01-01"
+    slot2 = {"run_id": "S9", "date": reserved_on, "runner": "local", "kind": "reserve",
+             "stories": 0, "cost_usd": 2.0, "slot": 2}  # fmt: skip
+    seed_ledger(work, tmp_path, finished_first_scan(reserved_on) + [slot2])
+    (work / "data/_scan_run_id").write_text("S9\n")
+    analyzed(work)
+    (work / "README.md").write_text("v2\n")
+    res = run_scan(work, env, "post", runner="local", **SLOT2_ENV)
+    assert res.returncode == 0, res.stderr + (work / "data/_scan.log").read_text()
+    branches = git(origin, "branch", "--list", "claude/*").split()
+    assert branches == [f"claude/scan-{reserved_on}-local-2"], branches
+    assert f"title=chore: daily scan (local, {reserved_on}, second scan)" in gh_calls(env)
+    done = ledger_rows(origin)[-1]
+    assert (done["run_id"], done["kind"], done.get("slot")) == ("S9", "done", 2)
+
+
+def test_a_second_scan_post_refuses_a_first_scan_reservation(scan_repo, tmp_path):
+    work, origin, env = scan_repo
+    (work / "scripts" / "cross_review.py").write_text("print('stub')\n")
+    open_budget(work, monthly_cap_usd="10.0", uncalibrated_run_usd="2.0", daily_runs="2")
+    seed_ledger(work, tmp_path, finished_first_scan(utc_today(), run_id="F1")[:1])
+    (work / "data/_scan_run_id").write_text("F1\n")
+    analyzed(work)
+    (work / "README.md").write_text("v2\n")
+    res = run_scan(work, env, "post", runner="local", **SLOT2_ENV)
+    assert res.returncode != 0
+    assert "not a second-scan reservation" in (work / "data/_scan.log").read_text()
+    assert "claude/" not in git(origin, "branch", "-a")
 
 
 def test_post_does_not_count_archived_entries_rerank_restored(scan_repo):

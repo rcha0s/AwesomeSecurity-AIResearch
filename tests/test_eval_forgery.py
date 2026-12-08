@@ -114,6 +114,32 @@ def test_a_measured_charge_must_be_the_ledgers(row, ledger, needle):
     assert any(needle in p for p in problems), problems
 
 
+def test_two_scans_on_one_day_are_matched_by_run_id():
+    """budget.daily_runs: 2 (2026-12-08): the day's second scan PR adds its own row after the
+    first scan's row merged. The gate matches a row to its ledger rows by run id, so a second
+    reservation on the same date neither blocks the honest row nor lends it its charge."""
+    first = {**LOCAL, "run_id": "L1"}
+    first_actual = {**LOCAL_ACTUAL, "run_id": "L1", "cost_usd": 4.0}
+    second = {**LOCAL, "run_id": "L2", "cost_usd": 2.5, "slot": 2}
+    second_actual = {**LOCAL_ACTUAL, "run_id": "L2", "cost_usd": 1.2, "slot": 2}
+    ledger = [first, first_actual, {**first, "kind": "done"}, second, second_actual]
+    row_one = measured_row(4.0) | {"run_id": "L1", "ceiling_usd": 3.554}
+    main = pr(row_one)  # the first scan's PR merged its row
+    row_two = measured_row(1.2) | {"run_id": "L2", "ceiling_usd": 2.5}
+    both = {"runs": main["runs"] + [row_two]}
+    assert row_one["date"] == row_two["date"]
+    assert cc.history_problems(main, both, ledger, RECOMPUTED) == []
+    # The first run's charge is not the second's: same day, different run.
+    forged = {"runs": main["runs"] + [{**row_two, "cost_usd": 4.0}]}
+    problems = cc.history_problems(main, forged, ledger, RECOMPUTED)
+    assert any("cost is not its measured charge" in p for p in problems), problems
+    # And the second PR still adds one row at most.
+    two_new = {"runs": main["runs"] + [row_two, {**row_two, "run_id": "L3"}]}
+    assert cc.history_problems(main, two_new, ledger, RECOMPUTED) == [
+        "history: 2 new rows; a scan adds at most one"
+    ]
+
+
 def test_rewriting_or_deleting_main_rows_fails():
     rewritten = pr(new_row())
     rewritten["runs"][1]["integrity"]["passed"] = True  # whitewash a failing run

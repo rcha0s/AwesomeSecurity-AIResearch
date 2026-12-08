@@ -757,6 +757,28 @@ that write failed the next tick ran a paid catch-up that force-pushed over the o
   past 8 hours (`stuck-pr-<n>`), each as a comment on the open `scan-failure` issue. It
   reads and alerts only. Auto-merge skips a PR that conflicts with main (#167). Fixes are
   deterministic code; anything code can't fix comes to Rohan as that issue.
+- **Two scans a day (2026-12-08):** with `budget.daily_runs: 2` the Mac finishes a second
+  daily scan ("slot 2") on the same UTC day, so the Briefing, Learn and Harness sections
+  update twice. It needs the job installed with `SLOT2=HH:MM scripts/install_launchd.sh
+  [HOUR MINUTE]`, which adds a second start and passes `SCAN_SLOT2_NOT_BEFORE` to the
+  wrapper; without it no tick asks. From that time a tick whose first-scan guard says skip
+  asks `SCAN_SLOT=2 run_scan.sh check`, and `budget.py check --slot 2` admits it only when
+  slot 1 has a `done` row, slot 2 has none, slot 1's PR is merged (`claude/scan-<day>-local`
+  or its `-rebuilt-<sha8>` copy; run_scan.sh asks GitHub, and an unreadable answer is "not
+  merged"), and the local date is still the UTC budget day (16:00 Pacific ends it; the
+  installer refuses a later `SLOT2`). A tick whose second scan is refused writes one
+  `tick: second scan not started: <why>` line to the scan log and raises no alert, and the
+  watchdog (any daily `done` row) never reports a day whose second scan did not run. Slot
+  2's reservation carries `slot: 2`, so each slot
+  keeps its own day rules: one cheap analysis-empty retry or one catch-up inside the shared
+  `catchup_monthly_usd` pool, and slot 2's first run never draws the pool. It pushes
+  `claude/scan-<the day it reserved>-local-2`, so a run that posts after the UTC day turns
+  keeps its day. It skips the weekly digest, learn list and research pass. The monthly cap,
+  the history gate (rows match the ledger by run id) and the watchdog are unchanged; the
+  eval gate's `gate_runs` window now spans about half as many days. Not covered: a slot 1
+  that changed nothing opens no PR, so slot 2 never runs that day; a slot 1 whose `done`
+  append failed never unlocks slot 2; a quiet slot 2 with nothing new fails analysis-empty,
+  alerts and takes the Opus retry like any empty run.
 - Run location: scans run locally on the always-on Mac. The cloud routine was dropped after setup failed 10-22 through 10-25; don't route scans to it. (Rohan, 2026-10)
 - **Cloud (paused 2026-10-25):** a Claude Code routine with prompt `/daily-scan`
   never got a working setup script (pip failed in the VM), so it is disabled and

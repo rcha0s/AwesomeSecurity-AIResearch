@@ -624,6 +624,13 @@ budget:
                               # it reserves, and its session is capped at, what this pool
                               # has left (budget.py is_catchup). null = no catch-ups.
   catchup_min_usd: 1.0        # below this much left in the pool, no catch-up starts
+  daily_runs: 2               # Rohan 2026-12-08: a second finished daily scan on the same
+                              # UTC day (local runner only), so the Briefing, Learn and
+                              # Harness sections update twice a day. It runs only after the
+                              # first scan's PR is merged and before the UTC day turns (16:00
+                              # Pacific), with its own one retry or one catch-up (inside the
+                              # pool above), and only once the Mac job is installed with
+                              # SLOT2=HH:MM (install_launchd.sh). 1 or absent = one scan a day.
 
 # Backfill (issue #52; scripts/backfill.sh). A backfill chunk is a normal local
 # scan whose ingest pulls items published inside [FROM, TO]. budget.py refuses
