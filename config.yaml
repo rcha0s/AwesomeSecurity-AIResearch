@@ -516,6 +516,39 @@ limits:
     - rss:https-martinfowler-com-feed-atom
     - rss:https-lucumr-pocoo-org-feed-atom
     - rss:https-ghuntley-com-rss
+  # Two more watch sources that are not feeds (harness_watch.py, 2026-12-08). Hacker News:
+  # a story of the last harness_watch_days days with this many points whose own title names
+  # every word of a term. A lab's new repo: openai/mcpfs was created 2026-12-01 and no feed
+  # carried it.
+  harness_watch_hn_min_points: 40
+  harness_watch_hn_terms:
+    - agent harness
+    - harness engineering
+    - claude code
+    - context engineering
+    - coding agents
+    - agent sdk
+    - agentic engineering
+  harness_watch_repo_days: 10        # a repo this young...
+  harness_watch_repo_min_stars: 50   # ...with this many stars (a new repo starts at zero)
+  harness_watch_orgs:                # GitHub organizations (logins)
+    - openai
+    - anthropics
+    - google-deepmind
+    - google
+    - microsoft
+    - huggingface
+    - langchain-ai
+    - modelcontextprotocol
+  harness_watch_repo_terms:          # in the repo's name or description
+    - agent
+    - mcp
+    - harness
+    - codex
+    - claude
+    - copilot
+    - skills
+    - llm
   batch_marker_bonus: 4 # deal score points for any severity / AI-incident marker
   batch_corroboration_bonus: 3  # ...plus this per extra source covering the story (max 3)
   max_turns: 360          # hard turn cap on the local model session. Sized for 25 deep

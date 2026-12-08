@@ -11,12 +11,21 @@ from pathlib import Path
 
 import common as c
 import harness_watch as hw
+import pytest
 import sources_registry as sr
 import yaml
 from test_news_tier import conf
 
 TERMS = ["harness engineering", "claude code"]
 LIMITS = {"batch_eff_terms": TERMS}
+
+
+@pytest.fixture(autouse=True)
+def no_radars(monkeypatch):
+    """These tests are about the feed watch: keep Hacker News and the GitHub organizations
+    (tests/test_harness_radar.py) off the network. main() now asks both."""
+    monkeypatch.setattr(hw, "hn_candidates", lambda conf, days: ([], 0))
+    monkeypatch.setattr(hw, "repo_candidates", lambda conf: ([], 0))
 
 
 def cand(title, url, rank=70.0, published="2026-12-07", **over):
