@@ -25,7 +25,7 @@ SafeDep summarizes Databricks Threat Research's study of about 5,400 malicious n
 
 **Topic:** Product Security  ·  **Domain:** Software Supply Chain  
 **Source:** [SafeDep](https://safedep.io/blog/npm-malware-window-databricks-5400-packages)  ·  **Retrieved:** 2026-12-02  
-**Scores:** Newness 13 · Novelty 30 · Relevance 70 · Credibility 48 · **Composite 40** _(each 0-100)_  
+**Scores:** Newness 12 · Novelty 30 · Relevance 70 · Credibility 48 · **Composite 40** _(each 0-100)_  
 **Tags:** `npm`, `supply-chain`, `dependency-cooldown`, `install-sandbox`, `trusted-publishing`, `malicious-packages`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: archive.json 'A One-Week Dependency Cooldown Produces Outsized Supply-Chain Protection for Minimal Developer Friction' and ai-security.json 'Route agent installs through a cooldown gate'; this adds the Databricks window measurements and a layered mapping.
 
