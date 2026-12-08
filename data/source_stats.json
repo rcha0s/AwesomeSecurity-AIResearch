@@ -24,7 +24,7 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 37,
+    "ingested": 39,
     "curated": 5
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
@@ -48,7 +48,7 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 31,
+    "ingested": 33,
     "curated": 6
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -83,6 +83,10 @@
     "ingested": 9,
     "curated": 0
   },
+  "rss:https-claude-com-blog-rss-xml": {
+    "ingested": 1,
+    "curated": 0
+  },
   "rss:https-danielmiessler-com-feed-rss": {
     "ingested": 3,
     "curated": 0
@@ -100,7 +104,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 37,
+    "ingested": 38,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -140,8 +144,8 @@
     "curated": 1
   },
   "rss:https-portswigger-net-research-rss": {
-    "ingested": 9,
-    "curated": 4
+    "ingested": 10,
+    "curated": 5
   },
   "rss:https-research-checkpoint-com-feed": {
     "ingested": 6,
@@ -184,7 +188,7 @@
     "curated": 0
   },
   "rss:https-unit42-paloaltonetworks-com-feed": {
-    "ingested": 13,
+    "ingested": 14,
     "curated": 4
   },
   "rss:https-www-aihero-dev-rss-xml": {
@@ -196,7 +200,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 25,
+    "ingested": 27,
     "curated": 1
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -244,7 +248,7 @@
     "curated": 0
   },
   "rss:https-www-securityweek-com-feed": {
-    "ingested": 23,
+    "ingested": 24,
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
@@ -267,8 +271,12 @@
     "ingested": 1,
     "curated": 0
   },
+  "youtube:uc6om9kakl32dwldsnlds9iw": {
+    "ingested": 2,
+    "curated": 0
+  },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
-    "ingested": 3,
+    "ingested": 4,
     "curated": 0
   },
   "youtube:uce8j61abyduptdtjitd2vea": {

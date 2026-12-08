@@ -4,17 +4,23 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--08-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-24-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--08-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-26-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
+
+## Hot incidents
+
+_Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify. [Summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.md)._
+
+1. **[Exchange OWA XSS zero-day (CVE-2026-145693): Unpatched cross-site scripting flaw in on-premises Exchange Server webmail lets an unauthenticated sender hijack a user's Outlook on the web session; exploited, on CISA's list, mitigation only](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=exchange-owa-xss-zero-day#week)** · _exploited in the wild, very common software · CVE-2026-145693 · updated 2026-12-08_
 
 ## Your focus
 
 _Your focus areas, last 7 days: most areas matched first, then newest._
 
-1. **[Hacker News weekly recap leads with the Exchange zero-day under active attack](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-weekly-recap-leads-with-the-exchange-34b3e86bcd#week)** · _Product Security · Dec 7, 2026_
-2. **[StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=stepsecurity-finds-miou-malicious-mcp-repos-surv-93a9b707c7#week)** · _AI Security · Dec 5, 2026_
-3. **[Anthropic says Claude election misuse stayed rare during the 2026 midterms](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-says-claude-election-misuse-stayed-rar-3356dff692#week)** · _AI Security · Dec 3, 2026_
+1. **[Charset tricks let payloads slip past LLM skill and knowledge scanners](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=charset-tricks-let-payloads-slip-past-llm-skill-e8573e50d5#week)** · _AI Security · Dec 7, 2026_
+2. **[Palo Alto Networks gets two AI security papers into NeurIPS 2026](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=palo-alto-networks-gets-two-ai-security-papers-i-0ae3e62b01#week)** · _AI Security · Dec 7, 2026_
+3. **[Hacker News weekly recap leads with the Exchange zero-day under active attack](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-weekly-recap-leads-with-the-exchange-34b3e86bcd#week)** · _Product Security · Dec 7, 2026_
 
 ## What to learn
 
@@ -28,7 +34,7 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week)** · _Product Security · Dec 7, 2026 · 3 sources_
+1. **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week)** · _Product Security · Dec 7, 2026 · 4 sources_
 2. **[Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week)** · _Product Security · Dec 3, 2026 · 3 sources_
 3. **[EDK2 network boot flaw lets attackers run code before Secure Boot](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week)** · _Product Security · Dec 1, 2026 · 3 sources_
 
