@@ -1102,8 +1102,23 @@ merge call, and decides one action per open scan PR: **wait**, **reopen**, **mer
   re-grounded an old entry against a page a scan had re-fetched and recorded a failed
   integrity row; CI has no raw text and recomputed a pass. Fixed in
   `eval_integrity.raw_postdates_entry` (#251).
-- It runs only while the session and the Mac are alive. A durable version is a launchd job
-  that runs `scan_keeper.py plan` and pings on a report, with a model only for a fix.
+- The `/loop` version runs only while the session and the Mac are alive. **The durable version
+  (2026-12-08) is `scan_keeper.py tick`, run every 10 minutes by a launchd job
+  (`scripts/install_launchd.sh --keeper`; `--uninstall-keeper` removes it), no model.** Why:
+  GitHub throttles automerge.yml's `*/30` cron to a run every 8 to 10 hours (14 runs from 12-03
+  to 12-08), so a scan PR waited 4 to 15 hours for a judge, a rebuild or an unblock and the
+  second daily scan had no merged first scan to follow. A tick does what the loop does for
+  `reopen` and `merge` (same rules, same pins) and, when a PR is waiting on automerge (conflicts,
+  behind main, green and unjudged), starts `automerge.yml` on main with `workflow_dispatch`: at
+  most 60 a day, never while a run is queued or going, not within 8 minutes of the last run. It
+  reports (once per head and reason) what only a person or a model can do: a gate refusal, a
+  failing test (a tick never fixes and never spends a fix attempt), a PR that waited 8 hours.
+  It runs from its own clone (`~/.local/share/awesomesec-keeper-clone`, reset to origin/main
+  each tick), never the runner's, so a reset cannot change scripts a running scan's shell is
+  reading. Its lines are `[keeper]` in the runner's `data/_scan.log` and in `keeper/STATE.md`.
+  The live check after a merge accepts a page stamp newer than the scan's date (a later scan
+  may have merged first) and refuses an older one. Switch it off with `--uninstall-keeper`,
+  `automerge.mode: shadow`, or `automerge:hold`.
 
 ## Evals (Phase 3: the reviewer nobody has to be)
 

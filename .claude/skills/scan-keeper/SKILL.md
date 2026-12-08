@@ -83,5 +83,7 @@ close them here. PRs #157, #160, #186 and any non-scan PR are not touched.
 Start the loop once the day's scan PR exists: weekdays about 10:00 PT, Sundays about 12:45
 PT (the weekly research passes run before `post`). `/loop` runs only while this session and
 the Mac are alive; it is not a scheduled job. To switch merging off, set `automerge.mode:
-shadow` (the keeper reads it) or label the PR `automerge:hold`. A durable version would be a
-launchd job running `keeper plan` and paging Rohan on REPORT, with a model only for FIX.
+shadow` (the keeper reads it) or label the PR `automerge:hold`. The durable version is
+`keeper tick` under a launchd job every 10 minutes (`scripts/install_launchd.sh --keeper`): it
+does the reopen and merge steps above and starts automerge.yml, and leaves FIX and REPORT to a
+session like this one, so with it installed a tick of this loop usually finds nothing to do.
