@@ -48140,5 +48140,844 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "id": "depalmar-ai-dfir-toolkit-ea96272d63",
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "title": "ai-dfir-toolkit ships open detection rules and forensic artifacts for AI attacks",
+    "summary": "Raymond DePalma's ai-dfir-toolkit offers 161 signatures in 70 Sigma, YARA and Suricata rule files across nine AI attack classes plus a cross-tool endpoint set, mapped to MITRE ATLAS and the OWASP 2026 lists. It adds a machine-readable catalog of the host artifacts that coding agents, local LLM runtimes and MCP components leave behind, with exports for KAPE, Velociraptor and Plaso, plus a threat-intel layer of actor profiles, case studies and STIX feeds; the README reports no detection-rate results.",
+    "takeaway": "Defenders get a free, open-format starting set of AI-specific detections and a triage artifact list for agent hosts, but must tune them, since the README shows no measured accuracy.",
+    "lessons": [
+      {
+        "point": "The pack covers nine AI attack classes plus host-level agent behavior in open rule formats that convert to any SIEM.",
+        "excerpt": "70 rule files containing 161 individual signatures — nine attack-class categories plus a cross-tool endpoint set",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Incident response on agent hosts needs to know where agents keep configs, credentials and MCP settings, and the catalog lists them for triage.",
+        "excerpt": "a machine-readable catalog of the endpoint artifacts left by AI coding agents, local LLM runtimes, agentic workflow engines, and Model Context Protocol components",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Keyword rules for prompt injection silently miss capitalized input on Elastic if the field is mapped as keyword instead of text.",
+        "excerpt": "a `keyword` mapping matches case-sensitively and will miss capitalized input",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "A detection test suite should fail when its scanner binary is missing, or negative tests pass while testing nothing.",
+        "excerpt": "The suite hard-exits if the `yara` binary is missing rather than reporting a clean run",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "OWASP LLM IDs from the 2025 list do not mean the same thing in 2026, so mappings quoted from older reports can be wrong.",
+        "excerpt": "eight of the ten IDs changed meaning from 2025, so an ID quoted from an older report names a different category here",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "detection-engineering",
+      "dfir",
+      "sigma",
+      "yara",
+      "suricata",
+      "mcp",
+      "incident-response",
+      "mitre-atlas"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Trial the AI DFIR rules and artifact catalog in a test index",
+      "detail": "Convert the Sigma rules with pySigma to your SIEM, load them into a test index for 7 days as the README suggests, and start with high and critical levels. Run the YARA MCP rules over developer machines' agent config files, and add the artifact catalog's credential and MCP config paths to your IR triage collection."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 78,
+      "newness": 14,
+      "credibility": 70.0,
+      "composite": 49.4,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier found every lesson supported by the source.",
+    "prior_art": "Cisco AI Defense mcp-scanner (YARA plus LLM checks for MCP servers); general SigmaHQ rule sets without AI-specific coverage",
+    "related_claims": [
+      "mcp-tool-descriptions-are-a-prompt-injection-surface",
+      "agent-memory-is-a-persistent-attack-surface",
+      "pickle-based-model-formats-are-code-execution"
+    ],
+    "threat": "Attacks on LLM apps, MCP servers, model supply chains and agent hosts go undetected because most detection content is vendor-locked or scattered.",
+    "conditions": "Rules are keyword and signature based and need tuning per environment; the README gives no false-positive or detection rates.",
+    "mitigations": "Deploy the rules to a test index first, tune selection and filter blocks, map text fields as analyzed text on Elastic, and collect the catalogued agent artifacts during triage.",
+    "source_url": "https://github.com/depalmar/ai-dfir-toolkit",
+    "article_url": "https://github.com/depalmar/ai-dfir-toolkit",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "raw_path": "data/_raw/depalmar-ai-dfir-toolkit-ea96272d63.txt",
+    "discovered_via": "curator",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "tl;dr sec (curator link)",
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-353",
+    "retrieved_at": "2026-11-09T17:53:09+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted takeaway, summary, lessons[0].point, actionable.title, actionable.detail",
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 7 > 3 (README, YARA, ATLAS, KAPE, STIX, DFIR, IR)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "related_claims": [
+      "agent-orchestrated-attacks-compress-human-attack-timelines",
+      "retest-harness-scaffolding-on-model-change",
+      "separate-grader-from-generator"
+    ],
+    "title": "OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs",
+    "summary": "OpenAI built a five-stage agent pipeline for the Linux kernel: find candidate bugs, reproduce them in isolated VMs running the Kernel Address Sanitizer (KASAN), test exploitability, write patches, then hand everything to human reviewers. In one mid-October 2026 run it reproduced 1,724 of 2,308 candidate findings and produced working exploits for 948 distinct local privilege escalation (LPE) bugs on a kernel with standard protections such as SMEP, SMAP and KASLR, for about $1.2M in API credits. Hundreds of reports and patches have gone to maintainers. OpenAI also found that some exploits marked successful had reached root through a different 0-day than the one assigned, and that a stronger model needed less scaffolding.",
+    "lessons": [
+      {
+        "point": "At kernel scale, a model-driven pipeline can turn thousands of candidate findings into reproduced bugs and working root exploits without a human in the loop until the final review.",
+        "excerpt": "Our prototype identified and analyzed 2,308 candidate Linux kernel findings, dynamically reproduced 1,724 vulnerabilities, and produced 948 local privilege escalation (LPE) exploits",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Checking that an agent got a root shell is not enough. In an early run, 20 of 200 'successful' exploits got root through a different 0-day than the one assigned, so OpenAI added an independent check on the exploit path.",
+        "excerpt": "We subsequently tightened the task constraints and added an independent check confirming that each final exploit used its assigned vulnerability.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "A curated library of exploitation techniques helped the older model a lot but added little for the newer one, so the heavy scaffolding was removed.",
+        "excerpt": "Scaffolding that materially improves one model generation may add little value for a stronger model and should be evaluated for the maintenance tradeoff.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Failed exploit attempts cost about ten times more than successful ones, so a no-progress timeout is a large cost lever for exploit-generation agents.",
+        "excerpt": "Defining a reasonable give-up condition, such as stopping the attempt after making no progress for one hour, would have reduced the cost of ExploitDev significantly.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Kernel LPE discovery and exploitation is now cheap and fast, so local-user access on an unpatched Linux host should be treated as close to root, and AI vulnerability pipelines need independent checks on how each result was reached.",
+    "tags": [
+      "linux-kernel",
+      "local-privilege-escalation",
+      "ai-vulnerability-research",
+      "exploit-generation",
+      "patch-generation",
+      "harness-design",
+      "openai"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Add path verification, give-up timeouts and rescans to AI vuln-research pipelines",
+      "detail": "For any agent pipeline that reports 'exploited' or 'fixed', add a separate checker that confirms the result came through the assigned bug (for example, the crash trace or patched-kernel retest must match the target finding). Add a no-progress timeout (OpenAI suggests about one hour) for exploit attempts. Revalidate findings against the latest upstream before reporting. Rescan code you already audited when you switch to a stronger model, and re-test whether your technique or skill scaffolding still pays for its upkeep. On the defense side, shorten kernel patch windows on multi-user and container hosts."
+    },
+    "scores": {
+      "novelty": 72,
+      "relevance": 90,
+      "newness": 14,
+      "credibility": 75.0,
+      "composite": 63.35,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier supported all four lessons; caveats: 948 is counted from distinct patches (1,169 working exploits), and the one-hour give-up timeout is the source's suggestion, not a measured result. Closest prior: OpenAI's 24-LPE Patch the Planet run.",
+    "prior_art": "The Frontier AI Vulnerability Burst: Industrializing Autonomous Zero-Day Discovery in Open-Source Software (Unit 42, archive); 'Put a per-bug-class exploit validator between your AI scanner and your bug tracker' (product-security); OpenAI's earlier 24-LPE GPT-5.5 Cyber Patch the Planet result",
+    "threat": "Attackers with access to similar cyber-capable models can cheaply find and weaponize Linux kernel LPE bugs, so any low-privileged foothold on an unpatched host can become root.",
+    "conditions": "An attacker has local unprivileged code execution on a Linux system that is behind on kernel patches. The tested targets ran standard distribution protections (SMEP, SMAP, KASLR, HARDENED_USERCOPY), not a weakened kernel.",
+    "mitigations": "Patch kernels quickly and reboot. Reduce reachable kernel attack surface for unprivileged users and containers. Treat a low-privileged account on an out-of-date host as equal to root in threat models. For defenders running AI pipelines, revalidate findings on current code and verify each exploit uses its assigned bug.",
+    "corroborating_sources": [
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/11/openai-ai-pipeline-generates-948-linux.html",
+        "published": "2026-11-05"
+      }
+    ],
+    "source_url": "https://openai.com/index/a-thousand-fewer-paths-to-root/",
+    "article_url": "https://openai.com/index/a-thousand-fewer-paths-to-root/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "raw_path": "data/_raw/a-thousand-fewer-paths-to-root-ca4bc56415.txt",
+    "discovered_via": "curator",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "tl;dr sec (curator link)",
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-353",
+    "id": "openai-pipeline-finds-exploits-and-patches-hundr-fc91c87e01",
+    "retrieved_at": "2026-11-05T17:48:32+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "threat-actors-use-agentic-ai-tooling-to-find-and-38e4511b3f",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "related_claims": [
+      "agent-orchestrated-attacks-compress-human-attack-timelines",
+      "long-lived-cloud-credentials-are-obsolete"
+    ],
+    "title": "Microsoft sees attack agents turn leaked GitHub secrets into Azure breaches",
+    "summary": "Microsoft Threat Intelligence saw threat actors use agentic offensive frameworks, such as ARTEX, to search public GitHub repositories for secrets, then use the leaked application credentials to sign in as service principals (application identities) across Entra ID tenants. In one case an agent went from searching GitHub to exfiltrating data from Azure Key Vault in five minutes. When a cloud API call failed, the agents fixed the API version and retried, in one case about 28 seconds later. Microsoft recommends rotating any exposed secret, moving apps to managed identities, hunting on behavior, and using decoys and tarpits to slow autonomous attackers.",
+    "lessons": [
+      {
+        "point": "Agentic tooling shrinks the time from a leaked secret to cloud data theft to minutes, which leaves no window for a manual response.",
+        "excerpt": "In at least one case, Microsoft observed an AI agent advance from scanning GitHub for secrets to exfiltrating data from Azure Key Vault in just five minutes.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The agents troubleshoot failed cloud API calls on their own: a 400 error is followed shortly by a corrected request that succeeds. This is a behavioral signature defenders can hunt for.",
+        "excerpt": "Approximately 28 seconds after the first failed response, a batch rerun began against the same vault resource paths using the ARM API version 2023-07-01 and returned HTTP 200.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Deception works well against autonomous attackers. Fake wins can make an agent stop because it thinks its goal is done, and Microsoft says these controls helped reduce attack traffic reaching real assets in its testing.",
+        "excerpt": "Fake wins present convincing evidence that the agent’s objective is complete, which can cause it to stop on a false success.",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "Deleting a leaked secret from the repository does not fix the exposure. Only revoking or rotating it does.",
+        "excerpt": "Publicly exposed credentials remain usable until revoked or rotated; removing the original disclosure alone does not remediate the exposure.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Treat any secret that reaches a public repository as compromised within minutes. Detect agentic attackers by their machine-speed retry behavior, not by IP addresses or user agents, which they change easily.",
+    "tags": [
+      "artex",
+      "secret-leakage",
+      "entra-id",
+      "service-principals",
+      "agentic-attacks",
+      "deception"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Hunt for agentic credential abuse by behavior and rotate exposed app secrets",
+      "detail": "Enable GitHub secret scanning, push protection and public leak monitoring. Rotate any exposed client secret and move OAuth apps to managed identities. In Entra sign-in logs, alert on AADSTS7000215/AADSTS7000222 failures followed by a success, on one IP authenticating to three or more service principals, and on one app requesting tokens for ARM, Key Vault, Storage and Graph in a short window. In ARM logs, flag HTTP 400 responses followed within seconds by the same request with a different api-version that returns 200. Deploy honeytokens and decoy resources so you get high-confidence alerts."
+    },
+    "scores": {
+      "novelty": 33,
+      "relevance": 82,
+      "newness": 14,
+      "credibility": 70.2,
+      "composite": 48.53,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "Claims match after softening the retry timing and the deception result; extends already-tracked ARTEX material with concrete hunting signatures.",
+    "prior_art": "Microsoft's Storm-0940/ARTEX report and Check Point's ARTEX operator research (both tracked); GitHub secret scanning and Entra workload identity guidance",
+    "threat": "Agentic offensive frameworks harvest application secrets from public GitHub and use them right away for service principal sign-ins, cloud resource discovery, Key Vault and Storage exfiltration, VM Run Command execution and abuse of AI services.",
+    "conditions": "Long-lived OAuth client secrets, storage keys or connection strings committed to public repositories, combined with over-privileged service principals and no Conditional Access for workload identities.",
+    "mitigations": "Rotate exposed secrets immediately and treat them as compromised, migrate apps to managed identities, apply least privilege and Conditional Access to workload identities, enable secret scanning with push protection, hunt sign-in and ARM logs for machine-speed retry patterns, and deploy honeypots, tarpits and decoy credentials.",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
+    "article_url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+    "source_rank": 70.2,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "Microsoft Security Blog",
+    "raw_path": "data/_raw/threat-actors-use-agentic-ai-tooling-to-find-and-38e4511b3f.txt",
+    "id": "microsoft-sees-attack-agents-turn-leaked-github-3bb02d35cd",
+    "retrieved_at": "2026-11-08T17:53:16+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted takeaway",
+    "readability": {
+      "score": 76,
+      "passed": false,
+      "issues": [
+        "mild: jargon_chain 8 > 7 (controls helped reduce attack traffic reaching real assets)",
+        "mild: acronyms 4 > 3 (ARTEX, AADSTS7000215, AADSTS7000222, ARM)",
+        "mild: takeaway_sentences 2 > 1"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "thomasunise-argus-3429d0fff5",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "related_claims": [
+      "prompt-injection-is-containment-not-prevention",
+      "indirect-injection-via-retrieved-content-is-viable"
+    ],
+    "title": "Argus, an open-source security platform, has AI agents that only propose actions",
+    "summary": "Argus is a self-hosted, MIT-licensed security operations platform. Its nine specialist AI agents triage and investigate with read-only tools. Their only write tool files a pending request with a separate action broker, which applies policy, approvals, dry runs and rollback. It also plants canaries aimed at AI agents (planted prompt injections, a fake MCP server, fake LLM API keys) and runs autonomous response playbooks that start in shadow mode and roll themselves back.",
+    "lessons": [
+      {
+        "point": "Agents can investigate but cannot act. Their only write path creates a pending request that a separate broker governs.",
+        "excerpt": "Agents cannot execute anything; their one write-capable tool creates a pending request.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Telemetry the agent reads is wrapped as untrusted data, so an injection planted in a log becomes a detection signal instead of a command.",
+        "excerpt": "Everything they read is treated as untrusted data, so a prompt injection hidden in a log becomes a signal instead of a hijack.",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "Canaries built for AI agents can catch rogue or attacker-run agents that take the bait.",
+        "excerpt": "Plant canaries built for agents: hidden prompt injections, agent rules files, a fake MCP server and fake LLM API keys.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Autonomous response is limited by shadow mode, reversible-only actions, rate and blast-radius caps, and automatic rollback.",
+        "excerpt": "They start in shadow mode so you can see what they would do, use only reversible actions, stay within hourly and blast-radius caps, and roll themselves back unless you keep the change.",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Argus is a concrete reference design for agentic SecOps, with read-only agents, a propose-only path to a policy broker, agent-targeted canaries and autonomy that is reversible and off by default, but all of it is self-described with no independent evaluation.",
+    "tags": [
+      "secops",
+      "agentic-soc",
+      "canary-tokens",
+      "autonomous-response",
+      "action-broker"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Copy Argus's propose-only action broker for security agents",
+      "detail": "Give investigation agents read-only tools plus a single propose_action tool that creates a pending request. Route that request through a separate broker. The broker checks a kill switch, deny-lists and approvals (approver differs from requester, two approvers for high risk), runs a dry run with blast radius, executes the action, and stores a rollback payload. Mark every tool result as untrusted data in the prompt. Separately, plant a fake MCP server and fake LLM keys as canaries for agents."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 60,
+      "newness": 14,
+      "credibility": 70.0,
+      "composite": 42.5,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "README supports every claim (nine agents, MIT); the design combines known patterns and has no evaluation.",
+    "prior_art": "Dual-LLM and human-in-the-loop tool gating, Microsoft spotlighting, Thinkst Canarytokens, LLM agent honeypots (Palisade Research), SOAR playbooks with dry-run and rollback",
+    "threat": "Prompt injection through ingested telemetry hijacks SOC agents, and rogue AI agents operate inside the environment.",
+    "conditions": "LLM agents read attacker-influenced logs and evidence, and could take response actions in cloud, identity or endpoint systems.",
+    "mitigations": "Use read-only agent tools, a propose-only write path to a policy broker with approvals, dry runs and rollback, untrusted-data wrapping of tool results, canaries aimed at agents, and autonomy that starts in shadow mode and is off by default.",
+    "source_url": "https://github.com/thomasunise/argus",
+    "article_url": "https://github.com/thomasunise/argus",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "discovered_via": "curator",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "tl;dr sec (curator link)",
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-353",
+    "raw_path": "data/_raw/thomasunise-argus-3429d0fff5.txt",
+    "id": "argus-an-open-source-security-platform-has-ai-ag-e40bf7f773",
+    "retrieved_at": "2026-11-08T17:53:16+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted summary",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.cloud-infra",
+    "related_claims": [],
+    "title": "Iris Plaza says a cloud breach exposed data on 7.7 million customers",
+    "summary": "Iris Plaza reported a cloud breach that exposed data on 7.7 million customers. The captured page contains only the headline and site navigation. It gives no detail on the cause, the data types, or the response.",
+    "lessons": [
+      {
+        "point": "The only grounded fact is the headline claim of a cloud breach affecting 7.7 million customers. The source has no technical detail to learn from.",
+        "excerpt": "Iris Plaza says cloud breach exposed data on 7.7 million customers",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is a thin breach notice with no root cause or lessons, so it is useful only as a data point.",
+    "tags": [
+      "data-breach",
+      "cloud",
+      "breach-notice"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "No action without further detail",
+      "detail": "The source gives no cause, attack vector or data types. Revisit only if a fuller disclosure names the misconfiguration or the compromised credential path."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 15,
+      "newness": 14,
+      "credibility": 65.0,
+      "composite": 19.25,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier confirmed the captured page holds only the headline; the claim is limited to it.",
+    "prior_art": "none found",
+    "source_url": "https://cyberinsider.com/iris-plaza-cloud-breach-7-7-million-people/",
+    "article_url": "https://cyberinsider.com/iris-plaza-cloud-breach-7-7-million-people/",
+    "tweet_url": "https://x.com/Dinosn/status/2118394981643698401",
+    "author": "@Dinosn",
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "raw_path": "data/_raw/dinosn-iris-plaza-says-cloud-breach-exposed-data-419a276a30.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "id": "iris-plaza-says-a-cloud-breach-exposed-data-on-7-a93e009c99",
+    "retrieved_at": "2026-11-05T17:48:32+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "story_corroboration": [
+      {
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/iris-plaza-breach-may-have-exposed-data-of-7-7-million-customers/",
+        "tier": "medium",
+        "published": null
+      }
+    ]
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.context",
+    "related_claims": [
+      "retrieval-quality-dominates-generation-quality-in-rag"
+    ],
+    "title": "Apple researchers train small networks that speed up vector retrieval for RAG",
+    "summary": "Most RAG retrieval uses maximum inner product search (MIPS): it finds the stored document vector that best matches a query vector. Apple trains small neural networks once, offline, on the queries a system actually gets. SupportNet decides which clusters of documents to search, and KeyNet rewrites the query so a standard inverted file index (IVF) finds the match faster. On Natural Questions, KeyNet reached 99% recall up to about 8x faster than searching with the raw query (0.23 ms vs 1.8 ms).",
+    "lessons": [
+      {
+        "point": "Standard approximate search ignores what the queries look like. In RAG, short user questions look very different from the long documents they are matched against.",
+        "excerpt": "In the crucial RAG case, queries arise from short user-generated questions, whereas keys represent long, informative, and curated pieces of text, making keys and queries substantially different.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "A learned router picks the right cluster faster than comparing the query to each cluster's centre, even after counting the cost of running the network.",
+        "excerpt": "The small SupportNet model hits 95% routing recall about 1.9× faster than centroid routing (1.74 ms vs 3.36 ms)",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "KeyNet works as a query rewriter in front of an existing IVF index, so you get faster high-recall search without replacing the index.",
+        "excerpt": "reaching 99% recall takes up to ~8× less time with the largest model (0.23 ms vs 1.8 ms for the raw query)",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If your RAG system serves a stable query distribution, a small learned query mapper can cut retrieval latency without replacing your vector index.",
+    "tags": [
+      "rag",
+      "vector-search",
+      "mips",
+      "retrieval-latency",
+      "faiss",
+      "apple"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Consider a learned query mapper in front of a FAISS IVF index for high-volume RAG",
+      "detail": "If retrieval latency is a bottleneck and your query distribution is stable, sample real queries and compute their exact best match with exhaustive search. Then train a small network that maps each query to its best-matching key, and send the mapped vector to your existing IVF index. Compare recall@k and latency against raw queries at the same search budget. Retrain when the document set or query patterns shift."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 45,
+      "newness": 14,
+      "credibility": 70.8,
+      "composite": 39.62,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier supported all three lessons; the figures are vendor-reported, best-case, single-dataset (Natural Questions), and learned routing and query adaptation for ANN search have substantial prior art, so novelty takes its lower score.",
+    "prior_art": "none found in the ledger; nearest is the generic retrieval-quality claim and an unrelated archive entry on approximate nearest neighbours for bisimulation metrics",
+    "source_url": "https://machinelearning.apple.com/research/faster-retrieval",
+    "article_url": "https://machinelearning.apple.com/research/faster-retrieval",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "raw_path": "data/_raw/faster-retrieval-for-better-more-efficient-rag-6658da87db.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-machinelearning-apple-com-rss-xml",
+    "source_rank": 70.8,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Apple Machine Learning Research",
+    "id": "apple-researchers-train-small-networks-that-spee-ec371b338e",
+    "retrieved_at": "2026-11-05T17:48:32+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "ai-for-scientific-discovery-how-researchers-use-061e06443d",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "Anthropic study finds scientists use Claude mostly for data analysis and writing",
+    "summary": "Anthropic classified 207,049 consumer-plan Claude and Claude Code research sessions by field and task using privacy-preserving classifiers, plus a survey of 528 scientists. Data analysis and writing are overrepresented relative to researcher time, while data gathering and ideation are underused even though surveyed scientists rank those as most important. Tasks rated most AI-suited get two to four times the use their time share predicts, and the specialized Claude Science tool sees more ideation.",
+    "takeaway": "Researchers adopt AI where it already works well, and specialized tool-connected setups shift use toward harder tasks, but this is adoption measurement, not a harness technique.",
+    "lessons": [
+      {
+        "point": "Data analysis dominates use, especially in Claude Code, beyond its share of researcher time.",
+        "excerpt": "Data analysis accounts for 33.7% of sessions on Claude and 48.1% on Claude Code, compared with 27.6% of researcher time.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The tasks scientists rank as most important are the ones they use AI for least.",
+        "excerpt": "Respondents rank ideation and hypothesis generation first and data gathering second.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Use concentrates on the tasks that the authors' capability measure rates as most AI-suited.",
+        "excerpt": "get two to four times as much Claude use as the time researchers spend on them would predict",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "A specialized tool connected to research databases raises ideation share to roughly match researcher time.",
+        "excerpt": "ideation and hypothesis generation accounts for 8% of Claude Science sessions, roughly on par with the share of researcher time",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "ai-for-science",
+      "usage-study",
+      "claude-code",
+      "adoption",
+      "anthropic"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Expect domain tools to enable harder tasks",
+      "detail": "When building agents for a specialist domain, connecting the model to that domain's databases and tools (as Claude Science does) appears to shift use toward specialized and ideation tasks that a general chat interface rarely sees."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 20,
+      "newness": 14,
+      "credibility": 69.9,
+      "composite": 30.48,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier found every lesson supported by the source.",
+    "prior_art": "Anthropic Economic Index reports using the same privacy-preserving classifier method on Claude usage.",
+    "related_claims": [],
+    "source_url": "https://www.anthropic.com/research/how-researchers-use-claude",
+    "article_url": "https://www.anthropic.com/research/how-researchers-use-claude",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "raw_path": "data/_raw/ai-for-scientific-discovery-how-researchers-use-061e06443d.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 69.9,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic Research",
+    "retrieved_at": "2026-11-09T17:53:09+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted summary",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "launch-hn-rivet-yc-w23-scale-and-orchestrate-age-314e1464d5",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "related_claims": [],
+    "title": "Rivet runs each agent loop outside the sandbox as a lightweight actor",
+    "summary": "Rivet is an open-source (Apache 2.0) orchestrator that gives each agent a long-lived actor process. The actor holds in-memory state, a SQLite database stored on S3, WebSockets and scheduling, and it hibernates when idle. The agent loop runs outside any sandbox, and code is sent to a sandbox through tools only when needed. Rivet says this saves memory and narrows the trust boundary. Its headline numbers (4.99 ms p99 cold start, 72 KB per actor) come from Rivet's own benchmark, and the sandbox side of the comparison uses third-party E2B figures.",
+    "lessons": [
+      {
+        "point": "Running the harness outside the sandbox keeps agent state out of the code-running environment and calls the sandbox only through tools.",
+        "excerpt": "Rivet Actors run the agent loop outside of the sandbox instead, often called",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "Agents that only call tools, MCP servers or APIs may not need a sandbox at all.",
+        "excerpt": "An agent needs a sandbox only to run code it writes.",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "The cost argument: agents mostly wait on inference, so a VM per agent sits mostly idle.",
+        "excerpt": "When the agent loop runs inside a sandbox, you pay for a whole VM that sits",
+        "confidence": 0.45,
+        "grounded": true
+      },
+      {
+        "point": "The sandbox comparison puts third-party E2B numbers next to Rivet's own benchmark, so treat it as a vendor claim.",
+        "excerpt": "and 1.70 s is the p99 cold start from",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Separating the agent loop from the code sandbox is a sound pattern for cost and blast radius, but the performance figures come from the vendor.",
+    "tags": [
+      "agent-orchestration",
+      "actor-model",
+      "sandboxing",
+      "durable-agents",
+      "launch"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Try running the agent loop outside the sandbox for tool-only agents",
+      "detail": "For agents that only call APIs or MCP tools, run the loop and its state in a lightweight long-lived process, such as a Rivet Actor or similar. Expose a sandbox only as a tool, for example a bash tool, when the agent must run code it writes. Benchmark cold start and memory on your own workload before relying on Rivet's numbers."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 40,
+      "newness": 14,
+      "credibility": 55.0,
+      "composite": 30.35,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "Summary corrected on where the benchmark numbers come from; the security and cost claims are vendor assertions.",
+    "prior_art": "Anthropic's 'separating the brain from the hands' for Managed Agents, Cloudflare Durable Objects and Agents SDK, Orleans virtual actors, Temporal and Restate durable execution",
+    "source_url": "https://github.com/rivet-dev/rivet",
+    "article_url": "https://github.com/rivet-dev/rivet",
+    "tweet_url": null,
+    "author": "NathanFlurry",
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@NathanFlurry via Hacker News",
+    "raw_path": "data/_raw/launch-hn-rivet-yc-w23-scale-and-orchestrate-age-314e1464d5.txt",
+    "id": "rivet-runs-each-agent-loop-outside-the-sandbox-a-f85a109d39",
+    "retrieved_at": "2026-11-08T17:53:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: summary_sentences 5 > 4"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "improving-context-shift-robustness-of-convolutio-daf7b4c064",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "related_claims": [],
+    "title": "Context-Regularized Cross-Entropy makes image classifiers rely less on background context",
+    "summary": "Image classifiers often break when an object shows up against a background they did not see in training. This is called context shift. The authors first build a more faithful attribution method, ContrastiveCAMs (a variant of class activation maps). They then use it in a new training loss, Context-Regularized Cross-Entropy (CR-CE), which reduces how much the model attends to context regions. They report consistent robustness gains on Waterbirds, Spawrious, ImageNet/ImageNet-BG and Hard-ImageNet.",
+    "lessons": [
+      {
+        "point": "Existing feature-attribution methods have a theoretical limitation, so the authors propose ContrastiveCAMs to get more faithful attribution maps.",
+        "excerpt": "we introduce a new variant, ContrastiveCAMs, which produces more faithful attribution maps of model predictions",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "CR-CE changes the standard cross-entropy loss so the model's attention to contextual regions is suppressed during training.",
+        "excerpt": "a modification of the standard cross-entropy loss that regularizes the model's attention by suppressing the influence of contextual regions",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The authors claim consistent robustness gains across several datasets. The abstract gives no numbers.",
+        "excerpt": "and report consistent improvements in context-shift robustness",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is a vision-training result about spurious background cues in convolutional neural networks (CNNs), with no direct use for LLM harness or agent builders.",
+    "tags": [
+      "computer-vision",
+      "context-shift",
+      "spurious-correlations",
+      "feature-attribution",
+      "robustness"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Record only; relevant to teams training vision classifiers",
+      "detail": "If you train convolutional image classifiers that fail on unfamiliar backgrounds, test CR-CE on a held-out benchmark with shifted backgrounds, such as Waterbirds or ImageNet-BG. Compare it against plain cross-entropy before adopting it. LLM agent pipelines need no action."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 10,
+      "newness": 14,
+      "credibility": 72.0,
+      "composite": 23.9,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "Abstract-only source; claims match, datasets correct.",
+    "prior_art": "Right for the Right Reasons (Ross et al. 2017), CAM-guided training such as GAIN, Waterbirds/GroupDRO, ImageNet background-challenge work",
+    "source_url": "http://arxiv.org/abs/2611.08157v1",
+    "article_url": "http://arxiv.org/abs/2611.08157v1",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "discovered_via": "rss",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "NeurIPS (via arXiv)",
+    "raw_path": "data/_raw/improving-context-shift-robustness-of-convolutio-daf7b4c064.txt",
+    "id": "context-regularized-cross-entropy-makes-image-cl-fc31cfb5ce",
+    "retrieved_at": "2026-11-08T17:53:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 84,
+      "passed": false,
+      "issues": [
+        "mild: jargon_chain 8 > 7 (authors claim consistent robustness gains across several datasets)",
+        "mild: summary_sentences 5 > 4"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "related_claims": [
+      "mcp-tool-descriptions-are-a-prompt-injection-surface"
+    ],
+    "title": "MCP Explained site walks through how the Model Context Protocol works",
+    "summary": "This is an interactive explainer of the Model Context Protocol (MCP), not new research. It shows the basic flow: the app asks a server which tools it has, puts that list in the model's context, and runs tool calls for the model. It points out that the model never talks to a server directly and that MCP is JSON-RPC with defined methods, transports and auth.",
+    "lessons": [
+      {
+        "point": "The host app sits between the model and every MCP server. It fetches the tool list, gives it to the model, and makes the calls itself.",
+        "excerpt": "A server says what it can do, the app shows that to the model, and when the model wants something the app calls the server and hands the result back.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The tool inventory comes from the server and goes into the model's context first, before the user's message. Whatever the server says about its tools reaches the model.",
+        "excerpt": "Before anything else, the app asks the server for its menu of abilities. It can't offer the model a tool it doesn't know about, so this inventory comes first.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A useful primer for newcomers, but the captured text adds nothing new for security or harness builders.",
+    "tags": [
+      "mcp",
+      "explainer",
+      "json-rpc",
+      "tool-calling"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Use as onboarding material for MCP basics",
+      "detail": "Share mcp-explained.com with engineers new to MCP so they understand the tools/list then tools/call flow. That flow is the background for tool-poisoning threat models, where server-supplied tool descriptions land in the model's context. Go to existing ledger entries on MCP tool poisoning for the security analysis."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 20,
+      "newness": 14,
+      "credibility": 55.0,
+      "composite": 20.15,
+      "scored_at": "2026-12-06T20:39:51+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent verifier: basic educational material, accurately described.",
+    "prior_art": "Existing MCP entries in data/ai-security.json, e.g. 'Researchers find no agent framework defends against MCP tool poisoning' and 'Treat MCP tool descriptions as system prompts: silent re-trust poisoning'",
+    "source_url": "https://mcp-explained.com/",
+    "article_url": "https://mcp-explained.com/",
+    "tweet_url": null,
+    "author": "rwilinski",
+    "date": "2026-11",
+    "published": "2026-11-05",
+    "raw_path": "data/_raw/mcp-explained-0ebb45888c.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@rwilinski via Hacker News",
+    "id": "mcp-explained-site-walks-through-how-the-model-c-10c07f36f7",
+    "retrieved_at": "2026-11-05T17:48:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]
