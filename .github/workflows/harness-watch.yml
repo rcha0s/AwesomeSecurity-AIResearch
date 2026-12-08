@@ -1,0 +1,42 @@
+name: Harness watch
+
+# Between daily scans, look for a new harness-engineering post the pipeline does not hold
+# yet (scripts/harness_watch.py): the feeds in config.yaml limits.harness_watch_sources,
+# items of the last few days that name a batch_eff_terms phrase. Each new one opens a
+# `harness-radar` issue in this repo, once. No model runs here and nothing is committed;
+# the next scan ingests and analyzes the post. Rohan, 2026-12-07: harness research from the
+# labs must be caught early.
+
+on:
+  schedule:
+    - cron: "41 */3 * * *" # every 3 hours
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: harness-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Watch for new harness posts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/harness_watch.py --alert
