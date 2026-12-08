@@ -25,7 +25,7 @@ import math
 import re
 import shutil
 import xml.etree.ElementTree as ET
-from datetime import date
+from datetime import UTC, date, datetime
 from html import escape
 from json import dumps
 from pathlib import Path
@@ -472,6 +472,7 @@ def build_payload(ledger: dict, conf: c.Config, now: str) -> dict:
         "trends": {t: trend_view(_trend_rows(trends.get(t, []))) for t in c.TOPICS},
         "archive": archived,
         "learn": learn_rows(archive, conf, snapshot_days, ctx),
+        "harness": harness_rows(conf, now, archive, ctx),
         "hot_incidents": hot.payload_rows(
             hot.active(hot.load(), now, hot.settings(conf)["show_days"])
         ),
@@ -717,6 +718,61 @@ def learn_rows(archive: list, conf: c.Config, snapshot_days: int, ctx) -> list[d
         one_per_story(rows, lambda r: -r["composite"]), conf.learning
     )
     return [{**{k: row[k] for k in LEARN_KEYS}, "why": why[row["id"]]} for row in picks]
+
+
+HARNESS_STREAM = "harness-engineering"
+HARNESS_DAYS = 30
+HARNESS_MAX = 15
+
+
+def harness_link_ok(url: object) -> bool:
+    """The merge gate's rule for a harness row's link (eval_integrity.harness_problems):
+    https and an article, not a homepage. The pools hold http arXiv citations and a few
+    homepage citations, so the generator must not emit what the gate refuses."""
+    import eval_integrity as ei
+
+    return isinstance(url, str) and url.startswith("https://") and not ei.is_homepage(url)
+
+
+def harness_rows(conf: c.Config, now: str, archive: list, ctx) -> list[dict]:
+    """The Harness section (Briefing and Learn): the Harness Engineering stream's newest
+    findings, last HARNESS_DAYS days, at most HARNESS_MAX. Tier `vetted` passed the curated
+    bar; tier `watch` is a finding the novelty gate held (novelty is scored against our own
+    pools, so it falls as they grow: 20 to 40 for every harness post of 2026-11-23 to 12-06)
+    whose quotes were checked and grounded and whose relevance is at least the stream's
+    `watch_min_relevance`. Rohan, 2026-12-07: harness research must reach the site early.
+    Imported late: generate_stream imports generate_site, which imports this module."""
+    import generate_stream as gs
+    import streams as st
+
+    stream = st.load(known_domains=set(taxonomy.get().domains)).get(HARNESS_STREAM)
+    if stream is None:
+        return []
+    try:
+        when = datetime.strptime(now[:10], "%Y-%m-%d").replace(tzinfo=UTC)
+    except ValueError:
+        when = c.utcnow()
+    pools = {topic: c.load_pool(topic)["entries"] for topic in c.TOPICS}
+    found = gs.collect(stream, conf, when, pools, archive, ctx[1])
+    out = []
+    for row in found:
+        url = gs.entry_url(row)
+        if not c.is_fresh(row, HARNESS_DAYS, when) or not harness_link_ok(url):
+            continue
+        sub = stream.subcategory(row["_sub"])
+        out.append(
+            {
+                "id": row.get("id"),
+                "title": row.get("title") or "",
+                "url": url,
+                "source_name": row.get("source_name") or "",
+                "published": st.item_date(row),
+                "takeaway": row.get("takeaway") or "",
+                "sub": sub.name if sub else "",
+                "tier": row["_tier"],
+            }
+        )
+    return out[:HARNESS_MAX]
 
 
 def front_page(

@@ -728,3 +728,82 @@ def test_any_other_session_failure_still_skips_post(scan_repo, tmp_path):
                        FAKE_ANALYSIS="1")  # fmt: skip
     assert res.returncode != 0
     assert [r["kind"] for r in ledger_rows(origin)] == ["reserve", "actual"]  # no post
+
+
+def test_a_lab_harness_post_with_no_security_word_gets_a_brief(sandbox):
+    """2026-12-07, Rohan: harness research from the labs must be caught early. A lab post
+    about agent harnesses names no security term, so the lab lane skipped it, and the
+    efficiency lane's 3 slots were the only way in: a leftover got no brief at all."""
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["harness engineering"],
+                      "batch_lab_max": 6, "batch_lab_hosts": ["anthropic.com"],
+                      "batch_lab_terms": ["security"]})  # fmt: skip
+    post = news(
+        1,
+        "Effective harness engineering for long-running agents",
+        "www.anthropic.com/engineering",
+        rank=20.0,
+    )
+    post["article_url"] = post["source_url"] = (
+        "https://www.anthropic.com/engineering/effective-harnesses"
+    )
+    assert select_batch.news_reason(post, None, None, c) == "efficiency"
+    held = select_batch.nw.Signal(markers=frozenset(), matches=(), sources=1, known=True)
+    assert select_batch.news_reason(post, held, None, c) is None  # the ledger has the story
+
+
+def test_an_unranked_blog_harness_post_is_not_a_brief_and_the_lane_can_be_off(sandbox):
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["harness engineering"]})
+    blog = news(2, "Harness engineering notes", "someblog", rank=10.0)
+    assert select_batch.news_reason(blog, None, None, c) is None  # below the brief floor
+    ranked = news(3, "Harness engineering notes", "goodblog", rank=60.0)
+    assert select_batch.news_reason(ranked, None, None, c) == "efficiency"
+    off = conf(3, 0, **{**TIER, "batch_eff_max": 0, "batch_eff_terms": ["harness engineering"]})
+    assert select_batch.news_reason(ranked, None, None, off) is None
+
+
+def test_the_real_config_widens_the_efficiency_lane_and_names_harness_phrases():
+    real = common.load_config().limits
+    assert (real["batch_eff_max"], real["batch_eff_per_source"]) == (6, 2)
+    for phrase in ("harness engineering", "coding agent", "claude code", "agent sdk", "mcpfs"):
+        assert phrase in real["batch_eff_terms"]
+    assert "efficiency" in select_batch.NEWS_ORDER
+
+
+def test_a_lab_harness_post_the_prefilter_dropped_as_a_catch_all_is_rescued(sandbox):
+    """A lab harness post names no security word and no marker, so the prefilter's
+    catch-all dropped it before any lane could see it."""
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["harness engineering"],
+                      "batch_lab_max": 6, "batch_lab_hosts": ["anthropic.com"],
+                      "batch_lab_terms": ["security"]})  # fmt: skip
+    post = news(1, "Effective harness engineering for agents", "x", rank=20.0)
+    post["article_url"] = post["source_url"] = "https://www.anthropic.com/research/harness-posts"
+    post["prefilter"] = {"reason": "catch-all:no-marker"}
+    blog = news(2, "Harness engineering notes", "someblog")
+    blog["prefilter"] = {"reason": "catch-all:no-marker"}
+    assert select_batch.lab_rescue([post, blog], c) == [post]
+
+
+def test_the_efficiency_lane_takes_lab_hosts_first(sandbox):
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 1, "batch_eff_per_source": 2,
+                      "batch_eff_terms": ["harness engineering"], "batch_lab_hosts": ["anthropic.com"]})  # fmt: skip
+    blog = news(1, "Harness engineering notes", "someblog", rank=90.0)
+    lab = news(2, "Harness engineering at scale", "x", rank=30.0)
+    lab["article_url"] = lab["source_url"] = "https://www.anthropic.com/research/scale"
+    got = select_batch.eff_lane([blog, lab], c, 1, select_batch.Counter(), set())
+    assert got == [lab]
+
+
+def test_a_github_or_hn_harness_item_at_the_story_floor_gets_no_efficiency_brief(sandbox):
+    """Opus review of #255: HN ranks 55 and GitHub queries 55 to 58, so the story floor alone
+    let every recent "claude code" repo and HN post into the news lane."""
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["claude code"]})
+    hn = news(1, "Show HN: Claude Code harness", "news.ycombinator.com", rank=55.0)
+    hn["source_url"] = hn["article_url"] = "https://news.ycombinator.com/item?id=1"
+    hn.update(discovered_via="hackernews", source_id="hackernews")
+    gh = news(2, "claude code helper", "github.com", rank=58.0)
+    gh["source_url"] = gh["article_url"] = "https://github.com/a/b"
+    gh.update(source_id="github_query:x")
+    blog = news(3, "Claude Code in practice", "goodblog", rank=60.0)
+    assert select_batch.news_reason(hn, None, None, c) is None
+    assert select_batch.news_reason(gh, None, None, c) is None
+    assert select_batch.news_reason(blog, None, None, c) == "efficiency"

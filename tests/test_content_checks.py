@@ -576,3 +576,12 @@ def test_every_rendered_text_field_is_linted(where):
 def test_install_commands_interpreters_and_bare_domains_are_flagged(text):
     good = claim("fresh", guidance=text, evidence=[{"url": "https://blog.example/a"}])
     assert "text carries a URL or shell command" in " ".join(new_problems(added(good)))
+
+
+def test_a_harness_row_citing_only_reddit_is_refused_and_learn_is_not_mutated():
+    learn = [{"id": "l", "url": "https://example.com/a"}]
+    payload = {"findings": [], "editorial": [], "learn": learn,
+               "harness": [{"id": "h", "url": "https://www.reddit.com/r/x/comments/1/t/"}]}  # fmt: skip
+    assert any(cc.REDDIT_SHOWN in p for p in cc.reddit_shown_problems(payload))
+    assert learn == [{"id": "l", "url": "https://example.com/a"}] and len(payload["learn"]) == 1
+    assert cc.reddit_shown_problems({"findings": [], "editorial": [], "harness": "junk"}) == []

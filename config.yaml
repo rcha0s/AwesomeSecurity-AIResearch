@@ -435,13 +435,13 @@ limits:
     - frontier risk
     - dangerous capabilities
     - evals
-  batch_eff_max: 3        # efficiency lane (select_batch.eff_lane), right after the lab lane:
+  batch_eff_max: 6        # efficiency lane (select_batch.eff_lane), right after the lab lane:
                           # recent candidates whose title / excerpt name a batch_eff_terms
                           # phrase (token spend, prompt caching, subagents, parallel agents,
                           # ...), tagged `batch_priority: efficiency`. Practitioner posts on
                           # cost and work efficiency (Rohan, 2026-10-27, F9) carry no
                           # severity marker, so they sank below the cut
-  batch_eff_per_source: 1 # most efficiency-lane slots one source (feed) may take
+  batch_eff_per_source: 2 # most efficiency-lane slots one source (feed) may take
   batch_eff_terms:        # as a whole word or phrase (plural s allowed), title + excerpt
     - token usage
     - token cost
@@ -470,7 +470,27 @@ limits:
     - spec-driven
     - agent skills
     - tool search
-  batch_marker_bonus: 4   # deal score points for any severity / AI-incident marker
+    # Added 2026-12-07 (Rohan: building and tuning your own harness from the labs' latest
+    # research is one of the main things the pipeline must catch early). Specific phrases
+    # only: a bare "mcp" or "agent" would pull every scanner and product launch.
+    - harness engineering
+    - coding agent
+    - claude code
+    - agent sdk
+    - agent loop
+    - long-running agent
+    - agent memory
+    - context rot
+    - tool design
+    - tools for agents
+    - agent evals
+    - agent benchmark
+    - mcp filesystem
+    - mcpfs
+    - code execution with mcp
+    - multi-agent system
+    - effective agents
+  batch_marker_bonus: 4  # deal score points for any severity / AI-incident marker
   batch_corroboration_bonus: 3  # ...plus this per extra source covering the story (max 3)
   max_turns: 360          # hard turn cap on the local model session. Sized for 25 deep
                           # + 80 news: ~4 turns a deep story (fetch, read, verifier, write)

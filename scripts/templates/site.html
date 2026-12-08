@@ -849,7 +849,7 @@
   function renderWeek() {
     var root = $("#view-week");
     var shown = {};
-    var html = hotHTML() + focusHTML(shown) + learningHTML(shown) + biggestHTML(shown) + argumentsHTML() + topStoriesHTML(shown) + claimChangesHTML() + efficiencyHTML(shown);
+    var html = hotHTML() + focusHTML(shown) + harnessHTML(5) + learningHTML(shown) + biggestHTML(shown) + argumentsHTML() + topStoriesHTML(shown) + claimChangesHTML() + efficiencyHTML(shown);
     var newsDays = DATA.news_front_page_days, allNews = arr(DATA.editorial);
     var news = frontNews(allNews, newsDays, DATA.news_front_page_max).filter(function (f) { return !shown[f.id]; });
     if (news.length) {
@@ -1687,6 +1687,27 @@
   }
   function efficiencyNote() { return "Where agent harnesses still waste tokens or time, and what to change."; }
 
+  // Harness engineering: the newest findings of the Harness Engineering stream
+  // (scripts/generate_html.py harness_rows). "Worth a look" rows were held by the novelty
+  // gate but had their quotes checked against the source and passed.
+  function harnessCardHTML(h) {
+    return '<article class="art"><h3><a href="' + hrefOf(h.url) + '">' + txt(h.title) + '</a></h3>' +
+      (h.takeaway ? '<p class="take">' + rich(h.takeaway) + '</p>' : '') +
+      '<div class="meta">' + (h.sub ? '<span>' + txt(h.sub) + '</span>' : '') +
+        (h.tier === "watch" ? '<span>Worth a look: below the novelty bar, source-checked</span>' : '<span>Vetted</span>') +
+        (h.published ? '<span>' + esc(fmtDate(h.published)) + '</span>' : '') +
+        '<a class="link" href="' + hrefOf(h.url) + '">' + esc(src({ source_name: h.source_name, url: h.url })) + ' &#8599;</a>' +
+      '</div></article>';
+  }
+  function harnessHTML(max) {
+    var rows = arr(DATA.harness).filter(function (h) { return h && h.url; }).slice(0, max);
+    if (!rows.length) return "";
+    return secHead("Harness engineering", "building and tuning your own harness, last 30 days") +
+      '<p class="sec-lede">New research on agent and coding harnesses from the labs and practitioners: loops, tools, ' +
+      'context, evals, cost. Newest first. Anything below the novelty bar is marked.</p>' +
+      '<div class="artlist">' + rows.map(harnessCardHTML).join("") + '</div>';
+  }
+
   // ================= CLAIM LINEAGE =================
   function claimIds(v) { return Array.isArray(v) ? v : (v ? [v] : []); }
   function claimRef(id) {
@@ -1913,7 +1934,8 @@
     var html = secHead("Learn", num(arr(DATA.learn).length) + " to learn, and growing") +
       '<p class="sec-lede">Everything worth studying, kept for good. Each finding has proof (the work itself or a ' +
       'measured comparison), serves one of your goals and comes with a step to try. Newest first; nothing here is ' +
-      'capped or ages out. The ' + routeLink("week", {}, "Briefing") + ' shows only the latest few.</p>';
+      'capped or ages out. The ' + routeLink("week", {}, "Briefing") + ' shows only the latest few.</p>' +
+      harnessHTML(15);
     html += '<div class="toolbar"><div class="fgroup search"><label for="learn-q">Search what to learn</label><input id="learn-q" type="search" ' +
       'placeholder="Search titles, steps, lessons, goals..." value="' + esc(learnState.q) + '"></div></div>';
     html += '<div class="toolbar" style="margin-top:-6px">' + filterGroup("Track", "ltopic", [["all", "All"]].concat(

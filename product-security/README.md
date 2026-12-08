@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_9 vetted findings · updated 2026-12-07 · ranked by composite · findings from the latest 31 days · [101 held for review](../REVIEW.md)._
+_9 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [101 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 

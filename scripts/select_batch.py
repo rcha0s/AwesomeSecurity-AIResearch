@@ -355,6 +355,26 @@ def lab_relevant(cand: dict, conf: c.Config) -> bool:
     return lab_terms_hit(f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower(), conf)
 
 
+def eff_relevant(cand: dict, conf: c.Config) -> bool:
+    """A harness-engineering post (a `batch_eff_terms` phrase in its title or excerpt)
+    worth a news brief when the deep lane had no slot: from a lab host, or from a source
+    ranked at the story floor (a generic blog about Claude Code is not news). Rohan, 2026-12-07: harness research from the labs is one of
+    the main things the pipeline must catch early; before this a leftover got no brief
+    unless it also named a security term."""
+    if int(setting(conf, "batch_eff_max")) <= 0:
+        return False
+    text = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower()
+    if not lab_terms_hit(text, conf, "batch_eff_terms"):
+        return False
+    if lab_source(cand, conf):
+        return True
+    # GitHub and HN rank near the floor and their volume would swamp the news lane: the
+    # marker path refuses them as sole publishers too.
+    return nw.publisher(cand) not in nw.NON_INDEPENDENT and float(
+        cand.get("source_rank") or 0.0
+    ) >= float(setting(conf, "batch_story_min_rank"))
+
+
 def std_on(conf: c.Config) -> bool:
     return int(setting(conf, "batch_std_max")) > 0
 
@@ -369,12 +389,13 @@ def lab_rescue(dropped: list[dict], conf: c.Config) -> list[dict]:
     2026-10-21; OWASP's Agent Control Standard, guess_label ais.agent-security).
     Excluded-term and duplicate drops stand. The prefilter checks catch-alls
     before duplicates, so a rescued post is re-checked against the pools here."""
-    if not (lab_on(conf) or std_on(conf)):
+    if not (lab_on(conf) or std_on(conf) or int(setting(conf, "batch_eff_max")) > 0):
         return []
     picks = [
         x for x in dropped
         if str((x.get("prefilter") or {}).get("reason") or "").startswith("catch-all")
-        and ((lab_on(conf) and lab_relevant(x, conf)) or (std_on(conf) and std_relevant(x, conf)))
+        and ((lab_on(conf) and lab_relevant(x, conf)) or (std_on(conf) and std_relevant(x, conf))
+             or (lab_source(x, conf) and eff_relevant(x, conf)))
     ]  # fmt: skip
     if not picks:
         return []
@@ -454,6 +475,7 @@ def eff_lane(
             f"{x.get('title') or ''} {x.get('excerpt') or ''}".lower(), conf, "batch_eff_terms"
         )
     ]  # fmt: skip
+    eligible.sort(key=lambda x: not lab_source(x, conf))  # stable: lab hosts first, rank order kept
     per_source = max(1, int(setting(conf, "batch_eff_per_source")))
     return deal(eligible, limit, per_source, used=used, fill=False)
 
@@ -797,7 +819,7 @@ def lane_tag(cand: dict, eff_ids: set[int], std_ids: set[int], conf: c.Config) -
 
 
 # --- the news tier -------------------------------------------------------------
-NEWS_ORDER = ("story", "priority", "standard", "marker", "lab")  # reasons, strongest first
+NEWS_ORDER = ("story", "priority", "standard", "marker", "lab", "efficiency")  # strongest first
 
 
 def news_reason(
@@ -814,6 +836,8 @@ def news_reason(
     if std_on(conf) and not held and std_relevant(cand, conf):
         return "standard"
     lab = "lab" if lab_on(conf) and not held and lab_relevant(cand, conf) else None
+    if lab is None and not held and eff_relevant(cand, conf):
+        lab = "efficiency"  # a harness post the eff lane had no slot for still gets a brief
     if sig is None or not sig.markers or sig.known or nw.publisher(cand) in nw.NON_INDEPENDENT:
         return lab
     return "marker" if float(cand.get("source_rank") or 0.0) >= news_rank_floor(conf) else lab
