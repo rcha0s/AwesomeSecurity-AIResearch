@@ -29,6 +29,81 @@ SRC="$(cd "$(dirname "$0")/.." && pwd)"
 RUNNER="${SCAN_RUNNER_HOME:-$HOME/.local/share/awesomesec-runner}"
 DOMAIN="gui/$(id -u)"
 
+# Optional, opt-in: the scan keeper (scripts/scan_keeper.py tick), every 10 minutes, no model.
+# GitHub runs automerge.yml's */30 cron only every 8 to 10 hours, so a scan PR waited 4 to 15
+# hours to merge and the second scan found no merged first scan. Each tick reopens a PR with no
+# pull_request test run, merges a head the gate passed and GitHub then refused, starts
+# automerge.yml when it is the next actor, and logs what needs a person ([keeper] lines in the
+# runner's data/_scan.log and ~/.local/share/awesomesec-runner/keeper/STATE.md). It runs from
+# its OWN clone, never the runner's: a reset under a running scan would change scripts the
+# scan's shell is still reading. Needs the runner's .venv (install the daily job first).
+#   scripts/install_launchd.sh --keeper             # install
+#   scripts/install_launchd.sh --print-keeper-plist # print the plist, change nothing
+#   scripts/install_launchd.sh --uninstall-keeper   # remove
+KLABEL="com.rcha0s.awesomesecurity.keeper"
+KPLIST="$HOME/Library/LaunchAgents/$KLABEL.plist"
+KEEPER_CLONE="${KEEPER_CLONE_HOME:-$HOME/.local/share/awesomesec-keeper-clone}"
+render_keeper_plist() {
+  local run
+  run="cd '$KEEPER_CLONE' || exit 1; export PATH=\"\$PATH:/opt/homebrew/bin:/usr/local/bin:\$HOME/.local/bin\"; git fetch -q origin main && git reset -q --hard origin/main || exit 1; '$RUNNER/.venv/bin/python' scripts/scan_keeper.py tick 2>&1 | sed 's/^/[keeper] /' >> '$RUNNER/data/_scan.log'"
+  run="${run//&/&amp;}" # the command's 2>&1 is a bare & in XML; plutil -lint rejects it
+  cat <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$KLABEL</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>-c</string><string>$run</string></array>
+  <key>WorkingDirectory</key><string>$RUNNER</string>
+  <key>StartInterval</key><integer>600</integer>
+  <key>ExitTimeOut</key><integer>600</integer>
+  <key>StandardOutPath</key><string>$RUNNER/data/_scan_launchd.log</string>
+  <key>StandardErrorPath</key><string>$RUNNER/data/_scan_launchd.log</string>
+</dict>
+</plist>
+EOF
+}
+keeper_path_ok() {
+  if [[ "$RUNNER$KEEPER_CLONE" == *[\'\&\<\>]* ]]; then
+    echo "install_launchd: paths can't contain ' & < >" >&2
+    exit 1
+  fi
+}
+if [[ "${1:-}" == "--uninstall-keeper" ]]; then
+  launchctl bootout "$DOMAIN/$KLABEL" 2>/dev/null || true
+  rm -f "$KPLIST"
+  echo "Removed $KLABEL"
+  exit 0
+fi
+if [[ "${1:-}" == "--print-keeper-plist" ]]; then
+  keeper_path_ok
+  render_keeper_plist
+  exit 0
+fi
+if [[ "${1:-}" == "--keeper" ]]; then
+  keeper_path_ok
+  if [[ ! -x "$RUNNER/.venv/bin/python" ]]; then
+    echo "install_launchd: install the daily job first (the runner's .venv is missing)" >&2
+    exit 1
+  fi
+  if [[ ! -d "$KEEPER_CLONE/.git" ]]; then
+    mkdir -p "$(dirname "$KEEPER_CLONE")"
+    git clone -q "$(git -C "$SRC" remote get-url origin)" "$KEEPER_CLONE"
+  fi
+  git -C "$KEEPER_CLONE" fetch -q origin main
+  git -C "$KEEPER_CLONE" reset -q --hard origin/main
+  mkdir -p "$HOME/Library/LaunchAgents" "$RUNNER/data"
+  NEW="$KPLIST.new"
+  render_keeper_plist >"$NEW"
+  plutil -lint "$NEW" >/dev/null
+  mv "$NEW" "$KPLIST"
+  launchctl bootout "$DOMAIN/$KLABEL" 2>/dev/null || true
+  launchctl bootstrap "$DOMAIN" "$KPLIST"
+  echo "Installed $KLABEL: every 10 minutes from $KEEPER_CLONE, [keeper] lines in $RUNNER/data/_scan.log"
+  exit 0
+fi
+
 # Optional, opt-in: the X list collector (scripts/ingest_x_list.py --collect), every
 # 3 hours, from the runner clone. A background tab loads only 5 to 10 posts per
 # read, so one read per day would miss most of a 24h window; each run upserts into

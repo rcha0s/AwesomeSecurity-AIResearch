@@ -15,6 +15,15 @@ runs these commands and does the part that needs a model, a fix.
   live-check SHA DATE   wait for the Pages build of the merge commit, fetch the site and
               require the page's `generated` stamp to equal the scan date
   log TEXT    append a line to STATE.md
+  tick        one unattended pass, no model (the launchd job runs it every 10 minutes): reopen
+              and merge exactly as above, and start automerge.yml when it is the next actor
+
+Why `tick` exists (2026-12-08). GitHub throttles the `*/30` cron of automerge.yml to a run every
+8 to 10 hours (14 runs from 12-03 to 12-08), so a scan PR waited 4 to 15 hours for a judge, a
+rebuild or an unblock, and the second scan of the day almost never had a merged first scan to
+follow. A `workflow_dispatch` of the same workflow, from main, is what a person would click:
+the gate, the guard and the merge pin are all inside the workflow and unchanged. `tick` never
+fixes (that needs a model, so it reports a failing PR) and never touches anything but scan PRs.
 
 What the real stall is. Main's protection needs the `pytest` check, and a run started by
 `workflow_dispatch` (which automerge uses to unblock a head) does NOT satisfy it, so GitHub
@@ -60,6 +69,10 @@ STOP_EXIT = 3
 STUCK_HOURS = 8  # the watchdog's own line
 UNJUDGED_HOURS = 2  # automerge runs every 30 minutes; two hours of silence is a fault
 KEEP_HEADS = 50  # per-head records kept in keeper.json
+DISPATCH_GAP_MIN = 8  # no new automerge dispatch within this many minutes of the last run
+DISPATCHES_PER_DAY = 60  # a stuck loop must not become a Actions-minutes loop
+AUTOMERGE = "automerge.yml"
+HEAD_KINDS = ("reopened", "fixing", "merging", "reported")
 GENERATED = re.compile(r'"generated"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
 RUN_NAME = "pages build and deployment"
 EMPTY_INCIDENTS = "No hot incidents"  # hot_incidents.py renders `_No hot incidents yet._`
@@ -178,10 +191,11 @@ def load_state(now: datetime | None = None) -> dict:
     except (OSError, ValueError):
         raw = {}
     raw = raw if isinstance(raw, dict) else {}
-    state = {kind: _heads(raw.get(kind)) for kind in ("reopened", "fixing", "merging")}
+    state = {kind: _heads(raw.get(kind)) for kind in HEAD_KINDS}
     same_day = raw.get("day") == today(now)
     state["day"] = today(now)
     state["fix_attempts"] = _int(raw.get("fix_attempts")) if same_day else 0
+    state["dispatches"] = _int(raw.get("dispatches")) if same_day else 0
     state["quiet"] = _int(raw.get("quiet")) if same_day else 0
     fingerprint = raw.get("fingerprint")
     state["fingerprint"] = fingerprint if same_day and isinstance(fingerprint, str) else ""
@@ -449,13 +463,98 @@ def live_check(repo: str, sha: str, date: str, tries: int = 24, pause: float = 1
         stamp = GENERATED.search(body)
         if status != 200:
             problems.append(f"{path} -> {status}")
-        elif path == "/" and (stamp.group(1) if stamp else "") != date:
+        elif path == "/" and (stamp.group(1) if stamp else "") < date:
             problems.append(f"/ generated stamp is not {date}")
         elif path == "/hot-incidents.md" and not (
             re.search(r"^## ", body, re.M) or EMPTY_INCIDENTS in body
         ):
             problems.append("/hot-incidents.md has neither an incident nor the empty notice")
     return problems
+
+
+# ---------------------------------------------------------------- tick (unattended)
+
+
+def automerge_owes(f: Facts, action: str) -> bool:
+    """A waiting PR whose next step is automerge.yml's (judge, rebuild, update-branch,
+    unblock or merge), not a running test."""
+    return action == "wait" and (f.conflicts or f.behind or f.pytest == "success")
+
+
+def dispatch_automerge(repo: str, now: datetime | None = None) -> str:
+    """Start automerge.yml on main, as a person would from the Actions tab. At most
+    DISPATCHES_PER_DAY a day, never while a run is queued or going, and not within
+    DISPATCH_GAP_MIN minutes of the last one."""
+    state = load_state(now)
+    if state["dispatches"] >= DISPATCHES_PER_DAY:
+        return f"not dispatching: {DISPATCHES_PER_DAY} automerge dispatches already today"
+    runs = (am.gh(f"repos/{repo}/actions/workflows/{AUTOMERGE}/runs?per_page=5") or {}).get(
+        "workflow_runs", []
+    )
+    clock = now or datetime.now(UTC)
+    for r in runs:
+        if r.get("status") != "completed":
+            return "not dispatching: an automerge run is queued or running"
+    if runs:
+        made = datetime.fromisoformat(str(runs[0].get("created_at", "")).replace("Z", "+00:00"))
+        if (clock - made).total_seconds() < DISPATCH_GAP_MIN * 60:
+            return f"not dispatching: automerge ran less than {DISPATCH_GAP_MIN} minutes ago"
+    am.gh(f"repos/{repo}/actions/workflows/{AUTOMERGE}/dispatches", "-X", "POST", "-f", "ref=main")
+    state["dispatches"] += 1
+    save_state(state)
+    return "dispatched automerge.yml"
+
+
+def report_once(f: Facts, action: str, why: str, now: datetime | None = None) -> str | None:
+    """A line for a PR the tick cannot move, once per head and reason (hours and counts
+    in the reason do not make it a new one)."""
+    key = action + ":" + re.sub(r"\d+", "#", why)
+    if load_state(now)["reported"].get(f.sha) == key:
+        return None
+    record_head("reported", f.sha, key, now)
+    detail = (
+        why if action == "report" else f"{why}; the tick has no model, so a session must fix it"
+    )
+    return f"{action.upper()} #{f.number} {f.sha[:8]}: {detail}"
+
+
+def merged_checks(repo: str, number: int) -> str:
+    """After a merge: the Pages build of the merge commit and the live page. The page's
+    stamp may be newer than the scan's date (a later scan merged first), never older."""
+    pr = am.gh(f"repos/{repo}/pulls/{number}") or {}
+    day = re.match(r"claude/scan-(\d{4}-\d{2}-\d{2})", (pr.get("head") or {}).get("ref") or "")
+    sha = pr.get("merge_commit_sha") or ""
+    if not day or not sha:
+        return "live check skipped: no merge commit or scan date"
+    problems = live_check(repo, sha, day.group(1))
+    return "LIVE OK" if not problems else "LIVE PROBLEMS: " + "; ".join(problems)
+
+
+def tick(repo: str, now: datetime | None = None) -> list[str]:
+    """One unattended pass: reopen and merge exactly as the loop would, start automerge when
+    it is the next actor, report what a person must look at. Every outcome is logged."""
+    lines: list[str] = []
+    owed = False
+    for f, action, why in plan(repo):
+        if action == "reopen":
+            lines.append(f"reopen #{f.number} {f.sha[:8]}: {do_reopen(repo, f.number, f.sha, now)}")
+        elif action == "merge":
+            result = do_merge(repo, f.number, f.sha, now)
+            lines.append(f"merge #{f.number} {f.sha[:8]}: {result}")
+            if result.startswith("merged"):
+                lines.append(f"live-check #{f.number}: {merged_checks(repo, f.number)}")
+        elif action in ("report", "fix"):
+            line = report_once(f, action, why, now)
+            if line:
+                lines.append(line)
+        owed = owed or automerge_owes(f, action)
+    if owed:
+        result = dispatch_automerge(repo, now)
+        if result.startswith("dispatched"):
+            lines.append(result)
+    for line in lines:
+        log("tick " + line, now)
+    return lines
 
 
 # ---------------------------------------------------------------- CLI
@@ -487,6 +586,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repo", default=REPO)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("plan")
+    sub.add_parser("tick")
     sub.add_parser("round")
     sub.add_parser("fix-attempt")
     for name in ("merge", "reopen"):
@@ -514,6 +614,10 @@ def _run(a: argparse.Namespace) -> int:
         return cmd_plan(a.repo)
     if a.cmd == "round":
         return cmd_round(a.repo)
+    if a.cmd == "tick":
+        for line in tick(a.repo):
+            print(line)
+        return 0
     if a.cmd == "fix-attempt":
         ok = take_fix_attempt()
         print("ok" if ok else f"no fix attempts left today ({FIXES_PER_DAY} used)")
