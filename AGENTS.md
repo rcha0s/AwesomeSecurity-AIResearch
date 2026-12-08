@@ -597,6 +597,24 @@ directly.
 To add a sub-category, edit `data/streams.yaml` (an unknown domain ID fails the
 load), run `python scripts/generate_stream.py` and `pytest tests/test_streams.py`.
 
+### Harness watch (between scans, no model, no spend)
+
+`scripts/harness_watch.py` runs from `.github/workflows/harness-watch.yml` every 3 hours and
+opens one `harness-radar` issue per new harness-engineering item (key = hash of the URL, so a
+post never opens two). Three sources, all in `config.yaml limits.harness_watch_*`: the
+registered feeds in `harness_watch_sources` (a hand-picked allowlist, no source-rank floor:
+rank decays with hit rate and would mute them); Hacker News stories of the last 3 days with
+`harness_watch_hn_min_points` points whose own title names every word of a
+`harness_watch_hn_terms` term and that link out; and repos created in the last
+`harness_watch_repo_days` days by a `harness_watch_orgs` organization with
+`harness_watch_repo_min_stars` stars, not forks, naming a `harness_watch_repo_terms` word
+(`openai/mcpfs` came this way: no feed carried it). The HN and repo candidates are tagged
+`radar` by the module's own fetchers only (`main` strips the key from feed copies), and a
+repo link is built from the validated org login and name. Caps: `harness_watch_max` a run,
+`harness_watch_daily_max` in 24 hours. To add a source, put its feed's registry id in the
+list (a new medium-tier feed sinks below the rank floor otherwise), or an org login.
+Tests fake `gh` from what it prints (raw `@json` lines, not quoted ones: 2026-12-08 hotfix).
+
 ## Daily automation (unattended scan -> PR)
 
 One entrypoint, two runners (the Mac's is the one in use; the cloud routine is paused). Both run the `/daily-scan` skill

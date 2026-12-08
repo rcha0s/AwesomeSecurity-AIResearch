@@ -41,9 +41,14 @@ from urllib.parse import urlparse
 import common as c
 import hot_incidents as hot
 import hot_watch as hw
+import requests
 import select_batch as sb
 import sources_registry as sr
 
+HN_URL = "https://hn.algolia.com/api/v1/search_by_date"
+ORG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,38}$")  # a GitHub login: it becomes a path
+REPO_RE = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
+RADARS = ("hn", "org")  # set only by this module's own fetchers, never read from a feed
 LABEL = "harness-radar"
 KEY_RE = re.compile(
     r"^<!-- harness-key: ([a-f0-9]{16}) -->$", re.M
@@ -64,8 +69,47 @@ def watch_sources(conf: c.Config) -> list[dict]:
     return [by_id[i] for i in wanted if i in by_id]
 
 
+HIDDEN_RE = re.compile("[\x7f-\x9f​-‏‪-‮⁠-⁩﻿]")
+
+
+def inert(text: object) -> str:
+    """`hot_watch.plain`, plus what Opus found it leaves: an HTML entity such as `&commat;x`
+    renders as a live @mention (verified through GitHub's markdown API), a bare URL or `www.`
+    becomes a link, `GH-1` a cross-reference, and bidi, zero-width and C1 characters spoof the
+    text. `&` goes (an entity needs it) and the link and reference forms are broken up."""
+    # Hidden characters go first: `plain` itself writes a zero-width space after every `@`.
+    out = hw.plain(HIDDEN_RE.sub("", str(text or ""))).replace("&", "")
+    out = re.sub(r"(?i)www\.", "www .", out.replace("://", ": //"))
+    return re.sub(r"(?i)\b(GH|PR)-(\d)", r"\1 \2", out)
+
+
+def link_ok(url: str) -> bool:
+    """An https link with printable ASCII only, no userinfo (`https://github.com@evil.example`
+    reads as GitHub and goes to evil.example) and no backslash, on top of `hot._https`."""
+    host = urlparse(url).netloc
+    return bool(
+        hot._https(url)
+        and re.fullmatch(r"https://[\x21-\x7e]+", url)
+        and "@" not in host
+        and "\\" not in url
+    )
+
+
+def ident(url: str) -> str:
+    """What names a post: the normalized URL without `www.`, and a GitHub link collapsed to
+    owner/repo (a repo and its /tree/main page are one item). Equal to `normalize_url` for
+    every other URL, so the keys of issues already opened do not change."""
+    norm = c.normalize_url(url).replace("://www.", "://", 1)
+    parts = urlparse(norm)
+    if parts.hostname == "github.com":
+        segs = [s for s in parts.path.split("/") if s]
+        if len(segs) >= 2:
+            return f"https://github.com/{segs[0]}/{segs[1]}"
+    return norm
+
+
 def key_for(url: str) -> str:
-    return hashlib.sha256(c.normalize_url(url).encode()).hexdigest()[:16]
+    return hashlib.sha256(ident(url).encode()).hexdigest()[:16]
 
 
 def swamps(cand: dict) -> bool:
@@ -90,26 +134,153 @@ def detect(cands: list[dict], conf: c.Config, known: set[str]) -> list[dict]:
     seen: set[str] = set()
     for cand in cands:
         url = str(cand.get("source_url") or "")
-        nurl = c.normalize_url(url)
-        if not hot._https(url) or not nurl or nurl in known or nurl in seen:
+        nurl = ident(url)
+        if not link_ok(url) or not nurl or nurl in seen:
+            continue
+        if nurl in known or c.normalize_url(url) in known:  # held under either spelling
             continue
         text = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower()
-        if c.news_denylist_hit(cand) or swamps(cand):
+        radar = cand.get("radar") in RADARS  # already filtered by its own rule (below)
+        if c.news_denylist_hit(cand) or (swamps(cand) and not radar):
             continue
-        if not sb.lab_terms_hit(text, conf, "batch_eff_terms"):
+        if not radar and not sb.lab_terms_hit(text, conf, "batch_eff_terms"):
             continue
         seen.add(nurl)
         out.append(
             {
                 "key": key_for(url),
-                "title": hw.plain(cand.get("title")),
+                "title": inert(cand.get("title")),
                 "url": url,
-                "source": hw.plain(cand.get("source_name")),
+                "source": inert(cand.get("source_name")),
                 "published": str(cand.get("published") or "")[:10],
+                "radar": radar,
             }
         )
+    # Newest first, but a feed item ahead of a Hacker News or repo item, so the radar lanes
+    # cannot use up the per-run and daily caps while a lab's own post waits.
     out.sort(key=lambda x: x["published"], reverse=True)
+    out.sort(key=lambda x: x["radar"])
     return out
+
+
+def _term_in(text: str, term: str) -> bool:
+    """`term` as a phrase in `text`: its words in order, separated by space, hyphen or
+    underscore, the last one a word prefix ("agent harness" finds "Agent-Harnesses" and
+    "agent_harness_kit", not "harness for agents"). Names are lowercased by the caller."""
+    words = term.lower().split()
+    if not words:
+        return False
+    sep = r"[\s_-]+"
+    return bool(re.search(r"(?<![a-z0-9])" + sep.join(map(re.escape, words)), text))
+
+
+def _strs(conf: c.Config, key: str) -> list[str]:
+    return [x.strip() for x in (conf.limits.get(key) or []) if isinstance(x, str) and x.strip()]
+
+
+def hn_candidates(conf: c.Config, days: int) -> tuple[list[dict], int]:
+    """(Hacker News stories of the last `days` days with at least `harness_watch_hn_min_points`
+    points whose own title names every word of a `harness_watch_hn_terms` term and that link
+    out, as candidate-shaped dicts; how many searches answered). Hacker News was kept out of
+    the feed watch because its volume swamps it; the points floor and the title rule are what
+    keep it small. Best effort: a failed search is skipped."""
+    floor = int(conf.limits.get("harness_watch_hn_min_points", 40))
+    since = int((c.utcnow() - timedelta(days=days)).timestamp())
+    out: list[dict] = []
+    answered = 0
+    for term in _strs(conf, "harness_watch_hn_terms"):
+        params = {
+            "query": term,
+            "tags": "story",
+            "numericFilters": f"created_at_i>={since},points>={floor}",
+            "hitsPerPage": 20,
+        }
+        try:
+            resp = requests.get(
+                HN_URL, params=params, timeout=30, headers={"User-Agent": c.HTTP_USER_AGENT}
+            )
+            resp.raise_for_status()
+            hits = resp.json().get("hits") or []
+        except Exception as exc:  # noqa: BLE001 - best effort, never fatal
+            print(f"harness watch: HN search {term!r} failed: {type(exc).__name__}")
+            continue
+        answered += 1
+        for hit in hits if isinstance(hits, list) else []:
+            if not isinstance(hit, dict):
+                continue
+            title, url = str(hit.get("title") or ""), str(hit.get("url") or "")
+            points = hit.get("points") if isinstance(hit.get("points"), int) else 0
+            if url and points >= floor and _term_in(title.lower().replace("_", " "), term):
+                out.append(
+                    {
+                        "title": title,
+                        "source_url": url,
+                        "article_url": url,
+                        "source_name": f"Hacker News, {points} points",
+                        "published": str(hit.get("created_at") or "")[:10],
+                        "radar": "hn",
+                    }
+                )
+    return out, answered
+
+
+def repo_candidates(conf: c.Config) -> tuple[list[dict], int]:
+    """(repos created in the last `harness_watch_repo_days` days by a `harness_watch_orgs`
+    organization that have at least `harness_watch_repo_min_stars` stars, are not forks or
+    archived, and whose name or description names a `harness_watch_repo_terms` word, as
+    candidate-shaped dicts; how many organizations answered). This is what catches a lab's
+    new tool repo (openai/mcpfs: created 2026-12-01, 3,000 stars in a week) that no feed
+    carries. The link is built here from the validated login and name, not taken from the
+    API's URL field. Best effort: a failed organization is skipped."""
+    floor = int(conf.limits.get("harness_watch_repo_min_stars", 50))
+    window = int(conf.limits.get("harness_watch_repo_days", 10))
+    terms = _strs(conf, "harness_watch_repo_terms")
+    cutoff = (c.utcnow() - timedelta(days=window)).strftime("%Y-%m-%d")
+    out: list[dict] = []
+    answered = 0
+    for org in _strs(conf, "harness_watch_orgs"):
+        if not ORG_RE.fullmatch(org):
+            print(f"harness watch: {org!r} is not a GitHub organization login; skipped")
+            continue
+        try:
+            raw = hw._gh(
+                f"orgs/{org}/repos?sort=created&direction=desc&per_page=100",
+                "--jq",
+                ".[] | {n: .name, d: .description, c: .created_at, s: .stargazers_count,"
+                " f: .fork, a: .archived} | @json",
+            )
+        except (RuntimeError, OSError) as exc:  # OSError: no `gh` on this machine
+            print(f"harness watch: org {org} failed: {str(exc)[:80]}")
+            continue
+        answered += 1
+        for line in raw.splitlines():
+            try:
+                row = _row(line)
+            except ValueError:
+                continue
+            name, desc = str(row.get("n") or ""), str(row.get("d") or "")
+            stars = row.get("s") if isinstance(row.get("s"), int) else 0
+            created = str(row.get("c") or "")[:10]
+            text = f"{name} {desc}".lower().replace("_", " ")
+            if (
+                REPO_RE.fullmatch(name)
+                and created >= cutoff
+                and stars >= floor
+                and not row.get("f")
+                and not row.get("a")
+                and any(_term_in(text, t) for t in terms)
+            ):
+                out.append(
+                    {
+                        "title": f"{org}/{name}: {desc}" if desc else f"{org}/{name}",
+                        "source_url": f"https://github.com/{org}/{name}",
+                        "article_url": f"https://github.com/{org}/{name}",
+                        "source_name": f"GitHub {org}, {stars} stars",
+                        "published": created,
+                        "radar": "org",
+                    }
+                )
+    return out, answered
 
 
 def held_urls() -> set[str]:
@@ -132,11 +303,11 @@ def held_urls() -> set[str]:
 def issue_body(item: dict) -> str:
     return "\n".join(
         [
-            "A new harness-engineering post from a watched source, not yet in the pipeline.",
+            "A new harness-engineering item from a watched source, not yet in the pipeline.",
             "",
             f"- {item['title']}",
             f"- Source: {item['source']}" + (f", {item['published']}" if item["published"] else ""),
-            f"- Link: {item['url']}",
+            f"- Link: <{item['url']}>",  # an autolink: nothing inside is read as markdown
             "",
             "The next daily scan ingests it. To read it first, open the link.",
             "",
@@ -182,16 +353,23 @@ def alert(items: list[dict], repo: str, limit: int, daily: int = DEFAULT_DAILY_M
         if "already_exists" not in str(exc):
             raise
     seen, last_day = known_keys(repo)
-    opened = 0
+    opened = failed = 0
     for item in items:
         if opened >= limit or last_day + opened >= daily:
             break
         if item["key"] in seen:
             continue
-        hw._gh(f"repos/{repo}/issues", "--method", "POST", "--input", "-",
-               body={"title": f"Harness: {item['title']}"[:200], "body": issue_body(item), "labels": [LABEL]})  # fmt: skip
+        try:
+            hw._gh(f"repos/{repo}/issues", "--method", "POST", "--input", "-",
+                   body={"title": f"Harness: {item['title']}"[:200], "body": issue_body(item), "labels": [LABEL]})  # fmt: skip
+        except RuntimeError as exc:  # one rejected issue must not block the ones behind it
+            print(f"harness watch: could not open an issue for {item['key']}: {str(exc)[:120]}")
+            failed += 1
+            continue
         seen.add(item["key"])
         opened += 1
+    if failed:
+        raise RuntimeError(f"{failed} issue(s) could not be opened ({opened} were)")
     return opened
 
 
@@ -215,9 +393,21 @@ def main(argv: list[str] | None = None) -> int:
         print("harness watch: switched off (harness_watch_max or harness_watch_days is 0)")
         return 0
     cands, answered = hw.fetch(sources, days)
-    if not answered:
+    for cand in cands:
+        cand.pop("radar", None)  # only this module's own fetchers below may set it
+    hn, hn_ok = hn_candidates(conf, days)
+    repos, repo_ok = repo_candidates(conf)
+    cands += hn + repos
+    print(f"harness watch: {len(hn)} Hacker News and {len(repos)} new-repo candidate(s)")
+    if not answered:  # the feeds alone decide this: a live radar lane must not hide a dead one
         print(f"harness watch: none of the {len(sources)} watched sources answered; failing")
         return 1
+    for lane, asked, ok in (
+        ("Hacker News", _strs(conf, "harness_watch_hn_terms"), hn_ok),
+        ("GitHub organizations", _strs(conf, "harness_watch_orgs"), repo_ok),
+    ):
+        if asked and not ok:
+            print(f"::warning::harness watch: the {lane} lane answered nothing this run")
     items = detect(cands, conf, held_urls())
     for item in items:
         print(f"HARNESS: {item['title']} [{item['source']}, {item['published']}]")
