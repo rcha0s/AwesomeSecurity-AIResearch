@@ -12,9 +12,9 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 **🔬 Latest research**
 
-- **[Probe that detects prompt injection does not predict agent execution, study finds](http://arxiv.org/abs/2612.04649v1)** · _NeurIPS (via arXiv)_ · composite 64.95
+- **[Probe that detects prompt injection does not predict agent execution, study finds](http://arxiv.org/abs/2612.04649v1)** · _NeurIPS (via arXiv)_ · composite 64.2
   Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.
-- **[Dragos canary prompts found three AI hosting providers breached](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)** · _www.dragos.com_ · composite 59.75
+- **[Dragos canary prompts found three AI hosting providers breached](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)** · _www.dragos.com_ · composite 59.5
   Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.
 - **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn)** · _Wiz Research_ · composite 55.12
   Agent harnesses leak their own bookkeeping into victim telemetry, giving defenders a cheap pacing and linking signal when paired with a tool-specific anchor.
@@ -61,7 +61,7 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 **🔬 Latest research**
 
-- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://www.anthropic.com/research/finding-logic-bugs)** · _Anthropic Research_ · composite 69.42
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://www.anthropic.com/research/finding-logic-bugs)** · _Anthropic Research_ · composite 68.67
   Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.
 - **[OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs](https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/)** · _Datadog Security Labs_ · composite 64.47
   Patch JDK 17, 21, 25 and 27 (including bundled runtimes and container images), prioritizing x86-64 hosts whose CPUs report avx512vbmi.

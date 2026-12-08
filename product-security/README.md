@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_9 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [101 held for review](../REVIEW.md)._
+_9 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [100 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -438,7 +438,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Vulnerability Research & Red Teaming
 
-- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **69.42** · Dec 2, 2026  
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **68.67** · Dec 2, 2026  
   Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.  
   _[Anthropic Research](https://www.anthropic.com/research/finding-logic-bugs)_
 - **[Google Project Zero shortens its disclosure deadline to 30 days by 2028](offensive/2026-11-google-project-zero-shortens-its-disclosure-deadline-to-30-d.md)** · composite **61.0** · Nov 13, 2026  

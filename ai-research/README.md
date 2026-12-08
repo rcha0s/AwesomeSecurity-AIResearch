@@ -2,7 +2,7 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_5 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [140 held for review](../REVIEW.md)._
+_5 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [139 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 

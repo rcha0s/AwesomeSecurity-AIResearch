@@ -25,7 +25,7 @@ Osservatorio Nessuno, an Italian digital rights group, found UltraMob, a cross-p
 
 **Topic:** Product Security  ·  **Domain:** Mobile & Device Security  
 **Source:** [The Hacker News](https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html)  ·  **Retrieved:** 2026-12-05  
-**Scores:** Newness 69 · Novelty 50 · Relevance 70 · Credibility 45 · **Composite 60** _(each 0-100)_  
+**Scores:** Newness 66 · Novelty 50 · Relevance 70 · Credibility 45 · **Composite 59** _(each 0-100)_  
 **Tags:** `spyware`, `ios`, `android`, `app-store`, `social-engineering`, `accessibility-abuse`, `mercenary-spyware`, `italy`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: product-security.json 'Fake Meta Ads Manager apps pass App Review then switch on remotely'; new here is UltraMob's redeem-code and Shortcut activation, fake-feature permission prompts and Android dropper.
 
