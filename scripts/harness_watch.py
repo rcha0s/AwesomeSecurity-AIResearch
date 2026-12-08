@@ -145,6 +145,16 @@ def issue_body(item: dict) -> str:
     )
 
 
+def _row(line: str) -> dict:
+    """One `--jq '... | @json'` line. `gh` prints that string raw, so it is one JSON object;
+    a quoted (double-encoded) line is read too. Anything else is no row. (The first version
+    decoded twice and crashed on the second run, once an issue existed: 2026-12-08.)"""
+    row = json.loads(line)
+    if isinstance(row, str):
+        row = json.loads(row)
+    return row if isinstance(row, dict) else {}
+
+
 def known_keys(repo: str) -> tuple[set[str], int]:
     """(every key in every `harness-radar` issue, open or closed, all pages; how many of
     those issues were opened in the last 24 hours)."""
@@ -154,7 +164,7 @@ def known_keys(repo: str) -> tuple[set[str], int]:
         "--jq",
         ".[] | {c: .created_at, b: .body} | @json",
     )
-    rows = [json.loads(json.loads(line)) for line in raw.splitlines() if line.strip()]
+    rows = [_row(line) for line in raw.splitlines() if line.strip()]
     cutoff = (c.utcnow() - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
     keys = {m for row in rows for m in KEY_RE.findall(row.get("b") or "")}
     return keys, sum(1 for row in rows if str(row.get("c") or "") >= cutoff)

@@ -98,7 +98,16 @@ def test_a_key_must_be_a_whole_line():
 
 
 def issue_lines(*rows):
-    return "\n".join(json.dumps(json.dumps(r)) for r in rows)
+    """What `gh api --jq '.[] | {...} | @json'` prints: one raw JSON object per line (checked
+    live 2026-12-08; the first version assumed a quoted string and crashed on run two)."""
+    return "\n".join(json.dumps(r) for r in rows)
+
+
+def test_known_keys_reads_what_gh_prints_raw_or_quoted(monkeypatch):
+    row = {"c": "2026-01-01T00:00:00Z", "b": "<!-- harness-key: " + "a" * 16 + " -->"}
+    for out in (json.dumps(row), json.dumps(json.dumps(row))):
+        monkeypatch.setattr(hw.hw, "_gh", lambda *a, _o=out, **k: _o)
+        assert hw.known_keys("o/r") == ({"a" * 16}, 0)
 
 
 def test_alert_dedupes_by_key_and_respects_the_run_cap(monkeypatch):
