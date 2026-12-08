@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_36 current · 3 contested · 2 superseded · 1 refuted · updated 2026-12-06_
+_36 current · 3 contested · 2 superseded · 1 refuted · updated 2026-12-08_
 
 [← Claim index](README.md) · [AI Research findings feed](../ai-research/README.md) · [Home](../README.md)
 
@@ -26,7 +26,7 @@ A harness that keeps its context append-only and its prefix stable gets cached i
 
 _Tags: `efficiency`, `cost-efficiency`, `harness`_
 
-<details><summary>Evidence (7)</summary>
+<details><summary>Evidence (8)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -37,6 +37,7 @@ _Tags: `efficiency`, `cost-efficiency`, `harness`_
 | supports | [The Cache Wars: An Empirical Study of Prompt-Cache Efficiency in Six LLM Agent Harnesses](https://agnt.gg/whitepapers/the-cache-wars-prompt-cache-efficiency-llm-agent-harnesses) | Jul 7, 2026 |
 | supports | [FlowPlan: Reducing the Token Cost of Coding Agents with Abstraction-Guided Planning and Verification](https://arxiv.org/abs/2611.13241) | Nov 9, 2026 |
 | supports | [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026/) | Aug 18, 2026 |
+| supports | [Copilot Fusion: #1 among coding agents, at one-third the cost](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) | Dec 7, 2026 |
 
 </details>
 

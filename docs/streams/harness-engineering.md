@@ -2,7 +2,7 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-12-06 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-12-08 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
@@ -23,6 +23,26 @@ This page is meant to be fetched by an agent harness, like [efficiency.md](https
 ## Cost efficiency
 
 _Token use and spend - prompt caching, context budgets, cheaper subagents and model routing, keeping tool output out of context, cost per task._
+
+### Keep the prompt prefix stable so cache reads dominate
+
+`stable-prompt-prefix-keeps-cache-reads-cheap` · current · confidence 0.80 · updated 2026-12-07 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=stable-prompt-prefix-keeps-cache-reads-cheap#claims)
+
+A harness that keeps its context append-only and its prefix stable gets cached input at roughly a tenth of the uncached price.
+
+**Do this:** Never edit earlier turns or reorder the system prompt/tools mid-session; only append.
+
+**Conditions:** Applies where the provider offers prefix caching; savings depend on cache lifetime and how often the prefix really repeats.
+
+Evidence, newest first:
+- supports: [Copilot Fusion: #1 among coding agents, at one-third the cost](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) (2026-12-07) GitHub reports that switching models mid-session re-bills the history and hurt cache hits in early routing telemetry, so Copilot Fusion keeps one root model by default (vendor-published numbers, not independently reproduced).
+- supports: [FlowPlan: Reducing the Token Cost of Coding Agents with Abstraction-Guided Planning and Verification](https://arxiv.org/abs/2611.13241) (2026-11-09) Claude Code on SWE-bench Pro averaged 3.7 million tokens per issue, 98% of them cache reads, so cache price dominates long runs.
+- supports: [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026/) (2026-08-18) The cache only hits when the previous context is resent unchanged; a summary shortens the prefix by changing it, so the cache misses.
+- supports: [The Cache Wars: An Empirical Study of Prompt-Cache Efficiency in Six LLM Agent Harnesses](https://agnt.gg/whitepapers/the-cache-wars-prompt-cache-efficiency-llm-agent-harnesses) (2026-07-07) Pause test across six harnesses: those with 1-hour cache markers kept about 86% cache hits after a 390-second idle gap, those with 5-minute markers re-bought their whole context. Single trial per cell; the author's company makes one of the…
+- supports: [Manus: Context Engineering for AI Agents Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025-07-18) "If I had to choose just one metric, I'd argue that the KV-cache hit rate is the single most important metric for a production-stage AI agent."
+- supports: [Manus: Context Engineering for AI Agents Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025-07-18) "Make your context append-only."
+- supports: [Anthropic API docs: prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) "Cache read tokens are 0.1 times the base input tokens price (see the table footnote for per-model exceptions)."
+- supports: [Claude Code docs: best practices](https://code.claude.com/docs/en/best-practices) "That’s discounted while the cache is warm and full price once it expires."
 
 ### Use one-hour cache markers when sessions pause over five minutes
 
@@ -64,25 +84,6 @@ On the same model and task, the harness alone changed cost up to about 2x at sim
 Evidence, newest first:
 - supports: [System Optimizations for Cost-Efficient Agent Harnesses](https://arxiv.org/abs/2611.12122) (2026-11-09) Harness choices changed cost by up to 2.6x on the same model and task while barely moving accuracy; Claude Code and Codex easily reached 2x the cost of a basic harness.
 - supports: [Harness Overhead Benchmark: How Many Tokens 11 Coding Agents Burn Before the Test Starts](https://testdino.com/blog/harness-overhead-benchmark) (2026-10-09) A one-word prompt cost 1,894 to 31,798 input tokens across 11 coding agents, a 16.8x spread.
-
-### Keep the prompt prefix stable so cache reads dominate
-
-`stable-prompt-prefix-keeps-cache-reads-cheap` · current · confidence 0.80 · updated 2026-11-09 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=stable-prompt-prefix-keeps-cache-reads-cheap#claims)
-
-A harness that keeps its context append-only and its prefix stable gets cached input at roughly a tenth of the uncached price.
-
-**Do this:** Never edit earlier turns or reorder the system prompt/tools mid-session; only append.
-
-**Conditions:** Applies where the provider offers prefix caching; savings depend on cache lifetime and how often the prefix really repeats.
-
-Evidence, newest first:
-- supports: [FlowPlan: Reducing the Token Cost of Coding Agents with Abstraction-Guided Planning and Verification](https://arxiv.org/abs/2611.13241) (2026-11-09) Claude Code on SWE-bench Pro averaged 3.7 million tokens per issue, 98% of them cache reads, so cache price dominates long runs.
-- supports: [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026/) (2026-08-18) The cache only hits when the previous context is resent unchanged; a summary shortens the prefix by changing it, so the cache misses.
-- supports: [The Cache Wars: An Empirical Study of Prompt-Cache Efficiency in Six LLM Agent Harnesses](https://agnt.gg/whitepapers/the-cache-wars-prompt-cache-efficiency-llm-agent-harnesses) (2026-07-07) Pause test across six harnesses: those with 1-hour cache markers kept about 86% cache hits after a 390-second idle gap, those with 5-minute markers re-bought their whole context. Single trial per cell; the author's company makes one of the…
-- supports: [Manus: Context Engineering for AI Agents Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025-07-18) "If I had to choose just one metric, I'd argue that the KV-cache hit rate is the single most important metric for a production-stage AI agent."
-- supports: [Manus: Context Engineering for AI Agents Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025-07-18) "Make your context append-only."
-- supports: [Anthropic API docs: prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) "Cache read tokens are 0.1 times the base input tokens price (see the table footnote for per-model exceptions)."
-- supports: [Claude Code docs: best practices](https://code.claude.com/docs/en/best-practices) "That’s discounted while the cache is warm and full price once it expires."
 
 ### Keep intermediate tool results out of the model context
 

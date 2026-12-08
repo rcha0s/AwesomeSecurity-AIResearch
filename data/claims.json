@@ -1245,10 +1245,18 @@
           "title": "MemoryTrap: persistent memory poisoning in AI coding agents (OWASP ASI06)",
           "source_name": "OWASP GenAI Security Project",
           "published": "2026-05-14"
+        },
+        {
+          "stance": "supports",
+          "url": "http://arxiv.org/abs/2612.06851v1",
+          "title": "Asynchronous Agentic Poisoning",
+          "published": "2026-12-04",
+          "note": "A provider-side fine-tuned model writes hidden markers into its own outputs; memory evolution stores them and later retrieval triggers attacker-specified behavior (authors report harmful rate from under 5% to around 90%; abstract only).",
+          "source_name": "arXiv"
         }
       ],
       "first_seen": "2024-05-22",
-      "last_reviewed": "2026-10-22",
+      "last_reviewed": "2026-12-07",
       "guidance": "Gate what enters long-term memory with a policy check, not a post-hoc filter. Treat memory writes as security-relevant.",
       "tags": [
         "memory",
@@ -2777,10 +2785,18 @@
           "published": "2026-08-18",
           "note": "The cache only hits when the previous context is resent unchanged; a summary shortens the prefix by changing it, so the cache misses.",
           "source_name": "Louis-François Bouchard"
+        },
+        {
+          "stance": "supports",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+          "published": "2026-12-07",
+          "note": "GitHub reports that switching models mid-session re-bills the history and hurt cache hits in early routing telemetry, so Copilot Fusion keeps one root model by default (vendor-published numbers, not independently reproduced).",
+          "source_name": "GitHub"
         }
       ],
       "first_seen": "2025-07-18",
-      "last_reviewed": "2026-11-18",
+      "last_reviewed": "2026-12-07",
       "added_on": "2026-10-28",
       "changed_on": "2026-10-28",
       "title": "Keep the prompt prefix stable so cache reads dominate",

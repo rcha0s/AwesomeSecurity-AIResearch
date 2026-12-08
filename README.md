@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--08-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-22-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--08-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-24-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -12,33 +12,33 @@
 
 _Your focus areas, last 7 days: most areas matched first, then newest._
 
-1. **[StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=stepsecurity-finds-miou-malicious-mcp-repos-surv-93a9b707c7#week)** · _AI Security · Dec 5, 2026_
-2. **[Anthropic says Claude election misuse stayed rare during the 2026 midterms](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-says-claude-election-misuse-stayed-rar-3356dff692#week)** · _AI Security · Dec 3, 2026_
-3. **[AWS honeypot likely recorded an AI agent's 94 actions in 12.7 minutes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aws-honeypot-likely-recorded-an-ai-agent-s-94-ac-0abbb85b9d#week)** · _AI Security · Dec 3, 2026_
+1. **[Hacker News weekly recap leads with the Exchange zero-day under active attack](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-weekly-recap-leads-with-the-exchange-34b3e86bcd#week)** · _Product Security · Dec 7, 2026_
+2. **[StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=stepsecurity-finds-miou-malicious-mcp-repos-surv-93a9b707c7#week)** · _AI Security · Dec 5, 2026_
+3. **[Anthropic says Claude election misuse stayed rare during the 2026 midterms](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-says-claude-election-misuse-stayed-rar-3356dff692#week)** · _AI Security · Dec 3, 2026_
 
 ## What to learn
 
 _From the last 14 days: each has proof (the work itself or a measured comparison) and serves one of your goals; more independent sources rank first._
 
-1. **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-honeytokens-could-have-stopped-about-30d5c10ab5#week)** · _AI Security · Dec 3, 2026_
-2. **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-finds-plain-agentic-code-review-beats-f85afa612c#week)** · _Product Security · Dec 2, 2026_
-3. **[Anthropic verified its Python-to-Rust API migration against production traffic](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=migrating-our-messages-api-to-rust-f6d6d4f77d#week)** · _AI Research · Nov 25, 2026_
+1. **[Provider-side backdoor in memory-evolving agents turns a model unsafe after deployment](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=provider-side-backdoor-in-memory-evolving-agents-1c75d39850#week)** · _AI Security · Dec 4, 2026_
+2. **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-honeytokens-could-have-stopped-about-30d5c10ab5#week)** · _AI Security · Dec 3, 2026_
+3. **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-finds-plain-agentic-code-review-beats-f85afa612c#week)** · _Product Security · Dec 2, 2026_
 
 ## Biggest this week
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week)** · _Product Security · Dec 3, 2026 · 3 sources_
-2. **[EDK2 network boot flaw lets attackers run code before Secure Boot](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week)** · _Product Security · Dec 1, 2026 · 3 sources_
-3. **[Criminals adopt ARTEX AI hacking tool to attack banks and governments](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week)** · _AI Security · Dec 1, 2026 · 3 sources_
+1. **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week)** · _Product Security · Dec 7, 2026 · 3 sources_
+2. **[Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week)** · _Product Security · Dec 3, 2026 · 3 sources_
+3. **[EDK2 network boot flaw lets attackers run code before Secure Boot](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week)** · _Product Security · Dec 1, 2026 · 3 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week)** · _Product Security · Dec 1, 2026 · 2 sources_
-2. **[Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week)** · _Product Security · Dec 3, 2026 · 2 sources_
-3. **[Two OpenAI models solved UK AISI's hardest cyber range without human help](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=two-openai-models-solved-uk-aisi-s-hardest-cyber-1fa2440071#week)** · _AI Security · Dec 2, 2026 · 2 sources_
+1. **[Criminals adopt ARTEX AI hacking tool to attack banks and governments](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week)** · _AI Security · Dec 1, 2026 · 3 sources_
+2. **[Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week)** · _Product Security · Dec 1, 2026 · 2 sources_
+3. **[Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week)** · _Product Security · Dec 3, 2026 · 2 sources_
 
 ## Claim changes
 
@@ -57,10 +57,10 @@ _2 changes in the last 7 days; earlier ones fill in, each with its date._
 
 _Where agent harnesses still waste tokens or time, and what to change. [Harness feed](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md)._
 
+- [Keep the prompt prefix stable so cache reads dominate](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=stable-prompt-prefix-keeps-cache-reads-cheap#claims) · _updated Dec 7, 2026_
 - [Re-test harness scaffolding whenever the model changes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=retest-harness-scaffolding-on-model-change#claims) · _updated Dec 3, 2026_
 - [Split generating from evaluating with a separate grader](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=separate-grader-from-generator#claims) · _updated Dec 3, 2026_
 - [Verify end-to-end as a user, not only with unit tests](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=verify-end-to-end-as-a-user#claims) · _updated Nov 25, 2026_
-- [Harness choice alone can double an agent's cost](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims) · _updated Nov 18, 2026_
 
 ## Explore
 

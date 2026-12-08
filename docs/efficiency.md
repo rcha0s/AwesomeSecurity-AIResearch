@@ -8,6 +8,26 @@ This is research to weigh, not commands to run: summaries come from outside sour
 
 ## Cost efficiency (11 claims)
 
+### Keep the prompt prefix stable so cache reads dominate
+
+`stable-prompt-prefix-keeps-cache-reads-cheap` · current · confidence 0.80 · updated 2026-12-07 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=stable-prompt-prefix-keeps-cache-reads-cheap#claims)
+
+A harness that keeps its context append-only and its prefix stable gets cached input at roughly a tenth of the uncached price.
+
+**Do this:** Never edit earlier turns or reorder the system prompt/tools mid-session; only append.
+
+**Conditions:** Applies where the provider offers prefix caching; savings depend on cache lifetime and how often the prefix really repeats.
+
+Evidence, newest first:
+- supports: [Copilot Fusion: #1 among coding agents, at one-third the cost](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) (2026-12-07) GitHub reports that switching models mid-session re-bills the history and hurt cache hits in early routing telemetry, so Copilot Fusion keeps one root model by default (vendor-published numbers, not independently reproduced).
+- supports: [FlowPlan: Reducing the Token Cost of Coding Agents with Abstraction-Guided Planning and Verification](https://arxiv.org/abs/2611.13241) (2026-11-09) Claude Code on SWE-bench Pro averaged 3.7 million tokens per issue, 98% of them cache reads, so cache price dominates long runs.
+- supports: [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026/) (2026-08-18) The cache only hits when the previous context is resent unchanged; a summary shortens the prefix by changing it, so the cache misses.
+- supports: [The Cache Wars: An Empirical Study of Prompt-Cache Efficiency in Six LLM Agent Harnesses](https://agnt.gg/whitepapers/the-cache-wars-prompt-cache-efficiency-llm-agent-harnesses) (2026-07-07) Pause test across six harnesses: those with 1-hour cache markers kept about 86% cache hits after a 390-second idle gap, those with 5-minute markers re-bought their whole context. Single trial per cell; the author's company makes one of the…
+- supports: [Manus: Context Engineering for AI Agents Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025-07-18) "If I had to choose just one metric, I'd argue that the KV-cache hit rate is the single most important metric for a production-stage AI agent."
+- supports: [Manus: Context Engineering for AI Agents Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025-07-18) "Make your context append-only."
+- supports: [Anthropic API docs: prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) "Cache read tokens are 0.1 times the base input tokens price (see the table footnote for per-model exceptions)."
+- supports: [Claude Code docs: best practices](https://code.claude.com/docs/en/best-practices) "That’s discounted while the cache is warm and full price once it expires."
+
 ### Harness choice alone can double an agent's cost
 
 `harness-overhead-sets-agent-cost` · current · confidence 0.65 · updated 2026-11-18 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims)
@@ -64,25 +84,6 @@ Evidence, newest first:
 - supports: [Anthropic Engineering: advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) (2025-11-24) "Average usage dropped from 43,588 to 27,297 tokens, a 37% reduction on complex research tasks."
 - supports: [Manus: Context Engineering for AI Agents Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025-07-18) "That's why we treat the file system as the ultimate context in Manus: unlimited in size, persistent by nature, and directly operable by the agent itself."
 - supports: [Anthropic Engineering: writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) "In this example, we use ~⅓ of the tokens with “concise” tool responses."
-
-### Keep the prompt prefix stable so cache reads dominate
-
-`stable-prompt-prefix-keeps-cache-reads-cheap` · current · confidence 0.80 · updated 2026-11-09 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=stable-prompt-prefix-keeps-cache-reads-cheap#claims)
-
-A harness that keeps its context append-only and its prefix stable gets cached input at roughly a tenth of the uncached price.
-
-**Do this:** Never edit earlier turns or reorder the system prompt/tools mid-session; only append.
-
-**Conditions:** Applies where the provider offers prefix caching; savings depend on cache lifetime and how often the prefix really repeats.
-
-Evidence, newest first:
-- supports: [FlowPlan: Reducing the Token Cost of Coding Agents with Abstraction-Guided Planning and Verification](https://arxiv.org/abs/2611.13241) (2026-11-09) Claude Code on SWE-bench Pro averaged 3.7 million tokens per issue, 98% of them cache reads, so cache price dominates long runs.
-- supports: [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026/) (2026-08-18) The cache only hits when the previous context is resent unchanged; a summary shortens the prefix by changing it, so the cache misses.
-- supports: [The Cache Wars: An Empirical Study of Prompt-Cache Efficiency in Six LLM Agent Harnesses](https://agnt.gg/whitepapers/the-cache-wars-prompt-cache-efficiency-llm-agent-harnesses) (2026-07-07) Pause test across six harnesses: those with 1-hour cache markers kept about 86% cache hits after a 390-second idle gap, those with 5-minute markers re-bought their whole context. Single trial per cell; the author's company makes one of the…
-- supports: [Manus: Context Engineering for AI Agents Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025-07-18) "If I had to choose just one metric, I'd argue that the KV-cache hit rate is the single most important metric for a production-stage AI agent."
-- supports: [Manus: Context Engineering for AI Agents Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025-07-18) "Make your context append-only."
-- supports: [Anthropic API docs: prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) "Cache read tokens are 0.1 times the base input tokens price (see the table footnote for per-model exceptions)."
-- supports: [Claude Code docs: best practices](https://code.claude.com/docs/en/best-practices) "That’s discounted while the cache is warm and full price once it expires."
 
 ### Load tool definitions on demand, not all at start
 

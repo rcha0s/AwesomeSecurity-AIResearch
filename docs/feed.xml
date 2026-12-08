@@ -10,6 +10,13 @@
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week</id>
+    <title>Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access</title>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week" rel="alternate" type="text/html" />
+    <summary type="text">Confirm the Exchange emergency mitigation is actually applied on every server, especially any where it was removed or blocked after the July update, and retire unsupported 2016/2019 servers.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week</id>
     <title>Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT</title>
     <updated>2026-12-03T00:00:00Z</updated>
@@ -73,18 +80,11 @@
     <summary type="text">Run any AI testing agent in an isolated, least-privilege, throwaway environment, because content it fetches can run code in its own container.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=probe-that-detects-prompt-injection-does-not-pre-c61bf04c89#week</id>
-    <title>Probe that detects prompt injection does not predict agent execution, study finds</title>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=probe-that-detects-prompt-injection-does-not-pre-c61bf04c89#week" rel="alternate" type="text/html" />
-    <summary type="text">Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=italian-spyware-vendor-hid-ultramob-in-an-app-st-75f5a872e7#week</id>
-    <title>Italian spyware vendor hid UltraMob in an App Store app</title>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=italian-spyware-vendor-hid-ultramob-in-an-app-st-75f5a872e7#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat official app stores as filtered, not clean: for high-risk users, limit sideloading, review app permissions and keep iOS updated.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=doordash-discloses-user-data-theft-by-attackers-a88f9ff4f6#week</id>
+    <title>DoorDash discloses user data theft by attackers using automated AI tools</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=doordash-discloses-user-data-theft-by-attackers-a88f9ff4f6#week" rel="alternate" type="text/html" />
+    <summary type="text">Attackers used automated AI tools against a large consumer platform for over a month before detection, so expect targeted phishing from the stolen contact data.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>
