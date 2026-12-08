@@ -17,7 +17,17 @@ from pathlib import Path
 
 import content_checks
 import pytest
-from test_run_scan import SECRET, commit_main, gh_calls, git, ledger_rows, open_budget
+from test_run_scan import (
+    SECRET,
+    commit_main,
+    finished_first_scan,
+    gh_calls,
+    git,
+    ledger_rows,
+    open_budget,
+    seed_ledger,
+    utc_today,
+)
 
 FAKE_CLAUDE = """#!/bin/sh
 printf '%s\\n' "$@" > "$CLAUDE_ARGS"
@@ -426,3 +436,60 @@ def test_a_tick_whose_guard_check_errors_logs_why_without_an_alert(scan_repo, tm
     assert res.returncode == 0 and args == []
     assert "tick: guard check failed" in (work / "data/_scan.log").read_text()
     assert "scan-failure" not in gh_calls(env)
+
+
+# ---------------------------------------------------------------- the day's second scan (2026-12-08)
+
+STUB_LEARN = """import sys
+if "--due" in sys.argv:
+    raise SystemExit(0)
+open("learn_ran", "w").write("x")
+print("Weekly learn list: 3 items.")
+"""
+# TZ=UTC: the local date must be the UTC budget day, whatever the clock says here.
+TICK = {"TZ": "UTC", "SCAN_NOT_BEFORE": "00:00"}
+
+
+def slot2_repo(scan_repo, tmp_path):
+    """Slot 1 finished today; the weekly jobs are stubbed to be due and leave a marker."""
+    work, origin, env = scan_repo
+    (work / "scripts" / "weekly_digest.py").write_text(STUB_DIGEST)
+    (work / "scripts" / "weekly_learn.py").write_text(STUB_LEARN)
+    (work / "scripts" / "run_weekly_research.sh").write_text("touch research_ran\n")
+    commit_main(work, "stub the weekly jobs")
+    open_budget(work, monthly_cap_usd="10.0", uncalibrated_run_usd="2.0", daily_runs="2")
+    day = utc_today()
+    seed_ledger(work, tmp_path, finished_first_scan(day))
+    return work, origin, env, day
+
+
+def test_a_tick_past_slot2_runs_the_second_scan_without_the_weekly_jobs(scan_repo, tmp_path):
+    work, origin, env, day = slot2_repo(scan_repo, tmp_path)
+    res, args = run_local(
+        work, env, tmp_path, **TICK, SCAN_SLOT2_NOT_BEFORE="00:00", GH_SLOT1_MERGED="1",
+        FAKE_ANALYSIS="1", FAKE_TOUCH="1",
+    )  # fmt: skip
+    assert res.returncode == 0, res.stdout + res.stderr + (work / "data/_scan.log").read_text()
+    assert args, "the second scan's session never ran"
+    slot2 = [(r["kind"], r["date"]) for r in ledger_rows(origin) if r.get("slot") == 2]
+    assert slot2 == [("reserve", day), ("actual", day), ("done", day)]
+    assert git(origin, "branch", "--list", "claude/*").split() == [f"claude/scan-{day}-local-2"]
+    wt = tmp_path / "scan-worktree"
+    for marker in ("digest_ran", "learn_ran", "research_ran"):
+        assert not (wt / marker).exists(), f"{marker}: a weekly job ran in the second scan"
+
+
+def test_no_tick_runs_the_second_scan_early_or_before_the_first_pr_merged(scan_repo, tmp_path):
+    work, origin, env, day = slot2_repo(scan_repo, tmp_path)
+    res, args = run_local(work, env, tmp_path, **TICK)  # no slot 2 time: never asked
+    assert res.returncode == 0 and args == []
+    assert "pulls?state=closed" not in gh_calls(env)
+    res, args = run_local(work, env, tmp_path, **TICK, SCAN_SLOT2_NOT_BEFORE="00:00")
+    assert res.returncode == 0 and args == []  # slot 1's PR is not merged
+    assert "pulls?state=closed" in gh_calls(env)
+    log = (work / "data/_scan.log").read_text()
+    assert "tick: second scan not started: the day's first scan PR is not merged" in log
+    assert "scan-failure" not in gh_calls(env)  # routine: no alert
+    res, args = run_local(work, env, tmp_path, **TICK, SCAN_SLOT2_NOT_BEFORE="0930")
+    assert res.returncode == 0 and args == []  # a malformed time never comes
+    assert ledger_rows(origin) == finished_first_scan(day)  # nothing reserved

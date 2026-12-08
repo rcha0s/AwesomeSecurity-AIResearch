@@ -623,3 +623,251 @@ def test_a_live_newest_catch_up_is_still_charged_its_ceiling():
         row("A2", TODAY, "reserve", 32.0, stories=0),  # the newest: may still be running
     ]
     assert budget.catchup_spend(runs, cfg, MONTH) == 32.0
+
+
+# ---------------------------------------------------------------- the day's second scan (2026-12-08)
+# budget.daily_runs: 2 lets the local runner finish a second daily scan ("slot 2") once the
+# first finished and its PR is merged, while the local date is still the UTC budget day.
+
+SLOTS = {**CATCHUP, "daily_runs": 2}
+MERGED = {"slot": 2, "local_day": TODAY, "slot1_merged": True}
+
+
+def first_scan(run_id="F1", cost=4.0) -> list[dict]:
+    """The day's first scan, finished: reserved, measured, done."""
+    reserve = row(run_id, date=TODAY, kind="reserve", cost=32.0, stories=0)
+    return [
+        reserve,
+        {**reserve, "kind": "actual", "cost_usd": cost, "stories": 8},
+        {**reserve, "kind": "done", "cost_usd": 0, "stories": 8},
+    ]
+
+
+def second(run_id="S1", kind="reserve", cost=32.0, **extra) -> dict:
+    """A slot 2 row, as `reserve --slot 2` writes it (actual and done copy `slot`)."""
+    return {**row(run_id, date=TODAY, kind=kind, cost=cost, stories=0), "slot": 2, **extra}
+
+
+def test_the_second_scan_runs_after_a_finished_merged_first_scan():
+    ok, reason = budget.check(first_scan(), SLOTS, "local", TODAY, **MERGED)
+    assert ok and reason.startswith("second scan:") and "catch-up" not in reason, reason
+    assert budget.clip_to_catchup(32.0, first_scan(), SLOTS, "local", TODAY, slot=2) == 32.0
+    assert budget.session_budget(first_scan(), SLOTS, "local", TODAY, slot=2)[0] == 25.6
+
+
+@pytest.mark.parametrize(
+    "runs,settings_,over,needle",
+    [
+        (first_scan(), CATCHUP, {}, "daily_runs is not 2"),  # key absent
+        (first_scan(), {**CATCHUP, "daily_runs": 1}, {}, "daily_runs is not 2"),
+        (first_scan(), {**CATCHUP, "daily_runs": True}, {}, "daily_runs is not 2"),  # YAML yes
+        (first_scan(), {**CATCHUP, "daily_runs": "2"}, {}, "daily_runs is not 2"),
+        ([], SLOTS, {}, "first scan has not finished"),
+        (first_scan()[:2], SLOTS, {}, "first scan has not finished"),  # measured, no done row
+        ([killed("F1")], SLOTS, {}, "first scan has not finished"),
+        (first_scan(), SLOTS, {"slot1_merged": False}, "PR is not merged"),
+        (first_scan(), SLOTS, {"local_day": "2026-07-14"}, "is not the budget day"),  # after 16:00 PT
+        (first_scan(), SLOTS, {"local_day": None}, "is not the budget day"),  # never asked
+        (first_scan() + [second(), second(kind="done", cost=0)], SLOTS, {}, "2 scans already"),
+        (first_scan(), {**SLOTS, "monthly_cap_usd": None}, {}, "monthly_cap_usd"),
+    ],
+)  # fmt: skip
+def test_the_second_scan_is_refused(runs, settings_, over, needle):
+    ok, reason = budget.check(runs, settings_, "local", TODAY, **{**MERGED, **over})
+    assert not ok and needle in reason, reason
+
+
+def test_the_second_scan_is_local_only():
+    cloud = [{**r, "runner": "cloud"} for r in first_scan()]
+    for runner in budget.RUNNERS:
+        ok, reason = budget.check(cloud, SLOTS, runner, TODAY, **MERGED)
+        assert ok == (runner == "local"), reason
+
+
+def test_daily_runs_means_at_most_two():
+    assert budget.daily_runs({}) == 1
+    assert budget.daily_runs({"daily_runs": 0}) == 1
+    assert budget.daily_runs({"daily_runs": 2}) == 2
+    assert budget.daily_runs({"daily_runs": 5}) == 2  # only two slots exist
+
+
+def test_the_first_scan_keeps_every_rule_with_the_second_scan_on():
+    """Slot 1's answers are the same whether daily_runs is absent, 1 or 2, on every day shape."""
+    empty = row("E1", date=TODAY, kind="reserve", cost=32.0, stories=0)
+    days = [
+        [],
+        [killed()],
+        first_scan(),
+        [empty, {**empty, "kind": "actual", "cost_usd": 0.4, "outcome": "analysis-empty"}],
+        [empty, {**empty, "kind": "actual", "cost_usd": 1.5, "outcome": "analysis-empty"}],
+        spent_catchup(45.0) + [killed()],
+        first_scan() + [second(), second(kind="actual", cost=3.0)],  # slot 2 rows present
+    ]
+    configs = [CATCHUP, {**CATCHUP, "daily_runs": 1}, SLOTS]
+    for runs in days:
+        answers = {
+            (
+                budget.check(runs, cfg, "local", TODAY),
+                budget.check(runs, cfg, "cloud", TODAY),
+                budget.is_catchup(runs, cfg, "local", TODAY),
+                budget.clip_to_catchup(32.0, runs, cfg, "local", TODAY),
+                budget.session_budget(runs, cfg, "local", TODAY),
+                budget.catchup_spend(runs, cfg, MONTH),
+            )
+            for cfg in configs
+        }
+        assert len(answers) == 1, (runs, answers)
+
+
+def test_a_finished_second_scan_still_blocks_the_first_slot():
+    runs = first_scan() + [second(), second(kind="done", cost=0)]
+    ok, reason = budget.check(runs, SLOTS, "local", TODAY)
+    assert not ok and "already finished" in reason
+
+
+def test_a_normal_second_scan_is_never_charged_to_the_catch_up_pool():
+    runs = first_scan() + [second(), second(kind="actual", cost=3.0)]
+    assert budget.catchup_spend(runs, SLOTS, MONTH) == 0.0
+    assert not budget.is_catchup(runs + [second(kind="done", cost=0)], SLOTS, "local", TODAY, 2)
+
+
+def test_a_killed_second_scan_gets_one_catch_up_inside_the_pool():
+    runs = spent_catchup(40.0) + first_scan() + [second("S1")]  # pool: $10 left; S1 killed
+    assert budget.is_catchup(runs, SLOTS, "local", TODAY, slot=2)
+    assert not budget.is_catchup(runs, SLOTS, "local", TODAY)  # slot 1 finished: no catch-up
+    ok, reason = budget.check(runs, SLOTS, "local", TODAY, **MERGED)
+    assert ok and "second scan, catch-up run" in reason and "$10.00" in reason, reason
+    assert budget.clip_to_catchup(32.0, runs, SLOTS, "local", TODAY, slot=2) == 10.0
+    assert budget.session_budget(runs, SLOTS, "local", TODAY, slot=2)[0] == 8.0  # $10 x 0.8
+    # The catch-up reserves (clipped) and is killed too: no third run, and it drew the pool.
+    runs.append(second("S2", cost=10.0))
+    ok, reason = budget.check(runs, SLOTS, "local", TODAY, **MERGED)
+    assert not ok and "second scan already tried" in reason and "caught up once" in reason
+    assert budget.catchup_spend(runs, SLOTS, MONTH) == 50.0  # 40 earlier + S2's 10
+
+
+def test_a_spent_pool_starts_no_second_scan_catch_up():
+    runs = spent_catchup(49.5) + first_scan() + [second("S1")]
+    ok, reason = budget.check(runs, SLOTS, "local", TODAY, **MERGED)
+    assert not ok and "pool spent" in reason, reason
+
+
+def test_a_cheap_empty_second_scan_gets_exactly_one_retry_off_the_pool():
+    empty = second("S1", kind="actual", cost=0.4, outcome="analysis-empty")
+    runs = first_scan() + [second("S1"), empty]
+    ok, reason = budget.check(runs, SLOTS, "local", TODAY, **MERGED)
+    assert ok and "catch-up" not in reason, reason
+    assert not budget.is_catchup(runs, SLOTS, "local", TODAY, slot=2)
+    runs.append(second("S1-retry"))
+    assert budget.catchup_spend(runs, SLOTS, MONTH) == 0.0  # the retry is not a catch-up
+    ok, reason = budget.check(runs, SLOTS, "local", TODAY, **MERGED)
+    assert not ok and "caught up once" in reason, reason
+
+
+def test_a_dear_empty_second_scan_is_not_run_again():
+    dear = second("S1", kind="actual", cost=1.5, outcome="analysis-empty")
+    runs = first_scan() + [second("S1"), dear]
+    ok, reason = budget.check(runs, SLOTS, "local", TODAY, **MERGED)
+    assert not ok and "not run again" in reason, reason
+
+
+def test_a_first_scan_catch_up_does_not_count_as_the_second_scans_try():
+    """Slot 1 was killed, caught up and finished: slot 2 still has its own first run."""
+    runs = [killed("F0")] + first_scan("F1")
+    ok, reason = budget.check(runs, SLOTS, "local", TODAY, **MERGED)
+    assert ok and "catch-up" not in reason, reason
+    assert budget.catchup_spend(runs, SLOTS, MONTH) == 4.0  # F1 was slot 1's catch-up
+
+
+def test_the_second_scan_must_fit_the_month():
+    runs = [row("m", date="2026-07-02", cost=590.0, stories=8)] + first_scan()
+    ok, reason = budget.check(runs, SLOTS, "local", TODAY, **MERGED)
+    assert not ok and "exceeds" in reason, reason
+
+
+def test_yesterdays_second_scan_never_touches_todays_first():
+    yesterday = "2026-07-14"
+    runs = [{**r, "date": yesterday} for r in first_scan() + [second("S1")]]  # S1 killed
+    assert budget.check(runs, SLOTS, "local", TODAY)[0]
+    assert not budget.is_catchup(runs, SLOTS, "local", TODAY)
+
+
+def test_a_slot_on_a_row_is_two_and_never_on_a_backfill():
+    budget.validate_row(second())
+    for bad in (3, 1, "2", True, 2.0):
+        with pytest.raises(budget.LedgerError):
+            budget.validate_row(second(slot=bad))
+    with pytest.raises(budget.LedgerError):
+        budget.validate_row(second(backfill="2026-07-01..2026-07-07"))
+
+
+def test_the_spend_report_names_the_second_scan():
+    runs = first_scan() + [second(), second(kind="actual", cost=3.0)]
+    report = budget.spend_report(runs, SLOTS, MONTH)
+    assert "| local (second scan) | `S1` |" in report and "| local | `F1` |" in report
+
+
+def slots_config(tmp_path, daily_runs="2", pool="5.0") -> str:
+    cfg = tmp_path / "config.yaml"
+    cfg.write_text(
+        "limits:\n  max_stories_per_run: 4\n"
+        "budget:\n  monthly_cap_usd: 50.0\n  usd_per_story: null\n  uncalibrated_run_usd: 2.0\n"
+        f"  catchup_monthly_usd: {pool}\n  daily_runs: {daily_runs}\n"
+    )
+    return str(cfg)
+
+
+def cli(cfg: str, *args: str) -> int:
+    return budget.main(["--config", cfg, *args])
+
+
+def test_cli_second_scan_cycle(tmp_path, monkeypatch, capsys):
+    ledger = tmp_path / "ledger.json"
+    common.save_json(ledger, {"runs": first_scan()})
+    monkeypatch.setenv("BUDGET_LEDGER", str(ledger))
+    cfg = slots_config(tmp_path)
+    slot2 = ["check", "--runner", "local", "--slot", "2", "--local-day", TODAY]
+    assert cli(cfg, *slot2) == budget.SKIP_EXIT  # merged defaults to no
+    assert cli(cfg, *slot2, "--slot1-merged", "no") == budget.SKIP_EXIT
+    assert cli(cfg, *slot2, "--slot1-merged", "yes") == 0
+    assert cli(cfg, "reserve", "--runner", "local", "--run-id", "S1", "--slot", "2") == 0
+    cli(cfg, "actual", "--run-id", "S1", "--stories", "3", "--cost-usd", "1.1")
+    cli(cfg, "done", "--run-id", "S1", "--stories", "3")
+    rows = common.load_json(ledger)["runs"][3:]
+    kinds = [(r["kind"], r.get("slot")) for r in rows]
+    assert kinds == [("reserve", 2), ("actual", 2), ("done", 2)]
+    capsys.readouterr()
+    assert cli(cfg, "run-info", "--run-id", "S1") == 0
+    assert capsys.readouterr().out.strip() == f"{TODAY} 2"
+    cli(cfg, "run-info", "--run-id", "F1")
+    assert capsys.readouterr().out.strip() == f"{TODAY} 1"
+    assert cli(cfg, *slot2, "--slot1-merged", "yes") == budget.SKIP_EXIT  # both slots done
+    assert cli(cfg, "check", "--runner", "local") == budget.SKIP_EXIT
+
+
+def test_cli_second_scan_refuses_repeat_backfill_and_cloud(tmp_path, monkeypatch):
+    ledger = tmp_path / "ledger.json"
+    common.save_json(ledger, {"runs": first_scan()})
+    monkeypatch.setenv("BUDGET_LEDGER", str(ledger))
+    cfg = slots_config(tmp_path)
+    slot2 = ["check", "--runner", "local", "--slot", "2", "--local-day", TODAY]
+    with pytest.raises(SystemExit, match="allow-repeat"):
+        cli(cfg, *slot2, "--slot1-merged", "yes", "--allow-repeat")
+    with pytest.raises(SystemExit, match="never a backfill"):
+        cli(cfg, "reserve", "--runner", "cloud", "--run-id", "S1", "--slot", "2")
+    with pytest.raises(SystemExit):
+        cli(cfg, "run-info", "--run-id", "nope")
+    assert len(common.load_json(ledger)["runs"]) == 3  # nothing reserved
+
+
+def test_cli_second_scan_catch_up_session_is_capped_by_the_pool(tmp_path, monkeypatch, capsys):
+    ledger = tmp_path / "ledger.json"
+    common.save_json(ledger, {"runs": first_scan() + [second("S1", cost=2.0)]})  # S1 killed
+    monkeypatch.setenv("BUDGET_LEDGER", str(ledger))
+    cfg = slots_config(tmp_path, pool="2.0")
+    capsys.readouterr()
+    # Ceiling: F1's $4 over 8 stories, capped at 4 a run = $1/story x 4 = $4.
+    cli(cfg, "session-limits", "--runner", "local", "--slot", "2")
+    assert capsys.readouterr().out.strip() == "1.60 150"  # min($4 x 0.8, pool $2 x 0.8)
+    cli(cfg, "session-limits", "--runner", "local")  # slot 1 finished: never a catch-up
+    assert capsys.readouterr().out.strip() == "3.20 150"

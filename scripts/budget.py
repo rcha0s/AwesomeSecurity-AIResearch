@@ -42,8 +42,22 @@ enforces the campaign config.yaml `backfill:` approves on main: chunks inside
 its window, none overlapping a finished chunk, at most `max_runs` started and
 `max_usd` charged (this run's ceiling included), and the monthly cap.
 
+The day's second scan (2026-12-08): with `budget.daily_runs: 2` the local runner may
+finish a second daily scan on the same UTC day ("slot 2"). `check --slot 2` admits it
+only when the day's first scan has a `done` row, the second has none, the first scan's
+PR is merged (`--slot1-merged yes`, which run_scan.sh asks GitHub for), and the local
+date is still the UTC budget day (`--local-day`: after 16:00 Pacific the UTC day has
+turned). A slot 2 reservation carries `slot: 2` (its actual and done rows copy it), so
+the day rules (one cheap analysis-empty retry or one catch-up inside the pool) apply to
+each slot on its own: slot 2's first run is never charged to the catch-up pool, and its
+one extra run is clipped to the pool like any catch-up. Rows without `slot` are slot 1,
+which keeps every rule it had; with the key absent or 1, nothing changes.
+
 Usage:
     python scripts/budget.py --config CFG check --runner cloud     # exit 0 go, 3 skip
+    python scripts/budget.py --config CFG check --runner local --slot 2 \
+        --local-day 2026-12-08 --slot1-merged yes                  # the day's second scan
+    python scripts/budget.py --config CFG run-info --run-id ID     # "<date> <slot>"
     python scripts/budget.py --config CFG reserve --runner cloud --run-id ID
     python scripts/budget.py --config CFG actual --run-id ID --stories 6 --cost-usd 1.84
     python scripts/budget.py --config CFG actual --run-id ID --stories 25 --news 30 --cost-usd 8.1
@@ -78,6 +92,7 @@ OUTCOMES = ("analysis-empty", "session-capped")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WINDOW_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})$")  # a backfill row's window
 RUN_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,80}$")  # also keeps SPEND.md's table intact
+SLOT2 = 2  # the day's second scan; a row without `slot` is the first (budget.daily_runs)
 DEFAULT_LEDGER = c.DATA_DIR / "_budget_ledger.json"
 
 
@@ -105,6 +120,8 @@ def validate_row(row: dict) -> dict:
         and cost >= 0
         and row.get("outcome", OUTCOMES[0]) in OUTCOMES
         and ("backfill" not in row or WINDOW_RE.fullmatch(str(row["backfill"])) is not None)
+        and ("slot" not in row or (type(row["slot"]) is int and row["slot"] == SLOT2))
+        and not ("slot" in row and "backfill" in row)
     )
     if not ok:
         raise LedgerError(f"invalid ledger row: {row}")
@@ -133,6 +150,30 @@ def budget_settings(config: Path | str = c.CONFIG_FILE) -> dict:
 
 def is_backfill(row: dict) -> bool:
     return "backfill" in row
+
+
+def row_slot(row: dict) -> int:
+    """Which of the day's scans a row belongs to: 2 when it says so, else 1."""
+    return SLOT2 if row.get("slot") == SLOT2 else 1
+
+
+def daily_runs(settings: dict) -> int:
+    """budget.daily_runs: how many daily scans may finish on one UTC day. Only two
+    slots exist, so 2 or more means 2; a missing, malformed or smaller value means 1
+    (one scan a day, as before). Never a bool: YAML `yes` is not a count."""
+    raw = settings.get("daily_runs")
+    if isinstance(raw, int) and not isinstance(raw, bool) and raw >= SLOT2:
+        return SLOT2
+    return 1
+
+
+def slot_day_rows(runs: list[dict], today: str, slot: int = 1) -> list[dict]:
+    """Today's daily (non-backfill) rows as one slot's day rules read them, in ledger
+    order. Slot 1 reads every daily row of the day, as it always did (a slot 2 row
+    exists only after slot 1's done row, so it changes no slot 1 answer); slot 2 reads
+    its own rows only, so slot 1's runs are never counted as its tries."""
+    rows = [r for r in runs if r["date"] == today and not is_backfill(r)]
+    return rows if slot == 1 else [r for r in rows if row_slot(r) == slot]
 
 
 def effective_runs(runs: Iterable[dict]) -> list[dict]:
@@ -324,11 +365,12 @@ def _local_starts(rows: list[dict]) -> list[str]:
     return out
 
 
-def is_catchup(runs: list[dict], settings: dict, runner: str, today: str) -> bool:
+def is_catchup(runs: list[dict], settings: dict, runner: str, today: str, slot: int = 1) -> bool:
     """A local run on a day the local runner already started a scan that never
     finished (killed, crashed, or failed in post). The analysis-empty retry
-    (retry_allowed) is not a catch-up: it keeps its own rule."""
-    rows = [r for r in runs if r["date"] == today and not is_backfill(r)]
+    (retry_allowed) is not a catch-up: it keeps its own rule. Judged per slot: a
+    killed second scan makes the next second-scan run a catch-up, never slot 1's."""
+    rows = slot_day_rows(runs, today, slot)
     tried = set(_local_starts(rows))
     return (
         runner == "local"
@@ -346,12 +388,14 @@ def catchup_spend(runs: list[dict], settings: dict, month: str) -> float:
     2026-11-17 took the $50 pool to $0 though the measured runs that day cost a few dollars."""
     later: set[str] = set()
     for day in {r["date"] for r in runs if r["date"].startswith(month)}:
-        rows = [r for r in runs if r["date"] == day and not is_backfill(r)]
-        starts = _local_starts(rows)
-        if not starts:
-            continue
-        skip = 2 if retry_allowed(rows, {starts[0]}, settings, "local") else 1
-        later.update(starts[skip:])
+        daily = [r for r in runs if r["date"] == day and not is_backfill(r)]
+        for slot in (1, SLOT2):  # each slot's first run (and its cheap retry) is no catch-up
+            rows = [r for r in daily if row_slot(r) == slot]
+            starts = _local_starts(rows)
+            if not starts:
+                continue
+            skip = 2 if retry_allowed(rows, {starts[0]}, settings, "local") else 1
+            later.update(starts[skip:])
     charged = charged_runs(runs, settings)
     return round(sum(float(r["cost_usd"]) for r in charged if r["run_id"] in later), 4)
 
@@ -405,18 +449,30 @@ def catchup_problem(tried: set[str], runs: list[dict], settings: dict, today: st
     return None
 
 
-def clip_to_catchup(ceiling: float, runs: list[dict], settings: dict, runner: str, today: str):
+def clip_to_catchup(
+    ceiling: float, runs: list[dict], settings: dict, runner: str, today: str, slot: int = 1
+):
     """A catch-up run reserves no more than the pool left."""
-    left = (
-        catchup_left(runs, settings, today) if is_catchup(runs, settings, runner, today) else None
-    )
+    catchup = is_catchup(runs, settings, runner, today, slot)
+    left = catchup_left(runs, settings, today) if catchup else None
     return ceiling if left is None else round(min(ceiling, max(left, 0.0)), 4)
 
 
 def check(
-    runs: list[dict], settings: dict, runner: str, today: str, allow_repeat: bool = False
+    runs: list[dict],
+    settings: dict,
+    runner: str,
+    today: str,
+    allow_repeat: bool = False,
+    slot: int = 1,
+    local_day: str | None = None,
+    slot1_merged: bool = False,
 ) -> tuple[bool, str]:
-    """Decide whether a daily run may start LLM work. Returns (ok, reason)."""
+    """Decide whether a daily run may start LLM work. Returns (ok, reason).
+    `slot` 2 is the day's second scan (check_slot2); `local_day` and `slot1_merged`
+    are facts only the caller can see, and slot 1 ignores them."""
+    if slot == SLOT2:
+        return check_slot2(runs, settings, runner, today, local_day, slot1_merged)
     cap = settings.get("monthly_cap_usd")
     if cap is None:
         return False, "no budget configured: set budget.monthly_cap_usd in config.yaml"
@@ -443,8 +499,74 @@ def check(
     return fits_month(runs, settings, runner, today)
 
 
+def slot2_problem(
+    runs: list[dict],
+    settings: dict,
+    runner: str,
+    today: str,
+    local_day: str | None,
+    slot1_merged: bool,
+) -> str | None:
+    """Why the day's second scan can't start (None: the slot is open; its day rules and
+    the month still apply). Ledger facts before the merge fact, so the reason names the
+    real blocker."""
+    if daily_runs(settings) < SLOT2:
+        return "a second daily scan is off (budget.daily_runs is not 2)"
+    if runner != "local":
+        return "the second daily scan runs only on the local runner (its cost is measured)"
+    if local_day != today:
+        return (
+            f"the local date {local_day} is not the budget day {today} (the UTC day turns "
+            "at 16:00 Pacific): no second scan"
+        )
+    first = [r for r in slot_day_rows(runs, today) if row_slot(r) == 1]
+    if not any(r["kind"] == "done" for r in first):
+        return f"the day's first scan has not finished on {today}"
+    if any(r["kind"] == "done" for r in slot_day_rows(runs, today, SLOT2)):
+        return f"{SLOT2} scans already finished on {today} (budget.daily_runs)"
+    if not slot1_merged:
+        return (
+            "the day's first scan PR is not merged: the second scan waits for it, so it "
+            "dedupes against main and does not pay to analyze the same candidates again"
+        )
+    return None
+
+
+def check_slot2(
+    runs: list[dict],
+    settings: dict,
+    runner: str,
+    today: str,
+    local_day: str | None,
+    slot1_merged: bool,
+) -> tuple[bool, str]:
+    """The day's second scan: slot2_problem, then slot 1's own day rules applied to slot
+    2's rows alone (one cheap analysis-empty retry, or one catch-up inside the shared
+    catch-up pool, never both), then the monthly cap. There is no --allow-repeat here."""
+    if settings.get("monthly_cap_usd") is None:
+        return False, "no budget configured: set budget.monthly_cap_usd in config.yaml"
+    why = slot2_problem(runs, settings, runner, today, local_day, slot1_merged)
+    if why:
+        return False, why
+    rows = slot_day_rows(runs, today, SLOT2)
+    tried = set(_local_starts(rows))
+    if tried and not retry_allowed(rows, tried, settings, runner):
+        why = catchup_problem(tried, runs, settings, today)
+        if why:
+            return False, f"the second scan already tried on {today} ({why})"
+        ok, reason = fits_month(runs, settings, runner, today, catchup=True, slot=SLOT2)
+        return ok, f"second scan, catch-up run: {reason}" if ok else reason
+    ok, reason = fits_month(runs, settings, runner, today, slot=SLOT2)
+    return ok, f"second scan: {reason}" if ok else reason
+
+
 def fits_month(
-    runs: list[dict], settings: dict, runner: str, today: str, catchup: bool = False
+    runs: list[dict],
+    settings: dict,
+    runner: str,
+    today: str,
+    catchup: bool = False,
+    slot: int = 1,
 ) -> tuple[bool, str]:
     """The monthly cap: this run's ceiling must fit in what the month has left."""
     cap = settings.get("monthly_cap_usd")
@@ -459,7 +581,7 @@ def fits_month(
     if ceiling is None:
         return False, why
     if catchup:
-        ceiling = clip_to_catchup(ceiling, runs, settings, runner, today)
+        ceiling = clip_to_catchup(ceiling, runs, settings, runner, today, slot)
     if ceiling > remaining:
         return False, f"run ceiling ${ceiling:.2f} exceeds the ${remaining:.2f} left in {month}"
     return True, f"${remaining:.2f} left in {month}; this run reserves ${ceiling:.2f} ({why})"
@@ -599,6 +721,8 @@ def spend_report(runs: list[dict], settings: dict, month: str) -> str:
             stories = f"{stories} + {r['news']} news"
         done = "yes" if r["run_id"] in finished else "no"
         runner = f"{r['runner']} backfill {r['backfill']}" if is_backfill(r) else r["runner"]
+        if row_slot(r) == SLOT2:
+            runner = f"{runner} (second scan)"
         lines.append(
             f"| {r['date']} | {runner} | `{r['run_id']}` | {stories} "
             f"| ${float(r['cost_usd']):.2f} | {basis} | {done} |"
@@ -639,10 +763,14 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     chk.add_argument("--runner", choices=RUNNERS, required=True)
     chk.add_argument("--allow-repeat", action="store_true")
     chk.add_argument("--backfill", metavar="FROM..TO", help="check one backfill chunk")
+    chk.add_argument("--slot", type=int, choices=(1, SLOT2), default=1, help="2: second scan")
+    chk.add_argument("--local-day", metavar="YYYY-MM-DD", help="slot 2: the local date")
+    chk.add_argument("--slot1-merged", choices=("yes", "no"), default="no", help="slot 2")
     res = sub.add_parser("reserve")
     res.add_argument("--runner", choices=RUNNERS, required=True)
     res.add_argument("--run-id", required=True)
     res.add_argument("--backfill", metavar="FROM..TO", help="label the run a backfill")
+    res.add_argument("--slot", type=int, choices=(1, SLOT2), default=1, help="2: second scan")
     act = sub.add_parser("actual")
     act.add_argument("--run-id", required=True)
     act.add_argument("--stories", type=int, required=True)
@@ -653,6 +781,9 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     lim = sub.add_parser("session-limits")
     lim.add_argument("--runner", choices=RUNNERS, required=True)
     lim.add_argument("--backfill", metavar="FROM..TO", help="a backfill chunk: no catch-up cap")
+    lim.add_argument("--slot", type=int, choices=(1, SLOT2), default=1, help="2: second scan")
+    info = sub.add_parser("run-info", help="print '<date> <slot>' of a run's reservation")
+    info.add_argument("--run-id", required=True)
     chunks = sub.add_parser("chunks", help="split FROM..TO into backfill chunks")
     chunks.add_argument("start", metavar="FROM")
     chunks.add_argument("end", metavar="TO")
@@ -667,9 +798,13 @@ def reserve(path: Path, runs: list[dict], settings: dict, args, today: str) -> i
     ceiling, why = run_ceiling(runs, settings, args.runner)
     if ceiling is None:
         raise SystemExit(f"reserve: {why}")
+    if args.slot == SLOT2 and (args.backfill or args.runner != "local"):
+        raise SystemExit("reserve: the second daily scan is a local daily run, never a backfill")
     if not args.backfill:
-        ceiling = clip_to_catchup(ceiling, runs, settings, args.runner, today)
+        ceiling = clip_to_catchup(ceiling, runs, settings, args.runner, today, args.slot)
     row = {"run_id": args.run_id, "date": today, "runner": args.runner, "kind": "reserve"}
+    if args.slot == SLOT2:
+        row["slot"] = SLOT2
     if args.backfill:
         # Re-checked against the very ledger the row is appended to.
         ok, why = check_backfill(runs, settings, args.runner, args.backfill, today)
@@ -721,6 +856,7 @@ def session_budget(
     runner: str,
     today: str | None = None,
     backfill: bool = False,
+    slot: int = 1,
 ) -> tuple[float | None, str]:
     """--max-budget-usd: the ceiling at the pessimistic brief ratio x the fraction.
     A catch-up session is held to the pool left x the same fraction: spend can
@@ -730,7 +866,7 @@ def session_budget(
         return None, why
     fraction = float(settings.get("session_cap_fraction", 0.8))
     cap = round(ceiling * fraction, 2)
-    if today is not None and not backfill and is_catchup(runs, settings, runner, today):
+    if today is not None and not backfill and is_catchup(runs, settings, runner, today, slot):
         # The wrapper asks before pre reserves, so the pool left is before this run.
         left = catchup_left(runs, settings, today)
         if left is not None:
@@ -739,13 +875,28 @@ def session_budget(
 
 
 def session_limits(
-    runs: list[dict], settings: dict, runner: str, today: str | None = None, backfill: bool = False
+    runs: list[dict],
+    settings: dict,
+    runner: str,
+    today: str | None = None,
+    backfill: bool = False,
+    slot: int = 1,
 ) -> int:
     """Print `<max_budget_usd> <max_turns>` for the model session."""
-    cap, why = session_budget(runs, settings, runner, today, backfill)
+    cap, why = session_budget(runs, settings, runner, today, backfill, slot)
     if cap is None:
         raise SystemExit(f"session-limits: {why}")
     print(f"{cap:.2f} {settings['max_turns']}")
+    return 0
+
+
+def run_info(runs: list[dict], run_id: str) -> int:
+    """Print `<date> <slot>` of a run's reservation. post names a second scan's branch
+    by the day it reserved, so a run that crosses UTC midnight keeps its day."""
+    held = [r for r in runs if r["run_id"] == run_id and r["kind"] == "reserve"]
+    if not held:
+        raise SystemExit(f"run-info: no reservation for run {run_id}")
+    print(f"{held[0]['date']} {row_slot(held[0])}")
     return 0
 
 
@@ -763,8 +914,15 @@ def main(argv: list[str] | None = None) -> int:
     runs = load_ledger(path)
     today = c.utcnow().strftime("%Y-%m-%d")
     if args.cmd == "check":
+        if args.slot == SLOT2 and (args.backfill or args.allow_repeat):
+            raise SystemExit("check: --slot 2 takes neither --backfill nor --allow-repeat")
         if args.backfill:
             ok, reason = check_backfill(runs, settings, args.runner, args.backfill, today)
+        elif args.slot == SLOT2:
+            merged = args.slot1_merged == "yes"
+            ok, reason = check(
+                runs, settings, args.runner, today, False, SLOT2, args.local_day, merged
+            )
         else:
             ok, reason = check(runs, settings, args.runner, today, args.allow_repeat)
         print(f"budget: {'GO' if ok else 'SKIP'}: {reason}")
@@ -776,7 +934,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "done":
         return mark_done(path, runs, args)
     if args.cmd == "session-limits":
-        return session_limits(runs, settings, args.runner, today, bool(args.backfill))
+        return session_limits(runs, settings, args.runner, today, bool(args.backfill), args.slot)
+    if args.cmd == "run-info":
+        return run_info(runs, args.run_id)
     print(spend_report(runs, settings, today[:7]), end="")
     return 0
 

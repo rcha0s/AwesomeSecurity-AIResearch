@@ -211,7 +211,7 @@ def test_a_normal_sundays_list_whose_pr_has_not_merged_does_not_fire_again_on_mo
     assert not wl.is_due(CFG, monday_after_next_sunday, state=state)
 
 
-def _run_hook(tmp_path, due_rc, run_rc=0, backfill="", out="LIST MESSAGE", research_rc=0):
+def _run_hook(tmp_path, due_rc, run_rc=0, backfill="", out="LIST MESSAGE", research_rc=0, slot=""):
     """Run the real weekly_learn() function from run_scan_local.sh against stub scripts. The
     stub research runner appends `research` to `order`, the stub list builder `list`."""
     import subprocess
@@ -232,6 +232,8 @@ def _run_hook(tmp_path, due_rc, run_rc=0, backfill="", out="LIST MESSAGE", resea
     )
     # run_scan_local.sh runs under `set -Eeuo pipefail`: the hook must behave under it
     script = f'set -Eeuo pipefail\nDIGEST_MSG="digest."\nBACKFILL="{backfill}"\nLOG={tmp_path}/log\n{func}\nweekly_learn\necho "[$DIGEST_MSG]"\n'
+    if slot:  # unset (the default) is how every run before the second scan looked
+        script = f"SCAN_SLOT={slot}\n{script}"
     res = subprocess.run(
         ["/bin/bash", "-c", script],
         cwd=tmp_path,
@@ -247,6 +249,16 @@ def test_the_wrapper_hook_adds_its_message_only_when_due(tmp_path):
     assert out.endswith("[digest. LIST MESSAGE]")
     # the research pass runs first, so the list it builds can include the pass's items
     assert (tmp_path / "order").read_text().split() == ["research", "list"]
+
+
+def test_the_second_daily_scan_runs_no_research_pass_and_no_list(tmp_path):
+    """budget.daily_runs: 2 (2026-12-08): slot 2 must not pay for a second research pass."""
+    (tmp_path / "one").mkdir()
+    out, _ = _run_hook(tmp_path / "one", due_rc=0, slot="1")
+    assert (tmp_path / "one" / "order").read_text().split() == ["research", "list"]
+    (tmp_path / "two").mkdir()
+    out, _ = _run_hook(tmp_path / "two", due_rc=0, slot="2")
+    assert out == "[digest.]" and not (tmp_path / "two" / "order").exists()
 
 
 def test_a_failing_research_pass_never_stops_the_list(tmp_path):
