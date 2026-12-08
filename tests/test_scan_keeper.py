@@ -519,7 +519,7 @@ def test_an_empty_incident_list_is_valid(monkeypatch):
 
 def test_live_check_catches_a_stale_page_that_still_returns_200(monkeypatch):
     site(monkeypatch, **{"/": (200, page("2026-12-05"))})
-    assert sk.live_check("r", SHA, "2026-12-06") == ["/ generated stamp is not 2026-12-06"]
+    assert sk.live_check("r", SHA, "2026-12-06") == ["/ generated stamp is older than 2026-12-06"]
 
 
 def test_live_check_reports_each_problem(monkeypatch):

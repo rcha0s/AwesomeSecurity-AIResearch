@@ -45,7 +45,7 @@ KPLIST="$HOME/Library/LaunchAgents/$KLABEL.plist"
 KEEPER_CLONE="${KEEPER_CLONE_HOME:-$HOME/.local/share/awesomesec-keeper-clone}"
 render_keeper_plist() {
   local run
-  run="cd '$KEEPER_CLONE' || exit 1; export PATH=\"\$PATH:/opt/homebrew/bin:/usr/local/bin:\$HOME/.local/bin\"; git fetch -q origin main && git reset -q --hard origin/main || exit 1; '$RUNNER/.venv/bin/python' scripts/scan_keeper.py tick 2>&1 | sed 's/^/[keeper] /' >> '$RUNNER/data/_scan.log'"
+  run="cd '$KEEPER_CLONE' || exit 1; export PATH=\"\$PATH:/opt/homebrew/bin:/usr/local/bin:\$HOME/.local/bin\"; git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 fetch -q origin main && git reset -q --hard origin/main || exit 1; '$RUNNER/.venv/bin/python' scripts/scan_keeper.py tick 2>&1 | sed 's/^/[keeper] /' >> '$RUNNER/data/_scan.log'"
   run="${run//&/&amp;}" # the command's 2>&1 is a bare & in XML; plutil -lint rejects it
   cat <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -69,8 +69,22 @@ keeper_path_ok() {
     echo "install_launchd: paths can't contain ' & < >" >&2
     exit 1
   fi
+  if [[ "$KEEPER_CLONE" == "$RUNNER" ]]; then
+    echo "install_launchd: the keeper needs its own clone, not the runner's" >&2
+    exit 1
+  fi
+}
+# Unloading while a tick runs could stop it between a PR's close and its reopen.
+keeper_refuse_if_running() {
+  local state
+  state="$(launchctl print "$DOMAIN/$KLABEL" 2>/dev/null || true)"
+  if [[ "${FORCE:-}" != 1 && "$state" == *"state = running"* ]]; then
+    echo "install_launchd: a keeper tick is running now; re-run in a minute (FORCE=1 kills it)" >&2
+    exit 1
+  fi
 }
 if [[ "${1:-}" == "--uninstall-keeper" ]]; then
+  keeper_refuse_if_running
   launchctl bootout "$DOMAIN/$KLABEL" 2>/dev/null || true
   rm -f "$KPLIST"
   echo "Removed $KLABEL"
@@ -98,6 +112,7 @@ if [[ "${1:-}" == "--keeper" ]]; then
   render_keeper_plist >"$NEW"
   plutil -lint "$NEW" >/dev/null
   mv "$NEW" "$KPLIST"
+  keeper_refuse_if_running
   launchctl bootout "$DOMAIN/$KLABEL" 2>/dev/null || true
   launchctl bootstrap "$DOMAIN" "$KPLIST"
   echo "Installed $KLABEL: every 10 minutes from $KEEPER_CLONE, [keeper] lines in $RUNNER/data/_scan.log"

@@ -147,6 +147,7 @@ def acts(monkeypatch):
         lambda r, n, s, now=None: done.append(("merge", n)) or "merged; render requested",
     )
     monkeypatch.setattr(sk, "merged_checks", lambda r, n: "LIVE OK")
+    monkeypatch.setattr(sk, "merge_mode", lambda: True)
     monkeypatch.setattr(
         sk,
         "dispatch_automerge",
@@ -282,3 +283,129 @@ def test_the_keeper_job_ticks_every_ten_minutes_from_its_own_clone(tmp_path):
 def test_the_keeper_plist_refuses_paths_that_break_the_shell_or_xml(tmp_path, bad):
     res = keeper_plist(tmp_path, ("KEEPER_CLONE_HOME", str(tmp_path / bad)))
     assert res.returncode == 1 and "can't contain" in res.stderr
+
+
+# --- failures never lose the audit trail (Opus audit of #264) ---------------------
+def state_lines(keeper_dir):
+    return (keeper_dir / "STATE.md").read_text()
+
+
+def test_a_failing_dispatch_keeps_the_merge_and_the_report_already_logged(
+    acts, monkeypatch, keeper_dir
+):
+    acts(
+        (facts(number=1, gate_stalled=True), "merge", "the gate passed"),
+        (facts(number=2, refused=("claim",)), "report", "the gate refused this head (claim)"),
+        (facts(number=3, conflicts=True), "wait", "conflicts"),
+    )
+
+    def boom(repo, now=None):
+        raise subprocess.CalledProcessError(1, "gh", stderr="403")
+
+    monkeypatch.setattr(sk, "dispatch_automerge", boom)
+    lines = sk.tick(sk.REPO, NOW)
+    text = state_lines(keeper_dir)
+    assert "merge #1" in text and "REPORT #2" in text and "dispatch failed" in text
+    assert lines[-1].startswith("error: dispatch failed")
+
+
+def test_a_report_is_marked_only_after_it_was_logged(keeper_dir):
+    def failing_emit(line):
+        raise OSError("disk full")
+
+    with pytest.raises(OSError):
+        sk.report_once(facts(), "report", "the gate refused this head", NOW, emit=failing_emit)
+    again = sk.report_once(
+        facts(), "report", "the gate refused this head", NOW, emit=lambda x: None
+    )
+    assert again  # not marked reported: the next tick reports it
+
+
+def test_one_pr_failing_does_not_stop_the_rest(acts, monkeypatch, keeper_dir):
+    done = acts(
+        (facts(number=1, pytest="missing"), "reopen", "no run"),
+        (facts(number=2, pytest="missing"), "reopen", "no run"),
+    )
+
+    def reopen(r, n, s, now=None):
+        if n == 1:
+            raise subprocess.CalledProcessError(1, "gh")
+        done.append(("reopen", n))
+        return "reopened"
+
+    monkeypatch.setattr(sk, "do_reopen", reopen)
+    lines = sk.tick(sk.REPO, NOW)
+    assert done == [("reopen", 2)]
+    assert lines[0].startswith("error #1") and lines[1].startswith("reopen #2")
+
+
+def test_a_plan_that_cannot_be_read_is_logged_not_raised(monkeypatch, keeper_dir):
+    monkeypatch.setattr(sk, "merge_mode", lambda: True)
+
+    def broken(repo):
+        raise subprocess.CalledProcessError(1, "gh")
+
+    monkeypatch.setattr(sk, "plan", broken)
+    assert sk.tick(sk.REPO, NOW)[0].startswith("error: could not plan")
+    assert "could not plan" in state_lines(keeper_dir)
+
+
+def test_shadow_mode_switches_the_whole_tick_off(monkeypatch, keeper_dir):
+    monkeypatch.setattr(sk.am, "settings", lambda p: {"mode": "shadow"})
+    monkeypatch.setattr(sk, "plan", lambda repo: pytest.fail("a tick in shadow mode planned"))
+    assert sk.tick(sk.REPO, NOW) == []
+    assert not (keeper_dir / "STATE.md").exists()
+
+
+def test_an_unreadable_config_counts_as_not_merge_mode(monkeypatch):
+    def boom(p):
+        raise OSError("no config")
+
+    monkeypatch.setattr(sk.am, "settings", boom)
+    assert sk.merge_mode() is False
+
+
+def test_a_fix_row_through_the_tick_spends_no_fix_attempt(acts):
+    acts((facts(pytest="failure"), "fix", "pytest failed on this head"))
+    lines = sk.tick(sk.REPO, NOW)
+    assert lines and lines[0].startswith("FIX #256")
+    assert sk.load_state(NOW)["fix_attempts"] == 0
+
+
+def test_an_unreadable_last_run_time_means_no_dispatch(monkeypatch):
+    calls = automerge_runs(monkeypatch, [{"status": "completed", "created_at": None}])
+    assert "cannot read" in sk.dispatch_automerge(sk.REPO, NOW)
+    assert calls == []
+
+
+def test_a_hung_call_ends_the_tick_not_the_job(monkeypatch, keeper_dir):
+    monkeypatch.setattr(sk, "TICK_SECONDS", 1)
+    monkeypatch.setattr(sk, "tick", lambda repo: subprocess.run(["sleep", "30"]) and [])
+    assert sk._run_tick(sk.REPO) == 0
+    assert "TimeoutError" in state_lines(keeper_dir)
+
+
+@pytest.mark.parametrize("date", ["", "yesterday", "2026-12-8", "2026-12-08x"])
+def test_live_check_needs_a_real_scan_date(date):
+    with pytest.raises(ValueError):
+        sk.live_check(sk.REPO, SHA, date)
+
+
+def test_the_scan_date_is_read_from_the_branch_name_only_when_it_is_a_whole_date(monkeypatch):
+    monkeypatch.setattr(
+        sk.am,
+        "gh",
+        lambda p, *a: {"merge_commit_sha": "c" * 40, "head": {"ref": "claude/scan-2026-12-077-x"}},
+    )
+    assert sk.merged_checks(sk.REPO, 1).startswith("live check skipped")
+
+
+# --- installer -----------------------------------------------------------------
+def test_the_keeper_cannot_share_the_runners_clone(tmp_path):
+    res = keeper_plist(tmp_path, ("KEEPER_CLONE_HOME", str(tmp_path / "runner")))
+    assert res.returncode == 1 and "own clone" in res.stderr
+
+
+def test_the_keeper_job_bounds_its_fetch(tmp_path):
+    command = plistlib.loads(keeper_plist(tmp_path).stdout.encode())["ProgramArguments"][2]
+    assert "http.lowSpeedTime=60" in command

@@ -72,6 +72,8 @@ KEEP_HEADS = 50  # per-head records kept in keeper.json
 DISPATCH_GAP_MIN = 8  # no new automerge dispatch within this many minutes of the last run
 DISPATCHES_PER_DAY = 60  # a stuck loop must not become a Actions-minutes loop
 AUTOMERGE = "automerge.yml"
+TICK_SECONDS = 540  # a hung gh or git ends the tick (the job's interval is 600), never the job
+TICK_ERRORS = (subprocess.SubprocessError, OSError, ValueError, KeyError, TimeoutError)
 HEAD_KINDS = ("reopened", "fixing", "merging", "reported")
 GENERATED = re.compile(r'"generated"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
 RUN_NAME = "pages build and deployment"
@@ -455,8 +457,10 @@ def pages_build_ok(repo: str, sha: str, tries: int = 24, pause: float = 10.0) ->
 
 def live_check(repo: str, sha: str, date: str, tries: int = 24, pause: float = 10.0) -> list[str]:
     """Problems with the live site after the merge commit `sha` (empty = all good).
-    The page's `generated` stamp must be the scan's date: a 200 from a stale page
-    is not a deploy."""
+    The page's `generated` stamp must be the scan's date or newer (a later scan may have
+    merged first): a 200 from a page rendered before the scan is not a deploy."""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        raise ValueError("live-check needs the scan date as YYYY-MM-DD")
     problems = [] if pages_build_ok(repo, sha, tries, pause) else ["pages build did not succeed"]
     for path in PAGES:
         status, body = http_get(SITE + path)
@@ -464,7 +468,7 @@ def live_check(repo: str, sha: str, date: str, tries: int = 24, pause: float = 1
         if status != 200:
             problems.append(f"{path} -> {status}")
         elif path == "/" and (stamp.group(1) if stamp else "") < date:
-            problems.append(f"/ generated stamp is not {date}")
+            problems.append(f"/ generated stamp is older than {date}")
         elif path == "/hot-incidents.md" and not (
             re.search(r"^## ", body, re.M) or EMPTY_INCIDENTS in body
         ):
@@ -496,7 +500,10 @@ def dispatch_automerge(repo: str, now: datetime | None = None) -> str:
         if r.get("status") != "completed":
             return "not dispatching: an automerge run is queued or running"
     if runs:
-        made = datetime.fromisoformat(str(runs[0].get("created_at", "")).replace("Z", "+00:00"))
+        try:
+            made = datetime.fromisoformat(str(runs[0].get("created_at")).replace("Z", "+00:00"))
+        except ValueError:
+            return "not dispatching: cannot read when automerge last ran"
         if (clock - made).total_seconds() < DISPATCH_GAP_MIN * 60:
             return f"not dispatching: automerge ran less than {DISPATCH_GAP_MIN} minutes ago"
     am.gh(f"repos/{repo}/actions/workflows/{AUTOMERGE}/dispatches", "-X", "POST", "-f", "ref=main")
@@ -505,24 +512,32 @@ def dispatch_automerge(repo: str, now: datetime | None = None) -> str:
     return "dispatched automerge.yml"
 
 
-def report_once(f: Facts, action: str, why: str, now: datetime | None = None) -> str | None:
+def report_once(
+    f: Facts, action: str, why: str, now: datetime | None = None, emit=None
+) -> str | None:
     """A line for a PR the tick cannot move, once per head and reason (hours and counts
-    in the reason do not make it a new one)."""
+    in the reason do not make it a new one). The head is marked reported only after
+    `emit` (which logs the line) returned, so a failure can never lose a report."""
     key = action + ":" + re.sub(r"\d+", "#", why)
     if load_state(now)["reported"].get(f.sha) == key:
         return None
-    record_head("reported", f.sha, key, now)
     detail = (
         why if action == "report" else f"{why}; the tick has no model, so a session must fix it"
     )
-    return f"{action.upper()} #{f.number} {f.sha[:8]}: {detail}"
+    line = f"{action.upper()} #{f.number} {f.sha[:8]}: {detail}"
+    if emit:
+        emit(line)
+    record_head("reported", f.sha, key, now)
+    return line
 
 
 def merged_checks(repo: str, number: int) -> str:
     """After a merge: the Pages build of the merge commit and the live page. The page's
     stamp may be newer than the scan's date (a later scan merged first), never older."""
     pr = am.gh(f"repos/{repo}/pulls/{number}") or {}
-    day = re.match(r"claude/scan-(\d{4}-\d{2}-\d{2})", (pr.get("head") or {}).get("ref") or "")
+    day = re.match(
+        r"claude/scan-(\d{4}-\d{2}-\d{2})(?![0-9])", (pr.get("head") or {}).get("ref") or ""
+    )
     sha = pr.get("merge_commit_sha") or ""
     if not day or not sha:
         return "live check skipped: no merge commit or scan date"
@@ -534,27 +549,54 @@ def tick(repo: str, now: datetime | None = None) -> list[str]:
     """One unattended pass: reopen and merge exactly as the loop would, start automerge when
     it is the next actor, report what a person must look at. Every outcome is logged."""
     lines: list[str] = []
-    owed = False
-    for f, action, why in plan(repo):
-        if action == "reopen":
-            lines.append(f"reopen #{f.number} {f.sha[:8]}: {do_reopen(repo, f.number, f.sha, now)}")
-        elif action == "merge":
-            result = do_merge(repo, f.number, f.sha, now)
-            lines.append(f"merge #{f.number} {f.sha[:8]}: {result}")
-            if result.startswith("merged"):
-                lines.append(f"live-check #{f.number}: {merged_checks(repo, f.number)}")
-        elif action in ("report", "fix"):
-            line = report_once(f, action, why, now)
-            if line:
-                lines.append(line)
-        owed = owed or automerge_owes(f, action)
-    if owed:
-        result = dispatch_automerge(repo, now)
-        if result.startswith("dispatched"):
-            lines.append(result)
-    for line in lines:
+
+    def emit(line: str) -> None:  # logged as it happens: a later failure cannot lose it
+        lines.append(line)
         log("tick " + line, now)
+
+    if not merge_mode():
+        return lines  # shadow (or an unreadable config) switches the whole tick off
+    try:
+        rows = plan(repo)
+    except TICK_ERRORS as e:
+        emit(f"error: could not plan: {type(e).__name__}: {str(e)[:120]}")
+        return lines
+    owed = False
+    for f, action, why in rows:
+        try:
+            owed = _tick_one(repo, f, action, why, now, emit) or owed
+        except TICK_ERRORS as e:
+            emit(f"error #{f.number} {f.sha[:8]}: {type(e).__name__}: {str(e)[:120]}")
+    if owed:
+        try:
+            result = dispatch_automerge(repo, now)
+        except TICK_ERRORS as e:
+            result = f"error: dispatch failed: {type(e).__name__}: {str(e)[:120]}"
+        if result.startswith(("dispatched", "error")):
+            emit(result)
     return lines
+
+
+def merge_mode() -> bool:
+    try:
+        return am.settings(am.ROOT / "config.yaml")["mode"] == "merge"
+    except (OSError, KeyError, ValueError):
+        return False
+
+
+def _tick_one(repo: str, f: Facts, action: str, why: str, now, emit) -> bool:
+    """Act on one PR; True when automerge owes its next step."""
+    tag = f"#{f.number} {f.sha[:8]}"
+    if action == "reopen":
+        emit(f"reopen {tag}: {do_reopen(repo, f.number, f.sha, now)}")
+    elif action == "merge":
+        result = do_merge(repo, f.number, f.sha, now)
+        emit(f"merge {tag}: {result}")
+        if result.startswith("merged"):
+            emit(f"live-check #{f.number}: {merged_checks(repo, f.number)}")
+    elif action in ("report", "fix"):
+        report_once(f, action, why, now, emit)
+    return automerge_owes(f, action)
 
 
 # ---------------------------------------------------------------- CLI
@@ -609,15 +651,37 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
 
+def _run_tick(repo: str) -> int:
+    """The unattended pass under a wall alarm: am.gh and am.git have no timeout, and one
+    hung call would otherwise stop every later tick (launchd skips an interval while the
+    job runs). The alarm raises inside the blocked call; subprocess.run kills its child."""
+    import signal
+
+    def hung(signum, frame):
+        signal.alarm(60)  # whatever hangs next is bounded too
+        raise TimeoutError(f"tick still running after {TICK_SECONDS}s")
+
+    signal.signal(signal.SIGALRM, hung)
+    signal.alarm(TICK_SECONDS)
+    try:
+        lines = tick(repo)
+    except TICK_ERRORS as e:
+        lines = [f"error: {type(e).__name__}: {str(e)[:120]}"]
+        log("tick " + lines[0])
+    finally:
+        signal.alarm(0)
+    for line in lines:
+        print(line)
+    return 0
+
+
 def _run(a: argparse.Namespace) -> int:
     if a.cmd == "plan":
         return cmd_plan(a.repo)
     if a.cmd == "round":
         return cmd_round(a.repo)
     if a.cmd == "tick":
-        for line in tick(a.repo):
-            print(line)
-        return 0
+        return _run_tick(a.repo)
     if a.cmd == "fix-attempt":
         ok = take_fix_attempt()
         print("ok" if ok else f"no fix attempts left today ({FIXES_PER_DAY} used)")
