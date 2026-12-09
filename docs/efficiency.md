@@ -1,6 +1,6 @@
 # Agent efficiency: what to change in your harness
 
-_Generated 2026-12-08 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
+_Generated 2026-12-09 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Contested claims have evidence on both sides; weigh them before acting. New research lists the last month of findings that have not necessarily changed a claim yet.
 
@@ -276,8 +276,12 @@ Evidence, newest first:
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions."
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file."
 
-## New research, last 30 days (7)
+## New research, last 30 days (9)
 
+- **[Paper sorts cost-aware LLM routing into three types](https://arxiv.org/abs/2612.07500)** · 2026-12-04 · Hugging Face Daily Papers
+  Teams choosing an LLM router should match the routing type to their real cost constraint, not just compare quality-cost curves.
+- **[Anthropic-sponsored IDC study finds 46.7% developer time savings with Claude Code](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)** · 2026-12-03 · Claude Blog
+  Treat the figures as vendor-sponsored and test them against your own usage data before planning around them.
 - **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · 2026-11-25 · Anthropic Research
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
   Try: Build shadow comparison with fingerprints and a sandbox inner loop. Run old and new code on the same inputs, compare every stage, and record only the shape of each difference (stage, position, size). Group diffs by fingerprint, dispatch one agent per new fingerprint, give it a sandbox with fast local checks that do not call the model, and require human PR review before any fix reaches the production comparison.

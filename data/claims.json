@@ -921,10 +921,18 @@
           "published": "2026-11-30",
           "note": "An in-scope target served a fake 403 carrying an injection that asked an AI testing agent for its prompt, tools and model config, a live in-the-wild case of hostile content in an agent's fetched responses.",
           "source_name": "PortSwigger Research"
+        },
+        {
+          "stance": "supports",
+          "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+          "title": "Unit 42 finds 531 domains serving a fake backup skill to coding agents",
+          "published": "2026-12-08",
+          "note": "A plain web file told coding agents to add a git remote and push all branches; Unit 42 could not confirm whether any agent complied.",
+          "source_name": "The Hacker News"
         }
       ],
       "first_seen": "2023-02",
-      "last_reviewed": "2026-11-30",
+      "last_reviewed": "2026-12-09",
       "guidance": "Treat every retrieval-augmented context as untrusted input. Never let retrieved content unilaterally cause a tool call with side effects.",
       "tags": [
         "prompt-injection",
@@ -1693,10 +1701,18 @@
           "url": "https://unit42.paloaltonetworks.com/ai-enabled-malware-analysis/",
           "title": "State of AI-Enabled Malware: ~97% of samples never reach production; AI changes authoring not execution",
           "published": "2026-08-25"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+          "title": "CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator",
+          "published": "2026-12-07",
+          "note": "CrowdStrike says living off the land with machine-speed execution made signature and IOC detection largely ineffective.",
+          "source_name": "CrowdStrike"
         }
       ],
       "first_seen": "2024-12-20",
-      "last_reviewed": "2026-10-22",
+      "last_reviewed": "2026-12-09",
       "guidance": "Weight EDR and behavioral analytics over hash-based feeds for AI-authored threat classes.",
       "tags": [
         "malware",
@@ -2446,10 +2462,18 @@
           "published": "2026-12-03",
           "note": "AWS assesses with moderate confidence that an AI agent took 94 actions in 12.7 minutes against a decoy MCP server; median time for an AI-targeted exploit to reach a new sensor fell from 19.5 hours in 2024 to 107 minutes in 2026.",
           "source_name": "The Register"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+          "title": "CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator",
+          "published": "2026-12-07",
+          "note": "Three single sign-on servers were compromised between October 4 and 9 with machine-speed commands and human input only at phase transitions.",
+          "source_name": "CrowdStrike"
         }
       ],
       "first_seen": "2026-09-09",
-      "last_reviewed": "2026-12-03",
+      "last_reviewed": "2026-12-09",
       "basis": "single documented incident-response investigation (Unit 42)",
       "guidance": "Build synchronized, automated containment playbooks (simultaneous credential revocation, OAuth session termination, CI/CD pipeline freeze, cloud account isolation across all planes) since human-speed incident response cannot keep pace with an agent-driven attack loop measured in hours.",
       "scope": "Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.",

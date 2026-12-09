@@ -1,10 +1,38 @@
 # Hot incidents
 
-_Generated 2026-12-08 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
+_Generated 2026-12-09 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
 
 Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify.
 
 Site: https://rcha0s.github.io/AwesomeSecurity-AIResearch/#week · JSON: https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.json
+
+## NemesIIS: Unauthenticated remote code execution in ASP.NET on IIS, even on a default site, exploited within hours of the December patch
+
+CVE-2026-142748 · disclosed 2026-12-08 · updated 2026-12-09 · why hot: exploited in the wild, widely covered
+
+- **Severity:** Critical. CVSS 9.8, rated critical by Microsoft (The Hacker News, BleepingComputer, SecurityWeek). No user interaction needed.
+- **Status:** Microsoft patched it Dec 8 (December Patch Tuesday). Searchlight Cyber and OpenAI reported it Dec 2 (SecurityWeek). A limited public proof of concept and technical details followed Dec 8 (BleepingComputer). Wiz and GreyNoise saw the first attempts around 23:22 to 23:24 UTC Dec 8, with a broader wave after the PoC. watchTowr, Previdian, Defused Cyber and Huntress also report attacks.
+- **Affected:** Classic ASP.NET on Microsoft .NET Framework (3.5 and 4.6.2 to 4.8.1) on IIS with ASP.NET enabled: Windows 10, 11 and Windows Server 2016 to 2025 (Searchlight says back to Server 2012). ASP.NET Core and .NET 5 and later are not affected. Exchange, RD Web Access, WSUS, Citrix StoreFront and Symantec Enterprise Vault were named as exposed apps; third-party frameworks using the same compilation step are too.
+- **Root cause:** A logic flaw, not memory corruption, in the ASP.NET runtime compilation pipeline (CWE-94, code injection per Wiz). Specially crafted characters in a request URL can break out of the generated source code the compiler builds. It sits in the platform, not in any hosted application (Searchlight, Microsoft). Searchlight found it with OpenAI's Daybreak models.
+- **Conditions to exploit:** No login. A default IIS site with ASP.NET active is enough, with no custom code needed (Wiz, SecurityWeek). BleepingComputer says the public PoC needs a predictable existing page and the target's directory depth, so it does not work on every server. On SharePoint, OpenAI says it needs an account allowed to edit site content.
+- **How it is exploited:** One crafted HTTP request to the web server makes the framework compile attacker-supplied code, which runs with the web app's permissions. Reported attacks first probe for code execution, then run basic host discovery (Huntress). Blackpoint reports a Windows variant of the TDGate remote access trojan delivered this way.
+- **Impact:** Code runs as the app's account: SYSTEM on Exchange, Network Service on WSUS, app pool identity elsewhere (BleepingComputer). Counts differ: Previdian saw 126 attempts from 16 IPs in The Hacker News and about 1,900 from 50 IPs later in BleepingComputer; Huntress saw about 400 IIS servers at 200 organizations targeted, with no lateral movement found. Exposure: VulnCheck counts 2.2 million hosts (The Hacker News); Beaumont's Shodan query shows over 3.5 million IIS servers (BleepingComputer).
+- **Fix or mitigation:** Install the Dec 8 .NET Framework updates (for example KB5137282 and KB5137284) and restart the servers; patch internet-facing IIS first. If you cannot patch, Microsoft published Azure WAF rules, and Cloudflare and Akamai have edge rules. Then check third-party apps and IIS logs, and watch the IIS worker process for unexpected child processes.
+- **Sources:** [The Hacker News](https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html) · [Wiz](https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability) · [BleepingComputer](https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/) · [SecurityWeek](https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/)
+
+## Exchange OWA XSS zero-day: Unpatched Exchange Server SE flaw lets a crafted email hijack Outlook on the web sessions
+
+CVE-2026-145693 · disclosed 2026-12-06 · updated 2026-12-09 · why hot: exploited in the wild, very common software
+
+- **Severity:** Critical, CVSS 9.3 (Microsoft rating as reported by Dark Reading and The Hacker News).
+- **Status:** Exploited in the wild (Microsoft detected it; CISA added it to KEV on Dec 7, federal deadline Dec 10). No permanent patch as of Dec 8-9: SecurityWeek says December Patch Tuesday did not fix it, and Dark Reading says Microsoft is still working on an Exchange SE update. An emergency mitigation exists.
+- **Affected:** On-premises Exchange Server Subscription Edition (SE) at any update level, per Microsoft's Exchange Team blog as cited by Dark Reading. Exchange Online is not affected. Exchange 2016 and 2019 are out of support and Microsoft calls them permanently vulnerable; Dark Reading adds that the coming patch will not cover them.
+- **Root cause:** Improper neutralization of input during web page generation (cross-site scripting) in Outlook on the web (OWA), so attacker-controlled script can run when a message is viewed. Microsoft labels it spoofing; CISA and Dark Reading describe it as XSS.
+- **Conditions to exploit:** No Exchange account or prior authentication is needed, only the ability to send mail to a target mailbox. A user must view the message in OWA, and Dark Reading says the attacker can interact with the user under certain conditions to run the script. Microsoft's mitigation does not protect OWA sessions in Internet Explorer or Edge IE mode.
+- **How it is exploited:** An unauthenticated attacker emails a specially crafted message to a mailbox. When the recipient opens it in OWA, attacker-controlled script runs in the victim's browser session, so the attacker can read mail and send mail as that user. Microsoft has not shared who is exploiting it or how widely. Proofpoint's Gregory Lesnewich is credited with the report; Proofpoint told The Hacker News it has nothing further to share.
+- **Impact:** Mailbox theft of sensitive corporate data, business email compromise by impersonating an employee, and a foothold for persistent access to the network (Dark Reading). The Hacker News cites Shadowserver at about 78,500 publicly reachable Exchange instances overall, though its 5,400 vulnerable count refers to the earlier flaw CVE-2026-42897, not this one.
+- **Fix or mitigation:** No permanent update yet. Microsoft's emergency mitigation is automatic where the Exchange EM Service is enabled and the server runs a June 2026 or newer update; it is the same mitigation used for CVE-2026-42897 and is not a fix. Keep it in place until a patch ships. Experts quoted by Dark Reading advise confirming it applied, reviewing OWA and mailbox audit logs, resetting sessions for high-value users, and restricting external OWA access on Exchange 2016 and 2019.
+- **Sources:** [Dark Reading](https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day) · [SecurityWeek](https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/) · [The Hacker News](https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html)
 
 ## Drupal Fail2Install: Drupal core installer left reachable on live sites lets anonymous attackers take over the site; exploited within a day of the patch
 

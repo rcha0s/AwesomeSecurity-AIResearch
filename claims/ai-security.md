@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_32 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-08_
+_32 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-09_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -71,7 +71,7 @@ Indirect prompt injection — hostile instructions embedded in documents, web pa
 
 _Tags: `prompt-injection`, `rag`, `indirect`_
 
-<details><summary>Evidence (8)</summary>
+<details><summary>Evidence (9)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -83,6 +83,7 @@ _Tags: `prompt-injection`, `rag`, `indirect`_
 | supports | [InceptionRAG: Stealthy Poisoning Attack Against Retrieval-Augmented Generation](http://arxiv.org/abs/2609.16818v1) | Sep 15, 2026 |
 | supports | [Brazilian labor court fines lawyers for hidden prompt injection in a filing](https://jetstream.security/insights/brazilian-court-sanctions-prompt-injection-filing/) | Nov 1, 2026 |
 | supports | [PortSwigger finds a bug bounty site prompt-injecting hackbots for secrets](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me) | Nov 30, 2026 |
+| supports | [Unit 42 finds 531 domains serving a fake backup skill to coding agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) | Dec 8, 2026 |
 
 </details>
 
@@ -304,7 +305,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 
 **Conditions —** Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.
 
-<details><summary>Evidence (11)</summary>
+<details><summary>Evidence (12)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -319,6 +320,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 | supports | [Attacker's OpenCode agent probed a financial firm, then used a decoy key](https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922) | Nov 24, 2026 |
 | supports | [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | Nov 25, 2026 |
 | supports | [AWS honeypot records an AI agent running 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) | Dec 3, 2026 |
+| supports | [CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/) | Dec 7, 2026 |
 
 </details>
 
