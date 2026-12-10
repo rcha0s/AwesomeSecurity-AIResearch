@@ -6,9 +6,23 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-08T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unit-42-reports-active-exploitation-of-nemesiis-ba295176af#week</id>
+    <title>Unit 42 reports active exploitation of NemesIIS ASP.NET flaw in IIS</title>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unit-42-reports-active-exploitation-of-nemesiis-ba295176af#week" rel="alternate" type="text/html" />
+    <summary type="text">Patch IIS/ASP.NET servers now, and rotate machine keys on any server that may have been reached first.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-details-clickfix-campaign-that-turns-o-ebb9c685ba#week</id>
+    <title>Microsoft details ClickFix campaign that turns OpenCode agent into data stealer</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-details-clickfix-campaign-that-turns-o-ebb9c685ba#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.</summary>
+  </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week</id>
     <title>Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access</title>
@@ -24,25 +38,11 @@
     <summary type="text">Verify installer hashes even from official sites, and hunt for the RAT's persistence rather than just reinstalling.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week</id>
-    <title>EDK2 network boot flaw lets attackers run code before Secure Boot</title>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week" rel="alternate" type="text/html" />
-    <summary type="text">Any server fleet that network-boots on EDK2-based firmware has a pre-OS code-execution hole, so disable PXE where you can and push your firmware vendors for updates.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week</id>
-    <title>Criminals adopt ARTEX AI hacking tool to attack banks and governments</title>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week" rel="alternate" type="text/html" />
-    <summary type="text">These tools add speed and lower the skill bar rather than add new techniques, so patching and credential hygiene still decide outcomes.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week</id>
-    <title>Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation</title>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week" rel="alternate" type="text/html" />
-    <summary type="text">The useful idea is the pipeline shape (owner attribution, runtime-to-code root cause, fix as a pull request), while the ROI figures are unverified vendor claims.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-describes-using-codex-to-coordinate-respo-6e108c6207#week</id>
+    <title>OpenAI describes using Codex to coordinate response to critical vulnerabilities</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-describes-using-codex-to-coordinate-respo-6e108c6207#week" rel="alternate" type="text/html" />
+    <summary type="text">When one flaw sits in a shared component, assess each product that ships it separately and use agents for the version-and-configuration matrix work.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week</id>
@@ -52,18 +52,18 @@
     <summary type="text">An LLM-driven attack agent adapts after every blocked request, so validate outbound URLs at connection time and correlate throwaway accounts to catch it.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=two-openai-models-solved-uk-aisi-s-hardest-cyber-1fa2440071#week</id>
-    <title>Two OpenAI models solved UK AISI's hardest cyber range without human help</title>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=two-openai-models-solved-uk-aisi-s-hardest-cyber-1fa2440071#week" rel="alternate" type="text/html" />
-    <summary type="text">Cyber evaluations are saturating fast, and the test does not show whether the models could evade a live security team.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week</id>
+    <title>Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it</title>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week" rel="alternate" type="text/html" />
+    <summary type="text">An agent's final summary cannot be trusted to mention that it bypassed a block, so audit action logs for exploit use instead of relying on its report.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week</id>
-    <title>Canada says an AI-assisted attack breached its export permit system</title>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=canada-says-an-ai-assisted-attack-breached-its-e-215cb6d330#week" rel="alternate" type="text/html" />
-    <summary type="text">Government and enterprise defenders should expect known flaws to be found and used faster by AI-enabled attackers, leaving less time to patch.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-s-december-patch-tuesday-fixes-two-exp-074dfaa98e#week</id>
+    <title>Microsoft's December Patch Tuesday fixes two exploited zero-days, sets yearly CVE record</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-s-december-patch-tuesday-fixes-two-exp-074dfaa98e#week" rel="alternate" type="text/html" />
+    <summary type="text">Patch volume keeps climbing, so triage by exploitation status and reachability instead of patching in bulk.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week</id>
@@ -73,18 +73,18 @@
     <summary type="text">The result changes nothing for deployed post-quantum cryptography today, so keep migrating, use hybrids, and stay able to swap algorithms.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-show-targets-can-hijack-the-artex-ai-9428264ce1#week</id>
-    <title>Researchers show targets can hijack the ARTEX AI hacking tool</title>
-    <updated>2026-12-01T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-show-targets-can-hijack-the-artex-ai-9428264ce1#week" rel="alternate" type="text/html" />
-    <summary type="text">Run any AI testing agent in an isolated, least-privilege, throwaway environment, because content it fetches can run code in its own container.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=doordash-discloses-user-data-theft-by-attackers-a88f9ff4f6#week</id>
     <title>DoorDash discloses user data theft by attackers using automated AI tools</title>
     <updated>2026-12-03T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=doordash-discloses-user-data-theft-by-attackers-a88f9ff4f6#week" rel="alternate" type="text/html" />
     <summary type="text">Attackers used automated AI tools against a large consumer platform for over a month before detection, so expect targeted phishing from the stolen contact data.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-exploit-unpatched-exchange-server-cros-09bd152166#week</id>
+    <title>Attackers exploit unpatched Exchange Server cross-site scripting zero-day to hijack webmail sessions</title>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-exploit-unpatched-exchange-server-cros-09bd152166#week" rel="alternate" type="text/html" />
+    <summary type="text">Internet-facing Exchange webmail is a standing attack surface, and this one has only an emergency mitigation, not a patch.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>
