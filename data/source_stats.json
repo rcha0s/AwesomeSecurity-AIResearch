@@ -24,11 +24,11 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 37,
+    "ingested": 38,
     "curated": 5
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 51,
+    "ingested": 54,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -40,7 +40,7 @@
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
-    "ingested": 7,
+    "ingested": 8,
     "curated": 2
   },
   "research_index:https-www-anthropic-com-news": {
@@ -48,7 +48,7 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 31,
+    "ingested": 32,
     "curated": 6
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -88,7 +88,7 @@
     "curated": 0
   },
   "rss:https-developer-nvidia-com-blog-category-cyberse": {
-    "ingested": 1,
+    "ingested": 2,
     "curated": 0
   },
   "rss:https-embracethered-com-blog-index-xml": {
@@ -100,7 +100,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 37,
+    "ingested": 38,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -136,7 +136,7 @@
     "curated": 2
   },
   "rss:https-openai-com-blog-rss-xml": {
-    "ingested": 29,
+    "ingested": 30,
     "curated": 1
   },
   "rss:https-portswigger-net-research-rss": {
@@ -184,7 +184,7 @@
     "curated": 0
   },
   "rss:https-unit42-paloaltonetworks-com-feed": {
-    "ingested": 13,
+    "ingested": 14,
     "curated": 4
   },
   "rss:https-www-aihero-dev-rss-xml": {
@@ -196,8 +196,8 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 25,
-    "curated": 1
+    "ingested": 27,
+    "curated": 2
   },
   "rss:https-www-carriermanagement-com-feed": {
     "ingested": 1,
@@ -232,8 +232,8 @@
     "curated": 1
   },
   "rss:https-www-microsoft-com-en-us-security-blog-feed": {
-    "ingested": 30,
-    "curated": 6
+    "ingested": 31,
+    "curated": 7
   },
   "rss:https-www-philschmid-de-rss": {
     "ingested": 3,
@@ -260,7 +260,7 @@
     "curated": 2
   },
   "rss:https-www-wiz-io-feed-rss-xml": {
-    "ingested": 19,
+    "ingested": 20,
     "curated": 1
   },
   "rss:https-xbow-com-blog-feed-xml": {
@@ -268,7 +268,7 @@
     "curated": 0
   },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
-    "ingested": 3,
+    "ingested": 4,
     "curated": 0
   },
   "youtube:uce8j61abyduptdtjitd2vea": {

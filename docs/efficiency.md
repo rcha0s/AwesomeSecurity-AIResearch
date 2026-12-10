@@ -1,6 +1,6 @@
 # Agent efficiency: what to change in your harness
 
-_Generated 2026-12-08 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
+_Generated 2026-12-10 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Contested claims have evidence on both sides; weigh them before acting. New research lists the last month of findings that have not necessarily changed a claim yet.
 
@@ -276,8 +276,10 @@ Evidence, newest first:
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions."
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file."
 
-## New research, last 30 days (7)
+## New research, last 30 days (6)
 
+- **[Paper sorts cost-aware LLM routing into three types and tests eight methods](https://arxiv.org/abs/2612.07500)** · 2026-12-04 · Hugging Face Daily Papers
+  When picking a model router, match the method to your cost objective, because two routers with the same quality-cost curve can behave very differently against a per-query or shared budget.
 - **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · 2026-11-25 · Anthropic Research
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
   Try: Build shadow comparison with fingerprints and a sandbox inner loop. Run old and new code on the same inputs, compare every stage, and record only the shape of each difference (stage, position, size). Group diffs by fingerprint, dispatch one agent per new fingerprint, give it a sandbox with fast local checks that do not call the model, and require human PR review before any fix reaches the production comparison.
@@ -293,9 +295,3 @@ Evidence, newest first:
 - **[Microsoft finds 8% of coding sessions account for 44% of costs](https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/)** · 2026-11-12 · Microsoft Research Blog
   If you run long coding agent sessions, measure what compaction costs you and consider building summaries ahead of time in the background.
   Try: Measure compaction cost share and try background summarization. Log which sessions trigger compaction and what share of total tokens and cost they use. Then test a background summarizer that builds a running summary while the agent works, and swap it in at the threshold instead of pausing for a synchronous summary. Compare task success, cost and wall-clock time against the current method.
-- **[UC Berkeley finds harness overhead can double agent cost at similar accuracy](https://arxiv.org/abs/2611.12122)** · 2026-11-09 · UC Berkeley Sky Lab (Park et al.)
-  Measure how much of your agent spend is context rereads and harness overhead before tuning anything else.
-  Try: Audit fixed overhead, then batch tool calls. Log input tokens per turn split into system prompt, tool schemas, cached history and new content for a week of real sessions. Cut always-on instructions and unused tool schemas, add a system-prompt line asking the model to batch independent reads into one turn, and compare cost per completed task before and after.
-- **[York University's FlowPlan cuts Claude Code tokens by planning edits first](https://arxiv.org/abs/2611.13241)** · 2026-11-09 · York University (Sepidband et al.)
-  Replacing post-edit re-reading and re-testing with a stated plan cut coding agent tokens with no significant loss in fix rate.
-  Try: Add a stated-plan check before edits. For bug-fix tasks, have the agent write down which functions it will change and how before editing, then check the diff against that plan instead of re-reading files and rerunning the full suite after each edit. Track turns and cache-read tokens per resolved issue.

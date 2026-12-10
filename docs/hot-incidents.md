@@ -1,10 +1,24 @@
 # Hot incidents
 
-_Generated 2026-12-08 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
+_Generated 2026-12-10 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
 
 Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify.
 
 Site: https://rcha0s.github.io/AwesomeSecurity-AIResearch/#week · JSON: https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.json
+
+## NemesIIS (CVE-2026-142748) in ASP.NET on IIS: A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.
+
+CVE-2026-142748 · disclosed 2026-12-08 · updated 2026-12-10 · why hot: exploited in the wild, widely covered, very common software
+
+- **Severity:** Critical, CVSS 9.8 (as reported by The Hacker News and SecurityWeek); unauthenticated remote code execution.
+- **Status:** Exploited in the wild as of 2026-12-10. Microsoft says it has reliable evidence of attacks (BleepingComputer). Wiz saw the first attempts at 23:22 UTC on 2026-12-08. Huntress counted 3,004 impacted servers at 14:34 UTC on 2026-12-10 (The Hacker News); SecurityWeek reports more than 2,200 servers at over 2,000 organizations, an earlier count.
+- **Affected:** Microsoft .NET Framework 3.5 and 4.x (4.6.2 to 4.8.1) on supported Windows and Windows Server releases, on servers running IIS with ASP.NET enabled. Acronis (quoted by The Hacker News) says every Windows Server from 2012 to 2025 with IIS and ASP.NET is affected. Wiz says 40% of cloud environments have an internet-facing instance with ASP.NET active.
+- **Root cause:** Improper control of code generation (CWE-94) in the ASP.NET runtime compilation pipeline. Specially crafted characters in a request URL path, such as encoded quotation marks or line separators, break out of compiler directives in the generated source (Wiz). It is a logic flaw, not memory corruption.
+- **Conditions to exploit:** No login and no user interaction needed. The server must run IIS with ASP.NET runtime compilation active; Wiz says default IIS installs hosting no custom code are affected when ASP.NET is on. BleepingComputer lists Exchange Outlook on the web, SharePoint, Remote Desktop Web Access and WSUS portals as exposed IIS-hosted products.
+- **How it is exploited:** An attacker sends one specially crafted request to an exposed ASP.NET site and gets code execution with the web application's permissions. Public proof-of-concept code exists. Observed follow-on activity includes theft of ASP.NET machine keys and cloud secrets, web shells, Cobalt Strike, cryptominers and, per The Hacker News, ransomware staging. CrowdStrike and GreyNoise report signs of AI-assisted tooling.
+- **Impact:** Full code execution on internet-facing Windows servers. Stolen machine keys let attackers return after patching. Wiz saw stolen cloud keys replayed within 15 minutes to pivot into AWS and Azure tenants.
+- **Fix or mitigation:** Install the 2026-12-08 .NET Framework security update and restart. Patching does not remove an attacker who already has the machine keys: if compromise is possible, rotate the ASP.NET machineKey and restart the app pool or server (CrowdStrike, Wiz). Until patched, restrict internet access and add WAF rules; the UK NCSC advises isolating affected systems.
+- **Sources:** [Wiz Research](https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability) · [The Hacker News](https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html) · [BleepingComputer](https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/) · [SecurityWeek](https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/)
 
 ## Drupal Fail2Install: Drupal core installer left reachable on live sites lets anonymous attackers take over the site; exploited within a day of the patch
 
