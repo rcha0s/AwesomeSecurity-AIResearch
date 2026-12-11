@@ -1,491 +1,433 @@
 {
-  "generated": "2026-10-31",
-  "proposed": [
-    {
-      "domain": "status.linode.com",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Linode Security Incident",
-        "url": "https://status.linode.com/incidents/nt58zhx3pmgm",
-        "points": 183
-      },
-      "feed_url": "https://status.linode.com/feed",
-      "hit_rate": 0.56,
-      "hits": 14,
-      "sampled": 25,
-      "status": "proposed",
-      "suggested_tier": "medium",
-      "suggested_track": "news",
-      "suggested_scope": "both"
-    },
-    {
-      "domain": "doublepulsar.com",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Claude Code VS Code extension with backdoor released on Cursor marketplace",
-        "url": "https://doublepulsar.com/anthropic-hacked-to-deliver-remote-access-trojan-to-claude-developer-laptops-worldwide-1148a92baae2",
-        "points": 399
-      },
-      "feed_url": "https://doublepulsar.com/feed",
-      "hit_rate": 0.5,
-      "hits": 5,
-      "sampled": 10,
-      "status": "proposed",
-      "suggested_tier": "medium",
-      "suggested_track": "news",
-      "suggested_scope": "both"
-    },
-    {
-      "domain": "binarysecurity.no",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Azure's Weakest Link – Five Full Cross-Tenant Compromises",
-        "url": "https://www.binarysecurity.no/posts/2026/10/one-root-case",
-        "points": 312
-      },
-      "feed_url": "https://binarysecurity.no/feed.xml",
-      "hit_rate": 0.6,
-      "hits": 6,
-      "sampled": 10,
-      "status": "proposed",
-      "suggested_tier": "medium",
-      "suggested_track": "news",
-      "suggested_scope": "both"
-    }
-  ],
+  "generated": "2026-12-11",
+  "proposed": [],
   "skipped": [
     {
-      "domain": "tng.episodle.com",
+      "domain": "jank-lang.org",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "Show HN: To Honor Sir Patrick Stewart, Enjoy the TNG Episode Guessing Game",
-        "url": "https://tng.episodle.com/",
-        "points": 193
+        "title": "Jank is being renamed to ClojureNative",
+        "url": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
+        "points": 170
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
-      "domain": "resetera.com",
+      "domain": "swissre.com",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "France is getting download tax for content providers (€0.055/GB)",
-        "url": "https://www.resetera.com/threads/france-is-getting-download-tax-for-content-providers-%E2%82%AC0-055-gb-for-data-delivered-to-french-users.1675109/",
-        "points": 104
+        "title": "What insurance claims say about Waymo safety",
+        "url": "https://www.swissre.com/reinsurance/insights/waymo-safety.html",
+        "points": 134
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
-      "domain": "firezone.dev",
+      "domain": "blog.projectnightcrawler.dev",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "Sanstun: A sans-IO, parallel-friendly WireGuard implementation in Rust",
-        "url": "https://www.firezone.dev/blog/introducing-sanstun",
-        "points": 136
+        "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
+        "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/"
       },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "otwstatus.org",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "AO3 Down for Maintenance",
-        "url": "https://www.otwstatus.org"
-      },
-      "feed_url": "https://otwstatus.org/feed",
-      "hit_rate": 0.04,
-      "hits": 1,
-      "sampled": 25,
-      "status": "skipped",
-      "reason": "Back-catalog hit-rate 4% < threshold 40%."
-    },
-    {
-      "domain": "bostonglobe.com",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Through Captain Jean-Luc Picard, Patrick Stewart taught us the measure of a man",
-        "url": "https://www.bostonglobe.com/2026/10/29/metro/patrick-stewart-picard-star-trek-the-next-generation/",
-        "points": 320
-      },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "blue-continuum.com",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Jules Verne's Lost Novel",
-        "url": "https://blue-continuum.com/verne-paris"
-      },
-      "feed_url": "https://blue-continuum.com/rss.xml",
-      "hit_rate": 0.062,
-      "hits": 1,
-      "sampled": 16,
-      "status": "skipped",
-      "reason": "Back-catalog hit-rate 6% < threshold 40%."
-    },
-    {
-      "domain": "sciencenorway.no",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "The oldest ice disappears and the Stone Age emerges from it",
-        "url": "https://www.sciencenorway.no/archaeology-climate-culture/the-oldest-ice-is-disappearing-the-stone-age-is-emerging-from-the-melting-ice/2713921",
-        "points": 154
-      },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "blog.persistent.info",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Infinite Mac: BeOS",
-        "url": "https://blog.persistent.info/2026/10/infinite-mac-beos.html"
-      },
-      "feed_url": "https://blog.persistent.info/rss.xml",
-      "hit_rate": 0.12,
+      "feed_url": "https://blog.projectnightcrawler.dev/index.xml",
+      "hit_rate": 0.2,
       "hits": 3,
-      "sampled": 25,
+      "sampled": 15,
       "status": "skipped",
-      "reason": "Back-catalog hit-rate 12% < threshold 40%."
+      "reason": "Back-catalog hit-rate 20% < threshold 40%."
     },
     {
-      "domain": "status.bunny.net",
+      "domain": "zeteo.uk",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "Bunny CDN Security Incident",
-        "url": "https://status.bunny.net/incidents/p6gf1by9kr7m"
+        "title": "UK police are using phone-extraction technology against activists",
+        "url": "https://zeteo.uk/p/revealed-how-uk-police-use-phone"
       },
-      "feed_url": "https://status.bunny.net/feed",
-      "hit_rate": 0.32,
-      "hits": 8,
-      "sampled": 25,
+      "feed_url": "https://zeteo.uk/feed",
+      "hit_rate": 0.15,
+      "hits": 3,
+      "sampled": 20,
       "status": "skipped",
-      "reason": "Back-catalog hit-rate 32% < threshold 40%."
+      "reason": "Back-catalog hit-rate 15% < threshold 40%."
+    },
+    {
+      "domain": "arxiv.org",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+        "url": "https://arxiv.org/abs/2509.24372",
+        "points": 131
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
       "domain": "twitter.com",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "French digital tax may kill VideoLan non-profit",
-        "url": "https://twitter.com/videolan/status/2116229135919919278",
+        "title": "Claude suspected I was removing DRM from Kindle books (I own) & shut itself down",
+        "url": "https://twitter.com/jcenters/status/2131159012800626885",
+        "points": 270
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "techdirt.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "France24 Proves Iran Is Using Starlink to Target U.S. Troops",
+        "url": "https://www.techdirt.com/2026/12/11/france24-proves-iran-is-using-starlink-to-target-u-s-troops/"
+      },
+      "feed_url": "https://techdirt.com/feed",
+      "hit_rate": 0.1,
+      "hits": 1,
+      "sampled": 10,
+      "status": "skipped",
+      "reason": "Back-catalog hit-rate 10% < threshold 40%."
+    },
+    {
+      "domain": "blog.cryptographyengineering.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Stop the STOP CSAM Act",
+        "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/"
+      },
+      "feed_url": "https://blog.cryptographyengineering.com/feed",
+      "hit_rate": 0.2,
+      "hits": 2,
+      "sampled": 10,
+      "status": "skipped",
+      "reason": "Back-catalog hit-rate 20% < threshold 40%."
+    },
+    {
+      "domain": "earendil.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Radius",
+        "url": "https://earendil.com/posts/radius/",
+        "points": 219
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "cryptography-letter.ai",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "A Statement from Cryptography Researchers",
+        "url": "https://cryptography-letter.ai",
+        "points": 263
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "impidev.substack.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+        "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+        "points": 1634
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "matduggan.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Whoops We All Relied on Microsoft and Got Burned Again",
+        "url": "https://matduggan.com/whoops-we-all-relied-on-microsoft-and-got-burned-again/"
+      },
+      "feed_url": "https://matduggan.com/feed",
+      "hit_rate": 0.133,
+      "hits": 2,
+      "sampled": 15,
+      "status": "skipped",
+      "reason": "Back-catalog hit-rate 13% < threshold 40%."
+    },
+    {
+      "domain": "donmclean.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Don McLean has died",
+        "url": "https://donmclean.com/don-mclean-singer-songwriter-of-american-pie-and-vincent-dies-at-81/"
+      },
+      "feed_url": "https://donmclean.com/feed",
+      "hit_rate": 0.0,
+      "hits": 0,
+      "sampled": 10,
+      "status": "skipped",
+      "reason": "Back-catalog hit-rate 0% < threshold 40%."
+    },
+    {
+      "domain": "openface.co",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "OpenFace – A permanent archive for open-source AI models",
+        "url": "https://openface.co/",
+        "points": 783
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "eaton-works.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Compromising Global Passport, Visa and Immigration Systems",
+        "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+        "points": 423
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "mopan.ai",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "How to Make Real Pixel Art Games with AI",
+        "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
+        "points": 239
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "trustmebrocertificateauthority.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Is your son an open source AI hacker?",
+        "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+        "points": 1056
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "eskibars.github.io",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "A Show HN with 2 points and no comments got 60 cold emails",
+        "url": "https://eskibars.github.io/eskibars/HN-50694644/",
         "points": 103
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
-      "domain": "lesnumeriques.com",
+      "domain": "blacklight.science",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "French national assembly votes 0.055€/GB internet tax",
-        "url": "https://www.lesnumeriques.com/societe-numerique/netflix-steam-cloud-vos-abonnements-et-telechargements-bientot-plus-chers-a-cause-d-une-nouvelle-taxe-n264035.html"
-      },
-      "feed_url": "https://lesnumeriques.com/rss.xml",
-      "hit_rate": 0.16,
-      "hits": 4,
-      "sampled": 25,
-      "status": "skipped",
-      "reason": "Back-catalog hit-rate 16% < threshold 40%."
-    },
-    {
-      "domain": "githubstatus.com",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "GitHub Incident with Actions, Pages, and Webhooks",
-        "url": "https://www.githubstatus.com/incidents/pwxsjgnvrk6b",
-        "points": 153
+        "title": "500 papers report randomly generated numbers as data",
+        "url": "https://blacklight.science/posts/papers-report-rng-data/",
+        "points": 106
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
-      "domain": "virtuallyfun.com",
+      "domain": "binary.ninja",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "My favourite PowerMac is a Nintendo Wii",
-        "url": "https://virtuallyfun.com/2026/10/29/my-favourite-powermac-is-a-nintendo-wii/",
-        "points": 311
+        "title": "Breaking HDCP 2.x – Part 1: Keys in the Firmware",
+        "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html"
       },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "404media.co",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Proton's CEO Cancels AI 'Re-Interviews'",
-        "url": "https://www.404media.co/protons-ceo-cancels-ai-re-interviews/"
-      },
-      "feed_url": "https://404media.co/feed",
-      "hit_rate": 0.067,
-      "hits": 1,
-      "sampled": 15,
-      "status": "skipped",
-      "reason": "Back-catalog hit-rate 7% < threshold 40%."
-    },
-    {
-      "domain": "bbc.co.uk",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "US tech stocks see sharp falls over AI cost fears",
-        "url": "https://www.bbc.co.uk/news/articles/cvwy72e0n72yo",
-        "points": 255
-      },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "newsletter.signoz.io",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "AI isn't replacing SREs, it's deskilling them",
-        "url": "https://newsletter.signoz.io/p/ai-isnt-replacing-sres-its-deskilling"
-      },
-      "feed_url": "https://newsletter.signoz.io/feed",
-      "hit_rate": 0.1,
-      "hits": 2,
-      "sampled": 20,
-      "status": "skipped",
-      "reason": "Back-catalog hit-rate 10% < threshold 40%."
-    },
-    {
-      "domain": "tangled.org",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "The federated code forge",
-        "url": "https://tangled.org/blog/forge/",
-        "points": 292
-      },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "npr.org",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Blockchain intelligence firms link North Korea to $6.3B hack on Binance",
-        "url": "https://www.npr.org/2026/10/30/g-s1-150902/blockchain-intelligence-firms-link-north-korea-to-6-3b-hack-on-binance",
-        "points": 192
-      },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "blog.flokinet.is",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "ICE wants its mask back, and hired a company to ask",
-        "url": "https://blog.flokinet.is/2026/10/29/ice-wants-its-mask-back-and-hired-a-company-to-ask/"
-      },
-      "feed_url": "https://blog.flokinet.is/feed",
-      "hit_rate": 0.0,
-      "hits": 0,
-      "sampled": 10,
-      "status": "skipped",
-      "reason": "Back-catalog hit-rate 0% < threshold 40%."
-    },
-    {
-      "domain": "nbcnews.com",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Polymarket 1h halt after vendor compromise; affected users will be 'made whole'",
-        "url": "https://www.nbcnews.com/business/consumer/polymarket-trading-halt-hack-wallets-rcna606405"
-      },
-      "feed_url": "https://nbcnews.com/feed",
-      "hit_rate": 0.08,
-      "hits": 2,
-      "sampled": 25,
-      "status": "skipped",
-      "reason": "Back-catalog hit-rate 8% < threshold 40%."
-    },
-    {
-      "domain": "status.northflank.com",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Northflank Breached",
-        "url": "https://status.northflank.com"
-      },
-      "feed_url": "https://status.northflank.com/feed",
-      "hit_rate": 0.12,
-      "hits": 3,
-      "sampled": 25,
-      "status": "skipped",
-      "reason": "Back-catalog hit-rate 12% < threshold 40%."
-    },
-    {
-      "domain": "medpagetoday.com",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Medicare Will Pay $50k for Your Heart Attack. It Should Pay $100 to Prevent It",
-        "url": "https://www.medpagetoday.com/opinion/second-opinions/123553?trw=no",
-        "points": 296
-      },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "fortune.com",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Cisco gives engineer unlimited AI tokens to rewrite legacy code",
-        "url": "https://fortune.com/2026/10/30/cisco-president-jeetu-patel-gen-z-27-year-old-unlimited-ai-tokens-rewrite-legacy-code-entry-level-jobs/"
-      },
-      "feed_url": "https://fortune.com/feed",
-      "hit_rate": 0.1,
-      "hits": 1,
-      "sampled": 10,
-      "status": "skipped",
-      "reason": "Back-catalog hit-rate 10% < threshold 40%."
-    },
-    {
-      "domain": "progressives.house.gov",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "US Reps Lead Democratic Resolution Opposing A.I. Bubble Bailout for Big Tech",
-        "url": "https://progressives.house.gov/2026/10/reps-casar-waters-lead-democratic-resolution-opposing-a-i-bubble-bailout-for-big-tech-commit-to-protecting-american-people-instead",
-        "points": 641
-      },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "cyberplace.social",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Backdoors in official Claude Code extensions",
-        "url": "https://cyberplace.social/@GossiTheDog/117528831681803563",
-        "points": 655
-      },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "quantamagazine.org",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "How do you take a picture of a black hole?",
-        "url": "https://www.quantamagazine.org/how-do-you-take-a-picture-of-a-black-hole-20261029/"
-      },
-      "feed_url": "https://quantamagazine.org/feed",
+      "feed_url": "https://binary.ninja/feed.xml",
       "hit_rate": 0.2,
-      "hits": 1,
-      "sampled": 5,
+      "hits": 2,
+      "sampled": 10,
       "status": "skipped",
       "reason": "Back-catalog hit-rate 20% < threshold 40%."
     },
     {
-      "domain": "elect.horse",
+      "domain": "jetgirl.art",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "elect.horse",
-        "url": "https://elect.horse/",
-        "points": 547
+        "title": "Bring back netbooks please",
+        "url": "https://jetgirl.art/bring-back-netbooks-please/"
       },
-      "status": "skipped",
-      "reason": "No RSS/Atom feed discoverable via well-known paths."
-    },
-    {
-      "domain": "phorion.io",
-      "surfaced_by": "hackernews",
-      "trending_story": {
-        "title": "Backdoor in Claude Code for VS Code extension on the Cursor Marketplace",
-        "url": "https://phorion.io/blog/offical-claude-code-vsx-compromise/"
-      },
-      "feed_url": "https://phorion.io/index.xml",
-      "hit_rate": 0.3,
-      "hits": 3,
+      "feed_url": "https://jetgirl.art/feed",
+      "hit_rate": 0.2,
+      "hits": 2,
       "sampled": 10,
       "status": "skipped",
-      "reason": "Back-catalog hit-rate 30% < threshold 40%."
+      "reason": "Back-catalog hit-rate 20% < threshold 40%."
     },
     {
-      "domain": "cormacmccarthy.lib.utk.edu",
+      "domain": "bbc.com",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "Cormac McCarthy's Library",
-        "url": "https://cormacmccarthy.lib.utk.edu/",
-        "points": 110
+        "title": "Benjamin Netanyahu ousted as Gadi Eisenkot becomes prime minister of Israel",
+        "url": "https://www.bbc.com/news/articles/cvj6lg1nk2p2o",
+        "points": 444
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
-      "domain": "journal.animationstudies.org",
+      "domain": "robimoller.com",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "A Pig, the State, and War: Porco Rosso (Kurenai No Buta) (2014)",
-        "url": "https://journal.animationstudies.org/article/id/66/"
+        "title": "Visualizing code helps a lot",
+        "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot",
+        "points": 357
       },
-      "feed_url": "https://journal.animationstudies.org/feed",
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "blog.dera.page",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "GitLab pushes a prompt injection to every instance",
+        "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+      },
+      "feed_url": "https://blog.dera.page/index.xml",
+      "hit_rate": 0.167,
+      "hits": 1,
+      "sampled": 6,
+      "status": "skipped",
+      "reason": "Back-catalog hit-rate 17% < threshold 40%."
+    },
+    {
+      "domain": "wiki.tcl-lang.org",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "MyTcl Is a Tcl/Tk IDE",
+        "url": "https://wiki.tcl-lang.org/page/MyTcl+2"
+      },
+      "feed_url": "https://wiki.tcl-lang.org/rss",
       "hit_rate": 0.0,
       "hits": 0,
-      "sampled": 10,
+      "sampled": 12,
       "status": "skipped",
       "reason": "Back-catalog hit-rate 0% < threshold 40%."
     },
     {
-      "domain": "convo.casa",
+      "domain": "apnews.com",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "Proton goes all in on using AI",
-        "url": "https://convo.casa/@b/117525936178835007",
-        "points": 117
+        "title": "German restaurant serves up the full grandma experience",
+        "url": "https://apnews.com/article/germany-restaurant-grandma-kitchen-1054ef17ad8dcc039f136046e5ed72c9",
+        "points": 181
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
-      "domain": "gizmodo.com",
+      "domain": "nickalexander.org",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "El Niño is flooding California's coasts with the highest tides to come",
-        "url": "https://gizmodo.com/el-nino-is-already-flooding-californias-coasts-and-the-years-highest-tides-havent-arrived-2000832574",
-        "points": 141
+        "title": "Attention really is all you need",
+        "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+        "points": 794
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
-      "domain": "labs.ycombinator.com",
+      "domain": "youtube.com",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "We ran AI agent swarms in Minecraft and Mindustry",
-        "url": "https://labs.ycombinator.com/projects/games/index.html",
-        "points": 402
+        "title": "How Boom Supersonic is building a jet engine from scratch [video]",
+        "url": "https://www.youtube.com/watch?v=-ieJwYq4j-o",
+        "points": 123
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
-      "domain": "arkm.com",
+      "domain": "blog.rongarret.info",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "Binance-hacker-1029 – $5.6B stolen from Binance",
-        "url": "https://arkm.com/explorer/entity/21a94755-f604-45e5-9501-6542e23005e8",
-        "points": 1739
+        "title": "Worst Car Rental Ever",
+        "url": "http://blog.rongarret.info/2026/12/worst-car-rental-ever.html"
+      },
+      "feed_url": "https://blog.rongarret.info/rss.xml",
+      "status": "skipped",
+      "reason": "Feed had 0 usable entries in back-catalog sample."
+    },
+    {
+      "domain": "tourreilles.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Art is best seen in person",
+        "url": "https://tourreilles.com/en/notebook/pourquoi-un-site-web-d-artiste/",
+        "points": 157
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
     },
     {
-      "domain": "elementary.codes",
+      "domain": "zyphra.com",
       "surfaced_by": "hackernews",
       "trending_story": {
-        "title": "ElementaryUI – Swift, in the Browser",
-        "url": "https://elementary.codes",
-        "points": 125
+        "title": "ZAYA1.5-8B-Diffusion: 61.1% on SWE-bench Verified, 2.1x faster decoding",
+        "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+        "points": 171
       },
       "status": "skipped",
       "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "grafana.com",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Grafana introduces open-weight models for Observability",
+        "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+        "points": 348
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "spaf.cerias.purdue.edu",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "The vulnerability flood is 40 years of technical debt [pdf]",
+        "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
+        "points": 377
+      },
+      "status": "skipped",
+      "reason": "No RSS/Atom feed discoverable via well-known paths."
+    },
+    {
+      "domain": "ff.bio",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Evangelion UI",
+        "url": "https://www.ff.bio/ui/evangelion"
+      },
+      "feed_url": "https://ff.bio/feed.xml",
+      "hit_rate": 0.0,
+      "hits": 0,
+      "sampled": 5,
+      "status": "skipped",
+      "reason": "Back-catalog hit-rate 0% < threshold 40%."
+    },
+    {
+      "domain": "berkeleyside.org",
+      "surfaced_by": "hackernews",
+      "trending_story": {
+        "title": "Private equity is making pet care worse, vets and owners say",
+        "url": "https://www.berkeleyside.org/2026/12/07/private-equity-veterinarian-pet-care"
+      },
+      "feed_url": "https://berkeleyside.org/feed",
+      "hit_rate": 0.0,
+      "hits": 0,
+      "sampled": 12,
+      "status": "skipped",
+      "reason": "Back-catalog hit-rate 0% < threshold 40%."
     }
   ],
   "summary": {
     "trending_stories": 48,
     "candidate_domains": 42,
-    "proposed": 3,
+    "proposed": 0,
     "skipped": 35
   }
 }
