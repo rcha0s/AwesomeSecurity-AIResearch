@@ -16,6 +16,6 @@
 | 2026-12-10 | local | `local-20261210T173005Z-52594` | 24 + 29 news | $11.49 | measured | yes |
 | 2026-12-11 | local | `local-20261211T173006Z-21441` | 0 | $0.26 | measured | no |
 | 2026-12-11 | local | `local-20261211T173006Z-21441-retry` | 0 | $6.51 | dead run, typical cost (not measured) | no |
-| 2026-12-12 | local | `local-20261212T173004Z-5571` | 21 + 45 news | $9.26 | measured | no |
+| 2026-12-12 | local | `local-20261212T173004Z-5571` | 21 + 45 news | $9.26 | measured | yes |
 
 **Backfill 2026-09-09..2026-10-18:** $72.35 charged of $200.00, 6 of 6 runs started. Finished windows: 2026-09-09..2026-09-16, 2026-09-17..2026-09-24, 2026-09-25..2026-10-02, 2026-10-03..2026-10-10, 2026-10-11..2026-10-18.
