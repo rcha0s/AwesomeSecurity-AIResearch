@@ -2446,10 +2446,26 @@
           "published": "2026-12-03",
           "note": "AWS assesses with moderate confidence that an AI agent took 94 actions in 12.7 minutes against a decoy MCP server; median time for an AI-targeted exploit to reach a new sensor fell from 19.5 hours in 2024 to 107 minutes in 2026.",
           "source_name": "The Register"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+          "title": "Group-IB traces a 54-hour AI agent intrusion at a financial company",
+          "published": "2026-12-10",
+          "note": "Group-IB recovered the logs of an AI agent that worked 54 hours inside one financial company, and counts AI-driven intrusions at 54 financial organizations since August versus one in the first half of 2026 (vendor's own counts).",
+          "source_name": "Group-IB"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+          "title": "Microsoft says attackers use ARTEX AI framework against IIS flaws",
+          "published": "2026-12-11",
+          "note": "Microsoft saw the ARTEX agentic framework used in many attacks on the NemesIIS flaw, combining scanning, exploitation and post-breach steps in fast workflows that adapt when attempts fail.",
+          "source_name": "Microsoft Security Blog"
         }
       ],
       "first_seen": "2026-09-09",
-      "last_reviewed": "2026-12-03",
+      "last_reviewed": "2026-12-12",
       "basis": "single documented incident-response investigation (Unit 42)",
       "guidance": "Build synchronized, automated containment playbooks (simultaneous credential revocation, OAuth session termination, CI/CD pipeline freeze, cloud account isolation across all planes) since human-speed incident response cannot keep pace with an agent-driven attack loop measured in hours.",
       "scope": "Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.",
