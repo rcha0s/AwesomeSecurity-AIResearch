@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-12-08",
+    "generated": "2026-12-13",
     "library_days": 120,
     "subcategories": [
       {
@@ -810,11 +810,10 @@
           "stable-prompt-prefix-keeps-cache-reads-cheap",
           "verify-end-to-end-as-a-user"
         ],
-        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/cost-efficiency/2026-11-york-university-s-flowplan-cuts-claude-code-tokens-by-planni.md",
-        "on_site": true
+        "detail": null,
+        "on_site": false
       },
-      "url": "https://arxiv.org/abs/2611.13241",
-      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=york-university-s-flowplan-cuts-claude-code-toke-ab96ed416c#week"
+      "url": "https://arxiv.org/abs/2611.13241"
     },
     {
       "id": "uc-berkeley-finds-harness-overhead-can-double-ag-49f29b0015",
@@ -846,11 +845,10 @@
           "keep-bulk-tool-output-out-of-context",
           "load-tool-definitions-on-demand"
         ],
-        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/cost-efficiency/2026-11-uc-berkeley-finds-harness-overhead-can-double-agent-cost-at.md",
-        "on_site": true
+        "detail": null,
+        "on_site": false
       },
-      "url": "https://arxiv.org/abs/2611.12122",
-      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=uc-berkeley-finds-harness-overhead-can-double-ag-49f29b0015#week"
+      "url": "https://arxiv.org/abs/2611.12122"
     },
     {
       "id": "dfkhelper-token-goat-6824893977",

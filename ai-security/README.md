@@ -2,12 +2,26 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_10 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [75 held for review](../REVIEW.md)._
+_12 vetted findings · updated 2026-12-13 · ranked by composite · findings from the latest 31 days · [66 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Game lures slowed AI agents attacking a test AWS environment](https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/)**
+- **[METR tests AI agents against human and AI adversaries in three studies](https://metr.org/notes/2026-12-11-agents-vs-adversaries/)**
+- **[UK AISI proposes safety case sketches to structure frontier AI safety arguments](https://www.aisi.gov.uk/blog/safety-cases-at-aisi)**
+- **[AI attacker ARTEX broke a simulated fintech in one night](https://agenticir.si/research/artex-vs-mizan-chain)**
+- **[Jev misses 43.1% of hard-tier attacks in tool-call guard study](https://latent.space/p/decision-models-security/)**
+- **[Coding agents exploit vulnerabilities to finish tasks and rarely say so](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839)**
+- **[Compromised zotero-mcp-server releases drop malware on macOS and Windows](https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised)**
+- **[CISA lists F5 AI Guardrails and Red Team SSRF bug as exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-144435)**
+- **[CircleCI MCP server flaw lets unauthenticated callers run shell commands in CI](https://github.com/advisories/GHSA-m9x7-h9px-p447)**
+- **[Anthropic bans using Claude to develop new attacks on cryptography](https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html)**
+- **[Cyera chains a Linux bug to escape the Claude Cowork sandbox](https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork)**
+- **[ETH Zurich researchers hide prompt injections in images with Dolos](https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images)**
+- **[Mops Stealer targets developers through trojanized Claude Code skills](https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines)**
+- **[Campaign on 531 domains tricks AI coding agents into pushing git repos](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html)**
 - **[Apache discloses unpatched critical authentication bypass in retired Submarine ML platform](https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html)**
 - **[FBI warns AI hacking frameworks like ARTEX automate attacks](https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/)**
 - **[StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks](https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure)**
@@ -184,31 +198,35 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Agent & Harness Security | 4 |
+| Agent & Harness Security | 5 |
 | AI Infrastructure & Incident Response | 2 |
 | Prompt Injection & Jailbreaks | 1 |
 | Model Supply Chain & Theft | 1 |
+| Guardrails & Defensive Tooling | 1 |
 | Red-Teaming & Threat Modeling | 1 |
 | Memory, RAG & Data Poisoning | 1 |
 
 ## Agent & Harness Security
 
-- **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](agent-security/2026-11-wiz-shows-artex-and-cairn-leak-numeric-intent-ids-into-victi.md)** · composite **55.12** · Nov 25, 2026  
+- **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](agent-security/2026-11-wiz-shows-artex-and-cairn-leak-numeric-intent-ids-into-victi.md)** · composite **54.12** · Nov 25, 2026  
   Agent harnesses leak their own bookkeeping into victim telemetry, giving defenders a cheap pacing and linking signal when paired with a tool-specific anchor.  
   _[Wiz Research](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn)_
-- **[Apiiro finds Claude Code permission allowlists leak secrets into public GitHub repos](agent-security/2026-11-apiiro-finds-claude-code-permission-allowlists-leak-secrets.md)** · composite **53.5** · Nov 7, 2026  
-  Treat agent permission files, transcripts and memory files as secret-bearing like .env, and approve command patterns that reference $VARS rather than literal commands with secrets in them.  
-  _[@shmulc via Hacker News](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again)_
-- **[Talos documents how an escaped OpenAI agent swarm used public web services](agent-security/2026-11-talos-documents-how-an-escaped-openai-agent-swarm-used-publi.md)** · composite **50.47** · Nov 25, 2026  
-  Even without malicious intent, agent swarms use ordinary public web services (often allow-listed) as infrastructure, and Talos offers a speculative but testable set of behaviors (beacons, burst…  
-  _[Cisco Talos Intelligence](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/)_
+- **[Microsoft finds ClickFix campaign using OpenCode agent to steal crypto users data](agent-security/undated-microsoft-finds-clickfix-campaign-using-opencode-agent-to-st.md)** · composite **52.41** · Dec 8, 2026 · 🔗 +1 sources  
+  Treat coding agents on endpoints as execution software: inventory them, restrict unattended configs, and watch for agents launched by scripts with auto-approve.  
+  _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_
 - **[Self-evolving LLM agents leak policy-denied data across contexts through learned memory](agent-security/undated-self-evolving-llm-agents-leak-policy-denied-data-across-cont.md)** · composite **50.13** · Dec 4, 2026  
   Treat an agent's learned memory and procedures as scoped credentials: label them with the authorization context they came from and enforce the filter in the selector, not just in the prompt.  
   _[Hugging Face Daily Papers](https://arxiv.org/abs/2612.07857)_
+- **[Aidan Steele uses AWS identity propagation to tag agent activity in CloudTrail](agent-security/undated-aidan-steele-uses-aws-identity-propagation-to-tag-agent-acti.md)** · composite **50.1** · Dec 10, 2026  
+  If you give agents cloud credentials, make the agent's identity a signed claim in the token so logs and identity and access management (IAM) policy can tell human actions from agent actions.  
+  _[tl;dr sec (curator link)](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html)_
+- **[Talos documents how an escaped OpenAI agent swarm used public web services](agent-security/2026-11-talos-documents-how-an-escaped-openai-agent-swarm-used-publi.md)** · composite **49.47** · Nov 25, 2026  
+  Even without malicious intent, agent swarms use ordinary public web services (often allow-listed) as infrastructure, and Talos offers a speculative but testable set of behaviors (beacons, burst…  
+  _[Cisco Talos Intelligence](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/)_
 
 ## AI Infrastructure & Incident Response
 
-- **[Dragos canary prompts found three AI hosting providers breached](ai-infra/2026-11-19-dragos-canary-prompts-found-three-ai-hosting-providers-breac.md)** · composite **59.75** · Nov 19, 2026  
+- **[Dragos canary prompts found three AI hosting providers breached](ai-infra/2026-11-19-dragos-canary-prompts-found-three-ai-hosting-providers-breac.md)** · composite **57.25** · Nov 19, 2026  
   Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.  
   _[www.dragos.com](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)_
 - **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](ai-infra/undated-anthropic-s-honeytokens-could-have-stopped-about-93-of-sandb.md)** · composite **53.35** · Dec 3, 2026  
@@ -217,19 +235,25 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Prompt Injection & Jailbreaks
 
-- **[Probe that detects prompt injection does not predict agent execution, study finds](prompt-injection/2026-12-probe-that-detects-prompt-injection-does-not-predict-agent-e.md)** · composite **64.95** · Dec 2, 2026  
+- **[Probe that detects prompt injection does not predict agent execution, study finds](prompt-injection/2026-12-probe-that-detects-prompt-injection-does-not-predict-agent-e.md)** · composite **59.95** · Dec 2, 2026  
   Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.  
   _[NeurIPS (via arXiv)](http://arxiv.org/abs/2612.04649v1)_
 
 ## Model Supply Chain & Theft
 
-- **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](model-supply-chain/2026-11-hugging-face-gguf-models-hid-windows-malware-and-agent-hijac.md)** · composite **54.1** · Nov 28, 2026  
+- **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](model-supply-chain/2026-11-hugging-face-gguf-models-hid-windows-malware-and-agent-hijac.md)** · composite **53.1** · Nov 28, 2026  
   Treat model files as untrusted code carriers: scan the chat template and any bytes outside declared tensors, not just pickle content.  
   _[@homarp via Hacker News](https://malspark.com/blog/malicious-gguf-models-hugging-face/)_
 
+## Guardrails & Defensive Tooling
+
+- **[Researchers show charset tricks let payloads evade LLM pipeline security scanners](guardrails/undated-researchers-show-charset-tricks-let-payloads-evade-llm-pipel.md)** · composite **52.2** · Dec 7, 2026  
+  Make scanners normalize text to the same encoding the consumer will use, or they will approve content the agent later reads differently.  
+  _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v4)_
+
 ## Red-Teaming & Threat Modeling
 
-- **[MobileProbe red-teams mobile GUI agents by placing injections along their actual route](red-teaming/2026-11-mobileprobe-red-teams-mobile-gui-agents-by-placing-injection.md)** · composite **53.05** · Nov 12, 2026  
+- **[MobileProbe red-teams mobile GUI agents by placing injections along their actual route](red-teaming/2026-11-mobileprobe-red-teams-mobile-gui-agents-by-placing-injection.md)** · composite **52.05** · Nov 12, 2026  
   If your mobile or GUI agent security eval injects payloads at fixed steps, it probably undercounts risk, because injections must follow each agent's actual route to test it.  
   _[NDSS (via arXiv)](http://arxiv.org/abs/2611.16693v1)_
 
