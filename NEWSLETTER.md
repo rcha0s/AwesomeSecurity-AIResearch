@@ -2,7 +2,7 @@
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-28 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+31 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -12,18 +12,18 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 **🔬 Latest research**
 
-- **[Charset tricks let payloads slip past LLM skill and knowledge scanners](http://arxiv.org/abs/2612.10582v1)** · _USENIX Security (via arXiv)_ · composite 72.05
+- **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://www.anthropic.com/research/multi-agent-governance)** · _Anthropic Research_ · composite 68.97
+  Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.
+- **[Charset tricks let payloads slip past LLM skill and knowledge scanners](http://arxiv.org/abs/2612.10582v1)** · _USENIX Security (via arXiv)_ · composite 67.55
   Make scanners normalize content to the same encoding the downstream consumer uses, or they will approve content they never actually read.
-- **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](http://arxiv.org/abs/2612.10582v3)** · _USENIX Security (via arXiv)_ · composite 64.3
+- **[GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)** · _@gwehrli via Hacker News_ · composite 65.6
+  Treat pages from your own forge as untrusted input to coding agents, and watch for vendor-added hidden instructions.
+- **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](http://arxiv.org/abs/2612.10582v3)** · _USENIX Security (via arXiv)_ · composite 61.55
   A scanner only protects you if it decodes input the same way the consumer does, so differential-test the two with non-UTF-8 charsets.
-- **[Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html)** · _tl;dr sec (curator link)_ · composite 64.0
+- **[Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html)** · _tl;dr sec (curator link)_ · composite 61.25
   You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.
-- **[Probe that detects prompt injection does not predict agent execution, study finds](http://arxiv.org/abs/2612.04649v1)** · _NeurIPS (via arXiv)_ · composite 63.95
+- **[Probe that detects prompt injection does not predict agent execution, study finds](http://arxiv.org/abs/2612.04649v1)** · _NeurIPS (via arXiv)_ · composite 59.45
   Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.
-- **[Dragos canary prompts found three AI hosting providers breached](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)** · _www.dragos.com_ · composite 59.25
-  Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.
-- **[ClickFix campaign turns the OpenCode coding agent into a data thief](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)** · _Microsoft Security Blog_ · composite 55.26
-  Treat coding agents as execution software: inventory them, control their configs and flag unexpected installs, since attackers can borrow them as a ready-made, trusted runtime.
 
 **📈 Trending & In the News**
 
@@ -47,9 +47,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **mcp** (🔺 rising) — 52 findings from 25 sources since 2026-02.
-- **coding-agents** (🔺 rising) — 30 findings from 21 sources since 2026-08-06.
-- **artex** (🔺 rising) — 7 findings from 5 sources since 2026-11-23.
+- **mcp** (🔺 rising) — 53 findings from 26 sources since 2026-02.
+- **coding-agents** (🔺 rising) — 32 findings from 22 sources since 2026-08-06.
+- **artex** (🔺 rising) — 8 findings from 5 sources since 2026-11-23.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -61,17 +61,17 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 **🔬 Latest research**
 
-- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://portswigger.net/research/racing-past-https-first)** · _PortSwigger Research_ · composite 72.35
+- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://portswigger.net/research/racing-past-https-first)** · _PortSwigger Research_ · composite 67.85
   Browser downgrade protections can be raced; defenders should not treat HTTPS-First as a hard guarantee against HTTP-only origins.
-- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://www.anthropic.com/research/finding-logic-bugs)** · _Anthropic Research_ · composite 68.42
-  Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.
-- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](https://github.com/qybaihe/bla)** · _tl;dr sec (curator link)_ · composite 67.0
+- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](https://github.com/qybaihe/bla)** · _tl;dr sec (curator link)_ · composite 64.25
   Hardening against AI reverse-engineering agents raises effort a few times over at best; keep real secrets off the client.
-- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)** · _Microsoft Security Blog_ · composite 64.51
-  Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.
-- **[OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs](https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/)** · _Datadog Security Labs_ · composite 64.22
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://www.anthropic.com/research/finding-logic-bugs)** · _Anthropic Research_ · composite 63.92
+  Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.
+- **[OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs](https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/)** · _Datadog Security Labs_ · composite 63.46
   Patch JDK 17, 21, 25 and 27 (including bundled runtimes and container images), prioritizing x86-64 hosts whose CPUs report avx512vbmi.
-- **[Google Project Zero shortens its disclosure deadline to 30 days by 2028](https://projectzero.google/2026/11/disclosure-policy.html)** · _Google Project Zero_ · composite 60.75
+- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)** · _Microsoft Security Blog_ · composite 61.76
+  Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.
+- **[Google Project Zero shortens its disclosure deadline to 30 days by 2028](https://projectzero.google/2026/11/disclosure-policy.html)** · _Google Project Zero_ · composite 60.0
   A major research team now treats AI-accelerated exploitation as the default, so vendors need to fix every reported bug within 30 to 60 days and close the patch gap, whatever the bug's severity.
 
 **📈 Trending & In the News**
@@ -97,7 +97,7 @@ _Not new ideas, but what the field is watching right now — held back by the no
 **📈 Emerging trends**
 
 - **exploited-in-the-wild** (🔺 rising) — 47 findings from 5 sources since 2026-09-23.
-- **rce** (🔺 rising) — 34 findings from 21 sources since 2026-06-29.
+- **rce** (🔺 rising) — 35 findings from 21 sources since 2026-06-29.
 - **authentication-bypass** (🔺 rising) — 11 findings from 6 sources since 2026-10-02.
 
 [→ Full Product Security database](product-security/README.md)
@@ -110,9 +110,9 @@ _Practitioner AI: improving your harness, understanding, and architecture for us
 
 **🔬 Latest research**
 
-- **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · _Anthropic Research_ · composite 52.19
+- **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · _Anthropic Research_ · composite 51.44
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
-- **[Claude Code team explains how it verifies agent-written code at scale](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)** · _@craigmart via Hacker News_ · composite 48.75
+- **[Claude Code team explains how it verifies agent-written code at scale](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)** · _@craigmart via Hacker News_ · composite 48.0
   Treat the verification layer as a system of its own: run the real app, keep the checks out of reach of the change, and measure the checks against past incidents.
 
 **📈 Trending & In the News**
@@ -128,7 +128,7 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **coding-agents** (🔺 rising) — 30 findings from 17 sources since 2026-07-21.
+- **coding-agents** (🔺 rising) — 31 findings from 17 sources since 2026-07-21.
 - **opinion** (🔺 rising) — 18 findings from 9 sources since 2026-10-25.
 - **agent-harness** (🔺 rising) — 22 findings from 17 sources since 2026-07-28.
 

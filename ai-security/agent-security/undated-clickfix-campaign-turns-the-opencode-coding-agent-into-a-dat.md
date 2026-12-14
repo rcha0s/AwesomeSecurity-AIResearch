@@ -34,7 +34,7 @@ Microsoft Threat Intelligence describes a ClickFix campaign aimed at cryptocurre
 
 **Topic:** AI Security  ·  **Domain:** Agent & Harness Security  
 **Source:** [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)  ·  **Retrieved:** 2026-12-09  
-**Scores:** Newness 0 · Novelty 60 · Relevance 90 · Credibility 68 · **Composite 55** _(each 0-100)_  
+**Scores:** Newness 0 · Novelty 60 · Relevance 90 · Credibility 78 · **Composite 57** _(each 0-100)_  
 **Tags:** `clickfix`, `opencode`, `coding-agent-abuse`, `browser-extension`, `infostealer`, `powershell`, `persistence`, `refusal-bypass`, `crypto-theft`  
 **Also reported by:** [The Hacker News](https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html), [SafeDep](https://safedep.io/blog/github-clickfix-cheat-campaign) _(+2 corroborating)_  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: ai-security entry on a fake free AI API that tricks OpenCode and Codex into installing StealC, and many ClickFix write-ups. None describe a legitimate coding agent used as the attacker's tasking runtime with per-device prompts.

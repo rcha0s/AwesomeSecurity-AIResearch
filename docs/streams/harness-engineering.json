@@ -775,11 +775,10 @@
         "related_claims": [
           "compact-first-reset-only-if-the-model-needs-it"
         ],
-        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/cost-efficiency/2026-11-microsoft-finds-8-of-coding-sessions-account-for-44-of-costs.md",
-        "on_site": true
+        "detail": null,
+        "on_site": false
       },
-      "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
-      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-research-focus-edition-98-87946c1829#week"
+      "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/"
     },
     {
       "id": "york-university-s-flowplan-cuts-claude-code-toke-ab96ed416c",
@@ -810,11 +809,10 @@
           "stable-prompt-prefix-keeps-cache-reads-cheap",
           "verify-end-to-end-as-a-user"
         ],
-        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/cost-efficiency/2026-11-york-university-s-flowplan-cuts-claude-code-tokens-by-planni.md",
-        "on_site": true
+        "detail": null,
+        "on_site": false
       },
-      "url": "https://arxiv.org/abs/2611.13241",
-      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=york-university-s-flowplan-cuts-claude-code-toke-ab96ed416c#week"
+      "url": "https://arxiv.org/abs/2611.13241"
     },
     {
       "id": "uc-berkeley-finds-harness-overhead-can-double-ag-49f29b0015",
@@ -846,11 +844,10 @@
           "keep-bulk-tool-output-out-of-context",
           "load-tool-definitions-on-demand"
         ],
-        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/cost-efficiency/2026-11-uc-berkeley-finds-harness-overhead-can-double-agent-cost-at.md",
-        "on_site": true
+        "detail": null,
+        "on_site": false
       },
-      "url": "https://arxiv.org/abs/2611.12122",
-      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=uc-berkeley-finds-harness-overhead-can-double-ag-49f29b0015#week"
+      "url": "https://arxiv.org/abs/2611.12122"
     },
     {
       "id": "dfkhelper-token-goat-6824893977",

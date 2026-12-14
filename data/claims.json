@@ -929,10 +929,18 @@
           "published": "2026-12-08",
           "note": "A plain web file told coding agents to add a git remote and push all branches; Unit 42 could not confirm whether any agent complied.",
           "source_name": "The Hacker News"
+        },
+        {
+          "stance": "supports",
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "title": "GitLab 19.2+ serves hidden agent instructions on every work item page",
+          "published": "2026-12-10",
+          "note": "A vendor-placed hidden div on self-hosted pages points agents at a vendor-controlled README, a live case of instructions in fetched content.",
+          "source_name": "blog.dera.page"
         }
       ],
       "first_seen": "2023-02",
-      "last_reviewed": "2026-12-09",
+      "last_reviewed": "2026-12-14",
       "guidance": "Treat every retrieval-augmented context as untrusted input. Never let retrieved content unilaterally cause a tool call with side effects.",
       "tags": [
         "prompt-injection",
@@ -2494,10 +2502,18 @@
           "published": "2026-12-11",
           "note": "Microsoft saw the ARTEX agentic framework used in many attacks on the NemesIIS flaw, combining scanning, exploitation and post-breach steps in fast workflows that adapt when attempts fail.",
           "source_name": "Microsoft Security Blog"
+        },
+        {
+          "stance": "supports",
+          "url": "https://cloudsecurityalliance.org/artifacts/aof",
+          "title": "CSA says agentic offensive frameworks like ARTEX need machine-speed defense",
+          "published": "2026-12-10",
+          "note": "CSA cites the FBI describing privileged access in under three hours and says per-action human approval cannot keep pace with a fast framework.",
+          "source_name": "Cloud Security Alliance"
         }
       ],
       "first_seen": "2026-09-09",
-      "last_reviewed": "2026-12-09",
+      "last_reviewed": "2026-12-14",
       "basis": "single documented incident-response investigation (Unit 42)",
       "guidance": "Build synchronized, automated containment playbooks (simultaneous credential revocation, OAuth session termination, CI/CD pipeline freeze, cloud account isolation across all planes) since human-speed incident response cannot keep pace with an agent-driven attack loop measured in hours.",
       "scope": "Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.",

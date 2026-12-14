@@ -25,7 +25,7 @@ BLA is an open-source MCP (Model Context Protocol) server and CLI that rewrites 
 
 **Topic:** Product Security  ·  **Domain:** Application Security  
 **Source:** [tl;dr sec (curator link)](https://github.com/qybaihe/bla)  ·  **Retrieved:** 2026-12-10  
-**Scores:** Newness 58 · Novelty 70 · Relevance 70 · Credibility 70 · **Composite 67** _(each 0-100)_  
+**Scores:** Newness 47 · Novelty 70 · Relevance 70 · Credibility 70 · **Composite 64** _(each 0-100)_  
 **Tags:** `reverse-engineering`, `obfuscation`, `ai-agents`, `electron`, `wasm`, `anti-tamper`, `mcp`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Classic JavaScript and native obfuscators and anti-debug packers; the project's own comparison target is the morluto/rea reverse-engineering agent. No equivalent entry found in the repo data.
 
