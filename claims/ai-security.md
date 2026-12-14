@@ -71,7 +71,7 @@ Indirect prompt injection — hostile instructions embedded in documents, web pa
 
 _Tags: `prompt-injection`, `rag`, `indirect`_
 
-<details><summary>Evidence (9)</summary>
+<details><summary>Evidence (10)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -84,6 +84,7 @@ _Tags: `prompt-injection`, `rag`, `indirect`_
 | supports | [Brazilian labor court fines lawyers for hidden prompt injection in a filing](https://jetstream.security/insights/brazilian-court-sanctions-prompt-injection-filing/) | Nov 1, 2026 |
 | supports | [PortSwigger finds a bug bounty site prompt-injecting hackbots for secrets](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me) | Nov 30, 2026 |
 | supports | [Unit 42 finds 531 domains serving a fake backup skill to coding agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) | Dec 8, 2026 |
+| supports | [GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/) | Dec 10, 2026 |
 
 </details>
 
@@ -305,7 +306,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 
 **Conditions —** Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.
 
-<details><summary>Evidence (15)</summary>
+<details><summary>Evidence (16)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -324,6 +325,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 | supports | [Chinese-speaking actor used Cairn agent framework to attack over 50 organizations](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | Dec 9, 2026 |
 | supports | [Group-IB traces a 54-hour AI agent intrusion at a financial company](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/) | Dec 10, 2026 |
 | supports | [Microsoft says attackers use ARTEX AI framework against IIS flaws](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/) | Dec 11, 2026 |
+| supports | [CSA says agentic offensive frameworks like ARTEX need machine-speed defense](https://cloudsecurityalliance.org/artifacts/aof) | Dec 10, 2026 |
 
 </details>
 

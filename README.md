@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--14-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-27-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--14-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-30-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -22,7 +22,7 @@ _Your focus areas, last 7 days: most areas matched first, then newest._
 
 1. **[F5 says critical BIG-IP APM flaw and an AI Guardrails flaw are exploited](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=f5-says-critical-big-ip-apm-flaw-and-an-ai-guard-c6799ad5a6#week)** · _Product Security · Dec 10, 2026 · 2 sources_
 2. **[Wiz Dev Companion scans coding-agent output inside the session via hooks](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=wiz-dev-companion-scans-coding-agent-output-insi-846d9455b3#week)** · _Product Security · Dec 10, 2026_
-3. **[CISA lists F5 AI Guardrails and Red Team SSRF bug as exploited](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-f5-ai-guardrails-and-red-team-server-si-39efabf6af#week)** · _AI Security · Dec 9, 2026 · 2 sources_
+3. **[UK AISI finds tested LLMs still fall to basic jailbreaks](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=advanced-ai-evaluations-at-aisi-may-update-aisi-b114e189e3#week)** · _AI Security · Dec 10, 2026_
 
 ## What to learn
 
@@ -45,8 +45,8 @@ _Most covered in the last 7 days; single-outlet patch notices are left out._
 _The last 7 days, most covered first._
 
 1. **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week)** · _Product Security · Dec 7, 2026 · 4 sources_
-2. **[CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587#week)** · _Product Security · Dec 7, 2026 · 2 sources_
-3. **[Hacker News weekly recap leads with the Exchange zero-day under active attack](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-weekly-recap-leads-with-the-exchange-34b3e86bcd#week)** · _Product Security · Dec 7, 2026 · 2 sources_
+2. **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=poisonedchar-paper-shows-charset-gaps-let-payloa-94df059eca#week)** · _AI Security · Dec 7, 2026 · 2 sources_
+3. **[CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587#week)** · _Product Security · Dec 7, 2026 · 2 sources_
 
 ## Claim changes
 
