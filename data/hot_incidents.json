@@ -209,6 +209,55 @@
         }
       ],
       "finding_id": "java4shell-remote-code-execution-in-openjdk-cve-3ce305735b"
+    },
+    {
+      "id": "nemesiis",
+      "name": "NemesIIS",
+      "headline": "Unauthenticated remote code execution in ASP.NET on .NET Framework (CVE-2026-142748), mass-exploited within hours, plus a second exploited IIS bypass (CVE-2026-105519)",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-105519",
+        "CVE-2026-145705"
+      ],
+      "disclosed": "2026-12-08",
+      "updated": "2026-12-13",
+      "severity": "Critical. Datadog and Wiz give CVE-2026-142748 a CVSS score of 9.8. Microsoft rates CVE-2026-105519 critical, while Datadog calls it high. Unit 42 lists CVE-2026-145705 (IIS2Bleed) as an out-of-bounds read in the same brief.",
+      "status": "Microsoft confirms active exploitation of CVE-2026-142748 and CVE-2026-105519. CISA added CVE-2026-105519 to its Known Exploited Vulnerabilities catalog on Dec 10 (The Register). Public proof-of-concept code exists for NemesIIS (Unit 42). Unit 42 saw ransomware (the Sorry family) deployed on an Exchange server through CVE-2026-142748 on Dec 12. Huntress counted 3,157 compromised servers across about 2,863 organizations as of Dec 10 17:00 UTC (The Register).",
+      "bar": [
+        "exploited",
+        "wide-coverage",
+        "ubiquitous"
+      ],
+      "affected": "CVE-2026-142748: ASP.NET on .NET Framework 3.5 and 4.x on supported Windows 10, 11 and Windows Server 2016 to 2025 (Unit 42, Microsoft). CVE-2026-105519: IIS on supported Windows, in apps that use ASP.NET Forms authentication with configuration-based access restrictions (The Register). Unit 42's Cortex Xpanse saw more than 1.2 million internet-exposed ASP.NET instances on an affected .NET line in the week before the patch.",
+      "root_cause": "CVE-2026-142748 sits in the ASP.NET runtime compilation pipeline: a crafted request path can carry code fragments that influence the source ASP.NET generates and compiles for a page, so the worker process runs attacker code (Microsoft). CVE-2026-105519 is a path and query mismatch in IIS: authorization and handler selection evaluate different paths from the same request, which can bypass access restrictions (Microsoft).",
+      "conditions": "CVE-2026-142748 needs only a network request to a reachable ASP.NET page on an unpatched .NET Framework, with no login and no user interaction (Microsoft, Unit 42). CVE-2026-105519 needs an app that uses ASP.NET Forms authentication and configuration-based restrictions on a protected endpoint, which is not present in every deployment; remote code execution is the worst case, not the default (The Register, Microsoft). Unit 42's table labels it unauthenticated remote code execution, while Microsoft describes an access-restriction bypass that can lead to code execution in some configurations.",
+      "exploitation": "Attackers scan the internet for IIS and ASP.NET servers, send requests with unusual paths that reach the compile step, then run basic discovery commands from the IIS worker process to confirm control. Microsoft saw the ARTEX agentic attack framework used in many of the CVE-2026-142748 attacks, with post-breach steps that varied by server: searching for ASP.NET machine keys and secrets, trying to plant web shells, and probing internal shares. CrowdStrike, quoted by The Register, notes that stolen machine keys can let an attacker return later through ViewState deserialization even after patching.",
+      "impact": "Remote code execution with the application's permissions on internet-facing IIS servers; theft of machine keys and other secrets that can outlive the patch; ransomware on at least one Exchange server (Unit 42); and webshells, credential harvesting and Cobalt Strike reported by other hunters (The Register).",
+      "fix": "Install the Dec 8 .NET Framework update for CVE-2026-142748 and the Dec 10 out-of-band IIS update for CVE-2026-105519, then reboot: restarting IIS or recycling application pools is not enough (Microsoft). Investigate unpatched internet-facing servers for web shells and unexpected child processes of the IIS worker, and replace and rotate ASP.NET machine keys if compromise is suspected, because patching alone does not remove access gained with stolen keys (Microsoft, Unit 42).",
+      "sources": [
+        {
+          "name": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222"
+        },
+        {
+          "name": "Palo Alto Networks Unit 42",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+        },
+        {
+          "name": "Datadog Security Labs",
+          "url": "https://securitylabs.datadoghq.com/articles/nemesiis-exploitation-and-detection/"
+        },
+        {
+          "name": "Wiz",
+          "url": "https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor"
+        }
+      ],
+      "finding_id": "nemesiis-critical-unauthenticated-vulnerabilitie-2144e1bd9c",
+      "flag": "nemesiis-critical-unauthenticated-vulnerabilitie-2144e1bd9c"
     }
   ]
 }

@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_32 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-08_
+_32 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-14_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -304,7 +304,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 
 **Conditions —** Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.
 
-<details><summary>Evidence (11)</summary>
+<details><summary>Evidence (12)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -319,6 +319,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 | supports | [Attacker's OpenCode agent probed a financial firm, then used a decoy key](https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922) | Nov 24, 2026 |
 | supports | [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | Nov 25, 2026 |
 | supports | [AWS honeypot records an AI agent running 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) | Dec 3, 2026 |
+| supports | [Chinese-speaking actor used Cairn agent framework to attack over 50 organizations](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | Dec 9, 2026 |
 
 </details>
 
@@ -410,13 +411,14 @@ A coding agent's local HTTP server is reachable from any webpage the user visits
 
 **Conditions —** Local servers started by agents or IDE tooling; shown on OpenCode (GHSA-632h-h47v-g4x4). Does not cover servers bound to non-loopback interfaces, which need ordinary network access control.
 
-<details><summary>Evidence (3)</summary>
+<details><summary>Evidence (4)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [Discovering and exploiting a remote code execution vulnerability in OpenCode (GHSA-632h-h47v-g4x4)](https://securitylabs.datadoghq.com/articles/opencode-upgrade-remote-code-execution/) | Sep 24, 2026 |
 | supports | [Microsoft DevLabs DebugMCP 1.1.4: drive-by RCE via DNS rebinding to an unauthenticated, stateless localhost MCP server](https://www.imperva.com/blog/from-debugging-to-code-execution-rce-in-microsoft-devlabs-debugmcp/) | Sep 25, 2026 |
 | supports | [Todoist MCP HTTP server lets websites edit Todoist data via DNS rebinding](https://github.com/advisories/GHSA-833v-v58w-294h) | Nov 19, 2026 |
+| supports | [CircleCI MCP server lets DNS rebinding pages invoke tools with its token](https://github.com/advisories/GHSA-jwj7-74jh-p5c4) | Dec 9, 2026 |
 
 </details>
 
