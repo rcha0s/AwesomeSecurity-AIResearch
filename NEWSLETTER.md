@@ -1,8 +1,8 @@
-# 📰 Security & AI Research — Daily Snapshot (2026-12-08)
+# 📰 Security & AI Research — Daily Snapshot (2026-12-14)
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-26 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+22 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -20,10 +20,10 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
   Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.
 - **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn)** · _Wiz Research_ · composite 54.87
   Agent harnesses leak their own bookkeeping into victim telemetry, giving defenders a cheap pacing and linking signal when paired with a tool-specific anchor.
+- **[Microsoft finds ClickFix attack that tasks OpenCode agent to steal data](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)** · _Microsoft Security Blog_ · composite 54.66
+  Treat coding agents as execution software: an attacker can install one with auto-approve on and use it as a free-form data collector.
 - **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](https://malspark.com/blog/malicious-gguf-models-hugging-face/)** · _@homarp via Hacker News_ · composite 53.85
   Treat model files as untrusted code carriers: scan the chat template and any bytes outside declared tensors, not just pickle content.
-- **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://www.anthropic.com/research/honeytokens)** · _Anthropic Research_ · composite 53.35
-  Plant refusal-string honeytokens along paths agents should never touch; they detect and halt, but only cover agents that probe.
 
 **📈 Trending & In the News**
 
@@ -48,8 +48,8 @@ _Not new ideas, but what the field is watching right now — held back by the no
 **📈 Emerging trends**
 
 - **mcp** (🔺 rising) — 47 findings from 24 sources since 2026-02.
-- **prompt-injection** (🔺 rising) — 56 findings from 28 sources since 2026-02.
-- **coding-agents** (🔺 rising) — 27 findings from 18 sources since 2026-08-06.
+- **artex** (🔺 rising) — 6 findings from 5 sources since 2026-11-23.
+- **vendor-announcement** (🔺 rising) — 7 findings from 5 sources since 2026-09-22.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -78,6 +78,9 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 _Not new ideas, but what the field is watching right now — held back by the novelty gate, surfaced by the editorial pass for being timely and teachable._
 
+- **[Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/)**
+  Patch all three IIS/ASP.NET CVEs, then rotate ASP.NET machineKeys, because attackers are already stealing them to keep access after patching.
+  _Why now: Default IIS/ASP.NET installs exploited within hours of disclosure, covered by 17 outlets; the lesson to rotate ASP.NET machineKeys after patching is concrete and urgent. · newsworthy · widely-reported · cve · active-exploitation · timely · high-relevance_
 - **[TeamViewer patches critical remote code execution chain in its clients, details withheld](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/)**
   Update TeamViewer clients now; the server-side restriction blocks new connections to unpatched devices but is not a substitute for patching.
   _Why now: CVSS 10.0 remote code execution chain in a widely deployed remote-access client, patched today, with a concrete vendor-side mitigation and details withheld: patch now. · newsworthy · cve · timely · high-relevance_
@@ -90,15 +93,12 @@ _Not new ideas, but what the field is watching right now — held back by the no
 - **[Attackers exploit Rejetto HFS flaw to relay attacks on Check Point servers](https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html)**
   Patch Rejetto HFS (fixed July 2026) and TYPO3, and treat any internet-facing HFS host as a possible relay into your other systems.
   _Why now: CISA-listed exploited flaws (Rejetto HFS weak-PRNG admin-cookie forgery, TYPO3) with a compromised HFS host used as a relay against Check Point servers; teaches that small file servers are attack relays. · cve · active-exploitation · widely-reported · timely_
-- **[Anthropic model finds pre-boot code execution flaw in EDK II firmware](https://www.anthropic.com/research/server-firmware-vulnerability)**
-  AI-speed bug discovery outruns firmware patch pipelines, so shrink pre-boot network exposure now instead of waiting for vendor updates.
-  _Why now: AI-found 2008-era firmware flaw (CVE-2026-97631) reported by multiple outlets this week; teaches that fuzzed legacy code is no longer presumed safe and that firmware patch lag means operators must cut exposure. · trending · widely-reported · cve · high-relevance_
 
 **📈 Emerging trends**
 
-- **exploited-in-the-wild** (🔺 rising) — 41 findings from 4 sources since 2026-09-23.
-- **supply-chain** (🔺 rising) — 59 findings from 28 sources since 2026-06-30.
-- **github-actions** (🔺 rising) — 16 findings from 11 sources since 2026-07-16.
+- **exploited-in-the-wild** (🔺 rising) — 45 findings from 5 sources since 2026-09-23.
+- **rce** (🔺 rising) — 31 findings from 19 sources since 2026-06-29.
+- **supply-chain** (🔺 rising) — 60 findings from 28 sources since 2026-06-30.
 
 [→ Full Product Security database](product-security/README.md)
 
@@ -112,14 +112,8 @@ _Practitioner AI: improving your harness, understanding, and architecture for us
 
 - **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · _Anthropic Research_ · composite 52.19
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
-- **[Microsoft finds 8% of coding sessions account for 44% of costs](https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/)** · _Microsoft Research Blog_ · composite 49.98
-  If you run long coding agent sessions, measure what compaction costs you and consider building summaries ahead of time in the background.
 - **[Claude Code team explains how it verifies agent-written code at scale](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)** · _@craigmart via Hacker News_ · composite 48.75
   Treat the verification layer as a system of its own: run the real app, keep the checks out of reach of the change, and measure the checks against past incidents.
-- **[UC Berkeley finds harness overhead can double agent cost at similar accuracy](https://arxiv.org/abs/2611.12122)** · _UC Berkeley Sky Lab (Park et al.)_ · composite 48.0
-  Measure how much of your agent spend is context rereads and harness overhead before tuning anything else.
-- **[York University's FlowPlan cuts Claude Code tokens by planning edits first](https://arxiv.org/abs/2611.13241)** · _York University (Sepidband et al.)_ · composite 48.0
-  Replacing post-edit re-reading and re-testing with a stated plan cut coding agent tokens with no significant loss in fix rate.
 
 **📈 Trending & In the News**
 
@@ -134,9 +128,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **coding-agents** (🔺 rising) — 25 findings from 16 sources since 2026-07-21.
+- **agent-harness** (🔺 rising) — 22 findings from 17 sources since 2026-07-28.
 - **opinion** (🔺 rising) — 16 findings from 8 sources since 2026-10-25.
-- **evals** (🔺 rising) — 43 findings from 23 sources since 2023-12-07.
+- **off-thesis** (🔺 rising) — 8 findings from 5 sources since 2026-11-15.
 
 [→ Full AI Research database](ai-research/README.md)
 
@@ -144,4 +138,4 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 _Every finding links its original source. Curated by the AwesomeSecurity-AIResearch analyzer; low-confidence or unverified items are held for review and not shown here._
 
-<sub>Generated by scripts/generate_newsletter.py on 2026-12-08.</sub>
+<sub>Generated by scripts/generate_newsletter.py on 2026-12-14.</sub>

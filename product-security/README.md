@@ -2,19 +2,50 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [104 held for review](../REVIEW.md)._
+_9 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [110 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/)**
+  _Why now: Default IIS/ASP.NET installs exploited within hours of disclosure, covered by 17 outlets; the lesson to rotate ASP.NET machineKeys after patching is concrete and urgent. · newsworthy · widely-reported · cve · active-exploitation · timely · high-relevance_
+- **[StepSecurity adds Terraform registry controls after HashiCorp and Fivetran CI compromises](https://www.stepsecurity.io/blog/secure-registry-now-supports-the-terraform-registry-protect-your-infrastructure-from-compromised-providers-and-modules)**
+- **[Tracebit game lures slowed AI attack agents, cutting objectives met by 21%](https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/)**
+- **[Microsoft details Turla-linked ShadowWraith backdoor that compiles C# code in memory](https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html)**
+- **[Vite output-escaping flaw added to CISA exploited-vulnerabilities list](https://nvd.nist.gov/vuln/detail/CVE-2026-140097)**
+- **[Trail of Bits discloses unpatched critical flaws in Python library orjson](https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/)**
+- **[Image-Line urges FL Studio users to update to fix project-file code execution](https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/)**
+- **[Citrix patches six critical NetScaler flaws, some allowing code execution](https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html)**
+- **[GitHub says May breach copied about 4,300 internal repositories, exposing customer data](https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html)**
+- **[Pentera vendor article shows its AI agent testing a retail checkout](https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html)**
+- **[Suspected China-nexus group Plume Castle exploited SharePoint zero-day two months before patch](https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html)**
+- **[Project Zero's ZForge finds CVE-2026-28920 memory disclosure in apple-zlib](https://projectzero.google/2026/12/ubiquitous-binary-zlib.html)**
+- **[Fortinet FortiAnalyzer and FortiManager authentication flaw added to CISA exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-147577)**
+- **[Wiz releases Dev Companion preview that scans code inside coding agent sessions](https://www.wiz.io/blog/introducing-wiz-dev-companion)**
+- **[Dozens of attacker groups exploit the NemesIIS ASP.NET flaw](https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/)**
+- **[Socket's podcast blurb covers AI agents choosing dependencies and supply chain attacks](https://socket.dev/blog/changelog-ai-agents?utm_medium=feed)**
+- **[Exposed ransomware server shows attackers held 238 FortiGate firewalls across 27 countries](https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/)**
+- **[Apache HTTP Server 2.4.72 fixes critical HTTP/2 memory corruption flaw CVE-2026-137827](https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html)**
+- **[Attackers probe Ivanti ITSM a day after critical patch](https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html)**
+- **[Trail of Bits and OpenAI disclose unpatched code execution flaws in orjson](https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html)**
+- **[Shared systems and supply chains raise insurers' losses from single cyber incidents](https://www.darkreading.com/cyber-risk/sector-shared-systems-driving-risk)**
+- **[Linux kernel BPF reuseport use-after-free flaw added to CISA exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-52910)**
+- **[WhatsApp input-validation flaw added to CISA exploited-vulnerabilities list](https://nvd.nist.gov/vuln/detail/CVE-2026-23871)**
+- **[Microsoft ships emergency hotpatch after December Windows Server hotpatch skipped a fix](https://www.theregister.com/on-prem/2026/12/09/microsoft-issues-a-hotpatch-for-a-hotpatch-on-the-same-day/5315494)**
+- **[Attackers poison ExtendThemes plugin notification feeds to plant hidden WordPress admins](https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html)**
+- **[Ivanti, SAP and WatchGuard patch critical flaws, three rated CVSS 10.0](https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html)**
 - **[SAP fixes eight critical flaws in December patch day](https://www.securityweek.com/sap-patches-critical-flaws-on-december-2026-patch-day/)**
+- **[OpenAI used Codex to scope NemesIIS impact across Exchange and SharePoint](https://openai.com/index/vulnerability-response-with-ai)**
 - **[Sponsored Reflectiz piece recaps five 2026 AI-agent attacks on web apps](https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html)**
 - **[Researcher r3nzsec releases 400 GB of data from ARTEX agentic attack](https://x.com/r3nzsec/status/2130301812766810417)**
+- **[Microsoft patches 1,329 CVEs in December, with two zero-days under attack](https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419)**
 - **[Kora Security exits stealth with $20 million to build security AI agents](https://www.securityweek.com/kora-security-emerges-from-stealth-mode-with-20-million-in-funding/)**
 - **[Fortra revokes all Cobalt Strike licenses after an AI-driven security event](https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/)**
 - **[Nestlé investigates cyberattack claimed by two groups over leaked Entra ID records](https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/)**
 - **[Sponsored Acronis post lists five zero-day defense layers for service providers](https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/)**
+- **[Fortra revokes all Cobalt Strike license keys after AI-driven security event](https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html)**
+- **[Mops Stealer campaign planted 3,500 fake GitHub repositories after months of preparation](https://www.darkreading.com/application-security/github-infostealer-campaign-faked-legitimacy-months)**
 - **[TeamViewer patches critical remote code execution chain in its clients, details withheld](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/)**
   _Why now: CVSS 10.0 remote code execution chain in a widely deployed remote-access client, patched today, with a concrete vendor-side mitigation and details withheld: patch now. · newsworthy · cve · timely · high-relevance_
 - **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/)**
@@ -23,10 +54,12 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Poland's prime minister says NSO Group had full access to Pegasus data](https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html)**
 - **[Hacker News weekly recap leads with the Exchange zero-day under active attack](https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html)**
 - **[Flare says GTA VI lures spread infostealers through fake GitHub repositories](https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/)**
+- **[AI-assisted attacker breached three organizations through Apereo CAS single sign-on servers](https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159)**
 - **[Pipedream shut down after attacker stole customers' static API keys](https://www.stepsecurity.io/blog/pipedream-security-incident)**
 - **[Corelight-contributed piece argues multi-stage detection counters AI-driven attacks](https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html)**
 - **[Patchwork espionage group targeted 123 organizations with BADNEWS backdoor, Group-IB finds](https://thehackernews.com/2026/12/patchwork-hackers-target-123.html)**
 - **[Reuters factbox lists dozens of US company cyber incidents in 2026](https://www.insurancejournal.com/news/national/2026/12/07/894835.htm)**
+- **[Attackers exploit unpatched Exchange Server zero-day CVE-2026-145693 to hijack webmail sessions](https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day)**
 - **[Fake Telegram exploit repo pulls malicious PyPI package that installs Epsilon Stealer](https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer)**
   _Why now: A live campaign teaches a concrete habit: a fake exploit proof of concept hides its malware in a pinned dependency, and the operator re-uploaded it within hours of PyPI's takedown. · newsworthy · timely · high-relevance_
 - **[Italian spyware vendor hid UltraMob in an App Store app](https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html)**
@@ -45,10 +78,10 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Linux kernel Netfilter flaw lets crafted IPv6 packets bypass firewall rules](https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/)**
 - **[Intuit and OpenAI open-source NightFalcon to find workflow security flaws](https://openai.com/business/customer-stories/intuit)**
 - **[Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)**
+- **[JetBrains patches critical TeamCity flaw that lets attackers hijack build agents](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html)**
 - **[American Bar Association website down over a week after AI-powered attack](https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/)**
 - **[CODESYS flaw CVE-2026-127148 lets unauthenticated attackers run code on industrial controllers](https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html)**
 - **[DoorDash discloses user data theft by attackers using automated AI tools](https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/)**
-- **[JetBrains patches critical TeamCity flaw that lets attackers hijack build agents](https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html)**
 - **[Lunex stealer hits European hospitality firms with new script-based delivery chain](https://thehackernews.com/2026/12/lunex-stealer-targets-european.html)**
 - **[vBulletin remote code execution flaw now has a public exploit](https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html)**
 - **[Malicious npm packages stay installable for days, so install-time layers must hold](https://safedep.io/blog/npm-malware-window-databricks-5400-packages)**
@@ -421,7 +454,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Application Security | 7 |
+| Application Security | 6 |
 | Vulnerability Research & Red Teaming | 2 |
 | Software Supply Chain | 1 |
 
@@ -439,9 +472,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](appsec/2026-11-opensec-reports-12-year-old-pre-auth-remote-root-bug-in-linu.md)** · composite **51.6** · Nov 25, 2026  
   Patch and reboot every Linux NFS server on the fixed kernel branches (or confirm your distribution backport), and until then limit tcp/2049 to the storage network or turn off NFSv4.1 and 4.2.  
   _[@dm via Hacker News](https://opensec.in/blog/nfs2root-cve-2026-99362)_
-- **[Microsoft FORGE Lab finds soundness bugs in Rust's standard library](appsec/2026-11-microsoft-forge-lab-finds-soundness-bugs-in-rust-s-standard.md)** · composite **49.74** · Nov 9, 2026  
-  Even Rust's standard library has soundness bugs of the three kinds the post names, and the authors say agents make the environment-dependent OS-boundary area practical to search.  
-  _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/09/forge-lab-uses-agentic-tools-to-identify-memory-safety-issues-in-rust/)_
 - **[Chainguard shows AI models chain low-severity findings into high-severity attack paths](appsec/undated-chainguard-shows-ai-models-chain-low-severity-findings-into.md)** · composite **46.93** · Nov 30, 2026  
   Shorten SLAs for low and medium findings and run an LLM chain-finding pass over your backlog before an attacker does.  
   _[Chainguard Unchained](https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore)_

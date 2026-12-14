@@ -2060,6 +2060,52 @@
       "cost_basis": "measured",
       "ceiling_usd": 20.8994,
       "cap_usd": 20.0
+    },
+    {
+      "run_id": "local-20261212T173004Z-5571",
+      "date": "2026-12-12",
+      "runner": "local",
+      "candidates": 289,
+      "stories": 21,
+      "kept": 49,
+      "kept_ratio": 0.742,
+      "recall": {
+        "recall": 0.212,
+        "independent_recall": 0.212,
+        "curator_recall": {
+          "ghsa": {
+            "recall": 0.05,
+            "independent_recall": 0.05
+          },
+          "kev": {
+            "recall": 1.0,
+            "independent_recall": 1.0
+          },
+          "simon": {
+            "recall": 1.0,
+            "independent_recall": 1.0
+          },
+          "tldrsec": {
+            "recall": 0.0,
+            "independent_recall": 0.0
+          }
+        },
+        "week": "2026-W50",
+        "generated": "2026-12-12T18:01:43+00:00",
+        "passed": false,
+        "errors": 0,
+        "file": "recall.json",
+        "stale": false
+      },
+      "golden": null,
+      "integrity": {
+        "passed": true,
+        "problems": 0
+      },
+      "cost_usd": 9.262970860000003,
+      "cost_basis": "measured",
+      "ceiling_usd": 25.8164,
+      "cap_usd": 20.0
     }
   ]
 }

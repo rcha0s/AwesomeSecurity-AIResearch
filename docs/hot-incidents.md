@@ -1,10 +1,24 @@
 # Hot incidents
 
-_Generated 2026-12-08 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
+_Generated 2026-12-14 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
 
 Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify.
 
 Site: https://rcha0s.github.io/AwesomeSecurity-AIResearch/#week · JSON: https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.json
+
+## NemesIIS: Unauthenticated code execution in classic ASP.NET on IIS, exploited within hours of the December 8 patch; a second IIS flaw followed on December 10
+
+CVE-2026-142748, CVE-2026-145705, CVE-2026-105519 · disclosed 2026-12-08 · updated 2026-12-12 · why hot: exploited in the wild, widely covered, very common software
+
+- **Severity:** Critical. CVE-2026-142748 (NemesIIS) is CVSS 9.8 per Unit 42 and Datadog. CVE-2026-105519 is rated critical by Microsoft and The Register but 8.1 (high) by Unit 42 and high by Datadog, so outlets disagree. CVE-2026-145705 (IIS2Bleed) is 7.5, high.
+- **Status:** Microsoft confirms active exploitation of CVE-2026-142748 and CVE-2026-105519. CISA added CVE-2026-105519 to its known-exploited list on December 10, and the Australian Signals Directorate urged checking patch status. Unit 42 saw public proofs of concept and attacks within hours of the December 8 patch. Per The Register, Huntress counted 3,157 compromised servers at about 2,863 organizations as of December 10.
+- **Affected:** CVE-2026-142748: classic ASP.NET on .NET Framework 3.5, 4.6.2-4.7.2, 4.8 and 4.8.1 on supported Windows 10, 11 and Windows Server 2016-2025, including default IIS setups. CVE-2026-105519: IIS apps that combine ASP.NET Forms authentication with configuration-based access rules. CVE-2026-145705: the Windows http.sys driver, via HTTP/2 or HTTP/3. Unit 42 counted over 1.2 million internet-exposed ASP.NET instances on an affected line.
+- **Root cause:** Per Unit 42 and Datadog, three path-handling quirks line up in the request pipeline. A long, oddly formed URL slips past ASP.NET's legacy path-safety check, a cookieless-session rewrite makes IIS and ASP.NET disagree on where the path ends, and the unescaped file name then reaches the VB.NET compiler as source code. The related IIS flaw lets differently written paths bypass access rules.
+- **Conditions to exploit:** No login or user action is needed for CVE-2026-142748, and one crafted HTTP request is enough. It works even when IIS logs an HTTP 500 error. Exploiting CVE-2026-105519 needs Forms authentication plus configuration-based access rules, so fewer servers are exposed. IIS2Bleed needs HTTP/2 or HTTP/3; HTTP/1.1 is not affected.
+- **How it is exploited:** Attackers scan the internet for IIS servers, send the crafted request to run code inside the IIS worker process, then run discovery commands and search configuration files for the ASP.NET machineKey. Microsoft saw the ARTEX agentic attack framework used in many of these attacks. Unit 42 and Datadog also report backdoors, a ransomware attempt that was blocked, and cryptominers.
+- **Impact:** Remote code execution with the application pool's privileges on internet-facing web servers, which can include Exchange, SharePoint and RD Web Access portals. A stolen machineKey lets attackers forge trusted ViewState data and return later, even after patching. Microsoft says a full compromise assessment is needed where exploitation is confirmed.
+- **Fix or mitigation:** Install the December 10 out-of-band Windows update, which supersedes the December 8 Windows update, plus the December 8 .NET Framework update for CVE-2026-142748, then reboot. Restarting IIS or recycling pools is not enough. Rotate and synchronize ASP.NET machineKeys on servers that may be compromised. Hunt for w3wp.exe launching vbc.exe, shells or download tools, and for overlong or traversal-style URLs.
+- **Sources:** [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/) · [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) · [The Register](https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222) · [Datadog Security Labs](https://securitylabs.datadoghq.com/articles/nemesiis-exploitation-and-detection/)
 
 ## Exchange OWA XSS zero-day (CVE-2026-145693): Unpatched cross-site scripting flaw in on-premises Exchange Server webmail lets an unauthenticated sender hijack a user's Outlook on the web session; exploited, on CISA's list, mitigation only
 

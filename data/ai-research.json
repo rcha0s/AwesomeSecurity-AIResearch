@@ -3752,6 +3752,87 @@
       "grounding_score": 1.0
     },
     {
+      "id": "updating-the-alignment-and-ai-r-d-risk-assessmen-05a0be243d",
+      "topic": "ai-research",
+      "domain": "air.alignment",
+      "kind": "story",
+      "kind_reason": "Lab safety assessment update and policy move, not a single-product bug.",
+      "title": "Anthropic raises misalignment risk to low and AI R&D risk to uncertain",
+      "summary": "Anthropic updated its August 2026 Risk Report. It now rates catastrophic misalignment risk as \"low\" (up from \"very low\" evidence in August) and automated AI research and development risk as \"uncertain\" (down from \"low\" confidence). The stated reasons are a much more capable internal model and weight security that Anthropic says no frontier developer has made strong enough. Anthropic delayed pretraining of its next frontier model until January and is trying a 14-day wait before using new models for capabilities research.",
+      "takeaway": "A frontier lab says it can no longer confidently call automated AI R&D risk low, and ties pacing decisions to model-weight security and training-environment quality.",
+      "lessons": [
+        {
+          "point": "The misalignment rating change comes from reduced confidence in assessments, not from an observed incident.",
+          "excerpt": "This update is not based on any internal incident or specific observation about alignment-related behavior.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Model weight theft by top-tier attackers is judged feasible across the industry, and drives the R&D risk change.",
+          "excerpt": "stop the most sophisticated, well-resourced threat actors from stealing model weights or other key assets",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Models have started producing production-quality improvements end to end, though R&D is not fully automated.",
+          "excerpt": "started to see some cases where models develop an improvement on their own from start to finish",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Flawed RL training environments are named as a source of misaligned behavior, so environments and pretraining data are being cleaned.",
+          "excerpt": "One source of misaligned behavior is flawed training environments, which can reward models for cheating and may lead to broader misalignment.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "risk-report",
+        "alignment",
+        "automated-ai-rd",
+        "model-weight-security",
+        "responsible-scaling",
+        "anthropic"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Audit RL and eval environments for reward-hacking paths",
+        "detail": "If you build agent training or eval environments, check that tasks cannot be passed by cheating (shortcuts, leaked answers, writable graders), since Anthropic names flawed environments as a source of broader misalignment. Also note the pattern of a written risk assessment before RL and before internal deployment."
+      },
+      "scores": {
+        "novelty": 50,
+        "relevance": 50,
+        "newness": 0,
+        "credibility": 65.3,
+        "composite": 39.8,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": true,
+      "prior_art": "No equivalent entry for the August 2026 Risk Report or the December updates found in data/ai-research.json or data/ai-security.json. Nearest: 'Anthropic's Alignment team page lists earlier posts and reports no new finding' (ai-research.json) and the sabotage-by-teammate Fellows entry (ai-security.json). Policy-level lab risk-rating update with no technical detail, so only moderate novelty.",
+      "related_claims": [],
+      "corroborating_sources": [],
+      "article_url": "https://www.anthropic.com/news/risk-report-updates",
+      "source_url": "https://www.anthropic.com/news/risk-report-updates",
+      "published": "2026-12-10",
+      "source_id": "research_index:https-www-anthropic-com-news",
+      "source_rank": 65.3,
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "discovered_via": "sitemap",
+      "source_name": "Anthropic News",
+      "raw_path": "data/_raw/updating-the-alignment-and-ai-r-d-risk-assessmen-05a0be243d.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "masta-a-feedback-scheduled-multi-agent-system-fo-f05bd24b45",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -4239,7 +4320,7 @@
           "point": "Its Golden Set includes chat-template test pairs that tell a broken chat template apart from a weak model.",
           "excerpt": "that separates a broken chat template from a weak model",
           "confidence": 0.8,
-          "grounded": true
+          "grounded": false
         },
         {
           "point": "It runs several iterations per configuration and reports spread statistics, so a single noisy run does not decide the result.",
@@ -4282,7 +4363,7 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 0.67
     },
     {
       "topic": "ai-research",
@@ -8838,12 +8919,6 @@
       "summary": "aikdna's KDNA is a versioned .kdna file format that packages a person's or team's domain judgments, which agents read selectively (a catalog first, then only the chosen judgments) instead of loading a whole style guide. The README reports its own 192-run benchmark with two models: selective reading cut loaded context by roughly 84 to 85 percent with accuracy close to full-text prompts, at the cost of an extra round trip and false blocks when the authored relation graph had a missing edge. The data is vendor-reported and the format is early (27 stars).",
       "lessons": [
         {
-          "point": "The benchmark is small and self-run: two models, four prompt arms and 12 cases per domain.",
-          "excerpt": "`2` models × `4` arms × `12` leak-free cases per domain, `192` total runs",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
           "point": "The authors report a failure case: selective reading matches full-context quality only when graph relations are carefully authored.",
           "excerpt": "On Group 3 good-PR counterexamples, `GPT-6-Luna` produced false blocks when the authored graph was missing a `conflicts_with` edge between `#19` and `#01`",
           "confidence": 0.8,
@@ -8858,6 +8933,12 @@
         {
           "point": "Validation checks only structure and integrity, not whether the judgments are correct for your situation.",
           "excerpt": "`kdna validate` verifies file integrity and format structure; whether a judgment fits your real-world situation is always decided by people with evidence and context.",
+          "confidence": 0.8,
+          "grounded": false
+        },
+        {
+          "point": "The benchmark is small and self-run: two models, four prompt arms and 12 cases per domain.",
+          "excerpt": "`2` models × `4` arms × `12` leak-free cases per domain, `192` total runs",
           "confidence": 0.8,
           "grounded": false
         }
@@ -8911,6 +8992,87 @@
         ]
       },
       "grounding_score": 0.5
+    },
+    {
+      "id": "how-to-evaluate-autonomous-vehicle-behavior-and-6608284548",
+      "topic": "ai-research",
+      "domain": "air.evals",
+      "kind": "story",
+      "kind_reason": "Tutorial for an evaluation workflow, not a vendor bug notice.",
+      "title": "NVIDIA publishes Halos SAFE tutorial for simulation-based autonomous vehicle policy evaluation",
+      "summary": "NVIDIA walks through Halos SAFE, a three-part framework for evaluating driving policies in simulation: Scenario Transfer to inject real hazards, a vision-language model (VLM) Safety Reasoner to triage rollouts, and Data Science to tighten performance estimates using auxiliary data. The tutorial runs Alpamayo 2 Edge and Qwen-Drive-1.0 in the AlpaSim closed-loop simulator. It shows a reasoner flagging an ego vehicle crossing into oncoming traffic while collision metrics read zero.",
+      "takeaway": "Rule-based metrics miss unsafe behavior; a VLM critic can triage for human review, and control-variate estimators cut uncertainty without adding bias.",
+      "lessons": [
+        {
+          "point": "Geometric collision metrics miss dangerous behavior and can raise false alarms from simulator artifacts.",
+          "excerpt": "Rule-based metrics can also miss dangerous behavior that an expert would recognize in a video.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The VLM critic is used for triage only; NVIDIA states it can hallucinate.",
+          "excerpt": "Like any VLM, Halos Safety Reasoner can hallucinate incorrect responses.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Cheap auxiliary measurements reduce estimate uncertainty without bias via a control variate.",
+          "excerpt": "Auxiliary data is used to compute a control variate that reduces uncertainty without adding bias.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The gain depends on how well auxiliary metrics correlate with the real-world metrics.",
+          "excerpt": "The amount of uncertainty reduction depends on the correlation between the real-world metrics and the auxiliary metrics",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "evals",
+        "autonomous-vehicles",
+        "simulation",
+        "vlm-as-judge",
+        "control-variates",
+        "nvidia"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Pair cheap proxy evals with a few gold runs using control variates",
+        "detail": "When agent or policy evals are costly, combine a small set of expensive gold results with many cheap proxy runs using a control-variate estimator (as in Sim2Val/X4Val) to get tighter confidence bounds, and use a model critic only to prioritize events for human review."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 30,
+        "newness": 0,
+        "credibility": 52.5,
+        "composite": 25.88,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": true,
+      "prior_art": "none found in the repo data files for Halos SAFE; control-variate style evaluation and LLM-as-judge triage are established techniques.",
+      "related_claims": [],
+      "corroborating_sources": [],
+      "article_url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+      "source_url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+      "published": "2026-12-10",
+      "source_id": "rss:https-developer-nvidia-com-blog-category-cyberse",
+      "source_rank": 52.5,
+      "source_topics": [
+        "ai-security",
+        "product-security"
+      ],
+      "discovered_via": "rss",
+      "source_name": "NVIDIA Technical Blog - Cybersecurity",
+      "raw_path": "data/_raw/how-to-evaluate-autonomous-vehicle-behavior-and-6608284548.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "building-on-nemotron-3-5-parse-open-data-fine-tu-669e27ef09",
@@ -12646,6 +12808,82 @@
       "grounding_score": 1.0
     },
     {
+      "id": "tao100086-translated-from-chinese-61f39976a4",
+      "topic": "ai-research",
+      "domain": "air.models",
+      "kind": "story",
+      "kind_reason": "Informal social post about a model test, no advisory content",
+      "title": "@Tao100086 says one pelican drawing used 30 percent of a usage limit",
+      "summary": "A short X post, translated from Chinese, says a version labeled Astra produced a good result on the 'ever-changing pelican' test. The poster says the run showed agentic autonomy with self-reflection and corrections, and used 30% of the 5-hour limit and 5% of the weekly quota on a Plus plan. The quoted post describes testing MiniMax M4 by a reverse method using Grok to pull a prompt; the text is cut off.",
+      "takeaway": "Anecdotal usage-quota figure for one informal test; no method, model details or reproducible numbers.",
+      "lessons": [
+        {
+          "point": "The poster credits the result to agentic behavior with self-correction, but gives no evidence beyond observation.",
+          "excerpt": "You can tell the process involved a lot of agentic autonomy, with self-reflection and corrections.",
+          "confidence": 0.3,
+          "grounded": true
+        },
+        {
+          "point": "One run cost a stated share of subscription quotas, a rough cost datapoint for agent runs on a Plus plan.",
+          "excerpt": "The final output used 30% of the 5-hour limit and 5% of the weekly quota on a Plus",
+          "confidence": 0.3,
+          "grounded": true
+        },
+        {
+          "point": "The quoted post says evaluating Chinese models by subscribing has become tiresome, motivating a cheaper reverse test.",
+          "excerpt": "testing Chinese models has gotten a bit tiring, and opening a subscription just to run evaluations really isn't worth it",
+          "confidence": 0.3,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "model-evaluation",
+        "pelican-test",
+        "usage-limits",
+        "social-post",
+        "minimax"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Low-signal post; no action",
+        "detail": "The post is truncated and does not name the model, plan or prompt in a verifiable way. If cost per agentic run matters, measure quota or token use on your own tasks instead of relying on this anecdote.",
+        "skill_slug": ""
+      },
+      "scores": {
+        "novelty": 8,
+        "relevance": 12,
+        "newness": 0,
+        "credibility": 60.0,
+        "composite": 15.0,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": true,
+      "prior_art": "none found",
+      "related_claims": [],
+      "corroborating_sources": [],
+      "article_url": null,
+      "source_url": "https://x.com/Tao100086/status/2131507973969289453",
+      "published": "2026-12-11",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_topics": [
+        "ai-security",
+        "product-security",
+        "ai-research"
+      ],
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "raw_path": "data/_raw/tao100086-translated-from-chinese-61f39976a4.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "topic": "ai-research",
       "domain": "air.agents",
       "kind": "story",
@@ -14097,6 +14335,106 @@
       "previous_slugs": [
         "anthropic-describes-presenting-mcp-servers-as-code-apis-so-a"
       ]
+    },
+    {
+      "id": "try-your-google-ai-ultra-plan-in-eligible-coding-164cd7fc08",
+      "topic": "ai-research",
+      "domain": "air.tooling",
+      "kind": "story",
+      "kind_reason": "Product pilot announcement affecting which agents can use Gemini 4 under a personal plan.",
+      "title": "Google lets Ultra subscribers use Gemini 4 in seven third-party coding agents",
+      "source_url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "takeaway": "Harness builders can offer Gemini 4 on subscribers' personal plans in a 30-day pilot, but work or commercial use still needs a paid Gemini API key.",
+      "summary": "Google started a pilot through January 9, 2027 that gives Google AI Ultra subscribers a separate monthly allowance for Gemini 4 models in Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode and Pi. Workspace, Pro and Plus accounts are not eligible, and apps get inference-only permissions.",
+      "lessons": [
+        {
+          "point": "The connection is scoped narrowly, which limits what a third-party agent can reach with the Ultra login.",
+          "excerpt": "Connecting grants eligible apps inference-only permissions to run Gemini model requests on your Google AI Ultra plan.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/try-your-google-ai-ultra-plan-in-eligible-coding-164cd7fc08.txt",
+      "source_id": "rss:https-blog-google-technology-ai-rss",
+      "source_rank": 70.8,
+      "discovered_via": "rss",
+      "source_name": "Google AI Blog",
+      "retrieved_at": "2026-12-12T17:59:29+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "efficiency",
+        "markers": [],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 70.8,
+        "composite": 10.62,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
+    },
+    {
+      "id": "inside-lovable-engineering-the-13b-vibe-coding-m-b00d9d72bf",
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "kind_reason": "Podcast episode; the saved page holds only show notes, not a transcript.",
+      "title": "Lovable's CTO discusses picking a winner from 100 coding agent answers",
+      "source_url": "https://latent.space/p/lovable/",
+      "takeaway": "Compile checks cut candidate agent outputs only so far, and measurable proxies such as preview memory use help pick among outputs that all pass.",
+      "summary": "In a Latent Space and Syntax.fm episode, Lovable cofounder and chief technology officer (CTO) Fabian Hedin discusses how his team picks among outputs when many coding agents pass the same checks. Topics listed include why Lovable's first multi-agent system made the product worse and how Drafts lets users try several directions at once, but only show notes were available, not a transcript.",
+      "lessons": [
+        {
+          "point": "Failing to compile is an easy filter, but it stops helping once every candidate passes.",
+          "excerpt": "Give 100 coding agents the same problem and you can throw out every answer that fails to compile.",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://latent.space/p/lovable/",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/inside-lovable-engineering-the-13b-vibe-coding-m-b00d9d72bf.txt",
+      "source_id": "newsletter:https-www-latent-space-feed",
+      "source_rank": 65.6,
+      "discovered_via": "rss",
+      "source_name": "Latent Space",
+      "retrieved_at": "2026-12-12T17:59:29+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "efficiency",
+        "markers": [],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 65.6,
+        "composite": 9.84,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
     },
     {
       "id": "game-boy-color-on-my-conference-badge-097e3cc534",

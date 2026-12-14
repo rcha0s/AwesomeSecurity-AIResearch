@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--08-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-26-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--14-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-22-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -12,15 +12,16 @@
 
 _Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify. [Summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.md)._
 
-1. **[Exchange OWA XSS zero-day (CVE-2026-145693): Unpatched cross-site scripting flaw in on-premises Exchange Server webmail lets an unauthenticated sender hijack a user's Outlook on the web session; exploited, on CISA's list, mitigation only](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=exchange-owa-xss-zero-day#week)** · _exploited in the wild, very common software · CVE-2026-145693 · updated 2026-12-08_
+1. **[NemesIIS: Unauthenticated code execution in classic ASP.NET on IIS, exploited within hours of the December 8 patch; a second IIS flaw followed on December 10](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis-iis-aspnet#week)** · _exploited in the wild, widely covered, very common software · CVE-2026-142748, CVE-2026-145705 · updated 2026-12-12_
+2. **[Exchange OWA XSS zero-day (CVE-2026-145693): Unpatched cross-site scripting flaw in on-premises Exchange Server webmail lets an unauthenticated sender hijack a user's Outlook on the web session; exploited, on CISA's list, mitigation only](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=exchange-owa-xss-zero-day#week)** · _exploited in the wild, very common software · CVE-2026-145693 · updated 2026-12-08_
 
 ## Your focus
 
 _Your focus areas, last 7 days: most areas matched first, then newest._
 
-1. **[Charset tricks let payloads slip past LLM skill and knowledge scanners](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=charset-tricks-let-payloads-slip-past-llm-skill-e8573e50d5#week)** · _AI Security · Dec 7, 2026_
-2. **[Palo Alto Networks gets two AI security papers into NeurIPS 2026](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=palo-alto-networks-gets-two-ai-security-papers-i-0ae3e62b01#week)** · _AI Security · Dec 7, 2026_
-3. **[Hacker News weekly recap leads with the Exchange zero-day under active attack](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-weekly-recap-leads-with-the-exchange-34b3e86bcd#week)** · _Product Security · Dec 7, 2026_
+1. **[Wiz releases Dev Companion preview that scans code inside coding agent sessions](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=meet-wiz-dev-companion-security-that-works-insid-be7cb3e8e2#week)** · _Product Security · Dec 10, 2026_
+2. **[METR finds AI agents out-pace humans in toy adversarial cyber settings](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=how-do-ai-agents-behave-when-facing-human-and-ai-af20edf81a#week)** · _AI Security · Dec 11, 2026_
+3. **[Jev tool-call guard misses 43% of hard hijacks in one study](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=decision-models-for-security-gemini-leads-jev-is-8de86379e1#week)** · _AI Security · Dec 10, 2026_
 
 ## What to learn
 
@@ -34,21 +35,21 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week)** · _Product Security · Dec 7, 2026 · 4 sources_
-2. **[Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hackers-trojanize-official-q-dir-and-desktopok-d-297e9a9f95#week)** · _Product Security · Dec 3, 2026 · 3 sources_
-3. **[EDK2 network boot flaw lets attackers run code before Secure Boot](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=code-execution-flaw-in-uefi-firmware-affects-mos-cf38f215c2#week)** · _Product Security · Dec 1, 2026 · 3 sources_
+1. **[Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nemesiis-critical-unauthenticated-vulnerabilitie-3ed775d25e#week)** · _Product Security · Dec 11, 2026 · 10 sources_
+2. **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week)** · _Product Security · Dec 7, 2026 · 4 sources_
+3. **[Microsoft finds ClickFix attack that tasks OpenCode agent to steal data](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=clickfix-campaign-targets-crypto-users-with-ai-c-dec03590bd#week)** · _AI Security · Dec 8, 2026 · 3 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Criminals adopt ARTEX AI hacking tool to attack banks and governments](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=criminals-adopt-artex-ai-hacking-tool-to-attack-e95eb47a27#week)** · _AI Security · Dec 1, 2026 · 3 sources_
-2. **[Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-roi-of-agentic-remediation-real-world-result-b16be21101#week)** · _Product Security · Dec 1, 2026 · 2 sources_
-3. **[Perplexity blocks autonomous AI agent probing for Amazon Bedrock credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=perplexity-blocks-autonomous-ai-agent-probing-fo-71e257cb19#week)** · _Product Security · Dec 3, 2026 · 2 sources_
+1. **[CrowdStrike links three Apereo CAS intrusions to a human-guided LLM agent](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587#week)** · _AI Security · Dec 7, 2026 · 2 sources_
+2. **[Trail of Bits discloses unpatched critical flaws in Python library orjson](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-critical-orjson-python-library-flaws-a-a543ca321f#week)** · _Product Security · Dec 11, 2026 · 2 sources_
+3. **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=portswigger-finds-chrome-157-race-that-bypasses-b2663e69f8#week)** · _Product Security · Dec 8, 2026_
 
 ## Claim changes
 
-_2 changes in the last 7 days; earlier ones fill in, each with its date._
+_No claim changed in the last 7 days; the last change was Dec 4, 2026._
 
 1. **Added:** [Honeytoken refusal strings can halt agents leaving their scope](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims) · _current · Dec 4, 2026 · 1 source_  
    Honeytokens that double as refusal strings, so a model's response aborts when an agent reads one, can stop most agents that escape or exceed scope, with no false positives when the agent stays in…
@@ -82,4 +83,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-08 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-14 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
