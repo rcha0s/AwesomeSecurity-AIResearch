@@ -141,52 +141,63 @@ def test_hot_incident_sort_leaves_malformed_files_alone():
     rb.sort_hot_incidents({})  # no hot file in the PR: nothing to do
 
 
-def _pools(monkeypatch, ours: dict, base: dict | None = None) -> None:
-    """Make rb.blob return pool files from dicts of path -> entries, whatever the sha."""
-    shelves = {"ours": ours, "base": base or {}}
-    monkeypatch.setattr(
-        rb,
-        "blob",
-        lambda sha, path: {"entries": shelves[sha].get(path, [])} if path in shelves[sha] else M,
-    )
+AI, PS, AIR = "data/ai-security.json", "data/product-security.json", "data/ai-research.json"
+
+
+def _main_pools(monkeypatch, docs: dict) -> None:
+    """rb.blob returns main's pool documents as given (any shape), or MISSING."""
+    monkeypatch.setattr(rb, "blob", lambda sha, path: docs.get(path, M))
+
+
+def _ids(merged: dict, path: str) -> list:
+    return [e.get("id") if isinstance(e, dict) else e for e in merged[path]["entries"]]
 
 
 def test_a_story_main_holds_in_another_pool_is_not_added_again(monkeypatch):
     """Two scans routed one story to different topics: main's copy stays, the PR's goes."""
     story = {"id": "s-1", "source_url": "https://e.example/a"}
-    _pools(monkeypatch, {"data/ai-security.json": [story]})
+    _main_pools(monkeypatch, {AI: {"entries": [story]}})
     merged = {
-        "data/ai-security.json": {"entries": [story]},
-        "data/product-security.json": {"entries": [dict(story), {"id": "own", "source_url": "u"}]},
+        AI: {"entries": [dict(story)]},
+        PS: {"entries": [dict(story), {"id": "own"}]},
     }
-    rb.dedupe_across_pools(merged, "base", "ours")
-    assert [e["id"] for e in merged["data/ai-security.json"]["entries"]] == ["s-1"]
-    assert [e["id"] for e in merged["data/product-security.json"]["entries"]] == ["own"]
+    rb.dedupe_across_pools(merged, "ours")
+    assert _ids(merged, AI) == ["s-1"]
+    assert _ids(merged, PS) == ["own"]
 
 
-def test_cross_pool_dedupe_keeps_what_main_or_the_base_already_held_there(monkeypatch):
-    held_here = {"id": "a", "source_url": "u1"}
-    moved = {"id": "b", "source_url": "u2"}
-    _pools(
-        monkeypatch,
-        {"data/ai-security.json": [held_here, moved], "data/ai-research.json": [moved]},
-        {"data/ai-research.json": [moved]},
-    )
-    merged = {
-        "data/ai-security.json": {"entries": [held_here, moved]},
-        "data/ai-research.json": {"entries": [moved]},
-    }
-    rb.dedupe_across_pools(merged, "base", "ours")
-    # b sits in both of main's pools already: not this function's to resolve, so untouched
-    assert [e["id"] for e in merged["data/ai-security.json"]["entries"]] == ["a", "b"]
-    assert [e["id"] for e in merged["data/ai-research.json"]["entries"]] == ["b"]
+def test_an_entry_main_moved_between_pools_is_not_kept_in_the_old_one(monkeypatch):
+    """Main moved b from research to security; the PR still carries it in research."""
+    b = {"id": "b"}
+    _main_pools(monkeypatch, {AI: {"entries": [b]}, AIR: {"entries": []}})
+    merged = {AI: {"entries": [dict(b)]}, AIR: {"entries": [dict(b), {"id": "c"}]}}
+    rb.dedupe_across_pools(merged, "ours")
+    assert _ids(merged, AI) == ["b"]
+    assert _ids(merged, AIR) == ["c"]
 
 
-def test_cross_pool_dedupe_ignores_a_missing_or_malformed_pool(monkeypatch):
-    _pools(monkeypatch, {})
-    merged = {"data/ai-security.json": {"entries": "x"}, "data/ai-research.json": ["not a dict"]}
-    rb.dedupe_across_pools(merged, "base", "ours")
-    assert merged["data/ai-security.json"] == {"entries": "x"}
+def test_cross_pool_dedupe_leaves_what_main_holds_in_that_pool(monkeypatch):
+    a = {"id": "a"}
+    _main_pools(monkeypatch, {AI: {"entries": [a]}, AIR: {"entries": [a]}})  # already in both
+    merged = {AI: {"entries": [dict(a)]}, AIR: {"entries": [dict(a)]}}
+    rb.dedupe_across_pools(merged, "ours")
+    assert _ids(merged, AI) == ["a"] and _ids(merged, AIR) == ["a"]
+
+
+def test_cross_pool_dedupe_never_touches_rows_without_a_string_id(monkeypatch):
+    _main_pools(monkeypatch, {AI: {"entries": [{"title": "no id"}, {"id": ["x"]}, "junk"]}})
+    rows = [{"title": "no id either"}, {"id": ["x"]}, {"id": None}, {"id": 7}, "junk", 3]
+    merged = {PS: {"entries": list(rows)}}
+    rb.dedupe_across_pools(merged, "ours")
+    assert merged[PS]["entries"] == rows
+
+
+def test_cross_pool_dedupe_ignores_missing_and_malformed_documents(monkeypatch):
+    _main_pools(monkeypatch, {AI: {"entries": "x"}, PS: ["not", "a", "dict"], AIR: {}})
+    merged = {AI: {"entries": "x"}, PS: ["a"], AIR: {"entries": [{"id": "k"}]}}
+    rb.dedupe_across_pools(merged, "ours")
+    assert merged[AI] == {"entries": "x"} and merged[PS] == ["a"]
+    assert _ids(merged, AIR) == ["k"]
 
 
 # ---------------------------------------------------------------- on a real repo
