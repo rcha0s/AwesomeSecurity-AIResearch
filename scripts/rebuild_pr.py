@@ -219,11 +219,48 @@ def sort_hot_incidents(merged: dict[str, object]) -> None:
         hot["incidents"] = hot_incidents.newest_first(rows)  # type: ignore[index]
 
 
+def _ids(pool: object) -> set[str]:
+    """The string ids of a pool document's rows; anything else in it is ignored."""
+    rows = _entries(pool)
+    if not isinstance(rows, list):
+        return set()
+    return {e["id"] for e in rows if isinstance(e, dict) and isinstance(e.get("id"), str)}
+
+
+def dedupe_across_pools(merged: dict[str, object], base: str, ours: str) -> None:
+    """Drop a PR-added row whose id main holds in a different pool, and not in this one.
+
+    Two scans can route one story to different topics. Main's copy is the published
+    one, and the same id in two pools fails the integrity eval ("appears 2 times"). A
+    row without a string id, or whose id main holds nowhere, is never touched.
+
+    If the id was already in the base's copy of this pool, main moved an entry the PR
+    also changed (an unchanged one would have merged away), and dropping the row would
+    lose the PR's edit silently: the rebuild is refused for a human instead."""
+    on_main = {path: _ids(blob(ours, path)) for path in POOLS}
+    anywhere = set().union(*on_main.values())
+    for path in POOLS:
+        pool = merged.get(path)
+        if not (isinstance(pool, dict) and isinstance(pool.get("entries"), list)):
+            continue
+        was_here = _ids(blob(base, path))
+        kept = []
+        for e in pool["entries"]:
+            i = e.get("id") if isinstance(e, dict) else None
+            if isinstance(i, str) and i in anywhere and i not in on_main[path]:
+                if i in was_here:
+                    raise RebuildError(f"{i}: main moved it out of {path} and the PR changed it")
+                continue
+            kept.append(e)
+        pool["entries"] = kept
+
+
 def finish_pools(merged: dict[str, object], base: str, ours: str) -> None:
     """Dedupe new same-story entries, re-sort each pool, and dedupe the archive."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import rerank  # imported for its sort key only; rerank.main never runs
 
+    dedupe_across_pools(merged, base, ours)
     for path in POOLS:
         pool = merged.get(path)
         if isinstance(pool, dict) and isinstance(pool.get("entries"), list):
