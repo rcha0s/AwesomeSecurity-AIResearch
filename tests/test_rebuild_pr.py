@@ -107,6 +107,33 @@ def test_dedupe_archive_keeps_the_pool_copy():
     assert rb.dedupe_archive(pools, [{"id": "x"}, {"id": "y"}]) == [{"id": "y"}]
 
 
+def test_merged_hot_incidents_come_back_newest_first():
+    """The record merge puts the PR's rows after main's; the file's order is newest first."""
+    old, mid, new = (
+        {"id": "a", "updated": "2026-12-01"},
+        {"id": "b", "updated": "2026-12-05"},
+        {"id": "c", "updated": "2026-12-09"},
+    )
+    merged = {rb.HOT_FILE: {"incidents": [mid, old, new]}}
+    rb.sort_hot_incidents(merged)
+    assert [r["id"] for r in merged[rb.HOT_FILE]["incidents"]] == ["c", "b", "a"]
+
+
+def test_hot_incident_ties_break_on_id_like_the_writer():
+    rows = [{"id": "a", "updated": "2026-12-05"}, {"id": "b", "updated": "2026-12-05"}]
+    merged = {rb.HOT_FILE: {"incidents": rows}}
+    rb.sort_hot_incidents(merged)
+    assert [r["id"] for r in merged[rb.HOT_FILE]["incidents"]] == ["b", "a"]
+
+
+def test_hot_incident_sort_leaves_malformed_files_for_the_gate():
+    for bad in ({"incidents": [{"id": "a"}, "junk"]}, {"incidents": "x"}, ["not", "a", "dict"]):
+        merged = {rb.HOT_FILE: bad}
+        rb.sort_hot_incidents(merged)
+        assert merged[rb.HOT_FILE] == bad
+    rb.sort_hot_incidents({})  # no hot file in the PR: nothing to do
+
+
 # ---------------------------------------------------------------- on a real repo
 
 

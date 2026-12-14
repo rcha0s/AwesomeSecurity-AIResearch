@@ -44,6 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MISSING = object()
 KEYS = ("id", "run_id", "url", "source_url")
 ADDITIVE = {"data/source_stats.json"}
+HOT_FILE = "data/hot_incidents.json"
 POOLS = ("data/ai-security.json", "data/product-security.json", "data/ai-research.json")
 RENDERERS = ("generate_site", "generate_claims", "generate_html", "trends",
              "generate_newsletter", "generate_review", "generate_stream")  # fmt: skip
@@ -203,6 +204,20 @@ def resolve_data(base: str, ours: str, theirs: str) -> dict[str, object]:
     return merged
 
 
+def sort_hot_incidents(merged: dict[str, object]) -> None:
+    """Put the merged hot incidents back in the file's order (newest update first).
+
+    The record merge appends the PR's new rows after main's, so without this a rebuilt
+    scan PR fails the committed-file order test. Rows that are not all objects are left
+    as they are for the gate to refuse."""
+    hot = merged.get(HOT_FILE)
+    rows = hot.get("incidents") if isinstance(hot, dict) else None
+    if isinstance(rows, list) and all(isinstance(r, dict) for r in rows):
+        import hot_incidents
+
+        hot["incidents"] = hot_incidents.newest_first(rows)  # type: ignore[index]
+
+
 def finish_pools(merged: dict[str, object], base: str, ours: str) -> None:
     """Dedupe new same-story entries, re-sort each pool, and dedupe the archive."""
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -213,6 +228,7 @@ def finish_pools(merged: dict[str, object], base: str, ours: str) -> None:
         if isinstance(pool, dict) and isinstance(pool.get("entries"), list):
             dedupe_new_urls(pool, blob(base, path), blob(ours, path))
             pool["entries"] = sorted(pool["entries"], key=rerank.sort_key)
+    sort_hot_incidents(merged)
     archive = merged.get("data/archive.json")
     if isinstance(archive, list):
         pools = {p: merged.get(p, blob(ours, p)) for p in POOLS}
