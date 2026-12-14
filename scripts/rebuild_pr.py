@@ -219,11 +219,34 @@ def sort_hot_incidents(merged: dict[str, object]) -> None:
         hot["incidents"] = hot_incidents.newest_first(rows)  # type: ignore[index]
 
 
+def dedupe_across_pools(merged: dict[str, object], base: str, ours: str) -> None:
+    """Drop a PR-added entry when main already holds that id in another pool.
+
+    Two scans can route one story to different topics. Main's copy is the published
+    one, and the same id in two pools fails the integrity eval ("appears 2 times")."""
+    held: dict[object, str] = {}
+    for path in POOLS:
+        for e in _entries(blob(ours, path)):
+            held.setdefault(e.get("id"), path)
+    for path in POOLS:
+        pool = merged.get(path)
+        if not (isinstance(pool, dict) and isinstance(pool.get("entries"), list)):
+            continue
+        mine = {e.get("id") for e in _entries(blob(ours, path))}
+        old = {e.get("id") for e in _entries(blob(base, path))}
+        pool["entries"] = [
+            e
+            for e in pool["entries"]
+            if e.get("id") in mine or e.get("id") in old or held.get(e.get("id"), path) == path
+        ]
+
+
 def finish_pools(merged: dict[str, object], base: str, ours: str) -> None:
     """Dedupe new same-story entries, re-sort each pool, and dedupe the archive."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import rerank  # imported for its sort key only; rerank.main never runs
 
+    dedupe_across_pools(merged, base, ours)
     for path in POOLS:
         pool = merged.get(path)
         if isinstance(pool, dict) and isinstance(pool.get("entries"), list):
