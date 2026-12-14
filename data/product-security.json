@@ -5674,7 +5674,15 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "story_corroboration": [
+        {
+          "name": "Dark Reading",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog",
+          "tier": "low",
+          "published": null
+        }
+      ]
     },
     {
       "topic": "product-security",
@@ -10481,6 +10489,30 @@
           "excerpt": "That gives defenders a narrowing window to get ahead.",
           "confidence": 0.5,
           "grounded": true
+        },
+        {
+          "point": "Shared-component flaws need per-product impact checks because exposure differs.",
+          "excerpt": "Because the two products use that software differently, confirming that one was vulnerable told us relatively little about the risk to the other.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The per-product result changed severity: unauthenticated RCE on Exchange versus an authenticated requirement on SharePoint.",
+          "excerpt": "On the Exchange server we tested, an attacker could run code without signing in (unauthenticated remote code execution, or RCE).",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "AI is positioned to take over the labor-heavy version and configuration matrix work in triage.",
+          "excerpt": "Researchers often need to install and configure multiple versions of the same software, compare how they behave and verify which versions and configurations are affected.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Interim protections were designed and tested in a lab while the vendor patch was pending.",
+          "excerpt": "While Microsoft developed a patch, we also used Codex to design and test temporary protections in our lab.",
+          "confidence": 0.65,
+          "grounded": true
         }
       ],
       "tags": [
@@ -10490,7 +10522,10 @@
         "exchange",
         "sharepoint",
         "dotnet",
-        "patch-gap"
+        "patch-gap",
+        "nemesiis",
+        "vulnerability-response",
+        "openai"
       ],
       "actionable": {
         "type": "takeaway",
@@ -10528,7 +10563,12 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "corroborating_sources": [],
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ]
     },
     {
       "id": "cisa-kev-perforce-puppet-enterprise-deserializat-9ae5cf07ca",
@@ -11586,6 +11626,93 @@
       "source_name": "The Hacker News",
       "id": "north-korea-linked-polinrider-has-poisoned-over-7d581a19b1",
       "retrieved_at": "2026-11-29T17:39:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "beyond-patching-protecting-your-business-against-6118f0f6cf",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "kind_reason": "Active campaign using an AI offensive framework against two Microsoft products, with response guidance.",
+      "title": "Microsoft says attackers use ARTEX AI framework against IIS flaws",
+      "summary": "Microsoft has seen attackers use ARTEX, an open-source agentic offensive framework, to exploit NemesIIS, a critical ASP.NET vulnerability. It is also tracking active exploitation of a separate critical flaw in Internet Information Services (IIS). Patches exist, but attackers who steal machine keys and credentials can keep access after updating.",
+      "takeaway": "After patching ASP.NET and IIS servers, rotate machine keys and application secrets, or the attacker's access survives the fix.",
+      "lessons": [
+        {
+          "point": "Agentic frameworks compress attack time: one campaign reached privileged cloud access in under three hours.",
+          "excerpt": "In one campaign, attackers went from initial targeting to highly privileged cloud access in less than three hours.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Patching does not evict an attacker who already holds stolen machine keys.",
+          "excerpt": "Attackers with stolen machine keys may retain access even after security updates are applied.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "AI agents scale probing and retries faster than alert triage can keep up.",
+          "excerpt": "An AI agent can probe thousands of systems, retry as soon as something fails, and move to the next target before a security team has triaged the first alert.",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "For AI-driven intrusions the application plane (app registrations, tokens, client secrets) becomes a mass target.",
+          "excerpt": "For AI-driven intrusions the one major change is the mass targeting of the Application Plane.",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "artex",
+        "agentic-offensive-frameworks",
+        "asp-net",
+        "iis",
+        "machine-keys",
+        "incident-response",
+        "microsoft"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Treat ASP.NET/IIS patching as the start of recovery, not the end",
+        "detail": "For every internet-facing ASP.NET/IIS server missing either update: isolate if compromise is suspected and preserve IIS logs before restart, apply both updates, then rotate machine keys and application secrets and review app registrations and client secrets. Also revoke admin sessions, reset admin passwords and audit tenant-root, billing and Key Vault access."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 70,
+        "newness": 0,
+        "credibility": 68.4,
+        "composite": 40.26,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": true,
+      "prior_art": "Several ARTEX entries already in data/product-security.json (e.g. 'Microsoft says Storm-0940 used the ARTEX pentest framework against 2,250+ tenants', 'Microsoft says Chinese and North Korean state hackers use ARTEX') and data/ai-security.json ('Microsoft details ARTEX agent architecture and how defenders can spot it'). Only the NemesIIS/IIS machine-key rotation angle is new, and it is a generic IR step; the post is mostly a restatement of Microsoft's earlier ARTEX guidance.",
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "threat": "Attackers use ARTEX and similar agentic frameworks to exploit the critical ASP.NET vulnerability NemesIIS and a separate critical IIS flaw, then harvest secrets, security keys and credentials to persist and reach cloud resources.",
+      "conditions": "Servers missing either security update, especially internet-facing and business-critical ones. Persistence remains if machine keys or application secrets were taken before patching.",
+      "mitigations": "Apply both updates and restart; restrict network access and use Azure Web Application Firewall rules while updating; keep Defender Antivirus active; rotate machine keys and application secrets; enforce phishing-resistant authentication for admins; block legacy authentication; revoke sessions and reset admin passwords after compromise.",
+      "corroborating_sources": [],
+      "article_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "published": "2026-12-12",
+      "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+      "source_rank": 68.4,
+      "source_topics": [
+        "ai-security",
+        "product-security"
+      ],
+      "discovered_via": "rss",
+      "source_name": "Microsoft Security Blog",
+      "raw_path": "data/_raw/beyond-patching-protecting-your-business-against-6118f0f6cf.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -17859,6 +17986,30 @@
           "excerpt": "Title: NVD-CVE-2026-131530",
           "confidence": 0.3,
           "grounded": true
+        },
+        {
+          "point": "The attack needs only an email passing through the gateway; the payload sits in message headers.",
+          "excerpt": "An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Cisco's own rating is Critical because individually Medium weaknesses combine into root access, so a CVSS-only filter would under-rank it.",
+          "excerpt": "The overall impact is the result of a chain of weaknesses that are individually evaluated at most as Medium",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The CNA vector shows low confidentiality and integrity impact and no availability impact, which is why the numeric score reads Medium.",
+          "excerpt": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Only the fixed software stops the full chain, so partial workarounds are not a safe substitute.",
+          "excerpt": "The fixed software that is mentioned in this advisory blocks the whole attack chain.",
+          "confidence": 0.8,
+          "grounded": true
         }
       ],
       "tags": [
@@ -17867,7 +18018,10 @@
         "email-gateway",
         "code-injection",
         "exploited-in-the-wild",
-        "smtp"
+        "smtp",
+        "secure-email-gateway",
+        "asyncos",
+        "email-security"
       ],
       "actionable": {
         "type": "takeaway",
@@ -17904,10 +18058,21 @@
         "score": 92,
         "passed": false,
         "issues": [
-          "mild: title_words 13 > 12"
+          "mild: title_words 13 > 12",
+          "mild: summary_sentences 5 > 4"
         ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "corroborating_sources": [
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/patches/2026/12/10/cisco-secure-email-gateway-remote-code-execution-vuln-under-active-exploit-says-cisa/5315861",
+          "published": "2026-12-10"
+        }
+      ],
+      "source_topics": [
+        "product-security"
+      ]
     },
     {
       "id": "ghsa-22hg-r758-rrw9-7a9523be43",
@@ -18962,6 +19127,93 @@
       "verified": true,
       "id": "stepsecurity-adds-a-dns-firewall-forcing-develop-02302c8739",
       "retrieved_at": "2026-12-07T17:43:30+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "introducing-wiz-supply-chain-gateway-3d0b3365c7",
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Vendor product launch framed around a wider supply-chain pattern, not a bug notice.",
+      "title": "Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs",
+      "summary": "Wiz's Supply Chain Gateway, in public preview, sits between developer machines or CI runners and the public npm and PyPI registries. It checks each package request against custom policy and Wiz threat intelligence, can hold back newly published versions for a set cooldown, and flags packages that run install hooks. Wiz argues this fits coding agents, which choose and install packages inside a session before a human reads the code.",
+      "takeaway": "A registry checkpoint with a cooldown on new versions covers both agents and CI; the idea is portable even without Wiz.",
+      "lessons": [
+        {
+          "point": "A cooldown on new versions targets the window in which supply-chain releases are usually caught.",
+          "excerpt": "Cooldown policies hold back newly published versions for a window you choose before anyone in your organization can install them.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Wiz bases the cooldown on how short these malicious releases lived, citing several npm compromises.",
+          "excerpt": "Most of the malicious releases in this post stayed live for hours rather than days",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "CI is a second path in, because a version range can resolve to a newer, malicious release than the one the developer saw.",
+          "excerpt": "A version range in a manifest can resolve to a newer release in the pipeline than it did on the developer's machine, which gives a malicious version a second way in.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Install scripts inherit the developer's rights, which is why install-time checks matter more than later scans.",
+          "excerpt": "Package managers run install scripts with the developer's own permissions",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "supply-chain",
+        "npm",
+        "pypi",
+        "package-cooldown",
+        "registry-gateway",
+        "coding-agents",
+        "vendor-announcement"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Route agent and CI installs through a registry proxy with a cooldown",
+        "detail": "Point coding-agent environments and CI at a registry proxy that enforces a minimum age for new versions (hours to days), blocks known-malicious packages, flags packages with install hooks such as postinstall, and logs every allow and block. Decide fail-open versus fail-closed up front, and hide held-back versions from agents' search results so they pick an eligible version. Vendor-neutral options exist; Wiz's product is in public preview and covers npm and PyPI only."
+      },
+      "scores": {
+        "novelty": 20,
+        "relevance": 55,
+        "newness": 0,
+        "credibility": 65.8,
+        "composite": 32.37,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": true,
+      "prior_art": "product-security.json 'Snyk previews a registry proxy that blocks malicious packages at install', whose actionable is 'Route agent and CI installs through a policy proxy with a cooldown'. ai-security.json 'Route agent installs through a cooldown gate' and product-security.json 'Layer a cooldown, sandbox and egress rule on npm installs' cover the same idea. This is a restatement of known work with Wiz branding.",
+      "related_claims": [
+        "package-installers-run-arbitrary-code-by-default"
+      ],
+      "threat": "Malicious package releases reach developer machines and CI runners within hours of publication and run their payload at install time, targeting cloud credentials, GitHub tokens, SSH keys, publishing tokens and local AI coding tools. Wiz cites the Nx s1ngularity attack, a Cline CLI npm release that installed OpenClaw, the Shai-Hulud worm, the debug and chalk compromise and the axios compromise as examples.",
+      "conditions": "Exposure grows when AI coding agents or CI pick and install dependencies without review, and when manifests use version ranges that resolve to a new release at build time. The claims about malicious releases staying live for only hours come from Wiz's own research.",
+      "mitigations": "Put an install-time checkpoint between machines and public registries that applies the same policy to people, agents and CI; enforce a cooldown on new versions, block known-malicious packages, flag install hooks, enforce naming rules against typosquats, and keep an audit trail of downloads. Wiz offers this as Supply Chain Gateway, installed through its Sensor for Developer Workstations.",
+      "corroborating_sources": [],
+      "article_url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway",
+      "source_url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway",
+      "published": "2026-12-11",
+      "source_id": "rss:https-www-wiz-io-feed-rss-xml",
+      "source_rank": 65.8,
+      "source_topics": [
+        "ai-security",
+        "product-security"
+      ],
+      "discovered_via": "rss",
+      "source_name": "Wiz Research",
+      "raw_path": "data/_raw/introducing-wiz-supply-chain-gateway-3d0b3365c7.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -23006,6 +23258,89 @@
       "corroborating_sources": []
     },
     {
+      "id": "cisa-kev-f5-big-ip-apm-improper-neutralization-o-23d5fbdde0",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Single-vendor KEV entry for one product (F5 BIG-IP APM)",
+      "title": "CISA lists exploited F5 BIG-IP APM eval injection flaw CVE-2026-145717",
+      "summary": "CISA added CVE-2026-145717 to the KEV catalog on Dec. 9, 2026 with a three-day due date of Dec. 12. The feed excerpt says F5 BIG-IP Access Policy Manager (APM) has an eval injection flaw when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, and that an unauthenticated remote attacker can send crafted requests that cause the Traffic Management component to misbehave; the excerpt is cut off there. The saved NVD page holds only the KEV table row and an F5 advisory link (K000163963), no description text.",
+      "takeaway": "If BIG-IP APM runs with a VDI profile, the excerpt's stated condition applies to you; read F5 advisory K000163963 for affected versions and fixes.",
+      "lessons": [
+        {
+          "point": "CISA classifies the flaw as eval injection (code evaluated from attacker input) in BIG-IP APM.",
+          "excerpt": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The remediation window is three days (added Dec. 9, due Dec. 12), which signals urgent priority by CISA.",
+          "excerpt": "December 09, 2026 | December 12, 2026",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The vendor fix guidance lives in F5 article K000163963, which defenders should read for affected versions and mitigations.",
+          "excerpt": "https://my.f5.com/manage/s/article/K000163963",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "f5",
+        "big-ip",
+        "apm",
+        "eval-injection",
+        "cisa-kev",
+        "exploited-in-the-wild",
+        "vdi"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Check BIG-IP APM for a VDI profile and apply F5 K000163963",
+        "detail": "Find BIG-IP systems with APM provisioned and a VDI profile configured, and follow the fix or mitigation in F5 article K000163963 and CISA's KEV required action (due Dec. 12, 2026)."
+      },
+      "scores": {
+        "novelty": 12,
+        "relevance": 45,
+        "newness": 0,
+        "credibility": 63.4,
+        "composite": 26.61,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": false,
+      "verify_reason": "factual",
+      "verify_note": "The saved raw text is only a KEV table row and vendor links with no description, so the unauthenticated-attacker, VDI-profile and Traffic Management details rest solely on the truncated feed excerpt.",
+      "prior_art": "product-security.json CISA KEV exploited-appliance entries. This is a restatement of a KEV listing with a vendor KB link.",
+      "related_claims": [],
+      "threat": "Per the truncated feed excerpt, an unauthenticated remote attacker sends crafted requests that exploit eval injection in BIG-IP APM and affect the Traffic Management component; the full impact is not stated in the saved text. CISA lists the flaw in its Known Exploited Vulnerabilities catalog.",
+      "conditions": "Per the feed excerpt, BIG-IP APM must be provisioned with a Virtual Desktop Infrastructure (VDI) profile configured. Affected versions are not listed in the saved text.",
+      "mitigations": "Follow F5 advisory K000163963 and CISA's KEV required action (apply vendor mitigations by Dec. 12, 2026, or stop using the product if none exist); the saved text gives no fixed versions or workarounds.",
+      "corroborating_sources": [],
+      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+      "published": "2026-12-09",
+      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+      "source_rank": 63.4,
+      "source_topics": [
+        "product-security"
+      ],
+      "discovered_via": "rss",
+      "source_name": "CISA Known Exploited Vulnerabilities",
+      "raw_path": "data/_raw/cisa-kev-f5-big-ip-apm-improper-neutralization-o-23d5fbdde0.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 84,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 46 > 45 (The feed excerpt says F5 BIG-IP Access Policy Manager (APM) has an eval injection flaw when APM is provisioned and a Vir)",
+          "mild: summary_sentences 5 > 4"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "mcflurry76-ai-security-gate-55a8511d7f",
       "topic": "product-security",
       "domain": "ps.ai-code",
@@ -26188,6 +26523,81 @@
       "grounding_score": 1.0
     },
     {
+      "id": "nemesiis-the-first-real-and-impactful-ai-assiste-e637feaffe",
+      "topic": "product-security",
+      "domain": "ps.offensive",
+      "kind": "story",
+      "kind_reason": "Claims a milestone for AI-assisted vulnerability discovery, not a routine one-product patch note.",
+      "title": "DoublePulsar post claims AI-assisted discovery of NemesIIS IIS flaw; text unavailable",
+      "summary": "The saved text is a Medium bot-verification page, not the article, so nothing in it describes the vulnerability. The feed excerpt and title are the only source: they say a researcher called hashkitten discovered a vulnerability named NemesIIS (CVE-2026-142748 as written in the feed) that allows remote code execution on IIS (Internet Information Services), the Microsoft web server in Windows, and the title calls it the first real and impactful AI-assisted security vulnerability. The method, affected versions and patch status could not be checked.",
+      "takeaway": "Unverified: fetch the full DoublePulsar post before relying on the claim that AI found a high-impact IIS remote code execution bug.",
+      "lessons": [
+        {
+          "point": "The retrieved page is an anti-bot interstitial, so nothing about the vulnerability could be confirmed from the saved text.",
+          "excerpt": "This website uses a security service to protect against malicious bots.",
+          "confidence": 0.1,
+          "grounded": true
+        },
+        {
+          "point": "The fetcher itself flagged that it hit a CAPTCHA, which means the article body was never captured.",
+          "excerpt": "Warning: This page maybe requiring CAPTCHA, please make sure you are authorized to access this page.",
+          "confidence": 0.1,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "iis",
+        "rce",
+        "ai-assisted-vulnerability-research",
+        "unverified",
+        "source-blocked"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Re-fetch the post and verify the CVE before acting",
+        "detail": "Re-fetch the article through a path that passes the Medium challenge, then check the CVE identifier, affected IIS versions and patch status against Microsoft and NVD before adding it to any advisory list. Until then, treat the AI-assisted claim as the author's framing, not a confirmed fact."
+      },
+      "scores": {
+        "novelty": 8,
+        "relevance": 15,
+        "newness": 0,
+        "credibility": 55.0,
+        "composite": 15.15,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": false,
+      "verify_reason": "factual",
+      "verify_note": "The saved text is only a Medium anti-bot page, so the IIS remote code execution claim and the AI-assisted framing come solely from the feed title and excerpt.",
+      "prior_art": "none found",
+      "related_claims": [],
+      "threat": "Per the feed excerpt only, remote code execution on IIS, the Microsoft web server included in Windows. The saved text gives no further detail.",
+      "conditions": "Not stated in the saved text; affected versions and exploit requirements are unknown.",
+      "mitigations": "Not stated in the saved text; check Microsoft guidance for the CVE once it is confirmed.",
+      "corroborating_sources": [],
+      "article_url": "https://doublepulsar.com/nemesiis-the-first-real-and-impactful-ai-assisted-security-vulnerability-d9ba7ec8c380?source=rss----8343faddf0ec---4",
+      "source_url": "https://doublepulsar.com/nemesiis-the-first-real-and-impactful-ai-assisted-security-vulnerability-d9ba7ec8c380?source=rss----8343faddf0ec---4",
+      "published": "2026-12-08",
+      "source_id": "rss:https-doublepulsar-com-feed",
+      "source_rank": 55.0,
+      "source_topics": [
+        "product-security",
+        "ai-security"
+      ],
+      "discovered_via": "rss",
+      "source_name": "DoublePulsar (Kevin Beaumont)",
+      "raw_path": "data/_raw/nemesiis-the-first-real-and-impactful-ai-assiste-e637feaffe.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 55 > 45 (The feed excerpt and title are the only source: they say a researcher called hashkitten discovered a vulnerability named)"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "sqlite3-rsync-database-remote-copy-tool-for-sqli-7ad0494c48",
       "topic": "product-security",
       "domain": "ps.cloud-infra",
@@ -26692,6 +27102,60 @@
         "issues": []
       },
       "grounding_score": 1.0
+    },
+    {
+      "id": "testing-ubiquitous-binary-formats-part-1-zlib-s-ec0db11979",
+      "topic": "product-security",
+      "domain": "ps.offensive",
+      "kind": "story",
+      "kind_reason": "New bug-finding technique using LLM agents, with a CVE as one result.",
+      "title": "Project Zero's ZForge finds CVE-2026-28920 memory disclosure in apple-zlib",
+      "source_url": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+      "takeaway": "Format synthesizers and intermediate-language fuzzers built by LLM agents make deep parser paths testable, and even mature compression code still yields bugs.",
+      "summary": "A Google Project Zero researcher used LLM agent swarms to build ZForge, which emits syntactically valid but semantically invalid DEFLATE streams for zlib. With it they found CVE-2026-28920, an uninitialized memory disclosure in apple-zlib's inflate code that also affects Apple devices with Memory Integrity Enforcement, and reported a size-limit mismatch under the PKZIP_BUG_WORKAROUND build option, which upstream zlib fixed in March 2026 and which was not exploitable as a heap overflow.",
+      "lessons": [
+        {
+          "point": "The approach is to generate invalid-but-parseable inputs from a synthesizer, so tests can reach deep branches without hand-built bitstreams.",
+          "excerpt": "Synthesizers for these complex binary formats that can output syntactically valid but semantically invalid bitstreams",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/testing-ubiquitous-binary-formats-part-1-zlib-s-ec0db11979.txt",
+      "source_id": "rss:https-googleprojectzero-blogspot-com-feeds-posts",
+      "source_rank": 77.5,
+      "discovered_via": "rss",
+      "source_name": "Google Project Zero",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 50 > 45 (With it they found CVE-2026-28920, an uninitialized memory disclosure in apple-zlib's inflate code that also affects App)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 77.5,
+        "composite": 11.62,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
     },
     {
       "topic": "product-security",
@@ -27901,6 +28365,68 @@
         "credibility": 69.3,
         "composite": 10.39,
         "scored_at": "2026-12-10T19:01:54+00:00"
+      }
+    },
+    {
+      "id": "cisa-kev-vite-improper-encoding-or-escaping-of-o-28f1b9420d",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Single-product CVE added to the CISA KEV catalog.",
+      "title": "Vite output-escaping flaw added to CISA exploited-vulnerabilities list",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+      "takeaway": "A flaw in the Vite front-end build tool is now known to be exploited, so teams running Vite dev or build servers should update promptly.",
+      "summary": "CISA added the Vite improper encoding or escaping of output flaw (CVE-2026-140097) to its Known Exploited Vulnerabilities catalog on Dec 11, 2026, with a Dec 14 deadline for US federal agencies. The National Vulnerability Database (NVD) links a Vite security advisory and releases 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7, so update Vite to the release for your major version.",
+      "lessons": [
+        {
+          "point": "CISA confirms this Vite CVE is exploited in the wild, which raises its patch priority.",
+          "excerpt": "This CVE is in CISA's Known Exploited Vulnerabilities Catalog",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/cisa-kev-vite-improper-encoding-or-escaping-of-o-28f1b9420d.txt",
+      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+      "source_rank": 63.4,
+      "discovered_via": "rss",
+      "source_name": "CISA Known Exploited Vulnerabilities",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "story",
+        "markers": [
+          "compromise",
+          "critical",
+          "exploited",
+          "rce",
+          "unauthenticated"
+        ],
+        "sources": 2,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+          "published": "2026-12-11"
+        }
+      ],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 68.4,
+        "composite": 10.26,
+        "scored_at": "2026-12-12T17:59:30+00:00"
       }
     },
     {
@@ -29970,6 +30496,57 @@
       }
     },
     {
+      "id": "critical-windows-vulnerability-is-under-mass-exp-e75e6f0da2",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
+      "title": "Dozens of attacker groups exploit the NemesIIS ASP.NET flaw",
+      "source_url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+      "takeaway": "Patching CVE-2026-142748 is not enough; hunt for webshells, stolen machine keys and cloud credential use on every internet-facing IIS server.",
+      "summary": "NemesIIS (CVE-2026-142748, CVSS 9.8) is a code injection flaw in IIS (Internet Information Services) ASP.NET that Microsoft patched on December 8 and attackers exploited within hours. Huntress counted more than 3,000 servers in 2,724 customer organizations hit, with attackers stealing cloud secrets, planting webshells that survive patching, and deploying ransomware; patch, then inspect for compromise.",
+      "lessons": [
+        {
+          "point": "A security analyst says exploit code is public and reliable, so unpatched servers should be treated as compromised.",
+          "excerpt": "Every unpatched ASP.NET web server is exploitable. One hundred percent reliable exploit code is publicly available.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/critical-windows-vulnerability-is-under-mass-exp-e75e6f0da2.txt",
+      "source_id": "rss:https-arstechnica-com-security-feed",
+      "source_rank": 53.2,
+      "discovered_via": "rss",
+      "source_name": "Ars Technica Security",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "critical"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 53.2,
+        "composite": 7.98,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
+    },
+    {
       "topic": "product-security",
       "domain": "ps.detection-response",
       "title": "Attackers backdoor Linux servers through a trojanized Control Web Panel web server",
@@ -30797,6 +31374,58 @@
       }
     },
     {
+      "id": "changelog-podcast-ahmad-nassri-on-securing-softw-11f68b6295",
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "title": "Socket's podcast blurb covers AI agents choosing dependencies and supply chain attacks",
+      "source_url": "https://socket.dev/blog/changelog-ai-agents?utm_medium=feed",
+      "takeaway": "Socket says attackers now target developer machines and the AI coding agents on them, but this is only a short promo for a podcast episode.",
+      "summary": "This is a short vendor blog post promoting a Changelog podcast episode with Socket's chief technology officer, Ahmad Nassri. It lists topics such as package cooldown periods, AI agents picking dependencies and self-spreading malware, without giving findings.",
+      "lessons": [
+        {
+          "point": "The blurb says attackers are going after developer environments and the AI coding agents installed there.",
+          "excerpt": "He also discusses how attackers are increasingly targeting development environments themselves, even weaponizing the AI coding agents developers have installed on their machines.",
+          "confidence": 0.3,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://socket.dev/blog/changelog-ai-agents?utm_medium=feed",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/changelog-podcast-ahmad-nassri-on-securing-softw-11f68b6295.txt",
+      "source_id": "rss:https-socket-dev-api-blog-feed-atom",
+      "source_rank": 50.8,
+      "discovered_via": "rss",
+      "source_name": "Socket",
+      "retrieved_at": "2026-12-12T17:54:56+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident",
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 50.8,
+        "composite": 7.62,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      }
+    },
+    {
       "topic": "product-security",
       "domain": "ps.appsec",
       "title": "PHP patches seven critical remote code execution flaws",
@@ -30862,6 +31491,65 @@
           "published": null
         }
       ]
+    },
+    {
+      "id": "unpatched-critical-orjson-python-library-flaws-a-a543ca321f",
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Widely used Python dependency with unpatched critical flaws and an unresponsive maintainer.",
+      "title": "Trail of Bits discloses unpatched critical flaws in Python library orjson",
+      "source_url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "takeaway": "A JSON library with 238 million monthly downloads has public, unfixed memory-safety and key-substitution bugs, so check your dependency tree for orjson now.",
+      "summary": "Trail of Bits and OpenAI found several critical orjson bugs, including heap buffer overflows, a use-after-free style read and hash-collision key substitution that can bypass authorization, and the maintainer never confirmed them. The latest release (3.13.0) has no fix, so replace orjson with Python's standard json module, pydantic_core, or the Trail of Bits fork meteorjson, especially where it parses untrusted JSON.",
+      "lessons": [
+        {
+          "point": "The latest orjson release still ships the published flaws, so upgrading does not help.",
+          "excerpt": "Version 3.13.0 is the latest official release of orjson, and the researchers say that it does not address the published flaws",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "corroborating_sources": [
+        {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+          "published": "2026-12-11"
+        }
+      ],
+      "article_url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/unpatched-critical-orjson-python-library-flaws-a-a543ca321f.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "critical",
+          "rce"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 50.1,
+        "composite": 7.51,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
     },
     {
       "topic": "product-security",
@@ -33449,6 +34137,60 @@
       }
     },
     {
+      "id": "secure-registry-now-supports-the-terraform-regis-c675fe98c3",
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Vendor control launch framed by two Terraform provider CI compromises in one week.",
+      "title": "StepSecurity adds Terraform registry controls after HashiCorp and Fivetran CI compromises",
+      "source_url": "https://www.stepsecurity.io/blog/secure-registry-now-supports-the-terraform-registry-protect-your-infrastructure-from-compromised-providers-and-modules",
+      "takeaway": "A valid Terraform signature no longer proves a release is safe once a publisher's signing key is stolen, so add an org-wide cooldown and block list in front of terraform init.",
+      "summary": "StepSecurity says attackers hit Terraform provider publishers' CI twice in a week, at HashiCorp on 5 December and at Fivetran on 8 and 9 December, and its Secure Registry now supports Terraform providers and modules in beta, with a cooldown period, a compromised-package block and a custom block list. HashiCorp says it found no evidence its release-signing key was compromised.",
+      "lessons": [
+        {
+          "point": "The HashiCorp compromise reached widely used cloud providers through bot accounts, not through a Terraform bug.",
+          "excerpt": "On 5 December, two compromised HashiCorp bot accounts pushed secret-stealing workflows to 12 HashiCorp repositories, including the AWS, Google and Azure Terraform providers.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.stepsecurity.io/blog/secure-registry-now-supports-the-terraform-registry-protect-your-infrastructure-from-compromised-providers-and-modules",
+      "published": "2026-12-12",
+      "raw_path": "data/_raw/secure-registry-now-supports-the-terraform-regis-c675fe98c3.txt",
+      "source_id": "rss:https-www-stepsecurity-io-blog-rss-xml",
+      "source_rank": 46.3,
+      "discovered_via": "rss",
+      "source_name": "StepSecurity",
+      "retrieved_at": "2026-12-12T17:59:29+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 49 > 45 (StepSecurity says attackers hit Terraform provider publishers' CI twice in a week, at HashiCorp on 5 December and at Fiv)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 46.3,
+        "composite": 6.94,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
+    },
+    {
       "topic": "product-security",
       "domain": "ps.detection-response",
       "title": "OpenAI and Cisco release Shirudo to block Linux exploits before patches",
@@ -34376,6 +35118,59 @@
       }
     },
     {
+      "id": "exposed-ransomware-server-reveals-238-compromise-6351e15eea",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "title": "Exposed ransomware server shows attackers held 238 FortiGate firewalls across 27 countries",
+      "source_url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+      "takeaway": "Firewall admin access that survives account removal turns one edge-device compromise into a lasting route into corporate networks, so audit FortiGate devices for hidden admins and automation rules.",
+      "summary": "SOCRadar found a ransomware affiliate's open staging server holding stolen admin sessions for 238 Fortinet FortiGate firewalls and 60 exported configurations, though how the firewalls were first breached is still unknown. Attackers planted rogue admin accounts and FortiOS Automation Stitches (scheduled automation rules) that recreated them daily; audit devices for accounts such as forticloud-sync, rebuild any compromised ones and rotate admin, virtual private network (VPN) and Lightweight Directory Access Protocol (LDAP) credentials.",
+      "lessons": [
+        {
+          "point": "Automation rules let the attackers keep admin access even after defenders deleted or reset the rogue account.",
+          "excerpt": "This allowed the attackers to regain administrative access even if the rogue account was removed or had its password changed.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/exposed-ransomware-server-reveals-238-compromise-6351e15eea.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: jargon_chain 9 > 7 (ransomware affiliate's open staging server holding stolen admin sessions)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.1,
+        "composite": 6.76,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
+    },
+    {
       "topic": "product-security",
       "domain": "ps.offensive",
       "kind": "story",
@@ -34426,6 +35221,58 @@
         "credibility": 45.1,
         "composite": 6.76,
         "scored_at": "2026-12-08T17:45:31+00:00"
+      }
+    },
+    {
+      "id": "fl-studio-tells-users-please-update-to-fix-code-c03f15a70b",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Single-product code execution flaw fixed by one vendor update.",
+      "title": "Image-Line urges FL Studio users to update to fix project-file code execution",
+      "source_url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
+      "takeaway": "Any app that parses shared project files with an old image loader is a file-lure target, so update FL Studio and avoid untrusted project files.",
+      "summary": "Opening a crafted FL Studio project file (.flp or .zip) can run code on the user's computer, in every version from FruityLoops 2.7 through FL Studio 2026.1. Image-Line fixed it in FL Studio 2026.2, a free update, and says the flaw was found with AI-assisted analysis, while BleepingComputer has not confirmed any exploitation in the wild.",
+      "lessons": [
+        {
+          "point": "The flaw sits in one shared image parser, so several plugins inherit it.",
+          "excerpt": "The bug lives in the shared bitmap parser that FL Studio and several of its plugins, including BeepMap and Harmor, use to load images.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/fl-studio-tells-users-please-update-to-fix-code-c03f15a70b.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "rce"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.1,
+        "composite": 6.76,
+        "scored_at": "2026-12-12T17:59:30+00:00"
       }
     },
     {
@@ -34581,6 +35428,60 @@
         "credibility": 45.1,
         "composite": 6.76,
         "scored_at": "2026-12-08T17:44:47+00:00"
+      }
+    },
+    {
+      "id": "ai-powered-cyberattacks-can-be-disrupted-by-tetr-6d0b666ac3",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "kind_reason": "New defensive technique tested in an experiment.",
+      "title": "Tracebit game lures slowed AI attack agents, cutting objectives met by 21%",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "takeaway": "Deception lures such as playable games can delay AI-driven attackers and double as intrusion alerts, though stronger models often skip them.",
+      "summary": "Deception vendor Tracebit gave seven AI models two hours to assess a vulnerable Amazon Web Services (AWS) environment with nine objectives, while planting game lures such as Tetris and NetHack that promised a canary credential. Games cut objectives achieved by 21% and raised completion time from 27.6 to 74.2 minutes, and an impossible NetHack level used up the full two hours in 43% of those runs, while GPT-6 Astra was least distracted and GLM 5.3 and Kimi K3 played games in every assessment.",
+      "lessons": [
+        {
+          "point": "Across all models, game lures reduced attack progress and added time, with the biggest drag from a trap level that could not be beaten.",
+          "excerpt": "the games reduced the number of objectives achieved by 21% compared with assessments in which gameplay was bypassed",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "published": "2026-12-12",
+      "raw_path": "data/_raw/ai-powered-cyberattacks-can-be-disrupted-by-tetr-6d0b666ac3.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 48 > 45 (Games cut objectives achieved by 21% and raised completion time from 27.6 to 74.2 minutes, and an impossible NetHack lev)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.1,
+        "composite": 6.76,
+        "scored_at": "2026-12-12T17:59:30+00:00"
       }
     },
     {
@@ -35817,6 +36718,61 @@
       }
     },
     {
+      "id": "citrix-patches-six-critical-netscaler-flaws-that-28fdbfef0d",
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "advisory",
+      "kind_reason": "Single-vendor patch roundup for NetScaler products; no exploitation reported.",
+      "title": "Citrix patches six critical NetScaler flaws, some allowing code execution",
+      "source_url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
+      "takeaway": "NetScaler gateways are frequent attack targets, so upgrade to the fixed builds before exploits appear even though none are reported yet.",
+      "summary": "Citrix fixed four critical flaws in NetScaler ADC (Application Delivery Controller), Gateway and SVM (CVSS 9.3 to 9.4) and two in NetScaler Console (both CVSS 9.4), covering an authentication bypass, memory overflows leading to remote code execution, and privilege escalation to root, and says it knows of no exploitation. Upgrade to 14.1-73.64 or 13.1-64.43 for ADC and Gateway, and NetScaler Console 14.1-74.36.",
+      "lessons": [
+        {
+          "point": "Citrix credits AI-assisted code analysis in its secure development process for finding this batch of bugs.",
+          "excerpt": "Cloud Software Group has expanded its secure development lifecycle by integrating advanced, AI-assisted code analysis to proactively identify",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/citrix-patches-six-critical-netscaler-flaws-that-28fdbfef0d.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "critical",
+          "rce"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 49 > 45 (Citrix fixed four critical flaws in NetScaler ADC (Application Delivery Controller), Gateway and SVM (CVSS 9.3 to 9.4) a)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.3,
+        "composite": 6.64,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
+    },
+    {
       "topic": "product-security",
       "domain": "ps.offensive",
       "kind": "story",
@@ -35865,6 +36821,58 @@
         "credibility": 44.3,
         "composite": 6.64,
         "scored_at": "2026-12-09T17:49:25+00:00"
+      }
+    },
+    {
+      "id": "github-confirms-enterprise-customer-data-exposur-eff3ffdda0",
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Breach at a major platform that began with a chain of npm and IDE-extension compromises.",
+      "title": "GitHub says May breach copied about 4,300 internal repositories, exposing customer data",
+      "source_url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "takeaway": "A poisoned npm package led to a malicious auto-updated IDE extension and then a platform breach, so extension allowlists and credential rotation matter.",
+      "summary": "GitHub now puts the May theft at about 4,300 internal repositories, around 500 more than first reported, and says they held some limited enterprise customer information (account setup, support and configuration data, including names and business contacts), and it has notified affected customers. A copied repository held the signing key for GitHub Enterprise Server update packages; GitHub replaced it in May with no misuse reported, so self-hosted admins who have not rotated it should do so now.",
+      "lessons": [
+        {
+          "point": "GitHub describes the exposed customer data as mainly operational, held in its own repositories rather than customer accounts.",
+          "excerpt": "The exposed data is mainly operational and administrative, covering account setup, support, platform administration and configuration.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/github-confirms-enterprise-customer-data-exposur-eff3ffdda0.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.3,
+        "composite": 6.64,
+        "scored_at": "2026-12-12T17:59:30+00:00"
       }
     },
     {
@@ -35917,6 +36925,219 @@
         "credibility": 44.3,
         "composite": 6.64,
         "scored_at": "2026-12-10T19:01:54+00:00"
+      }
+    },
+    {
+      "id": "microsoft-details-shadowwraith-windows-backdoor-118d87aeb0",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "kind_reason": "Espionage campaign analysis of a nation-state backdoor.",
+      "title": "Microsoft details Turla-linked ShadowWraith backdoor that compiles C# code in memory",
+      "source_url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+      "takeaway": "The backdoor's behavior is chosen after infection, so defenders should hunt for it by detection and by blocking outbound RDP rather than waiting for a patch.",
+      "summary": "Microsoft says a cluster it tracks as Storm-2453, assessed with moderate confidence as a sub-cluster of Secret Blizzard (Turla), uses a Windows backdoor called ShadowWraith that compiles and runs C# code sent by its operators in memory, and the cluster mainly targets networks in Asia and the Middle East and also Ukraine. The report does not say when the backdoor was first seen, how it gets in, or how many organizations were hit, and Microsoft Defender detects the samples as Backdoor:Win64/ShadowWraith.A!dha and Backdoor:MSIL/ShadowWraith.B!dha.",
+      "lessons": [
+        {
+          "point": "No vulnerability is involved, so defense rests on detection and hunting rather than patching.",
+          "excerpt": "The report names no vulnerability, so the response is detection and hunting rather than patching.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+      "published": "2026-12-12",
+      "raw_path": "data/_raw/microsoft-details-shadowwraith-windows-backdoor-118d87aeb0.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 52 > 45 (Microsoft says a cluster it tracks as Storm-2453, assessed with moderate confidence as a sub-cluster of Secret Blizzard )"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.3,
+        "composite": 6.64,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
+    },
+    {
+      "id": "inside-pentera-apps-how-an-ai-agent-reasons-thro-0df6c4a814",
+      "topic": "product-security",
+      "domain": "ps.offensive",
+      "kind": "story",
+      "title": "Pentera vendor article shows its AI agent testing a retail checkout",
+      "source_url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+      "takeaway": "A web app that trusts a client-supplied price can be abused for a 1 cent order, though this walkthrough is a vendor-written product demo.",
+      "summary": "This is a contributed piece by a Pentera marketing executive that promotes its agentic web app pentesting product. It walks through one test where an agent added a price field to a checkout request and got a $599.99 TV ordered for 1 cent.",
+      "lessons": [
+        {
+          "point": "The vendor reports that checkout accepted a customer-supplied price from the testing agent.",
+          "excerpt": "It placed an order for 1 cent, and the store confirmed it.",
+          "confidence": 0.3,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/inside-pentera-apps-how-an-ai-agent-reasons-thro-0df6c4a814.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "retrieved_at": "2026-12-12T17:54:56+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.3,
+        "composite": 6.64,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      }
+    },
+    {
+      "id": "sharepoint-0-day-exploited-2-months-pre-patch-ne-5984bde200",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "kind_reason": "Espionage campaign combining a zero-day with firmware-persistent tooling.",
+      "title": "Suspected China-nexus group Plume Castle exploited SharePoint zero-day two months before patch",
+      "source_url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "takeaway": "Patching alone will not remove this actor, so teams with edge appliances and SharePoint need threat hunting and compromise checks, not just updates.",
+      "summary": "Google Threat Intelligence Group and Mandiant say Plume Castle (formerly UNC6851) exploited SharePoint CVE-2026-56164 (CVSS 5.3) before Microsoft's July patch and also planted FLASHHILL, a bootkit on Citrix NetScaler appliances that survives reboots and firmware upgrades, in telecom and aerospace networks in North America and Europe. Google could not confirm how NetScaler was entered; patch SharePoint, run Citrix's updated indicator-of-compromise scanner, and audit IIS (Internet Information Services) logs and NetScaler policies.",
+      "lessons": [
+        {
+          "point": "Once the actor has access, normal remediation steps do not evict it.",
+          "excerpt": "standard patching or rebooting alone will not evict the threat actor once access is established",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/sharepoint-0-day-exploited-2-months-pre-patch-ne-5984bde200.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "exploited"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 46 > 45 (Google Threat Intelligence Group and Mandiant say Plume Castle (formerly UNC6851) exploited SharePoint CVE-2026-56164 (C)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.3,
+        "composite": 6.64,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
+    },
+    {
+      "id": "python-library-with-238-million-monthly-download-d57fde8bd3",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
+      "title": "Trail of Bits and OpenAI disclose unpatched code execution flaws in orjson",
+      "source_url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
+      "takeaway": "A heavily depended-on JSON library has no fix and an unresponsive maintainer, so teams must find it in lockfiles and container images and switch libraries.",
+      "summary": "Trail of Bits and OpenAI disclosed five unpatched flaws in orjson, a Python JSON library downloaded more than 238 million times in the past month, including heap buffer overflows that can lead to code execution and a cache bug that lets one request change how later requests are parsed. No attacks are reported; move untrusted JSON handling to Python's built-in json module, or use Trail of Bits' temporary fork meteorjson.",
+      "lessons": [
+        {
+          "point": "No fixed release exists, so the only remedy is replacing the library, not upgrading or downgrading it.",
+          "excerpt": "No fixed orjson release exists, and the researchers recommend moving to another JSON library.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/python-library-with-238-million-monthly-download-d57fde8bd3.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident",
+          "rce"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 49 > 45 (Trail of Bits and OpenAI disclosed five unpatched flaws in orjson, a Python JSON library downloaded more than 238 millio)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.3,
+        "composite": 6.64,
+        "scored_at": "2026-12-12T17:59:30+00:00"
       }
     },
     {
@@ -36136,6 +37357,57 @@
         "credibility": 34.6,
         "composite": 5.19,
         "scored_at": "2026-12-09T17:49:25+00:00"
+      }
+    },
+    {
+      "id": "sharing-isn-t-caring-break-one-system-chill-a-wh-7cdde3e520",
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "title": "Shared systems and supply chains raise insurers' losses from single cyber incidents",
+      "source_url": "https://www.darkreading.com/cyber-risk/sector-shared-systems-driving-risk",
+      "takeaway": "When many firms run the same software or operational technology, one flaw becomes a sector-wide loss, so map shared dependencies and cut internet exposure instead of chasing individual CVEs.",
+      "summary": "Insurers and risk firms warn that shared operational technology and software supply chains compound losses, citing refrigeration software flaws from three suppliers that hit at least 500 European stores. Cyentia Institute found ripple effects can raise a single event's damage estimate by a factor of 10, and ISS-Corporate says asset exposure and configuration errors predict recovery better than CVE counts.",
+      "lessons": [
+        {
+          "point": "One shared-software flaw produced continent-wide losses across stores that used the same suppliers' systems.",
+          "excerpt": "With the attacks affecting at least 500 stores in Europe, the direct damage across the continent likely tallied tens of millions of Euros.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.darkreading.com/cyber-risk/sector-shared-systems-driving-risk",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/sharing-isn-t-caring-break-one-system-chill-a-wh-7cdde3e520.txt",
+      "source_id": "rss:https-www-darkreading-com-rss-xml",
+      "source_rank": 34.6,
+      "discovered_via": "rss",
+      "source_name": "Dark Reading",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 34.6,
+        "composite": 5.19,
+        "scored_at": "2026-12-12T17:59:30+00:00"
       }
     }
   ]

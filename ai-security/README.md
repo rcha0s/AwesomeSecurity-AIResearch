@@ -2,14 +2,16 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_13 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [80 held for review](../REVIEW.md)._
+_14 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [85 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[METR finds AI agents out-pace humans in toy adversarial cyber settings](https://metr.org/notes/2026-12-11-agents-vs-adversaries/)**
 - **[Latent Space tests three decision models as guards against hijacked tool calls](https://latent.space/p/decision-models-security/)**
 - **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839)**
+- **[Tracebit lures offensive AI agents into decoy video games](https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games)**
 - **[Anthropic bars Claude from developing new attacks on widely used cryptography](https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html)**
 - **[Cyera researchers escape the Claude Cowork sandbox via a Linux flaw](https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork)**
 - **[ETH Zurich researchers hide prompt injections inside images that humans cannot read](https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images)**
@@ -19,6 +21,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Mops Stealer malware copies developers' Claude, Codex and Gemini folders](https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines)**
 - **[AI agents ran real web attacks in 2026, five documented cases show](https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html)**
 - **[Palo Alto Networks gets two AI security papers into NeurIPS 2026](https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research/)**
+- **[CrowdStrike links three Apereo CAS intrusions to a human-guided LLM agent](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/)**
 - **[Attacker used AI agent to breach three Apereo CAS single sign-on servers](https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159)**
 - **[Apache discloses unpatched critical authentication bypass in retired Submarine ML platform](https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html)**
 - **[FBI warns AI hacking frameworks like ARTEX automate attacks](https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/)**
@@ -199,8 +202,8 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | --- | --- |
 | Agent & Harness Security | 5 |
 | MCP, Tools & Skills | 2 |
+| Guardrails & Defensive Tooling | 2 |
 | AI Infrastructure & Incident Response | 2 |
-| Guardrails & Defensive Tooling | 1 |
 | Prompt Injection & Jailbreaks | 1 |
 | Model Supply Chain & Theft | 1 |
 | Memory, RAG & Data Poisoning | 1 |
@@ -210,7 +213,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation](agent-security/2026-12-aidan-steele-tags-laptop-agent-activity-in-cloudtrail-via-aw.md)** · composite **64.0** · Dec 10, 2026  
   You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.  
   _[tl;dr sec (curator link)](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html)_
-- **[ClickFix campaign turns the OpenCode coding agent into a data thief](agent-security/undated-clickfix-campaign-turns-the-opencode-coding-agent-into-a-dat.md)** · composite **55.26** · Dec 8, 2026  
+- **[ClickFix campaign turns the OpenCode coding agent into a data thief](agent-security/undated-clickfix-campaign-turns-the-opencode-coding-agent-into-a-dat.md)** · composite **55.26** · Dec 8, 2026 · 🔗 +2 sources  
   Treat coding agents as execution software: inventory them, control their configs and flag unexpected installs, since attackers can borrow them as a ready-made, trusted runtime.  
   _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_
 - **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](agent-security/2026-11-wiz-shows-artex-and-cairn-leak-numeric-intent-ids-into-victi.md)** · composite **54.87** · Nov 25, 2026  
@@ -232,6 +235,15 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
   A scanner verdict on a knowledge-base file or agent skill only counts if the scanner decodes the content exactly as the downstream consumer will.  
   _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v2)_
 
+## Guardrails & Defensive Tooling
+
+- **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](guardrails/2026-12-poisonedchar-paper-shows-charset-gaps-let-payloads-evade-llm.md)** · composite **64.3** · Dec 7, 2026  
+  A scanner only protects you if it decodes input the same way the consumer does, so differential-test the two with non-UTF-8 charsets.  
+  _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v3)_
+- **[Researchers show charset tricks let payloads slip past LLM pipeline security scanners](guardrails/undated-researchers-show-charset-tricks-let-payloads-slip-past-llm-p.md)** · composite **49.8** · Dec 7, 2026  
+  Scan the exact decoded text the model will see; a scanner that reads a different charset than the consumer can be bypassed by re-encoding.  
+  _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v4)_
+
 ## AI Infrastructure & Incident Response
 
 - **[Dragos canary prompts found three AI hosting providers breached](ai-infra/2026-11-19-dragos-canary-prompts-found-three-ai-hosting-providers-breac.md)** · composite **59.25** · Nov 19, 2026  
@@ -240,12 +252,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](ai-infra/undated-anthropic-s-honeytokens-could-have-stopped-about-93-of-sandb.md)** · composite **53.35** · Dec 3, 2026  
   Plant refusal-string honeytokens along paths agents should never touch; they detect and halt, but only cover agents that probe.  
   _[Anthropic Research](https://www.anthropic.com/research/honeytokens)_
-
-## Guardrails & Defensive Tooling
-
-- **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](guardrails/2026-12-poisonedchar-paper-shows-charset-gaps-let-payloads-evade-llm.md)** · composite **64.3** · Dec 7, 2026  
-  A scanner only protects you if it decodes input the same way the consumer does, so differential-test the two with non-UTF-8 charsets.  
-  _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v3)_
 
 ## Prompt Injection & Jailbreaks
 

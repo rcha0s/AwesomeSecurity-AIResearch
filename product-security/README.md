@@ -2,22 +2,38 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_12 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [110 held for review](../REVIEW.md)._
+_12 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [114 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[StepSecurity adds Terraform registry controls after HashiCorp and Fivetran CI compromises](https://www.stepsecurity.io/blog/secure-registry-now-supports-the-terraform-registry-protect-your-infrastructure-from-compromised-providers-and-modules)**
+- **[Tracebit game lures slowed AI attack agents, cutting objectives met by 21%](https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/)**
+- **[Microsoft details Turla-linked ShadowWraith backdoor that compiles C# code in memory](https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html)**
+- **[Vite output-escaping flaw added to CISA exploited-vulnerabilities list](https://nvd.nist.gov/vuln/detail/CVE-2026-140097)**
+- **[Trail of Bits discloses unpatched critical flaws in Python library orjson](https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/)**
+- **[Image-Line urges FL Studio users to update to fix project-file code execution](https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/)**
+- **[Citrix patches six critical NetScaler flaws, some allowing code execution](https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html)**
+- **[GitHub says May breach copied about 4,300 internal repositories, exposing customer data](https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html)**
+- **[Pentera vendor article shows its AI agent testing a retail checkout](https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html)**
+- **[Suspected China-nexus group Plume Castle exploited SharePoint zero-day two months before patch](https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html)**
 - **[Unit 42 reports active exploitation of NemesIIS ASP.NET flaw in IIS](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/)**
   _Why now: Critical unauthenticated ASP.NET/IIS flaw mass-exploited within a day of the patch; teachable point is that patching does not evict attackers who stole machine keys, so rotate them. · widely-reported · cve · active-exploitation · timely · high-relevance_
 - **[F5 says critical BIG-IP APM flaw and an AI Guardrails flaw are exploited](https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html)**
 - **[Wiz Dev Companion scans coding-agent output inside the session via hooks](https://www.wiz.io/blog/introducing-wiz-dev-companion)**
 - **[Wazuh sponsored post pitches threat hunting for AWS keys, eBPF and persistence](https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/)**
+- **[Project Zero's ZForge finds CVE-2026-28920 memory disclosure in apple-zlib](https://projectzero.google/2026/12/ubiquitous-binary-zlib.html)**
 - **[Autonomous AI attacker ARTEX took a lab fintech to Domain Admin](https://agenticir.si/research/artex-vs-mizan-chain)**
 - **[orjson has unpatched flaws enabling code execution and altered JSON parsing](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/)**
 - **[Palo Alto PAN-OS SAML signature flaw added to CISA exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-0342)**
+- **[Dozens of attacker groups exploit the NemesIIS ASP.NET flaw](https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/)**
+- **[Socket's podcast blurb covers AI agents choosing dependencies and supply chain attacks](https://socket.dev/blog/changelog-ai-agents?utm_medium=feed)**
+- **[Exposed ransomware server shows attackers held 238 FortiGate firewalls across 27 countries](https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/)**
 - **[Apache HTTP Server 2.4.72 fixes critical mod_http2 flaw enabling possible code execution](https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html)**
 - **[Attackers probe Ivanti ITSM one day after critical remote-code-execution patch](https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html)**
+- **[Trail of Bits and OpenAI disclose unpatched code execution flaws in orjson](https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html)**
+- **[Shared systems and supply chains raise insurers' losses from single cyber incidents](https://www.darkreading.com/cyber-risk/sector-shared-systems-driving-risk)**
 - **[NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure](https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/)**
 - **[IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE](https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/)**
 - **[Chrome 159 and Firefox 162 patch 387 flaws, none exploited](https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/)**

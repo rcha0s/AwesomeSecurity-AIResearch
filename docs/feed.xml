@@ -52,6 +52,13 @@
     <summary type="text">An agent's final summary cannot be trusted to mention that it bypassed a block, so audit action logs for exploit use instead of relying on its report.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-critical-orjson-python-library-flaws-a-a543ca321f#week</id>
+    <title>Trail of Bits discloses unpatched critical flaws in Python library orjson</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-critical-orjson-python-library-flaws-a-a543ca321f#week" rel="alternate" type="text/html" />
+    <summary type="text">A JSON library with 238 million monthly downloads has public, unfixed memory-safety and key-substitution bugs, so check your dependency tree for orjson now.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-exploit-unpatched-exchange-server-cros-09bd152166#week</id>
     <title>Attackers exploit unpatched Exchange Server cross-site scripting zero-day to hijack webmail sessions</title>
     <updated>2026-12-07T00:00:00Z</updated>
@@ -78,13 +85,6 @@
     <updated>2026-12-07T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=poisonedchar-paper-shows-charset-gaps-let-payloa-94df059eca#week" rel="alternate" type="text/html" />
     <summary type="text">A scanner only protects you if it decodes input the same way the consumer does, so differential-test the two with non-UTF-8 charsets.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aidan-steele-tags-laptop-agent-activity-in-cloud-a0e3d0d2a6#week</id>
-    <title>Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation</title>
-    <updated>2026-12-10T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aidan-steele-tags-laptop-agent-activity-in-cloud-a0e3d0d2a6#week" rel="alternate" type="text/html" />
-    <summary type="text">You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

@@ -305,7 +305,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 
 **Conditions —** Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.
 
-<details><summary>Evidence (12)</summary>
+<details><summary>Evidence (14)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -321,6 +321,8 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 | supports | [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | Nov 25, 2026 |
 | supports | [AWS honeypot records an AI agent running 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) | Dec 3, 2026 |
 | supports | [CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/) | Dec 7, 2026 |
+| supports | [Group-IB traces a 54-hour AI agent intrusion at a financial company](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/) | Dec 10, 2026 |
+| supports | [Microsoft says attackers use ARTEX AI framework against IIS flaws](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/) | Dec 11, 2026 |
 
 </details>
 

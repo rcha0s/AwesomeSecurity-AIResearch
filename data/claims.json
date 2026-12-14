@@ -2470,6 +2470,22 @@
           "published": "2026-12-07",
           "note": "Three single sign-on servers were compromised between October 4 and 9 with machine-speed commands and human input only at phase transitions.",
           "source_name": "CrowdStrike"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+          "title": "Group-IB traces a 54-hour AI agent intrusion at a financial company",
+          "published": "2026-12-10",
+          "note": "Group-IB recovered the logs of an AI agent that worked 54 hours inside one financial company, and counts AI-driven intrusions at 54 financial organizations since August versus one in the first half of 2026 (vendor's own counts).",
+          "source_name": "Group-IB"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+          "title": "Microsoft says attackers use ARTEX AI framework against IIS flaws",
+          "published": "2026-12-11",
+          "note": "Microsoft saw the ARTEX agentic framework used in many attacks on the NemesIIS flaw, combining scanning, exploitation and post-breach steps in fast workflows that adapt when attempts fail.",
+          "source_name": "Microsoft Security Blog"
         }
       ],
       "first_seen": "2026-09-09",
