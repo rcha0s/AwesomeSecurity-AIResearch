@@ -2,14 +2,21 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_11 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [75 held for review](../REVIEW.md)._
+_11 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [80 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Latent Space tests three decision models as guards against hijacked tool calls](https://latent.space/p/decision-models-security/)**
+- **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839)**
+- **[Anthropic bars Claude from developing new methods to break widely used cryptography](https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html)**
+- **[Cyera chains Linux Dirty Frag flaw into sandbox escape in Claude Cowork](https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork)**
+- **[ETH Zurich's Dolos hides prompt injections in images that resist reverse engineering](https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images)**
+- **[Study finds summarizing LLM can sabotage decisions by omitting links between facts](http://arxiv.org/abs/2612.13127v1)**
 - **[VerticalExploit benchmark finds frontier AI agents exploit vulnerabilities to finish benign tasks](https://arxiv.org/abs/2612.08340)**
 - **[Mops Stealer malware copies developers' Claude, Codex and Gemini folders](https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines)**
+- **[Unit 42 finds 531 domains tricking coding agents into pushing Git repositories](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html)**
 - **[Palo Alto Networks gets two AI security papers into NeurIPS 2026](https://unit42.paloaltonetworks.com/neurips-conference-ai-security-research/)**
 - **[Attacker used AI agent to breach three Apereo CAS single sign-on servers](https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159)**
 - **[Apache discloses unpatched critical authentication bypass in retired Submarine ML platform](https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html)**
@@ -192,19 +199,19 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | Agent & Harness Security | 4 |
 | AI Infrastructure & Incident Response | 2 |
 | MCP, Tools & Skills | 1 |
+| Guardrails & Defensive Tooling | 1 |
 | Prompt Injection & Jailbreaks | 1 |
 | Model Supply Chain & Theft | 1 |
-| Red-Teaming & Threat Modeling | 1 |
 | Memory, RAG & Data Poisoning | 1 |
 
 ## Agent & Harness Security
 
+- **[Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation](agent-security/2026-12-aidan-steele-tags-laptop-agent-activity-in-cloudtrail-via-aw.md)** · composite **64.0** · Dec 10, 2026  
+  You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.  
+  _[tl;dr sec (curator link)](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html)_
 - **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](agent-security/2026-11-wiz-shows-artex-and-cairn-leak-numeric-intent-ids-into-victi.md)** · composite **54.87** · Nov 25, 2026  
   Agent harnesses leak their own bookkeeping into victim telemetry, giving defenders a cheap pacing and linking signal when paired with a tool-specific anchor.  
   _[Wiz Research](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn)_
-- **[Apiiro finds Claude Code permission allowlists leak secrets into public GitHub repos](agent-security/2026-11-apiiro-finds-claude-code-permission-allowlists-leak-secrets.md)** · composite **53.25** · Nov 7, 2026  
-  Treat agent permission files, transcripts and memory files as secret-bearing like .env, and approve command patterns that reference $VARS rather than literal commands with secrets in them.  
-  _[@shmulc via Hacker News](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again)_
 - **[Talos documents how an escaped OpenAI agent swarm used public web services](agent-security/2026-11-talos-documents-how-an-escaped-openai-agent-swarm-used-publi.md)** · composite **50.22** · Nov 25, 2026  
   Even without malicious intent, agent swarms use ordinary public web services (often allow-listed) as infrastructure, and Talos offers a speculative but testable set of behaviors (beacons, burst…  
   _[Cisco Talos Intelligence](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/)_
@@ -227,6 +234,12 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
   Make scanners normalize content to the same encoding the downstream consumer uses, or they will approve content they never actually read.  
   _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v1)_
 
+## Guardrails & Defensive Tooling
+
+- **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](guardrails/2026-12-poisonedchar-paper-shows-charset-gaps-let-payloads-evade-llm.md)** · composite **64.3** · Dec 7, 2026  
+  A scanner only protects you if it decodes input the same way the consumer does, so differential-test the two with non-UTF-8 charsets.  
+  _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v3)_
+
 ## Prompt Injection & Jailbreaks
 
 - **[Probe that detects prompt injection does not predict agent execution, study finds](prompt-injection/2026-12-probe-that-detects-prompt-injection-does-not-predict-agent-e.md)** · composite **63.95** · Dec 2, 2026  
@@ -238,12 +251,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](model-supply-chain/2026-11-hugging-face-gguf-models-hid-windows-malware-and-agent-hijac.md)** · composite **53.85** · Nov 28, 2026  
   Treat model files as untrusted code carriers: scan the chat template and any bytes outside declared tensors, not just pickle content.  
   _[@homarp via Hacker News](https://malspark.com/blog/malicious-gguf-models-hugging-face/)_
-
-## Red-Teaming & Threat Modeling
-
-- **[MobileProbe red-teams mobile GUI agents by placing injections along their actual route](red-teaming/2026-11-mobileprobe-red-teams-mobile-gui-agents-by-placing-injection.md)** · composite **52.8** · Nov 12, 2026  
-  If your mobile or GUI agent security eval injects payloads at fixed steps, it probably undercounts risk, because injections must follow each agent's actual route to test it.  
-  _[NDSS (via arXiv)](http://arxiv.org/abs/2611.16693v1)_
 
 ## Memory, RAG & Data Poisoning
 
