@@ -2,19 +2,31 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [104 held for review](../REVIEW.md)._
+_10 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [107 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure](https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/)**
+- **[IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE](https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/)**
+- **[Chrome 159 and Firefox 162 patch 387 flaws, none exploited](https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/)**
+- **[Microsoft ships emergency hotpatch after December fix failed on some servers](https://www.theregister.com/on-prem/2026/12/09/microsoft-issues-a-hotpatch-for-a-hotpatch-on-the-same-day/5315494)**
+- **[Munich Re took all internet-facing systems offline after cyberattacks on group companies](https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/)**
+- **[OpenAI describes using Codex to trace and mitigate shared-software vulnerabilities](https://openai.com/index/vulnerability-response-with-ai)**
 - **[SAP fixes eight critical flaws in December patch day](https://www.securityweek.com/sap-patches-critical-flaws-on-december-2026-patch-day/)**
+- **[ExtendThemes plugin feeds poisoned to create rogue WordPress administrator accounts](https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/)**
 - **[Sponsored Reflectiz piece recaps five 2026 AI-agent attacks on web apps](https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html)**
+- **[Microsoft's December patches fix 1,330 flaws, two exploited, Talos says](https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/)**
 - **[Researcher r3nzsec releases 400 GB of data from ARTEX agentic attack](https://x.com/r3nzsec/status/2130301812766810417)**
+- **[Microsoft's final 2026 Patch Tuesday fixes 1,329 CVEs, two under attack](https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419)**
 - **[Kora Security exits stealth with $20 million to build security AI agents](https://www.securityweek.com/kora-security-emerges-from-stealth-mode-with-20-million-in-funding/)**
 - **[Fortra revokes all Cobalt Strike licenses after an AI-driven security event](https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/)**
+- **[Microsoft's December Patch Tuesday fixes a record 1,541 flaws, two exploited](https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/)**
 - **[Nestlé investigates cyberattack claimed by two groups over leaked Entra ID records](https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/)**
 - **[Sponsored Acronis post lists five zero-day defense layers for service providers](https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/)**
+- **[Fortra revokes all Cobalt Strike license keys after an AI-driven attack](https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html)**
+- **[Mops Stealer campaign used 3,500 fake GitHub repositories built to look legitimate](https://www.darkreading.com/application-security/github-infostealer-campaign-faked-legitimacy-months)**
 - **[TeamViewer patches critical remote code execution chain in its clients, details withheld](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/)**
   _Why now: CVSS 10.0 remote code execution chain in a widely deployed remote-access client, patched today, with a concrete vendor-side mitigation and details withheld: patch now. · newsworthy · cve · timely · high-relevance_
 - **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/)**
@@ -421,9 +433,10 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Application Security | 7 |
+| Application Security | 6 |
 | Vulnerability Research & Red Teaming | 2 |
 | Software Supply Chain | 1 |
+| Detection, Response & Threat Intel | 1 |
 
 ## Application Security
 
@@ -439,9 +452,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](appsec/2026-11-opensec-reports-12-year-old-pre-auth-remote-root-bug-in-linu.md)** · composite **51.6** · Nov 25, 2026  
   Patch and reboot every Linux NFS server on the fixed kernel branches (or confirm your distribution backport), and until then limit tcp/2049 to the storage network or turn off NFSv4.1 and 4.2.  
   _[@dm via Hacker News](https://opensec.in/blog/nfs2root-cve-2026-99362)_
-- **[Microsoft FORGE Lab finds soundness bugs in Rust's standard library](appsec/2026-11-microsoft-forge-lab-finds-soundness-bugs-in-rust-s-standard.md)** · composite **49.74** · Nov 9, 2026  
-  Even Rust's standard library has soundness bugs of the three kinds the post names, and the authors say agents make the environment-dependent OS-boundary area practical to search.  
-  _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/09/forge-lab-uses-agentic-tools-to-identify-memory-safety-issues-in-rust/)_
 - **[Chainguard shows AI models chain low-severity findings into high-severity attack paths](appsec/undated-chainguard-shows-ai-models-chain-low-severity-findings-into.md)** · composite **46.93** · Nov 30, 2026  
   Shorten SLAs for low and medium findings and run an LLM chain-finding pass over your backlog before an attacker does.  
   _[Chainguard Unchained](https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore)_
@@ -463,6 +473,12 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](supply-chain/2026-11-malicious-npm-package-installs-hermes-agent-as-a-telegram-co.md)** · composite **53.51** · Nov 19, 2026  
   A malicious package can drop a legitimate AI agent as the implant, so treat unexpected agent installs and agent services as compromise signals.  
   _[SafeDep](https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor)_
+
+## Detection, Response & Threat Intel
+
+- **[CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](detection-response/undated-crowdstrike-links-three-apereo-cas-intrusions-to-one-llm-gui.md)** · composite **51.0** · Dec 7, 2026 · 🔗 +1 sources  
+  Treat internet-facing SSO servers as top-tier targets and rely on behavior detection, since an agent writing bespoke tooling per host defeats signature and IOC matching.  
+  _[Hacking Incidents (AI-used attacks ledger)](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/)_
 
 ---
 

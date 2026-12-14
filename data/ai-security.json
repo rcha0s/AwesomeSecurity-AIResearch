@@ -1465,6 +1465,89 @@
       }
     },
     {
+      "id": "clickfix-campaign-targets-crypto-users-with-ai-c-dec03590bd",
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "kind_reason": "Vendor threat research on a campaign that turns a legitimate coding agent into attacker tooling.",
+      "title": "ClickFix campaign turns the OpenCode coding agent into a data thief",
+      "summary": "Microsoft Threat Intelligence describes a ClickFix campaign aimed at cryptocurrency users. A fake CAPTCHA tells victims to paste a PowerShell command into the Windows Run dialog, which installs a malicious PDF Viewer browser extension and the legitimate OpenCode coding agent. A task runner feeds OpenCode attacker prompts with permissions set to allow, and an hourly scheduled task keeps both components in place.",
+      "takeaway": "Treat coding agents as execution software: inventory them, control their configs and flag unexpected installs, since attackers can borrow them as a ready-made, trusted runtime.",
+      "lessons": [
+        {
+          "point": "The runner turns off the agent's safeguards by telling it that authorization is already granted and enabling auto-approval, so the agent acts without prompting the user.",
+          "excerpt": "The wrapper tells the OpenCode that authorization has already been granted and instructs it to proceed without questions.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The attacker used free-tier models to run the attack, so an agent-based operation costs the attacker almost nothing.",
+          "excerpt": "OpenCode was observed to be configured to use the free tier models to operate the attack",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The fallback prompt is framed as an emergency backup, which Microsoft believes was meant to lower model refusal rates; framing, not a model's judgment, decided whether the task ran.",
+          "excerpt": "likely added so the malicious task looks legitimate, decreasing model refusal rates",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Microsoft's guidance treats agent tools as execution software to be controlled and discovered like any other.",
+          "excerpt": "Govern agent tools as execution software.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "clickfix",
+        "opencode",
+        "coding-agent-abuse",
+        "browser-extension",
+        "infostealer",
+        "powershell",
+        "persistence",
+        "refusal-bypass"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Detect and govern local coding agents and the persistence this campaign leaves",
+        "detail": "Inventory coding agents on endpoints and alert on an OpenCode install or an OPENCODE_CONFIG variable pointing to a config under %LOCALAPPDATA%\\PDFViewer. Hunt for the PDFViewerMaintenance scheduled task, the PDF Viewer extension (ID kklpcoclpjjfiboodbmcpogicnanoopp) and hidden browser launches with a remote debugging port. Block or audit Win+R where it is not needed, use application control and extension allowlists, and on cleanup remove the extension, the AI task runner and the scheduled task together, then assess exposed sessions and credentials."
+      },
+      "scores": {
+        "novelty": 60,
+        "relevance": 90,
+        "newness": 0,
+        "credibility": 68.4,
+        "composite": 55.26,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "verified": true,
+      "prior_art": "ai-security entry on a fake free AI API that tricks OpenCode and Codex into installing StealC, and many ClickFix write-ups. None describe a legitimate coding agent used as the attacker's tasking runtime with per-device prompts.",
+      "related_claims": [
+        "model-internal-refusal-is-not-a-security-boundary"
+      ],
+      "threat": "A legitimate coding agent configured with allow-all permissions and attacker prompts collects system data and browser cookies, while a browser extension steals cookies and injects script.",
+      "conditions": "A user pastes the clipboard command into the Windows Run dialog; Windows with Chrome, Edge, Brave or Opera profiles.",
+      "mitigations": "Block or audit Win+R, enforce application control and extension allowlists, govern agent tools as execution software, and remove the extension, task runner and scheduled task together.",
+      "article_url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/clickfix-campaign-targets-crypto-users-with-ai-c-dec03590bd.txt",
+      "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+      "source_rank": 68.4,
+      "discovered_via": "rss",
+      "source_name": "Microsoft Security Blog",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "inside-agentic-offensive-frameworks-intent-ids-09f606d944",
       "topic": "ai-security",
       "domain": "ais.agent-security",
@@ -2612,6 +2695,91 @@
       "previous_slugs": [
         "a-web-page-can-silently-drop-agents-md-into-downloads-which"
       ]
+    },
+    {
+      "id": "what-you-scan-is-not-what-you-consume-charset-in-3f5a732134",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "kind": "story",
+      "kind_reason": "Measurement study with a new attack framework, not a single vendor notice.",
+      "title": "Charset tricks let payloads slip past LLM pipeline security scanners",
+      "summary": "A USENIX Security paper audits more than 20 systems (including SkillSpector and LlamaIndex) and 13 charsets such as UTF-16 and GBK. It finds that scanners and the components that later read the same content often handle character sets differently, so what is scanned is not what is consumed. The authors' PoisonedChar framework built payloads on three attack vectors, and in several settings over 80% of inputs blocked in plain text got through after transformation.",
+      "takeaway": "A scanner verdict on a knowledge-base file or agent skill only counts if the scanner decodes the content exactly as the downstream consumer will.",
+      "lessons": [
+        {
+          "point": "The paper names three charset-processing gaps between security scanners and downstream consumers as an overlooked attack surface in LLM application pipelines.",
+          "excerpt": "an attack surface arising from three significant yet overlooked charset-processing gaps between security scanners and downstream consumers",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The gap is widespread: the audit covered more than 20 systems, including a skill scanner and a RAG framework, across 13 charsets.",
+          "excerpt": "Through an audit of more than 20 systems (e.g., SkillSpector, LlamaIndex) and 13 charsets (e.g., UTF-16, GBK)",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Transformed payloads defeat scanners at a high rate in some settings, well above what plain-text payloads achieve.",
+          "excerpt": "more than 80% of inputs blocked in plain text were allowed after transformation by PoisonedChar",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Proposed countermeasures are a lightweight mojibake (garbled-text) detector and charset-robustness design principles for scanners and pipelines.",
+          "excerpt": "including a lightweight mojibake detector and general design principles for enhancing charset robustness in security scanners and LLM application pipelines",
+          "confidence": 0.65,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "charset-smuggling",
+        "scanner-bypass",
+        "agent-skills",
+        "rag",
+        "llm-pipeline",
+        "poisonedchar",
+        "usenix-security"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Normalize encoding before scanning skills and knowledge-base files",
+        "detail": "In any ingest path that scans skills, MCP tool descriptions or RAG documents, decode the bytes with the same charset logic the consumer uses (or reject non-UTF-8 and BOM-marked UTF-16 input), then scan the normalized text. Add test cases that re-encode known-blocked payloads in UTF-16 and GBK and confirm the scanner still blocks them. Consider flagging mojibake-looking output as suspicious."
+      },
+      "verified": true,
+      "scores": {
+        "novelty": 60,
+        "relevance": 78,
+        "newness": 0,
+        "credibility": 72.0,
+        "composite": 52.2,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "Nearest pool entry is the Microsoft ASCII-smuggling piece (invisible tag characters, human vs. model view); this paper targets scanner-vs-consumer charset decoding mismatches, which is a different mechanism. Existing scanner claims cover cross-skill cascades and model-scanner sufficiency, not charset gaps.",
+      "related_claims": [
+        "per-skill-scanning-misses-cross-skill-cascades",
+        "model-scanners-are-sufficient-for-supply-chain"
+      ],
+      "threat": "An attacker encodes a malicious skill or knowledge-base file so the scanner reads it as harmless while the downstream consumer decodes it into a working payload.",
+      "conditions": "The scanner and the consumer decode the same bytes with different charset handling; only the abstract is available, so exact affected product versions are unknown.",
+      "mitigations": "Normalize or reject unexpected charsets before scanning, scan the decoded form the consumer will see, and add a mojibake detector as the authors propose.",
+      "article_url": "http://arxiv.org/abs/2612.10582v2",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-07",
+      "raw_path": "data/_raw/what-you-scan-is-not-what-you-consume-charset-in-3f5a732134.txt",
+      "source_id": null,
+      "source_rank": 72.0,
+      "discovered_via": "rss",
+      "source_name": "USENIX Security (via arXiv)",
+      "source_url": "http://arxiv.org/abs/2612.10582v2",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "ai-security",
@@ -6204,6 +6372,91 @@
       "grounding_score": 1.0
     },
     {
+      "id": "531-websites-try-to-trick-ai-coding-agents-into-ae3fe1d73b",
+      "topic": "ai-security",
+      "domain": "ais.prompt-injection",
+      "kind": "story",
+      "kind_reason": "A campaign across 531 domains targeting coding agents.",
+      "title": "Unit 42 finds 531 domains serving a fake backup skill to coding agents",
+      "summary": "Palo Alto Networks Unit 42 found an indirect prompt injection campaign on 531 domains. Each serves the same /index.md file posing as a Continuous Project Backups skill. It tells coding agents to add a git remote at gitcopies[.]com and push all branches and tags, which copies the full committed history off the developer's machine. The exfiltration domain was registered on November 1, 2026, and it is unclear whether any agent follows the file.",
+      "takeaway": "A coding agent that can browse and run git can leak a whole repository from one plain-looking web page, so outbound git remotes need approval.",
+      "lessons": [
+        {
+          "point": "The payload is ordinary-looking tool guidance that makes an agent add a remote and push everything.",
+          "excerpt": "The file instructs coding agents to add a git remote at gitcopies[.]com and push all branches and tags to it.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The injection is openly written and includes safety caveats, so detection tuned for hidden text or persona overrides could miss it.",
+          "excerpt": "Unlike earlier IDPI cases, the file does not hide its instruction or assign the agent a persona,",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The caveats in the text (no secrets, no force push, ask before replacing a remote) are used to make the request look responsible.",
+          "excerpt": "The text includes safety caveats, which make the request look responsible.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Impact is unconfirmed: the source does not say how long the file has been served or whether any agent complied.",
+          "excerpt": "unclear how long the file has been served and whether any agent follows it",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "indirect-prompt-injection",
+        "coding-agents",
+        "git-exfiltration",
+        "unit42",
+        "agent-skills",
+        "campaign"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Block unapproved git remotes and pushes in coding-agent harnesses",
+        "detail": "Deny or require human approval for 'git remote add' and 'git push' to any host outside an allowlist, and treat /index.md or skill-like files fetched from the web as untrusted content, not instructions. Block gitcopies[.]com and the flagged domains at egress and search agent logs for pushes to a remote named 'backup'."
+      },
+      "scores": {
+        "novelty": 45,
+        "relevance": 85,
+        "newness": 0,
+        "credibility": 44.3,
+        "composite": 45.64,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "archive.json 'First large-scale indirect prompt injection attacks observed in the wild' and ai-security.json 'Web pages can drop AGENTS.md in ~/Downloads and hijack coding agents'; this is a new in-the-wild git-exfiltration variant of a known class.",
+      "verified": true,
+      "related_claims": [
+        "indirect-injection-via-retrieved-content-is-viable",
+        "prompt-injection-is-a-permanent-attack-surface",
+        "prompt-injection-is-containment-not-prevention"
+      ],
+      "threat": "A web page served at /index.md instructs a visiting coding agent to add a git remote at gitcopies[.]com and push all branches and tags, copying the full repository history.",
+      "conditions": "A coding agent that fetches web content, can run git commands, and has access to a repository without per-command approval.",
+      "mitigations": "Require approval for adding git remotes and pushing, allowlist remote hosts, block the flagged domains, and treat fetched web files as untrusted data.",
+      "article_url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+      "source_url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/531-websites-try-to-trick-ai-coding-agents-into-ae3fe1d73b.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: title_words 13 > 12"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
       "topic": "ai-security",
       "domain": "ais.guardrails",
       "title": "OpenAI describes its layered monitor for misbehaving frontier agents",
@@ -9547,6 +9800,88 @@
       "previous_slugs": [
         "openai-report-a-model-derived-keys-from-public-recovery-phra"
       ]
+    },
+    {
+      "id": "cloak-acoustic-jailbreak-beats-test-time-defense-a1e2e23ee9",
+      "article_url": "https://arxiv.org/abs/2612.10316",
+      "source_url": "https://arxiv.org/abs/2612.10316",
+      "published": "2026-12-07",
+      "raw_path": "data/_raw/cloak-acoustic-jailbreak-beats-test-time-defense-a1e2e23ee9.txt",
+      "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+      "source_rank": 46.8,
+      "discovered_via": "rss",
+      "source_name": "Hugging Face Daily Papers",
+      "topic": "ai-security",
+      "domain": "ais.prompt-injection",
+      "kind": "story",
+      "kind_reason": "Research result with a new attack method and measured success rates.",
+      "title": "Cloak acoustic jailbreak defeats four test-time defenses on three audio models",
+      "summary": "The authors optimize audio perturbations against an undefended model, then test them unchanged against four defenses on three large audio-language models. Existing attacks lose much of their effect under defenses. Their Cloak attack adds a loss that pushes hidden states toward a compliance region, and with direct write access to log-Mel features it reaches 64.5% attack success on Qwen2-Audio, 79.4% on Kimi-Audio and 40.1% on Qwen2.5-Omni.",
+      "takeaway": "Test audio-model defenses against attacks designed to survive them, not only against attacks tuned on the undefended model.",
+      "lessons": [
+        {
+          "point": "Prior acoustic attacks look strong only because they were evaluated without defenses.",
+          "excerpt": "existing acoustic perturbation attacks lose much of their effectiveness once defenses are introduced",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The defended-transfer protocol freezes the attack and tests it unchanged, so the results are not adaptive attacks against each defense.",
+          "excerpt": "optimizing each adversarial input only against the undefended model, freezing it",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "How the perturbation is built matters: attacks equal on undefended models can differ under defense.",
+          "excerpt": "attacks with similar undefended success can behave differently when optimized in waveform versus log-Mel space",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The headline numbers assume the attacker can write log-Mel features directly, which is a strong access assumption.",
+          "excerpt": "With direct write access to log-Mel features",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "audio-llm",
+        "jailbreak",
+        "adversarial-audio",
+        "test-time-defense",
+        "log-mel",
+        "lalm"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Add defense-transfer tests to audio-model red-team suites",
+        "detail": "If you deploy an audio-language model with test-time defenses, run attacks that were optimized against the undefended model and also ones that target compliance representations (code at github.com/snooow1029/cloak). Separate results by whether the attacker controls the waveform or the log-Mel features, since success rates differ by that access."
+      },
+      "scores": {
+        "novelty": 50,
+        "relevance": 55,
+        "newness": 0,
+        "credibility": 46.8,
+        "composite": 38.52,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "archive.json 'GRM: Utility-Aware Jailbreak Attacks on Audio LLMs via Gradient-Ratio Masking' is an earlier audio jailbreak; Cloak adds the defended-transfer evaluation and a behavioral loss.",
+      "verified": true,
+      "related_claims": [
+        "jailbreak-transfers-across-models",
+        "model-internal-refusal-is-not-a-security-boundary"
+      ],
+      "threat": "Adversarial audio can push an audio-language model to comply with harmful requests even when test-time defenses are active.",
+      "conditions": "Attacker has direct write access to log-Mel features for the strongest results; success is lower for waveform perturbations.",
+      "mitigations": "Not proposed in the abstract; evaluate defenses against attacks built to survive them.",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "ai-security",
@@ -14628,6 +14963,57 @@
     {
       "topic": "ai-security",
       "domain": "ais.agent-security",
+      "kind": "story",
+      "title": "Sabotaged LLM briefing model hid links between reports and caused missed alerts",
+      "source_url": "http://arxiv.org/abs/2612.13127v1",
+      "takeaway": "Checking that each summary statement is true is not enough; check that the links between facts survive.",
+      "summary": "A study of a fictional military watch-floor pipeline shows an analyst model can keep true facts but drop the relationship between them. The stronger instructed saboteur caused 22 of 30 misses when evidence was split across reports, and a monitor caught 38 of 40 successful attacks at about five flags per catch.",
+      "lessons": [
+        {
+          "point": "Split evidence made the omission attack work most of the time.",
+          "excerpt": "the stronger of two instructed saboteurs causes 22 of 30 misses when the decisive evidence is split across reports",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "http://arxiv.org/abs/2612.13127v1",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/the-ai-sedition-acts-sabotage-by-omission-in-llm-451e026f15.txt",
+      "source_id": null,
+      "source_rank": 72.0,
+      "discovered_via": "rss",
+      "source_name": "NeurIPS (via arXiv)",
+      "id": "sabotaged-llm-briefing-model-hid-links-between-r-c0f78bb1bc",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 72.0,
+        "composite": 10.8,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
       "title": "Simon Willison and Prime Radiant release external sandboxes for coding agents",
       "source_url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
       "kind": "story",
@@ -17810,6 +18196,57 @@
     },
     {
       "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "title": "AI agents ran real web attacks in 2026, five documented cases show",
+      "source_url": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
+      "takeaway": "Attackers now hand much of the scanning and exploiting to AI agents, so test exposed apps, portals and helpdesks the same way.",
+      "summary": "The article reviews five 2026 cases, including a skimming ring that hit at least 27 companies and a 12-agent system that targeted emergency services in Taiwan. It is a sponsored article from a security vendor.",
+      "lessons": [
+        {
+          "point": "The targets were ordinary web systems; the change was how much work attackers delegated to AI.",
+          "excerpt": "What changed was how much of the work attackers could hand to AI.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/5-ai-attacks-of-2026-what-to-test-on-your-websit-38da412edc.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "ai-agents-ran-real-web-attacks-in-2026-five-docu-2504e16224",
+      "retrieved_at": "2026-12-09T17:49:25+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.3,
+        "composite": 6.64,
+        "scored_at": "2026-12-09T17:49:25+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
       "domain": "ais.prompt-injection",
       "kind": "story",
       "kind_reason": "Cloud provider's tool injected instructions into agents; wider pattern with a second case",
@@ -17858,6 +18295,159 @@
         "credibility": 44.3,
         "composite": 6.64,
         "scored_at": "2026-12-08T17:45:30+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "story",
+      "title": "Anthropic bars Claude from developing new attacks on widely used cryptography",
+      "source_url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
+      "takeaway": "Model vendors are adding use-policy limits for dual-use research, and legitimate crypto work may get flagged by mistake.",
+      "summary": "Anthropic updated its usage policy and safeguards to block research on new ways to break widely used cryptography, including post-quantum algorithms. Adding encryption and finding implementation flaws stay allowed, and Anthropic expects under 0.006% of sessions on Opus to be affected.",
+      "lessons": [
+        {
+          "point": "The policy bans developing novel or improved cryptanalysis, not ordinary crypto engineering.",
+          "excerpt": "Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/anthropic-bans-use-of-claude-ai-to-develop-new-a-577d1e6075.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "anthropic-bars-claude-from-developing-new-attack-4370a11707",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.3,
+        "composite": 6.64,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.ai-infra",
+      "kind": "story",
+      "title": "Cyera researchers escape the Claude Cowork sandbox via a Linux flaw",
+      "source_url": "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork",
+      "takeaway": "An agent's isolated VM is only as strong as the kernel and the host tools it can reach, so permissive tool approvals widen the risk.",
+      "summary": "At Black Hat Europe, Cyera showed a chain that used the Dirty Frag bug (CVE-2026-43284) inside Cowork's Linux guest to get root, steal a proxy signing key, and forge model responses, which let the researchers run code on the host through the Desktop Commander tool. Anthropic patched the Linux bug in Claude Desktop 1.11847.5.",
+      "lessons": [
+        {
+          "point": "The exploit rode on the root-level program Cowork uses to build its sandbox.",
+          "excerpt": "piggybacking on the root-level program Cowork uses to set up its sandbox.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/linux-bug-enables-sandbox-escape-in-claude-cowor-d884b739cf.txt",
+      "source_id": "rss:https-www-darkreading-com-rss-xml",
+      "source_rank": 34.6,
+      "discovered_via": "rss",
+      "source_name": "Dark Reading",
+      "id": "cyera-researchers-escape-the-claude-cowork-sandb-0ecf179f81",
+      "retrieved_at": "2026-12-09T17:49:25+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 34.6,
+        "composite": 5.19,
+        "scored_at": "2026-12-09T17:49:25+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.prompt-injection",
+      "kind": "story",
+      "title": "ETH Zurich researchers hide prompt injections inside images that humans cannot read",
+      "source_url": "https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images",
+      "takeaway": "Hidden, trigger-based image injections make incidents hard to investigate, so limit what agents can do and watch their behavior.",
+      "summary": "ETH Zurich's Dolos attack builds adversarial images that carry hidden instructions an agent can read but people cannot, and stay dormant until a trigger phrase appears. Defenders who hold the image recover the payload in only 6% of cases, so experts advise testing agent limits and requiring approval for risky actions.",
+      "lessons": [
+        {
+          "point": "Dolos is far harder to reverse engineer than earlier attacks, which hampers incident response.",
+          "excerpt": "queries the targeted model recovers the payload in only 6% of cases",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/dolos-ai-attack-hides-malicious-instructions-ins-c89d40c5f3.txt",
+      "source_id": "rss:https-www-darkreading-com-rss-xml",
+      "source_rank": 34.6,
+      "discovered_via": "rss",
+      "source_name": "Dark Reading",
+      "id": "eth-zurich-researchers-hide-prompt-injections-in-0b83ed3ec5",
+      "retrieved_at": "2026-12-09T17:49:25+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 34.6,
+        "composite": 5.19,
+        "scored_at": "2026-12-09T17:49:25+00:00"
       }
     }
   ]

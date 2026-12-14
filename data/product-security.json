@@ -918,6 +918,110 @@
       "grounding_score": 1.0
     },
     {
+      "id": "nemesiis-cve-2026-142748-critical-remote-code-ex-e098e3e0ba",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
+      "kind_reason": "Widely deployed IIS and ASP.NET platform flaw, mass exploitation attempts within hours, AI-assisted discovery.",
+      "title": "NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure",
+      "summary": "Microsoft patched CVE-2026-142748 (CVSS 9.8) on December 8, 2026. It is an unauthenticated remote code execution flaw in the ASP.NET runtime compilation pipeline of .NET Framework, reachable on IIS servers with ASP.NET enabled, including default installs. Exploitation attempts began within hours, and Searchlight Cyber found the flaw using OpenAI's Daybreak models.",
+      "takeaway": "Patch and restart internet-facing IIS servers running .NET Framework now, then hunt for w3wp.exe spawning compilers and shells.",
+      "lessons": [
+        {
+          "point": "The flaw sits in the platform, not in any hosted application, so a default IIS site with no custom code is affected when ASP.NET is active.",
+          "excerpt": "default IIS installations hosting no custom code are affected if ASP.NET is active",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Exploitation attempts arrived within hours of disclosure, so the patch-to-exploit window was effectively zero once technical details were public.",
+          "excerpt": "began at 23:22 UTC on December 8, within hours of disclosure",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Exposure is wide: Wiz data says a large share of cloud environments have internet-facing ASP.NET servers.",
+          "excerpt": "have internet-facing instances with ASP.NET active",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "A reliable host-side signal exists: the IIS worker process launches the compiler and then a shell within seconds, which separates real exploitation from a 200 status on a catch-all page.",
+          "excerpt": "to compile a page under Temporary ASP.NET Files",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "iis",
+        "asp-net",
+        "rce",
+        "exploited-in-the-wild",
+        "patch-tuesday",
+        "ai-found-vulnerability",
+        "waf"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch and hunt for NemesIIS on internet-facing IIS servers",
+        "detail": "Install the December 8, 2026 .NET Framework updates (Wiz lists KB5137282, KB5137284, KB5137288, KB5137289, KB5137295) and restart, internet-facing hosts first. Inventory third-party apps on .NET Framework, since they need their own vendor updates. Where patching must wait, apply Microsoft's Azure WAF rules. In IIS logs look for a quotation mark followed by ,1), U+2028 line separators and VB.NET keywords such as Shared Sub New. On hosts, alert on w3wp.exe spawning vbc.exe and then cmd.exe or powershell.exe. ASP.NET Core and .NET 5+ are not affected."
+      },
+      "scores": {
+        "novelty": 60,
+        "relevance": 85,
+        "newness": 0,
+        "credibility": 86.7,
+        "composite": 56.51,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "verified": true,
+      "prior_art": "No NemesIIS entry in the pool. Nearest: Daybreak entries (Cloudflare drafting WAF rules from Daybreak findings) and the Idunno.AntiCsrf ASP.NET RCE entry; both are variations, not the same flaw.",
+      "related_claims": [],
+      "threat": "An unauthenticated attacker sends one crafted request whose URL path breaks out of compiler directives and runs code as the web application account.",
+      "conditions": "IIS with ASP.NET on .NET Framework 3.5 or 4.6.2 to 4.8.1 with runtime compilation; ASP.NET Core and .NET 5 and later are not affected.",
+      "mitigations": "Apply the December 8, 2026 .NET Framework updates and restart, internet-facing servers first, and use Azure WAF rules if patching must wait.",
+      "article_url": "https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/hot-nemesiis-cve-2026-142748-critical-remote-code-ex-e098e3e0ba-3.txt",
+      "source_id": "rss:https-www-imperva-com-blog-feed",
+      "source_rank": 66.7,
+      "discovered_via": "rss",
+      "source_name": "Imperva Threat Research",
+      "source_url": "https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/",
+      "corroborating_sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
+          "published": "2026-12-09"
+        },
+        {
+          "name": "Wiz",
+          "url": "https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability",
+          "published": "2026-12-09"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
+          "published": "2026-12-09"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/",
+          "published": "2026-12-09"
+        }
+      ],
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: acronyms 9 > 3 (ASP, NET, IIS, KB5137282, KB5137284, KB5137288, KB5137289, KB5137295, VB)"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "fake-meta-ads-manager-apps-passed-app-store-revi-4814d4ecb1",
       "topic": "product-security",
       "domain": "ps.mobile",
@@ -2622,6 +2726,99 @@
         "score": 100,
         "passed": true,
         "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "kind_reason": "Vendor threat research on a campaign using LLM agents against widely deployed single sign-on software.",
+      "title": "CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator",
+      "summary": "CrowdStrike saw an unknown actor compromise three Apereo CAS (Central Authentication Service, an open-source single sign-on product) deployments between October 4 and 9, 2026. Commands ran at machine speed with human pauses between phases, which CrowdStrike reads as a human-guided LLM agent whose tooling changed and improved with each target. The likely entry point was an unauthenticated Spring Expression Language injection with no CVE.",
+      "takeaway": "Treat internet-facing SSO servers as top-tier targets and rely on behavior detection, since an agent writing bespoke tooling per host defeats signature and IOC matching.",
+      "lessons": [
+        {
+          "point": "The actor adapted per environment and each intrusion was more refined, which CrowdStrike attributes to a skill harness that carries learning from one attack to the next.",
+          "excerpt": "suggesting the threat actor used a skill harness or setup designed to continuously learn from one attack to the next",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "Compromising SSO yields access beyond the host: in one case MFA seeds and token-forging material for every federated system were taken.",
+          "excerpt": "exfiltrated around 9,000 TOTP seeds from the Oracle multifactor authentication (MFA) database",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Living off the land with machine-speed execution makes signature and IOC-based detection largely ineffective and shrinks the response window.",
+          "excerpt": "the threat actor rendered signature- and IOC-centric detection largely ineffective",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The likely initial exploit had no CVE, so scanners and patch prioritization would not have flagged it.",
+          "excerpt": "unauthenticated Spring Expression Language (SpEL) injection vulnerability in Apereo CAS with no assigned CVE",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "llm-assisted-attack",
+        "agentic-attack",
+        "apereo-cas",
+        "sso",
+        "spel-injection",
+        "living-off-the-land",
+        "mfa-seed-theft",
+        "crowdstrike"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Harden and monitor CAS and other SSO servers for agent-speed intrusions",
+        "detail": "Check CAS for the September 8, 2026 theme-resolution SpEL disclosure and patch it even though no CVE exists. Alert on shell, nc, ssh and openssl child processes of the CAS Java process, outbound TLS or SSH tunnels from the SSO host, and ssh keys added to the service account (the actor used a key commented blackfyre). If a CAS host was exposed, rotate TOTP seeds, SAML and OAuth signing keys, Kerberos keytabs and LDAP credentials."
+      },
+      "scores": {
+        "novelty": 55,
+        "relevance": 85,
+        "newness": 0,
+        "credibility": 60.0,
+        "composite": 51.0,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "verified": true,
+      "prior_art": "Unit 42 AI-assisted attack write-up (behind the agent-orchestrated-attacks claim), the Microsoft ISP intrusion entry (three servers in 13 minutes) and the Talos UAT-10147 entry. This adds a repeated campaign with iterative improvement and an SSO target.",
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines",
+        "signature-based-detection-fails-on-llm-authored-malware"
+      ],
+      "threat": "An LLM agent guided by a human exploits CAS without authentication, then harvests MFA seeds, signing keys and directory credentials to access every application CAS federates.",
+      "conditions": "Internet-reachable Apereo CAS vulnerable to the SpEL theme-resolution injection disclosed on September 8, 2026; CrowdStrike did not observe the initial exploit directly.",
+      "mitigations": "Apply the fix for the September 8, 2026 CAS disclosure, monitor CAS process children and outbound tunnels, and rotate seeds, signing keys and keytabs if a host was exposed.",
+      "article_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "published": "2026-12-07",
+      "raw_path": "data/_raw/human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587.txt",
+      "source_id": "incident_ledger:https-hackingincidents-ai-incidents-json",
+      "source_rank": 55.0,
+      "discovered_via": "rss",
+      "source_name": "Hacking Incidents (AI-used attacks ledger)",
+      "source_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "corroborating_sources": [
+        {
+          "name": "The Register — Security",
+          "url": "https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159",
+          "published": "2026-12-07"
+        }
+      ],
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: jargon_chain 8 > 7 (agent writing bespoke tooling per host defeats signature)"
+        ]
       },
       "grounding_score": 1.0
     },
@@ -7496,6 +7693,90 @@
       "grounding_score": 1.0
     },
     {
+      "id": "windows-iis2bleed-flaw-lets-hackers-steal-asp-ne-003d175ef8",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
+      "kind_reason": "Flaw in the Windows http.sys driver with a public proof of concept; affects IIS and other http.sys users.",
+      "title": "IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE",
+      "summary": "IIS2Bleed (CVE-2026-145705) is an out-of-bounds memory read in http.sys, the Windows HTTP kernel driver that IIS uses. A stale range count after an unsatisfiable HTTP/2 or HTTP/3 range is discarded lets an unauthenticated request read past a cached file, which on IIS can return web.config and its ASP.NET machineKey. With the key an attacker can forge ViewState data and run code. Microsoft patched it on December 8, 2026, a proof of concept exists, and no exploitation had been reported.",
+      "takeaway": "Install the December 2026 updates, rotate machineKeys on any server that may have been exposed, and disable HTTP/2 and HTTP/3 if you cannot patch.",
+      "lessons": [
+        {
+          "point": "The root cause is a stale range count in http.sys, and only HTTP/2 and HTTP/3 are affected, so a protocol-level workaround exists.",
+          "excerpt": "A stale range count in http.sys lets an unauthenticated HTTP/2 or HTTP/3 request read past the end of a cached file",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "In the lab the memory read chained to code execution quickly, which makes an exposed machineKey as serious as a direct RCE.",
+          "excerpt": "Remote code execution was achieved in 39 requests and approximately one second.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "If patching is not possible, turning off HTTP/2 and HTTP/3 in http.sys removes the vulnerable path, and HTTP/1.1 is not affected.",
+          "excerpt": "the recommendation is to disable both HTTP/2 and HTTP/3 in http.sys",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "A patch does not undo earlier theft: stolen machineKeys keep working, so rotating them is part of remediation.",
+          "excerpt": "Patching does not invalidate previously stolen machineKeys, so rotating them is prudent if exposure occurred previously.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "http-sys",
+        "iis",
+        "asp-net",
+        "machinekey",
+        "viewstate",
+        "memory-disclosure",
+        "http2",
+        "http3",
+        "proof-of-concept"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Patch http.sys, rotate machineKeys and check logs for range-request probing",
+        "detail": "Apply the December 2026 Windows updates, prioritizing IIS and any server using http.sys over HTTP/2 or HTTP/3. If you cannot patch, disable both protocols in http.sys. Rotate ASP.NET machineKeys and any database credentials in web.config where exposure is possible. In IIS logs look for HTTP 404 responses to short filenames followed by HTTP 206 (Partial Content) responses to the same client, and for suspicious child processes of IIS workers or web shells."
+      },
+      "scores": {
+        "novelty": 55,
+        "relevance": 70,
+        "newness": 0,
+        "credibility": 45.1,
+        "composite": 44.27,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "verified": true,
+      "prior_art": "No http.sys or IIS2Bleed entry in the pool. The machineKey and ViewState deserialization route to RCE and Heartbleed-style memory reads are known classes; the http.sys range-count trigger is the new part.",
+      "related_claims": [],
+      "threat": "An unauthenticated HTTP/2 or HTTP/3 range request reads server memory, exposing web.config secrets such as the machineKey and database passwords, and can crash the host with a blue screen.",
+      "conditions": "Windows hosts using http.sys for range processing over HTTP/2 or HTTP/3; the RCE step needs IIS with ASP.NET configurations that expose a usable machineKey. HTTP/1.1 is not affected.",
+      "mitigations": "Apply the December 2026 updates, disable HTTP/2 and HTTP/3 in http.sys if patching is not possible, and rotate machineKeys after possible exposure.",
+      "article_url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/windows-iis2bleed-flaw-lets-hackers-steal-asp-ne-003d175ef8.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: title_words 14 > 12"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "rce-exploit-in-teamviewer-8780ded88a",
       "topic": "product-security",
       "domain": "ps.appsec",
@@ -9493,6 +9774,88 @@
         ],
         "at": "2026-11-13T17:47:22+00:00"
       }
+    },
+    {
+      "id": "scaling-a-coordinated-response-to-critical-vulne-f314773d31",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
+      "kind_reason": "Describes a repeatable AI-assisted disclosure workflow across Exchange and SharePoint, not one vendor bug.",
+      "title": "OpenAI describes using Codex to trace and mitigate shared-software vulnerabilities",
+      "summary": "OpenAI says it used Codex to analyze the binaries of Microsoft Exchange Server and SharePoint Server after Searchlight Cyber found a .NET flaw called NemesIIS. On the Exchange server it tested, an attacker could run code without signing in. On the SharePoint server it tested, the attacker needed an account that can add or edit site content. OpenAI also used Codex to design and test temporary protections in its lab while Microsoft built a patch.",
+      "takeaway": "When one flaw sits in shared software, test each affected product separately, because exposure and the needed privileges can differ.",
+      "lessons": [
+        {
+          "point": "A flaw in shared components does not give the same risk in every product that ships them, so each product needs its own verification.",
+          "excerpt": "Because the two products use that software differently, confirming that one was vulnerable told us relatively little about the risk to the other.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The per-product result changed severity: Exchange was unauthenticated RCE while SharePoint needed a content-editing account, which changes patching priority.",
+          "excerpt": "On the Exchange server we tested, an attacker could run code without signing in (unauthenticated remote code execution, or RCE).",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "AI is used to build and test interim protections in the gap before a vendor patch, which helps organizations that need time to deploy updates.",
+          "excerpt": "While Microsoft developed a patch, we also used Codex to design and test temporary protections in our lab.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "OpenAI expects attackers to get the same AI capabilities, shortening the time defenders have. This is a first-party forecast, not a measured result.",
+          "excerpt": "That gives defenders a narrowing window to get ahead.",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "ai-vulnerability-research",
+        "coordinated-disclosure",
+        "codex",
+        "exchange",
+        "sharepoint",
+        "dotnet",
+        "patch-gap"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Verify shared-component flaws per product and plan interim mitigations",
+        "detail": "When a CVE sits in a library or framework used by several of your products, test each product and configuration for exploitability and required privileges instead of assuming one verdict. Prioritize patching by that result. Prepare a temporary mitigation (config change or filtering rule) and test it in a lab for use before the vendor patch is deployed."
+      },
+      "scores": {
+        "novelty": 35,
+        "relevance": 70,
+        "newness": 0,
+        "credibility": 64.8,
+        "composite": 41.22,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "OpenAI's earlier coordinated-disclosure post (PHP, Calif) and Daybreak / Patch the Planet entries in product-security.json and ai-research.json; this adds the multi-product Exchange vs SharePoint verification example.",
+      "verified": true,
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "threat": "The NemesIIS chain of logic flaws in software shared by Exchange Server and SharePoint Server lets an attacker run code; the source gives no CVE ids.",
+      "conditions": "Exchange: unauthenticated RCE on the tested server. SharePoint: an account that can add or edit site content was required.",
+      "mitigations": "Apply the Microsoft patch; until then use temporary protections of the kind OpenAI tested in its lab.",
+      "article_url": "https://openai.com/index/vulnerability-response-with-ai",
+      "source_url": "https://openai.com/index/vulnerability-response-with-ai",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/scaling-a-coordinated-response-to-critical-vulne-f314773d31.txt",
+      "source_id": "rss:https-openai-com-blog-rss-xml",
+      "source_rank": 64.8,
+      "discovered_via": "rss",
+      "source_name": "OpenAI Blog",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "cisa-kev-perforce-puppet-enterprise-deserializat-9ae5cf07ca",
@@ -14432,6 +14795,88 @@
       }
     },
     {
+      "id": "extendthemes-supply-chain-attack-creates-rogue-w-f39f542449",
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Active supply-chain campaign hitting eight plugins with 225,000 installs.",
+      "title": "ExtendThemes plugin feeds poisoned to create rogue WordPress administrator accounts",
+      "summary": "Attackers altered the promotional notification feeds of eight ExtendThemes WordPress plugins, which have a combined 225,000 installs. The plugins did not escape the feed's message field, so the injected content ran as JavaScript in logged-in users' browsers. When an administrator loaded it, the script created admin accounts and installed a fake plugin. Wordfence confirmed exploitation only for Kubio, and WordPress.org removed all eight plugins on December 6.",
+      "takeaway": "A vendor's remote notification feed is a trusted code path into wp-admin, so unescaped feed content turns a vendor compromise into site takeover.",
+      "lessons": [
+        {
+          "point": "The root cause was cross-site scripting (XSS) via missing output escaping in a remote notification field, which let anyone controlling the vendor feed run scripts in wp-admin.",
+          "excerpt": "An attacker who can alter a vendor notification feed can inject arbitrary web scripts into wp-admin pages.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Scale is 225,000 installs across eight plugins, but confirmed exploitation covers only Kubio, so the others should be treated as potentially compromised.",
+          "excerpt": "Wordfence confirmed actual exploitation only for Kubio.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Detection is possible: the hidden broken image whose error handler loads the attacker script leaves 404 requests to /wp-admin/x in access logs.",
+          "excerpt": "rendering the image generates HTTP 404 requests to /wp-admin/x",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Cleanup is incomplete: the vendor has not confirmed that the malicious notifications are gone from its endpoints.",
+          "excerpt": "has not confirmed yet that the malicious notifications have been removed from its endpoints",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "wordpress",
+        "supply-chain-attack",
+        "xss",
+        "extendthemes",
+        "kubio",
+        "rogue-admin",
+        "wordfence"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Hunt for rogue admins and the fake cache plugin",
+        "detail": "On sites running any of the eight ExtendThemes plugins, update Kubio to 2.9.5.1 or remove the plugins, then list administrator accounts for unknown users and check for a plugin named WP Object Cache Extension 1.1.3 by CachePress Team. Search web server logs for 404 requests to /wp-admin/x and rotate admin credentials if found."
+      },
+      "verified": true,
+      "scores": {
+        "novelty": 35,
+        "relevance": 62,
+        "newness": 0,
+        "credibility": 45.1,
+        "composite": 35.86,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "product-security.json holds other WordPress plugin compromise and exploitation items (a pre-release block of a compromised developer account, WP Rocket n-day exploitation); none use a poisoned vendor notification feed as the vector.",
+      "related_claims": [],
+      "threat": "Attackers who control a vendor's notification endpoints push script payloads that run as administrator in wp-admin and create backdoor admin accounts and malicious plugins.",
+      "conditions": "A site runs one of the eight affected plugins (for example Kubio 2.9.5 or older) and an administrator views wp-admin while the feed still serves the payload.",
+      "mitigations": "Update Kubio to 2.9.5.1 or remove the plugins, audit admin users and installed plugins, and monitor logs for 404 requests to /wp-admin/x.",
+      "article_url": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/extendthemes-supply-chain-attack-creates-rogue-w-f39f542449.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "topic": "product-security",
       "domain": "ps.appsec",
       "title": "CISA adds exploited HPE Juniper Session Smart command injection flaw to KEV",
@@ -16643,6 +17088,77 @@
       "grounding_score": 1.0
     },
     {
+      "id": "cisa-kev-cisco-secure-email-gateway-improper-neu-4c3c17f324",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "One vendor appliance flaw added to the CISA exploited-vulnerability catalog; limited detail in the source.",
+      "title": "Cisco Secure Email Gateway code-injection flaw is exploited in the wild, CISA says",
+      "summary": "CISA added CVE-2026-131530 to its Known Exploited Vulnerabilities (KEV) catalog on December 9, 2026. The flaw is in the Anti-Spam engine's email-header parsing in Cisco AsyncOS for Secure Email Gateway. Per the catalog record, an unauthenticated remote attacker can send an email with arbitrary code in certain SMTP headers. The captured NVD page has no further detail.",
+      "takeaway": "Treat any Secure Email Gateway exposed to inbound mail as a priority patch until Cisco's fix is applied.",
+      "lessons": [
+        {
+          "point": "The only captured source is a placeholder NVD page, so technical details (impact, fixed versions, CVSS) are not available from it; everything here comes from the KEV catalog record.",
+          "excerpt": "Loading CVE Information",
+          "confidence": 0.3,
+          "grounded": true
+        },
+        {
+          "point": "The record identifies the CVE and the NVD entry that CISA points to for the exploited flaw.",
+          "excerpt": "Title: NVD-CVE-2026-131530",
+          "confidence": 0.3,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "cisa-kev",
+        "cisco",
+        "email-gateway",
+        "code-injection",
+        "exploited-in-the-wild",
+        "smtp"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Check Cisco Secure Email Gateway exposure against CVE-2026-131530",
+        "detail": "Inventory Cisco Secure Email Gateway appliances and their AsyncOS versions, read Cisco's advisory for CVE-2026-131530 for fixed releases, and patch within the KEV due date. Until then, review gateway logs for inbound mail with unusual or code-like SMTP header content."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 55,
+        "newness": 0,
+        "credibility": 63.4,
+        "composite": 33.51,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "archive.json entry 'Cisco Secure Email Gateway SQL injection reaches root command execution' (September 2026 KEV, same product, different CVE and weakness class).",
+      "verified": false,
+      "verify_note": "Raw source is only a 'Loading CVE Information' NVD placeholder; the summary's Cisco AsyncOS, Anti-Spam engine, SMTP-header code injection, KEV date and unauthenticated-remote claims (and threat/conditions fields) appear nowhere in it.",
+      "verify_reason": "factual",
+      "related_claims": [],
+      "threat": "An unauthenticated remote attacker sends a crafted email with arbitrary code in certain SMTP headers, which the Anti-Spam engine's header parsing evaluates.",
+      "conditions": "Cisco AsyncOS for Secure Email Gateway with the affected Anti-Spam engine; exact affected versions are not in the captured text.",
+      "mitigations": "Apply Cisco's fixed release for CVE-2026-131530 and follow the KEV remediation due date.",
+      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/cisa-kev-cisco-secure-email-gateway-improper-neu-4c3c17f324.txt",
+      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+      "source_rank": 63.4,
+      "discovered_via": "rss",
+      "source_name": "CISA Known Exploited Vulnerabilities",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: title_words 13 > 12"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "ghsa-22hg-r758-rrw9-7a9523be43",
       "scores": {
         "novelty": 30,
@@ -17340,6 +17856,103 @@
           "published": null
         }
       ]
+    },
+    {
+      "id": "cisa-kev-microsoft-exchange-server-improper-neut-075ca5116b",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
+      "kind_reason": "Exploited zero-day in widely deployed on-prem Exchange with no permanent patch and unsupported versions left exposed.",
+      "title": "CISA flags the unpatched Exchange Outlook on the web flaw as exploited",
+      "summary": "CISA added CVE-2026-145693 to its Known Exploited Vulnerabilities (KEV) catalog on December 7, 2026. The flaw is a cross-site scripting (XSS) bug in Outlook on the web for Exchange Server Subscription Edition (CVSS 9.3): a crafted email runs script in the victim's session so the attacker can read and send mail as that user. There is no permanent patch, only an emergency mitigation, and Exchange 2016 and 2019 will not be fixed.",
+      "takeaway": "Confirm the Exchange emergency mitigation is active on every on-prem server and plan to retire Exchange 2016 and 2019.",
+      "lessons": [
+        {
+          "point": "Unsupported Exchange 2016 and 2019 servers have no fix coming and stay exposed, so migration or removal of external OWA access is the only durable answer for them.",
+          "excerpt": "older versions of Exchange Server such as Exchange 2016 or 2019 are out of support and should be considered permanently vulnerable",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The mitigation is a reuse of the one for the earlier CVE-2026-42897, which shows OWA rendering bugs recur and that the stopgap is not a fix.",
+          "excerpt": "the emergency mitigations for CVE-2026-145693 are the same as the ones used for that previous flaw",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The mitigation is not a fix, and OWA sessions in Internet Explorer or IE mode stay unprotected.",
+          "excerpt": "it doesn't protect OWA sessions running through Internet Explorer or IE mode",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Federal agencies have a December 10 deadline, which signals that exploitation is real even though no victim or actor details are public. Defenders should also check logs and reset sessions.",
+          "excerpt": "review OWA and mailbox audit logs for unexpected mailbox access or sent items, and reset sessions for high-value users",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "exchange",
+        "owa",
+        "xss",
+        "cisa-kev",
+        "zero-day",
+        "emergency-mitigation",
+        "email-security"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Verify the Exchange emergency mitigation and audit OWA activity",
+        "detail": "On every on-prem Exchange Server SE, confirm the Exchange Emergency Mitigation Service applied the mitigation (or run Microsoft's manual script). Review OWA and mailbox audit logs for unexpected mailbox access or sent items, and reset sessions for high-value users. For Exchange 2016 and 2019, restrict external OWA access, move users off OWA where possible and schedule migration. Federal agencies must apply mitigations by December 10, 2026."
+      },
+      "scores": {
+        "novelty": 15,
+        "relevance": 55,
+        "newness": 0,
+        "credibility": 78.4,
+        "composite": 32.76,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "verified": true,
+      "prior_art": "Existing pool entry 'Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access' (same CVE-2026-145693) and a weekly recap entry; the KEV listing adds only the CISA date and federal deadline.",
+      "related_claims": [],
+      "threat": "A crafted email runs attacker script in the victim's Outlook on the web session, giving read and send access to that mailbox for business email compromise or persistence.",
+      "conditions": "On-premises Exchange Server SE at any update level; Exchange 2016 and 2019 are out of support and also exposed; Exchange Online is not affected.",
+      "mitigations": "Apply the emergency mitigation (automatic via the Exchange Emergency Mitigation Service or manual), then review OWA audit logs and reset high-value sessions until a permanent patch ships.",
+      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+      "published": "2026-12-07",
+      "raw_path": "data/_raw/hot-cisa-kev-microsoft-exchange-server-improper-neut-075ca5116b-2.txt",
+      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+      "source_rank": 63.4,
+      "discovered_via": "rss",
+      "source_name": "CISA Known Exploited Vulnerabilities",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+      "corroborating_sources": [
+        {
+          "name": "Dark Reading",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day",
+          "published": "2026-12-07"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/",
+          "published": "2026-12-08"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
+          "published": "2026-12-09"
+        }
+      ],
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "product-security",
@@ -23500,6 +24113,87 @@
       "corroborating_sources": []
     },
     {
+      "id": "chrome-firefox-updates-patch-387-vulnerabilities-0aeae37389",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Browser patch roundup with no reported exploitation.",
+      "title": "Chrome 159 and Firefox 162 patch 387 flaws, none exploited",
+      "summary": "Google released Chrome 159 with 273 security fixes, six of them critical. Mozilla released Firefox 162 with fixes for 114 defects, including 61 high-severity ones. SecurityWeek reports no exploitation in the wild for either browser. Anthropic and OpenAI researchers reported nearly 20 of the Chrome bugs, and OpenAI teams reported 26 of the Firefox bugs.",
+      "takeaway": "Update to Chrome 159.0.8154.58 or later and Firefox 162, as this is routine patching with no known exploitation.",
+      "lessons": [
+        {
+          "point": "Chrome 159 carries 273 security fixes, six critical, and Google has not said any are exploited.",
+          "excerpt": "Chrome 159 was promoted to the stable channel with 273 security fixes, including six critical issues.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "AI labs are now a meaningful source of browser bug reports: Anthropic and OpenAI researchers reported nearly 20 Chrome bugs.",
+          "excerpt": "nearly 20 were reported by Anthropic and OpenAI researchers",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "OpenAI security teams are credited with 26 of the Firefox 162 vulnerabilities.",
+          "excerpt": "security research teams are credited with reporting 26 of the Firefox vulnerabilities",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Mozilla's fixes include privilege escalation and sandbox escape weaknesses, though none appear exploited.",
+          "excerpt": "None of them appears to have been exploited in attacks.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "chrome-159",
+        "firefox-162",
+        "patch-roundup",
+        "use-after-free",
+        "ai-found-bugs",
+        "browser-security"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Roll Chrome 159 and Firefox 162 through normal patch cycle",
+        "detail": "Push Chrome 159.0.8154.58 (or .59 on Windows and macOS) and Firefox 162 (ESR 153.9 or 115.47 on ESR) through the standard fleet update ring, and check Thunderbird 162 or 153.9 where deployed. No emergency out-of-band action is indicated by the source."
+      },
+      "verified": true,
+      "scores": {
+        "novelty": 12,
+        "relevance": 40,
+        "newness": 0,
+        "credibility": 45.3,
+        "composite": 22.39,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "product-security.json already has 'Google patches 229 vulnerabilities in Chrome 158, including 21 critical ones' with the same Anthropic and OpenAI reporter pattern; this is the next release in the series.",
+      "related_claims": [],
+      "threat": "Memory-safety and authorization bugs in current Chrome and Firefox builds, mostly use-after-free, could be exploited through malicious web pages once details leak.",
+      "conditions": "Chrome older than 159.0.8154.58 or Firefox older than 162 (and older ESR builds before the patched ones).",
+      "mitigations": "Update the browsers and Thunderbird to the patched versions.",
+      "article_url": "https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/",
+      "tweet_url": null,
+      "author": null,
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/chrome-firefox-updates-patch-387-vulnerabilities-0aeae37389.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.3,
+      "discovered_via": "rss",
+      "source_name": "SecurityWeek",
+      "source_url": "https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "us-allies-deepen-deal-to-guard-ai-supply-chains-72ded996e0",
       "topic": "product-security",
       "domain": "ps.supply-chain",
@@ -23566,6 +24260,80 @@
         "ai-security"
       ],
       "retrieved_at": "2026-11-21T19:42:04+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "mattjay-that-was-fast-in-the-wild-exploitation-6e6d9fca0a",
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "story",
+      "kind_reason": "Exploitation report on a tracked flaw; scope of the product is not stated in the source.",
+      "title": "Researchers report NemesIIS exploits are public and used in the wild",
+      "summary": "A tweet by @mattjay quotes @hash_kitten saying proof-of-concept exploits for NemesIIS have been published and the flaw is being exploited in the wild. The quoted post links to a full technical write-up on slcyber.io meant for defenders. @mattjay advises to patch or put a web application firewall (WAF) rule in place quickly. The tweet gives no CVE, affected versions or exploit details.",
+      "takeaway": "Treat NemesIIS as actively exploited: patch or add WAF protection now and read the linked write-up for specifics.",
+      "lessons": [
+        {
+          "point": "Public proof-of-concept code and in-the-wild exploitation of NemesIIS are both reported, so exposure is no longer theoretical.",
+          "excerpt": "We have seen PoCs of NemesIIS publicly released and in the wild exploitation.",
+          "confidence": 0.55,
+          "grounded": true
+        },
+        {
+          "point": "The advice is to patch or use a WAF as a stopgap, reflecting a short window between disclosure and exploitation.",
+          "excerpt": "Patch or WAF fast",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "A full technical write-up exists for defenders, which is where affected versions and detection details should come from.",
+          "excerpt": "We have published the full technical write up to assist defenders",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "nemesiis",
+        "in-the-wild-exploitation",
+        "public-poc",
+        "waf",
+        "patch-now"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Read the NemesIIS write-up and check exposure",
+        "detail": "Open the slcyber.io NemesIIS write-up, confirm which products and versions are affected, patch them, and where patching lags put a WAF rule in front. Review access logs for the exploit pattern described in the write-up."
+      },
+      "verified": true,
+      "scores": {
+        "novelty": 8,
+        "relevance": 35,
+        "newness": 0,
+        "credibility": 60.0,
+        "composite": 21.9,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "No NemesIIS entry found in the pool; the tracked flaw (CVE-2026-142748, per the task brief) is not named in the tweet. Tweet adds only an exploitation signal, not new technical content.",
+      "related_claims": [],
+      "threat": "Public proof-of-concept code for NemesIIS is reportedly being used against exposed systems.",
+      "conditions": "Affected product and versions are not stated in the tweet; see the linked write-up.",
+      "mitigations": "Patch promptly, or deploy WAF rules as a temporary control.",
+      "article_url": null,
+      "tweet_url": "https://x.com/mattjay/status/2130645746798252431",
+      "author": "@mattjay",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/mattjay-that-was-fast-in-the-wild-exploitation-6e6d9fca0a.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "source_url": "https://x.com/mattjay/status/2130645746798252431",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -26027,6 +26795,59 @@
         "credibility": 69.6,
         "composite": 10.44,
         "scored_at": "2026-11-12T17:57:17+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Single-vendor monthly patch roundup",
+      "title": "Microsoft's December patches fix 1,330 flaws, two exploited, Talos says",
+      "source_url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/",
+      "takeaway": "Patch Exchange, SharePoint and the Hyper-V and OLE bugs first, and apply Microsoft's interim Exchange mitigation until a fix ships.",
+      "summary": "Cisco Talos counts 1,330 fixed vulnerabilities, 108 critical and 79 of those remote code execution. The two exploited ones are an Exchange Server cross-site scripting spoofing bug (CVSS 9.3, fix still forthcoming) and an Azure API Management privilege bug (CVSS 9.8).",
+      "lessons": [
+        {
+          "point": "Two of the month's flaws were already being used in attacks.",
+          "excerpt": "Microsoft notes that 2 of the vulnerabilities disclosed this month have been exploited in the wild.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/microsoft-patch-tuesday-for-december-2026-snort-26378a5c74.txt",
+      "source_id": "rss:https-blog-talosintelligence-com-rss",
+      "source_rank": 69.3,
+      "discovered_via": "rss",
+      "source_name": "Cisco Talos Intelligence",
+      "id": "microsoft-s-december-patches-fix-1-330-flaws-two-b3a8f6121f",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "critical",
+          "exploited"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 69.3,
+        "composite": 10.39,
+        "scored_at": "2026-12-09T17:48:37+00:00"
       }
     },
     {
@@ -31147,6 +31968,110 @@
     },
     {
       "topic": "product-security",
+      "domain": "ps.appsec",
+      "kind": "advisory",
+      "kind_reason": "Single-vendor patch delivery problem on Windows Server 2025",
+      "title": "Microsoft ships emergency hotpatch after December fix failed on some servers",
+      "source_url": "https://www.theregister.com/on-prem/2026/12/09/microsoft-issues-a-hotpatch-for-a-hotpatch-on-the-same-day/5315494",
+      "takeaway": "Servers on hotpatch can silently miss a fix after an out-of-band update, so confirm the fix actually applied.",
+      "summary": "The December hotpatch for CVE-2026-122215, a remote code execution bug in Windows cryptographic services, did not apply on hotpatch servers that had October's KB5134137 installed. Microsoft released KB5143439 for Windows Server 2025 Datacenter: Azure Edition to close the gap.",
+      "lessons": [
+        {
+          "point": "The regular hotpatch missed some systems on the day it shipped, forcing a second release.",
+          "excerpt": "Microsoft released an emergency Windows Server hotpatch on Tuesday to deliver a security fix that its regular hotpatch, issued the same day, failed to apply to some systems.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.theregister.com/on-prem/2026/12/09/microsoft-issues-a-hotpatch-for-a-hotpatch-on-the-same-day/5315494",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/microsoft-issues-a-hotpatch-for-a-hotpatch-on-th-dea945773c.txt",
+      "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+      "source_rank": 46.5,
+      "discovered_via": "rss",
+      "source_name": "The Register — Security",
+      "id": "microsoft-ships-emergency-hotpatch-after-decembe-191396a073",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "rce"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 46.5,
+        "composite": 6.97,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "advisory",
+      "kind_reason": "Single-vendor monthly patch roundup",
+      "title": "Microsoft's final 2026 Patch Tuesday fixes 1,329 CVEs, two under attack",
+      "source_url": "https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419",
+      "takeaway": "Exchange has no permanent fix yet, and Azure API Management customers must rotate secrets because the cloud fix does not undo stolen credentials.",
+      "summary": "Microsoft disclosed 1,329 CVEs in December, including an Exchange Server spoofing zero-day with only a mitigation and an exploited Azure API Management flaw (CVSS 9.8). Apply the Exchange mitigation, install the patches, and rotate Azure API Management and linked Key Vault secrets if you have not already.",
+      "lessons": [
+        {
+          "point": "The exploited Azure flaw needs customer action even though Microsoft fixed the service itself.",
+          "excerpt": "an unauthorized attacker can abuse this to elevate privileges over a network and perform unauthorized administrative operations, including secrets-management operations.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/final-patch-tuesday-of-2026-puts-microsoft-on-th-3968d3a0b4.txt",
+      "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+      "source_rank": 46.5,
+      "discovered_via": "rss",
+      "source_name": "The Register — Security",
+      "id": "microsoft-s-final-2026-patch-tuesday-fixes-1-329-03c47d4377",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "exploited"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 46.5,
+        "composite": 6.97,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
       "domain": "ps.identity",
       "title": "Action1 sponsored post urges customer-controlled signing for endpoint management actions",
       "source_url": "https://www.bleepingcomputer.com/news/security/your-endpoint-management-platform-could-be-your-biggest-security-risk/",
@@ -32229,6 +33154,57 @@
     },
     {
       "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "title": "Munich Re took all internet-facing systems offline after cyberattacks on group companies",
+      "source_url": "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/",
+      "takeaway": "A group-wide shutdown shows how far a breach of a few entities can force an insurer to cut off service.",
+      "summary": "Munich Re detected attacks on several group entities last week and took its systems offline worldwide, affecting Munich Re, ERGO and MEAG. It is restoring services in phases, has not confirmed any data theft, and is checking whether customer data was accessed.",
+      "lessons": [
+        {
+          "point": "The company shut down internet-facing systems across the whole group as a precaution.",
+          "excerpt": "we took all our internet-facing systems offline worldwide, affecting Munich Re, ERGO and MEAG",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/cyberattacks-hit-several-munich-re-group-compani-0d0cf9693f.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.3,
+      "discovered_via": "rss",
+      "source_name": "SecurityWeek",
+      "id": "munich-re-took-all-internet-facing-systems-offli-d49ff7a8ef",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.3,
+        "composite": 6.79,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
       "domain": "ps.offensive",
       "kind": "story",
       "title": "Fortra revokes all Cobalt Strike licenses after an AI-driven security event",
@@ -32278,6 +33254,58 @@
         "credibility": 45.1,
         "composite": 6.76,
         "scored_at": "2026-12-08T17:45:31+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.cloud-infra",
+      "kind": "advisory",
+      "kind_reason": "Single-vendor monthly patch roundup",
+      "title": "Microsoft's December Patch Tuesday fixes a record 1,541 flaws, two exploited",
+      "source_url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/",
+      "takeaway": "Stolen Azure API Management credentials stay valid after Microsoft's fix, so defenders must rotate them themselves.",
+      "summary": "BleepingComputer counts 1,541 fixed flaws, 105 of them critical, plus two exploited zero-days and two publicly disclosed ones. The exploited Azure API Management flaw was used to steal API credentials, so rotate secrets in the service and in the Key Vault entries it references.",
+      "lessons": [
+        {
+          "point": "Fixing the Azure flaw did not invalidate credentials that were already exposed.",
+          "excerpt": "Microsoft recommends that affected customers rotate credentials and secrets stored in Azure API Management, as well as secrets stored in Azure Key Vault referenced by APIM",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/microsoft-december-2026-patch-tuesday-fixes-1-54-86666ed9fd.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "id": "microsoft-s-december-patch-tuesday-fixes-a-recor-c32e91845f",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "exploited"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.1,
+        "composite": 6.76,
+        "scored_at": "2026-12-09T17:48:37+00:00"
       }
     },
     {
@@ -33510,6 +34538,57 @@
     },
     {
       "topic": "product-security",
+      "domain": "ps.offensive",
+      "kind": "story",
+      "title": "Fortra revokes all Cobalt Strike license keys after an AI-driven attack",
+      "source_url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+      "takeaway": "Cobalt Strike users must move to the new 4.13.1 release and reissued licenses, and red teams should expect disruption.",
+      "summary": "Fortra revoked every current Cobalt Strike license key after what it called an AI-driven security event, and is releasing version 4.13.1 and reissuing licenses to all customers by the end of the week. Fortra says it believes customer information and download packages were not affected, and the investigation continues.",
+      "lessons": [
+        {
+          "point": "Fortra's early read is that customer data and the download packages were not touched.",
+          "excerpt": "the company said it believes customer information or Cobalt Strike download packages were not impacted.",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/fortra-revokes-all-current-cobalt-strike-license-cec7ed5f6f.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.3,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "id": "fortra-revokes-all-cobalt-strike-license-keys-af-cfda939331",
+      "retrieved_at": "2026-12-09T17:49:25+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 44.3,
+        "composite": 6.64,
+        "scored_at": "2026-12-09T17:49:25+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
       "domain": "ps.appsec",
       "title": "UpGuard uses OnlyFans takedown data to find hacked university and government sites",
       "source_url": "https://www.darkreading.com/vulnerabilities-threats/onlyfans-copyright-takedowns-expose-compromised-websites",
@@ -33614,6 +34693,57 @@
         "credibility": 35.8,
         "composite": 5.37,
         "scored_at": "2026-12-08T17:45:31+00:00"
+      }
+    },
+    {
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "title": "Mops Stealer campaign used 3,500 fake GitHub repositories built to look legitimate",
+      "source_url": "https://www.darkreading.com/application-security/github-infostealer-campaign-faked-legitimacy-months",
+      "takeaway": "Stars, forks and recent commits are easy to fake, so do not treat them as proof that a repository is safe to download from.",
+      "summary": "Socket found more than 3,500 lure repositories across over 350 GitHub accounts that delivered Mops Stealer through fake game cheats and cracked software. The accounts were registered months ahead, forked each other thousands of times and ran hourly commits to look maintained, and GitHub has acted on them.",
+      "lessons": [
+        {
+          "point": "Socket's researcher says forks and fresh commits are not evidence that a project is real.",
+          "excerpt": "forks and recent commits should not be taken as evidence that a project is legitimate",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.darkreading.com/application-security/github-infostealer-campaign-faked-legitimacy-months",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/massive-github-infostealer-campaign-faked-legiti-a423f68edc.txt",
+      "source_id": "rss:https-www-darkreading-com-rss-xml",
+      "source_rank": 34.6,
+      "discovered_via": "rss",
+      "source_name": "Dark Reading",
+      "id": "mops-stealer-campaign-used-3-500-fake-github-rep-c899122f31",
+      "retrieved_at": "2026-12-09T17:49:25+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 34.6,
+        "composite": 5.19,
+        "scored_at": "2026-12-09T17:49:25+00:00"
       }
     }
   ]

@@ -24,11 +24,11 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 39,
+    "ingested": 40,
     "curated": 5
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 51,
+    "ingested": 53,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -36,7 +36,7 @@
     "curated": 0
   },
   "newsletter:https-www-latent-space-feed": {
-    "ingested": 12,
+    "ingested": 13,
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
@@ -48,7 +48,7 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 33,
+    "ingested": 34,
     "curated": 6
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -120,7 +120,7 @@
     "curated": 1
   },
   "rss:https-huggingface-co-blog-feed-xml": {
-    "ingested": 14,
+    "ingested": 15,
     "curated": 1
   },
   "rss:https-labs-watchtowr-com-rss": {
@@ -140,7 +140,7 @@
     "curated": 2
   },
   "rss:https-openai-com-blog-rss-xml": {
-    "ingested": 29,
+    "ingested": 30,
     "curated": 1
   },
   "rss:https-portswigger-net-research-rss": {
@@ -201,7 +201,7 @@
   },
   "rss:https-www-bleepingcomputer-com-feed": {
     "ingested": 27,
-    "curated": 1
+    "curated": 2
   },
   "rss:https-www-carriermanagement-com-feed": {
     "ingested": 1,
@@ -224,8 +224,8 @@
     "curated": 0
   },
   "rss:https-www-imperva-com-blog-feed": {
-    "ingested": 8,
-    "curated": 0
+    "ingested": 9,
+    "curated": 1
   },
   "rss:https-www-insurancejournal-com-rss-news-national": {
     "ingested": 2,
@@ -236,8 +236,8 @@
     "curated": 1
   },
   "rss:https-www-microsoft-com-en-us-security-blog-feed": {
-    "ingested": 30,
-    "curated": 6
+    "ingested": 31,
+    "curated": 7
   },
   "rss:https-www-philschmid-de-rss": {
     "ingested": 3,
@@ -282,5 +282,9 @@
   "youtube:uce8j61abyduptdtjitd2vea": {
     "ingested": 2,
     "curated": 0
+  },
+  "incident_ledger:https-hackingincidents-ai-incidents-json": {
+    "ingested": 1,
+    "curated": 1
   }
 }

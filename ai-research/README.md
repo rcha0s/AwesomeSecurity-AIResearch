@@ -2,12 +2,16 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_5 vetted findings · updated 2026-12-08 · ranked by composite · findings from the latest 31 days · [147 held for review](../REVIEW.md)._
+_2 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [151 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Hugging Face releases recall-eval to test memory tools on coding-agent transcripts](https://huggingface.co/blog/recall-eval)**
+- **[ClaudeDevs warns old agent harness structure adds cost without benefit](https://x.com/addyosmani/status/2130565205382009002)**
+- **[Researchers test if LLM judges of persuasion predict final decisions](http://arxiv.org/abs/2612.13673v1)**
+- **[Kora Security exits stealth with $20 million for security AI agents](https://www.securityweek.com/kora-security-emerges-from-stealth-mode-with-20-million-in-funding/)**
 - **[OpenAI outlines three ways it measures model alignment and their limits](https://openai.com/index/how-we-measure-alignment)**
 - **[OpenAI report finds business use of frontier reasoning models is growing fast](https://openai.com/index/the-demand-for-frontier-intelligence)**
 - **[IBM's CUGA agent gains on VAKRA by changing its harness, not its model](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)**
@@ -58,20 +62,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Cost Efficiency | 3 |
 | Work Efficiency | 2 |
-
-## Cost Efficiency
-
-- **[Microsoft finds 8% of coding sessions account for 44% of costs](cost-efficiency/2026-11-microsoft-finds-8-of-coding-sessions-account-for-44-of-costs.md)** · composite **49.98** · Nov 12, 2026  
-  If you run long coding agent sessions, measure what compaction costs you and consider building summaries ahead of time in the background.  
-  _[Microsoft Research Blog](https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/)_
-- **[UC Berkeley finds harness overhead can double agent cost at similar accuracy](cost-efficiency/2026-11-uc-berkeley-finds-harness-overhead-can-double-agent-cost-at.md)** · composite **48.0** · Nov 9, 2026  
-  Measure how much of your agent spend is context rereads and harness overhead before tuning anything else.  
-  _[UC Berkeley Sky Lab (Park et al.)](https://arxiv.org/abs/2611.12122)_
-- **[York University's FlowPlan cuts Claude Code tokens by planning edits first](cost-efficiency/2026-11-york-university-s-flowplan-cuts-claude-code-tokens-by-planni.md)** · composite **48.0** · Nov 9, 2026  
-  Replacing post-edit re-reading and re-testing with a stated plan cut coding agent tokens with no significant loss in fix rate.  
-  _[York University (Sepidband et al.)](https://arxiv.org/abs/2611.13241)_
 
 ## Work Efficiency
 

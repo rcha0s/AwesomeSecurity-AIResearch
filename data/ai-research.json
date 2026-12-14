@@ -3752,6 +3752,86 @@
       "grounding_score": 1.0
     },
     {
+      "id": "can-your-agent-s-memory-find-the-answer-introduc-696949ab24",
+      "article_url": "https://huggingface.co/blog/recall-eval",
+      "source_url": "https://huggingface.co/blog/recall-eval",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/can-your-agent-s-memory-find-the-answer-introduc-696949ab24.txt",
+      "source_id": "rss:https-huggingface-co-blog-feed-xml",
+      "source_rank": 66.7,
+      "discovered_via": "rss",
+      "source_name": "Hugging Face Blog",
+      "topic": "ai-research",
+      "domain": "air.evals",
+      "kind": "story",
+      "kind_reason": "New benchmark with measured baseline results.",
+      "title": "Hugging Face releases recall-eval to test memory tools on coding-agent transcripts",
+      "summary": "Hugging Face built recall-eval, a dataset of 676 questions across six sets in English, Chinese and Portuguese, because LongMemEval uses chat histories rather than tool-heavy agent sessions. The scorer reports hit@1, hit@5, found@8, mean reciprocal rank and median reply size. On coding-agent transcripts, BM25's top 30 misses the answer for 19% to 33% of questions, so a reranker cannot recover them. The authors' own tool funes was tuned on this data.",
+      "takeaway": "Score a memory tool on recall and reply size together, using agent transcripts, and discount results from tools tuned on the benchmark.",
+      "lessons": [
+        {
+          "point": "Chat-history memory benchmarks do not match coding-agent sessions, which are mostly tool calls and results.",
+          "excerpt": "it is built from chat histories, while a coding agent's sessions are mostly tool calls and tool results",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Keyword retrieval plus reranking has a hard ceiling on agent transcripts, because the answer often never enters the candidate pool.",
+          "excerpt": "BM25's top 30 misses the answer for 19% to 33% of the questions, so the reranker never sees it",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Reply size must be reported with recall, or a tool can score well by returning whole transcripts.",
+          "excerpt": "Without reply size next to recall, a tool could inflate `found@8` simply by dumping whole transcripts into the agent's context.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The authors disclose that their own tool was tuned on the benchmark, so its scores are not independent.",
+          "excerpt": "Fair warning: funes was tuned on this dataset, so it is playing at home here.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "agent-memory",
+        "benchmark",
+        "retrieval",
+        "bm25",
+        "reranking",
+        "coding-agents",
+        "huggingface"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Score your agent memory tool with recall-eval",
+        "detail": "Clone huggingface/recall-eval, ingest the listed session files, ask each question verbatim and run score.py on your hits. Compare against the one-command BM25 and reranked baselines (uv run baseline.py), and track median reply size alongside found@8."
+      },
+      "scores": {
+        "novelty": 45,
+        "relevance": 55,
+        "newness": 0,
+        "credibility": 66.7,
+        "composite": 40.01,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "ai-research.json 'Hugging Face's funes shares agent memory from raw session text, not summaries' is the tool; LongMemEval is the prior benchmark, built on chat histories.",
+      "verified": true,
+      "related_claims": [
+        "hybrid-search-beats-pure-vector-for-most-domains",
+        "retrieval-quality-dominates-generation-quality-in-rag"
+      ],
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "masta-a-feedback-scheduled-multi-agent-system-fo-f05bd24b45",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -8838,12 +8918,6 @@
       "summary": "aikdna's KDNA is a versioned .kdna file format that packages a person's or team's domain judgments, which agents read selectively (a catalog first, then only the chosen judgments) instead of loading a whole style guide. The README reports its own 192-run benchmark with two models: selective reading cut loaded context by roughly 84 to 85 percent with accuracy close to full-text prompts, at the cost of an extra round trip and false blocks when the authored relation graph had a missing edge. The data is vendor-reported and the format is early (27 stars).",
       "lessons": [
         {
-          "point": "The benchmark is small and self-run: two models, four prompt arms and 12 cases per domain.",
-          "excerpt": "`2` models × `4` arms × `12` leak-free cases per domain, `192` total runs",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
           "point": "The authors report a failure case: selective reading matches full-context quality only when graph relations are carefully authored.",
           "excerpt": "On Group 3 good-PR counterexamples, `GPT-6-Luna` produced false blocks when the authored graph was missing a `conflicts_with` edge between `#19` and `#01`",
           "confidence": 0.8,
@@ -8858,6 +8932,12 @@
         {
           "point": "Validation checks only structure and integrity, not whether the judgments are correct for your situation.",
           "excerpt": "`kdna validate` verifies file integrity and format structure; whether a judgment fits your real-world situation is always decided by people with evidence and context.",
+          "confidence": 0.8,
+          "grounded": false
+        },
+        {
+          "point": "The benchmark is small and self-run: two models, four prompt arms and 12 cases per domain.",
+          "excerpt": "`2` models × `4` arms × `12` leak-free cases per domain, `192` total runs",
           "confidence": 0.8,
           "grounded": false
         }
@@ -9132,6 +9212,87 @@
       "verified": true,
       "verify_note": "Verifier trimmed the inferred 'null result is not evidence of a safe defence' clause.",
       "retrieved_at": "2026-11-26T17:46:16+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "the-state-of-agentic-commerce-jan-urn-ceo-of-api-1e093aafdd",
+      "article_url": "https://latent.space/p/apify/",
+      "source_url": "https://latent.space/p/apify/",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/the-state-of-agentic-commerce-jan-urn-ceo-of-api-1e093aafdd.txt",
+      "source_id": "newsletter:https-www-latent-space-feed",
+      "source_rank": 65.6,
+      "discovered_via": "rss",
+      "source_name": "Latent Space",
+      "topic": "ai-research",
+      "domain": "air.tooling",
+      "kind": "story",
+      "kind_reason": "Podcast page about tool marketplaces and agent payments; no single product notice.",
+      "title": "Apify's CEO discusses how agents pay for tools on a scraper marketplace",
+      "summary": "The page is a 24-minute Latent Space podcast with Apify's CEO, and only show notes are captured, not the transcript. It says Apify paid developers over $2 million in October, four times the year before. Listed topics include agents paying for scrapers, the x402 and Machine Payments protocols, pricing a job with unknown cost, and a chapter called Rethinking security.",
+      "takeaway": "Agent-paid tool marketplaces raise open questions on spend limits and billing, but this page gives only chapter titles, not the answers.",
+      "lessons": [
+        {
+          "point": "Apify says creator payouts are growing fast, which is the demand signal behind a marketplace of agent-callable tools.",
+          "excerpt": "four times what it paid a year earlier",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "Pay-per-result tools make budgeting hard because the cost is unknown until the job runs.",
+          "excerpt": "How much money should you give it when the whole point of running the scraper is to find out how many events there are?",
+          "confidence": 0.55,
+          "grounded": true
+        },
+        {
+          "point": "The episode covers two payment protocols for agents and why an agent may need a wallet even with an API key.",
+          "excerpt": "How x402 and the Machine Payments Protocol handle payment",
+          "confidence": 0.4,
+          "grounded": true
+        },
+        {
+          "point": "A billing system scaled by agents hit a hard limit from a three-digit invoice number.",
+          "excerpt": "The three-digit invoice number that capped Apify at 1,000 invoices a day",
+          "confidence": 0.45,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "agentic-commerce",
+        "x402",
+        "agent-payments",
+        "apify",
+        "tool-marketplace",
+        "podcast"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Set a spend cap before an agent buys pay-per-result tools",
+        "detail": "If an agent can call tools that bill per result, give it a bounded budget per job rather than an open wallet. The source frames the unknown-cost problem but gives no solution, so check the video chapters 'Pricing a job with an unknown cost' and 'Rethinking security' before relying on this."
+      },
+      "scores": {
+        "novelty": 15,
+        "relevance": 35,
+        "newness": 0,
+        "credibility": 65.6,
+        "composite": 24.84,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "ai-security.json 'A V12 audit of the x402 agent-payments protocol found 25 flaws' already covers agent payment protocols with concrete flaws.",
+      "verified": false,
+      "verify_note": "Lesson 4 says the billing system was 'scaled by agents'; the source only lists a chapter about a three-digit invoice number capping 1,000 invoices a day, with no link to agents.",
+      "verify_reason": "factual",
+      "related_claims": [],
+      "threat": "An agent paying per result can overspend when the result count, and so the cost, is unknown in advance.",
+      "conditions": "The agent holds a wallet or payment credential and calls usage-priced tools without a per-job budget.",
+      "mitigations": "Not stated in the captured page; only chapter titles on pricing unknown-cost jobs and rethinking security are listed.",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -10578,6 +10739,80 @@
         "score": 100,
         "passed": true,
         "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "danielmiessler-let-me-clear-up-the-software-fact-96c108c58f",
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "kind_reason": "Opinion post on agent workflow design.",
+      "title": "Daniel Miessler says software factories should add consistency without removing creativity",
+      "summary": "Daniel Miessler summarizes the software factory debate in two views. Proponents want consistency and quality from coding agents. Detractors say the process is too deterministic and leaves too little room for creativity. His proposed resolution is to get the first benefit without the second cost. The captured post is cut off after \"It's\", so his method is not in the source.",
+      "takeaway": "Treat a software factory as a way to get repeatable agent output, but check that its structure does not block exploratory work.",
+      "lessons": [
+        {
+          "point": "Proponents frame the software factory as a way to make coding agents consistent and high quality.",
+          "excerpt": "a way to get consistency and quality from your coding agents.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Critics object that the process is too deterministic and limits creativity.",
+          "excerpt": "an overly deterministic process that doesn't allow for enough creativity.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "The author's stated resolution is to keep the consistency benefit while avoiding the rigidity cost, but the source text ends before giving specifics.",
+          "excerpt": "Do #1 without making it #2.",
+          "confidence": 0.4,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "software-factory",
+        "coding-agents",
+        "workflow-design",
+        "opinion"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Separate fixed stages from open-ended stages in agent workflows",
+        "detail": "When designing a coding-agent pipeline, fix the parts that need repeatability (tests, lint, review gates, output format) and leave planning and exploration steps open. Read the full thread before adopting any specific method, since the captured text is truncated."
+      },
+      "verified": true,
+      "scores": {
+        "novelty": 10,
+        "relevance": 30,
+        "newness": 0,
+        "credibility": 60.0,
+        "composite": 21.0,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "The pool claim simplest-pipeline-first covers fixed workflows for agents; no entry covers the software factory debate. This post adds no new evidence.",
+      "related_claims": [
+        "simplest-pipeline-first"
+      ],
+      "article_url": null,
+      "tweet_url": "https://x.com/DanielMiessler/status/2130455251295912369",
+      "author": "@DanielMiessler",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/danielmiessler-let-me-clear-up-the-software-fact-96c108c58f.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "source_url": "https://x.com/DanielMiessler/status/2130455251295912369",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: summary_sentences 5 > 4"
+        ]
       },
       "grounding_score": 1.0
     },
@@ -12971,6 +13206,85 @@
       "verify_note": "Not sent to a verifier: a category index page, not an article; held for review."
     },
     {
+      "id": "i-think-i-m-addicted-to-neon-1e8db2bbf3",
+      "article_url": "https://www.youtube.com/watch?v=fpjDwg-1ATA",
+      "source_url": "https://www.youtube.com/watch?v=fpjDwg-1ATA",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/i-think-i-m-addicted-to-neon-1e8db2bbf3.txt",
+      "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
+      "source_rank": 49.6,
+      "discovered_via": "youtube",
+      "source_name": "Theo - t3.gg",
+      "topic": "ai-research",
+      "domain": "air.models",
+      "kind": "story",
+      "kind_reason": "Sponsored YouTube opinion video with only page text captured.",
+      "title": "Theo says Gemini 4 Neon improved his T3 Code work",
+      "summary": "This is a sponsored YouTube video by Theo (t3.gg); the transcript was not captured, so only the title, description and comments are available. The description says Gemini 4 Neon was very good and contributed to T3 Code improvements. One commenter warns that results sometimes need repeated functional checks, and another reports silent acceptance of small failure rates.",
+      "takeaway": "Anecdotal praise for one model; verify it on your own tasks before changing anything.",
+      "lessons": [
+        {
+          "point": "The creator's only stated claim, from the description, is that the model helped improve a specific project.",
+          "excerpt": "Gemini 4 Neon has been INSANELY good and contributed to a bunch of T3 Code improvements",
+          "confidence": 0.3,
+          "grounded": true
+        },
+        {
+          "point": "A commenter advises re-checking functional equivalence before and after the model's refactors.",
+          "excerpt": "but occasionally its worth triple or quadruple checking functional match before and after",
+          "confidence": 0.25,
+          "grounded": true
+        },
+        {
+          "point": "Another commenter says the model accepted a small failure rate in a performance task without flagging it.",
+          "excerpt": "accepted failure rates between 0-0.03. This was a silent acceptance",
+          "confidence": 0.2,
+          "grounded": true
+        },
+        {
+          "point": "The video is sponsored by a code review vendor, which affects how to read the tone.",
+          "excerpt": "Thank you Coderabbit for sponsoring",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "gemini-4-neon",
+        "model-opinion",
+        "video",
+        "sponsored",
+        "coding-agents"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Test Gemini 4 Neon on your own task set",
+        "detail": "The captured text contains no benchmark or method. If evaluating the model for coding work, add a functional-equivalence check on refactors, since one commenter reports silent acceptance of small failure rates."
+      },
+      "scores": {
+        "novelty": 5,
+        "relevance": 20,
+        "newness": 0,
+        "credibility": 49.6,
+        "composite": 14.94,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "ai-research.json 'Theo reacts to the Gemini 4 Neon launch before testing it' and 'Run your own eval set before adopting Gemini 4 Neon' already cover this model.",
+      "verified": false,
+      "verify_note": "Lessons 2 and 3 and the summary attribute the checking advice and the silent-failure report to two different commenters; both come from the same comment (@suJayhh).",
+      "verify_reason": "factual",
+      "related_claims": [
+        "newer-model-is-always-an-upgrade"
+      ],
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "realwezzard-personal-agent-f851cf3c9b",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -13634,6 +13948,81 @@
       "corroborating_sources": []
     },
     {
+      "id": "why-are-we-taking-ai-executives-seriously-b0107b40e4",
+      "article_url": "https://news.ycombinator.com/item?id=50822944",
+      "source_url": "https://news.ycombinator.com/item?id=50822944",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/why-are-we-taking-ai-executives-seriously-b0107b40e4.txt",
+      "source_id": null,
+      "source_rank": 55.0,
+      "discovered_via": "hackernews",
+      "source_name": "@blackcatsec via Hacker News",
+      "topic": "ai-research",
+      "domain": "air.alignment",
+      "kind": "story",
+      "kind_reason": "Opinion discussion thread, no new event or research result.",
+      "title": "Hacker News thread debates whether AI executives mean their danger warnings",
+      "summary": "Commenters argue over whether AI executives warn about danger out of real fear, regulatory capture or marketing. Several note that racing ahead despite fear is a coordination problem, comparing it to nuclear weapons. One commenter who says they train frontier models reports that many colleagues worry about misuse in cybersecurity and social engineering. All claims are unverified opinion.",
+      "takeaway": "This is sentiment, not evidence; it shows the public debate but adds no technical finding.",
+      "lessons": [
+        {
+          "point": "The thread frames the debate as two worlds: executives who do or do not believe AI is dangerous, with mixed motives possible.",
+          "excerpt": "B. Executives actually think AI is dangerous, although regulatory capture and / or marketing might also be motivations",
+          "confidence": 0.3,
+          "grounded": true
+        },
+        {
+          "point": "A common reply is that racing ahead despite fear is a coordination problem rather than a contradiction.",
+          "excerpt": "It's a truly vicious coordination problem.",
+          "confidence": 0.3,
+          "grounded": true
+        },
+        {
+          "point": "A self-described frontier-model trainer says lab staff worry about cybersecurity and social-engineering misuse.",
+          "excerpt": "many of them are concerned about model misuse especially around cybersecurity and social engineering.",
+          "confidence": 0.25,
+          "grounded": true
+        },
+        {
+          "point": "Skeptics tie lab behavior to finances, claiming the labs cannot slow down; this is asserted, not sourced.",
+          "excerpt": "OpenAI & Anthropic need to 10x their revenue or they go bankrupt.",
+          "confidence": 0.15,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "opinion",
+        "ai-policy",
+        "regulatory-capture",
+        "hacker-news",
+        "discussion"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "No action; treat as background on public sentiment",
+        "detail": "Nothing here changes a harness, control or threat model. If tracking how practitioners view lab safety messaging, note the split between 'regulatory capture' and 'real misuse worry', particularly the cyber-misuse point."
+      },
+      "scores": {
+        "novelty": 5,
+        "relevance": 10,
+        "newness": 0,
+        "credibility": 55.0,
+        "composite": 12.75,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      },
+      "prior_art": "Recurring AI-doom and regulatory-capture debate; the pool has no equivalent discussion thread.",
+      "verified": true,
+      "related_claims": [],
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "walter-isaacson-on-curiosity-and-creativity-in-t-10821ab965",
       "topic": "ai-research",
       "domain": "air.models",
@@ -13986,6 +14375,57 @@
     },
     {
       "topic": "ai-research",
+      "domain": "air.evals",
+      "kind": "story",
+      "title": "Researchers test if LLM judges of persuasion predict final decisions",
+      "source_url": "http://arxiv.org/abs/2612.13673v1",
+      "takeaway": "Judge scores for agent dialogue should be checked against real outcomes, not only against human raters.",
+      "summary": "A NeurIPS workshop paper checks whether a theory-based rubric, scored by an LLM judge, predicts the final decision in negotiation and donation dialogues. The rubric cut prediction error far more than a generic quality rubric did.",
+      "lessons": [
+        {
+          "point": "On donation persuasion, the outcome-grounded rubric beat a generic rubric that did no better than the base rate.",
+          "excerpt": "cutting prediction error by 27.0% in the final quartile while the generic rubric under that same judge does no better than the base rate",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "http://arxiv.org/abs/2612.13673v1",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/measuring-how-ai-agents-persuade-and-negotiate-o-36c490cd08.txt",
+      "source_id": null,
+      "source_rank": 72.0,
+      "discovered_via": "rss",
+      "source_name": "NeurIPS (via arXiv)",
+      "id": "researchers-test-if-llm-judges-of-persuasion-pre-038dbb407c",
+      "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 72.0,
+        "composite": 10.8,
+        "scored_at": "2026-12-09T17:48:37+00:00"
+      }
+    },
+    {
+      "topic": "ai-research",
       "domain": "air.ml-research",
       "kind": "story",
       "title": "Applied Systems acquires insurance automation firm Tailwind",
@@ -14097,6 +14537,57 @@
       "previous_slugs": [
         "anthropic-describes-presenting-mcp-servers-as-code-apis-so-a"
       ]
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "ClaudeDevs warns old agent harness structure adds cost without benefit",
+      "source_url": "https://x.com/addyosmani/status/2130565205382009002",
+      "takeaway": "Review agent harnesses built for older models and remove structure that newer models no longer need.",
+      "summary": "Addy Osmani shared a ClaudeDevs blog post on harness anti-patterns that can limit Claude's performance, plus a skill to find and fix them. Only the short post text was available, not the blog post.",
+      "lessons": [
+        {
+          "point": "Harness structure built for older models can become pure cost.",
+          "excerpt": "structure added to harnesses for older versions can add cost without benefit",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://x.com/addyosmani/status/2130565205382009002",
+      "tweet_url": "https://x.com/addyosmani/status/2130565205382009002",
+      "author": "@addyosmani",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/addyosmani-as-models-improve-structure-added-to-8f546bbf0f.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "id": "claudedevs-warns-old-agent-harness-structure-add-f2ecd44f91",
+      "retrieved_at": "2026-12-09T17:49:25+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "efficiency",
+        "markers": [],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 60.0,
+        "composite": 9.0,
+        "scored_at": "2026-12-09T17:49:25+00:00"
+      }
     },
     {
       "id": "game-boy-color-on-my-conference-badge-097e3cc534",
@@ -14299,6 +14790,57 @@
         "credibility": 48.1,
         "composite": 7.21,
         "scored_at": "2026-11-05T17:48:33+00:00"
+      }
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "Kora Security exits stealth with $20 million for security AI agents",
+      "source_url": "https://www.securityweek.com/kora-security-emerges-from-stealth-mode-with-20-million-in-funding/",
+      "takeaway": "Vendors are selling per-customer AI agents for security teams, built by engineers placed inside the customer.",
+      "summary": "Tel Aviv startup Kora Security raised $20 million in seed funding led by Team8 and Striker. It places engineers with customers to build AI agents for each enterprise's own stack, and also builds evaluation and reinforcement learning environments for AI labs and security vendors.",
+      "lessons": [
+        {
+          "point": "The funding announcement describes the company as a builder and manager of agents for security teams.",
+          "excerpt": "Applied AI cybersecurity startup Kora Security has emerged from stealth mode with $20 million in seed funding",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.securityweek.com/kora-security-emerges-from-stealth-mode-with-20-million-in-funding/",
+      "published": "2026-12-08",
+      "raw_path": "data/_raw/kora-security-emerges-from-stealth-mode-with-20-ec6fdb41c6.txt",
+      "source_id": "rss:https-www-securityweek-com-feed",
+      "source_rank": 45.3,
+      "discovered_via": "rss",
+      "source_name": "SecurityWeek",
+      "id": "kora-security-exits-stealth-with-20-million-for-be73c910b5",
+      "retrieved_at": "2026-12-09T17:49:25+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-09"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.3,
+        "composite": 6.79,
+        "scored_at": "2026-12-09T17:49:25+00:00"
       }
     },
     {
