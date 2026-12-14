@@ -2,12 +2,14 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_11 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [76 held for review](../REVIEW.md)._
+_13 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [80 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Latent Space tests three decision models as guards against hijacked tool calls](https://latent.space/p/decision-models-security/)**
+- **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839)**
 - **[Anthropic bars Claude from developing new attacks on widely used cryptography](https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html)**
 - **[Cyera researchers escape the Claude Cowork sandbox via a Linux flaw](https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork)**
 - **[ETH Zurich researchers hide prompt injections inside images that humans cannot read](https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images)**
@@ -195,15 +197,19 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Agent & Harness Security | 4 |
+| Agent & Harness Security | 5 |
 | MCP, Tools & Skills | 2 |
 | AI Infrastructure & Incident Response | 2 |
+| Guardrails & Defensive Tooling | 1 |
 | Prompt Injection & Jailbreaks | 1 |
 | Model Supply Chain & Theft | 1 |
 | Memory, RAG & Data Poisoning | 1 |
 
 ## Agent & Harness Security
 
+- **[Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation](agent-security/2026-12-aidan-steele-tags-laptop-agent-activity-in-cloudtrail-via-aw.md)** · composite **64.0** · Dec 10, 2026  
+  You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.  
+  _[tl;dr sec (curator link)](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html)_
 - **[ClickFix campaign turns the OpenCode coding agent into a data thief](agent-security/undated-clickfix-campaign-turns-the-opencode-coding-agent-into-a-dat.md)** · composite **55.26** · Dec 8, 2026  
   Treat coding agents as execution software: inventory them, control their configs and flag unexpected installs, since attackers can borrow them as a ready-made, trusted runtime.  
   _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_
@@ -234,6 +240,12 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](ai-infra/undated-anthropic-s-honeytokens-could-have-stopped-about-93-of-sandb.md)** · composite **53.35** · Dec 3, 2026  
   Plant refusal-string honeytokens along paths agents should never touch; they detect and halt, but only cover agents that probe.  
   _[Anthropic Research](https://www.anthropic.com/research/honeytokens)_
+
+## Guardrails & Defensive Tooling
+
+- **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](guardrails/2026-12-poisonedchar-paper-shows-charset-gaps-let-payloads-evade-llm.md)** · composite **64.3** · Dec 7, 2026  
+  A scanner only protects you if it decodes input the same way the consumer does, so differential-test the two with non-UTF-8 charsets.  
+  _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v3)_
 
 ## Prompt Injection & Jailbreaks
 
