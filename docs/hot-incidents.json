@@ -3,6 +3,43 @@
   "bar": "Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify.",
   "incidents": [
     {
+      "id": "exchange-owa-xss-zero-day",
+      "name": "Exchange OWA XSS zero-day (CVE-2026-145693)",
+      "disclosed": "2026-12-06",
+      "updated": "2026-12-08",
+      "finding_id": "",
+      "headline": "Unpatched cross-site scripting flaw in on-premises Exchange Server webmail lets an unauthenticated sender hijack a user's Outlook on the web session; exploited, on CISA's list, mitigation only",
+      "severity": "Critical. Microsoft's rating is CVSS 9.3 per Dark Reading and The Hacker News; NVD had not yet given its own score. CISA calls it an improper neutralization of input in Outlook on the web.",
+      "status": "Microsoft says exploitation has been detected and has not named the attackers or the targets. CISA added it to its known-exploited list on Dec 7 with a Dec 10 deadline for US federal agencies. No security update exists yet; Microsoft is working on one for Exchange Server Subscription Edition. Proofpoint is credited with the report and says it has nothing more to share.",
+      "affected": "On-premises Exchange Server Subscription Edition at any update level. BleepingComputer and Dark Reading report that Exchange 2016 and 2019 are also vulnerable, are out of support, and will get no fix; Microsoft says to treat them as permanently vulnerable. Exchange Online is not affected.",
+      "root_cause": "Exchange does not neutralize attacker-controlled input when it builds the web page that shows an email in Outlook on the web, a classic cross-site scripting bug. Microsoft compares it to CVE-2026-42897, an earlier Exchange webmail scripting flaw also exploited as a zero-day.",
+      "conditions": "No Exchange account or prior login is needed. The attacker sends a specially crafted email to a mailbox on the server, and the victim must open it in Outlook on the web, with certain interaction conditions met, per Microsoft.",
+      "exploitation": "The attacker's script runs inside the victim's webmail session in the browser, so it can read the user's mail and send messages as that user. Dark Reading notes this enables business email compromise or a foothold for further access. Microsoft has not published how the observed attacks were run.",
+      "impact": "Mailbox contents and sending rights of any user who opens the message. Dark Reading's sources describe Exchange as a gateway to other enterprise assets, which raises the stakes beyond one mailbox.",
+      "fix": "No patch. Exchange's Emergency Mitigation Service applies an automatic mitigation on Subscription Edition servers updated to June 2026 or newer; air-gapped servers can use Microsoft's Exchange on-premises mitigation tool. The mitigation is the same one used for CVE-2026-42897, is not a permanent fix, and does not protect sessions opened through Internet Explorer or its Edge mode. Check webmail and mailbox audit logs for unexpected access or sent items and reset sessions for high-value users.",
+      "cves": [
+        "CVE-2026-145693"
+      ],
+      "bar": [
+        "exploited",
+        "ubiquitous"
+      ],
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/"
+        },
+        {
+          "name": "Dark Reading",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html"
+        }
+      ]
+    },
+    {
       "id": "drupal-fail2install",
       "name": "Drupal Fail2Install",
       "disclosed": "2026-11-18",
