@@ -79,6 +79,11 @@ def test_settings_fall_back_to_defaults_on_bad_config():
 
 # --- the curated file -------------------------------------------------------------
 COMMITTED = hot.load()  # read at import, before the sandbox fixture redirects DATA_DIR
+# The four hand-written incidents. A scan adds new ones to the committed file (2026-12-08:
+# exchange-owa-xss-zero-day broke every test that pinned the whole list), so tests that count
+# or list incidents read this subset, never the live file.
+HAND_WRITTEN = ("drupal-fail2install", "vcenter-armory-castle", "nginx2root", "java4shell")
+HAND = [r for r in COMMITTED if r["id"] in HAND_WRITTEN]
 
 
 def entry() -> dict:
@@ -89,12 +94,9 @@ def entry() -> dict:
 def test_the_committed_file_is_valid_and_newest_update_leads():
     rows = copy.deepcopy(COMMITTED)
     assert hot.validate(rows) == []
-    assert [r["id"] for r in rows] == [
-        "drupal-fail2install",
-        "vcenter-armory-castle",
-        "nginx2root",
-        "java4shell",
-    ]
+    stamps = [r["updated"] for r in rows]
+    assert stamps == sorted(stamps, reverse=True)  # newest update leads
+    assert [r["id"] for r in rows if r["id"] in HAND_WRITTEN] == list(HAND_WRITTEN)
 
 
 def test_the_hand_written_pair_clears_the_bar_on_exploitation_and_four_outlets():
@@ -149,7 +151,7 @@ def test_duplicate_ids_and_overlong_fields_are_rejected():
 
 
 def test_old_incidents_leave_the_section():
-    rows = copy.deepcopy(COMMITTED)
+    rows = copy.deepcopy(HAND)
     assert len(hot.active(rows, "2026-11-20", 30)) == 4
     assert [r["id"] for r in hot.active(rows, "2026-12-20", 30)] == [
         "drupal-fail2install",
@@ -159,7 +161,7 @@ def test_old_incidents_leave_the_section():
 
 
 def test_readme_section_states_the_bar_and_links_each_incident():
-    lines = hot.readme_lines(COMMITTED, "https://site.example/", limit=4)
+    lines = hot.readme_lines(HAND, "https://site.example/", limit=4)
     text = "\n".join(lines)
     assert lines[0] == "## Hot incidents"
     assert "Routine advisories and patch roundups never qualify" in text
@@ -169,7 +171,7 @@ def test_readme_section_states_the_bar_and_links_each_incident():
 
 
 def test_feeds_carry_every_summary_field():
-    rows = copy.deepcopy(COMMITTED)
+    rows = copy.deepcopy(HAND)
     md = hot.render_feed(rows, "2026-11-19", "https://site.example/")
     for field in ("Root cause", "Conditions", "Fix"):
         assert field in md
