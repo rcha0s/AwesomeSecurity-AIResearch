@@ -12,7 +12,7 @@
     "curated": 0
   },
   "github_query:mcp-protocol-or-mcp-specification": {
-    "ingested": 22,
+    "ingested": 23,
     "curated": 0
   },
   "github_query:mcp-server-security-scanner": {
@@ -28,7 +28,7 @@
     "curated": 5
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 56,
+    "ingested": 60,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -44,7 +44,7 @@
     "curated": 2
   },
   "research_index:https-www-anthropic-com-news": {
-    "ingested": 14,
+    "ingested": 15,
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
@@ -176,7 +176,7 @@
     "curated": 1
   },
   "rss:https-socket-dev-api-blog-feed-atom": {
-    "ingested": 2,
+    "ingested": 3,
     "curated": 0
   },
   "rss:https-sourcegraph-com-blog-rss-xml": {
@@ -236,7 +236,7 @@
     "curated": 1
   },
   "rss:https-www-microsoft-com-en-us-security-blog-feed": {
-    "ingested": 31,
+    "ingested": 33,
     "curated": 7
   },
   "rss:https-www-philschmid-de-rss": {
@@ -286,5 +286,9 @@
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
     "ingested": 1,
     "curated": 1
+  },
+  "rss:https-doublepulsar-com-feed": {
+    "ingested": 1,
+    "curated": 0
   }
 }

@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--14-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-26-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--14-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-27-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -12,7 +12,7 @@
 
 _Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify. [Summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.md)._
 
-1. **[NemesIIS (CVE-2026-142748) in ASP.NET on IIS: A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis#week)** · _exploited in the wild, widely covered, very common software · CVE-2026-142748 · updated 2026-12-10_
+1. **[NemesIIS (CVE-2026-142748) in ASP.NET on IIS: A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis#week)** · _exploited in the wild, widely covered, very common software · CVE-2026-142748, CVE-2026-105519 · updated 2026-12-10_
 2. **[NemesIIS: Unauthenticated remote code execution in ASP.NET on IIS, even on a default site, exploited within hours of the December patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis-iis-aspnet#week)** · _exploited in the wild, widely covered · CVE-2026-142748 · updated 2026-12-09_
 3. **[Exchange OWA XSS zero-day: Unpatched Exchange Server SE flaw lets a crafted email hijack Outlook on the web sessions](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=exchange-owa-xss-cve-2026-145693#week)** · _exploited in the wild, very common software · CVE-2026-145693 · updated 2026-12-09_
 
@@ -22,7 +22,7 @@ _Your focus areas, last 7 days: most areas matched first, then newest._
 
 1. **[F5 says critical BIG-IP APM flaw and an AI Guardrails flaw are exploited](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=f5-says-critical-big-ip-apm-flaw-and-an-ai-guard-c6799ad5a6#week)** · _Product Security · Dec 10, 2026 · 2 sources_
 2. **[Wiz Dev Companion scans coding-agent output inside the session via hooks](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=wiz-dev-companion-scans-coding-agent-output-insi-846d9455b3#week)** · _Product Security · Dec 10, 2026_
-3. **[Charset tricks let payloads slip past LLM pipeline security scanners](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=what-you-scan-is-not-what-you-consume-charset-in-3f5a732134#week)** · _AI Security · Dec 7, 2026_
+3. **[CISA lists F5 AI Guardrails and Red Team SSRF bug as exploited](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-f5-ai-guardrails-and-red-team-server-si-39efabf6af#week)** · _AI Security · Dec 9, 2026 · 2 sources_
 
 ## What to learn
 
@@ -46,7 +46,7 @@ _The last 7 days, most covered first._
 
 1. **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week)** · _Product Security · Dec 7, 2026 · 4 sources_
 2. **[CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587#week)** · _Product Security · Dec 7, 2026 · 2 sources_
-3. **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week)** · _AI Security · Dec 10, 2026 · 2 sources_
+3. **[Hacker News weekly recap leads with the Exchange zero-day under active attack](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-weekly-recap-leads-with-the-exchange-34b3e86bcd#week)** · _Product Security · Dec 7, 2026 · 2 sources_
 
 ## Claim changes
 

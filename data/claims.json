@@ -2470,6 +2470,14 @@
           "published": "2026-12-07",
           "note": "Three single sign-on servers were compromised between October 4 and 9 with machine-speed commands and human input only at phase transitions.",
           "source_name": "CrowdStrike"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack",
+          "title": "Chinese-speaking actor used Cairn agent framework to attack over 50 organizations",
+          "published": "2026-12-09",
+          "note": "Zscaler reports an operator running the Cairn agent framework against more than 50 organizations.",
+          "source_name": "Zscaler ThreatLabz"
         }
       ],
       "first_seen": "2026-09-09",

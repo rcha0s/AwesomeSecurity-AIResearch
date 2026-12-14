@@ -2,12 +2,13 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_2 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [156 held for review](../REVIEW.md)._
+_2 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [157 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Lovable CTO on picking winners among coding agents, in Latent Space episode](https://latent.space/p/lovable/)**
 - **[Hugging Face releases recall-eval to test memory tools on coding-agent transcripts](https://huggingface.co/blog/recall-eval)**
 - **[Google lets AI Ultra subscribers use Gemini 4 in third-party coding agents](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)**
 - **[ClaudeDevs warns old agent harness structure adds cost without benefit](https://x.com/addyosmani/status/2130565205382009002)**

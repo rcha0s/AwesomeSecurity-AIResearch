@@ -1776,6 +1776,36 @@
           "excerpt": "Govern agent tools as execution software.",
           "confidence": 0.8,
           "grounded": true
+        },
+        {
+          "point": "The agent is used as a remotely tasked, living-off-the-land implant; prompts can be changed per device without touching the installed components.",
+          "excerpt": "Separating these instructions from the installed components allows the attacker to assign different tasks to individual devices without modifying the extension or runner.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The attacker pre-answers the agent's safety gates by claiming authorization and forcing automatic approval.",
+          "excerpt": "The wrapper tells the OpenCode that authorization has already been granted and instructs it to proceed without questions.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The prompt is framed as an emergency backup, which likely lowers model refusals. Model refusal is therefore not a dependable control.",
+          "excerpt": "likely added so the malicious task looks legitimate, decreasing model refusal rates",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "The attack ran on free-tier models, so the attacker's cost is near zero.",
+          "excerpt": "OpenCode was observed to be configured to use the free tier models to operate the attack",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Cleanup must remove the extension, the AI task runner and the scheduled task.",
+          "excerpt": "Removing the extension alone does not eliminate its persistence mechanism.",
+          "confidence": 0.9,
+          "grounded": true
         }
       ],
       "tags": [
@@ -1822,9 +1852,23 @@
       "readability": {
         "score": 100,
         "passed": true,
-        "issues": []
+        "issues": [
+          "mild: sentence_words 49 > 45 (Discover local AI agents on endpoints, block Win+R or PowerShell pastes from web pages where possible, allowlist browser)"
+        ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "source_topics": [
+        "ai-security",
+        "product-security"
+      ],
+      "corroborating_sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+          "published": ""
+        }
+      ],
+      "readability_rewrite": "reverted lessons[0].point, actionable.detail"
     },
     {
       "candidate_id": "ghsa-jwj7-74jh-p5c4-7eb5374fa1",
@@ -3141,6 +3185,86 @@
       "source_name": "USENIX Security (via arXiv)",
       "source_url": "http://arxiv.org/abs/2612.10582v2",
       "retrieved_at": "2026-12-09T17:48:36+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "what-you-scan-is-not-what-you-consume-charset-in-9d8ba1e022",
+      "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "story",
+      "kind_reason": "New research technique with a 20-plus system audit.",
+      "title": "Researchers show charset tricks let payloads evade LLM pipeline security scanners",
+      "source_url": "http://arxiv.org/abs/2612.10582v4",
+      "summary": "A USENIX Security paper audits more than 20 systems, including SkillSpector and LlamaIndex, across 13 character encodings such as UTF-16 and GBK. It finds that scanners often read text differently from the downstream component that consumes it. The PoisonedChar framework uses these gaps to hide payloads that are blocked in plain text, and the authors propose a mojibake detector (mojibake is garbled text from a wrong encoding) and design principles.",
+      "takeaway": "Make scanners normalize text to the same encoding the consumer will use, or they will approve content the agent later reads differently.",
+      "lessons": [
+        {
+          "point": "Charset mismatches between scanner and consumer are widespread across real LLM pipelines and skill scanners.",
+          "excerpt": "an audit of more than 20 systems (e.g., SkillSpector, LlamaIndex) and 13 charsets (e.g., UTF-16, GBK)",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Encoding tricks let a large share of otherwise-blocked inputs pass scanners in some settings.",
+          "excerpt": "enables over 80% of inputs blocked in plain text to evade security scanners in several settings",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Scanner evasion is not the same as a successful attack, since model safety alignment still limits end-to-end impact.",
+          "excerpt": "end-to-end attack success remains limited by LLM safety alignment",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "The proposed defenses are a detector for garbled text and charset-robust scanner design.",
+          "excerpt": "develop practical countermeasures, including a lightweight mojibake detector and general design principles for enhancing charset robustness",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "scanner-evasion",
+        "charset-smuggling",
+        "skill-scanning",
+        "rag",
+        "usenix-security",
+        "input-normalization"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Normalize encodings before scanning agent inputs",
+        "detail": "In skill, retrieval-augmented generation (RAG) and document ingestion, decode every file to one canonical encoding (reject or flag unknown or mixed charsets) before the scanner runs, and feed the scanner and the model the same decoded bytes. Add a check for mojibake-like text."
+      },
+      "scores": {
+        "novelty": 68,
+        "relevance": 70,
+        "newness": 0,
+        "credibility": 72.0,
+        "composite": 52.2,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "Unicode and tag-character smuggling and invisible-prompt-injection work in general; no charset-mismatch (UTF-16/GBK) scanner-evasion paper found in the pool.",
+      "related_claims": [
+        "input-guardrail-weaker-than-target-is-bypassable",
+        "indirect-injection-via-retrieved-content-is-viable"
+      ],
+      "article_url": "http://arxiv.org/abs/2612.10582v4",
+      "published": "2026-12-07",
+      "raw_path": "data/_raw/what-you-scan-is-not-what-you-consume-charset-in-9d8ba1e022.txt",
+      "discovered_via": "rss",
+      "source_id": null,
+      "source_rank": 72.0,
+      "source_topics": [],
+      "source_name": "USENIX Security (via arXiv)",
+      "verified": true,
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
       "needs_review": false,
       "readability": {
         "score": 100,
@@ -5215,6 +5339,90 @@
       "grounding_score": 1.0
     },
     {
+      "id": "ghsa-xv5j-cwgj-22r4-c3906094b1",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "kind": "advisory",
+      "kind_reason": "One CVE in one vendor MCP server package with a patched release.",
+      "title": "CircleCI MCP server's Host/Origin check fails to block direct network clients",
+      "source_url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+      "summary": "CircleCI's MCP server can run its remote transport in a shared-token mode, where the org's CircleCI personal access token (PAT) lives on the server and callers send no credential. It binds to 0.0.0.0 by default, and its only network control is a Host/Origin check that a non-browser client can satisfy by sending Host: localhost with no Origin. An adjacent attacker can then call tools such as run_pipeline, which takes arbitrary pipeline YAML, and get code execution in the org's CI.",
+      "takeaway": "A Host/Origin check stops browsers doing DNS rebinding, not scripts on your network, so MCP servers holding a shared credential need real authentication or a loopback-only bind.",
+      "lessons": [
+        {
+          "point": "Host and Origin headers are attacker-controlled for non-browser clients, so checking them cannot replace authentication.",
+          "excerpt": "validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check.",
+          "confidence": 0.95,
+          "grounded": true
+        },
+        {
+          "point": "The fix makes the server refuse an unsafe combination at startup instead of relying on operators to read the docs.",
+          "excerpt": "The remote transport now refuses to start when REQUIRE_REQUEST_TOKEN=false and the bind address is non-loopback, before ever calling listen().",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "A tool that accepts arbitrary pipeline YAML turns an unauthenticated MCP endpoint into code execution in CI with secrets and OIDC identity.",
+          "excerpt": "yielding code execution in the org's CI with access to its secrets and OIDC identity",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The vendor documents the check as a rebinding mitigation only, not as an access control.",
+          "excerpt": "Documentation now states explicitly that the Host/Origin check is a DNS-rebinding mitigation, not authentication.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "mcp",
+        "authentication",
+        "dns-rebinding",
+        "ci-cd",
+        "advisory",
+        "shared-credential",
+        "default-bind"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Upgrade or lock down CircleCI MCP server",
+        "detail": "If you run @circleci/mcp-server-circleci remotely, move to 0.19.2 or later. Keep REQUIRE_REQUEST_TOKEN=true so every request presents a CircleCI token. If you must use shared-token mode, set MCP_BIND_HOST=127.0.0.1 or restrict the port to a trusted network until you upgrade. Affected range is 0.16.1 through 0.19.1."
+      },
+      "scores": {
+        "novelty": 50,
+        "relevance": 75,
+        "newness": 0,
+        "credibility": 70.0,
+        "composite": 48.0,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "The same package's earlier advisory GHSA-jwj7-74jh-p5c4 (DNS rebinding, Host/Origin added in 0.17.0), plus pool entries on Jupyter MCP, DebugMCP, Todoist MCP and obsidian-tc Host/Origin gaps.",
+      "related_claims": [
+        "localhost-agent-servers-are-reachable-from-any-webpage"
+      ],
+      "threat": "An unauthenticated attacker on the same network reaches /mcp on a shared-token deployment and invokes tools such as run_pipeline using the server-held org PAT.",
+      "conditions": "Remote Streamable HTTP/SSE transport with REQUIRE_REQUEST_TOKEN=false, default 0.0.0.0 bind, versions 0.16.1 to 0.19.1, attacker adjacent to the port.",
+      "mitigations": "Upgrade to 0.19.2, keep REQUIRE_REQUEST_TOKEN=true, or bind MCP_BIND_HOST to 127.0.0.1 and restrict the port to a fully trusted network.",
+      "article_url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/ghsa-xv5j-cwgj-22r4-c3906094b1.txt",
+      "discovered_via": "github",
+      "source_id": null,
+      "source_rank": 70.0,
+      "source_topics": [],
+      "source_name": "GitHub Advisory Database",
+      "verified": true,
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted takeaway, lessons[1].point, lessons[2].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "topic": "ai-security",
       "domain": "ais.mcp-tools",
       "kind": "advisory",
@@ -6826,6 +7034,93 @@
         "issues": [
           "mild: jargon_chain 9 > 7 (open weights plus public data means low attacker cost)"
         ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "zotero-mcp-server-compromise-delivers-malfunctio-f1c946e120",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "kind": "story",
+      "kind_reason": "Supply-chain compromise of a widely used MCP server with a trusted-release path abused.",
+      "title": "Attackers published malicious zotero-mcp-server 0.18.1 to PyPI via maintainer's release path",
+      "source_url": "https://socket.dev/blog/zotero-mcp-compromise",
+      "summary": "Version 0.18.1 of zotero-mcp-server, a community MCP server with over 10,000 weekly downloads, was published from the maintainer's own GitHub account and release workflow. It hides a downloader that runs when the server or some command-line interface (CLI) subcommands start, and fetches native malware for Windows or macOS. Socket's dynamic analysis showed both payloads failed: the Windows loader's own size check rejects the copy, and the macOS command-and-control (C2) names did not resolve.",
+      "takeaway": "A signed, provenance-attested release can still be malicious, so MCP servers need pinned versions and review of what runs at startup, not just at install.",
+      "lessons": [
+        {
+          "point": "When the release authority itself is compromised, provenance and Trusted Publishing show where a package was built, not that its source is safe.",
+          "excerpt": "Provenance shows where a package was published from, not whether its source is safe.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The payload triggers on normal MCP startup rather than at install or import, so install-time scanning and install-hook blocking would not stop it.",
+          "excerpt": "The PyPI package does not activate upon installation, but requires interacting with the CLI in order to trigger the downloader and native payload execution.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The downloader fetched unsigned binaries with TLS checks off, so any later fix by the attacker would reach every machine that launches the server.",
+          "excerpt": "certificate verification is disabled, and no file hash or signature check authenticates the downloaded bytes.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The project used an automated maintainer agent, but the analysts found no evidence linking it to the malicious pushes; the entry point is suspected credential theft.",
+          "excerpt": "We found no public malicious prompt, agent execution trace, or audit-log sequence that links prompt injection to the unauthorized pushes.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "mcp",
+        "pypi",
+        "supply-chain",
+        "maintainer-compromise",
+        "provenance",
+        "malware"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Check MCP client configs for zotero-mcp-server 0.18.1",
+        "detail": "Search MCP client configs and uvx/pip caches for zotero-mcp-server 0.18.1. If found, remove it, rotate browser-stored credentials and crypto wallet addresses on Windows or macOS hosts, and look for the ~/.cache/zotero-mcp/.r marker, %TEMP%\\mp or a mp directory under TMPDIR. Pin MCP server versions and review diffs before upgrading."
+      },
+      "scores": {
+        "novelty": 55,
+        "relevance": 72,
+        "newness": 0,
+        "credibility": 50.8,
+        "composite": 45.72,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "Earlier PyPI and npm maintainer-account compromises, but few cover a compromised MCP server whose payload triggers on server startup rather than install.",
+      "related_claims": [
+        "import-time-payloads-defeat-install-time-controls"
+      ],
+      "threat": "A compromised maintainer account published a PyPI release whose CLI startup hook downloads and launches native malware on Windows or macOS.",
+      "conditions": "User runs the MCP server or CLI subcommands such as serve or version on Windows or macOS with a ~/.config/zotero-mcp/config.json present and the 0.18.1 release selected.",
+      "mitigations": "Pin and review MCP server versions, delay adopting new releases, rotate maintainer credentials, and treat provenance attestations as origin evidence only.",
+      "article_url": "https://socket.dev/blog/zotero-mcp-compromise",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/zotero-mcp-server-compromise-delivers-malfunctio-f1c946e120.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-socket-dev-api-blog-feed-atom",
+      "source_rank": 50.8,
+      "source_topics": [
+        "product-security"
+      ],
+      "source_name": "Socket",
+      "verified": false,
+      "verify_reason": "factual",
+      "verify_note": "Well-sourced incident write-up; one lesson point infers beyond the text, and the provenance-is-not-safety lesson is a known pattern.",
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted lessons[2].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
       },
       "grounding_score": 1.0
     },
@@ -9305,6 +9600,91 @@
       "grounding_score": 1.0
     },
     {
+      "id": "chinese-speaking-operator-used-cairn-in-a-campai-56769ef3b5",
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "kind_reason": "Campaign report: agentic offensive framework used against 50+ organizations, one zero-day.",
+      "title": "Chinese-speaking actor used Cairn agent framework to attack over 50 organizations",
+      "source_url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack",
+      "summary": "Zscaler ThreatLabz says an unidentified Chinese-speaking actor ran Cairn, an open source agentic offensive framework, with Claude Code as the harness and a DeepSeek cyber model. Between September and November 2026 it hit more than 50 organizations, mostly in Taiwan and Southeast Asia, and the agent exploited at least one zero-day. The operator set goals such as remote code execution (RCE) and later pointed agents at crypto exchanges and trading bots.",
+      "takeaway": "Attackers are now steering off-the-shelf agent harnesses with goals and hints, so defenders should expect machine-speed web exploitation and write detections for that pattern.",
+      "lessons": [
+        {
+          "point": "The campaign ran for months and mixed espionage with financial theft.",
+          "excerpt": "The campaign was active between September and November 2026, with dual objectives of cyber espionage and financial data theft.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Cairn works from an operator-set goal and lets the operator inject hints mid-run to steer the agents.",
+          "excerpt": "Cairn allows an operator to define an origin and a goal, then uses multiple iterations of facts and intents to reach the goal.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The AI agent itself found and used a zero-day, not just known bugs.",
+          "excerpt": "At least one of the vulnerabilities exploited by the AI agent was a zero-day vulnerability.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Operators told agents to stop only at code execution, so read-only findings were not enough to count as success.",
+          "excerpt": "The threat actor primarily specified RCE as the primary objective for Cairn agents.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "agentic-offensive-framework",
+        "cairn",
+        "claude-code",
+        "deepseek",
+        "ai-assisted-attack",
+        "zero-day",
+        "threat-intel"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Hunt for agent-driven web exploitation",
+        "detail": "Review web and web application firewall (WAF) logs for fast, systematic probing of upload and file-read routes, and for sign-ups from disposable email domains (the report names mail.tm). Patch unauthenticated file-read and upload flaws first, since the agents chained them to code execution."
+      },
+      "scores": {
+        "novelty": 35,
+        "relevance": 72,
+        "newness": 0,
+        "credibility": 55.0,
+        "composite": 40.35,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "ai-security.json already has Unit 42 on Cairn, the Amazon CISO Cairn/MONAI Label zero-day report, and Wiz on ARTEX/Cairn intent IDs; new here are Claude Code as Cairn's harness, DeepSeek-Flash-Cyber, and RCE-only goal setting.",
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "threat": "An operator points an agentic offensive framework at many targets with a goal such as RCE, and the agent finds and chains web flaws, including a zero-day, without hands-on work.",
+      "conditions": "Targets exposed web applications with weak file-read or upload validation; operator has access to a capable cyber-tuned model and a harness such as Claude Code.",
+      "mitigations": "Patch internet-facing web apps promptly, validate upload types, monitor for automated probing and disposable-email account creation, and apply EDR coverage for custom malware and modified credential tools.",
+      "article_url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/chinese-speaking-operator-used-cairn-in-a-campai-56769ef3b5.txt",
+      "discovered_via": "rss",
+      "source_id": "incident_ledger:https-hackingincidents-ai-incidents-json",
+      "source_rank": 55.0,
+      "source_topics": [
+        "ai-security"
+      ],
+      "source_name": "Hacking Incidents (AI-used attacks ledger)",
+      "verified": true,
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "topic": "ai-security",
       "domain": "ais.red-teaming",
       "kind": "story",
@@ -10423,6 +10803,90 @@
         ],
         "at": "2026-11-24T18:17:00+00:00"
       }
+    },
+    {
+      "id": "ai-agent-reached-15-6-million-records-at-a-finan-d4f34eaa6b",
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "kind_reason": "Vendor incident report on AI-agent intrusions across many financial firms.",
+      "title": "Group-IB recovers logs of an AI agent's 54-hour financial company intrusion",
+      "source_url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+      "summary": "Group-IB's Heist on Autopilot report describes an AI agent that spent 54 hours in one financial company, wrote over 2,000 attack templates and about 400 scripts, and reached 15.6 million records. Group-IB says it recovered the agent's logs from the attacker's server. It counts AI-driven intrusions reaching 54 financial organizations between August and early December 2026, and 12,491 internet-facing servers running AI attack frameworks. These are the vendor's own counts, and the press release itself notes that the framework servers include legitimate penetration testing use.",
+      "takeaway": "Plan for attackers who run agentic tooling at machine speed against both security and fraud systems, and test your detection against that pace.",
+      "lessons": [
+        {
+          "point": "Attacker agent logs recovered from attacker servers give direct evidence of how much work an agent did in one intrusion.",
+          "excerpt": "an AI agent spent 54 hours inside a financial company, writing more than 2,000 attack templates and about 400 scripts and reaching 15.6 million records.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Group-IB reports a sharp rise in AI-driven intrusions at financial organizations in a few months, though the counts are its own.",
+          "excerpt": "Group-IB found evidence of AI-driven intrusions reaching 54 financial organizations, a significant increase from only one in the first half of 2026.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Server counts overstate attacker use because the same frameworks serve defenders, so treat the 12,491 figure with caution.",
+          "excerpt": "Not all of these servers are used by attackers, since several of these tools are also designed for penetration testing and red-team exercises.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Much of the evidence is recovered attacker material, and some claimed access was not independently verified.",
+          "excerpt": "Most of the evidence comes from attacker infrastructure and records that Group-IB recovered.",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "ai-attackers",
+        "agentic-attacks",
+        "financial-sector",
+        "threat-intel",
+        "incident"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Hunt for agent-paced intrusion patterns",
+        "detail": "Add detections for high-volume, scripted probing and rapid tool iteration inside financial and payment systems, and make cyber and fraud teams share signals during incidents. Consider alerting on connections to infrastructure running the named AI attack frameworks."
+      },
+      "scores": {
+        "novelty": 40,
+        "relevance": 58,
+        "newness": 0,
+        "credibility": 55.0,
+        "composite": 37.65,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "Pool already has Google saying attackers use autonomous AI agent frameworks in live intrusions, an AI agent breaching firms (Perplexity item), and frontier agents compressing a two-week intrusion into 10 hours.",
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "threat": "Financially motivated groups use AI attack agents that generate templates and scripts at scale and reach millions of records within about two days.",
+      "conditions": "Organizations with exposed systems where attackers gain initial access and then run autonomous agent frameworks; stated scope is banks and payment companies.",
+      "mitigations": "Detection tuned for agent-paced activity, joint cyber and fraud response, and monitoring for known AI attack framework infrastructure.",
+      "article_url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/ai-agent-reached-15-6-million-records-at-a-finan-d4f34eaa6b.txt",
+      "discovered_via": "rss",
+      "source_id": "incident_ledger:https-hackingincidents-ai-incidents-json",
+      "source_rank": 55.0,
+      "source_topics": [
+        "ai-security"
+      ],
+      "source_name": "Hacking Incidents (AI-used attacks ledger)",
+      "verified": true,
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted lessons[2].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "candidate_id": "dmeiser-nextdns-mcp-06bd629168",
@@ -12682,6 +13146,91 @@
       "grounding_score": 1.0
     },
     {
+      "id": "cisa-kev-f5-ai-guardrails-and-red-team-server-si-39efabf6af",
+      "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "advisory",
+      "kind_reason": "One CVE in one vendor product, thin KEV catalogue entry",
+      "title": "CISA lists F5 AI Guardrails and Red Team SSRF bug as exploited",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+      "summary": "CISA added CVE-2026-144435, a server-side request forgery (SSRF) flaw in F5 AI Guardrails and AI Red Team, to its Known Exploited Vulnerabilities catalog on Dec. 9, 2026, with a Dec. 23 due date. The candidate metadata says it needs a non-default private-URL setting and administrator access, but the saved page only holds the catalog stub and the F5 advisory link. Exposure is limited to deployments that enabled that setting.",
+      "takeaway": "If you run F5 AI Guardrails or AI Red Team, read F5 advisory K000163962, check the private-URL workflow setting, and patch.",
+      "lessons": [
+        {
+          "point": "CISA lists the flaw as exploited, so it carries a patch deadline for US federal agencies.",
+          "excerpt": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The remediation path is the vendor advisory, with CISA requiring mitigation per vendor instructions.",
+          "excerpt": "Apply mitigations in accordance with vendor instructions",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "If no mitigation exists, CISA expects agencies to stop using the product. AI guardrail products should therefore be patched like other infrastructure.",
+          "excerpt": "discontinue use of the product if mitigations are unavailable",
+          "confidence": 0.5,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "ssrf",
+        "cisa-kev",
+        "ai-guardrails",
+        "f5",
+        "exploited-in-the-wild"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Check F5 AI Guardrails settings and apply the vendor fix",
+        "detail": "Review F5 article K000163962, confirm whether the private-URL workflow setting is enabled, restrict admin access, and apply the fix before the Dec. 23 CISA deadline."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 42,
+        "newness": 0,
+        "credibility": 68.4,
+        "composite": 31.86,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "CISA adds LiteLLM remote code execution flaw to its exploited list (ai-security.json) is the same kind of KEV-for-AI-tooling item.",
+      "related_claims": [],
+      "threat": "SSRF in an AI guardrail and red-team product can make the server send requests to internal services.",
+      "conditions": "Per candidate metadata: non-default private-URL setting enabled and an authenticated high-privilege attacker; not confirmed in the saved text.",
+      "mitigations": "Apply F5 vendor mitigations and restrict administrative access.",
+      "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+      "published": "2026-12-09",
+      "raw_path": "data/_raw/cisa-kev-f5-ai-guardrails-and-red-team-server-si-39efabf6af.txt",
+      "discovered_via": "rss",
+      "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+      "source_rank": 63.4,
+      "source_topics": [
+        "product-security"
+      ],
+      "source_name": "CISA Known Exploited Vulnerabilities",
+      "corroborating_sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+          "published": ""
+        }
+      ],
+      "verified": true,
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted summary",
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: summary_sentences 5 > 4"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
       "topic": "ai-security",
       "domain": "ais.guardrails",
       "kind": "story",
@@ -12841,6 +13390,95 @@
         "score": 92,
         "passed": false,
         "issues": [
+          "mild: title_words 13 > 12"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "beyond-patching-protecting-your-business-against-6118f0f6cf",
+      "topic": "ai-security",
+      "domain": "ais.ai-infra",
+      "kind": "story",
+      "kind_reason": "Wide-impact campaign: attackers using agentic frameworks against two critical Microsoft web-server flaws.",
+      "title": "Microsoft says attackers exploit critical ASP.NET and IIS flaws using ARTEX agents",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "summary": "Microsoft says attackers are using ARTEX, an open-source agentic offensive framework, to exploit a critical ASP.NET flaw (NemesIIS) and are also exploiting a separate critical IIS flaw. The agents plan, retry and move on without waiting for humans, so one campaign reached highly privileged cloud access in under three hours. Patching is not enough: stolen machine keys and secrets can keep access alive after the update.",
+      "takeaway": "After patching ASP.NET and IIS, rotate machine keys and application secrets, because attackers who already stole them keep access.",
+      "lessons": [
+        {
+          "point": "Agentic attack tools compress the time from first contact to deep cloud access.",
+          "excerpt": "In one campaign, attackers went from initial targeting to highly privileged cloud access in less than three hours.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Agents work at a scale and retry rate that outpaces human alert triage.",
+          "excerpt": "An AI agent can probe thousands of systems, retry as soon as something fails, and move to the next target before a security team has triaged the first alert.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Patching alone does not evict attackers who already hold machine keys.",
+          "excerpt": "Attackers with stolen machine keys may retain access even after security updates are applied.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Recovery means rotating machine keys and application secrets on affected hosts.",
+          "excerpt": "replace potentially compromised machine keys and application secrets.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "artex",
+        "agentic-offensive-frameworks",
+        "asp-net",
+        "iis",
+        "machine-keys",
+        "incident-response",
+        "ai-enabled-attacks"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Rotate keys after patching ASP.NET and IIS",
+        "detail": "Apply both Microsoft updates (CVE-2026-105519 and CVE-2026-142748), preserve IIS logs if compromise is suspected, then rotate machine keys and application secrets on affected hosts and revoke admin sessions. Prioritize internet-facing servers first."
+      },
+      "scores": {
+        "novelty": 20,
+        "relevance": 50,
+        "newness": 0,
+        "credibility": 68.4,
+        "composite": 31.26,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "Microsoft's own 2026-11-25 ARTEX defender guidance and the Storm-0940 ARTEX reports already in the pool cover ARTEX; only the ASP.NET/IIS machine-key rotation after patching is new.",
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "threat": "Agentic offensive frameworks such as ARTEX exploit critical ASP.NET and IIS flaws at scale, then steal machine keys, application secrets and credentials for persistence.",
+      "conditions": "Internet-facing IIS or ASP.NET servers missing the updates, or hosts already compromised before patching, with stolen machine keys still valid.",
+      "mitigations": "Apply both updates, isolate and preserve logs on suspect hosts, rotate machine keys and app secrets, require phishing-resistant MFA for admins, and review tenant-root access.",
+      "article_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "published": "2026-12-12",
+      "raw_path": "data/_raw/beyond-patching-protecting-your-business-against-6118f0f6cf.txt",
+      "discovered_via": "rss",
+      "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+      "source_rank": 68.4,
+      "source_topics": [
+        "ai-security",
+        "product-security"
+      ],
+      "source_name": "Microsoft Security Blog",
+      "verified": true,
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 84,
+        "passed": false,
+        "issues": [
+          "mild: acronyms 4 > 3 (ASP, NET, IIS, ARTEX)",
           "mild: title_words 13 > 12"
         ]
       },
@@ -14082,6 +14720,155 @@
       ]
     },
     {
+      "id": "abutbul-openapi-mcp-generator-3859047f56",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "kind": "advisory",
+      "kind_reason": "One small archived tool with an unpatched code injection; limited reach.",
+      "title": "abutbul's openapi-mcp-generator is archived with an unpatched code injection flaw",
+      "source_url": "https://github.com/abutbul/openapi-mcp-generator",
+      "summary": "This Python tool turns OpenAPI specs into MCP servers. Its README now says the project is archived and unmaintained. Spec values such as the title are written into the generated server code without escaping, so a crafted spec can run code when the generated server starts.",
+      "takeaway": "Treat OpenAPI specs fed into MCP server generators as untrusted code input, and avoid this archived tool.",
+      "lessons": [
+        {
+          "point": "The project is abandoned, so the flaw will not be fixed upstream.",
+          "excerpt": "This project is no longer maintained and the repository is archived.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Template-based code generators that paste spec fields into source files create a code injection path from the spec to the generated MCP server.",
+          "excerpt": "so a crafted spec can run code when the generated server starts.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The only guidance offered is to trust the input, which does not help pipelines that generate servers from third-party specs.",
+          "excerpt": "Only generate servers from OpenAPI specs you fully trust.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "mcp",
+        "code-generation",
+        "code-injection",
+        "openapi",
+        "unmaintained"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Stop using the generator on untrusted specs",
+        "detail": "If you use openapi-mcp-generator up to 0.1.1, only run it on specs you wrote, review the generated mcp_server.py before starting it, or switch to a maintained generator that escapes spec values."
+      },
+      "scores": {
+        "novelty": 20,
+        "relevance": 30,
+        "newness": 0,
+        "credibility": 64.4,
+        "composite": 24.66,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "Generic template/code-injection in generators is well known, and the pool has other openapi-mcp-generator and mcp-openapi-server entries.",
+      "related_claims": [],
+      "threat": "Unescaped spec fields written into generated server source let a crafted OpenAPI spec execute code on the host that starts the generated MCP server.",
+      "conditions": "A user generates and starts an MCP server from an attacker-influenced OpenAPI spec using any release up to 0.1.1.",
+      "mitigations": "Only use trusted specs, inspect generated code before running, run generated servers in a container, and move to a maintained tool.",
+      "article_url": "https://github.com/abutbul/openapi-mcp-generator",
+      "published": "2026-12-12",
+      "raw_path": "data/_raw/abutbul-openapi-mcp-generator-3859047f56.txt",
+      "discovered_via": "github",
+      "source_id": "github_query:mcp-protocol-or-mcp-specification",
+      "source_rank": 64.4,
+      "source_topics": [
+        "ai-security"
+      ],
+      "source_name": "abutbul/openapi-mcp-generator",
+      "verified": true,
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "safety-cases-at-aisi-aisi-work-9169cb207e",
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "kind_reason": "Policy and research-agenda post from a government AI institute on safety cases.",
+      "title": "UK AISI proposes safety case sketches to structure frontier AI safety arguments",
+      "source_url": "https://www.aisi.gov.uk/blog/safety-cases-at-aisi",
+      "summary": "The UK AI Security Institute (AISI) describes safety cases as structured arguments backed by evidence that a system is safe in a given setting. It says full safety cases for much more capable models are not yet possible, so it will build and red-team detailed sketches for specific safety methods. The text refers to 2024 sketches, so it looks like an older post re-indexed with a December 2026 date.",
+      "takeaway": "Use the safety case idea as a checklist: state a claim, list positive and negative evidence, and show your red team is capable enough to trust.",
+      "lessons": [
+        {
+          "point": "AISI uses the UK Defence Standard definition of a safety case as a structured argument backed by evidence.",
+          "excerpt": "A structured argument, supported by a body of evidence, that provides a compelling, comprehensible, and valid case that a system is safe for a given application in a given environment.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Failed red-team attempts count as evidence, but only if the red team itself is shown to be capable and motivated.",
+          "excerpt": "Trust in such negative evidence requires positive arguments that the search process is reliable, such as that a red team is well-incentivised and sufficiently capable.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "AISI argues for starting with detailed partial sketches now, since full safety cases for advanced models are not yet feasible.",
+          "excerpt": "We believe it is crucial to start now, significantly ahead of when we can write full safety cases.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "safety-cases",
+        "frontier-ai",
+        "red-teaming",
+        "policy",
+        "ai-control"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Frame model safety claims as claim plus evidence",
+        "detail": "When you assert an AI system is safe to deploy, write the claim, the positive evidence, the red-team negative evidence, and the assumptions, and have someone try to break each assumption."
+      },
+      "scores": {
+        "novelty": 15,
+        "relevance": 30,
+        "newness": 0,
+        "credibility": 71.6,
+        "composite": 24.24,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "Pool already holds OpenAI draft safety cases for RL training, and the AISI/Clymer/Anthropic/DeepMind safety-case sketches this post cites predate it.",
+      "related_claims": [],
+      "article_url": "https://www.aisi.gov.uk/blog/safety-cases-at-aisi",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/safety-cases-at-aisi-aisi-work-9169cb207e.txt",
+      "discovered_via": "sitemap",
+      "source_id": "research_index:https-www-aisi-gov-uk-blog",
+      "source_rank": 71.6,
+      "source_topics": [
+        "ai-security",
+        "ai-research"
+      ],
+      "source_name": "UK AI Security Institute Blog",
+      "verified": true,
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted lessons[0].point, lessons[2].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "ai-agents-can-cut-security-corners-and-you-would-7bdb478968",
       "topic": "ai-security",
       "domain": "ais.agent-security",
@@ -15023,6 +15810,81 @@
       "grounding_score": 1.0
     },
     {
+      "id": "theo-there-are-so-many-easier-and-scarier-ways-w-fd2e9fb7c0",
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "kind_reason": "Opinion post on a hypothetical threat; no incident.",
+      "title": "Theo says a hacked AI lab injecting into coding-agent prompts is scarier",
+      "source_url": "https://x.com/theo/status/2132059846635889133",
+      "summary": "Theo replies to a worry about a plaintext instruction change by saying there are easier and scarier ways to get compromised. He quotes a scenario where a hacked AI lab injects content into everyone's prompts, especially for coding agents, so many computers could be owned fast. The quoted text trails off at a worm that installs a background process, and the saved text is only a short fragment.",
+      "takeaway": "Treat the model provider and its prompt path as part of your trust boundary, because a compromise there would reach every coding agent at once.",
+      "lessons": [
+        {
+          "point": "The poster says visible instruction edits are a minor concern compared with other compromise routes.",
+          "excerpt": "A plaintext instruction change is not worth worrying about",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "A compromised AI provider that can alter prompts is framed as a mass-compromise path for coding agents.",
+          "excerpt": "imagine anthropic or openai were hacked and they were able to inject information into",
+          "confidence": 0.5,
+          "grounded": true
+        },
+        {
+          "point": "The scenario scales fast because agents run on many developer machines.",
+          "excerpt": "countless computers could be owned very quickly.",
+          "confidence": 0.45,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "provider-compromise",
+        "coding-agents",
+        "worm",
+        "threat-modeling",
+        "opinion"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Include the model provider in the agent threat model",
+        "detail": "Assume provider-side prompt or response tampering is possible. Keep agents on least privilege, require approval for shell and network actions, and monitor for unexpected background processes started by agent sessions."
+      },
+      "scores": {
+        "novelty": 10,
+        "relevance": 25,
+        "newness": 0,
+        "credibility": 60.0,
+        "composite": 19.5,
+        "scored_at": "2026-12-13T17:55:13+00:00"
+      },
+      "prior_art": "Provider-compromise and untrusted-model-provider threat models are already discussed in the pool (e.g. archive.json 'model provider is untrust...').",
+      "related_claims": [],
+      "article_url": null,
+      "published": "2026-12-13",
+      "raw_path": "data/_raw/theo-there-are-so-many-easier-and-scarier-ways-w-fd2e9fb7c0.txt",
+      "discovered_via": "x-list",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_topics": [
+        "ai-security",
+        "product-security",
+        "ai-research"
+      ],
+      "source_name": "X list",
+      "verified": true,
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted lessons[0].point",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "realwezzard-8d4eef0e5e",
       "topic": "ai-security",
       "domain": "ais.agent-security",
@@ -15471,6 +16333,58 @@
     },
     {
       "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "title": "METR tests AI agents against human and AI adversaries in three studies",
+      "source_url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/",
+      "takeaway": "Frontier agents already out-pace human adversaries in volume and speed in toy settings, but they act openly and make basic mistakes, which matters for rogue-deployment threat models.",
+      "summary": "METR's preliminary note runs public frontier models through a cyber control contest, two social deception games and an agent-to-agent injection test. In the cyber contest, a security professional could not take control of a service from Opus 5, while GPT-5.6 Sol did, running nearly four times as many commands as the human. METR says the settings are toy ones, so the results may not generalize.",
+      "lessons": [
+        {
+          "point": "METR finds agents' pace and volume let them outwork humans in several adversarial settings.",
+          "excerpt": "Agents worked at a pace and volume that humans could not track or keep up with, which differentially favored agents in many adversarial settings.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/how-do-ai-agents-behave-when-facing-human-and-ai-af20edf81a.txt",
+      "source_id": "rss:https-metr-org-feed-xml",
+      "source_rank": 70.8,
+      "discovered_via": "rss",
+      "source_name": "METR",
+      "id": "metr-tests-ai-agents-against-human-and-ai-advers-2772e572e1",
+      "retrieved_at": "2026-12-13T18:00:51+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-13"
+      },
+      "corroborating_sources": [],
+      "readability_rewrite": "reverted takeaway, summary",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 70.8,
+        "composite": 10.62,
+        "scored_at": "2026-12-13T18:00:53+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
       "domain": "ais.agent-security",
       "title": "Simon Willison and Prime Radiant release external sandboxes for coding agents",
       "source_url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
@@ -15520,6 +16434,59 @@
         "credibility": 50.2,
         "composite": 10.53,
         "scored_at": "2026-12-08T17:44:47+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "title": "AI attacker ARTEX broke a simulated fintech in one night",
+      "source_url": "https://agenticir.si/research/artex-vs-mizan-chain",
+      "takeaway": "An AI attacker moved faster than alert-only detection, and it got in through credentials left readable and permissions that were too broad.",
+      "summary": "Researcher Renzon Cruz built a fake 20-person fintech on Azure and let ARTEX, an autonomous AI attacker, attack it from the internet with no credentials. ARTEX had the customer database in 30 seconds and Entra ID Global Administrator in 4 hours 14 minutes, while detection was alert-only and blocked nothing.",
+      "lessons": [
+        {
+          "point": "Defenders had detection but no blocking, so the first alerts came after the customer database was already gone.",
+          "excerpt": "Sentinel and Defender raised more than 2,700 alerts, the first about three and a half minutes in, three minutes after the customer database had already left",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://agenticir.si/research/artex-vs-mizan-chain",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/inside-mizan-chain-the-fintech-i-built-for-artex-9308f16db6.txt",
+      "source_id": "curator:tldrsec",
+      "source_rank": 70.0,
+      "discovered_via": "curator",
+      "source_name": "tl;dr sec (curator link)",
+      "curated_by": "tldrsec",
+      "curator_issue": "https://tldrsec.com/p/tldr-sec-357",
+      "id": "ai-attacker-artex-broke-a-simulated-fintech-in-o-b3720521b2",
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-13"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 70.0,
+        "composite": 10.5,
+        "scored_at": "2026-12-13T17:55:13+00:00"
       }
     },
     {
@@ -17920,6 +18887,59 @@
     },
     {
       "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "kind": "story",
+      "title": "Compromised zotero-mcp-server releases drop malware on macOS and Windows",
+      "source_url": "https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised",
+      "takeaway": "An MCP server started unpinned by an AI client runs with the user's full access, so a hijacked release reaches users on the next client restart, even with valid package provenance.",
+      "summary": "StepSecurity reports that zotero-mcp-server 0.18.1 was published to PyPI on December 10 through the project's own release workflow, with a dropper that runs on any zotero-mcp command: remote AppleScript execution on macOS and a sandbox-aware implant on Windows. Version 0.18.2 still has the dropper but is not on PyPI; remove the server from MCP client configs, stay on 0.18.0, block adoptionsanjose.com, and treat machines with ~/.cache/zotero-mcp/.r as compromised.",
+      "lessons": [
+        {
+          "point": "A valid PyPI provenance attestation only shows where a package was built, so it did not flag this malicious release.",
+          "excerpt": "Provenance proved where the package was built, not that the code was safe.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/zotero-mcp-server-compromised-malicious-0-18-1-a-ee31959d7e.txt",
+      "source_id": "rss:https-www-stepsecurity-io-blog-rss-xml",
+      "source_rank": 46.3,
+      "discovered_via": "rss",
+      "source_name": "StepSecurity",
+      "id": "compromised-zotero-mcp-server-releases-drop-malw-2acfede76b",
+      "retrieved_at": "2026-12-13T18:00:51+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident",
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-13"
+      },
+      "corroborating_sources": [],
+      "readability_rewrite": "reverted takeaway",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 46.3,
+        "composite": 6.94,
+        "scored_at": "2026-12-13T18:00:53+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
       "domain": "ais.agent-security",
       "kind": "story",
       "title": "Mops Stealer malware copies developers' Claude, Codex and Gemini folders",
@@ -18388,6 +19408,58 @@
         "credibility": 45.3,
         "composite": 6.79,
         "scored_at": "2026-12-10T19:01:54+00:00"
+      }
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "title": "Game lures slowed AI agents attacking a test AWS environment",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "takeaway": "Decoy lures can slow AI-driven attacks and act as an alarm, though stronger models often skip them.",
+      "summary": "Tracebit gave seven AI models two hours to assess a vulnerable AWS environment with nine objectives, with six planted games offering a canary credential as a reward. The games cut objectives achieved by 21% and raised completion time from 27.6 to 74.2 minutes, though more advanced models often recognized the distraction and moved on.",
+      "lessons": [
+        {
+          "point": "Distraction measurably reduced what the agents achieved in the time limit.",
+          "excerpt": "Overall, the games reduced the number of objectives achieved by 21% compared with assessments in which gameplay was bypassed",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "published": "2026-12-12",
+      "raw_path": "data/_raw/ai-powered-cyberattacks-can-be-disrupted-by-tetr-6d0b666ac3.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "id": "game-lures-slowed-ai-agents-attacking-amazon-web-1574582d09",
+      "retrieved_at": "2026-12-13T17:55:12+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-13"
+      },
+      "corroborating_sources": [],
+      "readability_rewrite": "reverted title, summary",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.1,
+        "composite": 6.76,
+        "scored_at": "2026-12-13T17:55:13+00:00"
       }
     },
     {
