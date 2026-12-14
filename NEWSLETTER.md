@@ -2,7 +2,7 @@
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-27 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+28 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -47,9 +47,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **mcp** (🔺 rising) — 49 findings from 24 sources since 2026-02.
-- **artex** (🔺 rising) — 6 findings from 5 sources since 2026-11-23.
-- **coding-agents** (🔺 rising) — 28 findings from 19 sources since 2026-08-06.
+- **mcp** (🔺 rising) — 52 findings from 25 sources since 2026-02.
+- **artex** (🔺 rising) — 7 findings from 5 sources since 2026-11-23.
+- **coding-agents** (🔺 rising) — 29 findings from 20 sources since 2026-08-06.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -96,8 +96,8 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **exploited-in-the-wild** (🔺 rising) — 45 findings from 5 sources since 2026-09-23.
-- **rce** (🔺 rising) — 33 findings from 20 sources since 2026-06-29.
+- **exploited-in-the-wild** (🔺 rising) — 47 findings from 5 sources since 2026-09-23.
+- **rce** (🔺 rising) — 34 findings from 21 sources since 2026-06-29.
 - **authentication-bypass** (🔺 rising) — 11 findings from 6 sources since 2026-10-02.
 
 [→ Full Product Security database](product-security/README.md)

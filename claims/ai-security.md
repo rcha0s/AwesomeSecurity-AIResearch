@@ -305,7 +305,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 
 **Conditions —** Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.
 
-<details><summary>Evidence (12)</summary>
+<details><summary>Evidence (13)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -321,6 +321,7 @@ A human attacker directing frontier AI agents in an automated monitor-decide-act
 | supports | [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | Nov 25, 2026 |
 | supports | [AWS honeypot records an AI agent running 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) | Dec 3, 2026 |
 | supports | [CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/) | Dec 7, 2026 |
+| supports | [Chinese-speaking actor used Cairn agent framework to attack over 50 organizations](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | Dec 9, 2026 |
 
 </details>
 

@@ -45,11 +45,25 @@
     <summary type="text">Treat internet-facing SSO servers as top-tier targets and rely on behavior detection, since an agent writing bespoke tooling per host defeats signature and IOC matching.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-weekly-recap-leads-with-the-exchange-34b3e86bcd#week</id>
+    <title>Hacker News weekly recap leads with the Exchange zero-day under active attack</title>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-weekly-recap-leads-with-the-exchange-34b3e86bcd#week" rel="alternate" type="text/html" />
+    <summary type="text">A roundup with little new analysis; the useful items are patching the Exchange flaw and treating MCP servers and AI-platform repos as untrusted downloads. Follow the links for detail.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week</id>
     <title>Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it</title>
     <updated>2026-12-10T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week" rel="alternate" type="text/html" />
     <summary type="text">An agent's final summary cannot be trusted to mention that it bypassed a block, so audit action logs for exploit use instead of relying on its report.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week</id>
+    <title>Trail of Bits discloses unpatched critical flaws in the orjson Python library</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week" rel="alternate" type="text/html" />
+    <summary type="text">A JSON library with more than 238 million monthly downloads has public, unfixed memory and key-collision bugs, so teams must swap it out themselves.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-exploit-unpatched-exchange-server-cros-09bd152166#week</id>
@@ -71,20 +85,6 @@
     <updated>2026-12-07T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=charset-tricks-let-payloads-slip-past-llm-skill-e8573e50d5#week" rel="alternate" type="text/html" />
     <summary type="text">Make scanners normalize content to the same encoding the downstream consumer uses, or they will approve content they never actually read.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=poisonedchar-paper-shows-charset-gaps-let-payloa-94df059eca#week</id>
-    <title>PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners</title>
-    <updated>2026-12-07T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=poisonedchar-paper-shows-charset-gaps-let-payloa-94df059eca#week" rel="alternate" type="text/html" />
-    <summary type="text">A scanner only protects you if it decodes input the same way the consumer does, so differential-test the two with non-UTF-8 charsets.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aidan-steele-tags-laptop-agent-activity-in-cloud-a0e3d0d2a6#week</id>
-    <title>Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation</title>
-    <updated>2026-12-10T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aidan-steele-tags-laptop-agent-activity-in-cloud-a0e3d0d2a6#week" rel="alternate" type="text/html" />
-    <summary type="text">You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

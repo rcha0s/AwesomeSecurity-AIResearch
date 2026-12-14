@@ -5,7 +5,9 @@
       "name": "NemesIIS (CVE-2026-142748) in ASP.NET on IIS",
       "headline": "A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.",
       "cves": [
-        "CVE-2026-142748"
+        "CVE-2026-142748",
+        "CVE-2026-105519",
+        "CVE-2026-145705"
       ],
       "disclosed": "2026-12-08",
       "updated": "2026-12-10",
@@ -38,9 +40,30 @@
         {
           "name": "SecurityWeek",
           "url": "https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/"
+        },
+        {
+          "name": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222"
+        },
+        {
+          "name": "Palo Alto Networks Unit 42",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+        },
+        {
+          "name": "Datadog Security Labs",
+          "url": "https://securitylabs.datadoghq.com/articles/nemesiis-exploitation-and-detection/"
+        },
+        {
+          "name": "Wiz",
+          "url": "https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor"
         }
       ],
-      "flag": "nemesiis-critical-unauthenticated-vulnerability-9f069cb4a1"
+      "flag": "nemesiis-critical-unauthenticated-vulnerability-9f069cb4a1",
+      "finding_id": "nemesiis-critical-unauthenticated-vulnerabilitie-2144e1bd9c"
     },
     {
       "id": "nemesiis-iis-aspnet",
