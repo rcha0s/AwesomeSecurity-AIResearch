@@ -2,7 +2,7 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_14 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [87 held for review](../REVIEW.md)._
+_14 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [89 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -10,11 +10,11 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 - **[Game lures slowed AI agents attacking a test AWS environment](https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/)**
 - **[METR tests AI agents against human and AI adversaries in three studies](https://metr.org/notes/2026-12-11-agents-vs-adversaries/)**
-- **[UK AISI proposes safety case sketches to structure frontier AI safety arguments](https://www.aisi.gov.uk/blog/safety-cases-at-aisi)**
 - **[AI attacker ARTEX broke a simulated fintech in one night](https://agenticir.si/research/artex-vs-mizan-chain)**
 - **[Latent Space tests three decision models as guards against hijacked tool calls](https://latent.space/p/decision-models-security/)**
 - **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839)**
 - **[Compromised zotero-mcp-server releases drop malware on macOS and Windows](https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised)**
+- **[Tracebit lures offensive AI agents into decoy video games](https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games)**
 - **[CISA lists F5 AI Guardrails and Red Team SSRF bug as exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-144435)**
 - **[Anthropic bars Claude from developing new attacks on widely used cryptography](https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html)**
 - **[Cyera researchers escape the Claude Cowork sandbox via a Linux flaw](https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork)**
@@ -216,7 +216,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation](agent-security/2026-12-aidan-steele-tags-laptop-agent-activity-in-cloudtrail-via-aw.md)** · composite **64.0** · Dec 10, 2026  
   You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.  
   _[tl;dr sec (curator link)](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html)_
-- **[ClickFix campaign turns the OpenCode coding agent into a data thief](agent-security/undated-clickfix-campaign-turns-the-opencode-coding-agent-into-a-dat.md)** · composite **55.26** · Dec 8, 2026 · 🔗 +1 sources  
+- **[ClickFix campaign turns the OpenCode coding agent into a data thief](agent-security/undated-clickfix-campaign-turns-the-opencode-coding-agent-into-a-dat.md)** · composite **55.26** · Dec 8, 2026 · 🔗 +2 sources  
   Treat coding agents as execution software: inventory them, control their configs and flag unexpected installs, since attackers can borrow them as a ready-made, trusted runtime.  
   _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_
 - **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](agent-security/2026-11-wiz-shows-artex-and-cairn-leak-numeric-intent-ids-into-victi.md)** · composite **54.87** · Nov 25, 2026  

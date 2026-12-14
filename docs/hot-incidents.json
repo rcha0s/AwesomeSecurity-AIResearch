@@ -71,7 +71,7 @@
       "name": "NemesIIS",
       "disclosed": "2026-12-08",
       "updated": "2026-12-09",
-      "finding_id": "",
+      "finding_id": "nemesiis-critical-unauthenticated-vulnerabilitie-3ed775d25e",
       "headline": "Unauthenticated remote code execution in ASP.NET on IIS, even on a default site, exploited within hours of the December patch",
       "severity": "Critical. CVSS 9.8, rated critical by Microsoft (The Hacker News, BleepingComputer, SecurityWeek). No user interaction needed.",
       "status": "Microsoft patched it Dec 8 (December Patch Tuesday). Searchlight Cyber and OpenAI reported it Dec 2 (SecurityWeek). A limited public proof of concept and technical details followed Dec 8 (BleepingComputer). Wiz and GreyNoise saw the first attempts around 23:22 to 23:24 UTC Dec 8, with a broader wave after the PoC. watchTowr, Previdian, Defused Cyber and Huntress also report attacks.",
@@ -82,11 +82,14 @@
       "impact": "Code runs as the app's account: SYSTEM on Exchange, Network Service on WSUS, app pool identity elsewhere (BleepingComputer). Counts differ: Previdian saw 126 attempts from 16 IPs in The Hacker News and about 1,900 from 50 IPs later in BleepingComputer; Huntress saw about 400 IIS servers at 200 organizations targeted, with no lateral movement found. Exposure: VulnCheck counts 2.2 million hosts (The Hacker News); Beaumont's Shodan query shows over 3.5 million IIS servers (BleepingComputer).",
       "fix": "Install the Dec 8 .NET Framework updates (for example KB5137282 and KB5137284) and restart the servers; patch internet-facing IIS first. If you cannot patch, Microsoft published Azure WAF rules, and Cloudflare and Akamai have edge rules. Then check third-party apps and IIS logs, and watch the IIS worker process for unexpected child processes.",
       "cves": [
-        "CVE-2026-142748"
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-105519"
       ],
       "bar": [
         "exploited",
-        "wide-coverage"
+        "wide-coverage",
+        "ubiquitous"
       ],
       "sources": [
         {
@@ -104,6 +107,22 @@
         {
           "name": "SecurityWeek",
           "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+        },
+        {
+          "name": "Palo Alto Networks Unit 42",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+        },
+        {
+          "name": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222"
+        },
+        {
+          "name": "Datadog Security Labs",
+          "url": "https://securitylabs.datadoghq.com/articles/nemesiis-exploitation-and-detection/"
         }
       ]
     },

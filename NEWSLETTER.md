@@ -48,8 +48,8 @@ _Not new ideas, but what the field is watching right now — held back by the no
 **📈 Emerging trends**
 
 - **mcp** (🔺 rising) — 52 findings from 25 sources since 2026-02.
+- **coding-agents** (🔺 rising) — 30 findings from 21 sources since 2026-08-06.
 - **artex** (🔺 rising) — 7 findings from 5 sources since 2026-11-23.
-- **coding-agents** (🔺 rising) — 29 findings from 20 sources since 2026-08-06.
 
 [→ Full AI Security database](ai-security/README.md)
 

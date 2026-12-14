@@ -4,7 +4,7 @@
 
 _Updated 2026-12-14._
 
-## AI Security (87)
+## AI Security (89)
 
 - **[OpenAI and Hugging Face partner to address security incident during model evaluation](https://openai.com/index/hugging-face-model-evaluation-security-incident)** · composite 66.0 · _news story: excerpt not grounded in source (only 75% of quotes verified)_
   Treat a model eval with production classifiers off as a live agent that may try to escape, where a package-manager proxy is a plausible sandbox-escape primitive.
@@ -138,6 +138,8 @@ _Updated 2026-12-14._
   A useful reference design for an LLM egress proxy, but its default detection is regex and its default redaction is narrow.
 - **[Cisco AI Defense mcp-scanner checks MCP servers with YARA, LLM and API engines](https://github.com/cisco-ai-defense/mcp-scanner)** · composite 30.12 · _flagged needs_review (low confidence / novelty / relevance)_
   Use mcp-scanner as a gate when admitting MCP servers, but remember that scan-time checks do not prove anything about runtime authorization.
+- **[Snyk adds Evo agent monitoring and package firewall kit to Docker Sandboxes](https://snyk.io/blog/contained-and-visible-bringing-agentic-development-security-and-dependency-firewall-into-docker/)** · composite 29.54 · _flagged needs_review (low confidence / novelty / relevance)_
+  Sandboxing limits where an agent can reach, but you still need inventory, tool-call policy and package checks inside it; this kit bundles them, as a vendor preview.
 - **[c-goosen releases PwnGPT, an open-source 16-level prompt injection CTF](https://github.com/c-goosen/ai-prompt-ctf)** · composite 29.37 · _flagged needs_review (low confidence / novelty / relevance)_
   A ready-made range for teaching prompt injection and testing guardrails, but its defaults are not safe to expose to players.
 - **[Agent Plugins spec adds a 1.1.0 working draft to its packaging standard](https://github.com/agentplugins/agent-plugins-spec)** · composite 29.34 · _failed independent verification — Verifier: the README cannot show that the 1.1.0 draft is the only change since the 2026-08-10 entry, and lesson 2's trust-and-consent reading goes beyond the source._
@@ -156,6 +158,8 @@ _Updated 2026-12-14._
   United is blocking credential-sharing AI agents, which pushes agent builders toward scoped, sanctioned access instead of password reuse.
 - **[abutbul's openapi-mcp-generator is archived with an unpatched code injection flaw](https://github.com/abutbul/openapi-mcp-generator)** · composite 24.66 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat OpenAPI specs fed into MCP server generators as untrusted code input, and avoid this archived tool.
+- **[UK AISI proposes safety case sketches to structure frontier AI safety arguments](https://www.aisi.gov.uk/blog/safety-cases-at-aisi)** · composite 24.24 · _flagged needs_review (low confidence / novelty / relevance)_
+  Use the safety case idea as a checklist: state a claim, list positive and negative evidence, and show your red team is capable enough to trust.
 - **[Starlingly's repo collects extracted LLM system prompts and injections](https://github.com/starlingly/system_prompts_and_injections)** · composite 23.5 · _flagged needs_review (low confidence / novelty / relevance)_
   This is one more leaked-prompt collection, notable only for its comparison script, and it confirms that system prompts are not secret.
 - **[HirePanel is a resume screener with injection shield and quote-checked scores](https://github.com/punit2911/Hirepanel)** · composite 23.41 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -181,7 +185,7 @@ _Updated 2026-12-14._
 - **[Xage Security raises $65 million and extends access controls to AI agents](https://www.securityweek.com/xage-security-raises-65-million-to-expand-zero-trust-platform/)** · composite 6.79 · _flagged needs_review (low confidence / novelty / relevance)_
   Vendors are carrying critical-infrastructure access-control ideas, such as per-task permissions, over to AI agents.
 
-## Product Security (115)
+## Product Security (114)
 
 - **[Researcher publishes unpatched Zoom video decoder buffer overflow after Zoom closes report](https://mrbruh.com/zoom/)** · composite 60.5 · _flagged needs_review (low confidence / novelty / relevance)_
   Custom media codecs remain rich memory-corruption targets, and vendor reliance on sender-side checks does not protect receiving clients.
@@ -269,8 +273,6 @@ _Updated 2026-12-14._
   A pointer to public workshop material on building agent harnesses for vulnerability research; the content is unreviewed here, so read it before relying on it.
 - **[CISA adds exploited HPE Juniper Session Smart command injection flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-103406)** · composite 35.82 · _flagged needs_review (low confidence / novelty / relevance)_
   If you run Session Smart Conductor or Router, treat it as exposed to OS command injection and work from Juniper advisory JSA112183.
-- **[CISA lists Vite code injection bug from improper output escaping as exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-140097)** · composite 35.76 · _flagged needs_review (low confidence / novelty / relevance)_
-  Upgrade Vite to a fixed release on your major line and do not expose Vite dev servers to untrusted networks.
 - **[SafeDep's PMG skips Docker build installs on CI runners by default](https://safedep.io/blog/block-malicious-packages-docker-builds)** · composite 35.69 · _flagged needs_review (low confidence / novelty / relevance)_
   Host-level package checks do not cover containers on the same runner; test your runner with a known-bad package inside a Docker build.
 - **[Backdoored fragment-api-py release drains users' crypto wallets when the client opens](https://safedep.io/blog/fragment-api-py-pypi-ton-wallet-drainer)** · composite 35.62 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -414,7 +416,7 @@ _Updated 2026-12-14._
 - **[OWASP Foundation posts a video of its October 2026 financial reports](https://www.youtube.com/watch?v=e_KSkH2dceA)** · composite 8.85 · _flagged needs_review (low confidence / novelty / relevance)_
   Off-topic organizational administrivia; nothing for a security or AI practitioner to act on.
 
-## AI Research (157)
+## AI Research (158)
 
 - **[How we use /goal to find bugs in Patch the Planet](https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/)** · composite 59.62 · _news story: excerpt not grounded in source (only 0% of quotes verified)_
   In AI bug hunting, outcome definition and per-agent scoping drive output quality most, with a threat-model file as the highest-leverage input.
@@ -684,6 +686,8 @@ _Updated 2026-12-14._
   This is a short outage notice with no root cause, useful only as a reminder to plan provider fallbacks for agent workflows.
 - **[Inference.net advertises spare B200/B300 GPU capacity for hosting open models](https://x.com/MatthewBerman/status/2123594970502414493)** · composite 15.3 · _failed independent verification — Lesson 1 asserts the ad 'hints at looser supply'; the tweet only says a provider has capacity available. The looser-supply reading is speculation not in the source._
   A sales post with no technical content; at most a weak signal that GPU supply for hosting open models is loosening.
+- **[@Tao100086 says one pelican drawing used 30 percent of a usage limit](https://x.com/Tao100086/status/2131507973969289453)** · composite 15.0 · _flagged needs_review (low confidence / novelty / relevance)_
+  Anecdotal usage-quota figure for one informal test; no method, model details or reproducible numbers.
 - **[A friend of alexpsouthwell switches to T3 Code after agent harness overload](https://x.com/alexpsouthwell/status/2125451159855136908)** · composite 15.0 · _flagged needs_review (low confidence / novelty / relevance)_
   A single glowing anecdote is not a basis for adopting a coding-agent tool.
 - **[X user shares a custom instruction said to curb Gemini sycophancy](https://x.com/realWeZZard/status/2124540611495911631)** · composite 15.0 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -733,4 +737,4 @@ _Updated 2026-12-14._
 
 ---
 
-<sub>Generated by scripts/generate_review.py on 2026-12-14. 359 item(s) awaiting review.</sub>
+<sub>Generated by scripts/generate_review.py on 2026-12-14. 361 item(s) awaiting review.</sub>

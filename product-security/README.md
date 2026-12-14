@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_12 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [115 held for review](../REVIEW.md)._
+_12 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [114 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -10,7 +10,9 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 - **[0day Rubbish open-sources Plumb, its AI zero-day hunting agent](https://0day-rubbish.com/blog)**
 - **[StepSecurity adds Terraform registry controls after two provider CI compromises](https://www.stepsecurity.io/blog/secure-registry-now-supports-the-terraform-registry-protect-your-infrastructure-from-compromised-providers-and-modules)**
+- **[Tracebit game lures slowed AI attack agents, cutting objectives met by 21%](https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/)**
 - **[Microsoft details Turla-linked ShadowWraith backdoor that runs C# in memory](https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html)**
+- **[CISA lists Vite code injection bug from improper output escaping as exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-140097)**
 - **[Trail of Bits finds unpatched critical flaws in orjson JSON library](https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/)**
 - **[FL Studio fixes code execution flaw triggered by crafted project files](https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/)**
 - **[Trail of Bits discloses unpatched critical flaws in the orjson Python library](https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/)**
@@ -30,6 +32,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch](https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/)**
 - **[Socket CTO discusses AI agents and package supply chain attacks on podcast](https://socket.dev/blog/changelog-ai-agents?utm_medium=feed)**
 - **[Cisco Secure Email Gateway root-access flaw is under active exploitation](https://www.theregister.com/patches/2026/12/10/cisco-secure-email-gateway-remote-code-execution-vuln-under-active-exploit-says-cisa/5315861)**
+- **[Exposed ransomware server shows attackers held 238 FortiGate firewalls across 27 countries](https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/)**
 - **[Apache HTTP Server 2.4.72 fixes critical mod_http2 flaw enabling possible code execution](https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html)**
 - **[Attackers probe Ivanti ITSM one day after critical remote-code-execution patch](https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html)**
 - **[Trail of Bits and OpenAI disclose unpatched code-execution flaws in orjson](https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html)**

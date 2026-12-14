@@ -19,6 +19,10 @@ Microsoft Threat Intelligence describes a ClickFix campaign aimed at cryptocurre
 - The prompt is framed as an emergency backup, which likely lowers model refusals. Model refusal is therefore not a dependable control. - _"likely added so the malicious task looks legitimate, decreasing model refusal rates"_
 - The attack ran on free-tier models, so the attacker's cost is near zero. - _"OpenCode was observed to be configured to use the free tier models to operate the attack"_
 - Cleanup must remove the extension, the AI task runner and the scheduled task. - _"Removing the extension alone does not eliminate its persistence mechanism."_
+- The agent is used as a remote-tasked operator on the victim machine, with prompts the attacker can change per device. - _"The AI agent component in the attack operates on the local computer running attacker-controlled prompts on the local device on a periodic basis"_
+- The prompt uses a pretext of an authorized emergency backup to keep the agent from stopping or asking questions, which Microsoft believes lowers model refusals. - _"It claims that system failure is imminent, presents the backup as already authorized, and directs the agent to proceed without asking questions or stopping."_
+- The attacker ran the agent on free-tier models, so the attack needs no paid API access. - _"OpenCode was observed to be configured to use the free tier models to operate the attack"_
+- Cleanup needs three removals plus a credential review, because the agent runner and scheduled task survive removal of the extension. - _"Removing the extension alone does not eliminate its persistence mechanism."_
 
 ## Threat · Conditions · Mitigations
 
@@ -31,8 +35,8 @@ Microsoft Threat Intelligence describes a ClickFix campaign aimed at cryptocurre
 **Topic:** AI Security  ·  **Domain:** Agent & Harness Security  
 **Source:** [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)  ·  **Retrieved:** 2026-12-09  
 **Scores:** Newness 0 · Novelty 60 · Relevance 90 · Credibility 68 · **Composite 55** _(each 0-100)_  
-**Tags:** `clickfix`, `opencode`, `coding-agent-abuse`, `browser-extension`, `infostealer`, `powershell`, `persistence`, `refusal-bypass`  
-**Also reported by:** [The Hacker News](https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html) _(+1 corroborating)_  
+**Tags:** `clickfix`, `opencode`, `coding-agent-abuse`, `browser-extension`, `infostealer`, `powershell`, `persistence`, `refusal-bypass`, `crypto-theft`  
+**Also reported by:** [The Hacker News](https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html), [SafeDep](https://safedep.io/blog/github-clickfix-cheat-campaign) _(+2 corroborating)_  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: ai-security entry on a fake free AI API that tricks OpenCode and Codex into installing StealC, and many ClickFix write-ups. None describe a legitimate coding agent used as the attacker's tasking runtime with per-device prompts.
 
 _Source: [https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_  ·  [← back to index](../README.md)
