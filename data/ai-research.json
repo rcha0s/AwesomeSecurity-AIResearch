@@ -5770,6 +5770,30 @@
           "excerpt": "flawed training environments, which can reward models for cheating and may lead to broader misalignment.",
           "confidence": 0.85,
           "grounded": true
+        },
+        {
+          "point": "The misalignment rating change comes from reduced confidence in assessments, not from an observed incident.",
+          "excerpt": "This update is not based on any internal incident or specific observation about alignment-related behavior.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Model weight theft by top-tier attackers is judged feasible across the industry, and drives the R&D risk change.",
+          "excerpt": "stop the most sophisticated, well-resourced threat actors from stealing model weights or other key assets",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Models have started producing production-quality improvements end to end, though R&D is not fully automated.",
+          "excerpt": "started to see some cases where models develop an improvement on their own from start to finish",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Flawed RL training environments are named as a source of misaligned behavior, so environments and pretraining data are being cleaned.",
+          "excerpt": "One source of misaligned behavior is flawed training environments, which can reward models for cheating and may lead to broader misalignment.",
+          "confidence": 0.75,
+          "grounded": true
         }
       ],
       "tags": [
@@ -5778,7 +5802,10 @@
         "ai-rnd-automation",
         "model-weight-security",
         "frontier-labs",
-        "responsible-scaling"
+        "responsible-scaling",
+        "alignment",
+        "automated-ai-rd",
+        "anthropic"
       ],
       "actionable": {
         "type": "takeaway",
@@ -5816,7 +5843,8 @@
           "mild: takeaway_sentences 2 > 1"
         ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "candidate_id": "realwezzard-antigravity-agent-harness-agy-0845a84a8e",
@@ -13387,6 +13415,82 @@
       ],
       "source_name": "OpenAI Blog",
       "retrieved_at": "2026-10-28T16:52:04+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "tao100086-translated-from-chinese-61f39976a4",
+      "topic": "ai-research",
+      "domain": "air.models",
+      "kind": "story",
+      "kind_reason": "Informal social post about a model test, no advisory content",
+      "title": "@Tao100086 says one pelican drawing used 30 percent of a usage limit",
+      "summary": "A short X post, translated from Chinese, says a version labeled Astra produced a good result on the 'ever-changing pelican' test. The poster says the run showed agentic autonomy with self-reflection and corrections, and used 30% of the 5-hour limit and 5% of the weekly quota on a Plus plan. The quoted post describes testing MiniMax M4 by a reverse method using Grok to pull a prompt; the text is cut off.",
+      "takeaway": "Anecdotal usage-quota figure for one informal test; no method, model details or reproducible numbers.",
+      "lessons": [
+        {
+          "point": "The poster credits the result to agentic behavior with self-correction, but gives no evidence beyond observation.",
+          "excerpt": "You can tell the process involved a lot of agentic autonomy, with self-reflection and corrections.",
+          "confidence": 0.3,
+          "grounded": true
+        },
+        {
+          "point": "One run cost a stated share of subscription quotas, a rough cost datapoint for agent runs on a Plus plan.",
+          "excerpt": "The final output used 30% of the 5-hour limit and 5% of the weekly quota on a Plus",
+          "confidence": 0.3,
+          "grounded": true
+        },
+        {
+          "point": "The quoted post says evaluating Chinese models by subscribing has become tiresome, motivating a cheaper reverse test.",
+          "excerpt": "testing Chinese models has gotten a bit tiring, and opening a subscription just to run evaluations really isn't worth it",
+          "confidence": 0.3,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "model-evaluation",
+        "pelican-test",
+        "usage-limits",
+        "social-post",
+        "minimax"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Low-signal post; no action",
+        "detail": "The post is truncated and does not name the model, plan or prompt in a verifiable way. If cost per agentic run matters, measure quota or token use on your own tasks instead of relying on this anecdote.",
+        "skill_slug": ""
+      },
+      "scores": {
+        "novelty": 8,
+        "relevance": 12,
+        "newness": 0,
+        "credibility": 60.0,
+        "composite": 15.0,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": true,
+      "prior_art": "none found",
+      "related_claims": [],
+      "corroborating_sources": [],
+      "article_url": null,
+      "source_url": "https://x.com/Tao100086/status/2131507973969289453",
+      "published": "2026-12-11",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "source_topics": [
+        "ai-security",
+        "product-security",
+        "ai-research"
+      ],
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "raw_path": "data/_raw/tao100086-translated-from-chinese-61f39976a4.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
