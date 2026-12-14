@@ -227,29 +227,32 @@ def _ids(pool: object) -> set[str]:
     return {e["id"] for e in rows if isinstance(e, dict) and isinstance(e.get("id"), str)}
 
 
-def dedupe_across_pools(merged: dict[str, object], ours: str) -> None:
-    """Drop a PR row whose id main holds in a different pool, and not in this one.
+def dedupe_across_pools(merged: dict[str, object], base: str, ours: str) -> None:
+    """Drop a PR-added row whose id main holds in a different pool, and not in this one.
 
-    Two scans can route one story to different topics, and main can move an entry
-    between pools. Main's copy is the published one, and the same id in two pools fails
-    the integrity eval ("appears 2 times"). A row without a string id, or whose id main
-    holds nowhere, is never touched."""
+    Two scans can route one story to different topics. Main's copy is the published
+    one, and the same id in two pools fails the integrity eval ("appears 2 times"). A
+    row without a string id, or whose id main holds nowhere, is never touched.
+
+    If the id was already in the base's copy of this pool, main moved an entry the PR
+    also changed (an unchanged one would have merged away), and dropping the row would
+    lose the PR's edit silently: the rebuild is refused for a human instead."""
     on_main = {path: _ids(blob(ours, path)) for path in POOLS}
     anywhere = set().union(*on_main.values())
     for path in POOLS:
         pool = merged.get(path)
         if not (isinstance(pool, dict) and isinstance(pool.get("entries"), list)):
             continue
-        pool["entries"] = [
-            e
-            for e in pool["entries"]
-            if not (
-                isinstance(e, dict)
-                and isinstance(e.get("id"), str)
-                and e["id"] in anywhere
-                and e["id"] not in on_main[path]
-            )
-        ]
+        was_here = _ids(blob(base, path))
+        kept = []
+        for e in pool["entries"]:
+            i = e.get("id") if isinstance(e, dict) else None
+            if isinstance(i, str) and i in anywhere and i not in on_main[path]:
+                if i in was_here:
+                    raise RebuildError(f"{i}: main moved it out of {path} and the PR changed it")
+                continue
+            kept.append(e)
+        pool["entries"] = kept
 
 
 def finish_pools(merged: dict[str, object], base: str, ours: str) -> None:
@@ -257,7 +260,7 @@ def finish_pools(merged: dict[str, object], base: str, ours: str) -> None:
     sys.path.insert(0, str(ROOT / "scripts"))
     import rerank  # imported for its sort key only; rerank.main never runs
 
-    dedupe_across_pools(merged, ours)
+    dedupe_across_pools(merged, base, ours)
     for path in POOLS:
         pool = merged.get(path)
         if isinstance(pool, dict) and isinstance(pool.get("entries"), list):
