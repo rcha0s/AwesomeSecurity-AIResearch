@@ -2,7 +2,7 @@
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-23 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+24 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -48,8 +48,8 @@ _Not new ideas, but what the field is watching right now — held back by the no
 **📈 Emerging trends**
 
 - **mcp** (🔺 rising) — 47 findings from 24 sources since 2026-02.
+- **coding-agents** (🔺 rising) — 29 findings from 20 sources since 2026-08-06.
 - **artex** (🔺 rising) — 6 findings from 5 sources since 2026-11-23.
-- **coding-agents** (🔺 rising) — 28 findings from 19 sources since 2026-08-06.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -78,6 +78,9 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 _Not new ideas, but what the field is watching right now — held back by the novelty gate, surfaced by the editorial pass for being timely and teachable._
 
+- **[Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/)**
+  Patch all three IIS/ASP.NET CVEs, then rotate ASP.NET machineKeys, because attackers are already stealing them to keep access after patching.
+  _Why now: Default IIS/ASP.NET installs exploited within hours of disclosure, covered by 17 outlets; the lesson to rotate ASP.NET machineKeys after patching is concrete and urgent. · newsworthy · widely-reported · cve · active-exploitation · timely · high-relevance_
 - **[TeamViewer patches critical remote code execution chain in its clients, details withheld](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/)**
   Update TeamViewer clients now; the server-side restriction blocks new connections to unpatched devices but is not a substitute for patching.
   _Why now: CVSS 10.0 remote code execution chain in a widely deployed remote-access client, patched today, with a concrete vendor-side mitigation and details withheld: patch now. · newsworthy · cve · timely · high-relevance_
@@ -90,15 +93,12 @@ _Not new ideas, but what the field is watching right now — held back by the no
 - **[Attackers exploit Rejetto HFS flaw to relay attacks on Check Point servers](https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html)**
   Patch Rejetto HFS (fixed July 2026) and TYPO3, and treat any internet-facing HFS host as a possible relay into your other systems.
   _Why now: CISA-listed exploited flaws (Rejetto HFS weak-PRNG admin-cookie forgery, TYPO3) with a compromised HFS host used as a relay against Check Point servers; teaches that small file servers are attack relays. · cve · active-exploitation · widely-reported · timely_
-- **[Anthropic model finds pre-boot code execution flaw in EDK II firmware](https://www.anthropic.com/research/server-firmware-vulnerability)**
-  AI-speed bug discovery outruns firmware patch pipelines, so shrink pre-boot network exposure now instead of waiting for vendor updates.
-  _Why now: AI-found 2008-era firmware flaw (CVE-2026-97631) reported by multiple outlets this week; teaches that fuzzed legacy code is no longer presumed safe and that firmware patch lag means operators must cut exposure. · trending · widely-reported · cve · high-relevance_
 
 **📈 Emerging trends**
 
-- **exploited-in-the-wild** (🔺 rising) — 43 findings from 5 sources since 2026-09-23.
-- **rce** (🔺 rising) — 31 findings from 19 sources since 2026-06-29.
-- **ci-cd** (🔺 rising) — 15 findings from 12 sources since 2026-07-15.
+- **exploited-in-the-wild** (🔺 rising) — 46 findings from 6 sources since 2026-09-23.
+- **rce** (🔺 rising) — 32 findings from 20 sources since 2026-06-29.
+- **supply-chain** (🔺 rising) — 60 findings from 28 sources since 2026-06-30.
 
 [→ Full Product Security database](product-security/README.md)
 

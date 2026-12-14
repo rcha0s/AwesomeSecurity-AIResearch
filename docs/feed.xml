@@ -10,6 +10,13 @@
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nemesiis-critical-unauthenticated-vulnerabilitie-3ed775d25e#week</id>
+    <title>Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nemesiis-critical-unauthenticated-vulnerabilitie-3ed775d25e#week" rel="alternate" type="text/html" />
+    <summary type="text">Patch all three IIS/ASP.NET CVEs, then rotate ASP.NET machineKeys, because attackers are already stealing them to keep access after patching.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nemesiis-cve-2026-142748-critical-remote-code-ex-e098e3e0ba#week</id>
     <title>NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure</title>
     <updated>2026-12-09T00:00:00Z</updated>
@@ -24,11 +31,25 @@
     <summary type="text">Confirm the Exchange emergency mitigation is actually applied on every server, especially any where it was removed or blocked after the July update, and retire unsupported 2016/2019 servers.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=clickfix-campaign-targets-crypto-users-with-ai-c-dec03590bd#week</id>
+    <title>ClickFix campaign turns the OpenCode coding agent into a data thief</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=clickfix-campaign-targets-crypto-users-with-ai-c-dec03590bd#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat coding agents as execution software: inventory them, control their configs and flag unexpected installs, since attackers can borrow them as a ready-made, trusted runtime.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587#week</id>
     <title>CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator</title>
     <updated>2026-12-07T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587#week" rel="alternate" type="text/html" />
     <summary type="text">Treat internet-facing SSO servers as top-tier targets and rely on behavior detection, since an agent writing bespoke tooling per host defeats signature and IOC matching.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-critical-orjson-python-library-flaws-a-a543ca321f#week</id>
+    <title>Trail of Bits discloses unpatched critical flaws in Python library orjson</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unpatched-critical-orjson-python-library-flaws-a-a543ca321f#week" rel="alternate" type="text/html" />
+    <summary type="text">A JSON library with 238 million monthly downloads has public, unfixed memory-safety and key-substitution bugs, so check your dependency tree for orjson now.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=portswigger-finds-chrome-157-race-that-bypasses-b2663e69f8#week</id>
@@ -38,11 +59,11 @@
     <summary type="text">Browser downgrade protections can be raced; defenders should not treat HTTPS-First as a hard guarantee against HTTP-only origins.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=clickfix-campaign-targets-crypto-users-with-ai-c-dec03590bd#week</id>
-    <title>ClickFix campaign turns the OpenCode coding agent into a data thief</title>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=clickfix-campaign-targets-crypto-users-with-ai-c-dec03590bd#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat coding agents as execution software: inventory them, control their configs and flag unexpected installs, since attackers can borrow them as a ready-made, trusted runtime.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=charset-tricks-let-payloads-slip-past-llm-skill-e8573e50d5#week</id>
+    <title>Charset tricks let payloads slip past LLM skill and knowledge scanners</title>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=charset-tricks-let-payloads-slip-past-llm-skill-e8573e50d5#week" rel="alternate" type="text/html" />
+    <summary type="text">Make scanners normalize content to the same encoding the downstream consumer uses, or they will approve content they never actually read.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aikido-alleges-attackers-stole-hashicorp-release-978da8deb2#week</id>
@@ -52,39 +73,18 @@
     <summary type="text">Treat vendor-signed releases as unverified until the vendor confirms credential rotation: pin known-good versions and cross-check install instructions.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=what-you-scan-is-not-what-you-consume-charset-in-9d8ba1e022#week</id>
+    <title>Researchers show charset tricks let payloads slip past LLM pipeline security scanners</title>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=what-you-scan-is-not-what-you-consume-charset-in-9d8ba1e022#week" rel="alternate" type="text/html" />
+    <summary type="text">Scan the exact decoded text the model will see; a scanner that reads a different charset than the consumer can be bypassed by re-encoding.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hundreds-of-fake-windows-app-github-repos-push-c-26253d2695#week</id>
     <title>Hundreds of fake Windows-app GitHub repos push ClickFix infostealers</title>
     <updated>2026-12-07T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hundreds-of-fake-windows-app-github-repos-push-c-26253d2695#week" rel="alternate" type="text/html" />
     <summary type="text">Treat GitHub star counts and github.io download pages as untrusted, and block or alert on PowerShell commands pasted from web pages.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=palo-alto-networks-gets-two-ai-security-papers-i-0ae3e62b01#week</id>
-    <title>Palo Alto Networks gets two AI security papers into NeurIPS 2026</title>
-    <updated>2026-12-07T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=palo-alto-networks-gets-two-ai-security-papers-i-0ae3e62b01#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat LLM judges and reward models as attack surfaces and test them adversarially, as you would a guardrail.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=windows-iis2bleed-flaw-lets-hackers-steal-asp-ne-003d175ef8#week</id>
-    <title>IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE</title>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=windows-iis2bleed-flaw-lets-hackers-steal-asp-ne-003d175ef8#week" rel="alternate" type="text/html" />
-    <summary type="text">Install the December 2026 updates, rotate machineKeys on any server that may have been exposed, and disable HTTP/2 and HTTP/3 if you cannot patch.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=teamviewer-patches-critical-remote-code-executio-d26e085df0#week</id>
-    <title>TeamViewer patches critical remote code execution chain in its clients, details withheld</title>
-    <updated>2026-12-07T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=teamviewer-patches-critical-remote-code-executio-d26e085df0#week" rel="alternate" type="text/html" />
-    <summary type="text">Update TeamViewer clients now; the server-side restriction blocks new connections to unpatched devices but is not a substitute for patching.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=scaling-a-coordinated-response-to-critical-vulne-f314773d31#week</id>
-    <title>OpenAI describes using Codex to trace and mitigate shared-software vulnerabilities</title>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=scaling-a-coordinated-response-to-critical-vulne-f314773d31#week" rel="alternate" type="text/html" />
-    <summary type="text">When one flaw sits in shared software, test each affected product separately, because exposure and the needed privileges can differ.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

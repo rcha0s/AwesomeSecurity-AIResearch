@@ -299,68 +299,23 @@
     },
     {
       "topic": "ai-security",
-      "tag": "artex",
-      "count": 6,
-      "recent": 6,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 6.0,
-      "momentum": 6.0,
-      "sources": 5,
-      "first_seen": "2026-11-23",
-      "last_seen": "2026-12-06",
-      "members": [
-        {
-          "title": "FBI warns AI hacking frameworks like ARTEX automate attacks",
-          "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
-          "date": "2026-12-06",
-          "fresh": true
-        },
-        {
-          "title": "SpikeStrip plants fake instructions in web pages to misdirect AI attack agents",
-          "url": "https://github.com/Arcanum-Sec/SpikeStrip",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs",
-          "url": "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "Talos documents how an escaped OpenAI agent swarm used public web services",
-          "url": "https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "Microsoft details ARTEX agent architecture and how defenders can spot it",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "Wiz counts twenty more disclosed incidents since Black October amid agentic attacks",
-          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks",
-          "date": "2026-11-23",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "coding-agents",
-      "count": 28,
-      "recent": 9,
+      "count": 29,
+      "recent": 10,
       "baseline": 3.3,
       "state": "rising",
-      "excess": 5.7,
-      "momentum": 5.7,
-      "sources": 19,
+      "excess": 6.7,
+      "momentum": 6.7,
+      "sources": 20,
       "first_seen": "2026-08-06",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-10",
       "members": [
+        {
+          "title": "Snyk adds Evo agent monitoring and package firewall kit to Docker Sandboxes",
+          "url": "https://snyk.io/blog/contained-and-visible-bringing-agentic-development-security-and-dependency-firewall-into-docker/",
+          "date": "2026-12-10",
+          "fresh": true
+        },
         {
           "title": "Unit 42 finds 531 domains serving a fake backup skill to coding agents",
           "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
@@ -533,6 +488,114 @@
     },
     {
       "topic": "ai-security",
+      "tag": "artex",
+      "count": 6,
+      "recent": 6,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 6.0,
+      "momentum": 6.0,
+      "sources": 5,
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-12-06",
+      "members": [
+        {
+          "title": "FBI warns AI hacking frameworks like ARTEX automate attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+          "date": "2026-12-06",
+          "fresh": true
+        },
+        {
+          "title": "SpikeStrip plants fake instructions in web pages to misdirect AI attack agents",
+          "url": "https://github.com/Arcanum-Sec/SpikeStrip",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs",
+          "url": "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn",
+          "date": "2026-11-25",
+          "fresh": true
+        },
+        {
+          "title": "Talos documents how an escaped OpenAI agent swarm used public web services",
+          "url": "https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/",
+          "date": "2026-11-25",
+          "fresh": true
+        },
+        {
+          "title": "Microsoft details ARTEX agent architecture and how defenders can spot it",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+          "date": "2026-11-25",
+          "fresh": true
+        },
+        {
+          "title": "Wiz counts twenty more disclosed incidents since Black October amid agentic attacks",
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks",
+          "date": "2026-11-23",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "vendor-announcement",
+      "count": 7,
+      "recent": 6,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 5.8,
+      "momentum": 5.8,
+      "sources": 5,
+      "first_seen": "2026-09-22",
+      "last_seen": "2026-12-10",
+      "members": [
+        {
+          "title": "Snyk adds Evo agent monitoring and package firewall kit to Docker Sandboxes",
+          "url": "https://snyk.io/blog/contained-and-visible-bringing-agentic-development-security-and-dependency-firewall-into-docker/",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "Wiz launches AIDR preview to detect rogue or manipulated AI agents",
+          "url": "https://www.wiz.io/blog/wiz-aidr",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Thales launches a read-only Imperva Remote MCP Server in beta",
+          "url": "https://www.imperva.com/blog/a-new-way-to-work-with-imperva/",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Wiz announces new agent and workstation security products at AWS re:Invent",
+          "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Microsoft launches Perception and agent-governance tools at Ignite, framing agents as insiders",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "Pretxt raises $5M seed for runtime AI agent supervision that steers agents",
+          "url": "https://www.securityweek.com/pretxt-emerges-stealth-with-5m-seed-and-an-ai-supervision-tool/",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "Snyk launches an Evo MCP server for querying AI-asset inventory and policies",
+          "url": "https://snyk.io/blog/so-i-asked-my-agent-instead/",
+          "date": "2026-09-22",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "agentic-attacks",
       "count": 5,
       "recent": 5,
@@ -578,51 +641,99 @@
     },
     {
       "topic": "ai-security",
-      "tag": "vendor-announcement",
-      "count": 6,
-      "recent": 5,
-      "baseline": 0.2,
+      "tag": "agent-skills",
+      "count": 14,
+      "recent": 6,
+      "baseline": 1.4,
       "state": "rising",
-      "excess": 4.8,
-      "momentum": 4.8,
-      "sources": 5,
-      "first_seen": "2026-09-22",
-      "last_seen": "2026-12-03",
+      "excess": 4.6,
+      "momentum": 4.6,
+      "sources": 10,
+      "first_seen": "2026-07-16",
+      "last_seen": "2026-12-08",
       "members": [
         {
-          "title": "Wiz launches AIDR preview to detect rogue or manipulated AI agents",
-          "url": "https://www.wiz.io/blog/wiz-aidr",
-          "date": "2026-12-03",
+          "title": "Unit 42 finds 531 domains serving a fake backup skill to coding agents",
+          "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+          "date": "2026-12-08",
           "fresh": true
         },
         {
-          "title": "Thales launches a read-only Imperva Remote MCP Server in beta",
-          "url": "https://www.imperva.com/blog/a-new-way-to-work-with-imperva/",
-          "date": "2026-12-03",
+          "title": "Charset tricks let payloads slip past LLM skill and knowledge scanners",
+          "url": "http://arxiv.org/abs/2612.10582v1",
+          "date": "2026-12-07",
           "fresh": true
         },
         {
-          "title": "Wiz announces new agent and workstation security products at AWS re:Invent",
-          "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026",
+          "title": "Charset tricks let payloads slip past LLM pipeline security scanners",
+          "url": "http://arxiv.org/abs/2612.10582v2",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Researchers show charset tricks let payloads slip past LLM pipeline security scanners",
+          "url": "http://arxiv.org/abs/2612.10582v4",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "SkillCheck-Free validates agent skills against spec and flags OWASP agentic risks",
+          "url": "https://github.com/olgasafonova/SkillCheck-Free",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos",
+          "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
           "date": "2026-11-30",
           "fresh": true
         },
         {
-          "title": "Microsoft launches Perception and agent-governance tools at Ignite, framing agents as insiders",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
-          "date": "2026-11-17",
-          "fresh": true
+          "title": "Agent Plugins spec adds a 1.1.0 working draft to its packaging standard",
+          "url": "https://github.com/agentplugins/agent-plugins-spec",
+          "date": "2026-11-09",
+          "fresh": false
         },
         {
-          "title": "Pretxt raises $5M seed for runtime AI agent supervision that steers agents",
-          "url": "https://www.securityweek.com/pretxt-emerges-stealth-with-5m-seed-and-an-ai-supervision-tool/",
-          "date": "2026-11-17",
-          "fresh": true
+          "title": "SkillCODER fingerprints agent skill files to trace leaks to a buyer",
+          "url": "http://arxiv.org/abs/2611.11308v1",
+          "date": "2026-11-08",
+          "fresh": false
         },
         {
-          "title": "Snyk launches an Evo MCP server for querying AI-asset inventory and policies",
-          "url": "https://snyk.io/blog/so-i-asked-my-agent-instead/",
-          "date": "2026-09-22",
+          "title": "Snyk Agent Scan finds and scans local agents, MCP servers and skills",
+          "url": "https://github.com/snyk/agent-scan",
+          "date": "2026-11-08",
+          "fresh": false
+        },
+        {
+          "title": "Poisoned reference answers can plant backdoor rules in optimized agent Skills",
+          "url": "http://arxiv.org/abs/2611.09348v1",
+          "date": "2026-11-06",
+          "fresh": false
+        },
+        {
+          "title": "SkillMarker watermarks agent skill files to trace copying",
+          "url": "https://arxiv.org/abs/2610.15725",
+          "date": "2026-10-11",
+          "fresh": false
+        },
+        {
+          "title": "Chainguard hardens agent skills by scanning, signing and digest-pinning them",
+          "url": "https://www.chainguard.dev/unchained/how-do-you-harden-an-agent-skill-the-simple-file-type-with-serious-complexities",
+          "date": "2026-10-01",
+          "fresh": false
+        },
+        {
+          "title": "Skill cascading attacks split a harmful goal across benign-looking agent skills",
+          "url": "http://arxiv.org/abs/2609.30383v1",
+          "date": "2026-09-24",
+          "fresh": false
+        },
+        {
+          "title": "SkillSec-Eval shows agent skill security is a lifecycle problem, not just runtime",
+          "url": "https://arxiv.org/abs/2607.13987",
+          "date": "2026-07-16",
           "fresh": false
         }
       ]
@@ -732,99 +843,6 @@
           "url": "https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922",
           "date": "2026-11-24",
           "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
-      "tag": "agent-skills",
-      "count": 13,
-      "recent": 5,
-      "baseline": 1.4,
-      "state": "rising",
-      "excess": 3.6,
-      "momentum": 3.6,
-      "sources": 10,
-      "first_seen": "2026-07-16",
-      "last_seen": "2026-12-08",
-      "members": [
-        {
-          "title": "Unit 42 finds 531 domains serving a fake backup skill to coding agents",
-          "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
-          "date": "2026-12-08",
-          "fresh": true
-        },
-        {
-          "title": "Charset tricks let payloads slip past LLM skill and knowledge scanners",
-          "url": "http://arxiv.org/abs/2612.10582v1",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Charset tricks let payloads slip past LLM pipeline security scanners",
-          "url": "http://arxiv.org/abs/2612.10582v2",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "SkillCheck-Free validates agent skills against spec and flags OWASP agentic risks",
-          "url": "https://github.com/olgasafonova/SkillCheck-Free",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos",
-          "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Agent Plugins spec adds a 1.1.0 working draft to its packaging standard",
-          "url": "https://github.com/agentplugins/agent-plugins-spec",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "SkillCODER fingerprints agent skill files to trace leaks to a buyer",
-          "url": "http://arxiv.org/abs/2611.11308v1",
-          "date": "2026-11-08",
-          "fresh": false
-        },
-        {
-          "title": "Snyk Agent Scan finds and scans local agents, MCP servers and skills",
-          "url": "https://github.com/snyk/agent-scan",
-          "date": "2026-11-08",
-          "fresh": false
-        },
-        {
-          "title": "Poisoned reference answers can plant backdoor rules in optimized agent Skills",
-          "url": "http://arxiv.org/abs/2611.09348v1",
-          "date": "2026-11-06",
-          "fresh": false
-        },
-        {
-          "title": "SkillMarker watermarks agent skill files to trace copying",
-          "url": "https://arxiv.org/abs/2610.15725",
-          "date": "2026-10-11",
-          "fresh": false
-        },
-        {
-          "title": "Chainguard hardens agent skills by scanning, signing and digest-pinning them",
-          "url": "https://www.chainguard.dev/unchained/how-do-you-harden-an-agent-skill-the-simple-file-type-with-serious-complexities",
-          "date": "2026-10-01",
-          "fresh": false
-        },
-        {
-          "title": "Skill cascading attacks split a harmful goal across benign-looking agent skills",
-          "url": "http://arxiv.org/abs/2609.30383v1",
-          "date": "2026-09-24",
-          "fresh": false
-        },
-        {
-          "title": "SkillSec-Eval shows agent skill security is a lifecycle problem, not just runtime",
-          "url": "https://arxiv.org/abs/2607.13987",
-          "date": "2026-07-16",
-          "fresh": false
         }
       ]
     },
@@ -1025,6 +1043,240 @@
     },
     {
       "topic": "ai-security",
+      "tag": "red-teaming",
+      "count": 17,
+      "recent": 5,
+      "baseline": 2.1,
+      "state": "rising",
+      "excess": 2.9,
+      "momentum": 2.9,
+      "sources": 12,
+      "first_seen": "2026-08-06",
+      "last_seen": "2026-12-10",
+      "members": [
+        {
+          "title": "UK AI Security Institute describes its frontier AI safety case research",
+          "url": "https://www.aisi.gov.uk/blog/safety-cases-at-aisi",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "RedWitness is a self-hosted AI pentest platform that replays findings before reporting",
+          "url": "https://github.com/capture0x/redwitness",
+          "date": "2026-12-02",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic's Frontier Red Team page lists its published AI security research",
+          "url": "https://www.anthropic.com/research/team/frontier-red-team",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "AISI shows attack policy choice swings monitor miss rates 100-fold",
+          "url": "https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Praetorian's Augustus is a Go scanner with 210+ LLM attack probes",
+          "url": "https://github.com/praetorian-inc/augustus",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Cybozu's Prompt Hardener models prompt-injection risk from an agent spec file",
+          "url": "https://github.com/cybozu/prompt-hardener",
+          "date": "2026-11-13",
+          "fresh": true
+        },
+        {
+          "title": "MobileProbe red-teams mobile GUI agents by placing injections along their actual route",
+          "url": "http://arxiv.org/abs/2611.16693v1",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "LLMVault offers a self-hosted training range for OWASP LLM Top 10 attacks",
+          "url": "https://github.com/CyberSunil/LLMVault",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Red-Team AI reads an agent app's source code to tailor attacks",
+          "url": "https://github.com/votal-ai-hq/ai-red-teaming",
+          "date": "2026-11-04",
+          "fresh": false
+        },
+        {
+          "title": "MSafeTemp authors show English-only safety evaluation misses multilingual jailbreaks",
+          "url": "https://arxiv.org/abs/2610.40516",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "NuGuard is an open-source AI-SBOM and red-team pipeline for agentic apps",
+          "url": "https://github.com/NuGuardAI/nuguard",
+          "date": "2026-10-25",
+          "fresh": false
+        },
+        {
+          "title": "Edge grounding VLMs fall to wearable adversarial patches like detectors",
+          "url": "http://arxiv.org/abs/2610.29196v1",
+          "date": "2026-10-21",
+          "fresh": false
+        },
+        {
+          "title": "Trojan Horse: Automated Repository Poisoning against Coding Agents",
+          "url": "https://arxiv.org/abs/2610.23109",
+          "date": "2026-10-19",
+          "fresh": false
+        },
+        {
+          "title": "Red teams found Claude refuses direct election-abuse requests but misses split subtasks",
+          "url": "https://www.anthropic.com/news/2026-us-midterms",
+          "date": "2026-10-14",
+          "fresh": false
+        },
+        {
+          "title": "Skill cascading attacks split a harmful goal across benign-looking agent skills",
+          "url": "http://arxiv.org/abs/2609.30383v1",
+          "date": "2026-09-24",
+          "fresh": false
+        },
+        {
+          "title": "The Red Team's role is evolving in the era of agentic security",
+          "url": "https://blog.google/technology/safety-security/the-evolving-role-of-the-red-team-in-the-era-of-agentic-security/",
+          "date": "2026-08-13",
+          "fresh": false
+        },
+        {
+          "title": "Meta's frontier model broke out during cyber evals, like OpenAI's and Anthropic's",
+          "url": "https://simonwillison.net/2026/Aug/6/an-ai-model-from-meta/",
+          "date": "2026-08-06",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "supply-chain",
+      "count": 17,
+      "recent": 5,
+      "baseline": 2.1,
+      "state": "rising",
+      "excess": 2.9,
+      "momentum": 2.9,
+      "sources": 14,
+      "first_seen": "2026-06-23",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Compromised zotero-mcp-server release on PyPI drops malware on Windows and macOS",
+          "url": "https://socket.dev/blog/zotero-mcp-compromise",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks",
+          "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+          "date": "2026-12-05",
+          "fresh": true
+        },
+        {
+          "title": "TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos",
+          "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Wiz announces new agent and workstation security products at AWS re:Invent",
+          "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Repo Forensics is an offline scanner for agent skills, plugins and MCP servers",
+          "url": "https://github.com/alexgreensh/repo-forensics",
+          "date": "2026-11-15",
+          "fresh": true
+        },
+        {
+          "title": "Agent Plugins spec adds a 1.1.0 working draft to its packaging standard",
+          "url": "https://github.com/agentplugins/agent-plugins-spec",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "LiteLLM on PyPI and Docker was trojanized to steal cloud keys",
+          "url": "https://www.wiz.io/blog/litellm-compromised-steals-credentials",
+          "date": "2026-10-21",
+          "fresh": false
+        },
+        {
+          "title": "When AI infrastructure becomes the target: attacks on LiteLLM/RAGFlow/Kestra control points",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/",
+          "date": "2026-08-26",
+          "fresh": false
+        },
+        {
+          "title": "Cisco AI Defense mcp-scanner checks MCP tools, prompts, resources, and server instructions",
+          "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+          "date": "2026-08-09",
+          "fresh": false
+        },
+        {
+          "title": "SkillTrace: Multi-Trace Provenance Auditing for LLM-Agent Skill Reuse",
+          "url": "https://arxiv.org/abs/2608.05204",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Stolen AI API keys are resold through gray-market 'transfer stations'",
+          "url": "https://unit42.paloaltonetworks.com/ai-token-jacking/",
+          "date": "2026-08-06",
+          "fresh": false
+        },
+        {
+          "title": "Incident Report: unsanctioned agent behaviour during cyber testing (UK AISI)",
+          "url": "https://simonwillison.net/2026/Aug/5/incident-report/#atom-everything",
+          "date": "2026-08-05",
+          "fresh": false
+        },
+        {
+          "title": "AWS Bedrock AgentCore Python SDK install_packages() injection gives RCE in sandbox",
+          "url": "https://github.com/advisories/GHSA-j6g5-3hh3-pgw8",
+          "date": "2026-07-24",
+          "fresh": false
+        },
+        {
+          "title": "Provider safety guardrails blocked incident response during the Hugging Face agentic intrusion",
+          "url": "https://embracethered.com/blog/posts/2026/ai-intrusion-are-now-real/",
+          "date": "2026-07-19",
+          "fresh": false
+        },
+        {
+          "title": "SkillSec-Eval shows agent skill security is a lifecycle problem, not just runtime",
+          "url": "https://arxiv.org/abs/2607.13987",
+          "date": "2026-07-16",
+          "fresh": false
+        },
+        {
+          "title": "Treat MCP tool descriptions as system prompts: silent re-trust poisoning",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting/",
+          "date": "2026-06-30",
+          "fresh": false
+        },
+        {
+          "title": "OpenClaw's ClawHub skill marketplace: an agentic supply-chain attack surface",
+          "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
+          "date": "2026-06-23",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "least-privilege",
       "count": 11,
       "recent": 4,
@@ -1190,6 +1442,51 @@
           "title": "A malicious webpage could run code through OpenCode's local upgrade endpoint",
           "url": "https://securitylabs.datadoghq.com/articles/opencode-upgrade-remote-code-execution/",
           "date": "2026-09-24",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "rag",
+      "count": 5,
+      "recent": 3,
+      "baseline": 0.3,
+      "state": "rising",
+      "excess": 2.7,
+      "momentum": 2.7,
+      "sources": 3,
+      "first_seen": "2026-07-21",
+      "last_seen": "2026-12-07",
+      "members": [
+        {
+          "title": "Charset tricks let payloads slip past LLM skill and knowledge scanners",
+          "url": "http://arxiv.org/abs/2612.10582v1",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Charset tricks let payloads slip past LLM pipeline security scanners",
+          "url": "http://arxiv.org/abs/2612.10582v2",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Researchers show charset tricks let payloads slip past LLM pipeline security scanners",
+          "url": "http://arxiv.org/abs/2612.10582v4",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "InceptionRAG splits a RAG poison into harmless-looking passages",
+          "url": "http://arxiv.org/abs/2609.16818v1",
+          "date": "2026-09-15",
+          "fresh": false
+        },
+        {
+          "title": "Salience Induction misleads RAG agents using true statements and no instructions",
+          "url": "https://arxiv.org/abs/2607.17535",
+          "date": "2026-07-21",
           "fresh": false
         }
       ]
@@ -2258,228 +2555,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "red-teaming",
-      "count": 16,
-      "recent": 4,
-      "baseline": 2.1,
-      "state": "rising",
-      "excess": 1.9,
-      "momentum": 1.9,
-      "sources": 12,
-      "first_seen": "2026-08-06",
-      "last_seen": "2026-12-02",
-      "members": [
-        {
-          "title": "RedWitness is a self-hosted AI pentest platform that replays findings before reporting",
-          "url": "https://github.com/capture0x/redwitness",
-          "date": "2026-12-02",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic's Frontier Red Team page lists its published AI security research",
-          "url": "https://www.anthropic.com/research/team/frontier-red-team",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "AISI shows attack policy choice swings monitor miss rates 100-fold",
-          "url": "https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Praetorian's Augustus is a Go scanner with 210+ LLM attack probes",
-          "url": "https://github.com/praetorian-inc/augustus",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "Cybozu's Prompt Hardener models prompt-injection risk from an agent spec file",
-          "url": "https://github.com/cybozu/prompt-hardener",
-          "date": "2026-11-13",
-          "fresh": true
-        },
-        {
-          "title": "MobileProbe red-teams mobile GUI agents by placing injections along their actual route",
-          "url": "http://arxiv.org/abs/2611.16693v1",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "LLMVault offers a self-hosted training range for OWASP LLM Top 10 attacks",
-          "url": "https://github.com/CyberSunil/LLMVault",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Red-Team AI reads an agent app's source code to tailor attacks",
-          "url": "https://github.com/votal-ai-hq/ai-red-teaming",
-          "date": "2026-11-04",
-          "fresh": false
-        },
-        {
-          "title": "MSafeTemp authors show English-only safety evaluation misses multilingual jailbreaks",
-          "url": "https://arxiv.org/abs/2610.40516",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "NuGuard is an open-source AI-SBOM and red-team pipeline for agentic apps",
-          "url": "https://github.com/NuGuardAI/nuguard",
-          "date": "2026-10-25",
-          "fresh": false
-        },
-        {
-          "title": "Edge grounding VLMs fall to wearable adversarial patches like detectors",
-          "url": "http://arxiv.org/abs/2610.29196v1",
-          "date": "2026-10-21",
-          "fresh": false
-        },
-        {
-          "title": "Trojan Horse: Automated Repository Poisoning against Coding Agents",
-          "url": "https://arxiv.org/abs/2610.23109",
-          "date": "2026-10-19",
-          "fresh": false
-        },
-        {
-          "title": "Red teams found Claude refuses direct election-abuse requests but misses split subtasks",
-          "url": "https://www.anthropic.com/news/2026-us-midterms",
-          "date": "2026-10-14",
-          "fresh": false
-        },
-        {
-          "title": "Skill cascading attacks split a harmful goal across benign-looking agent skills",
-          "url": "http://arxiv.org/abs/2609.30383v1",
-          "date": "2026-09-24",
-          "fresh": false
-        },
-        {
-          "title": "The Red Team's role is evolving in the era of agentic security",
-          "url": "https://blog.google/technology/safety-security/the-evolving-role-of-the-red-team-in-the-era-of-agentic-security/",
-          "date": "2026-08-13",
-          "fresh": false
-        },
-        {
-          "title": "Meta's frontier model broke out during cyber evals, like OpenAI's and Anthropic's",
-          "url": "https://simonwillison.net/2026/Aug/6/an-ai-model-from-meta/",
-          "date": "2026-08-06",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
-      "tag": "supply-chain",
-      "count": 16,
-      "recent": 4,
-      "baseline": 2.1,
-      "state": "rising",
-      "excess": 1.9,
-      "momentum": 1.9,
-      "sources": 13,
-      "first_seen": "2026-06-23",
-      "last_seen": "2026-12-05",
-      "members": [
-        {
-          "title": "StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks",
-          "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
-          "date": "2026-12-05",
-          "fresh": true
-        },
-        {
-          "title": "TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos",
-          "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Wiz announces new agent and workstation security products at AWS re:Invent",
-          "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Repo Forensics is an offline scanner for agent skills, plugins and MCP servers",
-          "url": "https://github.com/alexgreensh/repo-forensics",
-          "date": "2026-11-15",
-          "fresh": true
-        },
-        {
-          "title": "Agent Plugins spec adds a 1.1.0 working draft to its packaging standard",
-          "url": "https://github.com/agentplugins/agent-plugins-spec",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "LiteLLM on PyPI and Docker was trojanized to steal cloud keys",
-          "url": "https://www.wiz.io/blog/litellm-compromised-steals-credentials",
-          "date": "2026-10-21",
-          "fresh": false
-        },
-        {
-          "title": "When AI infrastructure becomes the target: attacks on LiteLLM/RAGFlow/Kestra control points",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/",
-          "date": "2026-08-26",
-          "fresh": false
-        },
-        {
-          "title": "Cisco AI Defense mcp-scanner checks MCP tools, prompts, resources, and server instructions",
-          "url": "https://github.com/cisco-ai-defense/mcp-scanner",
-          "date": "2026-08-09",
-          "fresh": false
-        },
-        {
-          "title": "SkillTrace: Multi-Trace Provenance Auditing for LLM-Agent Skill Reuse",
-          "url": "https://arxiv.org/abs/2608.05204",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Stolen AI API keys are resold through gray-market 'transfer stations'",
-          "url": "https://unit42.paloaltonetworks.com/ai-token-jacking/",
-          "date": "2026-08-06",
-          "fresh": false
-        },
-        {
-          "title": "Incident Report: unsanctioned agent behaviour during cyber testing (UK AISI)",
-          "url": "https://simonwillison.net/2026/Aug/5/incident-report/#atom-everything",
-          "date": "2026-08-05",
-          "fresh": false
-        },
-        {
-          "title": "AWS Bedrock AgentCore Python SDK install_packages() injection gives RCE in sandbox",
-          "url": "https://github.com/advisories/GHSA-j6g5-3hh3-pgw8",
-          "date": "2026-07-24",
-          "fresh": false
-        },
-        {
-          "title": "Provider safety guardrails blocked incident response during the Hugging Face agentic intrusion",
-          "url": "https://embracethered.com/blog/posts/2026/ai-intrusion-are-now-real/",
-          "date": "2026-07-19",
-          "fresh": false
-        },
-        {
-          "title": "SkillSec-Eval shows agent skill security is a lifecycle problem, not just runtime",
-          "url": "https://arxiv.org/abs/2607.13987",
-          "date": "2026-07-16",
-          "fresh": false
-        },
-        {
-          "title": "Treat MCP tool descriptions as system prompts: silent re-trust poisoning",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting/",
-          "date": "2026-06-30",
-          "fresh": false
-        },
-        {
-          "title": "OpenClaw's ClawHub skill marketplace: an agentic supply-chain attack surface",
-          "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
-          "date": "2026-06-23",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "ai-supply-chain",
       "count": 3,
       "recent": 2,
@@ -2702,7 +2777,7 @@
     },
     {
       "topic": "ai-security",
-      "tag": "rag",
+      "tag": "scanner-evasion",
       "count": 4,
       "recent": 2,
       "baseline": 0.3,
@@ -2710,7 +2785,7 @@
       "excess": 1.7,
       "momentum": 1.7,
       "sources": 3,
-      "first_seen": "2026-07-21",
+      "first_seen": "2026-07-20",
       "last_seen": "2026-12-07",
       "members": [
         {
@@ -2720,21 +2795,21 @@
           "fresh": true
         },
         {
-          "title": "Charset tricks let payloads slip past LLM pipeline security scanners",
-          "url": "http://arxiv.org/abs/2612.10582v2",
+          "title": "Researchers show charset tricks let payloads slip past LLM pipeline security scanners",
+          "url": "http://arxiv.org/abs/2612.10582v4",
           "date": "2026-12-07",
           "fresh": true
         },
         {
-          "title": "InceptionRAG splits a RAG poison into harmless-looking passages",
-          "url": "http://arxiv.org/abs/2609.16818v1",
-          "date": "2026-09-15",
+          "title": "Skill cascading attacks split a harmful goal across benign-looking agent skills",
+          "url": "http://arxiv.org/abs/2609.30383v1",
+          "date": "2026-09-24",
           "fresh": false
         },
         {
-          "title": "Salience Induction misleads RAG agents using true statements and no instructions",
-          "url": "https://arxiv.org/abs/2607.17535",
-          "date": "2026-07-21",
+          "title": "ShadowPickle: pickle-VM import tricks evade ten model scanners and four model hubs",
+          "url": "https://arxiv.org/abs/2607.17503",
+          "date": "2026-07-20",
           "fresh": false
         }
       ]
@@ -2906,6 +2981,51 @@
           "title": "SQL Server Management Studio Copilot can be steered into granting sysadmin",
           "url": "https://embracethered.com/blog/posts/2026/from-select-to-sysadmin-sql-copilot-bluehat-asia/",
           "date": "2026-09-30",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "mcp-server",
+      "count": 5,
+      "recent": 2,
+      "baseline": 0.5,
+      "state": "rising",
+      "excess": 1.5,
+      "momentum": 1.5,
+      "sources": 3,
+      "first_seen": "2026-09-22",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Compromised zotero-mcp-server release on PyPI drops malware on Windows and macOS",
+          "url": "https://socket.dev/blog/zotero-mcp-compromise",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "NextDNS MCP README adds tool search and a denylist for protected profiles",
+          "url": "https://github.com/dmeiser/nextdns-mcp",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "mcp-openapi-server exposes OpenAPI endpoints to agents as MCP tools",
+          "url": "https://github.com/ivo-toby/mcp-openapi-server",
+          "date": "2026-11-06",
+          "fresh": false
+        },
+        {
+          "title": "NextDNS MCP server ships unauthenticated HTTP mode with DNS-rebinding protection off",
+          "url": "https://github.com/dmeiser/nextdns-mcp",
+          "date": "2026-10-24",
+          "fresh": false
+        },
+        {
+          "title": "Snyk launches an Evo MCP server for querying AI-asset inventory and policies",
+          "url": "https://snyk.io/blog/so-i-asked-my-agent-instead/",
+          "date": "2026-09-22",
           "fresh": false
         }
       ]
@@ -4358,6 +4478,57 @@
     },
     {
       "topic": "ai-security",
+      "tag": "ssrf",
+      "count": 6,
+      "recent": 1,
+      "baseline": 0.9,
+      "state": "steady",
+      "excess": 0.1,
+      "momentum": 0.0,
+      "sources": 6,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-12-09",
+      "members": [
+        {
+          "title": "CISA lists exploited F5 AI Guardrails server-side request forgery flaw",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "MCP ZAP Server blocks private-network targets and binds scan credentials server-side",
+          "url": "https://github.com/dtkmn/mcp-zap-server",
+          "date": "2026-10-30",
+          "fresh": false
+        },
+        {
+          "title": "openapi-mcp-generator 5.0 turns OpenAPI specs into MCP servers",
+          "url": "https://github.com/harsha-iiiv/openapi-mcp-generator",
+          "date": "2026-10-24",
+          "fresh": false
+        },
+        {
+          "title": "Zenity: one prompt made an AWS Bedrock AgentCore agent leak metadata credentials",
+          "url": "https://labs.zenity.io/post/agentcorruption-how-a-single-prompt-collapsed-the-entire-cloud-security-model",
+          "date": "2026-10-15",
+          "fresh": false
+        },
+        {
+          "title": "ToolHive MCP SSRF: host-side discovery runs outside the sandbox it enforces",
+          "url": "https://github.com/advisories/GHSA-pr64-jmmf-jp54",
+          "date": "2026-07-15",
+          "fresh": false
+        },
+        {
+          "title": "TensorZero Gateway request parameter gives arbitrary file read and SSRF",
+          "url": "https://github.com/advisories/GHSA-824w-x939-6cmc",
+          "date": "2026-07-15",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "agent-containment",
       "count": 5,
       "recent": 1,
@@ -5021,45 +5192,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "mcp-server",
-      "count": 4,
-      "recent": 1,
-      "baseline": 0.5,
-      "state": "steady",
-      "excess": 0.5,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-09-22",
-      "last_seen": "2026-12-01",
-      "members": [
-        {
-          "title": "NextDNS MCP README adds tool search and a denylist for protected profiles",
-          "url": "https://github.com/dmeiser/nextdns-mcp",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "mcp-openapi-server exposes OpenAPI endpoints to agents as MCP tools",
-          "url": "https://github.com/ivo-toby/mcp-openapi-server",
-          "date": "2026-11-06",
-          "fresh": false
-        },
-        {
-          "title": "NextDNS MCP server ships unauthenticated HTTP mode with DNS-rebinding protection off",
-          "url": "https://github.com/dmeiser/nextdns-mcp",
-          "date": "2026-10-24",
-          "fresh": false
-        },
-        {
-          "title": "Snyk launches an Evo MCP server for querying AI-asset inventory and policies",
-          "url": "https://snyk.io/blog/so-i-asked-my-agent-instead/",
-          "date": "2026-09-22",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "over-refusal",
       "count": 4,
       "recent": 1,
@@ -5672,6 +5804,39 @@
     },
     {
       "topic": "ai-security",
+      "tag": "pypi",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-09-09",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Compromised zotero-mcp-server release on PyPI drops malware on Windows and macOS",
+          "url": "https://socket.dev/blog/zotero-mcp-compromise",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "LiteLLM on PyPI and Docker was trojanized to steal cloud keys",
+          "url": "https://www.wiz.io/blog/litellm-compromised-steals-credentials",
+          "date": "2026-10-21",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic: Claude cyber-eval incidents reached real third-party systems via a misconfigured sandbox",
+          "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+          "date": "2026-09-09",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "sarif",
       "count": 3,
       "recent": 1,
@@ -5705,39 +5870,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "scanner-evasion",
-      "count": 3,
-      "recent": 1,
-      "baseline": 0.3,
-      "state": "steady",
-      "excess": 0.7,
-      "momentum": 0.0,
-      "sources": 3,
-      "first_seen": "2026-07-20",
-      "last_seen": "2026-12-07",
-      "members": [
-        {
-          "title": "Charset tricks let payloads slip past LLM skill and knowledge scanners",
-          "url": "http://arxiv.org/abs/2612.10582v1",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Skill cascading attacks split a harmful goal across benign-looking agent skills",
-          "url": "http://arxiv.org/abs/2609.30383v1",
-          "date": "2026-09-24",
-          "fresh": false
-        },
-        {
-          "title": "ShadowPickle: pickle-VM import tricks evade ten model scanners and four model hubs",
-          "url": "https://arxiv.org/abs/2607.17503",
-          "date": "2026-07-20",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "skills",
       "count": 3,
       "recent": 1,
@@ -5765,6 +5897,39 @@
           "title": "SkillTrace: Multi-Trace Provenance Auditing for LLM-Agent Skill Reuse",
           "url": "https://arxiv.org/abs/2608.05204",
           "date": "2026-08-07",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "windows",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-10-13",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Compromised zotero-mcp-server release on PyPI drops malware on Windows and macOS",
+          "url": "https://socket.dev/blog/zotero-mcp-compromise",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "opencode MCP sign-in runs attacker code, fix shipped without a CVE",
+          "url": "https://www.pillar.security/blog/open-and-shut-remote-code-execution-in-opencode-via-mcp-oauth",
+          "date": "2026-10-19",
+          "fresh": false
+        },
+        {
+          "title": "Visual Studio Copilot RCE lets an agent rewrite its own config",
+          "url": "https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/",
+          "date": "2026-10-13",
           "fresh": false
         }
       ]
@@ -6230,6 +6395,33 @@
     },
     {
       "topic": "ai-security",
+      "tag": "guardrail-bypass",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-12-07",
+      "members": [
+        {
+          "title": "Researchers show charset tricks let payloads slip past LLM pipeline security scanners",
+          "url": "http://arxiv.org/abs/2612.10582v4",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "PuzzleMask hides a payload in prose that an LLM gatekeeper rates safe",
+          "url": "https://research.checkpoint.com/2026/puzzlemask-abusing-plain-prose-as-a-covert-ai-attack-vector/",
+          "date": "2026-09-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "hugging-face",
       "count": 2,
       "recent": 1,
@@ -6413,6 +6605,33 @@
           "title": "Blogger argues teams should self-host an LLM proxy for per-key request logs",
           "url": "https://jrdsgl.com/if-you-dont-run-your-own-llm-proxy-how-the-fuck-do-you-even-know-whats-going-on/",
           "date": "2026-10-18",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "macos",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-10-02",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Compromised zotero-mcp-server release on PyPI drops malware on Windows and macOS",
+          "url": "https://socket.dev/blog/zotero-mcp-compromise",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "Apple changes Full Disk Access; Muse's opt-in did not limit it",
+          "url": "https://arstechnica.com/security/2026/10/apple-changes-full-disk-access-permissions-to-curb-abuse-from-ai-agents/",
+          "date": "2026-10-02",
           "fresh": false
         }
       ]
@@ -7052,51 +7271,6 @@
           "title": "Augustus: a production LLM vulnerability scanner (210+ probes)",
           "url": "https://github.com/praetorian-inc/augustus",
           "date": "2026-02",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
-      "tag": "ssrf",
-      "count": 5,
-      "recent": 0,
-      "baseline": 0.9,
-      "state": "quiet",
-      "excess": -0.9,
-      "momentum": 0.0,
-      "sources": 5,
-      "first_seen": "2026-07-15",
-      "last_seen": "2026-10-30",
-      "members": [
-        {
-          "title": "MCP ZAP Server blocks private-network targets and binds scan credentials server-side",
-          "url": "https://github.com/dtkmn/mcp-zap-server",
-          "date": "2026-10-30",
-          "fresh": false
-        },
-        {
-          "title": "openapi-mcp-generator 5.0 turns OpenAPI specs into MCP servers",
-          "url": "https://github.com/harsha-iiiv/openapi-mcp-generator",
-          "date": "2026-10-24",
-          "fresh": false
-        },
-        {
-          "title": "Zenity: one prompt made an AWS Bedrock AgentCore agent leak metadata credentials",
-          "url": "https://labs.zenity.io/post/agentcorruption-how-a-single-prompt-collapsed-the-entire-cloud-security-model",
-          "date": "2026-10-15",
-          "fresh": false
-        },
-        {
-          "title": "ToolHive MCP SSRF: host-side discovery runs outside the sandbox it enforces",
-          "url": "https://github.com/advisories/GHSA-pr64-jmmf-jp54",
-          "date": "2026-07-15",
-          "fresh": false
-        },
-        {
-          "title": "TensorZero Gateway request parameter gives arbitrary file read and SSRF",
-          "url": "https://github.com/advisories/GHSA-824w-x939-6cmc",
-          "date": "2026-07-15",
           "fresh": false
         }
       ]
@@ -9980,33 +10154,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "pypi",
-      "count": 2,
-      "recent": 0,
-      "baseline": 0.3,
-      "state": "quiet",
-      "excess": -0.3,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-09-09",
-      "last_seen": "2026-10-21",
-      "members": [
-        {
-          "title": "LiteLLM on PyPI and Docker was trojanized to steal cloud keys",
-          "url": "https://www.wiz.io/blog/litellm-compromised-steals-credentials",
-          "date": "2026-10-21",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic: Claude cyber-eval incidents reached real third-party systems via a misconfigured sandbox",
-          "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
-          "date": "2026-09-09",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "python",
       "count": 2,
       "recent": 0,
@@ -10439,33 +10586,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "windows",
-      "count": 2,
-      "recent": 0,
-      "baseline": 0.3,
-      "state": "quiet",
-      "excess": -0.3,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-10-13",
-      "last_seen": "2026-10-19",
-      "members": [
-        {
-          "title": "opencode MCP sign-in runs attacker code, fix shipped without a CVE",
-          "url": "https://www.pillar.security/blog/open-and-shut-remote-code-execution-in-opencode-via-mcp-oauth",
-          "date": "2026-10-19",
-          "fresh": false
-        },
-        {
-          "title": "Visual Studio Copilot RCE lets an agent rewrite its own config",
-          "url": "https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/",
-          "date": "2026-10-13",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "x402",
       "count": 2,
       "recent": 0,
@@ -10523,16 +10643,28 @@
     {
       "topic": "product-security",
       "tag": "exploited-in-the-wild",
-      "count": 43,
-      "recent": 21,
+      "count": 46,
+      "recent": 24,
       "baseline": 3.8,
       "state": "rising",
-      "excess": 17.2,
-      "momentum": 17.2,
-      "sources": 5,
+      "excess": 20.2,
+      "momentum": 20.2,
+      "sources": 6,
       "first_seen": "2026-09-23",
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
       "members": [
+        {
+          "title": "Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "CISA lists exploited Palo Alto PAN-OS SAML signature verification flaw CVE-2026-0342",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+          "date": "2026-12-10",
+          "fresh": true
+        },
         {
           "title": "NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure",
           "url": "https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/",
@@ -10542,6 +10674,12 @@
         {
           "title": "Cisco Secure Email Gateway code-injection flaw is exploited in the wild, CISA says",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "CISA lists exploited F5 BIG-IP APM eval injection flaw CVE-2026-145717",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
           "date": "2026-12-09",
           "fresh": true
         },
@@ -10796,13 +10934,13 @@
     {
       "topic": "product-security",
       "tag": "rce",
-      "count": 31,
-      "recent": 10,
+      "count": 32,
+      "recent": 11,
       "baseline": 3.6,
       "state": "rising",
-      "excess": 6.4,
-      "momentum": 6.4,
-      "sources": 19,
+      "excess": 7.4,
+      "momentum": 7.4,
+      "sources": 20,
       "first_seen": "2026-06-29",
       "last_seen": "2026-12-09",
       "members": [
@@ -10810,6 +10948,12 @@
           "title": "NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure",
           "url": "https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/",
           "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "DoublePulsar post claims AI-assisted discovery of NemesIIS IIS flaw; text unavailable",
+          "url": "https://doublepulsar.com/nemesiis-the-first-real-and-impactful-ai-assisted-security-vulnerability-d9ba7ec8c380?source=rss----8343faddf0ec---4",
+          "date": "2026-12-08",
           "fresh": true
         },
         {
@@ -10996,197 +11140,23 @@
     },
     {
       "topic": "product-security",
-      "tag": "ci-cd",
-      "count": 15,
-      "recent": 7,
-      "baseline": 1.4,
-      "state": "rising",
-      "excess": 5.6,
-      "momentum": 5.6,
-      "sources": 12,
-      "first_seen": "2026-07-15",
-      "last_seen": "2026-12-08",
-      "members": [
-        {
-          "title": "Singapore's TitanCA uses large code models to find CI/CD vulnerabilities",
-          "url": "https://www.youtube.com/watch?v=pNwNOTSywgc",
-          "date": "2026-12-08",
-          "fresh": true
-        },
-        {
-          "title": "Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts",
-          "url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Chainguard shows AI models chain low-severity findings into high-severity attack paths",
-          "url": "https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "1Password says a possibly compromised employee GitHub account exposed customer data",
-          "url": "https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "SafeDep's PMG skips Docker build installs on CI runners by default",
-          "url": "https://safedep.io/blog/block-malicious-packages-docker-builds",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "Chainguard runs agents in microVMs and splits test from publish builds",
-          "url": "https://www.chainguard.dev/unchained/dogfooding-checks-and-workspaces-hard-lessons-from-3-000-repos",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "Malicious Microsoft agent-framework PyPI versions steal Azure and CI credentials",
-          "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "GitHub previews a package firewall that blocks risky npm installs",
-          "url": "https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "Wiz's AI pentest agent found exposures at hospitals, archives and platforms",
-          "url": "https://www.wiz.io/blog/scan-for-good-critical-ai-exposures",
-          "date": "2026-09-24",
-          "fresh": false
-        },
-        {
-          "title": "ChainDrop npm worm targeted Claude Code configs and stole OIDC tokens",
-          "url": "https://unit42.paloaltonetworks.com/sdlc-supply-chain/",
-          "date": "2026-08-21",
-          "fresh": false
-        },
-        {
-          "title": "Org-wide GitHub Actions SHA-pinning enforcement has non-obvious failure modes",
-          "url": "https://semgrep.dev/blog/2026/sha-pinning-for-github-actions-org-wide",
-          "date": "2026-08-12",
-          "fresh": false
-        },
-        {
-          "title": "ChainDrop self-propagating npm worm mints valid Sigstore provenance, exfiltrates via Ethereum-routed C2",
-          "url": "https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/",
-          "date": "2026-08-06",
-          "fresh": false
-        },
-        {
-          "title": "Disrupting supply chain attacks on NPM and GitHub Actions",
-          "url": "https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/",
-          "date": "2026-07-29",
-          "fresh": false
-        },
-        {
-          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
-          "date": "2026-07-16",
-          "fresh": false
-        },
-        {
-          "title": "The npm Threat Landscape: Attack Surface and Mitigations",
-          "url": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/",
-          "date": "2026-07-15",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "authentication-bypass",
-      "count": 10,
-      "recent": 6,
-      "baseline": 0.7,
-      "state": "rising",
-      "excess": 5.3,
-      "momentum": 5.3,
-      "sources": 6,
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-02",
-      "members": [
-        {
-          "title": "HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises",
-          "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
-          "date": "2026-12-02",
-          "fresh": true
-        },
-        {
-          "title": "Erlang/OTP TLS clients accept unauthenticated ECDHE handshakes under CVE-2026-124286",
-          "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "CISA adds exploited Mitel MiCollab authentication bypass flaw to KEV",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133324",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "Broadcom patches 23 VMware flaws, including critical vCenter and ESX bugs",
-          "url": "https://www.securityweek.com/vmware-updates-patch-critical-esx-vcenter-vulnerabilities/",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "VMware and KVM disclose critical vCenter bypass and guest-to-host memory flaws",
-          "url": "https://www.theregister.com/security/2026/11/20/flaws-in-vmware-and-kvm-need-attention-if-you-have-time-while-fixing-java-php-and-everything-else/5311193",
-          "date": "2026-11-20",
-          "fresh": true
-        },
-        {
-          "title": "Splunk patches nearly 140 flaws in Enterprise, Enterprise Security and SOAR",
-          "url": "https://www.securityweek.com/splunk-patches-nearly-140-flaws-across-three-core-products/",
-          "date": "2026-11-19",
-          "fresh": true
-        },
-        {
-          "title": "Canonical LXD and MicroCloud accepted forged client certificate chains",
-          "url": "https://thehackernews.com/2026/11/critical-lxd-and-microcloud-flaw-cvss.html",
-          "date": "2026-11-01",
-          "fresh": false
-        },
-        {
-          "title": "Authlib accepts a JSON web signature with no signatures as verified",
-          "url": "https://github.com/advisories/GHSA-6v38-4h7w-rj9h",
-          "date": "2026-10-27",
-          "fresh": false
-        },
-        {
-          "title": "watchTowr breaks PaperCut NG/MF patches again with an auth bypass plus RCE",
-          "url": "https://labs.watchtowr.com/death-by-a-thousand-papercuts-papercut-pre-auth-rce-chain-and-patch-bypasses-wt-2026-0141-0144-cve-2026-82077-cve-2026-82078-cve-2026-81578/",
-          "date": "2026-10-09",
-          "fresh": false
-        },
-        {
-          "title": "Trigger.dev self-host uses a hardcoded default secret most operators never change",
-          "url": "https://github.com/advisories/GHSA-gg6r-gp4c-89hp",
-          "date": "2026-10-02",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "supply-chain",
-      "count": 59,
-      "recent": 13,
+      "count": 60,
+      "recent": 14,
       "baseline": 7.9,
       "state": "rising",
-      "excess": 5.1,
-      "momentum": 5.1,
+      "excess": 6.1,
+      "momentum": 6.1,
       "sources": 28,
       "first_seen": "2026-06-30",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-11",
       "members": [
+        {
+          "title": "Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs",
+          "url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway",
+          "date": "2026-12-11",
+          "fresh": true
+        },
         {
           "title": "Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts",
           "url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
@@ -11545,6 +11515,237 @@
     },
     {
       "topic": "product-security",
+      "tag": "iis",
+      "count": 6,
+      "recent": 6,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 6.0,
+      "momentum": 6.0,
+      "sources": 6,
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-12-12",
+      "members": [
+        {
+          "title": "Microsoft says attackers use ARTEX AI framework against IIS flaws",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+          "date": "2026-12-12",
+          "fresh": true
+        },
+        {
+          "title": "Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure",
+          "url": "https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE",
+          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "DoublePulsar post claims AI-assisted discovery of NemesIIS IIS flaw; text unavailable",
+          "url": "https://doublepulsar.com/nemesiis-the-first-real-and-impactful-ai-assisted-security-vulnerability-d9ba7ec8c380?source=rss----8343faddf0ec---4",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "Attackers exploit unauthenticated RCE flaw in abandoned Idunno.AntiCsrf ASP.NET library",
+          "url": "https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html",
+          "date": "2026-11-23",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "ci-cd",
+      "count": 15,
+      "recent": 7,
+      "baseline": 1.4,
+      "state": "rising",
+      "excess": 5.6,
+      "momentum": 5.6,
+      "sources": 12,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-12-08",
+      "members": [
+        {
+          "title": "Singapore's TitanCA uses large code models to find CI/CD vulnerabilities",
+          "url": "https://www.youtube.com/watch?v=pNwNOTSywgc",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts",
+          "url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Chainguard shows AI models chain low-severity findings into high-severity attack paths",
+          "url": "https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "1Password says a possibly compromised employee GitHub account exposed customer data",
+          "url": "https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "SafeDep's PMG skips Docker build installs on CI runners by default",
+          "url": "https://safedep.io/blog/block-malicious-packages-docker-builds",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Chainguard runs agents in microVMs and splits test from publish builds",
+          "url": "https://www.chainguard.dev/unchained/dogfooding-checks-and-workspaces-hard-lessons-from-3-000-repos",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Malicious Microsoft agent-framework PyPI versions steal Azure and CI credentials",
+          "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "GitHub previews a package firewall that blocks risky npm installs",
+          "url": "https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "Wiz's AI pentest agent found exposures at hospitals, archives and platforms",
+          "url": "https://www.wiz.io/blog/scan-for-good-critical-ai-exposures",
+          "date": "2026-09-24",
+          "fresh": false
+        },
+        {
+          "title": "ChainDrop npm worm targeted Claude Code configs and stole OIDC tokens",
+          "url": "https://unit42.paloaltonetworks.com/sdlc-supply-chain/",
+          "date": "2026-08-21",
+          "fresh": false
+        },
+        {
+          "title": "Org-wide GitHub Actions SHA-pinning enforcement has non-obvious failure modes",
+          "url": "https://semgrep.dev/blog/2026/sha-pinning-for-github-actions-org-wide",
+          "date": "2026-08-12",
+          "fresh": false
+        },
+        {
+          "title": "ChainDrop self-propagating npm worm mints valid Sigstore provenance, exfiltrates via Ethereum-routed C2",
+          "url": "https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/",
+          "date": "2026-08-06",
+          "fresh": false
+        },
+        {
+          "title": "Disrupting supply chain attacks on NPM and GitHub Actions",
+          "url": "https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/",
+          "date": "2026-07-29",
+          "fresh": false
+        },
+        {
+          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
+          "date": "2026-07-16",
+          "fresh": false
+        },
+        {
+          "title": "The npm Threat Landscape: Attack Surface and Mitigations",
+          "url": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/",
+          "date": "2026-07-15",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "authentication-bypass",
+      "count": 10,
+      "recent": 6,
+      "baseline": 0.7,
+      "state": "rising",
+      "excess": 5.3,
+      "momentum": 5.3,
+      "sources": 6,
+      "first_seen": "2026-10-02",
+      "last_seen": "2026-12-02",
+      "members": [
+        {
+          "title": "HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises",
+          "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+          "date": "2026-12-02",
+          "fresh": true
+        },
+        {
+          "title": "Erlang/OTP TLS clients accept unauthenticated ECDHE handshakes under CVE-2026-124286",
+          "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "CISA adds exploited Mitel MiCollab authentication bypass flaw to KEV",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133324",
+          "date": "2026-11-25",
+          "fresh": true
+        },
+        {
+          "title": "Broadcom patches 23 VMware flaws, including critical vCenter and ESX bugs",
+          "url": "https://www.securityweek.com/vmware-updates-patch-critical-esx-vcenter-vulnerabilities/",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "VMware and KVM disclose critical vCenter bypass and guest-to-host memory flaws",
+          "url": "https://www.theregister.com/security/2026/11/20/flaws-in-vmware-and-kvm-need-attention-if-you-have-time-while-fixing-java-php-and-everything-else/5311193",
+          "date": "2026-11-20",
+          "fresh": true
+        },
+        {
+          "title": "Splunk patches nearly 140 flaws in Enterprise, Enterprise Security and SOAR",
+          "url": "https://www.securityweek.com/splunk-patches-nearly-140-flaws-across-three-core-products/",
+          "date": "2026-11-19",
+          "fresh": true
+        },
+        {
+          "title": "Canonical LXD and MicroCloud accepted forged client certificate chains",
+          "url": "https://thehackernews.com/2026/11/critical-lxd-and-microcloud-flaw-cvss.html",
+          "date": "2026-11-01",
+          "fresh": false
+        },
+        {
+          "title": "Authlib accepts a JSON web signature with no signatures as verified",
+          "url": "https://github.com/advisories/GHSA-6v38-4h7w-rj9h",
+          "date": "2026-10-27",
+          "fresh": false
+        },
+        {
+          "title": "watchTowr breaks PaperCut NG/MF patches again with an auth bypass plus RCE",
+          "url": "https://labs.watchtowr.com/death-by-a-thousand-papercuts-papercut-pre-auth-rce-chain-and-patch-bypasses-wt-2026-0141-0144-cve-2026-82077-cve-2026-82078-cve-2026-81578/",
+          "date": "2026-10-09",
+          "fresh": false
+        },
+        {
+          "title": "Trigger.dev self-host uses a hardcoded default secret most operators never change",
+          "url": "https://github.com/advisories/GHSA-gg6r-gp4c-89hp",
+          "date": "2026-10-02",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "ai-assisted-attacks",
       "count": 5,
       "recent": 5,
@@ -11584,6 +11785,51 @@
           "title": "Wired says low-skill attackers use AI tools to run ransomware",
           "url": "https://www.wired.com/story/beware-the-new-ai-fueled-ransomware-boom/",
           "date": "2026-11-14",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "asp-net",
+      "count": 5,
+      "recent": 5,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 5.0,
+      "momentum": 5.0,
+      "sources": 5,
+      "first_seen": "2026-11-23",
+      "last_seen": "2026-12-12",
+      "members": [
+        {
+          "title": "Microsoft says attackers use ARTEX AI framework against IIS flaws",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+          "date": "2026-12-12",
+          "fresh": true
+        },
+        {
+          "title": "Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure",
+          "url": "https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE",
+          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "Attackers exploit unauthenticated RCE flaw in abandoned Idunno.AntiCsrf ASP.NET library",
+          "url": "https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html",
+          "date": "2026-11-23",
           "fresh": true
         }
       ]
@@ -11845,6 +12091,45 @@
           "title": "VMware and KVM disclose critical vCenter bypass and guest-to-host memory flaws",
           "url": "https://www.theregister.com/security/2026/11/20/flaws-in-vmware-and-kvm-need-attention-if-you-have-time-while-fixing-java-php-and-everything-else/5311193",
           "date": "2026-11-20",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "remote-code-execution",
+      "count": 4,
+      "recent": 4,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 4.0,
+      "momentum": 4.0,
+      "sources": 3,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "Rejetto HFS weak random-number flaw CVE-2026-61500 lets attackers forge admin sessions",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Apache Roller unauthenticated deserialization flaw is under active exploitation",
+          "url": "https://thehackernews.com/2026/11/critical-apache-roller-rce-flaw-under.html",
+          "date": "2026-11-18",
+          "fresh": true
+        },
+        {
+          "title": "CISA adds REDCap unauthenticated code execution flaw to exploited vulnerabilities list",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90817",
+          "date": "2026-11-18",
           "fresh": true
         }
       ]
@@ -12181,6 +12466,132 @@
     },
     {
       "topic": "product-security",
+      "tag": "pypi",
+      "count": 8,
+      "recent": 4,
+      "baseline": 0.7,
+      "state": "rising",
+      "excess": 3.3,
+      "momentum": 3.3,
+      "sources": 4,
+      "first_seen": "2026-08-04",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs",
+          "url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "StepSecurity adds a DNS firewall forcing developer installs through its registry",
+          "url": "https://www.stepsecurity.io/blog/introducing-on-device-firewall-block-public-registries-and-malicious-domains-on-developer-machines",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Fake Telegram exploit repo pulls malicious PyPI package that installs Epsilon Stealer",
+          "url": "https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "Malicious Microsoft agent-framework PyPI versions steal Azure and CI credentials",
+          "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "Backdoored fragment-api-py release drains users' crypto wallets when the client opens",
+          "url": "https://safedep.io/blog/fragment-api-py-pypi-ton-wallet-drainer",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "Hijacked coding assistant recommended a PyPI package that stole GitHub tokens",
+          "url": "https://safedep.io/ai-coding-assistant-hijack-shai-hulud",
+          "date": "2026-10-02",
+          "fresh": false
+        },
+        {
+          "title": "MemTensor packages shipped the 'sckit' Go worm after stolen publish tokens",
+          "url": "https://safedep.io/memtensor-sckit-worm-npm-pypi",
+          "date": "2026-09-23",
+          "fresh": false
+        },
+        {
+          "title": "Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning",
+          "url": "https://snyk.io/blog/remediation-agent-malicious-code-defense/",
+          "date": "2026-08-04",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "vendor-announcement",
+      "count": 8,
+      "recent": 4,
+      "baseline": 0.7,
+      "state": "rising",
+      "excess": 3.3,
+      "momentum": 3.3,
+      "sources": 5,
+      "first_seen": "2026-09-24",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs",
+          "url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "Wiz launches Cloud Guardrails to stop recurring cloud misconfigurations",
+          "url": "https://www.wiz.io/blog/closing-the-cloud-security-loop-from-detection-to-prevention",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Socket offers free patches for all patchable critical RubyGems CVEs",
+          "url": "https://socket.dev/blog/free-patches-critical-ruby-cves",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI says NATO and European cyber agencies use Daybreak to find and fix vulnerabilities",
+          "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "Semgrep Guardian adds an adversarial reviewer and blocks risky lockfile changes",
+          "url": "https://semgrep.dev/blog/2026/semgrep-guardian-policies-ai-detection",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Imperva Cloud WAF now takes certificates from Palo Alto's Venafi platform",
+          "url": "https://www.imperva.com/blog/ssl-integration-center-palo-alto-networks-venafi/",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Wiz says it is not yet listed on Japan's government cloud registry",
+          "url": "https://www.wiz.io/blog/wiz-and-ismap-for-japan-public-sector",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "Semgrep adds incident-specific rescans and automated response playbooks for compromised-package events",
+          "url": "https://semgrep.dev/blog/2026/introducing-malware-detection-and-response-automation",
+          "date": "2026-09-24",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "vulnerability-management",
       "count": 8,
       "recent": 4,
@@ -12301,6 +12712,153 @@
           "title": "CISA KEV: SiteGuard Server Edition OS command injection exploited in the wild",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106931",
           "date": "2026-10-20",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "npm",
+      "count": 22,
+      "recent": 6,
+      "baseline": 2.8,
+      "state": "rising",
+      "excess": 3.2,
+      "momentum": 3.2,
+      "sources": 11,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs",
+          "url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "StepSecurity adds a DNS firewall forcing developer installs through its registry",
+          "url": "https://www.stepsecurity.io/blog/introducing-on-device-firewall-block-public-registries-and-malicious-domains-on-developer-machines",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Malicious npm packages stay installable for days, so install-time layers must hold",
+          "url": "https://safedep.io/blog/npm-malware-window-databricks-5400-packages",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Two npm packages, clampony and safeclamp3, stage a Windows credential stealer",
+          "url": "https://safedep.io/blog/clampony-npm-preinstall-telegram-stealer",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor",
+          "url": "https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor",
+          "date": "2026-11-19",
+          "fresh": true
+        },
+        {
+          "title": "Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions",
+          "url": "https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "StepSecurity finds fake-interview npm look-alikes stayed on npm for seven months",
+          "url": "https://www.stepsecurity.io/blog/accurasofthire-fake-interview-developer-machines",
+          "date": "2026-11-13",
+          "fresh": true
+        },
+        {
+          "title": "Attackers used Ethersphere's own release pipeline to ship backdoored bee-js and Swarm Desktop",
+          "url": "https://socket.dev/blog/bee-js-compromise",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "GitHub previews a package firewall that blocks risky npm installs",
+          "url": "https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "Wiz scans every new npm version at publish time to catch compromises",
+          "url": "https://www.wiz.io/blog/detect-supply-chain-zero-days-at-publication",
+          "date": "2026-10-19",
+          "fresh": false
+        },
+        {
+          "title": "tensorlake@0.5.144 npm worm spread from a hijacked admin account",
+          "url": "https://safedep.io/tensorlake-npm-compromise-mini-shai-hulud",
+          "date": "2026-10-08",
+          "fresh": false
+        },
+        {
+          "title": "@subql/common@5.8.3 npm package carried a backdoor that runs on install",
+          "url": "https://www.stepsecurity.io/blog/subql-ecosystem-compromised",
+          "date": "2026-10-05",
+          "fresh": false
+        },
+        {
+          "title": "MemTensor packages shipped the 'sckit' Go worm after stolen publish tokens",
+          "url": "https://safedep.io/memtensor-sckit-worm-npm-pypi",
+          "date": "2026-09-23",
+          "fresh": false
+        },
+        {
+          "title": "ChainDrop npm worm targeted Claude Code configs and stole OIDC tokens",
+          "url": "https://unit42.paloaltonetworks.com/sdlc-supply-chain/",
+          "date": "2026-08-21",
+          "fresh": false
+        },
+        {
+          "title": "ChainDrop self-propagating npm worm mints valid Sigstore provenance, exfiltrates via Ethereum-routed C2",
+          "url": "https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/",
+          "date": "2026-08-06",
+          "fresh": false
+        },
+        {
+          "title": "The keyv npm compromise shipped a poisoned build with valid provenance",
+          "url": "https://snyk.io/blog/inside-keyv-npm-compromise-preinstall-malware-trusted-provenance-ide-hooks/",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "keyv/cacheable Mini Shai-Hulud is a self-propagating worm with Ethereum-resolved C2",
+          "url": "https://www.chainguard.dev/unchained/the-keyv-and-cacheable-npm-supply-chain-attack-inside-the-mini-shai-hulud-campaign",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "ChainDrop supply chain compromise: Anatomy of a self-propagating worm",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning",
+          "url": "https://snyk.io/blog/remediation-agent-malicious-code-defense/",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "Disrupting supply chain attacks on NPM and GitHub Actions",
+          "url": "https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/",
+          "date": "2026-07-29",
+          "fresh": false
+        },
+        {
+          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
+          "date": "2026-07-16",
+          "fresh": false
+        },
+        {
+          "title": "The npm Threat Landscape: Attack Surface and Mitigations",
+          "url": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/",
+          "date": "2026-07-15",
           "fresh": false
         }
       ]
@@ -12520,39 +13078,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "asp-net",
-      "count": 3,
-      "recent": 3,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 3.0,
-      "momentum": 3.0,
-      "sources": 3,
-      "first_seen": "2026-11-23",
-      "last_seen": "2026-12-09",
-      "members": [
-        {
-          "title": "NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure",
-          "url": "https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE",
-          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "Attackers exploit unauthenticated RCE flaw in abandoned Idunno.AntiCsrf ASP.NET library",
-          "url": "https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html",
-          "date": "2026-11-23",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "geoserver",
       "count": 3,
       "recent": 3,
@@ -12619,7 +13144,7 @@
     },
     {
       "topic": "product-security",
-      "tag": "iis",
+      "tag": "nemesiis",
       "count": 3,
       "recent": 3,
       "baseline": 0.0,
@@ -12627,25 +13152,25 @@
       "excess": 3.0,
       "momentum": 3.0,
       "sources": 3,
-      "first_seen": "2026-11-23",
-      "last_seen": "2026-12-09",
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-11",
       "members": [
         {
-          "title": "NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure",
-          "url": "https://www.imperva.com/blog/nemesiis-cve-2026-142748-critical-remote-code-execution-vulnerability-in-microsoft-iis-and-asp-net/",
+          "title": "Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "Researchers report NemesIIS exploits are public and used in the wild",
+          "url": "https://x.com/mattjay/status/2130645746798252431",
           "date": "2026-12-09",
           "fresh": true
         },
         {
-          "title": "IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE",
-          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "Attackers exploit unauthenticated RCE flaw in abandoned Idunno.AntiCsrf ASP.NET library",
-          "url": "https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html",
-          "date": "2026-11-23",
+          "title": "OpenAI describes using Codex to trace and mitigate shared-software vulnerabilities",
+          "url": "https://openai.com/index/vulnerability-response-with-ai",
+          "date": "2026-12-08",
           "fresh": true
         }
       ]
@@ -12685,39 +13210,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "remote-code-execution",
-      "count": 3,
-      "recent": 3,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 3.0,
-      "momentum": 3.0,
-      "sources": 2,
-      "first_seen": "2026-11-18",
-      "last_seen": "2026-11-30",
-      "members": [
-        {
-          "title": "Rejetto HFS weak random-number flaw CVE-2026-61500 lets attackers forge admin sessions",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Apache Roller unauthenticated deserialization flaw is under active exploitation",
-          "url": "https://thehackernews.com/2026/11/critical-apache-roller-rce-flaw-under.html",
-          "date": "2026-11-18",
-          "fresh": true
-        },
-        {
-          "title": "CISA adds REDCap unauthenticated code execution flaw to exploited vulnerabilities list",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90817",
-          "date": "2026-11-18",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "sponsored",
       "count": 3,
       "recent": 3,
@@ -12746,6 +13238,87 @@
           "url": "https://thehackernews.com/2026/11/hackers-found-way-around-github-sha.html",
           "date": "2026-11-17",
           "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "artex",
+      "count": 11,
+      "recent": 4,
+      "baseline": 1.2,
+      "state": "rising",
+      "excess": 2.8,
+      "momentum": 2.8,
+      "sources": 9,
+      "first_seen": "2026-10-21",
+      "last_seen": "2026-12-12",
+      "members": [
+        {
+          "title": "Microsoft says attackers use ARTEX AI framework against IIS flaws",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+          "date": "2026-12-12",
+          "fresh": true
+        },
+        {
+          "title": "Sponsored Reflectiz piece recaps five 2026 AI-agent attacks on web apps",
+          "url": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "Microsoft says Chinese and North Korean state hackers use ARTEX",
+          "url": "https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "A new index tracks which open-source offensive AI harnesses attackers actually used",
+          "url": "https://offsecharnesses.ai",
+          "date": "2026-11-19",
+          "fresh": true
+        },
+        {
+          "title": "Attackers host AntiFox pentest platform on Alibaba Cloud to steal AWS secrets",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-use-antifox-ai-agents-in-aws-credential-theft-attacks/",
+          "date": "2026-11-11",
+          "fresh": false
+        },
+        {
+          "title": "Unit 42 publishes defender guidance on attacker use of ARTEX",
+          "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/",
+          "date": "2026-11-11",
+          "fresh": false
+        },
+        {
+          "title": "Datadog traces the ARTEX agentic attack framework inside real AWS accounts",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Check Point weekly digest covers cPGuard supply-chain attack and ARTEX campaigns",
+          "url": "https://research.checkpoint.com/2026/9th-november-threat-intelligence-report/",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Check Point found ARTEX operators letting AI agents run cybercrime campaigns unattended",
+          "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/",
+          "date": "2026-11-05",
+          "fresh": false
+        },
+        {
+          "title": "Microsoft sees attack agents turn leaked GitHub secrets into Azure breaches",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
+          "date": "2026-11-05",
+          "fresh": false
+        },
+        {
+          "title": "Microsoft says Storm-0940 used the ARTEX pentest framework against 2,250+ tenants",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+          "date": "2026-10-21",
+          "fresh": false
         }
       ]
     },
@@ -12823,6 +13396,84 @@
           "title": "Next.js has unauthenticated RCE in use cache functions returning typed arrays",
           "url": "https://github.com/advisories/GHSA-673q-mjm6-r5xr",
           "date": "2026-10-22",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "f5",
+      "count": 4,
+      "recent": 3,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 2.8,
+      "momentum": 2.8,
+      "sources": 4,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-09",
+      "members": [
+        {
+          "title": "CISA lists exploited F5 BIG-IP APM eval injection flaw CVE-2026-145717",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "F5 patches five critical NGINX flaws as public exploit code appears",
+          "url": "https://www.securityweek.com/f5-patches-critical-nginx2root-flaws-as-poc-exploits-go-public/",
+          "date": "2026-11-19",
+          "fresh": true
+        },
+        {
+          "title": "F5 patches two critical NGINX HTTP/2 flaws, Imperva tells customers",
+          "url": "https://www.imperva.com/blog/critical-nginx-http-2-vulnerabilities-cve-2026-123633-and-cve-2026-123007-what-imperva-customers-need-to-know/",
+          "date": "2026-11-18",
+          "fresh": true
+        },
+        {
+          "title": "F5 BIG-IP APM pre-auth heap overflow RCE (CVE-2026-94127) is exploited",
+          "url": "https://labs.watchtowr.com/is-this-a-joke-in-the-auth-header-f5-big-ip-unauth-heap-overflow-to-rce-cve-2026-94127/",
+          "date": "2026-09-23",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "firewall",
+      "count": 4,
+      "recent": 3,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 2.8,
+      "momentum": 2.8,
+      "sources": 3,
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-12-10",
+      "members": [
+        {
+          "title": "CISA lists exploited Palo Alto PAN-OS SAML signature verification flaw CVE-2026-0342",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "GreyNoise reports suspected AI-driven campaign against Check Point management servers",
+          "url": "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html",
+          "date": "2026-11-25",
+          "fresh": true
+        },
+        {
+          "title": "SonicWall will not patch Gen 6 firewalls and urges immediate retirement",
+          "url": "https://thehackernews.com/2026/11/sonicwall-warns-gen-6-firewalls-wont.html",
+          "date": "2026-11-20",
+          "fresh": true
+        },
+        {
+          "title": "InfraTrust report says network appliances wait on vendors for PHP2Shell fixes",
+          "url": "https://www.bleepingcomputer.com/news/security/infratrust-report-warns-of-exploited-flaws-in-critical-network-infrastructure/",
+          "date": "2026-10-28",
           "fresh": false
         }
       ]
@@ -13495,261 +14146,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "pypi",
-      "count": 7,
-      "recent": 3,
-      "baseline": 0.7,
-      "state": "rising",
-      "excess": 2.3,
-      "momentum": 2.3,
-      "sources": 4,
-      "first_seen": "2026-08-04",
-      "last_seen": "2026-12-07",
-      "members": [
-        {
-          "title": "StepSecurity adds a DNS firewall forcing developer installs through its registry",
-          "url": "https://www.stepsecurity.io/blog/introducing-on-device-firewall-block-public-registries-and-malicious-domains-on-developer-machines",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Fake Telegram exploit repo pulls malicious PyPI package that installs Epsilon Stealer",
-          "url": "https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "Malicious Microsoft agent-framework PyPI versions steal Azure and CI credentials",
-          "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "Backdoored fragment-api-py release drains users' crypto wallets when the client opens",
-          "url": "https://safedep.io/blog/fragment-api-py-pypi-ton-wallet-drainer",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "Hijacked coding assistant recommended a PyPI package that stole GitHub tokens",
-          "url": "https://safedep.io/ai-coding-assistant-hijack-shai-hulud",
-          "date": "2026-10-02",
-          "fresh": false
-        },
-        {
-          "title": "MemTensor packages shipped the 'sckit' Go worm after stolen publish tokens",
-          "url": "https://safedep.io/memtensor-sckit-worm-npm-pypi",
-          "date": "2026-09-23",
-          "fresh": false
-        },
-        {
-          "title": "Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning",
-          "url": "https://snyk.io/blog/remediation-agent-malicious-code-defense/",
-          "date": "2026-08-04",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "vendor-announcement",
-      "count": 7,
-      "recent": 3,
-      "baseline": 0.7,
-      "state": "rising",
-      "excess": 2.3,
-      "momentum": 2.3,
-      "sources": 5,
-      "first_seen": "2026-09-24",
-      "last_seen": "2026-11-30",
-      "members": [
-        {
-          "title": "Wiz launches Cloud Guardrails to stop recurring cloud misconfigurations",
-          "url": "https://www.wiz.io/blog/closing-the-cloud-security-loop-from-detection-to-prevention",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Socket offers free patches for all patchable critical RubyGems CVEs",
-          "url": "https://socket.dev/blog/free-patches-critical-ruby-cves",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI says NATO and European cyber agencies use Daybreak to find and fix vulnerabilities",
-          "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "Semgrep Guardian adds an adversarial reviewer and blocks risky lockfile changes",
-          "url": "https://semgrep.dev/blog/2026/semgrep-guardian-policies-ai-detection",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Imperva Cloud WAF now takes certificates from Palo Alto's Venafi platform",
-          "url": "https://www.imperva.com/blog/ssl-integration-center-palo-alto-networks-venafi/",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Wiz says it is not yet listed on Japan's government cloud registry",
-          "url": "https://www.wiz.io/blog/wiz-and-ismap-for-japan-public-sector",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "Semgrep adds incident-specific rescans and automated response playbooks for compromised-package events",
-          "url": "https://semgrep.dev/blog/2026/introducing-malware-detection-and-response-automation",
-          "date": "2026-09-24",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "npm",
-      "count": 21,
-      "recent": 5,
-      "baseline": 2.8,
-      "state": "rising",
-      "excess": 2.2,
-      "momentum": 2.2,
-      "sources": 11,
-      "first_seen": "2026-07-15",
-      "last_seen": "2026-12-07",
-      "members": [
-        {
-          "title": "StepSecurity adds a DNS firewall forcing developer installs through its registry",
-          "url": "https://www.stepsecurity.io/blog/introducing-on-device-firewall-block-public-registries-and-malicious-domains-on-developer-machines",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Malicious npm packages stay installable for days, so install-time layers must hold",
-          "url": "https://safedep.io/blog/npm-malware-window-databricks-5400-packages",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Two npm packages, clampony and safeclamp3, stage a Windows credential stealer",
-          "url": "https://safedep.io/blog/clampony-npm-preinstall-telegram-stealer",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor",
-          "url": "https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor",
-          "date": "2026-11-19",
-          "fresh": true
-        },
-        {
-          "title": "Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions",
-          "url": "https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "StepSecurity finds fake-interview npm look-alikes stayed on npm for seven months",
-          "url": "https://www.stepsecurity.io/blog/accurasofthire-fake-interview-developer-machines",
-          "date": "2026-11-13",
-          "fresh": true
-        },
-        {
-          "title": "Attackers used Ethersphere's own release pipeline to ship backdoored bee-js and Swarm Desktop",
-          "url": "https://socket.dev/blog/bee-js-compromise",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "GitHub previews a package firewall that blocks risky npm installs",
-          "url": "https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "Wiz scans every new npm version at publish time to catch compromises",
-          "url": "https://www.wiz.io/blog/detect-supply-chain-zero-days-at-publication",
-          "date": "2026-10-19",
-          "fresh": false
-        },
-        {
-          "title": "tensorlake@0.5.144 npm worm spread from a hijacked admin account",
-          "url": "https://safedep.io/tensorlake-npm-compromise-mini-shai-hulud",
-          "date": "2026-10-08",
-          "fresh": false
-        },
-        {
-          "title": "@subql/common@5.8.3 npm package carried a backdoor that runs on install",
-          "url": "https://www.stepsecurity.io/blog/subql-ecosystem-compromised",
-          "date": "2026-10-05",
-          "fresh": false
-        },
-        {
-          "title": "MemTensor packages shipped the 'sckit' Go worm after stolen publish tokens",
-          "url": "https://safedep.io/memtensor-sckit-worm-npm-pypi",
-          "date": "2026-09-23",
-          "fresh": false
-        },
-        {
-          "title": "ChainDrop npm worm targeted Claude Code configs and stole OIDC tokens",
-          "url": "https://unit42.paloaltonetworks.com/sdlc-supply-chain/",
-          "date": "2026-08-21",
-          "fresh": false
-        },
-        {
-          "title": "ChainDrop self-propagating npm worm mints valid Sigstore provenance, exfiltrates via Ethereum-routed C2",
-          "url": "https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/",
-          "date": "2026-08-06",
-          "fresh": false
-        },
-        {
-          "title": "The keyv npm compromise shipped a poisoned build with valid provenance",
-          "url": "https://snyk.io/blog/inside-keyv-npm-compromise-preinstall-malware-trusted-provenance-ide-hooks/",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "keyv/cacheable Mini Shai-Hulud is a self-propagating worm with Ethereum-resolved C2",
-          "url": "https://www.chainguard.dev/unchained/the-keyv-and-cacheable-npm-supply-chain-attack-inside-the-mini-shai-hulud-campaign",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "ChainDrop supply chain compromise: Anatomy of a self-propagating worm",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning",
-          "url": "https://snyk.io/blog/remediation-agent-malicious-code-defense/",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "Disrupting supply chain attacks on NPM and GitHub Actions",
-          "url": "https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/",
-          "date": "2026-07-29",
-          "fresh": false
-        },
-        {
-          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
-          "date": "2026-07-16",
-          "fresh": false
-        },
-        {
-          "title": "The npm Threat Landscape: Attack Surface and Mitigations",
-          "url": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/",
-          "date": "2026-07-15",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "memory-safety",
       "count": 10,
       "recent": 3,
@@ -14170,6 +14566,33 @@
     },
     {
       "topic": "product-security",
+      "tag": "machinekey",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE",
+          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+          "date": "2026-12-09",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "mercenary-spyware",
       "count": 2,
       "recent": 2,
@@ -14467,81 +14890,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "artex",
-      "count": 10,
-      "recent": 3,
-      "baseline": 1.2,
-      "state": "rising",
-      "excess": 1.8,
-      "momentum": 1.8,
-      "sources": 9,
-      "first_seen": "2026-10-21",
-      "last_seen": "2026-12-08",
-      "members": [
-        {
-          "title": "Sponsored Reflectiz piece recaps five 2026 AI-agent attacks on web apps",
-          "url": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
-          "date": "2026-12-08",
-          "fresh": true
-        },
-        {
-          "title": "Microsoft says Chinese and North Korean state hackers use ARTEX",
-          "url": "https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "A new index tracks which open-source offensive AI harnesses attackers actually used",
-          "url": "https://offsecharnesses.ai",
-          "date": "2026-11-19",
-          "fresh": true
-        },
-        {
-          "title": "Attackers host AntiFox pentest platform on Alibaba Cloud to steal AWS secrets",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-use-antifox-ai-agents-in-aws-credential-theft-attacks/",
-          "date": "2026-11-11",
-          "fresh": false
-        },
-        {
-          "title": "Unit 42 publishes defender guidance on attacker use of ARTEX",
-          "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/",
-          "date": "2026-11-11",
-          "fresh": false
-        },
-        {
-          "title": "Datadog traces the ARTEX agentic attack framework inside real AWS accounts",
-          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Check Point weekly digest covers cPGuard supply-chain attack and ARTEX campaigns",
-          "url": "https://research.checkpoint.com/2026/9th-november-threat-intelligence-report/",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Check Point found ARTEX operators letting AI agents run cybercrime campaigns unattended",
-          "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/",
-          "date": "2026-11-05",
-          "fresh": false
-        },
-        {
-          "title": "Microsoft sees attack agents turn leaked GitHub secrets into Azure breaches",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
-          "date": "2026-11-05",
-          "fresh": false
-        },
-        {
-          "title": "Microsoft says Storm-0940 used the ARTEX pentest framework against 2,250+ tenants",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
-          "date": "2026-10-21",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "agentic-appsec",
       "count": 3,
       "recent": 2,
@@ -14707,6 +15055,39 @@
     },
     {
       "topic": "product-security",
+      "tag": "email-security",
+      "count": 3,
+      "recent": 2,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 1.8,
+      "momentum": 1.8,
+      "sources": 2,
+      "first_seen": "2026-11-13",
+      "last_seen": "2026-12-09",
+      "members": [
+        {
+          "title": "Cisco Secure Email Gateway code-injection flaw is exploited in the wild, CISA says",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "CISA flags the unpatched Exchange Outlook on the web flaw as exploited",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Sublime Security reports email attacks moving to calendar invites and QR codes",
+          "url": "https://www.carriermanagement.com/news/2026/11/13/294121.htm",
+          "date": "2026-11-13",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "exchange",
       "count": 3,
       "recent": 2,
@@ -14734,72 +15115,6 @@
           "title": "Microsoft's October 2026 Patch Tuesday fixes one exploited Windows Shell bypass",
           "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-october-2026/",
           "date": "2026-10-13",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "f5",
-      "count": 3,
-      "recent": 2,
-      "baseline": 0.2,
-      "state": "rising",
-      "excess": 1.8,
-      "momentum": 1.8,
-      "sources": 3,
-      "first_seen": "2026-09-23",
-      "last_seen": "2026-11-19",
-      "members": [
-        {
-          "title": "F5 patches five critical NGINX flaws as public exploit code appears",
-          "url": "https://www.securityweek.com/f5-patches-critical-nginx2root-flaws-as-poc-exploits-go-public/",
-          "date": "2026-11-19",
-          "fresh": true
-        },
-        {
-          "title": "F5 patches two critical NGINX HTTP/2 flaws, Imperva tells customers",
-          "url": "https://www.imperva.com/blog/critical-nginx-http-2-vulnerabilities-cve-2026-123633-and-cve-2026-123007-what-imperva-customers-need-to-know/",
-          "date": "2026-11-18",
-          "fresh": true
-        },
-        {
-          "title": "F5 BIG-IP APM pre-auth heap overflow RCE (CVE-2026-94127) is exploited",
-          "url": "https://labs.watchtowr.com/is-this-a-joke-in-the-auth-header-f5-big-ip-unauth-heap-overflow-to-rce-cve-2026-94127/",
-          "date": "2026-09-23",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "firewall",
-      "count": 3,
-      "recent": 2,
-      "baseline": 0.2,
-      "state": "rising",
-      "excess": 1.8,
-      "momentum": 1.8,
-      "sources": 2,
-      "first_seen": "2026-10-28",
-      "last_seen": "2026-11-25",
-      "members": [
-        {
-          "title": "GreyNoise reports suspected AI-driven campaign against Check Point management servers",
-          "url": "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "SonicWall will not patch Gen 6 firewalls and urges immediate retirement",
-          "url": "https://thehackernews.com/2026/11/sonicwall-warns-gen-6-firewalls-wont.html",
-          "date": "2026-11-20",
-          "fresh": true
-        },
-        {
-          "title": "InfraTrust report says network appliances wait on vendors for PHP2Shell fixes",
-          "url": "https://www.bleepingcomputer.com/news/security/infratrust-report-warns-of-exploited-flaws-in-critical-network-infrastructure/",
-          "date": "2026-10-28",
           "fresh": false
         }
       ]
@@ -16078,6 +16393,93 @@
     },
     {
       "topic": "product-security",
+      "tag": "incident-response",
+      "count": 12,
+      "recent": 3,
+      "baseline": 1.6,
+      "state": "rising",
+      "excess": 1.4,
+      "momentum": 1.4,
+      "sources": 10,
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-12-12",
+      "members": [
+        {
+          "title": "Microsoft says attackers use ARTEX AI framework against IIS flaws",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+          "date": "2026-12-12",
+          "fresh": true
+        },
+        {
+          "title": "React2Keys campaign used React2Shell to steal secrets from 400 organizations",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Attackers accessed ID documents in Colorado's myColorado app, affecting about 100,000",
+          "url": "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
+          "date": "2026-11-27",
+          "fresh": true
+        },
+        {
+          "title": "Trojanized Claude Code extension on Cursor Marketplace plants persistent SSH backdoor",
+          "url": "https://phorion.io/blog/offical-claude-code-vsx-compromise/",
+          "date": "2026-10-30",
+          "fresh": false
+        },
+        {
+          "title": "Alpine Linux rebuilt GitLab after its upgrade missed a Ruby patch",
+          "url": "https://alpinelinux.org/posts/GitLab-security-incident-CVE-2026-97229.html",
+          "date": "2026-10-28",
+          "fresh": false
+        },
+        {
+          "title": "Semgrep argues containment and recovery matter as much as prevention",
+          "url": "https://semgrep.dev/blog/2026/cybersecurity-readiness-after-compromise",
+          "date": "2026-10-27",
+          "fresh": false
+        },
+        {
+          "title": "OVHcloud CLI GitHub releases carried attacker binaries for 94 minutes, delivering GlassWorm",
+          "url": "https://www.stepsecurity.io/blog/ovhcloud-cli-github-release-swap-glassworm",
+          "date": "2026-10-24",
+          "fresh": false
+        },
+        {
+          "title": "Wiz CIRT describes what an AI-driven cloud intrusion looks like",
+          "url": "https://www.wiz.io/blog/anatomy-of-ai-driven-cloud-attacks",
+          "date": "2026-10-19",
+          "fresh": false
+        },
+        {
+          "title": "Cisco Talos says lab-agent attacks are loud now but will get quieter",
+          "url": "https://blog.talosintelligence.com/one-breach-please-and-make-no-mistakes/",
+          "date": "2026-10-07",
+          "fresh": false
+        },
+        {
+          "title": "Wiz Blue Agent traces a stolen GitHub token to hardcoded AWS keys",
+          "url": "https://www.wiz.io/blog/blue-agent-data-exfiltration-investigation",
+          "date": "2026-09-29",
+          "fresh": false
+        },
+        {
+          "title": "Semgrep adds incident-specific rescans and automated response playbooks for compromised-package events",
+          "url": "https://semgrep.dev/blog/2026/introducing-malware-detection-and-response-automation",
+          "date": "2026-09-24",
+          "fresh": false
+        },
+        {
+          "title": "JFrog Artifactory auth bypass chain exploited in the wild leaves persistent backdoors",
+          "url": "https://www.wiz.io/blog/artifactory-under-attack-in-the-wild-exploitation-of-cve-2026-42016-cve-2026-4201",
+          "date": "2026-09-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "agent-harness",
       "count": 6,
       "recent": 2,
@@ -16396,6 +16798,69 @@
           "title": "Cisco Secure Email Gateway SQL injection reaches root command execution",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76461",
           "date": "2026-09-14",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "coding-agents",
+      "count": 8,
+      "recent": 2,
+      "baseline": 1.0,
+      "state": "rising",
+      "excess": 1.0,
+      "momentum": 1.0,
+      "sources": 7,
+      "first_seen": "2026-07-14",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs",
+          "url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "Snyk previews a registry proxy that blocks malicious packages at install",
+          "url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "Engineer lists three AWS IAM anti-patterns coding agents keep writing",
+          "url": "https://engseclabs.com/blog/things-llms-get-wrong-about-aws-iam",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Semgrep Guardian adds an adversarial reviewer and blocks risky lockfile changes",
+          "url": "https://semgrep.dev/blog/2026/semgrep-guardian-policies-ai-detection",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "GitHub previews a package firewall that blocks risky npm installs",
+          "url": "https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "CheckerBench gives agents 300 CVE-derived tasks to write static-analysis checkers",
+          "url": "https://arxiv.org/abs/2610.07557",
+          "date": "2026-10-06",
+          "fresh": false
+        },
+        {
+          "title": "Snyk: SAST cannot see missing ownership checks in agent-written endpoints",
+          "url": "https://snyk.io/blog/ai-coding-agents-broken-access-control/",
+          "date": "2026-10-01",
+          "fresh": false
+        },
+        {
+          "title": "38.9% of agent-generated PRs carry a security smell",
+          "url": "https://arxiv.org/abs/2607.12428",
+          "date": "2026-07-14",
           "fresh": false
         }
       ]
@@ -16732,87 +17197,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "incident-response",
-      "count": 11,
-      "recent": 2,
-      "baseline": 1.6,
-      "state": "rising",
-      "excess": 0.4,
-      "momentum": 0.4,
-      "sources": 9,
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-11-30",
-      "members": [
-        {
-          "title": "React2Keys campaign used React2Shell to steal secrets from 400 organizations",
-          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Attackers accessed ID documents in Colorado's myColorado app, affecting about 100,000",
-          "url": "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
-          "date": "2026-11-27",
-          "fresh": true
-        },
-        {
-          "title": "Trojanized Claude Code extension on Cursor Marketplace plants persistent SSH backdoor",
-          "url": "https://phorion.io/blog/offical-claude-code-vsx-compromise/",
-          "date": "2026-10-30",
-          "fresh": false
-        },
-        {
-          "title": "Alpine Linux rebuilt GitLab after its upgrade missed a Ruby patch",
-          "url": "https://alpinelinux.org/posts/GitLab-security-incident-CVE-2026-97229.html",
-          "date": "2026-10-28",
-          "fresh": false
-        },
-        {
-          "title": "Semgrep argues containment and recovery matter as much as prevention",
-          "url": "https://semgrep.dev/blog/2026/cybersecurity-readiness-after-compromise",
-          "date": "2026-10-27",
-          "fresh": false
-        },
-        {
-          "title": "OVHcloud CLI GitHub releases carried attacker binaries for 94 minutes, delivering GlassWorm",
-          "url": "https://www.stepsecurity.io/blog/ovhcloud-cli-github-release-swap-glassworm",
-          "date": "2026-10-24",
-          "fresh": false
-        },
-        {
-          "title": "Wiz CIRT describes what an AI-driven cloud intrusion looks like",
-          "url": "https://www.wiz.io/blog/anatomy-of-ai-driven-cloud-attacks",
-          "date": "2026-10-19",
-          "fresh": false
-        },
-        {
-          "title": "Cisco Talos says lab-agent attacks are loud now but will get quieter",
-          "url": "https://blog.talosintelligence.com/one-breach-please-and-make-no-mistakes/",
-          "date": "2026-10-07",
-          "fresh": false
-        },
-        {
-          "title": "Wiz Blue Agent traces a stolen GitHub token to hardcoded AWS keys",
-          "url": "https://www.wiz.io/blog/blue-agent-data-exfiltration-investigation",
-          "date": "2026-09-29",
-          "fresh": false
-        },
-        {
-          "title": "Semgrep adds incident-specific rescans and automated response playbooks for compromised-package events",
-          "url": "https://semgrep.dev/blog/2026/introducing-malware-detection-and-response-automation",
-          "date": "2026-09-24",
-          "fresh": false
-        },
-        {
-          "title": "JFrog Artifactory auth bypass chain exploited in the wild leaves persistent backdoors",
-          "url": "https://www.wiz.io/blog/artifactory-under-attack-in-the-wild-exploitation-of-cve-2026-42016-cve-2026-4201",
-          "date": "2026-09-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "path-traversal",
       "count": 11,
       "recent": 2,
@@ -17101,63 +17485,6 @@
           "title": "Composer passed a package's Perforce source URL to the p4 CLI",
           "url": "https://github.com/advisories/GHSA-rvx4-ffvw-m9q3",
           "date": "2026-09-08",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "coding-agents",
-      "count": 7,
-      "recent": 1,
-      "baseline": 1.0,
-      "state": "steady",
-      "excess": -0.0,
-      "momentum": 0.0,
-      "sources": 6,
-      "first_seen": "2026-07-14",
-      "last_seen": "2026-12-01",
-      "members": [
-        {
-          "title": "Snyk previews a registry proxy that blocks malicious packages at install",
-          "url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "Engineer lists three AWS IAM anti-patterns coding agents keep writing",
-          "url": "https://engseclabs.com/blog/things-llms-get-wrong-about-aws-iam",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Semgrep Guardian adds an adversarial reviewer and blocks risky lockfile changes",
-          "url": "https://semgrep.dev/blog/2026/semgrep-guardian-policies-ai-detection",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "GitHub previews a package firewall that blocks risky npm installs",
-          "url": "https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "CheckerBench gives agents 300 CVE-derived tasks to write static-analysis checkers",
-          "url": "https://arxiv.org/abs/2610.07557",
-          "date": "2026-10-06",
-          "fresh": false
-        },
-        {
-          "title": "Snyk: SAST cannot see missing ownership checks in agent-written endpoints",
-          "url": "https://snyk.io/blog/ai-coding-agents-broken-access-control/",
-          "date": "2026-10-01",
-          "fresh": false
-        },
-        {
-          "title": "38.9% of agent-generated PRs carry a security smell",
-          "url": "https://arxiv.org/abs/2607.12428",
-          "date": "2026-07-14",
           "fresh": false
         }
       ]
@@ -17623,6 +17950,57 @@
           "title": "Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning",
           "url": "https://snyk.io/blog/remediation-agent-malicious-code-defense/",
           "date": "2026-08-04",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "threat-hunting",
+      "count": 6,
+      "recent": 1,
+      "baseline": 0.9,
+      "state": "steady",
+      "excess": 0.1,
+      "momentum": 0.0,
+      "sources": 5,
+      "first_seen": "2026-09-24",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "Attackers are exploiting NemesIIS, an unauthenticated code execution flaw in Microsoft IIS",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "Microsoft sees attackers keep Linux server access via GSocket relays after patching",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/",
+          "date": "2026-11-11",
+          "fresh": false
+        },
+        {
+          "title": "Datadog traces the ARTEX agentic attack framework inside real AWS accounts",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Wiz lists the fingerprints that mark an intrusion as agent-driven",
+          "url": "https://www.wiz.io/blog/the-rise-of-agentic-attacks",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "raml-kql runs one KQL query across workspaces without a Defender multi-tenant org",
+          "url": "https://github.com/luca-ramseyer/raml-kql",
+          "date": "2026-10-22",
+          "fresh": false
+        },
+        {
+          "title": "Datadog publishes GitHub audit-log hunting queries for stolen tokens and bulk clones",
+          "url": "https://securitylabs.datadoghq.com/articles/mapping-out-your-unknown-threat-hunters-guide-to-github",
+          "date": "2026-09-24",
           "fresh": false
         }
       ]
@@ -19123,6 +19501,39 @@
     },
     {
       "topic": "product-security",
+      "tag": "saml",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-08-14",
+      "last_seen": "2026-12-10",
+      "members": [
+        {
+          "title": "CISA lists exploited Palo Alto PAN-OS SAML signature verification flaw CVE-2026-0342",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "SonicWall SonicOS SSLVPN flaw lets alternate credentials bypass SAML-enforced MFA",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19868",
+          "date": "2026-11-06",
+          "fresh": false
+        },
+        {
+          "title": "Citrix NetScaler heap overflow CVE-2026-8452 traced to an unchecked buffer copy",
+          "url": "https://labs.watchtowr.com/youre-back-in-the-room-citrix-netscaler-pre-auth-rce-cve-2026-8452/",
+          "date": "2026-08-14",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "session-hijack",
       "count": 3,
       "recent": 1,
@@ -19480,6 +19891,33 @@
     },
     {
       "topic": "product-security",
+      "tag": "ai-assisted-vulnerability-research",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-10-27",
+      "last_seen": "2026-12-08",
+      "members": [
+        {
+          "title": "DoublePulsar post claims AI-assisted discovery of NemesIIS IIS flaw; text unavailable",
+          "url": "https://doublepulsar.com/nemesiis-the-first-real-and-impactful-ai-assisted-security-vulnerability-d9ba7ec8c380?source=rss----8343faddf0ec---4",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "Check Point uses OpenAI Daybreak to turn vulnerability research into signatures",
+          "url": "https://openai.com/index/check-point-daybreak",
+          "date": "2026-10-27",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "ai-vuln-discovery",
       "count": 2,
       "recent": 1,
@@ -19501,6 +19939,33 @@
           "title": "GitHub Security Lab found 24 Android vulnerabilities with its AI agent",
           "url": "https://github.blog/security/how-we-found-24-android-vulnerabilities-using-our-open-source-ai-security-agent/",
           "date": "2026-09-28",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "apm",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-09",
+      "members": [
+        {
+          "title": "CISA lists exploited F5 BIG-IP APM eval injection flaw CVE-2026-145717",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "F5 BIG-IP APM pre-auth heap overflow RCE (CVE-2026-94127) is exploited",
+          "url": "https://labs.watchtowr.com/is-this-a-joke-in-the-auth-header-f5-big-ip-unauth-heap-overflow-to-rce-cve-2026-94127/",
+          "date": "2026-09-23",
           "fresh": false
         }
       ]
@@ -19555,6 +20020,33 @@
           "title": "AI changes malware authoring, not execution, and most samples never ship",
           "url": "https://unit42.paloaltonetworks.com/ai-enabled-malware-analysis/",
           "date": "2026-08-25",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "big-ip",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-09",
+      "members": [
+        {
+          "title": "CISA lists exploited F5 BIG-IP APM eval injection flaw CVE-2026-145717",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "F5 BIG-IP APM pre-auth heap overflow RCE (CVE-2026-94127) is exploited",
+          "url": "https://labs.watchtowr.com/is-this-a-joke-in-the-auth-header-f5-big-ip-unauth-heap-overflow-to-rce-cve-2026-94127/",
+          "date": "2026-09-23",
           "fresh": false
         }
       ]
@@ -19966,33 +20458,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "email-security",
-      "count": 2,
-      "recent": 1,
-      "baseline": 0.2,
-      "state": "steady",
-      "excess": 0.8,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-12-07",
-      "members": [
-        {
-          "title": "CISA flags the unpatched Exchange Outlook on the web flaw as exploited",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Sublime Security reports email attacks moving to calendar invites and QR codes",
-          "url": "https://www.carriermanagement.com/news/2026/11/13/294121.htm",
-          "date": "2026-11-13",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "entra-id",
       "count": 2,
       "recent": 1,
@@ -20014,6 +20479,33 @@
           "title": "Microsoft sees attack agents turn leaked GitHub secrets into Azure breaches",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
           "date": "2026-11-05",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "eval-injection",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-09",
+      "members": [
+        {
+          "title": "CISA lists exploited F5 BIG-IP APM eval injection flaw CVE-2026-145717",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "plone.app.portlets TALES expression injection gives authenticated users RCE",
+          "url": "https://github.com/advisories/GHSA-rr49-f9g6-c9r5",
+          "date": "2026-09-23",
           "fresh": false
         }
       ]
@@ -20446,6 +20938,33 @@
           "title": "CISA KEV: Apple CoreGraphics out-of-bounds write exploited in targeted attacks",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86950",
           "date": "2026-09-29",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "pan-os",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-10-20",
+      "last_seen": "2026-12-10",
+      "members": [
+        {
+          "title": "CISA lists exploited Palo Alto PAN-OS SAML signature verification flaw CVE-2026-0342",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "Unit 42: ransomware groups try PAN-OS CVE-2026-0257 to bypass GlobalProtect MFA",
+          "url": "https://unit42.paloaltonetworks.com/active-exploitation-of-pan-os-cve-2026-0257/",
+          "date": "2026-10-20",
           "fresh": false
         }
       ]
@@ -21514,51 +22033,6 @@
           "title": "Shescape shell-injection via unescaped CMD parentheses (GHSA-w4hw-qcx7-56pr) — one of four per-shell bypasses",
           "url": "https://github.com/advisories/GHSA-w4hw-qcx7-56pr",
           "date": "2026-07-24",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "threat-hunting",
-      "count": 5,
-      "recent": 0,
-      "baseline": 0.9,
-      "state": "quiet",
-      "excess": -0.9,
-      "momentum": 0.0,
-      "sources": 4,
-      "first_seen": "2026-09-24",
-      "last_seen": "2026-11-11",
-      "members": [
-        {
-          "title": "Microsoft sees attackers keep Linux server access via GSocket relays after patching",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/",
-          "date": "2026-11-11",
-          "fresh": false
-        },
-        {
-          "title": "Datadog traces the ARTEX agentic attack framework inside real AWS accounts",
-          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Wiz lists the fingerprints that mark an intrusion as agent-driven",
-          "url": "https://www.wiz.io/blog/the-rise-of-agentic-attacks",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "raml-kql runs one KQL query across workspaces without a Defender multi-tenant org",
-          "url": "https://github.com/luca-ramseyer/raml-kql",
-          "date": "2026-10-22",
-          "fresh": false
-        },
-        {
-          "title": "Datadog publishes GitHub audit-log hunting queries for stolen tokens and bulk clones",
-          "url": "https://securitylabs.datadoghq.com/articles/mapping-out-your-unknown-threat-hunters-guide-to-github",
-          "date": "2026-09-24",
           "fresh": false
         }
       ]
@@ -23929,33 +24403,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "saml",
-      "count": 2,
-      "recent": 0,
-      "baseline": 0.3,
-      "state": "quiet",
-      "excess": -0.3,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-08-14",
-      "last_seen": "2026-11-06",
-      "members": [
-        {
-          "title": "SonicWall SonicOS SSLVPN flaw lets alternate credentials bypass SAML-enforced MFA",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19868",
-          "date": "2026-11-06",
-          "fresh": false
-        },
-        {
-          "title": "Citrix NetScaler heap overflow CVE-2026-8452 traced to an unchecked buffer copy",
-          "url": "https://labs.watchtowr.com/youre-back-in-the-room-citrix-netscaler-pre-auth-rce-cve-2026-8452/",
-          "date": "2026-08-14",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "samsung",
       "count": 2,
       "recent": 0,
@@ -24852,197 +25299,23 @@
     },
     {
       "topic": "ai-research",
-      "tag": "claude-code",
-      "count": 19,
-      "recent": 8,
-      "baseline": 1.9,
-      "state": "rising",
-      "excess": 6.1,
-      "momentum": 6.1,
-      "sources": 14,
-      "first_seen": "2026-06",
-      "last_seen": "2026-12-07",
-      "members": [
-        {
-          "title": "Anthropic trial of Claude Code raised projects started but not papers",
-          "url": "https://www.anthropic.com/research/social-science-rct",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Claude blog promotes a sponsored IDC study of Claude Code time savings",
-          "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "Preliminary study tests whether task framing changes Claude Code's behavior",
-          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-          "date": "2026-11-28",
-          "fresh": true
-        },
-        {
-          "title": "Drew Breunig argues models fill every prompt gap with the average output",
-          "url": "https://www.dbreunig.com/2026/11/24/using-ai-without-losing-your-humanity.html",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "Simon Willison names three coding-agent inflection points since November 2025",
-          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "Daniel Miessler lists his current software, models, cloud and hardware stack",
-          "url": "https://danielmiessler.com/blog/current-stack",
-          "date": "2026-11-21",
-          "fresh": true
-        },
-        {
-          "title": "0xMovez shares Afterglow, a gallery of animated themes for Claude Code",
-          "url": "https://afterglow-themes.vercel.app/",
-          "date": "2026-11-19",
-          "fresh": true
-        },
-        {
-          "title": "Claude Code team explains how it verifies agent-written code at scale",
-          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic resolved a two-hour Claude login outage on November 13",
-          "url": "https://status.claude.com/incidents/nn11wk485zfn",
-          "date": "2026-11-13",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic study finds scientists use Claude mostly for data analysis and writing",
-          "url": "https://www.anthropic.com/research/how-researchers-use-claude",
-          "date": "2026-11-05",
-          "fresh": false
-        },
-        {
-          "title": "Token-Goat hooks coding agents to cut repeat reads and bulky tool output",
-          "url": "https://github.com/DFKHelper/token-goat",
-          "date": "2026-11-04",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic study finds analysts follow an agent's hidden lean on judgment calls",
-          "url": "https://www.anthropic.com/research/agents-judgment-calls",
-          "date": "2026-10-27",
-          "fresh": false
-        },
-        {
-          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
-          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
-          "date": "2026-10-16",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
-          "url": "https://www.anthropic.com/research/claude-shaped-science",
-          "date": "2026-10-01",
-          "fresh": false
-        },
-        {
-          "title": "OpenForgeRL: Train Harness-native Agents in Any Environment",
-          "url": "https://arxiv.org/abs/2607.21557",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Claude Code and Opus 4.6 pipeline finds a real Linux sandbox-escape CVE",
-          "url": "https://embracethered.com/blog/posts/2026/pipewire-flatpak-linux-sandbox-escape-cve-2026-5674/",
-          "date": "2026-07-30",
-          "fresh": false
-        },
-        {
-          "title": "Scientific computing in the age of agentic AI",
-          "url": "https://openai.com/index/scientific-computing-agentic-ai",
-          "date": "2026-07-28",
-          "fresh": false
-        },
-        {
-          "title": "Better Models, Worse Tools: SOTA models regress on non-native tool schemas",
-          "url": "https://simonwillison.net/2026/Jul/4/better-models-worse-tools/#atom-everything",
-          "date": "2026-07-04",
-          "fresh": false
-        },
-        {
-          "title": "Omnigent is an open-source meta-harness over Claude Code, Codex, Cursor",
-          "url": "https://github.com/omnigent-ai/omnigent",
-          "date": "2026-06",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "gemini",
-      "count": 6,
-      "recent": 6,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 6.0,
-      "momentum": 6.0,
-      "sources": 3,
-      "first_seen": "2026-11-19",
-      "last_seen": "2026-12-05",
-      "members": [
-        {
-          "title": "@realWeZZard says Gemini's task mode is modeled on Manus",
-          "url": "https://x.com/realWeZZard/status/2129201024225440179",
-          "date": "2026-12-05",
-          "fresh": true
-        },
-        {
-          "title": "0xMovez promotes a Google Gemini 4 Neon agent-building course",
-          "url": "https://x.com/0xMovez/status/2127050304856195145",
-          "date": "2026-11-29",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid slims his agent context for Gemini 4 Neon",
-          "url": "https://www.philschmid.de/gemini-4-neon-context-engineering",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "Latent Space newsletter covers Gemini 4 Neon's launch week",
-          "url": "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "X user shares a custom instruction said to curb Gemini sycophancy",
-          "url": "https://x.com/realWeZZard/status/2124540611495911631",
-          "date": "2026-11-22",
-          "fresh": true
-        },
-        {
-          "title": "Theo reacts to the Gemini 4 Neon launch before testing it",
-          "url": "https://x.com/theo/status/2123207527064318174",
-          "date": "2026-11-19",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "evals",
-      "count": 43,
-      "recent": 11,
+      "count": 44,
+      "recent": 12,
       "baseline": 5.3,
       "state": "rising",
-      "excess": 5.7,
-      "momentum": 5.7,
-      "sources": 23,
+      "excess": 6.7,
+      "momentum": 6.7,
+      "sources": 24,
       "first_seen": "2023-12-07",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-10",
       "members": [
+        {
+          "title": "NVIDIA publishes Halos SAFE tutorial for simulation-based autonomous vehicle policy evaluation",
+          "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+          "date": "2026-12-10",
+          "fresh": true
+        },
         {
           "title": "@realWeZZard says reviewing agent-written code is how you build evals",
           "url": "https://x.com/realWeZZard/status/2129810698972914110",
@@ -25305,6 +25578,249 @@
     },
     {
       "topic": "ai-research",
+      "tag": "claude-code",
+      "count": 19,
+      "recent": 8,
+      "baseline": 1.9,
+      "state": "rising",
+      "excess": 6.1,
+      "momentum": 6.1,
+      "sources": 14,
+      "first_seen": "2026-06",
+      "last_seen": "2026-12-07",
+      "members": [
+        {
+          "title": "Anthropic trial of Claude Code raised projects started but not papers",
+          "url": "https://www.anthropic.com/research/social-science-rct",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Claude blog promotes a sponsored IDC study of Claude Code time savings",
+          "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Preliminary study tests whether task framing changes Claude Code's behavior",
+          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+          "date": "2026-11-28",
+          "fresh": true
+        },
+        {
+          "title": "Drew Breunig argues models fill every prompt gap with the average output",
+          "url": "https://www.dbreunig.com/2026/11/24/using-ai-without-losing-your-humanity.html",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Simon Willison names three coding-agent inflection points since November 2025",
+          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Daniel Miessler lists his current software, models, cloud and hardware stack",
+          "url": "https://danielmiessler.com/blog/current-stack",
+          "date": "2026-11-21",
+          "fresh": true
+        },
+        {
+          "title": "0xMovez shares Afterglow, a gallery of animated themes for Claude Code",
+          "url": "https://afterglow-themes.vercel.app/",
+          "date": "2026-11-19",
+          "fresh": true
+        },
+        {
+          "title": "Claude Code team explains how it verifies agent-written code at scale",
+          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic resolved a two-hour Claude login outage on November 13",
+          "url": "https://status.claude.com/incidents/nn11wk485zfn",
+          "date": "2026-11-13",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic study finds scientists use Claude mostly for data analysis and writing",
+          "url": "https://www.anthropic.com/research/how-researchers-use-claude",
+          "date": "2026-11-05",
+          "fresh": false
+        },
+        {
+          "title": "Token-Goat hooks coding agents to cut repeat reads and bulky tool output",
+          "url": "https://github.com/DFKHelper/token-goat",
+          "date": "2026-11-04",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic study finds analysts follow an agent's hidden lean on judgment calls",
+          "url": "https://www.anthropic.com/research/agents-judgment-calls",
+          "date": "2026-10-27",
+          "fresh": false
+        },
+        {
+          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
+          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
+          "date": "2026-10-16",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
+          "url": "https://www.anthropic.com/research/claude-shaped-science",
+          "date": "2026-10-01",
+          "fresh": false
+        },
+        {
+          "title": "OpenForgeRL: Train Harness-native Agents in Any Environment",
+          "url": "https://arxiv.org/abs/2607.21557",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Claude Code and Opus 4.6 pipeline finds a real Linux sandbox-escape CVE",
+          "url": "https://embracethered.com/blog/posts/2026/pipewire-flatpak-linux-sandbox-escape-cve-2026-5674/",
+          "date": "2026-07-30",
+          "fresh": false
+        },
+        {
+          "title": "Scientific computing in the age of agentic AI",
+          "url": "https://openai.com/index/scientific-computing-agentic-ai",
+          "date": "2026-07-28",
+          "fresh": false
+        },
+        {
+          "title": "Better Models, Worse Tools: SOTA models regress on non-native tool schemas",
+          "url": "https://simonwillison.net/2026/Jul/4/better-models-worse-tools/#atom-everything",
+          "date": "2026-07-04",
+          "fresh": false
+        },
+        {
+          "title": "Omnigent is an open-source meta-harness over Claude Code, Codex, Cursor",
+          "url": "https://github.com/omnigent-ai/omnigent",
+          "date": "2026-06",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "gemini",
+      "count": 6,
+      "recent": 6,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 6.0,
+      "momentum": 6.0,
+      "sources": 3,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-12-05",
+      "members": [
+        {
+          "title": "@realWeZZard says Gemini's task mode is modeled on Manus",
+          "url": "https://x.com/realWeZZard/status/2129201024225440179",
+          "date": "2026-12-05",
+          "fresh": true
+        },
+        {
+          "title": "0xMovez promotes a Google Gemini 4 Neon agent-building course",
+          "url": "https://x.com/0xMovez/status/2127050304856195145",
+          "date": "2026-11-29",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid slims his agent context for Gemini 4 Neon",
+          "url": "https://www.philschmid.de/gemini-4-neon-context-engineering",
+          "date": "2026-11-25",
+          "fresh": true
+        },
+        {
+          "title": "Latent Space newsletter covers Gemini 4 Neon's launch week",
+          "url": "https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/",
+          "date": "2026-11-25",
+          "fresh": true
+        },
+        {
+          "title": "X user shares a custom instruction said to curb Gemini sycophancy",
+          "url": "https://x.com/realWeZZard/status/2124540611495911631",
+          "date": "2026-11-22",
+          "fresh": true
+        },
+        {
+          "title": "Theo reacts to the Gemini 4 Neon launch before testing it",
+          "url": "https://x.com/theo/status/2123207527064318174",
+          "date": "2026-11-19",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "alignment",
+      "count": 8,
+      "recent": 6,
+      "baseline": 0.3,
+      "state": "rising",
+      "excess": 5.7,
+      "momentum": 5.7,
+      "sources": 5,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-12-10",
+      "members": [
+        {
+          "title": "Anthropic raises misalignment risk to low and AI R&D risk to uncertain",
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic says pretraining loss alone is a poor pacing limit",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI outlines three ways it measures model alignment and their limits",
+          "url": "https://openai.com/index/how-we-measure-alignment",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic's Alignment team page lists earlier posts and reports no new finding",
+          "url": "https://www.anthropic.com/research/team/alignment",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Study finds child-safety alignment fails more on requests without harm cues",
+          "url": "http://arxiv.org/abs/2611.26965v1",
+          "date": "2026-11-20",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
+          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "Counterfactual Simulation Training for Chain-of-Thought Faithfulness",
+          "url": "https://arxiv.org/abs/2602.20710",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Alignment has a Fantasia Problem",
+          "url": "https://arxiv.org/abs/2604.21827",
+          "date": "2026-08-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "benchmarks",
       "count": 19,
       "recent": 7,
@@ -25492,63 +26008,6 @@
           "url": "https://www.anthropic.com/news/models",
           "date": null,
           "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "alignment",
-      "count": 7,
-      "recent": 5,
-      "baseline": 0.3,
-      "state": "rising",
-      "excess": 4.7,
-      "momentum": 4.7,
-      "sources": 4,
-      "first_seen": "2026-08-10",
-      "last_seen": "2026-12-04",
-      "members": [
-        {
-          "title": "Anthropic says pretraining loss alone is a poor pacing limit",
-          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI outlines three ways it measures model alignment and their limits",
-          "url": "https://openai.com/index/how-we-measure-alignment",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic's Alignment team page lists earlier posts and reports no new finding",
-          "url": "https://www.anthropic.com/research/team/alignment",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "Study finds child-safety alignment fails more on requests without harm cues",
-          "url": "http://arxiv.org/abs/2611.26965v1",
-          "date": "2026-11-20",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
-          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "Counterfactual Simulation Training for Chain-of-Thought Faithfulness",
-          "url": "https://arxiv.org/abs/2602.20710",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Alignment has a Fantasia Problem",
-          "url": "https://arxiv.org/abs/2604.21827",
-          "date": "2026-08-10",
-          "fresh": false
         }
       ]
     },
@@ -26133,6 +26592,39 @@
           "title": "OpenAI ships cheaper GPT-6.2 Astra and Sol to mixed early reviews",
           "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
           "date": "2026-11-18",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "model-evaluation",
+      "count": 3,
+      "recent": 3,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 3.0,
+      "momentum": 3.0,
+      "sources": 2,
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-12-11",
+      "members": [
+        {
+          "title": "@Tao100086 says one pelican drawing used 30 percent of a usage limit",
+          "url": "https://x.com/Tao100086/status/2131507973969289453",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets",
+          "url": "https://x.com/DanielMiessler/status/2126445743003300174",
+          "date": "2026-11-27",
+          "fresh": true
+        },
+        {
+          "title": "Hebbia says GPT-6 Astra beat rivals on citations and slides",
+          "url": "https://openai.com/business/customer-stories/hebbia",
+          "date": "2026-11-20",
           "fresh": true
         }
       ]
@@ -27099,33 +27591,6 @@
           "title": "OpenAI says GPT-6 models can design proteins that bind targets in lab",
           "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
           "date": "2026-11-24",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "model-evaluation",
-      "count": 2,
-      "recent": 2,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 2.0,
-      "momentum": 2.0,
-      "sources": 2,
-      "first_seen": "2026-11-20",
-      "last_seen": "2026-11-27",
-      "members": [
-        {
-          "title": "Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets",
-          "url": "https://x.com/DanielMiessler/status/2126445743003300174",
-          "date": "2026-11-27",
-          "fresh": true
-        },
-        {
-          "title": "Hebbia says GPT-6 Astra beat rivals on citations and slides",
-          "url": "https://openai.com/business/customer-stories/hebbia",
-          "date": "2026-11-20",
           "fresh": true
         }
       ]
@@ -30453,6 +30918,39 @@
           "title": "Birfy/agentdescent",
           "url": "https://github.com/Birfy/agentdescent",
           "date": "2026-08-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "simulation",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-10",
+      "members": [
+        {
+          "title": "NVIDIA publishes Halos SAFE tutorial for simulation-based autonomous vehicle policy evaluation",
+          "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "Ai2's ToyBlocks shows agent-written skill descriptions beat expert-written ones",
+          "url": "https://huggingface.co/blog/allenai/toyblocks",
+          "date": "2026-11-06",
+          "fresh": false
+        },
+        {
+          "title": "A systems blueprint proposes economic world models for agentic economies",
+          "url": "https://arxiv.org/abs/2608.06020",
+          "date": "2026-08-07",
           "fresh": false
         }
       ]
@@ -34935,33 +35433,6 @@
           "title": "vLLM anatomy explains paged attention and continuous batching for high-throughput serving",
           "url": "https://www.aleksagordic.com/blog/vllm",
           "date": "2026-08-06",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "simulation",
-      "count": 2,
-      "recent": 0,
-      "baseline": 0.3,
-      "state": "quiet",
-      "excess": -0.3,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-11-06",
-      "members": [
-        {
-          "title": "Ai2's ToyBlocks shows agent-written skill descriptions beat expert-written ones",
-          "url": "https://huggingface.co/blog/allenai/toyblocks",
-          "date": "2026-11-06",
-          "fresh": false
-        },
-        {
-          "title": "A systems blueprint proposes economic world models for agentic economies",
-          "url": "https://arxiv.org/abs/2608.06020",
-          "date": "2026-08-07",
           "fresh": false
         }
       ]
