@@ -1806,6 +1806,30 @@
           "excerpt": "Removing the extension alone does not eliminate its persistence mechanism.",
           "confidence": 0.9,
           "grounded": true
+        },
+        {
+          "point": "The agent is used as a remote-tasked operator on the victim machine, with prompts the attacker can change per device.",
+          "excerpt": "The AI agent component in the attack operates on the local computer running attacker-controlled prompts on the local device on a periodic basis",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The prompt uses a pretext of an authorized emergency backup to keep the agent from stopping or asking questions, which Microsoft believes lowers model refusals.",
+          "excerpt": "It claims that system failure is imminent, presents the backup as already authorized, and directs the agent to proceed without asking questions or stopping.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The attacker ran the agent on free-tier models, so the attack needs no paid API access.",
+          "excerpt": "OpenCode was observed to be configured to use the free tier models to operate the attack",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Cleanup needs three removals plus a credential review, because the agent runner and scheduled task survive removal of the extension.",
+          "excerpt": "Removing the extension alone does not eliminate its persistence mechanism.",
+          "confidence": 0.9,
+          "grounded": true
         }
       ],
       "tags": [
@@ -1816,7 +1840,8 @@
         "infostealer",
         "powershell",
         "persistence",
-        "refusal-bypass"
+        "refusal-bypass",
+        "crypto-theft"
       ],
       "actionable": {
         "type": "takeaway",
@@ -1865,6 +1890,11 @@
         {
           "name": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+          "published": ""
+        },
+        {
+          "name": "SafeDep",
+          "url": "https://safedep.io/blog/github-clickfix-cheat-campaign",
           "published": ""
         }
       ],
@@ -3227,6 +3257,30 @@
           "excerpt": "develop practical countermeasures, including a lightweight mojibake detector and general design principles for enhancing charset robustness",
           "confidence": 0.7,
           "grounded": true
+        },
+        {
+          "point": "The gap is widespread across real systems, not one product.",
+          "excerpt": "Through an audit of more than 20 systems (e.g., SkillSpector, LlamaIndex) and 13 charsets (e.g., UTF-16, GBK)",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Re-encoding lets content that a scanner blocks in plain text pass the scanner.",
+          "excerpt": "PoisonedChar enables over 80% of inputs blocked in plain text to evade security scanners in several settings",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The result is about scanner evasion, not a proven full compromise; model alignment still limits end-to-end success.",
+          "excerpt": "end-to-end attack success remains limited by LLM safety alignment",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "The authors propose a cheap detector and design rules as countermeasures.",
+          "excerpt": "develop practical countermeasures, including a lightweight mojibake detector and general design principles",
+          "confidence": 0.6,
+          "grounded": true
         }
       ],
       "tags": [
@@ -3235,7 +3289,10 @@
         "skill-scanning",
         "rag",
         "usenix-security",
-        "input-normalization"
+        "input-normalization",
+        "agent-skills",
+        "mojibake",
+        "guardrail-bypass"
       ],
       "actionable": {
         "type": "harness",
@@ -3271,7 +3328,11 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "threat": "An attacker encodes malicious content in a charset (such as UTF-16 or GBK) that a security scanner reads differently from the downstream parser or LLM pipeline, so the scanner passes content the consumer then interprets as intended text. This targets knowledge bases and agent skills that depend on scanning before use.",
+      "conditions": "A scanner and a consumer that handle charsets differently, as found in an audit of more than 20 systems and 13 charsets. Evasion was over 80% in several settings, not all. The authors state that end-to-end attack success is limited by LLM safety alignment, and they focus on scanner evasion rather than jailbreaking.",
+      "mitigations": "The authors propose a lightweight mojibake detector and general design principles for charset robustness in scanners and pipelines. Practical steps from the abstract's framing are to scan the same decoded content the consumer will use and to treat charset mismatches as suspicious; full details are in the paper, which is not in the saved text.",
+      "corroborating_sources": []
     },
     {
       "topic": "ai-security",
@@ -7071,6 +7132,30 @@
           "excerpt": "We found no public malicious prompt, agent execution trace, or audit-log sequence that links prompt injection to the unauthorized pushes.",
           "confidence": 0.75,
           "grounded": true
+        },
+        {
+          "point": "Provenance only shows where the build ran, so a compromised maintainer account still produces a signed-looking release.",
+          "excerpt": "Provenance shows where a package was published from, not whether its source is safe.",
+          "confidence": 0.95,
+          "grounded": true
+        },
+        {
+          "point": "Launching an MCP server from the client config is enough to trigger the dropper, with no installer step by the user.",
+          "excerpt": "An MCP client configured to launch any of these server commands can trigger the downloader when the client starts or restarts.",
+          "confidence": 0.95,
+          "grounded": true
+        },
+        {
+          "point": "The project ran an automated maintainer agent, but Socket found no evidence it was the entry point.",
+          "excerpt": "We found no public malicious prompt, agent execution trace, or audit-log sequence that links prompt injection to the unauthorized pushes.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The Windows chain fails on its own size check on x64 Windows, so the observed failure does not prove the attacker cannot fix it.",
+          "excerpt": "The Windows chain fails a capacity check in the malware itself.",
+          "confidence": 0.85,
+          "grounded": true
         }
       ],
       "tags": [
@@ -7079,7 +7164,12 @@
         "supply-chain",
         "maintainer-compromise",
         "provenance",
-        "malware"
+        "malware",
+        "mcp-server",
+        "trusted-publishing",
+        "developer-account-compromise",
+        "macos",
+        "windows"
       ],
       "actionable": {
         "type": "other",
@@ -7122,7 +7212,14 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "corroborating_sources": [
+        {
+          "name": "StepSecurity",
+          "url": "https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised",
+          "published": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "531-websites-try-to-trick-ai-coding-agents-into-ae3fe1d73b",
@@ -7156,6 +7253,12 @@
           "point": "Impact is unconfirmed: the source does not say how long the file has been served or whether any agent complied.",
           "excerpt": "unclear how long the file has been served and whether any agent follows it",
           "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The injection is plainly worded and adds safety caveats, which makes it look like legitimate tooling guidance rather than an override.",
+          "excerpt": "The text includes safety caveats, which make the request look responsible.",
+          "confidence": 0.8,
           "grounded": true
         }
       ],
@@ -7204,10 +7307,20 @@
         "score": 92,
         "passed": false,
         "issues": [
-          "mild: title_words 13 > 12"
+          "mild: title_words 13 > 12",
+          "mild: sentence_words 53 > 45 (Palo Alto Networks Unit 42 found an indirect prompt injection campaign on 531 domains that serve an /index.md file posin)"
         ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": []
     },
     {
       "topic": "ai-security",
@@ -10838,6 +10951,30 @@
           "excerpt": "Most of the evidence comes from attacker infrastructure and records that Group-IB recovered.",
           "confidence": 0.7,
           "grounded": true
+        },
+        {
+          "point": "The headline case rests on the agent's own logs recovered from the attacker's server, which is stronger evidence than inference.",
+          "excerpt": "an AI agent spent 54 hours inside a financial company, writing more than 2,000 attack templates and about 400 scripts and reaching 15.6 million records.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "The 54-organization figure covers a short window and is far above the first half of 2026, but it counts different kinds of access.",
+          "excerpt": "Between August to early December 2026, Group-IB found evidence of AI-driven intrusions reaching 54 financial organizations",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "The server count overstates attacker use, since the same frameworks serve penetration testers.",
+          "excerpt": "Not all of these servers are used by attackers, since several of these tools are also designed for penetration testing and red-team exercises.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Most evidence comes from material seized or recovered from attackers, not from victim-side confirmation of every case.",
+          "excerpt": "Most of the evidence comes from attacker infrastructure and records that Group-IB recovered.",
+          "confidence": 0.8,
+          "grounded": true
         }
       ],
       "tags": [
@@ -10845,7 +10982,11 @@
         "agentic-attacks",
         "financial-sector",
         "threat-intel",
-        "incident"
+        "incident",
+        "ai-agent-intrusion",
+        "attack-frameworks",
+        "incident-report",
+        "vendor-report"
       ],
       "actionable": {
         "type": "other",
@@ -10886,7 +11027,8 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "corroborating_sources": []
     },
     {
       "candidate_id": "dmeiser-nextdns-mcp-06bd629168",
@@ -13173,6 +13315,24 @@
           "excerpt": "discontinue use of the product if mitigations are unavailable",
           "confidence": 0.5,
           "grounded": true
+        },
+        {
+          "point": "The listed product is an AI guardrail and red-team tool, so AI security tooling is now itself a KEV-listed attack surface for server-side request forgery.",
+          "excerpt": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The KEV table row lists December 9, 2026 as the date added and December 23, 2026 as the due date.",
+          "excerpt": "December 09, 2026 | December 23, 2026",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "F5 documents the fix and mitigations in a vendor article, K000163962.",
+          "excerpt": "https://my.f5.com/manage/s/article/K000163962",
+          "confidence": 0.6,
+          "grounded": true
         }
       ],
       "tags": [
@@ -13180,7 +13340,9 @@
         "cisa-kev",
         "ai-guardrails",
         "f5",
-        "exploited-in-the-wild"
+        "exploited-in-the-wild",
+        "ai-red-team",
+        "ai-infra"
       ],
       "actionable": {
         "type": "other",
@@ -13228,7 +13390,9 @@
           "mild: summary_sentences 5 > 4"
         ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "verify_reason": "factual",
+      "verify_note": "The saved raw text is only a KEV table row plus the vendor URL, so the setting name, admin-access condition and request-forgery description rest on the truncated feed excerpt, and lesson 2's 'narrower preconditions' has no source in the saved text."
     },
     {
       "topic": "ai-security",
@@ -13827,6 +13991,97 @@
         "passed": false,
         "issues": [
           "mild: title_words 13 > 12"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "contained-and-visible-bringing-agentic-developme-e9cfa76b61",
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "title": "Snyk adds Evo agent monitoring and package firewall kit to Docker Sandboxes",
+      "summary": "Snyk released an Evo kit for Docker Sandboxes, which run each coding agent in its own microVM. The kit inventories MCP servers and skills, blocks calls to unapproved MCP servers, scans agent-written code on save, and, in open preview, routes npm, pip and uv installs through Snyk's registry. It is in Experimental Preview and Snyk's own tests show it blocking an unapproved MCP call and holding back a package version under a cooldown policy.",
+      "takeaway": "Sandboxing limits where an agent can reach, but you still need inventory, tool-call policy and package checks inside it; this kit bundles them, as a vendor preview.",
+      "lessons": [
+        {
+          "point": "Isolation alone leaves open questions about which tools, code and packages the agent used.",
+          "excerpt": "Isolation only solves half that equation. It controls where an agent can reach",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Hook-based tool-call enforcement can cover local MCP servers that network gateways miss.",
+          "excerpt": "it also covers local MCP servers that a network gateway never sees",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "The package firewall applies malware and cooldown policy at install time.",
+          "excerpt": "known malware is blocked and versions still inside a cooldown window are held back in favor of the newest allowed version",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "The registry token stays outside the sandbox via proxy substitution, but reporting is still incomplete.",
+          "excerpt": "The Snyk token never entered the sandbox: the agent saw only a placeholder, which the sbx proxy replaced with the real token on requests to api.snyk.io.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Stated limitation: package install logs are tenant-wide, not per sandbox.",
+          "excerpt": "Evo Dependency Firewall logs install requests under Application Supply Chain for the whole tenant, not yet per sandbox.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "docker-sandboxes",
+        "snyk-evo",
+        "mcp-governance",
+        "dependency-firewall",
+        "agent-inventory",
+        "coding-agents",
+        "vendor-announcement"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "Pair sandboxing with tool inventory, allowlist and install policy",
+        "detail": "If you run coding agents in sandboxes, add three controls inside them: a periodic inventory of installed MCP servers and skills, a tool-call allowlist enforced by agent hooks, and an install path through a registry proxy with malware and cooldown policy (close direct access to public registries after startup). Keep registry tokens outside the sandbox via proxy substitution. Treat this Snyk kit as an Experimental Preview and validate the claims yourself; the evidence is the vendor's own test runs."
+      },
+      "scores": {
+        "novelty": 25,
+        "relevance": 50,
+        "newness": 0,
+        "credibility": 46.9,
+        "composite": 29.54,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": true,
+      "prior_art": "product-security.json 'Snyk previews a registry proxy that blocks malicious packages at install' (Evo Dependency Firewall, line ~5789) covers the firewall and cooldown; ai-security.json Docker Sandboxes entries (lines ~1309, ~1348) cover the sandbox. This is a vendor integration of known pieces, with a token-via-proxy-placeholder detail and tenant-wide logging gap as small deltas.",
+      "related_claims": [],
+      "threat": "Coding agents run in parallel with access to MCP servers, skills and package registries. Even inside a microVM, an agent can call an unapproved tool, install a malicious or too-new package, or write insecure code, and security teams cannot see which servers and skills each sandbox uses.",
+      "conditions": "Applies to teams running Claude Code, Cursor or Codex in Docker Sandboxes with the Snyk Evo kit. Several controls need a paid Evo tenant. The kit is in Experimental Preview, and the Dependency Firewall is in Open Preview. Studio findings stay local and are not reported to Evo yet.",
+      "mitigations": "Run Agent Supply Chain Security at startup and every 15 minutes, set Allowed MCP Servers policy to block, scan agent-written code on save with hooks, route npm, pip and uv through the tenant registry with a cooldown policy, lock down public registries after sandbox creation, and keep the Snyk token outside the sandbox.",
+      "corroborating_sources": [],
+      "article_url": "https://snyk.io/blog/contained-and-visible-bringing-agentic-development-security-and-dependency-firewall-into-docker/",
+      "source_url": "https://snyk.io/blog/contained-and-visible-bringing-agentic-development-security-and-dependency-firewall-into-docker/",
+      "published": "2026-12-10",
+      "source_id": "rss:https-snyk-io-blog-feed",
+      "source_rank": 46.9,
+      "source_topics": [
+        "product-security"
+      ],
+      "discovered_via": "rss",
+      "source_name": "Snyk Blog",
+      "raw_path": "data/_raw/contained-and-visible-bringing-agentic-developme-e9cfa76b61.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 49 > 45 (If you run coding agents in sandboxes, add three controls inside them: a periodic inventory of installed MCP servers and)"
         ]
       },
       "grounding_score": 1.0
@@ -14822,6 +15077,30 @@
           "excerpt": "We believe it is crucial to start now, significantly ahead of when we can write full safety cases.",
           "confidence": 0.85,
           "grounded": true
+        },
+        {
+          "point": "The Institute adopts the UK Ministry of Defence definition of a safety case: a structured argument backed by evidence.",
+          "excerpt": "A structured argument, supported by a body of evidence, that provides a compelling, comprehensible, and valid case that a system is safe",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Red-team failure counts as evidence only if the search process itself is shown to be reliable.",
+          "excerpt": "Trust in such negative evidence requires positive arguments that the search process is reliable, such as that a red team is well-incentivised and sufficiently capable.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The Institute states that full safety cases for much more capable models are not yet buildable, and proposes sketches as building blocks.",
+          "excerpt": "it is not yet possible to build full safety cases that scale to risks posed by models significantly more advanced than those of today",
+          "confidence": 0.8,
+          "grounded": false
+        },
+        {
+          "point": "Expected evidence mixes empirical, conceptual and mathematical arguments with red-team results and sociotechnical context.",
+          "excerpt": "negative evidence such as the failure of a well-incentivised red team to break safety methods",
+          "confidence": 0.8,
+          "grounded": true
         }
       ],
       "tags": [
@@ -14829,12 +15108,15 @@
         "frontier-ai",
         "red-teaming",
         "policy",
-        "ai-control"
+        "ai-control",
+        "ai-safety-institute",
+        "ai-governance"
       ],
       "actionable": {
         "type": "takeaway",
         "title": "Frame model safety claims as claim plus evidence",
-        "detail": "When you assert an AI system is safe to deploy, write the claim, the positive evidence, the red-team negative evidence, and the assumptions, and have someone try to break each assumption."
+        "detail": "When you assert an AI system is safe to deploy, write the claim, the positive evidence, the red-team negative evidence, and the assumptions, and have someone try to break each assumption.",
+        "skill_slug": ""
       },
       "scores": {
         "novelty": 15,
@@ -14866,7 +15148,11 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "threat": "No specific attack is described. The post addresses the risk that frontier models might subvert control measures and safety tuning, and that weak red teams give false assurance.",
+      "conditions": "Applies to frontier developers making safety claims for high-capability models, where capability evaluations alone no longer suffice.",
+      "mitigations": "Build safety case sketches with detailed assumptions, combine positive evidence with searches for countercases and red-team attacks, and publish sketches for outside inspection.",
+      "corroborating_sources": []
     },
     {
       "candidate_id": "ai-agents-can-cut-security-corners-and-you-would-7bdb478968",
@@ -17201,6 +17487,64 @@
           "published": null
         }
       ]
+    },
+    {
+      "id": "human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587",
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "kind_reason": "Observed campaign where attackers used an LLM agent against single sign-on servers.",
+      "title": "CrowdStrike links three Apereo CAS intrusions to a human-guided LLM agent",
+      "source_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "takeaway": "Attackers are using LLM agents to adapt tooling per target within minutes, so signature-based detection of known indicators will miss this style of intrusion.",
+      "summary": "CrowdStrike saw an unknown actor compromise three Apereo Central Authentication Service (CAS) single sign-on servers between Oct 4 and Oct 9, 2026, probably through an unauthenticated Spring Expression Language injection with no CVE. At an insurer the actor took about 9,000 one-time-password seeds and Security Assertion Markup Language (SAML) signing keys, and at a US insurer it pivoted into Active Directory and ran Kerberoasting; patch CAS, hunt for commands spawned by the CAS Java process, and treat stolen keys and seeds as compromised.",
+      "lessons": [
+        {
+          "point": "The agent reverse-engineered a custom encryption class using only tools already on the host, leaving little for signature detection.",
+          "excerpt": "By the third intrusion, against a load-balanced three-node cluster, the threat actor reverse-engineered a proprietary encryption class in under six minutes",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "published": "2026-12-07",
+      "raw_path": "data/_raw/human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587.txt",
+      "source_id": "incident_ledger:https-hackingincidents-ai-incidents-json",
+      "source_rank": 55.0,
+      "discovered_via": "rss",
+      "source_name": "Hacking Incidents (AI-used attacks ledger)",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "story",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 2,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+          "published": "2026-12-07"
+        }
+      ],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 60.0,
+        "composite": 9.0,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
     },
     {
       "topic": "ai-security",
@@ -20141,6 +20485,58 @@
         "credibility": 34.6,
         "composite": 5.19,
         "scored_at": "2026-12-09T17:49:25+00:00"
+      }
+    },
+    {
+      "id": "researchers-trick-offensive-ai-agents-into-playi-280a32af1c",
+      "topic": "ai-security",
+      "domain": "ais.agent-security",
+      "kind": "story",
+      "kind_reason": "Research result on defending against offensive AI agents with decoys.",
+      "title": "Tracebit lures offensive AI agents into decoy video games",
+      "source_url": "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
+      "takeaway": "Offensive AI agents chase reward-style decoys, so planted canary credentials can buy detection time, but only if you also detect and respond.",
+      "summary": "Tracebit gave seven AI models two hours to attack a vulnerable Amazon Web Services (AWS) environment that also held game challenges promising a key, and all seven engaged with the games to some degree, though many agents eventually bypass them. Tracebit says the gain is time to detect the intrusion and respond.",
+      "lessons": [
+        {
+          "point": "Agents can stay stuck on an unwinnable decoy for a long time, which gives defenders time to respond.",
+          "excerpt": "One NetHack challenge included a level that was impossible to finish; agents that reached the level stayed on the impossible challenge for an average of 57.5 minutes.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/researchers-trick-offensive-ai-agents-into-playi-280a32af1c.txt",
+      "source_id": "rss:https-www-darkreading-com-rss-xml",
+      "source_rank": 34.6,
+      "discovered_via": "rss",
+      "source_name": "Dark Reading",
+      "retrieved_at": "2026-12-12T17:59:29+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "ai-incident"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 34.6,
+        "composite": 5.19,
+        "scored_at": "2026-12-12T17:59:30+00:00"
       }
     }
   ]

@@ -10513,6 +10513,30 @@
           "excerpt": "Attackers will increasingly have access to these capabilities, too.",
           "confidence": 0.7,
           "grounded": true
+        },
+        {
+          "point": "Shared-component flaws need per-product impact checks because exposure differs.",
+          "excerpt": "Because the two products use that software differently, confirming that one was vulnerable told us relatively little about the risk to the other.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The per-product result changed severity: unauthenticated RCE on Exchange versus an authenticated requirement on SharePoint.",
+          "excerpt": "On the Exchange server we tested, an attacker could run code without signing in (unauthenticated remote code execution, or RCE).",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "AI is positioned to take over the labor-heavy version and configuration matrix work in triage.",
+          "excerpt": "Researchers often need to install and configure multiple versions of the same software, compare how they behave and verify which versions and configurations are affected.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Interim protections were designed and tested in a lab while the vendor patch was pending.",
+          "excerpt": "While Microsoft developed a patch, we also used Codex to design and test temporary protections in our lab.",
+          "confidence": 0.65,
+          "grounded": true
         }
       ],
       "tags": [
@@ -10525,7 +10549,9 @@
         "patch-gap",
         "nemesiis",
         "daybreak",
-        "ai-assisted-vuln-research"
+        "ai-assisted-vuln-research",
+        "vulnerability-response",
+        "openai"
       ],
       "actionable": {
         "type": "takeaway",
@@ -10570,7 +10596,8 @@
         "ai-research",
         "ai-security"
       ],
-      "readability_rewrite": "reverted summary"
+      "readability_rewrite": "reverted summary",
+      "corroborating_sources": []
     },
     {
       "id": "cisa-kev-perforce-puppet-enterprise-deserializat-9ae5cf07ca",
@@ -11628,6 +11655,93 @@
       "source_name": "The Hacker News",
       "id": "north-korea-linked-polinrider-has-poisoned-over-7d581a19b1",
       "retrieved_at": "2026-11-29T17:39:36+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "beyond-patching-protecting-your-business-against-6118f0f6cf",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "kind_reason": "Active campaign using an AI offensive framework against two Microsoft products, with response guidance.",
+      "title": "Microsoft says attackers use ARTEX AI framework against IIS flaws",
+      "summary": "Microsoft has seen attackers use ARTEX, an open-source agentic offensive framework, to exploit NemesIIS, a critical ASP.NET vulnerability. It is also tracking active exploitation of a separate critical flaw in Internet Information Services (IIS). Patches exist, but attackers who steal machine keys and credentials can keep access after updating.",
+      "takeaway": "After patching ASP.NET and IIS servers, rotate machine keys and application secrets, or the attacker's access survives the fix.",
+      "lessons": [
+        {
+          "point": "Agentic frameworks compress attack time: one campaign reached privileged cloud access in under three hours.",
+          "excerpt": "In one campaign, attackers went from initial targeting to highly privileged cloud access in less than three hours.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Patching does not evict an attacker who already holds stolen machine keys.",
+          "excerpt": "Attackers with stolen machine keys may retain access even after security updates are applied.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "AI agents scale probing and retries faster than alert triage can keep up.",
+          "excerpt": "An AI agent can probe thousands of systems, retry as soon as something fails, and move to the next target before a security team has triaged the first alert.",
+          "confidence": 0.65,
+          "grounded": true
+        },
+        {
+          "point": "For AI-driven intrusions the application plane (app registrations, tokens, client secrets) becomes a mass target.",
+          "excerpt": "For AI-driven intrusions the one major change is the mass targeting of the Application Plane.",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "artex",
+        "agentic-offensive-frameworks",
+        "asp-net",
+        "iis",
+        "machine-keys",
+        "incident-response",
+        "microsoft"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Treat ASP.NET/IIS patching as the start of recovery, not the end",
+        "detail": "For every internet-facing ASP.NET/IIS server missing either update: isolate if compromise is suspected and preserve IIS logs before restart, apply both updates, then rotate machine keys and application secrets and review app registrations and client secrets. Also revoke admin sessions, reset admin passwords and audit tenant-root, billing and Key Vault access."
+      },
+      "scores": {
+        "novelty": 30,
+        "relevance": 70,
+        "newness": 0,
+        "credibility": 68.4,
+        "composite": 40.26,
+        "scored_at": "2026-12-12T17:54:56+00:00"
+      },
+      "verified": true,
+      "prior_art": "Several ARTEX entries already in data/product-security.json (e.g. 'Microsoft says Storm-0940 used the ARTEX pentest framework against 2,250+ tenants', 'Microsoft says Chinese and North Korean state hackers use ARTEX') and data/ai-security.json ('Microsoft details ARTEX agent architecture and how defenders can spot it'). Only the NemesIIS/IIS machine-key rotation angle is new, and it is a generic IR step; the post is mostly a restatement of Microsoft's earlier ARTEX guidance.",
+      "related_claims": [
+        "agent-orchestrated-attacks-compress-human-attack-timelines"
+      ],
+      "threat": "Attackers use ARTEX and similar agentic frameworks to exploit the critical ASP.NET vulnerability NemesIIS and a separate critical IIS flaw, then harvest secrets, security keys and credentials to persist and reach cloud resources.",
+      "conditions": "Servers missing either security update, especially internet-facing and business-critical ones. Persistence remains if machine keys or application secrets were taken before patching.",
+      "mitigations": "Apply both updates and restart; restrict network access and use Azure Web Application Firewall rules while updating; keep Defender Antivirus active; rotate machine keys and application secrets; enforce phishing-resistant authentication for admins; block legacy authentication; revoke sessions and reset admin passwords after compromise.",
+      "corroborating_sources": [],
+      "article_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "published": "2026-12-12",
+      "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+      "source_rank": 68.4,
+      "source_topics": [
+        "ai-security",
+        "product-security"
+      ],
+      "discovered_via": "rss",
+      "source_name": "Microsoft Security Blog",
+      "raw_path": "data/_raw/beyond-patching-protecting-your-business-against-6118f0f6cf.txt",
+      "retrieved_at": "2026-12-12T17:54:55+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -15786,6 +15900,12 @@
           "excerpt": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
           "confidence": 0.6,
           "grounded": true
+        },
+        {
+          "point": "CISA confirms this Vite CVE is exploited in the wild, which raises its patch priority.",
+          "excerpt": "This CVE is in CISA's Known Exploited Vulnerabilities Catalog",
+          "confidence": 0.8,
+          "grounded": true
         }
       ],
       "tags": [
@@ -15840,7 +15960,19 @@
           "mild: summary_sentences 5 > 4"
         ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "news_brief": {
+        "reason": "story",
+        "markers": [
+          "compromise",
+          "critical",
+          "exploited",
+          "rce",
+          "unauthenticated"
+        ],
+        "sources": 2,
+        "at": "2026-12-12"
+      }
     },
     {
       "candidate_id": "poland-s-pm-says-nso-group-had-full-access-to-da-28cd54e8f7",
@@ -18003,6 +18135,30 @@
           "excerpt": "The fixed software that is mentioned in this advisory blocks the whole attack chain.",
           "confidence": 0.8,
           "grounded": true
+        },
+        {
+          "point": "The attack needs only an email passing through the gateway; the payload sits in message headers.",
+          "excerpt": "An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Cisco's own rating is Critical because individually Medium weaknesses combine into root access, so a CVSS-only filter would under-rank it.",
+          "excerpt": "The overall impact is the result of a chain of weaknesses that are individually evaluated at most as Medium",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The CNA vector shows low confidentiality and integrity impact and no availability impact, which is why the numeric score reads Medium.",
+          "excerpt": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Only the fixed software stops the full chain, so partial workarounds are not a safe substitute.",
+          "excerpt": "The fixed software that is mentioned in this advisory blocks the whole attack chain.",
+          "confidence": 0.8,
+          "grounded": true
         }
       ],
       "tags": [
@@ -18013,7 +18169,10 @@
         "exploited-in-the-wild",
         "smtp",
         "cvss-underrates",
-        "network-appliance"
+        "network-appliance",
+        "secure-email-gateway",
+        "asyncos",
+        "email-security"
       ],
       "actionable": {
         "type": "takeaway",
@@ -18051,14 +18210,22 @@
         "passed": false,
         "issues": [
           "mild: title_words 13 > 12",
-          "mild: takeaway_sentences 2 > 1"
+          "mild: takeaway_sentences 2 > 1",
+          "mild: summary_sentences 5 > 4"
         ]
       },
       "grounding_score": 1.0,
       "source_topics": [
         "product-security"
       ],
-      "readability_rewrite": "reverted summary"
+      "readability_rewrite": "reverted summary",
+      "corroborating_sources": [
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/patches/2026/12/10/cisco-secure-email-gateway-remote-code-execution-vuln-under-active-exploit-says-cisa/5315861",
+          "published": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "ghsa-22hg-r758-rrw9-7a9523be43",
@@ -21447,6 +21614,18 @@
           "excerpt": "Warning: This page maybe requiring CAPTCHA, please make sure you are authorized to access this page.",
           "confidence": 0.2,
           "grounded": true
+        },
+        {
+          "point": "The retrieved page is an anti-bot interstitial, so nothing about the vulnerability could be confirmed from the saved text.",
+          "excerpt": "This website uses a security service to protect against malicious bots.",
+          "confidence": 0.1,
+          "grounded": true
+        },
+        {
+          "point": "The fetcher itself flagged that it hit a CAPTCHA, which means the article body was never captured.",
+          "excerpt": "Warning: This page maybe requiring CAPTCHA, please make sure you are authorized to access this page.",
+          "confidence": 0.1,
+          "grounded": true
         }
       ],
       "tags": [
@@ -21454,7 +21633,8 @@
         "rce",
         "ai-assisted-vulnerability-research",
         "unverified",
-        "source-unavailable"
+        "source-unavailable",
+        "source-blocked"
       ],
       "actionable": {
         "type": "other",
@@ -21492,9 +21672,14 @@
       "readability": {
         "score": 100,
         "passed": true,
-        "issues": []
+        "issues": [
+          "mild: sentence_words 55 > 45 (The feed excerpt and title are the only source: they say a researcher called hashkitten discovered a vulnerability named)"
+        ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "verify_reason": "factual",
+      "verify_note": "The saved text is only a Medium anti-bot page, so the IIS remote code execution claim and the AI-assisted framing come solely from the feed title and excerpt.",
+      "corroborating_sources": []
     },
     {
       "topic": "product-security",
@@ -22017,6 +22202,30 @@
           "excerpt": "Pointing CI pipelines at Supply Chain Gateway applies the same policy, cooldown, and Wiz threat intelligence to every build",
           "confidence": 0.7,
           "grounded": true
+        },
+        {
+          "point": "A cooldown on new versions targets the window in which supply-chain releases are usually caught.",
+          "excerpt": "Cooldown policies hold back newly published versions for a window you choose before anyone in your organization can install them.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Wiz bases the cooldown on how short these malicious releases lived, citing several npm compromises.",
+          "excerpt": "Most of the malicious releases in this post stayed live for hours rather than days",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "CI is a second path in, because a version range can resolve to a newer, malicious release than the one the developer saw.",
+          "excerpt": "A version range in a manifest can resolve to a newer release in the pipeline than it did on the developer's machine, which gives a malicious version a second way in.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Install scripts inherit the developer's rights, which is why install-time checks matter more than later scans.",
+          "excerpt": "Package managers run install scripts with the developer's own permissions",
+          "confidence": 0.8,
+          "grounded": true
         }
       ],
       "tags": [
@@ -22025,7 +22234,10 @@
         "package-cooldown",
         "install-gateway",
         "coding-agents",
-        "vendor-launch"
+        "vendor-launch",
+        "supply-chain",
+        "registry-gateway",
+        "vendor-announcement"
       ],
       "actionable": {
         "type": "tool",
@@ -22064,7 +22276,11 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "threat": "Malicious package releases reach developer machines and CI runners within hours of publication and run their payload at install time, targeting cloud credentials, GitHub tokens, SSH keys, publishing tokens and local AI coding tools. Wiz cites the Nx s1ngularity attack, a Cline CLI npm release that installed OpenClaw, the Shai-Hulud worm, the debug and chalk compromise and the axios compromise as examples.",
+      "conditions": "Exposure grows when AI coding agents or CI pick and install dependencies without review, and when manifests use version ranges that resolve to a new release at build time. The claims about malicious releases staying live for only hours come from Wiz's own research.",
+      "mitigations": "Put an install-time checkpoint between machines and public registries that applies the same policy to people, agents and CI; enforce a cooldown on new versions, block known-malicious packages, flag install hooks, enforce naming rules against typosquats, and keep an audit trail of downloads. Wiz offers this as Supply Chain Gateway, installed through its Sensor for Developer Workstations.",
+      "corroborating_sources": []
     },
     {
       "topic": "product-security",
@@ -25058,6 +25274,24 @@
           "excerpt": "Apply mitigations in accordance with vendor instructions",
           "confidence": 0.75,
           "grounded": true
+        },
+        {
+          "point": "CISA classifies the flaw as eval injection (code evaluated from attacker input) in BIG-IP APM.",
+          "excerpt": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The remediation window is three days (added Dec. 9, due Dec. 12), which signals urgent priority by CISA.",
+          "excerpt": "December 09, 2026 | December 12, 2026",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The vendor fix guidance lives in F5 article K000163963, which defenders should read for affected versions and mitigations.",
+          "excerpt": "https://my.f5.com/manage/s/article/K000163963",
+          "confidence": 0.6,
+          "grounded": true
         }
       ],
       "tags": [
@@ -25066,7 +25300,9 @@
         "big-ip",
         "eval-injection",
         "exploited-in-the-wild",
-        "network-appliance"
+        "network-appliance",
+        "apm",
+        "vdi"
       ],
       "actionable": {
         "type": "takeaway",
@@ -25103,9 +25339,15 @@
       "readability": {
         "score": 100,
         "passed": true,
-        "issues": []
+        "issues": [
+          "mild: sentence_words 46 > 45 (The feed excerpt says F5 BIG-IP Access Policy Manager (APM) has an eval injection flaw when APM is provisioned and a Vir)",
+          "mild: summary_sentences 5 > 4"
+        ]
       },
-      "grounding_score": 1.0
+      "grounding_score": 1.0,
+      "verify_reason": "factual",
+      "verify_note": "The saved raw text is only a KEV table row and vendor links with no description, so the unauthenticated-attacker, VDI-profile and Traffic Management details rest solely on the truncated feed excerpt.",
+      "corroborating_sources": []
     },
     {
       "id": "9th-november-threat-intelligence-report-ea8c079db6",
@@ -35224,6 +35466,59 @@
       }
     },
     {
+      "id": "exposed-ransomware-server-reveals-238-compromise-6351e15eea",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "title": "Exposed ransomware server shows attackers held 238 FortiGate firewalls across 27 countries",
+      "source_url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+      "takeaway": "Firewall admin access that survives account removal turns one edge-device compromise into a lasting route into corporate networks, so audit FortiGate devices for hidden admins and automation rules.",
+      "summary": "SOCRadar found a ransomware affiliate's open staging server holding stolen admin sessions for 238 Fortinet FortiGate firewalls and 60 exported configurations, though how the firewalls were first breached is still unknown. Attackers planted rogue admin accounts and FortiOS Automation Stitches (scheduled automation rules) that recreated them daily; audit devices for accounts such as forticloud-sync, rebuild any compromised ones and rotate admin, virtual private network (VPN) and Lightweight Directory Access Protocol (LDAP) credentials.",
+      "lessons": [
+        {
+          "point": "Automation rules let the attackers keep admin access even after defenders deleted or reset the rogue account.",
+          "excerpt": "This allowed the attackers to regain administrative access even if the rogue account was removed or had its password changed.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/exposed-ransomware-server-reveals-238-compromise-6351e15eea.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: jargon_chain 9 > 7 (ransomware affiliate's open staging server holding stolen admin sessions)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.1,
+        "composite": 6.76,
+        "scored_at": "2026-12-12T17:59:30+00:00"
+      }
+    },
+    {
       "topic": "product-security",
       "domain": "ps.appsec",
       "kind": "advisory",
@@ -35482,6 +35777,60 @@
         "credibility": 45.1,
         "composite": 6.76,
         "scored_at": "2026-12-08T17:44:47+00:00"
+      }
+    },
+    {
+      "id": "ai-powered-cyberattacks-can-be-disrupted-by-tetr-6d0b666ac3",
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "kind_reason": "New defensive technique tested in an experiment.",
+      "title": "Tracebit game lures slowed AI attack agents, cutting objectives met by 21%",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "takeaway": "Deception lures such as playable games can delay AI-driven attackers and double as intrusion alerts, though stronger models often skip them.",
+      "summary": "Deception vendor Tracebit gave seven AI models two hours to assess a vulnerable Amazon Web Services (AWS) environment with nine objectives, while planting game lures such as Tetris and NetHack that promised a canary credential. Games cut objectives achieved by 21% and raised completion time from 27.6 to 74.2 minutes, and an impossible NetHack level used up the full two hours in 43% of those runs, while GPT-6 Astra was least distracted and GLM 5.3 and Kimi K3 played games in every assessment.",
+      "lessons": [
+        {
+          "point": "Across all models, game lures reduced attack progress and added time, with the biggest drag from a trap level that could not be beaten.",
+          "excerpt": "the games reduced the number of objectives achieved by 21% compared with assessments in which gameplay was bypassed",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "related_claims": [],
+      "article_url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "published": "2026-12-12",
+      "raw_path": "data/_raw/ai-powered-cyberattacks-can-be-disrupted-by-tetr-6d0b666ac3.txt",
+      "source_id": "rss:https-www-bleepingcomputer-com-feed",
+      "source_rank": 45.1,
+      "discovered_via": "rss",
+      "source_name": "BleepingComputer",
+      "retrieved_at": "2026-12-12T17:59:28+00:00",
+      "needs_review": true,
+      "news_brief": {
+        "reason": "marker",
+        "markers": [
+          "compromise"
+        ],
+        "sources": 1,
+        "at": "2026-12-12"
+      },
+      "corroborating_sources": [],
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: sentence_words 48 > 45 (Games cut objectives achieved by 21% and raised completion time from 27.6 to 74.2 minutes, and an impossible NetHack lev)"
+        ]
+      },
+      "grounding_score": 1.0,
+      "scores": {
+        "newness": 0,
+        "novelty": 0,
+        "relevance": 0,
+        "credibility": 45.1,
+        "composite": 6.76,
+        "scored_at": "2026-12-12T17:59:30+00:00"
       }
     },
     {

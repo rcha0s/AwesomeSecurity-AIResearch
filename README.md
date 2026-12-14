@@ -13,7 +13,7 @@
 _Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify. [Summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.md)._
 
 1. **[NemesIIS (CVE-2026-142748) in ASP.NET on IIS: A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis#week)** · _exploited in the wild, widely covered, very common software · CVE-2026-142748, CVE-2026-105519 · updated 2026-12-10_
-2. **[NemesIIS: Unauthenticated remote code execution in ASP.NET on IIS, even on a default site, exploited within hours of the December patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis-iis-aspnet#week)** · _exploited in the wild, widely covered · CVE-2026-142748 · updated 2026-12-09_
+2. **[NemesIIS: Unauthenticated remote code execution in ASP.NET on IIS, even on a default site, exploited within hours of the December patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis-iis-aspnet#week)** · _exploited in the wild, widely covered, very common software · CVE-2026-142748, CVE-2026-145705 · updated 2026-12-09_
 3. **[Exchange OWA XSS zero-day: Unpatched Exchange Server SE flaw lets a crafted email hijack Outlook on the web sessions](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=exchange-owa-xss-cve-2026-145693#week)** · _exploited in the wild, very common software · CVE-2026-145693 · updated 2026-12-09_
 
 ## Your focus
