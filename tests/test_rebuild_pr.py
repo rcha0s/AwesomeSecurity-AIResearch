@@ -126,7 +126,14 @@ def test_hot_incident_ties_break_on_id_like_the_writer():
     assert [r["id"] for r in merged[rb.HOT_FILE]["incidents"]] == ["b", "a"]
 
 
-def test_hot_incident_sort_leaves_malformed_files_for_the_gate():
+def test_hot_incident_without_a_date_sorts_last_like_the_writer():
+    rows = [{"id": "x"}, {"id": "a", "updated": "2026-12-01"}, {"id": "b", "updated": 5}]
+    merged = {rb.HOT_FILE: {"incidents": rows}}
+    rb.sort_hot_incidents(merged)  # a non-string date is read as text ("5"), never raises
+    assert [r["id"] for r in merged[rb.HOT_FILE]["incidents"]] == ["b", "a", "x"]
+
+
+def test_hot_incident_sort_leaves_malformed_files_alone():
     for bad in ({"incidents": [{"id": "a"}, "junk"]}, {"incidents": "x"}, ["not", "a", "dict"]):
         merged = {rb.HOT_FILE: bad}
         rb.sort_hot_incidents(merged)

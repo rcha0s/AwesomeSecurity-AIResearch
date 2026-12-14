@@ -209,7 +209,8 @@ def sort_hot_incidents(merged: dict[str, object]) -> None:
 
     The record merge appends the PR's new rows after main's, so without this a rebuilt
     scan PR fails the committed-file order test. Rows that are not all objects are left
-    as they are for the gate to refuse."""
+    as they are: sorting them could raise. (The merge gate does not validate hot-incident
+    rows, so leaving them is not a refusal; that gap is older than this function.)"""
     hot = merged.get(HOT_FILE)
     rows = hot.get("incidents") if isinstance(hot, dict) else None
     if isinstance(rows, list) and all(isinstance(r, dict) for r in rows):
