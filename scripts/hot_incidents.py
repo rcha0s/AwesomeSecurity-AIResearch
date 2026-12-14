@@ -187,9 +187,14 @@ def load() -> list[dict]:
     return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
 
 
-def save(rows: list[dict]) -> None:
+def newest_first(rows: list[dict]) -> list[dict]:
+    """The file's order: newest update leads, ties broken by id (the one writer's rule)."""
     ordered = sorted(rows, key=lambda r: (str(r.get("updated") or ""), str(r.get("id"))))
-    c.save_json(path(), {"incidents": list(reversed(ordered))})
+    return list(reversed(ordered))
+
+
+def save(rows: list[dict]) -> None:
+    c.save_json(path(), {"incidents": newest_first(rows)})
 
 
 def _https(url: object) -> bool:
