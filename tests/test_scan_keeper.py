@@ -328,6 +328,9 @@ def test_an_alarm_inside_the_merge_call_still_allows_one_retry(monkeypatch, stub
     with pytest.raises(TimeoutError):
         sk.do_merge("r", 250, SHA, NOW)
     assert sk.load_state(NOW)["merging"][SHA] == f"{MAIN}:retried"
+    with pytest.raises(TimeoutError):  # a second alarm on this main spends the retry
+        sk.do_merge("r", 250, SHA, NOW)
+    assert sk.load_state(NOW)["merging"][SHA] == MAIN
 
 
 # --- the brakes and the state --------------------------------------------------
