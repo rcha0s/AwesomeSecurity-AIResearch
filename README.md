@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--14-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-30-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--15-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-29-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -44,9 +44,9 @@ _Most covered in the last 7 days; single-outlet patch notices are left out._
 
 _The last 7 days, most covered first._
 
-1. **[Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-says-unpatched-exchange-flaw-is-exploi-15d4935698#week)** · _Product Security · Dec 7, 2026 · 4 sources_
-2. **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=poisonedchar-paper-shows-charset-gaps-let-payloa-94df059eca#week)** · _AI Security · Dec 7, 2026 · 2 sources_
-3. **[CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=human-guided-llm-agent-linked-to-three-apereo-ca-49df2dd587#week)** · _Product Security · Dec 7, 2026 · 2 sources_
+1. **[Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week)** · _Product Security · Dec 14, 2026 · 2 sources_
+2. **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week)** · _AI Security · Dec 10, 2026 · 2 sources_
+3. **[Trail of Bits discloses unpatched critical flaws in the orjson Python library](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week)** · _Product Security · Dec 11, 2026 · 2 sources_
 
 ## Claim changes
 
@@ -84,4 +84,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-14 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-15 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
