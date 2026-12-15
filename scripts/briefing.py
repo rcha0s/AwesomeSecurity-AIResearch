@@ -116,12 +116,99 @@ def _composite(row: dict) -> float:
         return 0.0
 
 
+# One story, once. The ledger can hold one event as several stories (NemesIIS: three story ids
+# and two hot cards, so the Briefing listed it five times, Rohan 2026-12-14), and the lanes
+# below rank per row. So a row is left out of Biggest and Top stories when a Hot incident
+# already covers it (same CVE, same page, or its coined name in the title) or when a row ranked
+# above it names the same CVE. Rows that name no CVE are untouched: no guess about wording.
+CVE_IN_TEXT = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.IGNORECASE)
+COINED_MIN = 6  # shortest hot-incident name word that counts as a coined name (NemesIIS)
+
+
+def cve_ids(row: dict) -> frozenset[str]:
+    text = " ".join(str(row.get(k) or "") for k in ("id", "title", "takeaway", "summary"))
+    return frozenset(m.upper() for m in CVE_IN_TEXT.findall(text))
+
+
+def _page(url: object) -> str:
+    parsed = urlparse(str(url or ""))
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    return f"{host}{parsed.path.rstrip('/')}" if host else ""
+
+
+def _coined(name: str) -> set[str]:
+    """Words of a hot incident's name that read as a coined name: NemesIIS, NGINX2Root,
+    Java4Shell. Plain words and CVE ids do not."""
+    name = CVE_IN_TEXT.sub(" ", name)  # the CVE's digits are not a name
+    words = re.findall(r"[A-Za-z0-9]+", name)
+    return {
+        w.lower()
+        for w in words
+        if len(w) >= COINED_MIN
+        and not w.upper().startswith("CVE")
+        and (any(ch.isdigit() for ch in w) or any(ch.isupper() for ch in w[1:]))
+    }
+
+
+def hot_cover(hot_rows: list[dict] | None) -> dict:
+    """What the Hot incidents section already shows: its CVEs, source pages and coined names."""
+    cover: dict = {"cves": set(), "pages": set(), "names": set(), "ids": set()}
+    for row in hot_rows or []:
+        if not isinstance(row, dict):
+            continue
+        cover["cves"] |= {str(x).upper() for x in row.get("cves") or []}
+        cover["pages"] |= {
+            _page(s.get("url")) for s in row.get("sources") or [] if isinstance(s, dict)
+        }
+        cover["names"] |= _coined(str(row.get("name") or ""))
+        cover["ids"].add(str(row.get("finding_id") or ""))
+    cover["pages"].discard("")
+    cover["ids"].discard("")
+    return cover
+
+
+def covered_by_hot(row: dict, cover: dict | None) -> bool:
+    if not cover:
+        return False
+    if row.get("id") in cover["ids"] or cve_ids(row) & cover["cves"]:
+        return True
+    if cover["pages"] & {_page(u) for u in _urls(row)}:
+        return True
+    words = set(
+        re.findall(r"[a-z0-9]+", f"{row.get('title') or ''} {row.get('takeaway') or ''}".lower())
+    )
+    return bool(cover["names"] & words)
+
+
+def one_per_story(
+    rows: list[dict],
+    cover: dict | None = None,
+    seen: set | None = None,
+    limit: int | None = None,
+) -> list[dict]:
+    """The first `limit` of `rows` in rank order without the ones a Hot incident covers and
+    without a second row for a CVE an earlier one named. `seen` carries CVEs across lanes
+    and is updated by the rows taken, not by the ones cut."""
+    seen = seen if seen is not None else set()
+    out: list[dict] = []
+    for row in rows:
+        if limit is not None and len(out) >= limit:
+            break
+        ids = cve_ids(row)
+        if covered_by_hot(row, cover) or ids & seen:
+            continue
+        seen |= ids
+        out.append(row)
+    return out
+
+
 def biggest_stories(
     rows: list[dict],
     now: str,
     days: int,
     n_max: int = BIGGEST_MAX,
     exclude: frozenset | set = frozenset(),
+    cover: dict | None = None,
 ) -> list[dict]:
     """The "Biggest this week" lane: widely covered or exploited, active in the window,
     most covered first (exploited breaks a tie: a flaw being used is not by itself a big
@@ -136,9 +223,10 @@ def biggest_stories(
         and last_activity(r) >= cutoff
         and (r.get("exploited") is True or source_count(r) >= 2)
     ]
-    return _ranked(
+    ranked = _ranked(
         big, source_count, lambda r: r.get("exploited") is True, last_activity, _composite
-    )[:n_max]
+    )
+    return one_per_story(ranked, cover, limit=n_max)
 
 
 def top_stories(
@@ -148,6 +236,8 @@ def top_stories(
     n_max: int = TOP_STORIES_MAX,
     n_min: int = TOP_STORIES_MIN,
     exclude: frozenset | set = frozenset(),
+    cover: dict | None = None,
+    seen_cves: frozenset | set = frozenset(),
 ) -> tuple[list[dict], bool]:
     """(the front page's top stories, whether the window had to be topped up).
     Rows whose id is in `exclude` (the Biggest lane's) are left out, top-up included, and
@@ -156,11 +246,13 @@ def top_stories(
     cutoff = _cutoff(now, days)
     rows = [r for r in rows if r.get("id") not in exclude and not is_advisory(r)]
     fresh = [r for r in rows if last_activity(r) >= cutoff]
-    picked = _ranked(fresh, lambda r: min(source_count(r), 3), _composite, last_activity)[:n_max]
+    seen = set(seen_cves)
+    ranked = _ranked(fresh, lambda r: min(source_count(r), 3), _composite, last_activity)
+    picked = one_per_story(ranked, cover, seen, limit=n_max)
     if len(picked) >= n_min:
         return picked, False
     older = _ranked([r for r in rows if last_activity(r) < cutoff], last_activity, source_count)
-    return picked + older[: n_min - len(picked)], True
+    return picked + one_per_story(older, cover, seen, limit=n_min - len(picked)), True
 
 
 def _cutoff(now: str, days: int) -> str:

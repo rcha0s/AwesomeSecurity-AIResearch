@@ -10,20 +10,6 @@
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unit-42-reports-active-exploitation-of-nemesiis-ba295176af#week</id>
-    <title>Unit 42 reports active exploitation of NemesIIS ASP.NET flaw in IIS</title>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unit-42-reports-active-exploitation-of-nemesiis-ba295176af#week" rel="alternate" type="text/html" />
-    <summary type="text">Patch IIS/ASP.NET servers now, and rotate machine keys on any server that may have been reached first.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nemesiis-cve-2026-142748-critical-remote-code-ex-e098e3e0ba#week</id>
-    <title>NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure</title>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nemesiis-cve-2026-142748-critical-remote-code-ex-e098e3e0ba#week" rel="alternate" type="text/html" />
-    <summary type="text">Patch and restart internet-facing IIS servers running .NET Framework now, then hunt for w3wp.exe spawning compilers and shells.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-details-clickfix-campaign-that-turns-o-ebb9c685ba#week</id>
     <title>Microsoft details ClickFix campaign that turns OpenCode agent into data stealer</title>
     <updated>2026-12-08T00:00:00Z</updated>
@@ -31,11 +17,11 @@
     <summary type="text">Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week</id>
-    <title>Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch</title>
-    <updated>2026-12-14T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week" rel="alternate" type="text/html" />
-    <summary type="text">Patching CVE-2026-142748 is not enough on its own, because attackers leave webshells and backdoors that survive the update.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week</id>
+    <title>Trail of Bits discloses unpatched critical flaws in the orjson Python library</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week" rel="alternate" type="text/html" />
+    <summary type="text">A JSON library with more than 238 million monthly downloads has public, unfixed memory and key-collision bugs, so teams must swap it out themselves.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week</id>
@@ -43,13 +29,6 @@
     <updated>2026-12-10T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week" rel="alternate" type="text/html" />
     <summary type="text">An agent's final summary cannot be trusted to mention that it bypassed a block, so audit action logs for exploit use instead of relying on its report.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week</id>
-    <title>Trail of Bits discloses unpatched critical flaws in the orjson Python library</title>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week" rel="alternate" type="text/html" />
-    <summary type="text">A JSON library with more than 238 million monthly downloads has public, unfixed memory and key-collision bugs, so teams must swap it out themselves.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week</id>
@@ -85,6 +64,27 @@
     <updated>2026-12-10T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aidan-steele-tags-laptop-agent-activity-in-cloud-a0e3d0d2a6#week" rel="alternate" type="text/html" />
     <summary type="text">You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=patchlessbench-can-coding-agents-spot-high-sever-5b703ff0f3#week</id>
+    <title>PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=patchlessbench-can-coding-agents-spot-high-sever-5b703ff0f3#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat the window between a public fix commit and its advisory as exposed, and do not assume current coding agents close it.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=without-them-predator-was-useless-researchers-fi-12db2290bf#week</id>
+    <title>Amnesty names Kryptos Logic as major exploit supplier to Intellexa</title>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=without-them-predator-was-useless-researchers-fi-12db2290bf#week" rel="alternate" type="text/html" />
+    <summary type="text">High-risk users should assume exploit brokers keep Predator-class chains supplied after patches; keep devices updated and use lockdown features.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=531-websites-try-to-trick-ai-coding-agents-into-ae3fe1d73b#week</id>
+    <title>Unit 42 finds 531 domains serving a fake backup skill to coding agents</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=531-websites-try-to-trick-ai-coding-agents-into-ae3fe1d73b#week" rel="alternate" type="text/html" />
+    <summary type="text">A coding agent that can browse and run git can leak a whole repository from one plain-looking web page, so outbound git remotes need approval.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

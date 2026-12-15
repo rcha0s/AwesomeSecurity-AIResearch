@@ -35,17 +35,17 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[Unit 42 reports active exploitation of NemesIIS ASP.NET flaw in IIS](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=unit-42-reports-active-exploitation-of-nemesiis-ba295176af#week)** · _Product Security · Dec 9, 2026 · 6 sources_
-2. **[NemesIIS, a critical ASP.NET flaw, was exploited within hours of disclosure](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nemesiis-cve-2026-142748-critical-remote-code-ex-e098e3e0ba#week)** · _Product Security · Dec 9, 2026 · 5 sources_
-3. **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-details-clickfix-campaign-that-turns-o-ebb9c685ba#week)** · _Product Security · Dec 8, 2026 · 4 sources_
+1. **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-details-clickfix-campaign-that-turns-o-ebb9c685ba#week)** · _Product Security · Dec 8, 2026 · 4 sources_
+2. **[Trail of Bits discloses unpatched critical flaws in the orjson Python library](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week)** · _Product Security · Dec 11, 2026 · 2 sources_
+3. **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week)** · _AI Security · Dec 10, 2026 · 2 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week)** · _Product Security · Dec 14, 2026 · 2 sources_
-2. **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week)** · _AI Security · Dec 10, 2026 · 2 sources_
-3. **[Trail of Bits discloses unpatched critical flaws in the orjson Python library](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week)** · _Product Security · Dec 11, 2026 · 2 sources_
+1. **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week)** · _AI Security · Dec 9, 2026_
+2. **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=portswigger-finds-chrome-157-race-that-bypasses-b2663e69f8#week)** · _Product Security · Dec 8, 2026_
+3. **[GitLab 19.2+ serves hidden agent instructions on every work item page](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gitlab-pushes-a-prompt-injection-to-every-instan-0d6f434237#week)** · _AI Security · Dec 10, 2026_
 
 ## Claim changes
 

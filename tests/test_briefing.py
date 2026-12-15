@@ -775,3 +775,87 @@ def test_newest_evidence_day_skips_invalid_and_future_dates():
         ]
     }
     assert b.newest_evidence_day(claim) == "2026-10-02"
+
+
+# --- one story, once (Rohan, 2026-12-14: NemesIIS was listed five times) -------------
+HOT = [
+    {
+        "name": "NemesIIS (CVE-2026-142748) in ASP.NET on IIS",
+        "cves": ["CVE-2026-142748"],
+        "finding_id": "nemesiis-writeup",
+        "sources": [{"name": "Unit 42", "url": "https://unit42.example/nemesiis/"}],
+    }
+]
+
+
+def story(rid, title="", takeaway="", url="", n_corr=0, **over):
+    r = row(rid, "2026-10-19", n_corr=n_corr)
+    return {**r, "title": title, "takeaway": takeaway, "url": url, "exploited": True, **over}
+
+
+def test_a_hot_incident_covers_its_cve_its_page_its_finding_and_its_coined_name():
+    cover = b.hot_cover(HOT)
+    assert b.covered_by_hot(story("a", takeaway="Exploits CVE-2026-142748 in the wild"), cover)
+    assert b.covered_by_hot(story("b", url="https://www.unit42.example/nemesiis"), cover)
+    assert b.covered_by_hot(story("nemesiis-writeup"), cover)
+    assert b.covered_by_hot(story("c", title="Attackers mass-exploit NemesIIS within hours"), cover)
+    assert not b.covered_by_hot(story("d", title="A different IIS flaw"), cover)
+    assert not b.covered_by_hot(story("e", title="NemesIIS"), b.hot_cover([]))
+
+
+def test_coined_names_are_not_plain_words_or_cve_ids():
+    assert b._coined("NemesIIS (CVE-2026-142748) in ASP.NET on IIS") == {"nemesiis"}
+    assert b._coined("NGINX2Root and Java4Shell") == {"nginx2root", "java4shell"}
+    assert b._coined("Drupal Exchange vCenter") == {"vcenter"}  # only an inner capital counts
+    assert b._coined("Apache HTTP Server") == set()
+
+
+def test_biggest_and_top_leave_out_what_a_hot_incident_covers():
+    rows = [
+        story("hot-a", title="NemesIIS exploited", n_corr=3),
+        story("hot-b", takeaway="CVE-2026-142748 mass exploitation", n_corr=2),
+        story("other", title="Other flaw", n_corr=1),
+    ]
+    cover = b.hot_cover(HOT)
+    assert ids(b.biggest_stories(rows, NOW, 7, cover=cover)) == ["other"]
+    got, _ = b.top_stories(rows, NOW, 7, cover=cover)
+    assert ids(got) == ["other"]
+    assert ids(b.biggest_stories(rows, NOW, 7)) == [
+        "hot-a",
+        "hot-b",
+        "other",
+    ]  # no cover: as before
+
+
+def test_a_second_row_for_the_same_cve_is_the_same_story():
+    rows = [
+        story("first", takeaway="CVE-2026-9999 is exploited", n_corr=3),
+        story("second", title="More on CVE-2026-9999", n_corr=2),
+        story("third", takeaway="No CVE named here", n_corr=1),
+    ]
+    assert ids(b.biggest_stories(rows, NOW, 7)) == ["first", "third"]
+    big = b.biggest_stories(rows, NOW, 7)
+    named = {c for r in big for c in b.cve_ids(r)}
+    others = [story("again", title="CVE-2026-9999 again"), story("fresh", title="Unrelated")]
+    got, _ = b.top_stories(others, NOW, 7, seen_cves=named)
+    assert ids(got) == ["fresh"]
+
+
+def test_one_per_story_counts_only_the_rows_it_takes():
+    rows = [story("a", title="CVE-2026-1111 one"), story("b", title="CVE-2026-2222 two")]
+    seen: set = set()
+    assert ids(b.one_per_story(rows, seen=seen, limit=1)) == ["a"]
+    assert seen == {"CVE-2026-1111"}  # b was cut by the limit, not seen
+
+
+def test_front_page_applies_the_hot_cover():
+    import generate_html as gh
+
+    rows = [
+        story("nem", title="NemesIIS mass exploitation", n_corr=3),
+        story("x", title="X", n_corr=1),
+    ]
+    plain = gh.front_page(rows, [], NOW, 7)
+    covered = gh.front_page(rows, [], NOW, 7, None, None, HOT)
+    assert "nem" in plain["biggest_stories"] + plain["top_stories"]
+    assert "nem" not in covered["biggest_stories"] + covered["top_stories"]
