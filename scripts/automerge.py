@@ -63,8 +63,22 @@ def settings(config_path: Path) -> dict:
 # ---------------------------------------------------------------- GitHub / git I/O
 
 
+GH_TIMEOUT = 120  # seconds; a hung `gh api` call must fail, not stall the run (2026-12-14)
+GIT_TIMEOUT = 300  # seconds; fetches of a big history are slower than an API call
+
+
+def _run(cmd: list[str], limit: int, **kw: object) -> subprocess.CompletedProcess:
+    """subprocess.run with a limit. A timeout comes back as the CalledProcessError every caller
+    already handles, with the words `transient()` reads as a blip (it says nothing about the PR)."""
+    try:
+        return subprocess.run(cmd, check=True, capture_output=True, timeout=limit, **kw)
+    except subprocess.TimeoutExpired as err:
+        msg = f"{cmd[0]} timed out after {limit}s"
+        raise subprocess.CalledProcessError(124, cmd, stderr=msg) from err
+
+
 def gh(path: str, *args: str) -> object:
-    out = subprocess.run(["gh", "api", path, *args], check=True, capture_output=True, text=True)
+    out = _run(["gh", "api", path, *args], GH_TIMEOUT, text=True)
     return json.loads(out.stdout) if out.stdout.strip() else None
 
 
@@ -83,7 +97,7 @@ def gh_pages(path: str) -> list:
 
 
 def git(*args: str) -> str:
-    out = subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True)
+    out = _run(["git", *args], GIT_TIMEOUT, cwd=ROOT)
     return out.stdout.decode("utf-8", errors="replace")
 
 

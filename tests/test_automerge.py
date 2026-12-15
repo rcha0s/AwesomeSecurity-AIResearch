@@ -745,3 +745,47 @@ def test_raw_changes_on_a_real_repo_sees_both_sides_of_a_rename_and_symlinks(tmp
     assert by_path["data/link.json"].new_mode == "120000"
     with pytest.raises(RuntimeError):
         am.raw_changes(9, "f" * 40, main_sha)
+
+
+# ---------------------------------------------------------------- hung gh / git calls
+
+
+def _hang(monkeypatch):
+    """subprocess.run as a call that never returns: it raises what a timeout raises."""
+    seen = {}
+
+    def fake(cmd, **kw):
+        seen.update(kw, cmd=cmd)
+        raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+
+    monkeypatch.setattr(am.subprocess, "run", fake)
+    return seen
+
+
+def test_a_hung_gh_call_fails_as_a_transient_error(monkeypatch):
+    seen = _hang(monkeypatch)
+    with pytest.raises(subprocess.CalledProcessError) as caught:
+        am.gh("repos/x/pulls/1")
+    assert seen["timeout"] == am.GH_TIMEOUT
+    assert am.transient(caught.value)  # says nothing about the PR: retried, never recorded
+
+
+def test_a_hung_merge_is_retried_not_refused(monkeypatch):
+    _hang(monkeypatch)
+    assert "transient" in am.merge(REPO, 7, SHA, "squash")
+
+
+def test_a_hung_git_call_fails_with_the_error_callers_handle(monkeypatch):
+    seen = _hang(monkeypatch)
+    with pytest.raises(subprocess.CalledProcessError) as caught:
+        am.git("status")
+    assert seen["timeout"] == am.GIT_TIMEOUT
+    assert am.transient(caught.value)
+
+
+def test_gh_still_parses_what_a_normal_call_prints(monkeypatch):
+    def fake(cmd, **kw):
+        return subprocess.CompletedProcess(cmd, 0, stdout='{"a": 1}', stderr="")
+
+    monkeypatch.setattr(am.subprocess, "run", fake)
+    assert am.gh("repos/x") == {"a": 1}

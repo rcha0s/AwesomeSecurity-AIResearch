@@ -336,3 +336,52 @@ def test_content_problems_includes_the_new_claim_check():
     import inspect
 
     assert "new_claim_check(base, root)" in inspect.getsource(gate.content_problems)
+
+
+# ---------------------------------------------------------------- hot-incident rows
+
+
+def _hot_tree(tmp_path, doc):
+    root = _tree(tmp_path)
+    (root / "data" / "hot_incidents.json").write_text(json.dumps(doc))
+    return root
+
+
+def test_hot_check_passes_the_committed_file():
+    assert gate.hot_incident_check() == []
+
+
+def test_hot_check_without_a_file_is_clean(tmp_path):
+    assert gate.hot_incident_check(_tree(tmp_path)) == []
+
+
+def test_hot_check_refuses_a_malformed_row(tmp_path):
+    problems = gate.hot_incident_check(_hot_tree(tmp_path, {"incidents": [{"id": "Bad Id"}]}))
+    assert problems and all(p.startswith("hot_incidents.json: ") for p in problems)
+
+
+def test_hot_check_refuses_a_row_that_is_not_an_object(tmp_path):
+    assert gate.hot_incident_check(_hot_tree(tmp_path, {"incidents": ["x"]}))
+
+
+@pytest.mark.parametrize("doc", [[], {"incidents": "x"}, {"incidents": None}, {}])
+def test_hot_check_refuses_a_file_without_a_row_list(tmp_path, doc):
+    assert gate.hot_incident_check(_hot_tree(tmp_path, doc)) == [
+        "hot_incidents.json: `incidents` is not a list"
+    ]
+
+
+def test_hot_check_refuses_a_duplicate_id(tmp_path):
+    import copy
+
+    import hot_incidents as hot
+
+    row = copy.deepcopy(next(r for r in hot.load() if r["id"] == "nginx2root"))
+    problems = gate.hot_incident_check(_hot_tree(tmp_path, {"incidents": [row, row]}))
+    assert any("duplicate id" in p for p in problems)
+
+
+def test_content_problems_refuse_a_bad_hot_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(gate, "main_ledger", lambda base: {"claims": [{"id": "a"}]})
+    root = _hot_tree(tmp_path, {"incidents": [{"id": "Bad Id"}]})
+    assert any("hot_incidents.json" in p for p in gate.content_problems("main", root))

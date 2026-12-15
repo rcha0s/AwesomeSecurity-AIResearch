@@ -115,7 +115,28 @@ def content_problems(base: str, root: Path = ROOT) -> list[str]:
     out += editorial_check(base, root)
     out += readability_check(base, root)
     out += history_check(base, root)
+    out += hot_incident_check(root)
     return out
+
+
+def hot_incident_check(root: Path = ROOT) -> list[str]:
+    """The hot-incidents file a scan PR carries must hold valid rows. The page's payload does
+    not prove it (the render check only compares the page with itself), and until 2026-12-14
+    only a test on the merged tree looked. It only adds refusals."""
+    import hot_incidents
+    from common import load_config
+
+    path = root / "data" / hot_incidents.FILE_NAME
+    if not path.is_file():
+        return []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    rows = doc.get("incidents") if isinstance(doc, dict) else None
+    if not isinstance(rows, list):
+        return [f"{path.name}: `incidents` is not a list"]
+    if not all(isinstance(r, dict) for r in rows):
+        return [f"{path.name}: a row is not an object"]  # validate() would raise on it
+    found = hot_incidents.validate(rows, hot_incidents.settings(load_config()))
+    return [f"{path.name}: {p}" for p in found]
 
 
 def read_exact(path: Path) -> str:
