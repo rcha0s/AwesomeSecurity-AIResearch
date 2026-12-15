@@ -114,6 +114,7 @@ from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
+import briefing
 import common as c
 import hot_incidents as hot
 import newsworthy as nw
@@ -370,9 +371,17 @@ def eff_relevant(cand: dict, conf: c.Config) -> bool:
         return True
     # GitHub and HN rank near the floor and their volume would swamp the news lane: the
     # marker path refuses them as sole publishers too.
-    return nw.publisher(cand) not in nw.NON_INDEPENDENT and float(
-        cand.get("source_rank") or 0.0
-    ) >= float(setting(conf, "batch_story_min_rank"))
+    if nw.publisher(cand) in nw.NON_INDEPENDENT:
+        return False
+    if float(cand.get("source_rank") or 0.0) < float(setting(conf, "batch_story_min_rank")):
+        return False
+    # Rohan, 2026-12-14: a podcast's show notes ("Lovable CTO on picking winners among coding
+    # agents") reached the news lane as an efficiency brief: generic advice, no experiment,
+    # no result. A leftover from an independent source needs a stated result in its title or
+    # excerpt; Rohan's own X list is hand-picked, so its posts stand. The deep lane is
+    # unchanged, and a post that fails here is tried again tomorrow.
+    stated = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}"
+    return cand.get("discovered_via") == "x-list" or briefing.states_result(stated)
 
 
 def std_on(conf: c.Config) -> bool:

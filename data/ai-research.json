@@ -13941,56 +13941,6 @@
       "grounding_score": 1.0
     },
     {
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "kind": "story",
-      "title": "Lovable CTO on picking winners among coding agents, in Latent Space episode",
-      "source_url": "https://latent.space/p/lovable/",
-      "takeaway": "When many agent outputs all compile, the choice needs a business signal such as whether a customer pays, which is slow to measure.",
-      "summary": "Latent Space and Syntax.fm interviewed Lovable cofounder and CTO Fabian Hedin at AI Engineer CODE (36 minutes). The page is show notes only, so details are thin: topics include why Lovable's first multi-agent system made the product worse, forking the computer along with the agent, Drafts, and credit pricing. One example given is an engineer who rewrote Vite in Rust in a week to cut preview memory.",
-      "lessons": [
-        {
-          "point": "Compilation filters out failures but does not choose among agent answers that all pass.",
-          "excerpt": "Give 100 coding agents the same problem and you can throw out every answer that fails to compile.",
-          "confidence": 0.6,
-          "grounded": true
-        }
-      ],
-      "related_claims": [],
-      "article_url": "https://latent.space/p/lovable/",
-      "published": "2026-12-10",
-      "raw_path": "data/_raw/inside-lovable-engineering-the-13b-vibe-coding-m-b00d9d72bf.txt",
-      "source_id": "newsletter:https-www-latent-space-feed",
-      "source_rank": 65.6,
-      "discovered_via": "rss",
-      "source_name": "Latent Space",
-      "id": "lovable-cto-on-picking-winners-among-coding-agen-a5b3009c0d",
-      "retrieved_at": "2026-12-13T18:00:52+00:00",
-      "needs_review": true,
-      "news_brief": {
-        "reason": "efficiency",
-        "markers": [],
-        "sources": 1,
-        "at": "2026-12-13"
-      },
-      "corroborating_sources": [],
-      "readability_rewrite": "reverted summary",
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "scores": {
-        "newness": 0,
-        "novelty": 0,
-        "relevance": 0,
-        "credibility": 65.6,
-        "composite": 9.84,
-        "scored_at": "2026-12-13T18:00:53+00:00"
-      }
-    },
-    {
       "id": "claudedevs-auto-compact-now-starts-in-the-backgr-80e04684ec",
       "topic": "ai-research",
       "domain": "air.context",

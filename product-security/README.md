@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_13 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [95 held for review](../REVIEW.md)._
+_12 vetted findings · updated 2026-12-15 · ranked by composite · findings from the latest 31 days · [95 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -472,8 +472,8 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | Domain | Findings |
 | --- | --- |
 | Application Security | 7 |
-| Vulnerability Research & Red Teaming | 2 |
 | Detection, Response & Threat Intel | 2 |
+| Vulnerability Research & Red Teaming | 1 |
 | AI in the SDLC | 1 |
 | Software Supply Chain | 1 |
 
@@ -501,15 +501,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
   Template injection comes from what the old engines allow templates to do, so the fix is a different interface, not a better sandbox; the migration claims are the vendor's own.  
   _[Chainguard Unchained](https://www.chainguard.dev/unchained/project-theseus-thwart-removes-template-injection-from-java-web-apps)_
 
-## Vulnerability Research & Red Teaming
-
-- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **63.92** · Dec 2, 2026  
-  Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.  
-  _[Anthropic Research](https://www.anthropic.com/research/finding-logic-bugs)_
-- **[Google Project Zero shortens its disclosure deadline to 30 days by 2028](offensive/2026-11-google-project-zero-shortens-its-disclosure-deadline-to-30-d.md)** · composite **60.0** · Nov 13, 2026  
-  A major research team now treats AI-accelerated exploitation as the default, so vendors need to fix every reported bug within 30 to 60 days and close the patch gap, whatever the bug's severity.  
-  _[Google Project Zero](https://projectzero.google/2026/11/disclosure-policy.html)_
-
 ## Detection, Response & Threat Intel
 
 - **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](detection-response/2026-12-microsoft-details-clickfix-campaign-that-turns-opencode-agen.md)** · composite **61.76** · Dec 8, 2026 · 🔗 +3 sources  
@@ -518,6 +509,12 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](detection-response/undated-crowdstrike-links-three-apereo-cas-intrusions-to-one-llm-gui.md)** · composite **51.0** · Dec 7, 2026 · 🔗 +1 sources  
   Treat internet-facing SSO servers as top-tier targets and rely on behavior detection, since an agent writing bespoke tooling per host defeats signature and IOC matching.  
   _[Hacking Incidents (AI-used attacks ledger)](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/)_
+
+## Vulnerability Research & Red Teaming
+
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **63.92** · Dec 2, 2026  
+  Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.  
+  _[Anthropic Research](https://www.anthropic.com/research/finding-logic-bugs)_
 
 ## AI in the SDLC
 
