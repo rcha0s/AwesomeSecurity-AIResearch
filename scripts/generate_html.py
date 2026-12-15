@@ -455,6 +455,7 @@ def build_payload(ledger: dict, conf: c.Config, now: str) -> dict:
     editorial = without_missing_pages(editorial_rows(conf, snapshot_days, ctx, exclude=shown))
     archived = archive_rows(archive, conf)
     tax = taxonomy.get()
+    hot_rows = hot.payload_rows(hot.active(hot.load(), now, hot.settings(conf)["show_days"]))
     payload = {
         "generated": now,
         "snapshot_days": snapshot_days,
@@ -473,9 +474,7 @@ def build_payload(ledger: dict, conf: c.Config, now: str) -> dict:
         "archive": archived,
         "learn": learn_rows(archive, conf, snapshot_days, ctx),
         "harness": harness_rows(conf, now, archive, ctx),
-        "hot_incidents": hot.payload_rows(
-            hot.active(hot.load(), now, hot.settings(conf)["show_days"])
-        ),
+        "hot_incidents": hot_rows,
         "hot_bar": hot.BAR_NOTE,
         "arguments": arguments.shown(
             c.load_json(c.DATA_DIR / arguments.ROWS_NAME, []), now, arguments.settings()
@@ -487,6 +486,7 @@ def build_payload(ledger: dict, conf: c.Config, now: str) -> dict:
             snapshot_days,
             conf.focus,
             conf.learning,
+            hot_rows,
         ),
     }
     normalize_source_names(payload, list(c.load_sources_by_id().values()))
@@ -782,13 +782,15 @@ def front_page(
     days: int,
     focus: dict | None = None,
     learning: dict | None = None,
+    hot: list[dict] | None = None,
 ) -> dict:
     """The README teaser's and the Briefing's shared picks: row ids, and the
     claim changes (each names its claim, and for a reversal the one it replaced).
     The focus lane (config.yaml `focus:`) leads; every later lane leaves out what
     it took, so nothing shows twice. What to learn (config.yaml `learning:`) picks
     right after focus, so its step is shown; biggest, top stories and Efficiency
-    leave its picks out."""
+    leave its picks out. Biggest and Top stories also leave out what a Hot incident
+    covers and a second row for a CVE a higher one names (`briefing.one_per_story`)."""
     focus = focus or {}
     foc_rows, foc_topped = briefing.focus_stories(rows, focus, now, days) if focus else ([], False)
     foc_changes = briefing.focus_claim_changes(claims, focus, now, days) if focus else []
@@ -796,9 +798,13 @@ def front_page(
     foc_claims = {ch["claim"] for ch in foc_changes}
     learn, learn_why = briefing.learning_picks(rows, learning or {}, now, exclude=foc_ids)
     learn_ids = {row["id"] for row in learn}
-    biggest = briefing.biggest_stories(rows, now, days, exclude=foc_ids | learn_ids)
+    cover = briefing.hot_cover(hot)
+    biggest = briefing.biggest_stories(rows, now, days, exclude=foc_ids | learn_ids, cover=cover)
     taken = foc_ids | learn_ids | {row["id"] for row in biggest}
-    stories, topped_up = briefing.top_stories(rows, now, days, exclude=taken)
+    named = {cve for row in biggest for cve in briefing.cve_ids(row)}
+    stories, topped_up = briefing.top_stories(
+        rows, now, days, exclude=taken, cover=cover, seen_cves=named
+    )
     changes, changes_fresh = briefing.claim_changes(claims, now, days, exclude=foc_claims)
     eff_claims = briefing.efficiency_claims(claims, exclude=foc_claims)
     return {
