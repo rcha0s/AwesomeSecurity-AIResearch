@@ -551,6 +551,11 @@ def _is_proof_url(url: str, hosts: set[str]) -> bool:
     return bool(seg)
 
 
+def states_result(text: str) -> bool:
+    """True when the text states a measured comparison (50% fewer tokens, 12 vs 30 calls)."""
+    return bool(_MEASURED.search(text or ""))
+
+
 def _proof(row: dict, hosts: set[str]) -> str:
     """Why a row counts as checkable: the host of the work it links, 'measured' for a
     stated comparison, or ''."""
