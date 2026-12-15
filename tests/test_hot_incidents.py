@@ -566,3 +566,51 @@ def test_a_flags_own_url_keeps_its_candidates_id_for_the_cross_review(sandbox):
     fetch_raw.snapshot_urls()
     got = cross_review.fetched_sources()[common.normalize_url(flag["url"])]
     assert got == "cand-abc1234567"  # not hot-h0-1: the hottest story keeps its cross-review
+
+
+# --- one incident, one card ---------------------------------------------------------
+def _twin(**over) -> dict:
+    """A second entry for the same incident: another id and flag, the same CVE."""
+    e = entry()
+    e["cves"] = ["CVE-2026-111111"]
+    return {**e, **over}
+
+
+def test_two_entries_with_one_cve_are_one_incident_and_validate_says_so():
+    """NemesIIS (12-09 and 12-10) and the Exchange OWA flaw were each on the Briefing twice,
+    because two story ids gave two flags and so two entries (Rohan, 2026-12-14)."""
+    a, b = _twin(id="first-id"), _twin(id="second-id")
+    problems = hot.validate([a, b])
+    assert any("second-id and first-id both publish CVE-2026-111111" in p for p in problems)
+    assert hot.validate([a, {**b, "cves": ["CVE-2026-222222"]}]) == []
+    assert hot.validate([a, {**b, "cves": []}]) == []  # no CVE: nothing to match on
+
+
+def test_shared_cve_check_ignores_malformed_rows():
+    assert hot.shared_cve_problems(["x", {"cves": "CVE-2026-1"}, {"id": "a"}, None]) == []
+    a = {"id": "a", "cves": ["CVE-2026-111111", "not-a-cve", 5]}
+    assert hot.shared_cve_problems([a, {"id": "b", "cves": ["not-a-cve"]}]) == []
+
+
+def test_add_refuses_a_new_id_for_an_incident_already_on_top(sandbox, tmp_path):
+    old = _twin(id="old-id", disclosed="2026-07-14", updated="2026-07-14", flag="h0")
+    hot.save([old])
+    flag = {"id": "h1", "reasons": ["wide-coverage", "ubiquitous"], "url": old["sources"][0]["url"]}
+    common.save_json(common.DATA_DIR / "_scan_hot.json", [flag])
+    path = tmp_path / "e.json"
+    new = {
+        **old,
+        "id": "new-id",
+        "flag": "h1",
+        "updated": "2026-07-15",
+        "bar": ["wide-coverage", "ubiquitous"],
+    }
+    path.write_text(json.dumps(new))
+    assert hot.main(["add", str(path)]) == 1
+    assert [r["id"] for r in hot.load()] == ["old-id"]
+    path.write_text(json.dumps({**old, "status": "Patched.", "updated": "2026-07-15"}))
+    assert hot.main(["add", str(path)]) == 0  # the same incident updates under its own id
+
+
+def test_the_committed_file_has_one_entry_per_incident():
+    assert hot.shared_cve_problems(COMMITTED) == []
