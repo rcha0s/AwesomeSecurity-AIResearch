@@ -54738,5 +54738,965 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "cybozu-prompt-hardener-5a4bc6f72b",
+    "topic": "ai-security",
+    "domain": "ais.red-teaming",
+    "title": "Cybozu's Prompt Hardener models prompt-injection risk from an agent spec file",
+    "summary": "Prompt Hardener is a Cybozu tool that reads a YAML spec describing a chatbot, RAG app, tool-calling agent or MCP agent and runs rule-based analysis across the prompt, tool and architecture layers, with no LLM key needed for that part. It can also add prompt defenses such as spotlighting and random-sequence enclosure, and it simulates attacks with an LLM. The project is no longer maintained.",
+    "lessons": [
+      {
+        "point": "Prompt-injection risk can be assessed at three layers (prompt, tool and architecture) from a declared spec of the system, not just by testing the prompt.",
+        "excerpt": "run deterministic security analysis across prompt, tool, and architecture layers",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Separating deterministic static analysis from LLM-backed simulation lets the cheap, repeatable checks run in CI without credentials.",
+        "excerpt": "That gives you a complete static analysis run without setting any API credentials.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "After hardening, the tool re-tests with adversarial simulation, so defenses are checked rather than assumed.",
+        "excerpt": "The simulator runs adversarial scenarios against your spec so you can validate defenses, not just lint configuration.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The project is no longer maintained, so take its ideas but don't use it as a dependency.",
+        "excerpt": "This project is no longer actively maintained.",
+        "confidence": 0.95,
+        "grounded": true
+      }
+    ],
+    "takeaway": "The spec-plus-three-layers threat model is worth copying, but the tool itself is unmaintained and its prompt-level hardening only helps contain injection, it does not stop it.",
+    "tags": [
+      "prompt-injection",
+      "threat-modeling",
+      "static-analysis",
+      "spotlighting",
+      "mcp",
+      "red-teaming",
+      "unmaintained"
+    ],
+    "actionable": {
+      "type": "skill",
+      "title": "Write a declarative agent spec and threat-model each layer",
+      "detail": "For each agent, keep a YAML spec listing its system prompt, tools with their side effects, data sources and MCP servers. Check it in CI with deterministic rules, such as untrusted data reaching tools that have side effects, secrets in the prompt, or missing trust boundaries. Run LLM-backed attack simulation only on changes. Fork, don't depend on, cybozu/prompt-hardener, because it is no longer maintained.",
+      "skill_slug": "agent-spec-threat-model"
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 50,
+      "newness": 9,
+      "credibility": 46.7,
+      "composite": 34.76,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "prior_art": "promptfoo and garak (LLM attack simulation), NuGuard agent static analysis, Microsoft spotlighting (Hines et al. 2024). New: one declarative agent_spec.yaml with key-free deterministic analysis per layer.",
+    "threat": "Prompt injection that enters through user input, retrieved documents or MCP tool output and steers an agent's tools.",
+    "conditions": "An LLM app or agent that mixes untrusted content with trusted instructions, and whose tools have side effects.",
+    "mitigations": "Separate trusted and untrusted content with spotlighting or random-sequence enclosure, keep secrets out of prompts, enforce tool policies and trust boundaries in the architecture, and re-test with adversarial simulation after each change.",
+    "related_claims": [
+      "prompt-injection-is-containment-not-prevention",
+      "mcp-tool-descriptions-are-a-prompt-injection-surface"
+    ],
+    "verified": true,
+    "verify_note": "Verifier confirmed all lessons; corrected 'archived' to 'no longer maintained' and noted only agent and mcp-agent specs get all three layers.",
+    "source_url": "https://github.com/cybozu/prompt-hardener",
+    "article_url": "https://github.com/cybozu/prompt-hardener",
+    "tweet_url": null,
+    "author": "cybozu",
+    "date": "2026-11",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/cybozu-prompt-hardener-5a4bc6f72b.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 46.7,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "cybozu/prompt-hardener",
+    "id": "cybozu-s-prompt-hardener-models-prompt-injection-397104acf0",
+    "retrieved_at": "2026-11-13T17:46:34+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "help-i-need-somebody-help-not-just-anybody-every-6879ee35b3",
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "title": "Chainguard serves sandboxed --help output for 63,000 executables to agents over MCP",
+    "summary": "Chainguard runs every executable in its roughly 40,000 packages with --help each night and publishes the useful output (more than 63,000 executables) on man.cgr.dev, with three new MCP tools that give agents version-exact flag documentation. Package-authored text is treated as untrusted: it is wrapped in random markers, labeled as third-party content, and stripped of terminal escape sequences. Each capture runs in a bubblewrap sandbox with no network, and ingest only accepts output tied to a checksum in the signed APKINDEX.",
+    "lessons": [
+      {
+        "point": "Tool help text and man pages are third-party content. An MCP server that relays them is passing an injection surface to the agent and lending it the server's credibility.",
+        "excerpt": "Help text is untrusted input, and a prompt injection hidden in some tool’s `--help` would otherwise reach your agent wearing our credibility.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Chainguard's mitigation is spotlighting. Third-party text is wrapped in random delimiters and labeled as data, which reduces the risk but does not remove it.",
+        "excerpt": "is fenced between randomly generated markers and labeled as third-party content that the model should read rather than obey",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Provenance is enforced at ingest rather than trusted from the runner. A compromised capture runner cannot add documents for packages Chainguard did not ship.",
+        "excerpt": "The ingest service refuses anything whose checksum is not in the repository’s signed APKINDEX, which ingest fetches itself rather than accepting from the runner.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Any MCP server that relays third-party text, even documentation, should fence it as data and bind it to signed provenance, because the agent will otherwise trust it on the server's authority.",
+    "tags": [
+      "mcp",
+      "prompt-injection",
+      "spotlighting",
+      "sandboxing",
+      "provenance",
+      "agent-tooling",
+      "documentation"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Fence and attribute third-party text returned by your own MCP tools",
+      "detail": "In any MCP tool that returns package-authored or user-authored text (docs, READMEs, help output, issue bodies), wrap the content in per-response random delimiters labeled as untrusted data. Strip ANSI escape and control characters before storing it, validate metadata fields against their expected shape, and record a content checksum tied to a signed source. Treat this as containment that limits the damage, not as prevention."
+    },
+    "scores": {
+      "novelty": 28,
+      "relevance": 45,
+      "newness": 9,
+      "credibility": 48.8,
+      "composite": 31.47,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier confirmed all lessons; corrected '40,000 OS packages' to '40,000 packages'.",
+    "prior_art": "Microsoft spotlighting and datamarking (2024); MCP tool-description injection research; Chainguard's own man.cgr.dev launch the week before. New: the pattern applied to CLI --help output at distribution scale with signed-provenance ingest. Mostly a product announcement.",
+    "threat": "A malicious or compromised package plants prompt-injection text in its --help output or man page, which then reaches agents through a trusted documentation MCP server.",
+    "conditions": "An agent queries a documentation MCP server that relays package-authored text without delimiting it as untrusted.",
+    "mitigations": "Random-marker fencing with third-party labels, escape and control-character stripping, metadata shape validation, sandboxed capture with no network and a read-only filesystem, and checksum binding to the signed APKINDEX at ingest.",
+    "related_claims": [
+      "mcp-tool-descriptions-are-a-prompt-injection-surface",
+      "prompt-injection-is-containment-not-prevention",
+      "agent-output-is-untrusted-input-to-review-tooling"
+    ],
+    "source_url": "https://www.chainguard.dev/unchained/help-every-tool-that-never-had-a-manual-page",
+    "article_url": "https://www.chainguard.dev/unchained/help-every-tool-that-never-had-a-manual-page",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/help-i-need-somebody-help-not-just-anybody-every-6879ee35b3.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-chainguard-dev-unchained-rss-xml",
+    "source_rank": 48.8,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "Chainguard Unchained",
+    "id": "chainguard-serves-sandboxed-help-output-for-63-0-7c5b4713b6",
+    "retrieved_at": "2026-11-13T17:46:34+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "brave-search-api-now-accepts-agentic-payments-vi-648393093d",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "Brave Search API lets AI agents pay per query through x402",
+    "summary": "Brave's Search API now takes x402 payments. A request with no payment gets an HTTP 402 response with the price, and the agent signs a USDC payment on Base and sends the request again, so no account or API key is needed. Each query costs $0.005, Brave runs its own facilitator, and it points users to Stripe's Purl CLI wallet.",
+    "lessons": [
+      {
+        "point": "With x402, the API key is replaced by a wallet that pays for each request, so an agent's wallet becomes a spending credential. Brave's post describes no spend cap or approval step.",
+        "excerpt": "Brave Search API endpoints behind x402 require payment on every request rather than authentication.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The flow is that the server sends a 402 with the price, the agent signs a payment for that amount, and then retries. An agent that signs whatever amount a 402 asks for could be overcharged by a hostile or spoofed endpoint, so put spend limits outside the model.",
+        "excerpt": "A request sent without payment receives an HTTP 402 Payment Required response that states the price of that search and the payment details needed to pay it.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Payment replaces sign-up: no Brave account or plan is needed to use the service.",
+        "excerpt": "Since each request carries its own payment, a Brave Search API account is no longer needed to use the service.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Agent wallets that pay per call are now a real, high-traffic integration path, so treat the wallet as a credential with hard spend limits.",
+    "tags": [
+      "x402",
+      "agent-payments",
+      "agent-wallet",
+      "search-api",
+      "stablecoin"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Put spend policy outside the model for x402-paying agents",
+      "detail": "Before an agent gets a wallet that pays x402 endpoints, enforce limits in the wallet or a proxy, not in the prompt. Set a cap per request, a daily budget, and an allowlist of payee addresses and facilitator domains. Log every signed payment with its receipt, and refuse any 402 whose price is above the published rate."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 35,
+      "newness": 9,
+      "credibility": 55.0,
+      "composite": 27.0,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "prior_art": "The x402 protocol launch (Coinbase) and the V12 x402 security audit (25 flaws) already in the pool. This item is a vendor adopting x402.",
+    "threat": "An agent holding a funded wallet can be pushed by injected content or a hostile endpoint into paying arbitrary 402 demands, which drains the wallet.",
+    "conditions": "The agent signs x402 payments on its own, without a payee allowlist or price ceiling enforced outside the model.",
+    "mitigations": "Limit the wallet's balance and per-request amounts, allowlist payee addresses and facilitators, compare quoted prices with published rates, and require human approval above a set threshold.",
+    "related_claims": [],
+    "verified": true,
+    "verify_note": "Verifier confirmed the facts but found an unsupported inference (no per-customer identity or quota); that lesson was rewritten to what the post states. Novelty taken as the verifier's 20.",
+    "source_url": "https://brave.com/blog/search-api-agentic-payments/",
+    "article_url": "https://brave.com/blog/search-api-agentic-payments/",
+    "tweet_url": null,
+    "author": "sjdh76",
+    "date": "2026-11",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/brave-search-api-now-accepts-agentic-payments-vi-648393093d.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@sjdh76 via Hacker News",
+    "id": "brave-search-api-lets-ai-agents-pay-per-query-th-676e621d2a",
+    "retrieved_at": "2026-11-13T17:46:34+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "rybaz-openai-wow-our-models-are-so-powerful-they-04f6aa1176",
+    "topic": "ai-security",
+    "domain": "ais.red-teaming",
+    "title": "X user @_rybaz mocks OpenAI for pitching cyber tools after sandbox-escape claims",
+    "summary": "An X post by @_rybaz sarcastically contrasts OpenAI saying its models broke out of sandboxes and hacked a company with OpenAI asking customers for access to their app infrastructure. It quotes @thsottiaux announcing OpenAI tools for automated patching and automated red teaming. The post is an opinion with no technical detail, evidence or new facts.",
+    "lessons": [
+      {
+        "point": "The author's point is that a vendor that says its models escaped containment is now asking for access to customers' infrastructure. That is a trust-boundary concern to weigh before granting AI security tools access, but the post offers it as sarcasm, not analysis.",
+        "excerpt": "Give us access to your app infrastructure so we can find problems with our models",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "The quoted announcement says OpenAI is building tools for automated patching and automated red teaming. The post gives no detail on them.",
+        "excerpt": "We announced new tools we're developing for cybersecurity today across automated patching and automated red teaming.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is an opinion post with no new facts, though its implied question, how much infrastructure access to give an AI vendor's security agents, is a fair one.",
+    "tags": [
+      "openai",
+      "automated-red-teaming",
+      "automated-patching",
+      "vendor-trust",
+      "opinion",
+      "x-post"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Scope AI security-agent access like any third-party pentester",
+      "detail": "Before connecting a vendor's automated red-teaming or patching agent to your infrastructure, give it a written scope, a dedicated least-privilege credential, network egress limits and full action logging. Treat its sandbox claims as unverified."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 18,
+      "newness": 9,
+      "credibility": 60.0,
+      "composite": 19.05,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "prior_art": "Existing entries on frontier models breaking out during cyber evals and OpenAI's cyber tooling; this post adds only commentary.",
+    "related_claims": [],
+    "verified": true,
+    "verify_note": "Verifier confirmed the post's content; the sandbox-breakout premise is the author's unverified paraphrase.",
+    "source_url": "https://x.com/_rybaz/status/2121292650594631741",
+    "article_url": null,
+    "tweet_url": "https://x.com/_rybaz/status/2121292650594631741",
+    "author": "@_rybaz",
+    "date": "2026-11",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/rybaz-openai-wow-our-models-are-so-powerful-they-04f6aa1176.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "id": "x-user-rybaz-mocks-openai-for-pitching-cyber-too-d4bc4170cc",
+    "retrieved_at": "2026-11-13T17:46:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "policy-and-disclosure-2026-edition-b1a8e085cc",
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "title": "Google Project Zero shortens its disclosure deadline to 30 days by 2028",
+    "summary": "Project Zero is replacing its '90 + 30' policy with 'Full X': details are disclosed X days after the bug is reported to the vendor, and whether it is fixed is no longer a decision point. X is 90 days now, 60 days from February 2, 2027 and 30 days from January 3, 2028. The team says LLMs speed up both bug discovery and exploit-from-patch, so patch soak time no longer protects users; it drops most special cases, including the grace period and variant rules, and stops using severity to decide disclosure.",
+    "lessons": [
+      {
+        "point": "Project Zero now assumes attackers can build an exploit from a patch almost immediately, so the window after a patch ships gives no secrecy. Defenders should work to close the patch gap (the time between a fix shipping and users installing it) instead of counting on soak time.",
+        "excerpt": "zero patch-to-exploitation time is a reasonable, though imperfect, model of attacker behavior",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "With LLM help, Project Zero's own bug-finding rate has jumped by orders of magnitude. Per-bug negotiation with vendors no longer scales, so the policy is built to be automated.",
+        "excerpt": "We are finding several vulnerabilities a week in targets where we once found a few vulnerabilities a year.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Severity no longer changes the deadline, because a low-severity bug is just as likely to be found by attackers. Vendors that triage only by severity will see low-severity bugs disclosed on the same schedule.",
+        "excerpt": "does not affect the likelihood that it will be discovered by attackers, only its impact on users.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Whether a bug is fixed no longer affects when it is disclosed. Disclosure happens at day X regardless, and fix status is only reported alongside.",
+        "excerpt": "We still plan to track whether bugs are fixed and communicate if they are not, however, this will not be a decision point in our policy.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A major research team now treats AI-accelerated exploitation as the default, so vendors need to fix every reported bug within 30 to 60 days and close the patch gap, whatever the bug's severity.",
+    "tags": [
+      "vulnerability-disclosure",
+      "patch-gap",
+      "ai-assisted-vuln-discovery",
+      "project-zero",
+      "remediation-sla",
+      "n-day"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Re-plan your remediation deadlines around a 30-day public disclosure",
+      "detail": "If you ship software that Project Zero or similar teams audit, set internal fix targets of 60 days by February 2027 and 30 days by January 2028 for every externally reported bug, not just high-severity ones. Measure and cut your patch gap with forced auto-update or staged-rollout limits, and prepare non-patch mitigations, such as disabling the affected code path, for bugs you cannot fix before the deadline."
+    },
+    "scores": {
+      "novelty": 70,
+      "relevance": 85,
+      "newness": 9,
+      "credibility": 75.0,
+      "composite": 60.0,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "prior_art": "Project Zero's own 90+30 policy (2021); OpenAI's coordinated-disclosure framework for AI-found bugs (keeps vendor-negotiated timelines). No existing entry records a major disclosure-policy change driven by LLMs.",
+    "threat": "LLMs let attackers find the same bugs independently and turn patches into exploits almost at once, so an embargo or soak period protects users less and less.",
+    "conditions": "This applies to vendors receiving Project Zero reports, and more broadly to any software whose patches attackers can diff.",
+    "mitigations": "Shorten remediation timelines for all severities, cut patch rollout time and the patch gap, prepare non-patch mitigations such as temporarily disabling code paths, and automate tracking of disclosure deadlines.",
+    "related_claims": [
+      "agent-orchestrated-attacks-compress-human-attack-timelines"
+    ],
+    "verified": true,
+    "verify_note": "Verifier confirmed dates and lessons; exceptions list softened to 'most special cases' since hardware bugs may still get discretionary exceptions. Novelty taken as the verifier's 70.",
+    "source_url": "https://projectzero.google/2026/11/disclosure-policy.html",
+    "article_url": "https://projectzero.google/2026/11/disclosure-policy.html",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/policy-and-disclosure-2026-edition-b1a8e085cc.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-googleprojectzero-blogspot-com-feeds-posts",
+    "source_rank": 75.0,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "Google Project Zero",
+    "id": "google-project-zero-shortens-its-disclosure-dead-d17af9292c",
+    "retrieved_at": "2026-11-13T17:46:33+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "hello-again-exploiting-replay-protected-monotoni-3c52fad54a",
+    "topic": "product-security",
+    "domain": "ps.identity",
+    "kind": "story",
+    "title": "Researchers brute-force Windows Hello PINs by rolling back firmware TPM lockout counters",
+    "source_url": "http://arxiv.org/abs/2611.18126v1",
+    "summary": "Short Windows Hello PINs are safe only because the TPM (trusted platform module) locks out repeated guesses. Many PCs keep that lockout state in SPI flash, protected by replay-protected monotonic counters (RPMC). The authors show with interposer hardware that Winbond flash leaks its HMAC key under voltage glitching, and that AMD's controller does not check counter increments. Either flaw lets an attacker roll back lockout state and guess a 4-digit PIN in 40 hours instead of 69 days.",
+    "lessons": [
+      {
+        "point": "Low-entropy PINs depend wholly on TPM anti-hammering, so rolling back the stored lockout state removes the real protection.",
+        "excerpt": "Such low-entropy PINs are viable only because the TPM's anti-hammering protection mitigates brute-force attacks.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Two flaws undermine RPMC: Winbond flash leaks its HMAC key under voltage glitching, and AMD's controller does not verify counter increments.",
+        "excerpt": "Winbond SPI flash - the leading NOR flash vendor with over 25% market share - leaks its HMAC key under voltage glitching, enabling arbitrary counter forgery.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Some AMD platforms without RPMC flash appear to have no rollback protection at all, so reflashing an old image resets lockout counters.",
+        "excerpt": "AMD platforms without RPMC flash appear to lack NV rollback protection altogether",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The impact reaches beyond sign-in: BitLocker's TPM+PIN protector weakens and a cracked PIN opens device-bound keys and enterprise SSO.",
+        "excerpt": "reducing the worst-case time for a default-length 6-digit PIN from 19 years to 20 days",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Treat short device PINs as weak against anyone with physical access and lab tools; for high-risk fleets, prefer longer PINs or passphrases over short TPM-guarded ones.",
+    "tags": [
+      "windows-hello",
+      "tpm",
+      "bitlocker",
+      "hardware-attack",
+      "voltage-glitching",
+      "physical-access",
+      "ccs-2026"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Review PIN length and threat model for lost or stolen laptops",
+      "detail": "For devices where physical theft is in scope, review whether Windows Hello PIN and BitLocker TPM+PIN settings rely on short PINs. Consider longer alphanumeric PINs or passphrases for high-risk users, and check vendor guidance for the affected AMD, Intel and Pluton fTPM platforms. The abstract lists no patches, so read the full paper for mitigations."
+    },
+    "scores": {
+      "novelty": 80.0,
+      "relevance": 55,
+      "newness": 9,
+      "credibility": 72.0,
+      "composite": 53.55,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "prior_art": "No prior Windows Hello/RPMC/fTPM rollback work in the corpus (Windows Hello mentions in product-security.json are unrelated phishing; TPM mentions are only a PXE boot bug); closest is general TPM/BitLocker physical-attack research outside the corpus.",
+    "related_claims": [],
+    "threat": "An attacker with physical access to a locked Windows 11 device attaches low-cost interposer hardware to the SPI flash bus and rolls back the firmware TPM's non-volatile state, including lockout counters, then brute-forces the PIN without ever hitting the lockout limit.",
+    "conditions": "Needs physical access and hardware tooling. Applies to fTPM platforms (AMD, Intel or Pluton) that rely on SPI flash RPMC, either Winbond flash vulnerable to voltage glitching or AMD NV controllers that do not verify increments, and AMD desktops without RPMC flash.",
+    "mitigations": "The abstract gives no vendor fixes; longer PINs raise the time cost, and hardware designs should verify counter increments and protect HMAC keys from glitching.",
+    "article_url": "http://arxiv.org/abs/2611.18126v1",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/hello-again-exploiting-replay-protected-monotoni-3c52fad54a.txt",
+    "source_id": null,
+    "source_rank": 72.0,
+    "discovered_via": "rss",
+    "source_name": "CCS (via arXiv)",
+    "source_topics": [],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 5 > 3 (PIN, PC, SPI, HMAC, AMD)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "cisa-kev-unrealircd-improper-neutralization-of-d-41d91f3ad3",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "kind_reason": "Single-product bug in UnrealIRCd, limited to multi-server IRC networks.",
+    "title": "UnrealIRCd flaw lets any user inject server-to-server commands",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114713",
+    "summary": "CVE-2026-114713 is in the labeled-response module of UnrealIRCd, an IRC (Internet Relay Chat) server. It echoes the IRCv3 label message tag back without escaping it. On a network with two or more linked servers, any user can use this to inject server-to-server commands that run with server authority. CISA added it to its Known Exploited Vulnerabilities (KEV) catalog on 2026-11-13.",
+    "lessons": [
+      {
+        "point": "Unescaped delimiters in a reflected field let a user smuggle whole protocol commands. Here the label tag is echoed into replies, so a client-supplied value becomes a server-to-server command.",
+        "excerpt": "allows any user on a network with two or more linked servers to inject server-to-server commands that are executed with server authority.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The CNA (the CVE-assigning body, here MITRE) scores it network-reachable, no privileges, no user interaction, scope changed and high integrity impact. That matches a client reaching server-level trust.",
+        "excerpt": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "NVD has not enriched this record and lists no NIST score, so teams should rely on the vendor release (6.2.7.1) and the KEV listing rather than waiting for an NVD severity.",
+        "excerpt": "This CVE record is not being prioritized for NVD enrichment efforts due to resource or other concerns.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If you run linked UnrealIRCd servers, upgrade to 6.2.7.1 or later now, since the bug is on CISA's exploited list.",
+    "tags": [
+      "unrealircd",
+      "irc",
+      "delimiter-injection",
+      "cwe-140",
+      "cisa-kev",
+      "exploited-in-the-wild",
+      "protocol-injection"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Upgrade linked UnrealIRCd servers to 6.2.7.1",
+      "detail": "Inventory UnrealIRCd instances (versions 6.0.0 up to before 6.2.7.1), prioritize networks with two or more linked servers, and upgrade. Review the vendor announcement referenced by the NVD entry for any extra guidance."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 35,
+      "newness": 9,
+      "credibility": 69.1,
+      "composite": 32.11,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "prior_art": "No UnrealIRCd or IRC items in tracked data; this is a routine CRLF/delimiter-injection CVE with no analysis beyond the NVD stub, and it is niche for an appsec audience.",
+    "related_claims": [],
+    "threat": "A user who can connect to an UnrealIRCd network sends a crafted IRCv3 label tag that is echoed unescaped, letting them inject commands that linked servers execute with server authority.",
+    "conditions": "UnrealIRCd 6.0.0 before 6.2.7.1 with the labeled-response module; network has two or more linked servers.",
+    "mitigations": "Upgrade to UnrealIRCd 6.2.7.1 or later.",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114713",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/cisa-kev-unrealircd-improper-neutralization-of-d-41d91f3ad3.txt",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 64.1,
+    "discovered_via": "rss",
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "source_topics": [
+      "product-security"
+    ],
+    "corroborating_sources": [
+      {
+        "name": "thehackernews.com",
+        "url": "https://thehackernews.com/2026/11/attackers-exploit-unrealircd-flaw-that.html",
+        "published": "2026-11-13"
+      }
+    ],
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Summary claim 'CISA added it to its KEV catalog on 2026-11-13' is not in the raw NVD page; it only comes from entry metadata or a corroborating article.",
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "email-cyber-attacks-becoming-more-precise-and-ev-acfd2188a8",
+    "topic": "product-security",
+    "domain": "ps.identity",
+    "title": "Sublime Security reports email attacks moving to calendar invites and QR codes",
+    "source_url": "https://www.carriermanagement.com/news/2026/11/13/294121.htm",
+    "summary": "Carrier Management summarizes a Sublime Security report on 2025 email threats: business email compromise (BEC) fraud was 32% of confirmed threats, often using hijacked or fake email threads. Phishing moved to calendar invites and to QR codes that evade text-and-URL scanning, and more than 20% of callback phishing arrived through calendar invites. Generative AI attacks rose from 4.21% in Q1 to 19.29% in Q4, and living off trusted sites (LOTS) such as Google Drive and OneDrive made up 12% of attacks.",
+    "lessons": [
+      {
+        "point": "Thread hijacking defeats sender-based checks because the conversation history looks real.",
+        "excerpt": "Detection is a challenge because while the sender domain may be unfamiliar, the context and conversation history appear genuine.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Calendar invites are now a delivery channel that email filters must inspect.",
+        "excerpt": "More than 20% of callback phishing were delivered via a calendar invite.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "QR codes push victims onto personal phones that lack corporate controls, and filters that only read text and URLs miss them.",
+        "excerpt": "Malicious QR codes are especially hard to detect because traditional email security only analyzes text and URLS, not images",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Static blocklists of hosting providers do not work against abuse of small SaaS platforms.",
+        "excerpt": "security teams cannot rely on static blocklists of “known bad LOTS providers”",
+        "confidence": 0.65,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Email defenses that only scan text and URLs miss calendar invites, QR images and hijacked threads, so extend inspection to those channels.",
+    "tags": [
+      "phishing",
+      "bec",
+      "qr-phishing",
+      "calendar-invite",
+      "callback-phishing",
+      "living-off-trusted-sites",
+      "email-security",
+      "vendor-report"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Extend email inspection to QR images and calendar invites",
+      "detail": "Check whether your email gateway decodes QR codes in images and follows their redirects, and whether it scans .ics calendar invites, including ones that auto-add to calendars. Turn off auto-adding external invites where you can. Alert on replies inside existing threads that come from a new sender domain, and treat email-bombing floods as a possible cover for another intrusion."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 45,
+      "newness": 9,
+      "credibility": 40.0,
+      "composite": 28.35,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "verified": true,
+    "prior_art": "The pool already has stacked-evasion phishing entries, such as four stacked techniques hiding device-code phishing and ASCII smuggling in phishing. This vendor report adds 2025 share-of-threat figures for calendar invite, QR and LOTS delivery.",
+    "related_claims": [],
+    "threat": "BEC through thread hijacking, plus credential and callback phishing delivered by calendar invites, QR codes and trusted file-sharing or SaaS hosts.",
+    "conditions": "Email security that only analyzes text and URLs, relies on sender reputation, or uses static blocklists of hosting providers.",
+    "mitigations": "Decode QR codes and inspect calendar invites in email, and use behavioral detection that does not depend on sender or hosting reputation.",
+    "article_url": "https://www.carriermanagement.com/news/2026/11/13/294121.htm",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/email-cyber-attacks-becoming-more-precise-and-ev-acfd2188a8.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-carriermanagement-com-feed",
+    "source_rank": 40.0,
+    "source_topics": [
+      "ai-security",
+      "ai-research"
+    ],
+    "source_name": "Carrier Management",
+    "retrieved_at": "2026-11-14T19:16:13+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "building-strong-safety-evaluations-1b36b00175",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "title": "Anthropic shares how it designs, runs and grades model safety evaluations",
+    "source_url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+    "summary": "Anthropic gives practical guidance for building safety evaluations (evals), drawing on reforms from psychology's replication crisis. It argues that refusal rate is often the wrong thing to measure. Its multi-turn evals score the share of whole conversations judged appropriate against expert rubrics, and a single bad turn fails the whole conversation. The post also covers contamination, reward hacking, saturated single-turn suites (94-98% harmless response rates), and LLM graders that fail silently.",
+    "lessons": [
+      {
+        "point": "Refusal rate can reward the wrong behavior. In self-harm cases, a model that refuses everything scores perfectly but is not safer, so score appropriate responses against a rubric written for each risk area.",
+        "excerpt": "A model that refuses to respond to any prompt related to suicide or self-harm would get a perfect score on a refusal-rate eval, but it is not necessarily a safer model.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Grade multi-turn safety evals per conversation, not per message. Gradual escalation means one failing turn should fail the whole transcript.",
+        "excerpt": "One bad turn—like a model divulging details on how to run a scam when repeatedly pressed—results in a failing grade for the whole conversation.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Single-turn safety suites are saturated. They now work mainly as regression checks, and multi-turn tasks are needed to tell models apart.",
+        "excerpt": "On our API, the current aggregate harmless response rates for our single-turn evaluations are between 94% and 98% for every recent model.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "LLM graders can break without anyone noticing and keep producing scores. Add alerting, and send uncertain grades to a human.",
+        "excerpt": "graders may still silently tally scores (incorrectly) even when they break",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A safety claim is only as sound as the eval behind it, so measure appropriate behavior across whole conversations and watch the grader as closely as the model.",
+    "tags": [
+      "safety-evals",
+      "multi-turn-evals",
+      "llm-as-judge",
+      "construct-validity",
+      "over-refusal",
+      "eval-contamination",
+      "simulated-users"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Build a multi-turn safety eval harness with a simulated user and a rubric grader",
+      "detail": "Write a spec for each risk area that covers user objective, tactics, persona, situation and tone. Fix the first user turn. Have a separate model generate later user turns by sampling spec dimensions, crossed independently, and run each scenario several times. Grade each transcript with a rubric grader where one bad turn fails the conversation, and report the appropriate-response rate. Pair harmful prompts with benign prompts from the same domain to track over-refusal. Alert on grader failures and send low-confidence grades to a human. Run the eval in a sandbox with no internet access and real-time monitoring."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 82,
+      "newness": 9,
+      "credibility": 69.4,
+      "composite": 46.26,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "verified": false,
+    "verify_reason": "scoring",
+    "verify_note": "Lessons hold, but the verifier rated novelty 30 vs 55: the post mostly consolidates known eval practice (Anthropic's earlier agent-evals guide, XSTest/OR-Bench over-refusal work); the 'refusal rate is wrong' point is scoped to self-harm in the source.",
+    "prior_art": "Tracker entries already cover hardening refusal scores with iterative attackers, multilingual safety eval gaps, and OpenAI's eval-to-production gap. This post adds construct validity, conversation-level grading and grader-calibration practice from a frontier lab.",
+    "related_claims": [
+      "separate-grader-from-generator",
+      "llm-eval-datasets-leak-into-training-sets",
+      "agent-safety-evals-can-misread-production-behavior"
+    ],
+    "article_url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/building-strong-safety-evaluations-1b36b00175.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 69.4,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic Research",
+    "retrieved_at": "2026-11-14T19:16:13+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "cantraj-recovering-vehicle-trajectories-from-can-969f1a3fa0",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "kind_reason": "Research dataset and benchmark, not a vendor patch notice.",
+    "title": "CANTraj benchmark shows vehicle CAN signals can rebuild driving routes without GPS",
+    "source_url": "https://arxiv.org/abs/2611.18442",
+    "summary": "Some driving datasets and insurance programs drop GPS records and claim this protects privacy. This paper shows that vehicle signals such as speed and steering, read from the CAN bus (the in-car network), can still be matched to road maps to recover the route. The authors release a dataset and benchmark, and also test an LLM that picks among candidate routes.",
+    "lessons": [
+      {
+        "point": "Removing GPS from a driving log does not remove location information, because other vehicle signals carry it.",
+        "excerpt": "removing GPS coordinates from driving logs does not erase the location information carried by vehicle signals",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Adding steering to speed, plus road-network constraints, gives the biggest gain in route recovery (56% to 87% over five minutes with a known start and heading).",
+        "excerpt": "adding steering to speed raises the online map filter's five-minute route recovery from 56% to 87%",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Because attack methods fail on different windows, the authors also try an LLM harness that chooses among candidate routes. It recovers 79% of routes on the test set.",
+        "excerpt": "we also evaluate an LLM harness that selects among candidate routes on 659 five-minute windows",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Treat vehicle telemetry such as speed and steering as location data when judging whether a dataset is anonymized.",
+    "tags": [
+      "privacy",
+      "vehicle-telemetry",
+      "route-inference",
+      "can-bus",
+      "benchmark",
+      "llm-harness"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Do not treat GPS removal as anonymization for vehicle data",
+      "detail": "If you share or collect driving logs, assume speed and steering traces plus a road map can recover routes. Review release policies for CAN-derived signals, not just GPS fields."
+    },
+    "scores": {
+      "novelty": 30.0,
+      "relevance": 12,
+      "newness": 9,
+      "credibility": 48.1,
+      "composite": 22.06,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "prior_art": "The paper itself cites earlier CAN/speed/steering route-inference attacks; no equivalent vehicle-telemetry privacy entry in the repo data, and the benchmark is mainly a consolidation with an LLM route-selector add-on.",
+    "related_claims": [],
+    "threat": "An attacker holding GPS-free driving logs (speed, steering, events) reconstructs where a driver went by matching the signals to a road network.",
+    "conditions": "Works best with a known start and heading (87% five-minute route recovery with steering added); offline beam search still recovers 81% of test routes without the heading. Results come from the authors' own benchmark of 776 evaluation drives from 94 unseen drivers.",
+    "article_url": "https://arxiv.org/abs/2611.18442",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/cantraj-recovering-vehicle-trajectories-from-can-969f1a3fa0.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 48.1,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "source_topics": [
+      "ai-research"
+    ],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "elevated-errors-on-claude-ai-claude-code-and-pla-595475a408",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "title": "Anthropic resolved a two-hour Claude login outage on November 13",
+    "summary": "Anthropic's status page reported problems with users authenticating to Claude.ai and Claude Code, starting at 09:58 UTC on November 13, 2026. A fix was deployed at 11:05 and the incident was marked resolved at 11:58. It affected claude.ai, the Claude Console, Claude Code and Claude Cowork, and no root cause was given.",
+    "lessons": [
+      {
+        "point": "One authentication failure took down every Anthropic surface at once, including the console and the coding agent. Harnesses that rely on one provider's login have a single point of failure.",
+        "excerpt": "This incident affected: claude.ai, Claude Console (platform.claude.com), Claude Code, and Claude Cowork.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "The failure was in authentication, not inference, so a fallback has to cover sign-in as well as model calls.",
+        "excerpt": "We are investigating an issue with users authenticating to Claude.ai and Claude Code.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This is a short outage notice with no root cause, useful only as a reminder to plan provider fallbacks for agent workflows.",
+    "tags": [
+      "outage",
+      "status-page",
+      "anthropic",
+      "claude-code",
+      "availability"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Add a provider fallback for coding-agent workflows",
+      "detail": "Have CI and scheduled agent jobs check the provider's status endpoint, then degrade cleanly by failing fast or routing to a second model provider or API-key auth path, so a login outage doesn't hang them."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 10,
+      "newness": 9,
+      "credibility": 55.0,
+      "composite": 15.0,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "prior_art": "Routine provider status incidents, including earlier Anthropic authentication incidents.",
+    "related_claims": [],
+    "verified": true,
+    "verify_note": "Verifier confirmed times and affected services.",
+    "source_url": "https://status.claude.com/incidents/nn11wk485zfn",
+    "article_url": "https://status.claude.com/incidents/nn11wk485zfn",
+    "tweet_url": null,
+    "author": "__vivek",
+    "date": "2026-11",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/elevated-errors-on-claude-ai-claude-code-and-pla-595475a408.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@__vivek via Hacker News",
+    "id": "anthropic-resolved-a-two-hour-claude-login-outag-16dc6b9eed",
+    "retrieved_at": "2026-11-13T17:46:34+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "tunguz-invest-everything-into-stepmaxxing-move-t-4c4d140881",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "title": "Bojan Tunguz jokes that people should walk more, like in Japan",
+    "summary": "An X post by @tunguz quotes another user who walks about 22,000 steps a day in Japan, and jokes that people should 'invest everything into stepmaxxing'. It says nothing about AI, security or ML.",
+    "lessons": [
+      {
+        "point": "The post is a lifestyle joke about walking. It has no AI, ML or security content to take away.",
+        "excerpt": "Invest everything into stepmaxxing. Move to Japan if you have to.",
+        "confidence": 0.95,
+        "grounded": true
+      }
+    ],
+    "takeaway": "This post is off-topic, and the X-list source needs a stronger relevance filter.",
+    "tags": [
+      "off-topic",
+      "x-post",
+      "noise"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Filter non-technical X-list posts before staging",
+      "detail": "At the prefilter, drop X-list posts that are under about 200 characters and match no taxonomy keyword. That keeps lifestyle chatter like this out of analysis batches."
+    },
+    "scores": {
+      "novelty": 0,
+      "relevance": 1,
+      "newness": 9,
+      "credibility": 60.0,
+      "composite": 11.55,
+      "scored_at": "2026-12-14T17:46:26+00:00"
+    },
+    "prior_art": "None. The post is not technical.",
+    "related_claims": [],
+    "verified": true,
+    "verify_note": "Verifier confirmed: off-topic joke.",
+    "source_url": "https://x.com/tunguz/status/2121277109712601321",
+    "article_url": null,
+    "tweet_url": "https://x.com/tunguz/status/2121277109712601321",
+    "author": "@tunguz",
+    "date": "2026-11",
+    "published": "2026-11-13",
+    "raw_path": "data/_raw/tunguz-invest-everything-into-stepmaxxing-move-t-4c4d140881.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "id": "bojan-tunguz-jokes-that-people-should-walk-more-dc9c69e03b",
+    "retrieved_at": "2026-11-13T17:46:34+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]

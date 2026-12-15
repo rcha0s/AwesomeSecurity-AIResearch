@@ -2,7 +2,7 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_2 vetted findings · updated 2026-12-15 · ranked by composite · findings from the latest 31 days · [145 held for review](../REVIEW.md)._
+_2 vetted findings · updated 2026-12-15 · ranked by composite · findings from the latest 31 days · [147 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -68,10 +68,10 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Work Efficiency
 
-- **[Anthropic verified its Python-to-Rust API migration against production traffic](work-efficiency/2026-11-anthropic-verified-its-python-to-rust-api-migration-against.md)** · composite **51.44** · Nov 25, 2026  
+- **[Anthropic verified its Python-to-Rust API migration against production traffic](work-efficiency/2026-11-anthropic-verified-its-python-to-rust-api-migration-against.md)** · composite **51.19** · Nov 25, 2026  
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.  
   _[Anthropic Research](https://www.anthropic.com/research/migrating-api-to-rust)_
-- **[Claude Code team explains how it verifies agent-written code at scale](work-efficiency/2026-11-claude-code-team-explains-how-it-verifies-agent-written-code.md)** · composite **48.0** · Nov 17, 2026  
+- **[Claude Code team explains how it verifies agent-written code at scale](work-efficiency/2026-11-claude-code-team-explains-how-it-verifies-agent-written-code.md)** · composite **47.75** · Nov 17, 2026  
   Treat the verification layer as a system of its own: run the real app, keep the checks out of reach of the change, and measure the checks against past incidents.  
   _[@craigmart via Hacker News](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)_
 
