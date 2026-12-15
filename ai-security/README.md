@@ -2,7 +2,7 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_16 vetted findings · updated 2026-12-14 · ranked by composite · findings from the latest 31 days · [77 held for review](../REVIEW.md)._
+_16 vetted findings · updated 2026-12-15 · ranked by composite · findings from the latest 31 days · [77 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
