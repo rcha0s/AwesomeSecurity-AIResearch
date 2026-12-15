@@ -755,7 +755,7 @@ def test_an_unranked_blog_harness_post_is_not_a_brief_and_the_lane_can_be_off(sa
     c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["harness engineering"]})
     blog = news(2, "Harness engineering notes", "someblog", rank=10.0)
     assert select_batch.news_reason(blog, None, None, c) is None  # below the brief floor
-    ranked = news(3, "Harness engineering notes", "goodblog", rank=60.0)
+    ranked = news(3, "Harness engineering: 40% fewer tokens per task", "goodblog", rank=60.0)
     assert select_batch.news_reason(ranked, None, None, c) == "efficiency"
     off = conf(3, 0, **{**TIER, "batch_eff_max": 0, "batch_eff_terms": ["harness engineering"]})
     assert select_batch.news_reason(ranked, None, None, off) is None
@@ -803,7 +803,36 @@ def test_a_github_or_hn_harness_item_at_the_story_floor_gets_no_efficiency_brief
     gh = news(2, "claude code helper", "github.com", rank=58.0)
     gh["source_url"] = gh["article_url"] = "https://github.com/a/b"
     gh.update(source_id="github_query:x")
-    blog = news(3, "Claude Code in practice", "goodblog", rank=60.0)
+    blog = news(3, "Claude Code in practice: builds 3x faster", "goodblog", rank=60.0)
     assert select_batch.news_reason(hn, None, None, c) is None
     assert select_batch.news_reason(gh, None, None, c) is None
     assert select_batch.news_reason(blog, None, None, c) == "efficiency"
+
+
+def test_a_show_notes_page_with_no_result_gets_no_efficiency_brief(sandbox):
+    """Rohan, 2026-12-14: "Lovable CTO on picking winners among coding agents, in Latent Space
+    episode" reached the news lane as an efficiency brief: a podcast's show notes, generic
+    advice, no experiment and no result. An independent source needs a stated result in the
+    title or excerpt; a lab host and Rohan's own X list do not."""
+    c = conf(3, 0, **{**TIER, "batch_eff_max": 6, "batch_eff_terms": ["coding agent"],
+                      "batch_lab_hosts": ["anthropic.com"]})  # fmt: skip
+    ep = news(1, "Lovable CTO on picking winners among coding agents, in Latent Space episode",
+              "latentspace", rank=65.6)  # fmt: skip
+    ep["excerpt"] = "Give 100 coding agents the same problem and throw out what fails to compile."
+    assert select_batch.news_reason(ep, None, None, c) is None
+    measured = dict(ep, excerpt="We ran 100 coding agents: tokens fell 40% fewer than one agent.")
+    assert select_batch.news_reason(measured, None, None, c) == "efficiency"
+    x_post = dict(ep, discovered_via="x-list", source_id="x:list")
+    assert select_batch.news_reason(x_post, None, None, c) == "efficiency"
+    lab = dict(ep)
+    lab["article_url"] = lab["source_url"] = "https://www.anthropic.com/engineering/agents"
+    assert select_batch.news_reason(lab, None, None, c) == "efficiency"
+
+
+def test_states_result_reads_a_measured_comparison_only():
+    import briefing
+
+    assert briefing.states_result("tokens fell 40% fewer than before")
+    assert briefing.states_result("builds 3x faster")
+    assert not briefing.states_result("Give 100 coding agents the same problem")
+    assert not briefing.states_result("")
