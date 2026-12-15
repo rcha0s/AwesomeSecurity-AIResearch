@@ -348,25 +348,27 @@ def _hot_tree(tmp_path, doc):
 
 
 def test_hot_check_passes_the_committed_file():
-    assert gate.hot_incident_check() == []
+    assert gate.hot_incident_check(gate.ROOT, "main") == []
 
 
 def test_hot_check_without_a_file_is_clean(tmp_path):
-    assert gate.hot_incident_check(_tree(tmp_path)) == []
+    assert gate.hot_incident_check(_tree(tmp_path), "main") == []
 
 
 def test_hot_check_refuses_a_malformed_row(tmp_path):
-    problems = gate.hot_incident_check(_hot_tree(tmp_path, {"incidents": [{"id": "Bad Id"}]}))
+    problems = gate.hot_incident_check(
+        _hot_tree(tmp_path, {"incidents": [{"id": "Bad Id"}]}), "main"
+    )
     assert problems and all(p.startswith("hot_incidents.json: ") for p in problems)
 
 
 def test_hot_check_refuses_a_row_that_is_not_an_object(tmp_path):
-    assert gate.hot_incident_check(_hot_tree(tmp_path, {"incidents": ["x"]}))
+    assert gate.hot_incident_check(_hot_tree(tmp_path, {"incidents": ["x"]}), "main")
 
 
 @pytest.mark.parametrize("doc", [[], {"incidents": "x"}, {"incidents": None}, {}])
 def test_hot_check_refuses_a_file_without_a_row_list(tmp_path, doc):
-    assert gate.hot_incident_check(_hot_tree(tmp_path, doc)) == [
+    assert gate.hot_incident_check(_hot_tree(tmp_path, doc), "main") == [
         "hot_incidents.json: `incidents` is not a list"
     ]
 
@@ -376,9 +378,21 @@ def test_hot_check_refuses_a_duplicate_id(tmp_path):
 
     import hot_incidents as hot
 
-    row = copy.deepcopy(next(r for r in hot.load() if r["id"] == "nginx2root"))
-    problems = gate.hot_incident_check(_hot_tree(tmp_path, {"incidents": [row, row]}))
+    row = copy.deepcopy(hot.load()[0])  # any committed row: no pin on a particular incident
+    problems = gate.hot_incident_check(_hot_tree(tmp_path, {"incidents": [row, row]}), "main")
     assert any("duplicate id" in p for p in problems)
+
+
+@pytest.mark.parametrize("bar", [5, True])
+def test_hot_check_refuses_a_row_validate_cannot_read(tmp_path, bar):
+    import copy
+
+    import hot_incidents as hot
+
+    row = copy.deepcopy(hot.load()[0])
+    row["bar"] = bar  # `"x" in 5` raises inside validate; the gate must refuse, not crash
+    problems = gate.hot_incident_check(_hot_tree(tmp_path, {"incidents": [row]}), "main")
+    assert problems and all(p.startswith("hot_incidents.json: ") for p in problems)
 
 
 def test_content_problems_refuse_a_bad_hot_file(tmp_path, monkeypatch):

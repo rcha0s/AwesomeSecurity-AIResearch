@@ -263,12 +263,6 @@ def record_head(kind: str, sha: str, value: object, now: datetime | None = None)
     save_state(state)
 
 
-def clear_head(kind: str, sha: str, now: datetime | None = None) -> None:
-    state = load_state(now)
-    state[kind].pop(sha, None)
-    save_state(state)
-
-
 # ---------------------------------------------------------------- GitHub
 
 
@@ -406,10 +400,19 @@ def do_merge(repo: str, number: int, sha: str, now: datetime | None = None) -> s
     problem = _current(repo, number, sha, "merge", now, main)
     if problem:
         return f"not merging: {problem}"
+    retried = f"{main}:retried"
+    first_try = load_state(now)["merging"].get(sha) != retried
     record_head("merging", sha, main, now)
-    result = am.merge(repo, number, sha, am.settings(am.ROOT / "config.yaml")["merge_method"])
-    if result.startswith("merge error (transient"):
-        clear_head("merging", sha, now)  # a blip, not GitHub's answer: try again next tick
+    try:
+        result = am.merge(repo, number, sha, am.settings(am.ROOT / "config.yaml")["merge_method"])
+    except BaseException:  # the tick's wall alarm fires inside the PUT
+        if first_try:
+            record_head("merging", sha, retried, now)
+        raise
+    if result.startswith("merge error (transient") and first_try:
+        # A blip, not GitHub's answer: try once more on this main. The marker no longer
+        # equals main, so the next tick merges; a second blip keeps the real marker.
+        record_head("merging", sha, retried, now)
     return result
 
 
@@ -661,9 +664,10 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _run_tick(repo: str) -> int:
-    """The unattended pass under a wall alarm: am.gh and am.git have no timeout, and one
-    hung call would otherwise stop every later tick (launchd skips an interval while the
-    job runs). The alarm raises inside the blocked call; subprocess.run kills its child."""
+    """The unattended pass under a wall alarm: one hung call would otherwise stop every
+    later tick (launchd skips an interval while the job runs). am.gh and am.git have their
+    own per-call timeouts (GH_TIMEOUT, GIT_TIMEOUT); this bounds the whole pass. The alarm
+    raises inside the blocked call; subprocess.run kills its child."""
     import signal
 
     def hung(signum, frame):

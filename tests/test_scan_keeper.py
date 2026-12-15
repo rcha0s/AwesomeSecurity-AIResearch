@@ -287,17 +287,47 @@ def test_gather_knows_a_merge_was_already_tried_on_this_main_only(monkeypatch, g
     assert not moved.merge_tried and sk.decide(moved)[0] == "merge"
 
 
-def test_a_transient_merge_error_is_not_a_merge_tried_on_this_main(monkeypatch, stubbed):
-    """A timeout or 5xx says nothing about the head: the attempt marker is cleared so the
-    next tick retries; a refusal GitHub answered stays on record (Sol, PR #304)."""
+def _merge_put_fails(monkeypatch, stderr):
+    """The real `am.merge`, with the merge PUT failing the way `gh` fails: the keeper test
+    must run the real result strings, or rewording one would silently break the retry."""
+    import subprocess
+
+    def fake(path, *a, **k):
+        if path.endswith("/merge"):
+            raise subprocess.CalledProcessError(1, ["gh"], stderr=stderr)
+        return pr_json()
+
+    monkeypatch.setattr(sk.am, "gh", fake)
     monkeypatch.setattr(sk.am, "settings", lambda p: {"merge_method": "squash", "mode": "merge"})
     monkeypatch.setattr(sk, "gather", lambda *a, **k: facts(gate_stalled=True))
-    monkeypatch.setattr(sk.am, "merge", lambda *a: "merge error (transient; retried next run)")
+
+
+def test_a_transient_merge_error_is_retried_once_on_this_main(monkeypatch, stubbed):
+    """A timeout or 5xx says nothing about the head, so the next tick may try again; a second
+    blip on the same main keeps the real marker (no retry every tick into a rate limit); a
+    refusal GitHub answered stays on record at once (Sol and Fable, PR #304)."""
+    _merge_put_fails(monkeypatch, "HTTP 502")
     assert sk.do_merge("r", 250, SHA, NOW).startswith("merge error (transient")
-    assert SHA not in sk.load_state(NOW)["merging"]
-    monkeypatch.setattr(sk.am, "merge", lambda *a: "merge FAILED (GitHub refused it)")
-    sk.do_merge("r", 250, SHA, NOW)
+    assert sk.load_state(NOW)["merging"][SHA] == f"{MAIN}:retried"  # not "tried on this main"
+    assert sk.do_merge("r", 250, SHA, NOW).startswith("merge error (transient")
+    assert sk.load_state(NOW)["merging"][SHA] == MAIN  # the one retry is spent
+    sk.record_head("merging", SHA, "d" * 40, NOW)
+    _merge_put_fails(monkeypatch, "HTTP 405: not mergeable")
+    assert sk.do_merge("r", 250, SHA, NOW).startswith("merge FAILED")
     assert sk.load_state(NOW)["merging"][SHA] == MAIN
+
+
+def test_an_alarm_inside_the_merge_call_still_allows_one_retry(monkeypatch, stubbed):
+    monkeypatch.setattr(sk, "gather", lambda *a, **k: facts(gate_stalled=True))
+    monkeypatch.setattr(sk.am, "settings", lambda p: {"merge_method": "squash", "mode": "merge"})
+
+    def alarm(*a):
+        raise TimeoutError("tick still running")
+
+    monkeypatch.setattr(sk.am, "merge", alarm)
+    with pytest.raises(TimeoutError):
+        sk.do_merge("r", 250, SHA, NOW)
+    assert sk.load_state(NOW)["merging"][SHA] == f"{MAIN}:retried"
 
 
 # --- the brakes and the state --------------------------------------------------

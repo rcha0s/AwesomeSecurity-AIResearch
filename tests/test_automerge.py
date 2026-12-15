@@ -789,3 +789,53 @@ def test_gh_still_parses_what_a_normal_call_prints(monkeypatch):
 
     monkeypatch.setattr(am.subprocess, "run", fake)
     assert am.gh("repos/x") == {"a": 1}
+
+
+def test_a_merge_call_that_errors_after_github_merged_is_reported_as_merged(monkeypatch):
+    """Fable, PR #304: the PUT times out but GitHub completes the merge. The PR is closed and
+    nothing revisits it, so the render and Pages requests must happen now."""
+    calls = []
+
+    def fake(path, *a, **k):
+        calls.append(path)
+        if path.endswith("/merge"):
+            raise subprocess.CalledProcessError(124, ["gh"], stderr="gh timed out after 120s")
+        if path.endswith("/pulls/7"):
+            return {"merged": True}
+        return None
+
+    monkeypatch.setattr(am, "gh", fake)
+    out = am.merge(REPO, 7, SHA, "squash")
+    assert out.startswith("merged") and "render requested" in out and "pages build requested" in out
+
+
+def test_a_transient_merge_error_on_an_unmerged_pr_is_still_retried(monkeypatch):
+    def fake(path, *a, **k):
+        if path.endswith("/merge"):
+            raise subprocess.CalledProcessError(1, ["gh"], stderr="HTTP 502")
+        return {"merged": False}
+
+    monkeypatch.setattr(am, "gh", fake)
+    assert am.merge(REPO, 7, SHA, "squash") == "merge error (transient; retried next run)"
+
+
+def test_an_unreadable_pr_after_a_transient_error_counts_as_not_merged(monkeypatch):
+    def fake(path, *a, **k):
+        raise subprocess.CalledProcessError(1, ["gh"], stderr="HTTP 502")
+
+    monkeypatch.setattr(am, "gh", fake)
+    assert not am.was_merged(REPO, 7)
+    assert am.merge(REPO, 7, SHA, "squash").startswith("merge error (transient")
+
+
+def test_run_raises_on_a_failing_command_and_on_a_hang():
+    """The real wrapper, not a stub: `check=True` is what keeps GitHub's 405 body from
+    reading as a merge, and a hang must come back as the transient error callers handle."""
+    import sys
+
+    with pytest.raises(subprocess.CalledProcessError) as failed:
+        am._run([sys.executable, "-c", "import sys; sys.exit(3)"], 10)
+    assert failed.value.returncode == 3
+    with pytest.raises(subprocess.CalledProcessError) as hung:
+        am._run([sys.executable, "-c", "import time; time.sleep(30)"], 1)
+    assert hung.value.returncode == 124 and am.transient(hung.value)

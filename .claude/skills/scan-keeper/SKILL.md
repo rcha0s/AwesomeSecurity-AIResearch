@@ -43,7 +43,10 @@ merge`, `gh pr close`, `gh api -X PUT/PATCH/DELETE` or a push to main yourself.
    - **MERGE**: `keeper merge N SHA`. It re-checks every rule and pins the merge to SHA. It
      only says merge for a head the auto-merge gate *passed* and GitHub then refused to merge
      on the current main, once its `pull_request` run is green, while `automerge.mode` is
-     `merge`. If it prints `merge FAILED` or `not merging`, do not retry it; REPORT it. After
+     `merge`. If it prints `merge FAILED` or `not merging`, do not retry it; REPORT it. If it prints
+     `merge error (transient`, the call timed out or hit a 5xx: the keeper retries once on
+     this main; first check whether the PR actually merged (`gh pr view N --json state`), and
+     if it did, run the live check below. After
      a merge, `keeper live-check MERGE_SHA SCAN_DATE` (the merge commit from `gh pr view N
      --json mergeCommit`; the scan's UTC date; the page's `generated` stamp must equal it).
      Anything it reports is fixed before the work is called done.

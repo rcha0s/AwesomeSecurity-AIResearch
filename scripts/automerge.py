@@ -398,15 +398,26 @@ def transient(err: subprocess.CalledProcessError) -> bool:
     return bool(TRANSIENT.search(str(err.stderr or "")))
 
 
+def was_merged(repo: str, number: int) -> bool:
+    """Did GitHub merge the PR even though the merge call errored? Unreadable means no."""
+    try:
+        return (gh(f"repos/{repo}/pulls/{number}") or {}).get("merged") is True
+    except (subprocess.CalledProcessError, ValueError):
+        return False
+
+
 def merge(repo: str, number: int, sha: str, method: str) -> str:
     """Merge exactly the evaluated head; GitHub answers 409 if the head moved."""
     try:
         gh(f"repos/{repo}/pulls/{number}/merge", "-X", "PUT", "-f", f"sha={sha}",
            "-f", f"merge_method={method}")  # fmt: skip
     except subprocess.CalledProcessError as err:
-        if transient(err):
+        if not transient(err):
+            return "merge FAILED (GitHub refused it; see the job log)"
+        if not was_merged(repo, number):
             return "merge error (transient; retried next run)"
-        return "merge FAILED (GitHub refused it; see the job log)"
+        # The call failed (a timeout, a 5xx) but GitHub completed the merge: the PR is
+        # closed, nothing revisits it, so the render and Pages requests below happen now.
     notes = ["merged"]
     # Pushes made with GITHUB_TOKEN start no push-triggered workflow and no
     # branch Pages build, so ask for both explicitly.
