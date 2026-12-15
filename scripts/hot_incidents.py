@@ -277,11 +277,30 @@ def problems(entry: object, s: dict | None = None) -> list[str]:
     return out
 
 
+def shared_cve_problems(rows: list[dict]) -> list[str]:
+    """One incident, one card. Two entries that publish the same CVE are the same incident
+    under two ids: NemesIIS was written on 12-09 and again on 12-10 (two story ids for one
+    event, so two flags) and the Briefing showed it twice (Rohan, 2026-12-14). A new
+    incident that matches an old one is an update of it, written under the old id."""
+    owner: dict[str, str] = {}
+    out = []
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("cves"), list):
+            continue
+        for cve in sorted({str(x) for x in row["cves"] if CVE_RE.match(str(x))}):
+            first = owner.setdefault(cve, str(row.get("id")))
+            if first != str(row.get("id")):
+                out.append(
+                    f"{row.get('id')} and {first} both publish {cve}: one incident, one entry"
+                )
+    return out
+
+
 def validate(rows: list[dict], s: dict | None = None) -> list[str]:
     out = [p for row in rows for p in problems(row, s)]
     ids = [str(r.get("id")) for r in rows]
     out += [f"duplicate id {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
-    return out
+    return out + shared_cve_problems(rows)
 
 
 def active(rows: list[dict], now: str, show_days: int) -> list[dict]:
@@ -458,6 +477,9 @@ def add_problems(entry: dict, rows: list[dict], flags: list[dict], today: str) -
         if all(entry.get(k) == old.get(k) for k in SUMMARY_FIELDS):
             out.append(f"{tag}: an update must change the summary, not only the date")
         return out
+    same = [p for p in shared_cve_problems([*rows, entry]) if p.startswith(f"{tag} and ")]
+    if same:  # a second flag for an incident already on top: update that entry instead
+        return out + [f"{p}; update the existing entry under its own id" for p in same]
     by_id = {str(f.get("id")): f for f in flags}
     flag = by_id.get(str(entry.get("flag") or ""))
     if flag is None:

@@ -67,66 +67,6 @@
       ]
     },
     {
-      "id": "nemesiis-iis-aspnet",
-      "name": "NemesIIS",
-      "disclosed": "2026-12-08",
-      "updated": "2026-12-09",
-      "finding_id": "nemesiis-critical-unauthenticated-vulnerabilitie-3ed775d25e",
-      "headline": "Unauthenticated remote code execution in ASP.NET on IIS, even on a default site, exploited within hours of the December patch",
-      "severity": "Critical. CVSS 9.8, rated critical by Microsoft (The Hacker News, BleepingComputer, SecurityWeek). No user interaction needed.",
-      "status": "Microsoft patched it Dec 8 (December Patch Tuesday). Searchlight Cyber and OpenAI reported it Dec 2 (SecurityWeek). A limited public proof of concept and technical details followed Dec 8 (BleepingComputer). Wiz and GreyNoise saw the first attempts around 23:22 to 23:24 UTC Dec 8, with a broader wave after the PoC. watchTowr, Previdian, Defused Cyber and Huntress also report attacks.",
-      "affected": "Classic ASP.NET on Microsoft .NET Framework (3.5 and 4.6.2 to 4.8.1) on IIS with ASP.NET enabled: Windows 10, 11 and Windows Server 2016 to 2025 (Searchlight says back to Server 2012). ASP.NET Core and .NET 5 and later are not affected. Exchange, RD Web Access, WSUS, Citrix StoreFront and Symantec Enterprise Vault were named as exposed apps; third-party frameworks using the same compilation step are too.",
-      "root_cause": "A logic flaw, not memory corruption, in the ASP.NET runtime compilation pipeline (CWE-94, code injection per Wiz). Specially crafted characters in a request URL can break out of the generated source code the compiler builds. It sits in the platform, not in any hosted application (Searchlight, Microsoft). Searchlight found it with OpenAI's Daybreak models.",
-      "conditions": "No login. A default IIS site with ASP.NET active is enough, with no custom code needed (Wiz, SecurityWeek). BleepingComputer says the public PoC needs a predictable existing page and the target's directory depth, so it does not work on every server. On SharePoint, OpenAI says it needs an account allowed to edit site content.",
-      "exploitation": "One crafted HTTP request to the web server makes the framework compile attacker-supplied code, which runs with the web app's permissions. Reported attacks first probe for code execution, then run basic host discovery (Huntress). Blackpoint reports a Windows variant of the TDGate remote access trojan delivered this way.",
-      "impact": "Code runs as the app's account: SYSTEM on Exchange, Network Service on WSUS, app pool identity elsewhere (BleepingComputer). Counts differ: Previdian saw 126 attempts from 16 IPs in The Hacker News and about 1,900 from 50 IPs later in BleepingComputer; Huntress saw about 400 IIS servers at 200 organizations targeted, with no lateral movement found. Exposure: VulnCheck counts 2.2 million hosts (The Hacker News); Beaumont's Shodan query shows over 3.5 million IIS servers (BleepingComputer).",
-      "fix": "Install the Dec 8 .NET Framework updates (for example KB5137282 and KB5137284) and restart the servers; patch internet-facing IIS first. If you cannot patch, Microsoft published Azure WAF rules, and Cloudflare and Akamai have edge rules. Then check third-party apps and IIS logs, and watch the IIS worker process for unexpected child processes.",
-      "cves": [
-        "CVE-2026-142748",
-        "CVE-2026-145705",
-        "CVE-2026-105519"
-      ],
-      "bar": [
-        "exploited",
-        "wide-coverage",
-        "ubiquitous"
-      ],
-      "sources": [
-        {
-          "name": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
-        },
-        {
-          "name": "Wiz",
-          "url": "https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability"
-        },
-        {
-          "name": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"
-        },
-        {
-          "name": "SecurityWeek",
-          "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
-        },
-        {
-          "name": "Palo Alto Networks Unit 42",
-          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
-        },
-        {
-          "name": "Microsoft Security Blog",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
-        },
-        {
-          "name": "The Register",
-          "url": "https://www.theregister.com/security/2026/12/11/another-critical-microsoft-iis-zero-day-under-attack-as-crims-keep-hammering-nemesiis/5316222"
-        },
-        {
-          "name": "Datadog Security Labs",
-          "url": "https://securitylabs.datadoghq.com/articles/nemesiis-exploitation-and-detection/"
-        }
-      ]
-    },
-    {
       "id": "exchange-owa-xss-cve-2026-145693",
       "name": "Exchange OWA XSS zero-day",
       "disclosed": "2026-12-06",
@@ -160,43 +100,10 @@
         {
           "name": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html"
-        }
-      ]
-    },
-    {
-      "id": "exchange-owa-xss-zero-day",
-      "name": "Exchange OWA XSS zero-day (CVE-2026-145693)",
-      "disclosed": "2026-12-06",
-      "updated": "2026-12-08",
-      "finding_id": "",
-      "headline": "Unpatched cross-site scripting flaw in on-premises Exchange Server webmail lets an unauthenticated sender hijack a user's Outlook on the web session; exploited, on CISA's list, mitigation only",
-      "severity": "Critical. Microsoft's rating is CVSS 9.3 per Dark Reading and The Hacker News; NVD had not yet given its own score. CISA calls it an improper neutralization of input in Outlook on the web.",
-      "status": "Microsoft says exploitation has been detected and has not named the attackers or the targets. CISA added it to its known-exploited list on Dec 7 with a Dec 10 deadline for US federal agencies. No security update exists yet; Microsoft is working on one for Exchange Server Subscription Edition. Proofpoint is credited with the report and says it has nothing more to share.",
-      "affected": "On-premises Exchange Server Subscription Edition at any update level. BleepingComputer and Dark Reading report that Exchange 2016 and 2019 are also vulnerable, are out of support, and will get no fix; Microsoft says to treat them as permanently vulnerable. Exchange Online is not affected.",
-      "root_cause": "Exchange does not neutralize attacker-controlled input when it builds the web page that shows an email in Outlook on the web, a classic cross-site scripting bug. Microsoft compares it to CVE-2026-42897, an earlier Exchange webmail scripting flaw also exploited as a zero-day.",
-      "conditions": "No Exchange account or prior login is needed. The attacker sends a specially crafted email to a mailbox on the server, and the victim must open it in Outlook on the web, with certain interaction conditions met, per Microsoft.",
-      "exploitation": "The attacker's script runs inside the victim's webmail session in the browser, so it can read the user's mail and send messages as that user. Dark Reading notes this enables business email compromise or a foothold for further access. Microsoft has not published how the observed attacks were run.",
-      "impact": "Mailbox contents and sending rights of any user who opens the message. Dark Reading's sources describe Exchange as a gateway to other enterprise assets, which raises the stakes beyond one mailbox.",
-      "fix": "No patch. Exchange's Emergency Mitigation Service applies an automatic mitigation on Subscription Edition servers updated to June 2026 or newer; air-gapped servers can use Microsoft's Exchange on-premises mitigation tool. The mitigation is the same one used for CVE-2026-42897, is not a permanent fix, and does not protect sessions opened through Internet Explorer or its Edge mode. Check webmail and mailbox audit logs for unexpected access or sent items and reset sessions for high-value users.",
-      "cves": [
-        "CVE-2026-145693"
-      ],
-      "bar": [
-        "exploited",
-        "ubiquitous"
-      ],
-      "sources": [
+        },
         {
           "name": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/"
-        },
-        {
-          "name": "Dark Reading",
-          "url": "https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day"
-        },
-        {
-          "name": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html"
         }
       ]
     },
