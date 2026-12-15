@@ -130,7 +130,7 @@ def _no_main_stories(monkeypatch):
 ABSENT_ON_MAIN = tuple(
     f":data/{n}"
     for n in ("evals/history.json", "ai-security.json", "product-security.json",
-              "ai-research.json", "archive.json")
+              "ai-research.json", "archive.json", "hot_incidents.json")
 )  # fmt: skip
 
 
@@ -385,3 +385,29 @@ def test_content_problems_refuse_a_bad_hot_file(tmp_path, monkeypatch):
     monkeypatch.setattr(gate, "main_ledger", lambda base: {"claims": [{"id": "a"}]})
     root = _hot_tree(tmp_path, {"incidents": [{"id": "Bad Id"}]})
     assert any("hot_incidents.json" in p for p in gate.content_problems("main", root))
+
+
+def test_hot_check_refuses_a_scan_that_deletes_a_file_main_has(tmp_path, monkeypatch):
+    monkeypatch.setattr(gate, "git_json", lambda ref_path, default: {"incidents": []})
+    problems = gate.hot_incident_check(_tree(tmp_path), "origin/main")
+    assert problems == ["hot_incidents.json: main has it and this PR removes it"]
+
+
+def test_hot_check_lets_a_file_absent_on_both_sides_pass(tmp_path, monkeypatch):
+    monkeypatch.setattr(gate, "git_json", lambda ref_path, default: default)
+    assert gate.hot_incident_check(_tree(tmp_path), "origin/main") == []
+
+
+def test_content_problems_refuse_a_deleted_hot_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(gate, "main_ledger", lambda base: {"claims": [{"id": "a"}]})
+    real = gate.git_json
+    monkeypatch.setattr(
+        gate,
+        "git_json",
+        lambda ref_path, default: (
+            {"incidents": []}
+            if ref_path.endswith(":data/hot_incidents.json")
+            else real(ref_path, default)
+        ),
+    )
+    assert any("removes it" in p for p in gate.content_problems("main", _tree(tmp_path)))

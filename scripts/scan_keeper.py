@@ -263,6 +263,12 @@ def record_head(kind: str, sha: str, value: object, now: datetime | None = None)
     save_state(state)
 
 
+def clear_head(kind: str, sha: str, now: datetime | None = None) -> None:
+    state = load_state(now)
+    state[kind].pop(sha, None)
+    save_state(state)
+
+
 # ---------------------------------------------------------------- GitHub
 
 
@@ -401,7 +407,10 @@ def do_merge(repo: str, number: int, sha: str, now: datetime | None = None) -> s
     if problem:
         return f"not merging: {problem}"
     record_head("merging", sha, main, now)
-    return am.merge(repo, number, sha, am.settings(am.ROOT / "config.yaml")["merge_method"])
+    result = am.merge(repo, number, sha, am.settings(am.ROOT / "config.yaml")["merge_method"])
+    if result.startswith("merge error (transient"):
+        clear_head("merging", sha, now)  # a blip, not GitHub's answer: try again next tick
+    return result
 
 
 def do_reopen(repo: str, number: int, sha: str, now: datetime | None = None) -> str:

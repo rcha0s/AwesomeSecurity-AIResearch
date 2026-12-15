@@ -115,20 +115,23 @@ def content_problems(base: str, root: Path = ROOT) -> list[str]:
     out += editorial_check(base, root)
     out += readability_check(base, root)
     out += history_check(base, root)
-    out += hot_incident_check(root)
+    out += hot_incident_check(root, base)
     return out
 
 
-def hot_incident_check(root: Path = ROOT) -> list[str]:
+def hot_incident_check(root: Path = ROOT, base: str | None = None) -> list[str]:
     """The hot-incidents file a scan PR carries must hold valid rows. The page's payload does
     not prove it (the render check only compares the page with itself), and until 2026-12-14
-    only a test on the merged tree looked. It only adds refusals."""
+    only a test on the merged tree looked. It only adds refusals. With `base`, a file main has
+    may not vanish: the merge guard lets a scan delete a data file, and a missing file would
+    otherwise pass this check (Sol, PR #304)."""
     import hot_incidents
     from common import load_config
 
     path = root / "data" / hot_incidents.FILE_NAME
     if not path.is_file():
-        return []
+        on_main = base is not None and git_json(f"{base}:data/{path.name}", None) is not None
+        return [f"{path.name}: main has it and this PR removes it"] if on_main else []
     doc = json.loads(path.read_text(encoding="utf-8"))
     rows = doc.get("incidents") if isinstance(doc, dict) else None
     if not isinstance(rows, list):

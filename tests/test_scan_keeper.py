@@ -287,6 +287,19 @@ def test_gather_knows_a_merge_was_already_tried_on_this_main_only(monkeypatch, g
     assert not moved.merge_tried and sk.decide(moved)[0] == "merge"
 
 
+def test_a_transient_merge_error_is_not_a_merge_tried_on_this_main(monkeypatch, stubbed):
+    """A timeout or 5xx says nothing about the head: the attempt marker is cleared so the
+    next tick retries; a refusal GitHub answered stays on record (Sol, PR #304)."""
+    monkeypatch.setattr(sk.am, "settings", lambda p: {"merge_method": "squash", "mode": "merge"})
+    monkeypatch.setattr(sk, "gather", lambda *a, **k: facts(gate_stalled=True))
+    monkeypatch.setattr(sk.am, "merge", lambda *a: "merge error (transient; retried next run)")
+    assert sk.do_merge("r", 250, SHA, NOW).startswith("merge error (transient")
+    assert SHA not in sk.load_state(NOW)["merging"]
+    monkeypatch.setattr(sk.am, "merge", lambda *a: "merge FAILED (GitHub refused it)")
+    sk.do_merge("r", 250, SHA, NOW)
+    assert sk.load_state(NOW)["merging"][SHA] == MAIN
+
+
 # --- the brakes and the state --------------------------------------------------
 def test_three_fix_attempts_a_day_then_none():
     assert [sk.take_fix_attempt(NOW) for _ in range(5)] == [True, True, True, False, False]
