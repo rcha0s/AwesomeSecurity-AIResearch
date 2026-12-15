@@ -25,7 +25,7 @@ Aikido researchers claim two HashiCorp bot accounts were used on December 5 to p
 
 **Topic:** Product Security  ·  **Domain:** Software Supply Chain  
 **Source:** [The Register](https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969)  ·  **Retrieved:** 2026-12-07  
-**Scores:** Newness 0 · Novelty 60 · Relevance 86 · Credibility 46 · **Composite 51** _(each 0-100)_  
+**Scores:** Newness 0 · Novelty 60 · Relevance 86 · Credibility 51 · **Composite 51** _(each 0-100)_  
 **Tags:** `hashicorp`, `terraform`, `vault`, `github-actions`, `ci-cd`, `signing-keys`, `supply-chain`, `allegation`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: No earlier HashiCorp item in the pool; related to generic CI secret-theft and Actions-based supply chain compromises. The delta is the alleged theft of a vendor's release-signing and registry-publishing credentials through bot accounts.
 

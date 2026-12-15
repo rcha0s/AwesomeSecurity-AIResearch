@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--15-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-29-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--15-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-30-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -36,16 +36,16 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
 1. **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-details-clickfix-campaign-that-turns-o-ebb9c685ba#week)** · _Product Security · Dec 8, 2026 · 4 sources_
-2. **[Trail of Bits discloses unpatched critical flaws in the orjson Python library](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week)** · _Product Security · Dec 11, 2026 · 2 sources_
-3. **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week)** · _AI Security · Dec 10, 2026 · 2 sources_
+2. **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week)** · _Product Security · Dec 15, 2026 · 3 sources_
+3. **[Trail of Bits discloses unpatched critical flaws in the orjson Python library](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week)** · _Product Security · Dec 11, 2026 · 2 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week)** · _AI Security · Dec 9, 2026_
-2. **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=portswigger-finds-chrome-157-race-that-bypasses-b2663e69f8#week)** · _Product Security · Dec 8, 2026_
-3. **[GitLab 19.2+ serves hidden agent instructions on every work item page](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gitlab-pushes-a-prompt-injection-to-every-instan-0d6f434237#week)** · _AI Security · Dec 10, 2026_
+1. **[Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aikido-alleges-attackers-stole-hashicorp-release-978da8deb2#week)** · _Product Security · Dec 9, 2026 · 2 sources_
+2. **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week)** · _AI Security · Dec 10, 2026 · 2 sources_
+3. **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week)** · _AI Security · Dec 9, 2026_
 
 ## Claim changes
 
