@@ -14,6 +14,7 @@ It also runs content_checks.py in-process: URL schemes in data/*.json, render
 equality of docs/index.html (raw bytes, so line endings count) and of
 docs/feed.xml (main's render_feed of that page's data), claim-ledger history against main (`--base`),
 sticky editorial promotions (a removal needs a human unless main had already lost integrity),
+the hot-incidents file (every row valid, no duplicate id, and a file main has may not vanish),
 and the eval history: main's rows untouched, at most one new row, and that row's
 charge, integrity, golden result and cap checked against the budget ledger
 (origin/budget-ledger) and recomputed on this tree.
@@ -115,7 +116,35 @@ def content_problems(base: str, root: Path = ROOT) -> list[str]:
     out += editorial_check(base, root)
     out += readability_check(base, root)
     out += history_check(base, root)
+    out += hot_incident_check(root, base)
     return out
+
+
+def hot_incident_check(root: Path, base: str) -> list[str]:
+    """The hot-incidents file a scan PR carries must hold valid rows. The page's payload does
+    not prove it (the render check only compares the page with itself), and until 2026-12-14
+    only a test on the merged tree looked. It only adds refusals. A file main has may not
+    vanish: the merge guard lets a scan delete a data file, and a missing file would
+    otherwise pass this check. `base` is required so no caller can skip that rule. It checks
+    shape and the bar, not the rows against main's (Sol and Fable, PR #304)."""
+    import hot_incidents
+    from common import load_config
+
+    path = root / "data" / hot_incidents.FILE_NAME
+    if not path.is_file():
+        on_main = git_json(f"{base}:data/{path.name}", None) is not None
+        return [f"{path.name}: main has it and this PR removes it"] if on_main else []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    rows = doc.get("incidents") if isinstance(doc, dict) else None
+    if not isinstance(rows, list):
+        return [f"{path.name}: `incidents` is not a list"]
+    if not all(isinstance(r, dict) for r in rows):
+        return [f"{path.name}: a row is not an object"]  # validate() would raise on it
+    try:
+        found = hot_incidents.validate(rows, hot_incidents.settings(load_config()))
+    except (TypeError, AttributeError, KeyError, ValueError) as err:
+        return [f"{path.name}: a row cannot be validated ({type(err).__name__})"]
+    return [f"{path.name}: {p}" for p in found]
 
 
 def read_exact(path: Path) -> str:

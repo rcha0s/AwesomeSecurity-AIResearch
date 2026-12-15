@@ -745,3 +745,97 @@ def test_raw_changes_on_a_real_repo_sees_both_sides_of_a_rename_and_symlinks(tmp
     assert by_path["data/link.json"].new_mode == "120000"
     with pytest.raises(RuntimeError):
         am.raw_changes(9, "f" * 40, main_sha)
+
+
+# ---------------------------------------------------------------- hung gh / git calls
+
+
+def _hang(monkeypatch):
+    """subprocess.run as a call that never returns: it raises what a timeout raises."""
+    seen = {}
+
+    def fake(cmd, **kw):
+        seen.update(kw, cmd=cmd)
+        raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+
+    monkeypatch.setattr(am.subprocess, "run", fake)
+    return seen
+
+
+def test_a_hung_gh_call_fails_as_a_transient_error(monkeypatch):
+    seen = _hang(monkeypatch)
+    with pytest.raises(subprocess.CalledProcessError) as caught:
+        am.gh("repos/x/pulls/1")
+    assert seen["timeout"] == am.GH_TIMEOUT
+    assert am.transient(caught.value)  # says nothing about the PR: retried, never recorded
+
+
+def test_a_hung_merge_is_retried_not_refused(monkeypatch):
+    _hang(monkeypatch)
+    assert "transient" in am.merge(REPO, 7, SHA, "squash")
+
+
+def test_a_hung_git_call_fails_with_the_error_callers_handle(monkeypatch):
+    seen = _hang(monkeypatch)
+    with pytest.raises(subprocess.CalledProcessError) as caught:
+        am.git("status")
+    assert seen["timeout"] == am.GIT_TIMEOUT
+    assert am.transient(caught.value)
+
+
+def test_gh_still_parses_what_a_normal_call_prints(monkeypatch):
+    def fake(cmd, **kw):
+        return subprocess.CompletedProcess(cmd, 0, stdout='{"a": 1}', stderr="")
+
+    monkeypatch.setattr(am.subprocess, "run", fake)
+    assert am.gh("repos/x") == {"a": 1}
+
+
+def test_a_merge_call_that_errors_after_github_merged_is_reported_as_merged(monkeypatch):
+    """Fable, PR #304: the PUT times out but GitHub completes the merge. The PR is closed and
+    nothing revisits it, so the render and Pages requests must happen now."""
+    calls = []
+
+    def fake(path, *a, **k):
+        calls.append(path)
+        if path.endswith("/merge"):
+            raise subprocess.CalledProcessError(124, ["gh"], stderr="gh timed out after 120s")
+        if path.endswith("/pulls/7"):
+            return {"merged": True}
+        return None
+
+    monkeypatch.setattr(am, "gh", fake)
+    out = am.merge(REPO, 7, SHA, "squash")
+    assert out.startswith("merged") and "render requested" in out and "pages build requested" in out
+
+
+def test_a_transient_merge_error_on_an_unmerged_pr_is_still_retried(monkeypatch):
+    def fake(path, *a, **k):
+        if path.endswith("/merge"):
+            raise subprocess.CalledProcessError(1, ["gh"], stderr="HTTP 502")
+        return {"merged": False}
+
+    monkeypatch.setattr(am, "gh", fake)
+    assert am.merge(REPO, 7, SHA, "squash") == "merge error (transient; retried next run)"
+
+
+def test_an_unreadable_pr_after_a_transient_error_counts_as_not_merged(monkeypatch):
+    def fake(path, *a, **k):
+        raise subprocess.CalledProcessError(1, ["gh"], stderr="HTTP 502")
+
+    monkeypatch.setattr(am, "gh", fake)
+    assert not am.was_merged(REPO, 7)
+    assert am.merge(REPO, 7, SHA, "squash").startswith("merge error (transient")
+
+
+def test_run_raises_on_a_failing_command_and_on_a_hang():
+    """The real wrapper, not a stub: `check=True` is what keeps GitHub's 405 body from
+    reading as a merge, and a hang must come back as the transient error callers handle."""
+    import sys
+
+    with pytest.raises(subprocess.CalledProcessError) as failed:
+        am._run([sys.executable, "-c", "import sys; sys.exit(3)"], 10)
+    assert failed.value.returncode == 3
+    with pytest.raises(subprocess.CalledProcessError) as hung:
+        am._run([sys.executable, "-c", "import time; time.sleep(30)"], 1)
+    assert hung.value.returncode == 124 and am.transient(hung.value)

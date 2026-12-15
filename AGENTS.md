@@ -958,7 +958,14 @@ on a `claude/scan-*` branch.
     ungrounded). `verified` and `grounding_score` are session-writable, so
     integrity that fails inside the PR doesn't count. Any other removal (an
     explicit demotion, an in-PR integrity flip, a vanished entry) is refused
-    with "editorial demotion needs human review".
+    with "editorial demotion needs human review";
+  - `data/hot_incidents.json` holds only valid rows (`hot_incidents.validate`: the
+    bar, sources, dates, no duplicate id), is a list of objects under `incidents`, and
+    cannot be deleted while main has it (`merge_gate.hot_incident_check`). It checks
+    shape and the bar, not the rows against main's;
+  - a hung `gh` or `git` call in the workflow fails after `GH_TIMEOUT` (120 s) or
+    `GIT_TIMEOUT` (300 s) as a transient error: a merge call that errors that way is
+    checked against the PR's real state, and the keeper retries it once on the same main.
 - **What never auto-merges, whatever the branch name or author:** anything
   else. That covers `scripts/`, `.github/`, `.claude/`, `tests/`, `evals/`,
   `config.yaml`, `requirements*.txt`, `*.toml`, `*.cfg`, `ISA.md`, `AGENTS.md`,
