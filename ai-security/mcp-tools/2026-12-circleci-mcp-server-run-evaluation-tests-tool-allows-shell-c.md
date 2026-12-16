@@ -25,7 +25,7 @@ GHSA-m9x7-h9px-p447 (CVE-2026-95856, CVSS v4 9.5) affects @circleci/mcp-server-c
 
 **Topic:** AI Security  ·  **Domain:** MCP, Tools & Skills  
 **Source:** [GitHub Advisory Database](https://github.com/advisories/GHSA-m9x7-h9px-p447)  ·  **Retrieved:** 2026-12-10  
-**Scores:** Newness 44 · Novelty 40 · Relevance 70 · Credibility 70 · **Composite 54** _(each 0-100)_  
+**Scores:** Newness 43 · Novelty 40 · Relevance 70 · Credibility 70 · **Composite 54** _(each 0-100)_  
 **Tags:** `mcp`, `command-injection`, `circleci`, `rce`, `ci-cd`, `authentication`, `npm`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: none found for a CI-config command injection in an MCP tool; general MCP tool command injection advisories exist
 

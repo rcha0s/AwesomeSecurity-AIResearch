@@ -20,7 +20,7 @@
     "curated": 10
   },
   "github_query:prompt-injection-llm": {
-    "ingested": 26,
+    "ingested": 27,
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
@@ -32,7 +32,7 @@
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 65,
+    "ingested": 67,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -40,15 +40,15 @@
     "curated": 0
   },
   "newsletter:https-www-latent-space-feed": {
-    "ingested": 13,
+    "ingested": 14,
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
-    "ingested": 9,
+    "ingested": 10,
     "curated": 2
   },
   "research_index:https-www-anthropic-com-news": {
-    "ingested": 16,
+    "ingested": 17,
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
@@ -140,7 +140,7 @@
     "curated": 0
   },
   "rss:https-martinfowler-com-feed-atom": {
-    "ingested": 2,
+    "ingested": 3,
     "curated": 0
   },
   "rss:https-metr-org-feed-xml": {
@@ -176,7 +176,7 @@
     "curated": 0
   },
   "rss:https-simonwillison-net-atom-everything": {
-    "ingested": 30,
+    "ingested": 31,
     "curated": 6
   },
   "rss:https-snyk-io-blog-feed": {
@@ -184,7 +184,7 @@
     "curated": 1
   },
   "rss:https-socket-dev-api-blog-feed-atom": {
-    "ingested": 3,
+    "ingested": 4,
     "curated": 0
   },
   "rss:https-sourcegraph-com-blog-rss-xml": {
@@ -264,8 +264,8 @@
     "curated": 1
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
-    "ingested": 22,
-    "curated": 2
+    "ingested": 23,
+    "curated": 3
   },
   "rss:https-www-wired-com-feed-category-security-lates": {
     "ingested": 6,

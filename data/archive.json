@@ -55698,5 +55698,259 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "id": "scs0209-laya-guard-872d261bd2",
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "title": "laya-guard checks coding-agent tool calls locally with regex and a small model",
+    "source_url": "https://github.com/scs0209/laya-guard",
+    "summary": "laya-guard installs hooks in 11 coding agents. Each proposed command goes to a localhost server and comes back as allow, review or block. First come 12 regex policies and a lane for known-safe commands. Anything left over goes to a 322M-parameter fine-tuned model running on the CPU, and command chains are split so the worst part decides the verdict. Calls derived from untrusted sources get stricter thresholds, and if the server is down the hooks fall back to an offline regex check. The author says its benchmarks are self-reported.",
+    "lessons": [
+      {
+        "point": "Raise the strictness for tool calls that come from untrusted content. This is the guard's stated defense against indirect prompt injection.",
+        "excerpt": "A call derived from tool output, an email or a web page gets lower thresholds",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Judging each part of a chain separately misses context across commands. This is a structural blind spot of per-command guards.",
+        "excerpt": "so the model doesn't see that `cd /etc` came before `cat shadow`.",
+        "confidence": 0.75,
+        "grounded": false
+      },
+      {
+        "point": "Decide in advance what happens when the guard server is unavailable. Here the hooks fall back to regex and send the rest to a human.",
+        "excerpt": "Every hook waits 10 seconds, then runs an offline check: regex matches are blocked, safe commands are allowed, and the",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The comparison against other guards was written by the tool's own author, so read it as a home-team result.",
+        "excerpt": "The incident benchmark was written by laya-guard's author, so read its laya-guard row as a home-team result",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A local regex-plus-small-model guard at the tool-call hook is cheap and works offline, but it sees only what a command declares, not what scripts do at runtime.",
+    "tags": [
+      "coding-agents",
+      "tool-call-guard",
+      "pre-tool-use-hook",
+      "local-model",
+      "fail-closed",
+      "indirect-prompt-injection"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Put a pre-tool-use command judge in front of coding agents and decide the fail mode",
+      "detail": "Install a PreToolUse-style hook that splits command chains, blocks known-dangerous patterns such as pipe-to-shell, credential reads and recursive deletes, and sends everything else to review. Set the fail mode explicitly (for example LAYA_GUARD_FAIL=closed). Pair it with an OS sandbox, because code run by allowed commands like test files and Makefiles is not inspected."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 55,
+      "newness": 8,
+      "credibility": 46.3,
+      "composite": 34.45,
+      "scored_at": "2026-12-15T18:04:28+00:00"
+    },
+    "verified": true,
+    "prior_art": "CC Safety Net and AgentLint already intercept coding-agent shell commands through local hooks. laya-guard adds a local fine-tuned classifier and stricter thresholds for untrusted-source calls.",
+    "related_claims": [
+      "approve-agent-commands-by-observed-effects",
+      "prompt-injection-is-containment-not-prevention"
+    ],
+    "threat": "Coding agents run destructive or exfiltrating commands, such as reading credentials or piping curl to sh, often after indirect prompt injection.",
+    "conditions": "Agents that can run shell or file tools with no pre-execution check.",
+    "mitigations": "Judge every tool call before it runs with rules plus a classifier, fail closed when unsure, and back this with an OS sandbox.",
+    "article_url": "https://github.com/scs0209/laya-guard",
+    "tweet_url": null,
+    "author": "scs0209",
+    "date": "2026-11",
+    "published": "2026-11-14",
+    "raw_path": "data/_raw/scs0209-laya-guard-872d261bd2.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:ai-agent-security-guardrails",
+    "source_rank": 46.3,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "scs0209/laya-guard",
+    "retrieved_at": "2026-11-14T19:16:13+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: summary_sentences 6 > 4"
+      ]
+    },
+    "grounding_score": 0.75
+  },
+  {
+    "id": "avivgerz-hue-vibe-shield-35219aa8a5",
+    "topic": "product-security",
+    "domain": "ps.ai-code",
+    "title": "vibe-shield scans AI-written Next.js and Supabase apps for agent-typical bugs",
+    "source_url": "https://github.com/avivgerz-hue/vibe-shield",
+    "summary": "vibe-shield is an offline static scanner with 80 code rules and 12 agent-integrity rules. The code rules target bugs agents tend to write, such as mutation routes with no auth, ownership IDs taken from the request (insecure direct object reference, IDOR), tables with row-level security (RLS) never enabled, and service-role keys in public env vars. The agent rules check skill and MCP config files for hidden Unicode, exfiltration commands and wildcard permissions, and the tool can write a fix-prompt file for the coding agent and act as a CI gate.",
+    "lessons": [
+      {
+        "point": "An agent-written endpoint can work fine and still have no auth, SQL injection and IDOR all at once. The agent will still report the task as done.",
+        "excerpt": "It works. It also has **three critical vulnerabilities** — no authentication, SQL injection, and an IDOR that lets the caller choose whose data they delete.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "A Supabase table without RLS is open to anyone holding the anon key. Since every browser has that key, check for RLS across all project files, not one file at a time.",
+        "excerpt": "writes `CREATE TABLE` **and forgets the `ENABLE ROW LEVEL SECURITY`**, so the anon key reads everything",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Static guard signals are only heuristics. They do not prove that authorization or policies actually work.",
+        "excerpt": "Signals do not prove guards or policies work, and code outside the scanned scope is not assessed.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Security tools themselves can be targets for name squatting. Install by the exact scoped package name.",
+        "excerpt": "The *unscoped* name `vibe-shield` on npm belongs to an unrelated project",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Agent-written web apps fail in predictable ways, like missing auth, RLS and secret boundaries, so a narrow rule set aimed at those shapes is a cheap pre-merge gate.",
+    "tags": [
+      "vibe-coding",
+      "static-analysis",
+      "supabase",
+      "row-level-security",
+      "nextjs",
+      "ci-gate",
+      "skill-poisoning"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Gate AI-built Next.js and Supabase repos with vibe-shield in CI",
+      "detail": "Run `npx -y @vibefoundry/vibe-shield scan --fail-on critical --format github` in CI using the scoped package name. Run `audit-skills` on .claude, .cursor and MCP config files. Treat a passing grade as advisory, and still review auth and RLS policies by hand."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 50,
+      "newness": 8,
+      "credibility": 55.0,
+      "composite": 32.75,
+      "scored_at": "2026-12-15T18:04:29+00:00"
+    },
+    "verified": true,
+    "prior_art": "VibeRaven already statically checks AI-built Supabase apps for missing row-level security. vibe-shield adds broader rule coverage plus skill and MCP file auditing.",
+    "related_claims": [
+      "gate-agent-prs-with-automated-checks",
+      "agent-permission-files-leak-secrets"
+    ],
+    "threat": "AI-generated web apps ship unauthenticated mutation routes, IDOR, RLS-disabled tables and client-exposed service keys.",
+    "conditions": "Apps built with Next.js, Supabase or TypeScript, generated by coding agents and merged without security review.",
+    "mitigations": "Run a static gate for auth, RLS and secret-exposure patterns before merge, then verify the findings by hand.",
+    "article_url": "https://github.com/avivgerz-hue/vibe-shield",
+    "tweet_url": null,
+    "author": "avivgerz-hue",
+    "date": "2026-11",
+    "published": "2026-11-14",
+    "raw_path": "data/_raw/avivgerz-hue-vibe-shield-35219aa8a5.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:mcp-server-security-scanner",
+    "source_rank": 55.0,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "avivgerz-hue/vibe-shield",
+    "retrieved_at": "2026-11-14T19:16:13+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "maxont-traces-md-0688a4c1b5",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "kind": "story",
+    "kind_reason": "A new open format and CLI, not a vendor patch notice.",
+    "title": "TRACES.md proposes a plain-text format for recording what coding agents did",
+    "source_url": "https://github.com/MaxonT/TRACES.md",
+    "summary": "TRACES.md is an open, AGENTS.md-style format for logging agent actions. Each task gets an append-only file with one line per operation: time, tool, action and result. A CLI validates traces and rejects ones that hide failures, such as an ok result next to a non-zero exit code. It is a small project (36 stars), and the README says nothing about adoption or measured benefit.",
+    "lessons": [
+      {
+        "point": "A trace should be objective and honest, including failures, because you cannot improve an agent run you cannot replay.",
+        "excerpt": "The record is **objective** (no reasoning, no story) and **honest** (failures are recorded).",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "A validator can enforce honesty mechanically by rejecting traces whose results contradict their exit codes or hide retries.",
+        "excerpt": "rejects a trace that hides a failure: an `ok` next to a",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "Hook-based recorders must subscribe to the failure event too, or the trace looks clean while every failure is missing.",
+        "excerpt": "A hook on the success event alone writes a trace",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "The format is deliberately SDK-free and stdlib-only, so any agent that can run shell commands can adopt it.",
+        "excerpt": "one plain Markdown convention any agent can follow with no SDK.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If you log agent tool calls from hooks, register the failure event as well as the success event and check that a forced failure shows up.",
+    "tags": [
+      "agent-observability",
+      "trace-format",
+      "claude-code-hooks",
+      "error-analysis",
+      "agents-md"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Verify your agent hooks record failed tool calls",
+      "detail": "If you log tool calls from Claude Code hooks, register PostToolUseFailure alongside PostToolUse. Then make a command fail on purpose and confirm a fail entry appears in the trace. Consider TRACES.md's one-line-per-step format as a low-effort starting schema."
+    },
+    "scores": {
+      "novelty": 28.0,
+      "relevance": 45,
+      "newness": 8,
+      "credibility": 64.9,
+      "composite": 33.64,
+      "scored_at": "2026-12-15T18:04:31+00:00"
+    },
+    "prior_art": "data/archive.json has 'Emit enforcement-ready agent traces with harness-bound provenance' and 'Log full operation traces for autonomous analysis agents'; none covers a plain-text trace format or the PostToolUse vs PostToolUseFailure gotcha, which is the only real delta. The excerpt 'rejects a trace that hides a failure: an `ok` next to a' is a valid substring that ends mid-sentence at a line break.",
+    "related_claims": [],
+    "article_url": "https://github.com/MaxonT/TRACES.md",
+    "published": "2026-11-14",
+    "raw_path": "data/_raw/maxont-traces-md-0688a4c1b5.txt",
+    "source_id": "github_query:mcp-protocol-or-mcp-specification",
+    "source_rank": 64.9,
+    "discovered_via": "github",
+    "source_name": "MaxonT/TRACES.md",
+    "source_topics": [
+      "ai-security"
+    ],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]
