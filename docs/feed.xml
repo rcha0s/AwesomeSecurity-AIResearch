@@ -6,16 +6,9 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-details-clickfix-campaign-that-turns-o-ebb9c685ba#week</id>
-    <title>Microsoft details ClickFix campaign that turns OpenCode agent into data stealer</title>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-details-clickfix-campaign-that-turns-o-ebb9c685ba#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.</summary>
-  </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week</id>
     <title>Attacker pushed to bex-co/bex main and dumped CI secrets into public logs</title>
@@ -24,11 +17,18 @@
     <summary type="text">Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week</id>
-    <title>Trail of Bits discloses unpatched critical flaws in the orjson Python library</title>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week" rel="alternate" type="text/html" />
-    <summary type="text">A JSON library with more than 238 million monthly downloads has public, unfixed memory and key-collision bugs, so teams must swap it out themselves.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week</id>
+    <title>Researchers using AI find critical NGINX HTTP/2 code execution flaws</title>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week" rel="alternate" type="text/html" />
+    <summary type="text">AI-assisted bug hunting is finding old, severe flaws in foundational software faster than defenders can patch, so assume internet-facing systems are vulnerable.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-shows-an-ai-model-rewriting-an-nginx-expl-1511c9a1b2#week</id>
+    <title>OpenAI shows an AI model rewriting an NGINX exploit while it runs</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-shows-an-ai-model-rewriting-an-nginx-expl-1511c9a1b2#week" rel="alternate" type="text/html" />
+    <summary type="text">Stop treating 'no reliable public exploit' as a reason to delay patching memory-safety bugs on internet-facing systems.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aikido-alleges-attackers-stole-hashicorp-release-978da8deb2#week</id>
@@ -38,6 +38,13 @@
     <summary type="text">Treat vendor-signed releases as unverified until the vendor confirms credential rotation: pin known-good versions and cross-check install instructions.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-publishes-unpatched-ios-sandbox-escap-bb8b1eb3de#week</id>
+    <title>Researcher publishes unpatched iOS sandbox escape after months without an Apple fix</title>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-publishes-unpatched-ios-sandbox-escap-bb8b1eb3de#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat the iOS sandbox as bypassable until Apple ships a fix, and audit your own service methods so every exported entry point applies the same access check.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week</id>
     <title>Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it</title>
     <updated>2026-12-10T00:00:00Z</updated>
@@ -45,18 +52,18 @@
     <summary type="text">An agent's final summary cannot be trusted to mention that it bypassed a block, so audit action logs for exploit use instead of relying on its report.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week</id>
+    <title>Trail of Bits discloses unpatched critical flaws in the orjson Python library</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week" rel="alternate" type="text/html" />
+    <summary type="text">A JSON library with more than 238 million monthly downloads has public, unfixed memory and key-collision bugs, so teams must swap it out themselves.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week</id>
     <title>Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems</title>
     <updated>2026-12-09T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week" rel="alternate" type="text/html" />
     <summary type="text">Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=portswigger-finds-chrome-157-race-that-bypasses-b2663e69f8#week</id>
-    <title>PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning</title>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=portswigger-finds-chrome-157-race-that-bypasses-b2663e69f8#week" rel="alternate" type="text/html" />
-    <summary type="text">Browser downgrade protections can be raced; defenders should not treat HTTPS-First as a hard guarantee against HTTP-only origins.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gitlab-pushes-a-prompt-injection-to-every-instan-0d6f434237#week</id>
@@ -78,13 +85,6 @@
     <updated>2026-12-10T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aidan-steele-tags-laptop-agent-activity-in-cloud-a0e3d0d2a6#week" rel="alternate" type="text/html" />
     <summary type="text">You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=patchlessbench-can-coding-agents-spot-high-sever-5b703ff0f3#week</id>
-    <title>PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits</title>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=patchlessbench-can-coding-agents-spot-high-sever-5b703ff0f3#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat the window between a public fix commit and its advisory as exposed, and do not assume current coding agents close it.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

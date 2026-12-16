@@ -24,7 +24,7 @@ CISA added CVE-2026-147577 to its Known Exploited Vulnerabilities (KEV) catalog 
 
 **Topic:** Product Security  ·  **Domain:** Application Security  
 **Source:** [CISA Known Exploited Vulnerabilities](https://nvd.nist.gov/vuln/detail/CVE-2026-147577)  ·  **Retrieved:** 2026-12-10  
-**Scores:** Newness 44 · Novelty 20 · Relevance 50 · Credibility 63 · **Composite 42** _(each 0-100)_  
+**Scores:** Newness 43 · Novelty 20 · Relevance 50 · Credibility 63 · **Composite 41** _(each 0-100)_  
 **Tags:** `cisa-kev`, `fortinet`, `fortimanager`, `fortianalyzer`, `authentication-bypass`, `exploited-in-the-wild`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: none found for this CVE; earlier Fortinet management-plane KEV entries exist in data/product-security.json
 
