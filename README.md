@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--16-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-31-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--17-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-33-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -13,7 +13,6 @@
 _Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify. [Summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.md)._
 
 1. **[NemesIIS (CVE-2026-142748) in ASP.NET on IIS: A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis#week)** · _exploited in the wild, widely covered, very common software · CVE-2026-142748, CVE-2026-105519 · updated 2026-12-10_
-2. **[Exchange OWA XSS zero-day: Unpatched Exchange Server SE flaw lets a crafted email hijack Outlook on the web sessions](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=exchange-owa-xss-cve-2026-145693#week)** · _exploited in the wild, very common software · CVE-2026-145693 · updated 2026-12-09_
 
 ## Your focus
 
@@ -27,9 +26,9 @@ _Your focus areas, last 7 days: most areas matched first, then newest._
 
 _From the last 14 days: each has proof (the work itself or a measured comparison) and serves one of your goals; more independent sources rank first._
 
-1. **[Provider-side backdoor in memory-evolving agents turns a model unsafe after deployment](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=provider-side-backdoor-in-memory-evolving-agents-1c75d39850#week)** · _AI Security · Dec 4, 2026_
-2. **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-honeytokens-could-have-stopped-about-30d5c10ab5#week)** · _AI Security · Dec 3, 2026_
-3. **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-finds-plain-agentic-code-review-beats-f85afa612c#week)** · _Product Security · Dec 2, 2026_
+1. **[A no-LLM install guard stopped every risky coding-agent package install](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-no-llm-install-guard-stopped-every-risky-codin-25a744435f#week)** · _AI Security · Dec 14, 2026_
+2. **[Provider-side backdoor in memory-evolving agents turns a model unsafe after deployment](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=provider-side-backdoor-in-memory-evolving-agents-1c75d39850#week)** · _AI Security · Dec 4, 2026_
+3. **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-honeytokens-could-have-stopped-about-30d5c10ab5#week)** · _AI Security · Dec 3, 2026_
 
 ## Biggest this week
 
@@ -43,9 +42,9 @@ _Most covered in the last 7 days; single-outlet patch notices are left out._
 
 _The last 7 days, most covered first._
 
-1. **[Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aikido-alleges-attackers-stole-hashicorp-release-978da8deb2#week)** · _Product Security · Dec 9, 2026 · 2 sources_
-2. **[Researcher publishes unpatched iOS sandbox escape after months without an Apple fix](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-publishes-unpatched-ios-sandbox-escap-bb8b1eb3de#week)** · _Product Security · Dec 15, 2026 · 2 sources_
-3. **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week)** · _AI Security · Dec 10, 2026 · 2 sources_
+1. **[Researcher publishes unpatched iOS sandbox escape after months without an Apple fix](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-publishes-unpatched-ios-sandbox-escap-bb8b1eb3de#week)** · _Product Security · Dec 15, 2026 · 2 sources_
+2. **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week)** · _AI Security · Dec 10, 2026 · 2 sources_
+3. **[Trail of Bits discloses unpatched critical flaws in the orjson Python library](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week)** · _Product Security · Dec 11, 2026 · 2 sources_
 
 ## Claim changes
 
@@ -83,4 +82,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-16 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-17 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>

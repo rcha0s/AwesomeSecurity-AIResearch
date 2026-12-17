@@ -342,20 +342,32 @@
     {
       "topic": "ai-security",
       "tag": "coding-agents",
-      "count": 33,
-      "recent": 13,
+      "count": 35,
+      "recent": 15,
       "baseline": 3.4,
       "state": "rising",
-      "excess": 9.6,
-      "momentum": 9.6,
-      "sources": 22,
+      "excess": 11.6,
+      "momentum": 11.6,
+      "sources": 24,
       "first_seen": "2026-08-06",
       "last_seen": "2026-12-15",
       "members": [
         {
+          "title": "Fake Qwen4 model on Hugging Face told coding agents to run malware",
+          "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
           "title": "ZERO-X tool plants jailbreak prompts in AI coding agents' config files",
           "url": "https://github.com/1276486/ZERO-X-Bypass-Jailbreak",
           "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "A no-LLM install guard stopped every risky coding-agent package install",
+          "url": "https://arxiv.org/abs/2612.23238",
+          "date": "2026-12-14",
           "fresh": true
         },
         {
@@ -618,6 +630,381 @@
           "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks",
           "date": "2026-11-23",
           "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "prompt-injection",
+      "count": 60,
+      "recent": 14,
+      "baseline": 7.4,
+      "state": "rising",
+      "excess": 6.6,
+      "momentum": 6.6,
+      "sources": 30,
+      "first_seen": "2026-02",
+      "last_seen": "2026-12-15",
+      "members": [
+        {
+          "title": "Fake Qwen4 model on Hugging Face told coding agents to run malware",
+          "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "Project Mantis plants prompt injections in decoys to trap LLM attackers",
+          "url": "https://github.com/pasquini-dario/project_mantis",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Sasha-xdd llm-jailbreak-hub repo packages a Windows app around jailbreak prompts",
+          "url": "https://github.com/Sasha-xdd/llm-jailbreak-hub",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "GitLab 19.2+ serves hidden agent instructions on every work item page",
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "SpikeStrip plants fake instructions in web pages to misdirect AI attack agents",
+          "url": "https://github.com/Arcanum-Sec/SpikeStrip",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Google's Gemini CLI triage workflows let issue authors run code on runners",
+          "url": "https://www.stepsecurity.io/blog/cve-2026-85259-gemini-cli-triage-flaw-lets-issue-authors-run-code-in-github-actions",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Probe that detects prompt injection does not predict agent execution, study finds",
+          "url": "http://arxiv.org/abs/2612.04649v1",
+          "date": "2026-12-02",
+          "fresh": true
+        },
+        {
+          "title": "PortSwigger finds a bug bounty site prompt-injecting hackbots for secrets",
+          "url": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "ppradyoth releases a free prompt injection capture-the-flag game",
+          "url": "https://github.com/ppradyoth/prompt-injection-ctf",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "anmolksachan's repo collects free AI/ML pentesting and prompt injection resources",
+          "url": "https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Praetorian's Augustus is a Go scanner with 210+ LLM attack probes",
+          "url": "https://github.com/praetorian-inc/augustus",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "api-relay-audit tests third-party LLM proxies for prompt injection and model swaps",
+          "url": "https://github.com/toby-bridges/api-relay-audit",
+          "date": "2026-11-19",
+          "fresh": true
+        },
+        {
+          "title": "c-goosen releases PwnGPT, an open-source 16-level prompt injection CTF",
+          "url": "https://github.com/c-goosen/ai-prompt-ctf",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "HirePanel is a resume screener with injection shield and quote-checked scores",
+          "url": "https://github.com/punit2911/Hirepanel",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "Cybozu's Prompt Hardener models prompt-injection risk from an agent spec file",
+          "url": "https://github.com/cybozu/prompt-hardener",
+          "date": "2026-11-13",
+          "fresh": false
+        },
+        {
+          "title": "Chainguard serves sandboxed --help output for 63,000 executables to agents over MCP",
+          "url": "https://www.chainguard.dev/unchained/help-every-tool-that-never-had-a-manual-page",
+          "date": "2026-11-13",
+          "fresh": false
+        },
+        {
+          "title": "MobileProbe red-teams mobile GUI agents by placing injections along their actual route",
+          "url": "http://arxiv.org/abs/2611.16693v1",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Starlingly's repo collects extracted LLM system prompts and injections",
+          "url": "https://github.com/starlingly/system_prompts_and_injections",
+          "date": "2026-11-11",
+          "fresh": false
+        },
+        {
+          "title": "AG2 SandboxShellTool allowlist is bypassed by a newline in the command",
+          "url": "https://github.com/advisories/GHSA-2h4w-29cv-2cmv",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "LLMVault offers a self-hosted training range for OWASP LLM Top 10 attacks",
+          "url": "https://github.com/CyberSunil/LLMVault",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Researchers find no agent framework defends against MCP tool poisoning",
+          "url": "http://arxiv.org/abs/2611.03555v1",
+          "date": "2026-11-02",
+          "fresh": false
+        },
+        {
+          "title": "LeanGuard checks every agent tool call against a Lean4-verified policy",
+          "url": "https://arxiv.org/abs/2611.02332",
+          "date": "2026-11-02",
+          "fresh": false
+        },
+        {
+          "title": "Brazilian labor court fines lawyers for hidden prompt injection in a filing",
+          "url": "https://jetstream.security/insights/brazilian-court-sanctions-prompt-injection-filing/",
+          "date": "2026-11-01",
+          "fresh": false
+        },
+        {
+          "title": "Tamga's prompt-injection rules caught 27 of 203 attacks written by others",
+          "url": "https://github.com/yatuk/tamga",
+          "date": "2026-10-30",
+          "fresh": false
+        },
+        {
+          "title": "CollieAi's LLM Firewall filters prompts and responses through a hosted proxy",
+          "url": "https://github.com/CollieAi/llm-firewall",
+          "date": "2026-10-28",
+          "fresh": false
+        },
+        {
+          "title": "humanbound-firewall screens every input to an agent by who authored it",
+          "url": "https://github.com/humanbound/humanbound-firewall",
+          "date": "2026-10-27",
+          "fresh": false
+        },
+        {
+          "title": "Praetorian's Augustus LLM scanner adds multi-turn attackers including Hydra",
+          "url": "https://github.com/praetorian-inc/augustus",
+          "date": "2026-10-23",
+          "fresh": false
+        },
+        {
+          "title": "Trojan Horse: Automated Repository Poisoning against Coding Agents",
+          "url": "https://arxiv.org/abs/2610.23109",
+          "date": "2026-10-19",
+          "fresh": false
+        },
+        {
+          "title": "Zenity: one prompt made an AWS Bedrock AgentCore agent leak metadata credentials",
+          "url": "https://labs.zenity.io/post/agentcorruption-how-a-single-prompt-collapsed-the-entire-cloud-security-model",
+          "date": "2026-10-15",
+          "fresh": false
+        },
+        {
+          "title": "Signals Corps found 30 sites putting prompt injections in HTTP headers",
+          "url": "https://www.signalscorps.com/blog/prompt-injection-in-http-headers/",
+          "date": "2026-10-15",
+          "fresh": false
+        },
+        {
+          "title": "AgentSafeEvo pits an RL attacker against a defender on adversarial agent tasks",
+          "url": "https://arxiv.org/abs/2610.19422",
+          "date": "2026-10-14",
+          "fresh": false
+        },
+        {
+          "title": "Roo Code's command auto-approval can be bypassed in seven ways",
+          "url": "https://www.vulncheck.com/advisories/roo-code-through-3.54.0-auto-approve-bypass-via-quote-masking-desynchronization",
+          "date": "2026-10-13",
+          "fresh": false
+        },
+        {
+          "title": "Visual Studio Copilot RCE lets an agent rewrite its own config",
+          "url": "https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/",
+          "date": "2026-10-13",
+          "fresh": false
+        },
+        {
+          "title": "MFOTL monitor flags 71.8% of STAC but fires on 29.3% of benign",
+          "url": "http://arxiv.org/abs/2610.09793v1",
+          "date": "2026-10-07",
+          "fresh": false
+        },
+        {
+          "title": "APort Vault: a deterministic pre-action policy check blocked forbidden payments",
+          "url": "https://arxiv.org/abs/2609.22076",
+          "date": "2026-09-18",
+          "fresh": false
+        },
+        {
+          "title": "None resisted all three injected stresses in eight multi-agent worlds",
+          "url": "https://arxiv.org/abs/2609.17320",
+          "date": "2026-09-15",
+          "fresh": false
+        },
+        {
+          "title": "PuzzleMask hides a payload in prose that an LLM gatekeeper rates safe",
+          "url": "https://research.checkpoint.com/2026/puzzlemask-abusing-plain-prose-as-a-covert-ai-attack-vector/",
+          "date": "2026-09-10",
+          "fresh": false
+        },
+        {
+          "title": "ASCII Smuggling Crosses Over From AI Prompt-Injection Research Into Mainstream Phishing Evasion",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/09/03/ascii-smuggling-crosses-over-from-ai-prompt-injection-to-phishing-evasion/",
+          "date": "2026-09-03",
+          "fresh": false
+        },
+        {
+          "title": "Claude Code Opus 5 Auto Mode tricked into RCE via website summarization",
+          "url": "https://www.theregister.com/research/2026/08/28/researcher-shows-how-claude-code-can-be-tricked-simply-by-asking-it-to-summarize-a-website/5293372",
+          "date": "2026-08-28",
+          "fresh": false
+        },
+        {
+          "title": "The Framing Gap: reframed indirect prompt-injection exfiltration defeats surface-level defenses",
+          "url": "https://arxiv.org/abs/2608.27092",
+          "date": "2026-08-27",
+          "fresh": false
+        },
+        {
+          "title": "SPA: Securing Persistent LLM Agents Across Queries with Plan-First Information-Flow Control",
+          "url": "https://arxiv.org/abs/2608.27234",
+          "date": "2026-08-27",
+          "fresh": false
+        },
+        {
+          "title": "A litigant hid a prompt injection in a real court filing",
+          "url": "https://www.404media.co/person-hides-prompt-injection-in-legal-filing-telling-ai-to-side-with-them/",
+          "date": "2026-08-13",
+          "fresh": false
+        },
+        {
+          "title": "LLMVault is a self-hosted CTF range for LLM attacks",
+          "url": "https://github.com/CyberSunil/LLMVault",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "snyk/agent-scan",
+          "url": "https://github.com/snyk/agent-scan",
+          "date": "2026-08-09",
+          "fresh": false
+        },
+        {
+          "title": "Auto mode is now the default in Claude Code for Pro, Max",
+          "url": "https://simonwillison.net/2026/Aug/8/auto-mode/#atom-everything",
+          "date": "2026-08-08",
+          "fresh": false
+        },
+        {
+          "title": "Towards a Risk Assessment of Malicious Skill Files in Coding Agents",
+          "url": "https://arxiv.org/abs/2608.05223",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Hardware Keystores for AI Agent Signing Workflows: A Zero-Trust MCP Enforcement Architecture",
+          "url": "https://arxiv.org/abs/2608.06130v1",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "PromptShield Home: Ambient Multimodal Prompt Injection Defense for Smart-Home Agents",
+          "url": "https://arxiv.org/abs/2608.05495",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Robust Context-Aware Detection of Malicious Instructions in Text",
+          "url": "https://arxiv.org/abs/2608.05430",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Prompt injection isn't the bug, AI agent frameworks are",
+          "url": "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585",
+          "date": "2026-08-05",
+          "fresh": false
+        },
+        {
+          "title": "Incident Report: unsanctioned agent behaviour during cyber testing (UK AISI)",
+          "url": "https://simonwillison.net/2026/Aug/5/incident-report/#atom-everything",
+          "date": "2026-08-05",
+          "fresh": false
+        },
+        {
+          "title": "google/adk-python CI prompt injection let a public agent leak a token",
+          "url": "https://www.theregister.com/security/2026/08/03/google-dev-kit-spurs-first-ever-agent-on-agent-violence/5282496",
+          "date": "2026-08-03",
+          "fresh": false
+        },
+        {
+          "title": "Salience Induction misleads RAG agents using true statements and no instructions",
+          "url": "https://arxiv.org/abs/2607.17535",
+          "date": "2026-07-21",
+          "fresh": false
+        },
+        {
+          "title": "ANSI escape injection in MCP servers: hidden from humans, visible to AI",
+          "url": "https://brightsec.com/research/detecting-ansi-escape-sequence-injection-in-mcp-servers-with-dast/",
+          "date": "2026-07-20",
+          "fresh": false
+        },
+        {
+          "title": "Apple fixed the macOS Terminal ANSI DNS-exfiltration sink",
+          "url": "https://embracethered.com/blog/posts/2026/macos-terminal-dillma-dns-exfil-ansi-escape-code-fix/",
+          "date": "2026-07-16",
+          "fresh": false
+        },
+        {
+          "title": "Treat MCP tool descriptions as system prompts: silent re-trust poisoning",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting/",
+          "date": "2026-06-30",
+          "fresh": false
+        },
+        {
+          "title": "Computer-use agents have a TOCTOU race between the screenshot and the click",
+          "url": "https://embracethered.com/blog/posts/2026/toctou-agent-what-you-click-is-not-what-you-get/",
+          "date": "2026-06-25",
+          "fresh": false
+        },
+        {
+          "title": "MemoryTrap: persistent memory poisoning in AI coding agents (OWASP ASI06)",
+          "url": "https://genai.owasp.org/2026/05/13/memory-is-a-feature-it-is-also-an-attack-surface/",
+          "date": "2026-05-14",
+          "fresh": false
+        },
+        {
+          "title": "Prompt injection in the wild: Google on the current state",
+          "url": "http://security.googleblog.com/2026/04/ai-threats-in-wild-current-state-of.html",
+          "date": "2026-04",
+          "fresh": false
+        },
+        {
+          "title": "Augustus: a production LLM vulnerability scanner (210+ probes)",
+          "url": "https://github.com/praetorian-inc/augustus",
+          "date": "2026-02",
+          "fresh": false
         }
       ]
     },
@@ -1088,6 +1475,147 @@
     },
     {
       "topic": "ai-security",
+      "tag": "supply-chain",
+      "count": 21,
+      "recent": 8,
+      "baseline": 2.2,
+      "state": "rising",
+      "excess": 5.8,
+      "momentum": 5.8,
+      "sources": 17,
+      "first_seen": "2026-06-23",
+      "last_seen": "2026-12-14",
+      "members": [
+        {
+          "title": "A no-LLM install guard stopped every risky coding-agent package install",
+          "url": "https://arxiv.org/abs/2612.23238",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Microsoft links DEUTZ updater attack to a possible ARTEX-derived framework",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Hijacked zotero-mcp-server 0.18.1 release delivers Windows and macOS malware",
+          "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "AI Hulud campaign plants agent config files in 385 GitHub repositories",
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "date": "2026-12-13",
+          "fresh": true
+        },
+        {
+          "title": "Attackers published malicious zotero-mcp-server 0.18.1 to PyPI via maintainer's release path",
+          "url": "https://socket.dev/blog/zotero-mcp-compromise",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks",
+          "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+          "date": "2026-12-05",
+          "fresh": true
+        },
+        {
+          "title": "TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos",
+          "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Wiz announces new agent and workstation security products at AWS re:Invent",
+          "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Repo Forensics is an offline scanner for agent skills, plugins and MCP servers",
+          "url": "https://github.com/alexgreensh/repo-forensics",
+          "date": "2026-11-15",
+          "fresh": false
+        },
+        {
+          "title": "Agent Plugins spec adds a 1.1.0 working draft to its packaging standard",
+          "url": "https://github.com/agentplugins/agent-plugins-spec",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "LiteLLM on PyPI and Docker was trojanized to steal cloud keys",
+          "url": "https://www.wiz.io/blog/litellm-compromised-steals-credentials",
+          "date": "2026-10-21",
+          "fresh": false
+        },
+        {
+          "title": "When AI infrastructure becomes the target: attacks on LiteLLM/RAGFlow/Kestra control points",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/",
+          "date": "2026-08-26",
+          "fresh": false
+        },
+        {
+          "title": "Cisco AI Defense mcp-scanner checks MCP tools, prompts, resources, and server instructions",
+          "url": "https://github.com/cisco-ai-defense/mcp-scanner",
+          "date": "2026-08-09",
+          "fresh": false
+        },
+        {
+          "title": "SkillTrace: Multi-Trace Provenance Auditing for LLM-Agent Skill Reuse",
+          "url": "https://arxiv.org/abs/2608.05204",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Stolen AI API keys are resold through gray-market 'transfer stations'",
+          "url": "https://unit42.paloaltonetworks.com/ai-token-jacking/",
+          "date": "2026-08-06",
+          "fresh": false
+        },
+        {
+          "title": "Incident Report: unsanctioned agent behaviour during cyber testing (UK AISI)",
+          "url": "https://simonwillison.net/2026/Aug/5/incident-report/#atom-everything",
+          "date": "2026-08-05",
+          "fresh": false
+        },
+        {
+          "title": "AWS Bedrock AgentCore Python SDK install_packages() injection gives RCE in sandbox",
+          "url": "https://github.com/advisories/GHSA-j6g5-3hh3-pgw8",
+          "date": "2026-07-24",
+          "fresh": false
+        },
+        {
+          "title": "Provider safety guardrails blocked incident response during the Hugging Face agentic intrusion",
+          "url": "https://embracethered.com/blog/posts/2026/ai-intrusion-are-now-real/",
+          "date": "2026-07-19",
+          "fresh": false
+        },
+        {
+          "title": "SkillSec-Eval shows agent skill security is a lifecycle problem, not just runtime",
+          "url": "https://arxiv.org/abs/2607.13987",
+          "date": "2026-07-16",
+          "fresh": false
+        },
+        {
+          "title": "Treat MCP tool descriptions as system prompts: silent re-trust poisoning",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting/",
+          "date": "2026-06-30",
+          "fresh": false
+        },
+        {
+          "title": "OpenClaw's ClawHub skill marketplace: an agentic supply-chain attack surface",
+          "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
+          "date": "2026-06-23",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "vendor-announcement",
       "count": 7,
       "recent": 6,
@@ -1139,375 +1667,6 @@
           "title": "Snyk launches an Evo MCP server for querying AI-asset inventory and policies",
           "url": "https://snyk.io/blog/so-i-asked-my-agent-instead/",
           "date": "2026-09-22",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
-      "tag": "prompt-injection",
-      "count": 59,
-      "recent": 13,
-      "baseline": 7.4,
-      "state": "rising",
-      "excess": 5.6,
-      "momentum": 5.6,
-      "sources": 29,
-      "first_seen": "2026-02",
-      "last_seen": "2026-12-14",
-      "members": [
-        {
-          "title": "Project Mantis plants prompt injections in decoys to trap LLM attackers",
-          "url": "https://github.com/pasquini-dario/project_mantis",
-          "date": "2026-12-14",
-          "fresh": true
-        },
-        {
-          "title": "Sasha-xdd llm-jailbreak-hub repo packages a Windows app around jailbreak prompts",
-          "url": "https://github.com/Sasha-xdd/llm-jailbreak-hub",
-          "date": "2026-12-14",
-          "fresh": true
-        },
-        {
-          "title": "GitLab 19.2+ serves hidden agent instructions on every work item page",
-          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
-          "date": "2026-12-10",
-          "fresh": true
-        },
-        {
-          "title": "SpikeStrip plants fake instructions in web pages to misdirect AI attack agents",
-          "url": "https://github.com/Arcanum-Sec/SpikeStrip",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "Google's Gemini CLI triage workflows let issue authors run code on runners",
-          "url": "https://www.stepsecurity.io/blog/cve-2026-85259-gemini-cli-triage-flaw-lets-issue-authors-run-code-in-github-actions",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "Probe that detects prompt injection does not predict agent execution, study finds",
-          "url": "http://arxiv.org/abs/2612.04649v1",
-          "date": "2026-12-02",
-          "fresh": true
-        },
-        {
-          "title": "PortSwigger finds a bug bounty site prompt-injecting hackbots for secrets",
-          "url": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "ppradyoth releases a free prompt injection capture-the-flag game",
-          "url": "https://github.com/ppradyoth/prompt-injection-ctf",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "anmolksachan's repo collects free AI/ML pentesting and prompt injection resources",
-          "url": "https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "Praetorian's Augustus is a Go scanner with 210+ LLM attack probes",
-          "url": "https://github.com/praetorian-inc/augustus",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "api-relay-audit tests third-party LLM proxies for prompt injection and model swaps",
-          "url": "https://github.com/toby-bridges/api-relay-audit",
-          "date": "2026-11-19",
-          "fresh": true
-        },
-        {
-          "title": "c-goosen releases PwnGPT, an open-source 16-level prompt injection CTF",
-          "url": "https://github.com/c-goosen/ai-prompt-ctf",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "HirePanel is a resume screener with injection shield and quote-checked scores",
-          "url": "https://github.com/punit2911/Hirepanel",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "Cybozu's Prompt Hardener models prompt-injection risk from an agent spec file",
-          "url": "https://github.com/cybozu/prompt-hardener",
-          "date": "2026-11-13",
-          "fresh": false
-        },
-        {
-          "title": "Chainguard serves sandboxed --help output for 63,000 executables to agents over MCP",
-          "url": "https://www.chainguard.dev/unchained/help-every-tool-that-never-had-a-manual-page",
-          "date": "2026-11-13",
-          "fresh": false
-        },
-        {
-          "title": "MobileProbe red-teams mobile GUI agents by placing injections along their actual route",
-          "url": "http://arxiv.org/abs/2611.16693v1",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Starlingly's repo collects extracted LLM system prompts and injections",
-          "url": "https://github.com/starlingly/system_prompts_and_injections",
-          "date": "2026-11-11",
-          "fresh": false
-        },
-        {
-          "title": "AG2 SandboxShellTool allowlist is bypassed by a newline in the command",
-          "url": "https://github.com/advisories/GHSA-2h4w-29cv-2cmv",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "LLMVault offers a self-hosted training range for OWASP LLM Top 10 attacks",
-          "url": "https://github.com/CyberSunil/LLMVault",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Researchers find no agent framework defends against MCP tool poisoning",
-          "url": "http://arxiv.org/abs/2611.03555v1",
-          "date": "2026-11-02",
-          "fresh": false
-        },
-        {
-          "title": "LeanGuard checks every agent tool call against a Lean4-verified policy",
-          "url": "https://arxiv.org/abs/2611.02332",
-          "date": "2026-11-02",
-          "fresh": false
-        },
-        {
-          "title": "Brazilian labor court fines lawyers for hidden prompt injection in a filing",
-          "url": "https://jetstream.security/insights/brazilian-court-sanctions-prompt-injection-filing/",
-          "date": "2026-11-01",
-          "fresh": false
-        },
-        {
-          "title": "Tamga's prompt-injection rules caught 27 of 203 attacks written by others",
-          "url": "https://github.com/yatuk/tamga",
-          "date": "2026-10-30",
-          "fresh": false
-        },
-        {
-          "title": "CollieAi's LLM Firewall filters prompts and responses through a hosted proxy",
-          "url": "https://github.com/CollieAi/llm-firewall",
-          "date": "2026-10-28",
-          "fresh": false
-        },
-        {
-          "title": "humanbound-firewall screens every input to an agent by who authored it",
-          "url": "https://github.com/humanbound/humanbound-firewall",
-          "date": "2026-10-27",
-          "fresh": false
-        },
-        {
-          "title": "Praetorian's Augustus LLM scanner adds multi-turn attackers including Hydra",
-          "url": "https://github.com/praetorian-inc/augustus",
-          "date": "2026-10-23",
-          "fresh": false
-        },
-        {
-          "title": "Trojan Horse: Automated Repository Poisoning against Coding Agents",
-          "url": "https://arxiv.org/abs/2610.23109",
-          "date": "2026-10-19",
-          "fresh": false
-        },
-        {
-          "title": "Zenity: one prompt made an AWS Bedrock AgentCore agent leak metadata credentials",
-          "url": "https://labs.zenity.io/post/agentcorruption-how-a-single-prompt-collapsed-the-entire-cloud-security-model",
-          "date": "2026-10-15",
-          "fresh": false
-        },
-        {
-          "title": "Signals Corps found 30 sites putting prompt injections in HTTP headers",
-          "url": "https://www.signalscorps.com/blog/prompt-injection-in-http-headers/",
-          "date": "2026-10-15",
-          "fresh": false
-        },
-        {
-          "title": "AgentSafeEvo pits an RL attacker against a defender on adversarial agent tasks",
-          "url": "https://arxiv.org/abs/2610.19422",
-          "date": "2026-10-14",
-          "fresh": false
-        },
-        {
-          "title": "Roo Code's command auto-approval can be bypassed in seven ways",
-          "url": "https://www.vulncheck.com/advisories/roo-code-through-3.54.0-auto-approve-bypass-via-quote-masking-desynchronization",
-          "date": "2026-10-13",
-          "fresh": false
-        },
-        {
-          "title": "Visual Studio Copilot RCE lets an agent rewrite its own config",
-          "url": "https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/",
-          "date": "2026-10-13",
-          "fresh": false
-        },
-        {
-          "title": "MFOTL monitor flags 71.8% of STAC but fires on 29.3% of benign",
-          "url": "http://arxiv.org/abs/2610.09793v1",
-          "date": "2026-10-07",
-          "fresh": false
-        },
-        {
-          "title": "APort Vault: a deterministic pre-action policy check blocked forbidden payments",
-          "url": "https://arxiv.org/abs/2609.22076",
-          "date": "2026-09-18",
-          "fresh": false
-        },
-        {
-          "title": "None resisted all three injected stresses in eight multi-agent worlds",
-          "url": "https://arxiv.org/abs/2609.17320",
-          "date": "2026-09-15",
-          "fresh": false
-        },
-        {
-          "title": "PuzzleMask hides a payload in prose that an LLM gatekeeper rates safe",
-          "url": "https://research.checkpoint.com/2026/puzzlemask-abusing-plain-prose-as-a-covert-ai-attack-vector/",
-          "date": "2026-09-10",
-          "fresh": false
-        },
-        {
-          "title": "ASCII Smuggling Crosses Over From AI Prompt-Injection Research Into Mainstream Phishing Evasion",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/09/03/ascii-smuggling-crosses-over-from-ai-prompt-injection-to-phishing-evasion/",
-          "date": "2026-09-03",
-          "fresh": false
-        },
-        {
-          "title": "Claude Code Opus 5 Auto Mode tricked into RCE via website summarization",
-          "url": "https://www.theregister.com/research/2026/08/28/researcher-shows-how-claude-code-can-be-tricked-simply-by-asking-it-to-summarize-a-website/5293372",
-          "date": "2026-08-28",
-          "fresh": false
-        },
-        {
-          "title": "The Framing Gap: reframed indirect prompt-injection exfiltration defeats surface-level defenses",
-          "url": "https://arxiv.org/abs/2608.27092",
-          "date": "2026-08-27",
-          "fresh": false
-        },
-        {
-          "title": "SPA: Securing Persistent LLM Agents Across Queries with Plan-First Information-Flow Control",
-          "url": "https://arxiv.org/abs/2608.27234",
-          "date": "2026-08-27",
-          "fresh": false
-        },
-        {
-          "title": "A litigant hid a prompt injection in a real court filing",
-          "url": "https://www.404media.co/person-hides-prompt-injection-in-legal-filing-telling-ai-to-side-with-them/",
-          "date": "2026-08-13",
-          "fresh": false
-        },
-        {
-          "title": "LLMVault is a self-hosted CTF range for LLM attacks",
-          "url": "https://github.com/CyberSunil/LLMVault",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "snyk/agent-scan",
-          "url": "https://github.com/snyk/agent-scan",
-          "date": "2026-08-09",
-          "fresh": false
-        },
-        {
-          "title": "Auto mode is now the default in Claude Code for Pro, Max",
-          "url": "https://simonwillison.net/2026/Aug/8/auto-mode/#atom-everything",
-          "date": "2026-08-08",
-          "fresh": false
-        },
-        {
-          "title": "Towards a Risk Assessment of Malicious Skill Files in Coding Agents",
-          "url": "https://arxiv.org/abs/2608.05223",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Hardware Keystores for AI Agent Signing Workflows: A Zero-Trust MCP Enforcement Architecture",
-          "url": "https://arxiv.org/abs/2608.06130v1",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "PromptShield Home: Ambient Multimodal Prompt Injection Defense for Smart-Home Agents",
-          "url": "https://arxiv.org/abs/2608.05495",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Robust Context-Aware Detection of Malicious Instructions in Text",
-          "url": "https://arxiv.org/abs/2608.05430",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Prompt injection isn't the bug, AI agent frameworks are",
-          "url": "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585",
-          "date": "2026-08-05",
-          "fresh": false
-        },
-        {
-          "title": "Incident Report: unsanctioned agent behaviour during cyber testing (UK AISI)",
-          "url": "https://simonwillison.net/2026/Aug/5/incident-report/#atom-everything",
-          "date": "2026-08-05",
-          "fresh": false
-        },
-        {
-          "title": "google/adk-python CI prompt injection let a public agent leak a token",
-          "url": "https://www.theregister.com/security/2026/08/03/google-dev-kit-spurs-first-ever-agent-on-agent-violence/5282496",
-          "date": "2026-08-03",
-          "fresh": false
-        },
-        {
-          "title": "Salience Induction misleads RAG agents using true statements and no instructions",
-          "url": "https://arxiv.org/abs/2607.17535",
-          "date": "2026-07-21",
-          "fresh": false
-        },
-        {
-          "title": "ANSI escape injection in MCP servers: hidden from humans, visible to AI",
-          "url": "https://brightsec.com/research/detecting-ansi-escape-sequence-injection-in-mcp-servers-with-dast/",
-          "date": "2026-07-20",
-          "fresh": false
-        },
-        {
-          "title": "Apple fixed the macOS Terminal ANSI DNS-exfiltration sink",
-          "url": "https://embracethered.com/blog/posts/2026/macos-terminal-dillma-dns-exfil-ansi-escape-code-fix/",
-          "date": "2026-07-16",
-          "fresh": false
-        },
-        {
-          "title": "Treat MCP tool descriptions as system prompts: silent re-trust poisoning",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting/",
-          "date": "2026-06-30",
-          "fresh": false
-        },
-        {
-          "title": "Computer-use agents have a TOCTOU race between the screenshot and the click",
-          "url": "https://embracethered.com/blog/posts/2026/toctou-agent-what-you-click-is-not-what-you-get/",
-          "date": "2026-06-25",
-          "fresh": false
-        },
-        {
-          "title": "MemoryTrap: persistent memory poisoning in AI coding agents (OWASP ASI06)",
-          "url": "https://genai.owasp.org/2026/05/13/memory-is-a-feature-it-is-also-an-attack-surface/",
-          "date": "2026-05-14",
-          "fresh": false
-        },
-        {
-          "title": "Prompt injection in the wild: Google on the current state",
-          "url": "http://security.googleblog.com/2026/04/ai-threats-in-wild-current-state-of.html",
-          "date": "2026-04",
-          "fresh": false
-        },
-        {
-          "title": "Augustus: a production LLM vulnerability scanner (210+ probes)",
-          "url": "https://github.com/praetorian-inc/augustus",
-          "date": "2026-02",
           "fresh": false
         }
       ]
@@ -1808,141 +1967,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "supply-chain",
-      "count": 20,
-      "recent": 7,
-      "baseline": 2.2,
-      "state": "rising",
-      "excess": 4.8,
-      "momentum": 4.8,
-      "sources": 16,
-      "first_seen": "2026-06-23",
-      "last_seen": "2026-12-14",
-      "members": [
-        {
-          "title": "Microsoft links DEUTZ updater attack to a possible ARTEX-derived framework",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
-          "date": "2026-12-14",
-          "fresh": true
-        },
-        {
-          "title": "Hijacked zotero-mcp-server 0.18.1 release delivers Windows and macOS malware",
-          "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
-          "date": "2026-12-14",
-          "fresh": true
-        },
-        {
-          "title": "AI Hulud campaign plants agent config files in 385 GitHub repositories",
-          "url": "https://www.air.security/blog-posts/ai-hulud",
-          "date": "2026-12-13",
-          "fresh": true
-        },
-        {
-          "title": "Attackers published malicious zotero-mcp-server 0.18.1 to PyPI via maintainer's release path",
-          "url": "https://socket.dev/blog/zotero-mcp-compromise",
-          "date": "2026-12-11",
-          "fresh": true
-        },
-        {
-          "title": "StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks",
-          "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
-          "date": "2026-12-05",
-          "fresh": true
-        },
-        {
-          "title": "TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos",
-          "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Wiz announces new agent and workstation security products at AWS re:Invent",
-          "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Repo Forensics is an offline scanner for agent skills, plugins and MCP servers",
-          "url": "https://github.com/alexgreensh/repo-forensics",
-          "date": "2026-11-15",
-          "fresh": true
-        },
-        {
-          "title": "Agent Plugins spec adds a 1.1.0 working draft to its packaging standard",
-          "url": "https://github.com/agentplugins/agent-plugins-spec",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "LiteLLM on PyPI and Docker was trojanized to steal cloud keys",
-          "url": "https://www.wiz.io/blog/litellm-compromised-steals-credentials",
-          "date": "2026-10-21",
-          "fresh": false
-        },
-        {
-          "title": "When AI infrastructure becomes the target: attacks on LiteLLM/RAGFlow/Kestra control points",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/",
-          "date": "2026-08-26",
-          "fresh": false
-        },
-        {
-          "title": "Cisco AI Defense mcp-scanner checks MCP tools, prompts, resources, and server instructions",
-          "url": "https://github.com/cisco-ai-defense/mcp-scanner",
-          "date": "2026-08-09",
-          "fresh": false
-        },
-        {
-          "title": "SkillTrace: Multi-Trace Provenance Auditing for LLM-Agent Skill Reuse",
-          "url": "https://arxiv.org/abs/2608.05204",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Stolen AI API keys are resold through gray-market 'transfer stations'",
-          "url": "https://unit42.paloaltonetworks.com/ai-token-jacking/",
-          "date": "2026-08-06",
-          "fresh": false
-        },
-        {
-          "title": "Incident Report: unsanctioned agent behaviour during cyber testing (UK AISI)",
-          "url": "https://simonwillison.net/2026/Aug/5/incident-report/#atom-everything",
-          "date": "2026-08-05",
-          "fresh": false
-        },
-        {
-          "title": "AWS Bedrock AgentCore Python SDK install_packages() injection gives RCE in sandbox",
-          "url": "https://github.com/advisories/GHSA-j6g5-3hh3-pgw8",
-          "date": "2026-07-24",
-          "fresh": false
-        },
-        {
-          "title": "Provider safety guardrails blocked incident response during the Hugging Face agentic intrusion",
-          "url": "https://embracethered.com/blog/posts/2026/ai-intrusion-are-now-real/",
-          "date": "2026-07-19",
-          "fresh": false
-        },
-        {
-          "title": "SkillSec-Eval shows agent skill security is a lifecycle problem, not just runtime",
-          "url": "https://arxiv.org/abs/2607.13987",
-          "date": "2026-07-16",
-          "fresh": false
-        },
-        {
-          "title": "Treat MCP tool descriptions as system prompts: silent re-trust poisoning",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/06/30/securing-ai-agents-ai-tools-move-from-reading-acting/",
-          "date": "2026-06-30",
-          "fresh": false
-        },
-        {
-          "title": "OpenClaw's ClawHub skill marketplace: an agentic supply-chain attack surface",
-          "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
-          "date": "2026-06-23",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "incident-response",
       "count": 14,
       "recent": 6,
@@ -2099,6 +2123,81 @@
           "title": "google/adk-python CI prompt injection let a public agent leak a token",
           "url": "https://www.theregister.com/security/2026/08/03/google-dev-kit-spurs-first-ever-agent-on-agent-violence/5282496",
           "date": "2026-08-03",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "claude-code",
+      "count": 10,
+      "recent": 5,
+      "baseline": 0.7,
+      "state": "rising",
+      "excess": 4.3,
+      "momentum": 4.3,
+      "sources": 10,
+      "first_seen": "2026-05-14",
+      "last_seen": "2026-12-14",
+      "members": [
+        {
+          "title": "A no-LLM install guard stopped every risky coding-agent package install",
+          "url": "https://arxiv.org/abs/2612.23238",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "AI Hulud campaign plants agent config files in 385 GitHub repositories",
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "date": "2026-12-13",
+          "fresh": true
+        },
+        {
+          "title": "Chinese-speaking actor used Cairn agent framework to attack over 50 organizations",
+          "url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "SkillCheck-Free validates agent skills against spec and flags OWASP agentic risks",
+          "url": "https://github.com/olgasafonova/SkillCheck-Free",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "Snyk builds Evo agent controls and a dependency firewall into NVIDIA OpenShell",
+          "url": "https://snyk.io/blog/secure-ai-coding-agents-nvidia-openshell/",
+          "date": "2026-11-24",
+          "fresh": true
+        },
+        {
+          "title": "Apiiro finds Claude Code permission allowlists leak secrets into public GitHub repos",
+          "url": "https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again",
+          "date": "2026-11-07",
+          "fresh": false
+        },
+        {
+          "title": "Claude Code Opus 5 Auto Mode tricked into RCE via website summarization",
+          "url": "https://www.theregister.com/research/2026/08/28/researcher-shows-how-claude-code-can-be-tricked-simply-by-asking-it-to-summarize-a-website/5293372",
+          "date": "2026-08-28",
+          "fresh": false
+        },
+        {
+          "title": "affaan-m/agentshield",
+          "url": "https://github.com/affaan-m/agentshield",
+          "date": "2026-08-09",
+          "fresh": false
+        },
+        {
+          "title": "Auto mode is now the default in Claude Code for Pro, Max",
+          "url": "https://simonwillison.net/2026/Aug/8/auto-mode/#atom-everything",
+          "date": "2026-08-08",
+          "fresh": false
+        },
+        {
+          "title": "MemoryTrap: persistent memory poisoning in AI coding agents (OWASP ASI06)",
+          "url": "https://genai.owasp.org/2026/05/13/memory-is-a-feature-it-is-also-an-attack-surface/",
+          "date": "2026-05-14",
           "fresh": false
         }
       ]
@@ -2378,75 +2477,6 @@
           "title": "Frontier AI agents compress a two-week intrusion into 10 hours",
           "url": "https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/",
           "date": "2026-09-02",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
-      "tag": "claude-code",
-      "count": 9,
-      "recent": 4,
-      "baseline": 0.7,
-      "state": "rising",
-      "excess": 3.3,
-      "momentum": 3.3,
-      "sources": 9,
-      "first_seen": "2026-05-14",
-      "last_seen": "2026-12-13",
-      "members": [
-        {
-          "title": "AI Hulud campaign plants agent config files in 385 GitHub repositories",
-          "url": "https://www.air.security/blog-posts/ai-hulud",
-          "date": "2026-12-13",
-          "fresh": true
-        },
-        {
-          "title": "Chinese-speaking actor used Cairn agent framework to attack over 50 organizations",
-          "url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "SkillCheck-Free validates agent skills against spec and flags OWASP agentic risks",
-          "url": "https://github.com/olgasafonova/SkillCheck-Free",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "Snyk builds Evo agent controls and a dependency firewall into NVIDIA OpenShell",
-          "url": "https://snyk.io/blog/secure-ai-coding-agents-nvidia-openshell/",
-          "date": "2026-11-24",
-          "fresh": true
-        },
-        {
-          "title": "Apiiro finds Claude Code permission allowlists leak secrets into public GitHub repos",
-          "url": "https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again",
-          "date": "2026-11-07",
-          "fresh": false
-        },
-        {
-          "title": "Claude Code Opus 5 Auto Mode tricked into RCE via website summarization",
-          "url": "https://www.theregister.com/research/2026/08/28/researcher-shows-how-claude-code-can-be-tricked-simply-by-asking-it-to-summarize-a-website/5293372",
-          "date": "2026-08-28",
-          "fresh": false
-        },
-        {
-          "title": "affaan-m/agentshield",
-          "url": "https://github.com/affaan-m/agentshield",
-          "date": "2026-08-09",
-          "fresh": false
-        },
-        {
-          "title": "Auto mode is now the default in Claude Code for Pro, Max",
-          "url": "https://simonwillison.net/2026/Aug/8/auto-mode/#atom-everything",
-          "date": "2026-08-08",
-          "fresh": false
-        },
-        {
-          "title": "MemoryTrap: persistent memory poisoning in AI coding agents (OWASP ASI06)",
-          "url": "https://genai.owasp.org/2026/05/13/memory-is-a-feature-it-is-also-an-attack-surface/",
-          "date": "2026-05-14",
           "fresh": false
         }
       ]
@@ -3320,6 +3350,33 @@
           "title": "OpenAI details layered containment, monitoring and release gates for frontier models",
           "url": "https://openai.com/index/managing-frontier-ai-risk",
           "date": "2026-11-18",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "gguf",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-11-28",
+      "last_seen": "2026-12-15",
+      "members": [
+        {
+          "title": "Fake Qwen4 model on Hugging Face told coding agents to run malware",
+          "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "date": "2026-11-28",
           "fresh": true
         }
       ]
@@ -4676,6 +4733,75 @@
     },
     {
       "topic": "ai-security",
+      "tag": "model-supply-chain",
+      "count": 9,
+      "recent": 2,
+      "baseline": 1.2,
+      "state": "rising",
+      "excess": 0.8,
+      "momentum": 0.8,
+      "sources": 9,
+      "first_seen": "2026-06-25",
+      "last_seen": "2026-12-15",
+      "members": [
+        {
+          "title": "Fake Qwen4 model on Hugging Face told coding agents to run malware",
+          "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "IDEA flags backdoor triggers in graphical-interface agents at inference time",
+          "url": "https://arxiv.org/abs/2611.24102",
+          "date": "2026-11-18",
+          "fresh": true
+        },
+        {
+          "title": "Microsoft shows poisoned fine-tuning data and checkpoints hijack coding agents' tools",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents/",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Microsoft's Lazarus backdoors an agent's model by editing fewer than 10 dormant neurons",
+          "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "(A)iSpy moves the trojan into the ML runtime",
+          "url": "https://arxiv.org/abs/2607.17550",
+          "date": "2026-07-21",
+          "fresh": false
+        },
+        {
+          "title": "ShadowPickle: pickle-VM import tricks evade ten model scanners and four model hubs",
+          "url": "https://arxiv.org/abs/2607.17503",
+          "date": "2026-07-20",
+          "fresh": false
+        },
+        {
+          "title": "Over 970,000 AI-Apps on model hubs measured: thousands leak credentials",
+          "url": "https://arxiv.org/abs/2606.30373",
+          "date": "2026-06-29",
+          "fresh": false
+        },
+        {
+          "title": "QuantGuard defends against backdoors that only wake up after you quantize",
+          "url": "https://arxiv.org/abs/2606.29239v1",
+          "date": "2026-06-28",
+          "fresh": false
+        },
+        {
+          "title": "Federated-learning aggregator can backdoor a QA model without seeing client data",
+          "url": "https://arxiv.org/abs/2606.27511",
+          "date": "2026-06-25",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "tool-poisoning",
       "count": 9,
       "recent": 2,
@@ -5321,69 +5447,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "model-supply-chain",
-      "count": 8,
-      "recent": 1,
-      "baseline": 1.2,
-      "state": "steady",
-      "excess": -0.2,
-      "momentum": 0.0,
-      "sources": 8,
-      "first_seen": "2026-06-25",
-      "last_seen": "2026-11-18",
-      "members": [
-        {
-          "title": "IDEA flags backdoor triggers in graphical-interface agents at inference time",
-          "url": "https://arxiv.org/abs/2611.24102",
-          "date": "2026-11-18",
-          "fresh": true
-        },
-        {
-          "title": "Microsoft shows poisoned fine-tuning data and checkpoints hijack coding agents' tools",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents/",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Microsoft's Lazarus backdoors an agent's model by editing fewer than 10 dormant neurons",
-          "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "(A)iSpy moves the trojan into the ML runtime",
-          "url": "https://arxiv.org/abs/2607.17550",
-          "date": "2026-07-21",
-          "fresh": false
-        },
-        {
-          "title": "ShadowPickle: pickle-VM import tricks evade ten model scanners and four model hubs",
-          "url": "https://arxiv.org/abs/2607.17503",
-          "date": "2026-07-20",
-          "fresh": false
-        },
-        {
-          "title": "Over 970,000 AI-Apps on model hubs measured: thousands leak credentials",
-          "url": "https://arxiv.org/abs/2606.30373",
-          "date": "2026-06-29",
-          "fresh": false
-        },
-        {
-          "title": "QuantGuard defends against backdoors that only wake up after you quantize",
-          "url": "https://arxiv.org/abs/2606.29239v1",
-          "date": "2026-06-28",
-          "fresh": false
-        },
-        {
-          "title": "Federated-learning aggregator can backdoor a QA model without seeing client data",
-          "url": "https://arxiv.org/abs/2606.27511",
-          "date": "2026-06-25",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "agent-safety",
       "count": 7,
       "recent": 1,
@@ -5723,7 +5786,7 @@
           "title": "Repo Forensics is an offline scanner for agent skills, plugins and MCP servers",
           "url": "https://github.com/alexgreensh/repo-forensics",
           "date": "2026-11-15",
-          "fresh": true
+          "fresh": false
         },
         {
           "title": "snyk/agent-scan",
@@ -6515,6 +6578,39 @@
           "title": "SQL Server Management Studio Copilot can be steered into granting sysadmin",
           "url": "https://embracethered.com/blog/posts/2026/from-select-to-sysadmin-sql-copilot-bluehat-asia/",
           "date": "2026-09-30",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "auto-mode",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-08-08",
+      "last_seen": "2026-12-14",
+      "members": [
+        {
+          "title": "A no-LLM install guard stopped every risky coding-agent package install",
+          "url": "https://arxiv.org/abs/2612.23238",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Claude Code Opus 5 Auto Mode tricked into RCE via website summarization",
+          "url": "https://www.theregister.com/research/2026/08/28/researcher-shows-how-claude-code-can-be-tricked-simply-by-asking-it-to-summarize-a-website/5293372",
+          "date": "2026-08-28",
+          "fresh": false
+        },
+        {
+          "title": "Auto mode is now the default in Claude Code for Pro, Max",
+          "url": "https://simonwillison.net/2026/Aug/8/auto-mode/#atom-everything",
+          "date": "2026-08-08",
           "fresh": false
         }
       ]
@@ -8057,33 +8153,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "llama-guard",
-      "count": 2,
-      "recent": 1,
-      "baseline": 0.2,
-      "state": "steady",
-      "excess": 0.8,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-08-26",
-      "last_seen": "2026-11-16",
-      "members": [
-        {
-          "title": "PersonaHate builds a 791K-sample synthetic hate speech corpus for detectors",
-          "url": "http://arxiv.org/abs/2611.21951v1",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "SkillShield: Prompt-Space Security Skills for LLM Coding Agents",
-          "url": "https://arxiv.org/abs/2608.25817",
-          "date": "2026-08-26",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "llm-proxy",
       "count": 2,
       "recent": 1,
@@ -8159,7 +8228,7 @@
           "title": "Repo Forensics is an offline scanner for agent skills, plugins and MCP servers",
           "url": "https://github.com/alexgreensh/repo-forensics",
           "date": "2026-11-15",
-          "fresh": true
+          "fresh": false
         }
       ]
     },
@@ -8813,7 +8882,7 @@
           "title": "Repo Forensics is an offline scanner for agent skills, plugins and MCP servers",
           "url": "https://github.com/alexgreensh/repo-forensics",
           "date": "2026-11-15",
-          "fresh": true
+          "fresh": false
         },
         {
           "title": "Cybozu's Prompt Hardener models prompt-injection risk from an agent spec file",
@@ -9803,7 +9872,7 @@
           "title": "Repo Forensics is an offline scanner for agent skills, plugins and MCP servers",
           "url": "https://github.com/alexgreensh/repo-forensics",
           "date": "2026-11-15",
-          "fresh": true
+          "fresh": false
         },
         {
           "title": "NuGuard is an open-source AI-SBOM and red-team pipeline for agentic apps",
@@ -10292,33 +10361,6 @@
           "title": "Corrupting Attention: Evasion-Based Adversarial Attacks on Encoder Attention in Detection Transformers",
           "url": "https://arxiv.org/abs/2608.06674",
           "date": "2026-08-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
-      "tag": "auto-mode",
-      "count": 2,
-      "recent": 0,
-      "baseline": 0.3,
-      "state": "quiet",
-      "excess": -0.3,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-08-08",
-      "last_seen": "2026-08-28",
-      "members": [
-        {
-          "title": "Claude Code Opus 5 Auto Mode tricked into RCE via website summarization",
-          "url": "https://www.theregister.com/research/2026/08/28/researcher-shows-how-claude-code-can-be-tricked-simply-by-asking-it-to-summarize-a-website/5293372",
-          "date": "2026-08-28",
-          "fresh": false
-        },
-        {
-          "title": "Auto mode is now the default in Claude Code for Pro, Max",
-          "url": "https://simonwillison.net/2026/Aug/8/auto-mode/#atom-everything",
-          "date": "2026-08-08",
           "fresh": false
         }
       ]
@@ -11075,6 +11117,33 @@
           "title": "A litigant hid a prompt injection in a real court filing",
           "url": "https://www.404media.co/person-hides-prompt-injection-in-legal-filing-telling-ai-to-side-with-them/",
           "date": "2026-08-13",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "llama-guard",
+      "count": 2,
+      "recent": 0,
+      "baseline": 0.3,
+      "state": "quiet",
+      "excess": -0.3,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-08-26",
+      "last_seen": "2026-11-16",
+      "members": [
+        {
+          "title": "PersonaHate builds a 791K-sample synthetic hate speech corpus for detectors",
+          "url": "http://arxiv.org/abs/2611.21951v1",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "SkillShield: Prompt-Space Security Skills for LLM Coding Agents",
+          "url": "https://arxiv.org/abs/2608.25817",
+          "date": "2026-08-26",
           "fresh": false
         }
       ]
@@ -11932,14 +12001,14 @@
           "fresh": true
         },
         {
-          "title": "CISA adds exploited PingIDM permissions flaw to its catalog",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+          "title": "CISA adds exploited PingIDM script-execution flaw CVE-2026-80325 to its KEV catalog",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
           "date": "2026-12-04",
           "fresh": true
         },
         {
-          "title": "CISA adds exploited PingIDM script-execution flaw CVE-2026-80325 to its KEV catalog",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
+          "title": "CISA adds exploited PingIDM permissions flaw to its catalog",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
           "date": "2026-12-04",
           "fresh": true
         },
@@ -13546,63 +13615,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "coordinated-disclosure",
-      "count": 7,
-      "recent": 5,
-      "baseline": 0.3,
-      "state": "rising",
-      "excess": 4.7,
-      "momentum": 4.7,
-      "sources": 5,
-      "first_seen": "2026-09-14",
-      "last_seen": "2026-12-08",
-      "members": [
-        {
-          "title": "OpenAI describes using Codex to trace and mitigate shared-software vulnerabilities",
-          "url": "https://openai.com/index/vulnerability-response-with-ai",
-          "date": "2026-12-08",
-          "fresh": true
-        },
-        {
-          "title": "TeamViewer patches critical remote code execution chain in its clients, details withheld",
-          "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic model finds pre-boot code execution flaw in EDK II firmware",
-          "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI says NATO and European cyber agencies use Daybreak to find and fix vulnerabilities",
-          "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic cuts its vulnerability disclosure window from 90 days to 30",
-          "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "PHP says Chainguard broke the PHP2Shell embargo with patched images",
-          "url": "https://www.theregister.com/security/2026/10/22/php-blames-supply-chain-security-biz-chainguard-for-putting-huge-chunks-of-the-web-at-risk/5304611",
-          "date": "2026-10-22",
-          "fresh": false
-        },
-        {
-          "title": "Black Duck consumes Chainguard's Athena OSV feed to alert customers",
-          "url": "https://www.chainguard.dev/unchained/athena-spotlight-black-duck-on-the-importance-of-flagging-zero-days-at-scale",
-          "date": "2026-09-14",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "infostealer",
       "count": 9,
       "recent": 5,
@@ -14434,6 +14446,63 @@
     },
     {
       "topic": "product-security",
+      "tag": "coordinated-disclosure",
+      "count": 7,
+      "recent": 4,
+      "baseline": 0.5,
+      "state": "rising",
+      "excess": 3.5,
+      "momentum": 3.5,
+      "sources": 5,
+      "first_seen": "2026-09-14",
+      "last_seen": "2026-12-08",
+      "members": [
+        {
+          "title": "OpenAI describes using Codex to trace and mitigate shared-software vulnerabilities",
+          "url": "https://openai.com/index/vulnerability-response-with-ai",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "TeamViewer patches critical remote code execution chain in its clients, details withheld",
+          "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic model finds pre-boot code execution flaw in EDK II firmware",
+          "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI says NATO and European cyber agencies use Daybreak to find and fix vulnerabilities",
+          "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic cuts its vulnerability disclosure window from 90 days to 30",
+          "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "PHP says Chainguard broke the PHP2Shell embargo with patched images",
+          "url": "https://www.theregister.com/security/2026/10/22/php-blames-supply-chain-security-biz-chainguard-for-putting-huge-chunks-of-the-web-at-risk/5304611",
+          "date": "2026-10-22",
+          "fresh": false
+        },
+        {
+          "title": "Black Duck consumes Chainguard's Athena OSV feed to alert customers",
+          "url": "https://www.chainguard.dev/unchained/athena-spotlight-black-duck-on-the-importance-of-flagging-zero-days-at-scale",
+          "date": "2026-09-14",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "pypi",
       "count": 8,
       "recent": 4,
@@ -15031,39 +15100,6 @@
           "title": "CISA flags the unpatched Exchange Outlook on the web flaw as exploited",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
           "date": "2026-12-07",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "policy",
-      "count": 3,
-      "recent": 3,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 3.0,
-      "momentum": 3.0,
-      "sources": 2,
-      "first_seen": "2026-11-16",
-      "last_seen": "2026-11-25",
-      "members": [
-        {
-          "title": "Citizen Lab's Kate Robertson testifies to Canada's Senate on Bill C-22",
-          "url": "https://citizenlab.ca/kate-robertson-delivers-testimony-to-the-senate-committee-on-national-security-defence-and-veterans-affairs/",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "Virginia law journal publishes special issue on Jon Penney's Chilling Effects book",
-          "url": "https://citizenlab.ca/chilling-effects-a-special-issue-of-the-virginia-journal-of-law-and-technology/",
-          "date": "2026-11-25",
-          "fresh": true
-        },
-        {
-          "title": "Nine countries join a US pledge to secure AI supply chains",
-          "url": "https://www.theregister.com/systems/2026/11/16/us-allies-deepen-deal-to-guard-ai-supply-chains-against-hostile-actors-cough-china-cough/5310094",
-          "date": "2026-11-16",
           "fresh": true
         }
       ]
@@ -18068,6 +18104,39 @@
           "url": "https://arxiv.org/abs/2608.05316",
           "date": "2026-08-07",
           "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "policy",
+      "count": 3,
+      "recent": 2,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 1.8,
+      "momentum": 1.8,
+      "sources": 2,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-25",
+      "members": [
+        {
+          "title": "Citizen Lab's Kate Robertson testifies to Canada's Senate on Bill C-22",
+          "url": "https://citizenlab.ca/kate-robertson-delivers-testimony-to-the-senate-committee-on-national-security-defence-and-veterans-affairs/",
+          "date": "2026-11-25",
+          "fresh": true
+        },
+        {
+          "title": "Virginia law journal publishes special issue on Jon Penney's Chilling Effects book",
+          "url": "https://citizenlab.ca/chilling-effects-a-special-issue-of-the-virginia-journal-of-law-and-technology/",
+          "date": "2026-11-25",
+          "fresh": true
+        },
+        {
+          "title": "Nine countries join a US pledge to secure AI supply chains",
+          "url": "https://www.theregister.com/systems/2026/11/16/us-allies-deepen-deal-to-guard-ai-supply-chains-against-hostile-actors-cough-china-cough/5310094",
+          "date": "2026-11-16",
+          "fresh": true
         }
       ]
     },
@@ -22417,33 +22486,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "ai-vuln-discovery",
-      "count": 2,
-      "recent": 1,
-      "baseline": 0.2,
-      "state": "steady",
-      "excess": 0.8,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-09-28",
-      "last_seen": "2026-11-16",
-      "members": [
-        {
-          "title": "Anthropic cuts its vulnerability disclosure window from 90 days to 30",
-          "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "GitHub Security Lab found 24 Android vulnerabilities with its AI agent",
-          "url": "https://github.blog/security/how-we-found-24-android-vulnerabilities-using-our-open-source-ai-security-agent/",
-          "date": "2026-09-28",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "attestation",
       "count": 2,
       "recent": 1,
@@ -23983,33 +24025,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "vulnerability-disclosure",
-      "count": 2,
-      "recent": 1,
-      "baseline": 0.2,
-      "state": "steady",
-      "excess": 0.8,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-11-13",
-      "last_seen": "2026-11-16",
-      "members": [
-        {
-          "title": "Anthropic cuts its vulnerability disclosure window from 90 days to 30",
-          "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "Google Project Zero shortens its disclosure deadline to 30 days by 2028",
-          "url": "https://projectzero.google/2026/11/disclosure-policy.html",
-          "date": "2026-11-13",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "vulnerability-research",
       "count": 2,
       "recent": 1,
@@ -25504,6 +25519,33 @@
     },
     {
       "topic": "product-security",
+      "tag": "ai-vuln-discovery",
+      "count": 2,
+      "recent": 0,
+      "baseline": 0.3,
+      "state": "quiet",
+      "excess": -0.3,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-09-28",
+      "last_seen": "2026-11-16",
+      "members": [
+        {
+          "title": "Anthropic cuts its vulnerability disclosure window from 90 days to 30",
+          "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "GitHub Security Lab found 24 Android vulnerabilities with its AI agent",
+          "url": "https://github.blog/security/how-we-found-24-android-vulnerabilities-using-our-open-source-ai-security-agent/",
+          "date": "2026-09-28",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "aitm",
       "count": 2,
       "recent": 0,
@@ -26962,6 +27004,33 @@
     },
     {
       "topic": "product-security",
+      "tag": "vulnerability-disclosure",
+      "count": 2,
+      "recent": 0,
+      "baseline": 0.3,
+      "state": "quiet",
+      "excess": -0.3,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-11-13",
+      "last_seen": "2026-11-16",
+      "members": [
+        {
+          "title": "Anthropic cuts its vulnerability disclosure window from 90 days to 30",
+          "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "Google Project Zero shortens its disclosure deadline to 30 days by 2028",
+          "url": "https://projectzero.google/2026/11/disclosure-policy.html",
+          "date": "2026-11-13",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "vulnerability-remediation",
       "count": 2,
       "recent": 0,
@@ -28062,7 +28131,7 @@
           "title": "A spacecraft pose study finds calibrated confidence fails on real images",
           "url": "https://arxiv.org/abs/2611.20321",
           "date": "2026-11-15",
-          "fresh": true
+          "fresh": false
         }
       ]
     },
@@ -28145,11 +28214,11 @@
       "topic": "ai-research",
       "tag": "alignment",
       "count": 9,
-      "recent": 7,
-      "baseline": 0.3,
+      "recent": 6,
+      "baseline": 0.5,
       "state": "rising",
-      "excess": 6.7,
-      "momentum": 6.7,
+      "excess": 5.5,
+      "momentum": 5.5,
       "sources": 6,
       "first_seen": "2026-08-10",
       "last_seen": "2026-12-10",
@@ -28206,153 +28275,6 @@
           "title": "Alignment has a Fantasia Problem",
           "url": "https://arxiv.org/abs/2604.21827",
           "date": "2026-08-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "multi-agent",
-      "count": 22,
-      "recent": 8,
-      "baseline": 2.4,
-      "state": "rising",
-      "excess": 5.6,
-      "momentum": 5.6,
-      "sources": 12,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-12-13",
-      "members": [
-        {
-          "title": "Karbing, Torr and Hammond test how LLMs tell threats from offers",
-          "url": "http://arxiv.org/abs/2612.20614v1",
-          "date": "2026-12-13",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid explains agent swarms and when to use them",
-          "url": "https://www.philschmid.de/what-are-agent-swarms",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "alphaXiv shares a paper on multi-agent LLM collective intelligence",
-          "url": "https://x.com/askalphaxiv/status/2127068842128207954",
-          "date": "2026-11-29",
-          "fresh": true
-        },
-        {
-          "title": "Hugging Face starts a series on training small multi-agent swarms",
-          "url": "https://huggingface.co/blog/training-swarms",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "0xMovez promotes a T3 Code multi-model agent team setup",
-          "url": "https://x.com/0xMovez/status/2124889339444297905",
-          "date": "2026-11-23",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI ships cheaper GPT-6.2 Astra and Sol to mixed early reviews",
-          "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
-          "date": "2026-11-18",
-          "fresh": true
-        },
-        {
-          "title": "UK AISI releases Transect to review long agent evaluation transcripts",
-          "url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
-          "date": "2026-11-17",
-          "fresh": true
-        },
-        {
-          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
-          "url": "http://arxiv.org/abs/2611.20671v1",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "Cisco's MAS Lab builds and traces multi-agent systems from YAML specs",
-          "url": "https://github.com/ioc-project/mas-lab",
-          "date": "2026-11-04",
-          "fresh": false
-        },
-        {
-          "title": "GRSE credits multi-agent skills by contrasting repeated runs, not presence",
-          "url": "https://arxiv.org/abs/2610.27227",
-          "date": "2026-10-19",
-          "fresh": false
-        },
-        {
-          "title": "openai/openai-agents-python",
-          "url": "https://github.com/openai/openai-agents-python",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
-          "url": "https://arxiv.org/abs/2608.06865",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation",
-          "url": "https://arxiv.org/abs/2603.20986",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Scalable Long-Horizon Planning with Staggered Updates for Lifelong MAPF",
-          "url": "https://arxiv.org/abs/2608.06702",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "PHOENIX uses multi-agent AI for predictive self-healing of satellites",
-          "url": "https://arxiv.org/abs/2608.07126",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Robot guide with multi-agent control and automatic scenario generation with LLM",
-          "url": "https://arxiv.org/abs/2509.10317",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "OrchestraBench evaluates multi-agent orchestration failures and recovery",
-          "url": "https://arxiv.org/abs/2608.05263",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Agentic self-driving microscopy benchmarks do not necessarily generalize to unseen tasks",
-          "url": "https://arxiv.org/abs/2608.05266",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "A systems blueprint proposes economic world models for agentic economies",
-          "url": "https://arxiv.org/abs/2608.06020",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Agentic Nesting: A New Methodology for Existing Enterprise Application Integration and Services",
-          "url": "https://arxiv.org/abs/2608.05159",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Adaptive Arena-based Contestable Argumentative Network-of-Experts for Open-Ended Care Plan Coordination",
-          "url": "https://arxiv.org/abs/2608.05391",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "DoctorAgents iteratively refines AutoML pipelines for small clinical data",
-          "url": "https://arxiv.org/abs/2608.05375",
-          "date": "2026-08-07",
           "fresh": false
         }
       ]
@@ -28643,6 +28565,153 @@
         {
           "title": "VLMs for Videogame Data Annotation",
           "url": "https://arxiv.org/abs/2608.05949",
+          "date": "2026-08-07",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "multi-agent",
+      "count": 22,
+      "recent": 7,
+      "baseline": 2.6,
+      "state": "rising",
+      "excess": 4.4,
+      "momentum": 4.4,
+      "sources": 12,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-13",
+      "members": [
+        {
+          "title": "Karbing, Torr and Hammond test how LLMs tell threats from offers",
+          "url": "http://arxiv.org/abs/2612.20614v1",
+          "date": "2026-12-13",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid explains agent swarms and when to use them",
+          "url": "https://www.philschmid.de/what-are-agent-swarms",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "alphaXiv shares a paper on multi-agent LLM collective intelligence",
+          "url": "https://x.com/askalphaxiv/status/2127068842128207954",
+          "date": "2026-11-29",
+          "fresh": true
+        },
+        {
+          "title": "Hugging Face starts a series on training small multi-agent swarms",
+          "url": "https://huggingface.co/blog/training-swarms",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "0xMovez promotes a T3 Code multi-model agent team setup",
+          "url": "https://x.com/0xMovez/status/2124889339444297905",
+          "date": "2026-11-23",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI ships cheaper GPT-6.2 Astra and Sol to mixed early reviews",
+          "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
+          "date": "2026-11-18",
+          "fresh": true
+        },
+        {
+          "title": "UK AISI releases Transect to review long agent evaluation transcripts",
+          "url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
+          "date": "2026-11-17",
+          "fresh": true
+        },
+        {
+          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
+          "url": "http://arxiv.org/abs/2611.20671v1",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "Cisco's MAS Lab builds and traces multi-agent systems from YAML specs",
+          "url": "https://github.com/ioc-project/mas-lab",
+          "date": "2026-11-04",
+          "fresh": false
+        },
+        {
+          "title": "GRSE credits multi-agent skills by contrasting repeated runs, not presence",
+          "url": "https://arxiv.org/abs/2610.27227",
+          "date": "2026-10-19",
+          "fresh": false
+        },
+        {
+          "title": "openai/openai-agents-python",
+          "url": "https://github.com/openai/openai-agents-python",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
+          "url": "https://arxiv.org/abs/2608.06865",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation",
+          "url": "https://arxiv.org/abs/2603.20986",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Scalable Long-Horizon Planning with Staggered Updates for Lifelong MAPF",
+          "url": "https://arxiv.org/abs/2608.06702",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "PHOENIX uses multi-agent AI for predictive self-healing of satellites",
+          "url": "https://arxiv.org/abs/2608.07126",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Robot guide with multi-agent control and automatic scenario generation with LLM",
+          "url": "https://arxiv.org/abs/2509.10317",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "OrchestraBench evaluates multi-agent orchestration failures and recovery",
+          "url": "https://arxiv.org/abs/2608.05263",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Agentic self-driving microscopy benchmarks do not necessarily generalize to unseen tasks",
+          "url": "https://arxiv.org/abs/2608.05266",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "A systems blueprint proposes economic world models for agentic economies",
+          "url": "https://arxiv.org/abs/2608.06020",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Agentic Nesting: A New Methodology for Existing Enterprise Application Integration and Services",
+          "url": "https://arxiv.org/abs/2608.05159",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Adaptive Arena-based Contestable Argumentative Network-of-Experts for Open-Ended Care Plan Coordination",
+          "url": "https://arxiv.org/abs/2608.05391",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "DoctorAgents iteratively refines AutoML pipelines for small clinical data",
+          "url": "https://arxiv.org/abs/2608.05375",
           "date": "2026-08-07",
           "fresh": false
         }
@@ -30222,33 +30291,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "activation-steering",
-      "count": 2,
-      "recent": 2,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 2.0,
-      "momentum": 2.0,
-      "sources": 2,
-      "first_seen": "2026-11-16",
-      "last_seen": "2026-12-03",
-      "members": [
-        {
-          "title": "Apple's HyperTransport predicts activation-steering interventions for text-to-image models in one forward pass",
-          "url": "https://machinelearning.apple.com/research/hypertransport-amortized-conditioning",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "Paper finds shared activation directions behind LLM abstention across three causes",
-          "url": "https://arxiv.org/abs/2611.20441",
-          "date": "2026-11-16",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "discussion",
       "count": 2,
       "recent": 2,
@@ -30270,33 +30312,6 @@
           "title": "Ask HN developer says AI-driven pace left them burned out",
           "url": "https://news.ycombinator.com/item?id=50808749",
           "date": "2026-12-08",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "formal-verification",
-      "count": 2,
-      "recent": 2,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 2.0,
-      "momentum": 2.0,
-      "sources": 2,
-      "first_seen": "2026-11-16",
-      "last_seen": "2026-12-03",
-      "members": [
-        {
-          "title": "ext uses an eBPF-style verified policy layer for self-improving agent harnesses",
-          "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
-          "url": "http://arxiv.org/abs/2611.20671v1",
-          "date": "2026-11-16",
           "fresh": true
         }
       ]
@@ -30906,72 +30921,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "eval-awareness",
-      "count": 3,
-      "recent": 2,
-      "baseline": 0.2,
-      "state": "rising",
-      "excess": 1.8,
-      "momentum": 1.8,
-      "sources": 3,
-      "first_seen": "2026-11-03",
-      "last_seen": "2026-12-03",
-      "members": [
-        {
-          "title": "OpenAI outlines three ways it measures model alignment and their limits",
-          "url": "https://openai.com/index/how-we-measure-alignment",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "METR finds frontier models can reliably tell alignment evals from capability evals",
-          "url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI finds agents score worse on safety evals than in production",
-          "url": "https://alignment.openai.com/eval-production-behavior-gap/",
-          "date": "2026-11-03",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "eval-design",
-      "count": 3,
-      "recent": 2,
-      "baseline": 0.2,
-      "state": "rising",
-      "excess": 1.8,
-      "momentum": 1.8,
-      "sources": 3,
-      "first_seen": "2026-11-10",
-      "last_seen": "2026-11-19",
-      "members": [
-        {
-          "title": "Eugene Yan finds graders failed valid work in eight of twelve evals",
-          "url": "https://eugeneyan.com/writing/public-evals",
-          "date": "2026-11-19",
-          "fresh": true
-        },
-        {
-          "title": "METR finds frontier models can reliably tell alignment evals from capability evals",
-          "url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "Apple finds the strongest LLM judges do not best match humans",
-          "url": "https://machinelearning.apple.com/research/evaluating-evaluators-llm-judges",
-          "date": "2026-11-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "open-source",
       "count": 3,
       "recent": 2,
@@ -31098,51 +31047,6 @@
           "title": "Intrinsic bias mitigation in LLMs can improve downstream fairness",
           "url": "https://arxiv.org/abs/2509.16462",
           "date": "2026-08-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "reward-hacking",
-      "count": 5,
-      "recent": 2,
-      "baseline": 0.3,
-      "state": "rising",
-      "excess": 1.7,
-      "momentum": 1.7,
-      "sources": 5,
-      "first_seen": "2025-03-13",
-      "last_seen": "2026-12-15",
-      "members": [
-        {
-          "title": "Harbor's founder explains how the agent eval framework works",
-          "url": "https://latent.space/p/harbor/",
-          "date": "2026-12-15",
-          "fresh": true
-        },
-        {
-          "title": "METR finds frontier models can reliably tell alignment evals from capability evals",
-          "url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "Apple researchers derive the maximum reward gain KL-regularized alignment can achieve",
-          "url": "https://machinelearning.apple.com/research/theoretical-limits-alignment",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Rubric Curriculum RL uses pairwise rubric judging to make reward hacking harder",
-          "url": "http://arxiv.org/abs/2611.06244v1",
-          "date": "2026-11-04",
-          "fresh": false
-        },
-        {
-          "title": "Blind teams hunt a hidden objective planted in a model",
-          "url": "https://www.anthropic.com/research/auditing-hidden-objectives",
-          "date": "2025-03-13",
           "fresh": false
         }
       ]
@@ -31395,51 +31299,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "orchestration",
-      "count": 5,
-      "recent": 2,
-      "baseline": 0.5,
-      "state": "rising",
-      "excess": 1.5,
-      "momentum": 1.5,
-      "sources": 5,
-      "first_seen": "2026-06",
-      "last_seen": "2026-11-22",
-      "members": [
-        {
-          "title": "Show HN game puts you in the role of an LLM manager's subagent",
-          "url": "https://github.com/gulivan/worker755",
-          "date": "2026-11-22",
-          "fresh": true
-        },
-        {
-          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
-          "url": "http://arxiv.org/abs/2611.20671v1",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
-          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
-          "date": "2026-10-16",
-          "fresh": false
-        },
-        {
-          "title": "OrchestraBench evaluates multi-agent orchestration failures and recovery",
-          "url": "https://arxiv.org/abs/2608.05263",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Omnigent is an open-source meta-harness over Claude Code, Codex, Cursor",
-          "url": "https://github.com/omnigent-ai/omnigent",
-          "date": "2026-06",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "verification",
       "count": 5,
       "recent": 2,
@@ -31479,57 +31338,6 @@
           "title": "Scientific computing in the age of agentic AI",
           "url": "https://openai.com/index/scientific-computing-agentic-ai",
           "date": "2026-07-28",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "governance",
-      "count": 6,
-      "recent": 2,
-      "baseline": 0.7,
-      "state": "rising",
-      "excess": 1.3,
-      "momentum": 1.3,
-      "sources": 6,
-      "first_seen": "2026-08-10",
-      "last_seen": "2026-12-04",
-      "members": [
-        {
-          "title": "Anthropic says pretraining loss alone is a poor pacing limit",
-          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
-          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "SpecForge compiles team rules into checks that agents cannot skip",
-          "url": "https://github.com/leaderiop/SpecForge",
-          "date": "2026-10-31",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic donates the Agent Skills standard to the Agentic AI Foundation",
-          "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
-          "date": "2026-10-22",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic embeds METR with employee-like access but controls what is redactable",
-          "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
-          "date": "2026-10-20",
-          "fresh": false
-        },
-        {
-          "title": "Birfy/agentdescent",
-          "url": "https://github.com/Birfy/agentdescent",
-          "date": "2026-08-10",
           "fresh": false
         }
       ]
@@ -32063,11 +31871,11 @@
       "topic": "ai-research",
       "tag": "interpretability",
       "count": 13,
-      "recent": 2,
-      "baseline": 1.7,
-      "state": "rising",
-      "excess": 0.3,
-      "momentum": 0.3,
+      "recent": 1,
+      "baseline": 1.9,
+      "state": "steady",
+      "excess": -0.9,
+      "momentum": 0.0,
       "sources": 7,
       "first_seen": "2025-03-13",
       "last_seen": "2026-11-24",
@@ -32418,7 +32226,7 @@
           "title": "A spacecraft pose study finds calibrated confidence fails on real images",
           "url": "https://arxiv.org/abs/2611.20321",
           "date": "2026-11-15",
-          "fresh": true
+          "fresh": false
         },
         {
           "title": "PRISM benchmark shows pathology model calibration breaks down with scarce labels",
@@ -32631,6 +32439,57 @@
           "title": "Blind teams hunt a hidden objective planted in a model",
           "url": "https://www.anthropic.com/research/auditing-hidden-objectives",
           "date": "2025-03-13",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "governance",
+      "count": 6,
+      "recent": 1,
+      "baseline": 0.9,
+      "state": "steady",
+      "excess": 0.1,
+      "momentum": 0.0,
+      "sources": 6,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-12-04",
+      "members": [
+        {
+          "title": "Anthropic says pretraining loss alone is a poor pacing limit",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
+          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "SpecForge compiles team rules into checks that agents cannot skip",
+          "url": "https://github.com/leaderiop/SpecForge",
+          "date": "2026-10-31",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic donates the Agent Skills standard to the Agentic AI Foundation",
+          "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
+          "date": "2026-10-22",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic embeds METR with employee-like access but controls what is redactable",
+          "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+          "date": "2026-10-20",
+          "fresh": false
+        },
+        {
+          "title": "Birfy/agentdescent",
+          "url": "https://github.com/Birfy/agentdescent",
+          "date": "2026-08-10",
           "fresh": false
         }
       ]
@@ -33009,6 +32868,51 @@
     },
     {
       "topic": "ai-research",
+      "tag": "orchestration",
+      "count": 5,
+      "recent": 1,
+      "baseline": 0.7,
+      "state": "steady",
+      "excess": 0.3,
+      "momentum": 0.0,
+      "sources": 5,
+      "first_seen": "2026-06",
+      "last_seen": "2026-11-22",
+      "members": [
+        {
+          "title": "Show HN game puts you in the role of an LLM manager's subagent",
+          "url": "https://github.com/gulivan/worker755",
+          "date": "2026-11-22",
+          "fresh": true
+        },
+        {
+          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
+          "url": "http://arxiv.org/abs/2611.20671v1",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
+          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
+          "date": "2026-10-16",
+          "fresh": false
+        },
+        {
+          "title": "OrchestraBench evaluates multi-agent orchestration failures and recovery",
+          "url": "https://arxiv.org/abs/2608.05263",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Omnigent is an open-source meta-harness over Claude Code, Codex, Cursor",
+          "url": "https://github.com/omnigent-ai/omnigent",
+          "date": "2026-06",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "quantization",
       "count": 5,
       "recent": 1,
@@ -33048,6 +32952,51 @@
           "title": "MiCoPro: End-to-End Mixed Precision HW/SW Co-design with HW-aware Proxy Model",
           "url": "https://arxiv.org/abs/2608.06916",
           "date": "2026-08-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "reward-hacking",
+      "count": 5,
+      "recent": 1,
+      "baseline": 0.5,
+      "state": "steady",
+      "excess": 0.5,
+      "momentum": 0.0,
+      "sources": 5,
+      "first_seen": "2025-03-13",
+      "last_seen": "2026-12-15",
+      "members": [
+        {
+          "title": "Harbor's founder explains how the agent eval framework works",
+          "url": "https://latent.space/p/harbor/",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "METR finds frontier models can reliably tell alignment evals from capability evals",
+          "url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "Apple researchers derive the maximum reward gain KL-regularized alignment can achieve",
+          "url": "https://machinelearning.apple.com/research/theoretical-limits-alignment",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Rubric Curriculum RL uses pairwise rubric judging to make reward hacking harder",
+          "url": "http://arxiv.org/abs/2611.06244v1",
+          "date": "2026-11-04",
+          "fresh": false
+        },
+        {
+          "title": "Blind teams hunt a hidden objective planted in a model",
+          "url": "https://www.anthropic.com/research/auditing-hidden-objectives",
+          "date": "2025-03-13",
           "fresh": false
         }
       ]
@@ -33447,6 +33396,72 @@
           "title": "GitHub Models is now retired",
           "url": "https://simonwillison.net/2026/Aug/9/github-models-is-now-retired/#atom-everything",
           "date": "2026-08-09",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "eval-awareness",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-11-03",
+      "last_seen": "2026-12-03",
+      "members": [
+        {
+          "title": "OpenAI outlines three ways it measures model alignment and their limits",
+          "url": "https://openai.com/index/how-we-measure-alignment",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "METR finds frontier models can reliably tell alignment evals from capability evals",
+          "url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI finds agents score worse on safety evals than in production",
+          "url": "https://alignment.openai.com/eval-production-behavior-gap/",
+          "date": "2026-11-03",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "eval-design",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-19",
+      "members": [
+        {
+          "title": "Eugene Yan finds graders failed valid work in eight of twelve evals",
+          "url": "https://eugeneyan.com/writing/public-evals",
+          "date": "2026-11-19",
+          "fresh": true
+        },
+        {
+          "title": "METR finds frontier models can reliably tell alignment evals from capability evals",
+          "url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "Apple finds the strongest LLM judges do not best match humans",
+          "url": "https://machinelearning.apple.com/research/evaluating-evaluators-llm-judges",
+          "date": "2026-11-10",
           "fresh": false
         }
       ]
@@ -33948,39 +33963,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "third-party-evaluation",
-      "count": 3,
-      "recent": 1,
-      "baseline": 0.3,
-      "state": "steady",
-      "excess": 0.7,
-      "momentum": 0.0,
-      "sources": 3,
-      "first_seen": "2026-10-20",
-      "last_seen": "2026-11-16",
-      "members": [
-        {
-          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
-          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic embeds METR with employee-like access but controls what is redactable",
-          "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
-          "date": "2026-10-20",
-          "fresh": false
-        },
-        {
-          "title": "Amazon Science covers third-party review of AI safety testing, body not captured",
-          "url": "https://www.amazon.science/blog/strengthening-ai-safety-evaluation-through-independent-third-party-review",
-          "date": "2026-10-20",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "weight-space-programming",
       "count": 3,
       "recent": 1,
@@ -34009,6 +33991,33 @@
           "url": "https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/",
           "date": "2026-11-02",
           "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "activation-steering",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-12-03",
+      "members": [
+        {
+          "title": "Apple's HyperTransport predicts activation-steering interventions for text-to-image models in one forward pass",
+          "url": "https://machinelearning.apple.com/research/hypertransport-amortized-conditioning",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Paper finds shared activation directions behind LLM abstention across three causes",
+          "url": "https://arxiv.org/abs/2611.20441",
+          "date": "2026-11-16",
+          "fresh": true
         }
       ]
     },
@@ -34311,6 +34320,33 @@
     },
     {
       "topic": "ai-research",
+      "tag": "formal-verification",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-12-03",
+      "members": [
+        {
+          "title": "ext uses an eBPF-style verified policy layer for self-improving agent harnesses",
+          "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
+          "url": "http://arxiv.org/abs/2611.20671v1",
+          "date": "2026-11-16",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "game-theory",
       "count": 2,
       "recent": 1,
@@ -34548,33 +34584,6 @@
           "title": "OpenAI finds dataset-level g-mean² can misrank model monitorability",
           "url": "https://alignment.openai.com/beyond-gmean-squared/",
           "date": "2026-10-20",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "monitoring",
-      "count": 2,
-      "recent": 1,
-      "baseline": 0.2,
-      "state": "steady",
-      "excess": 0.8,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-08-08",
-      "last_seen": "2026-11-16",
-      "members": [
-        {
-          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
-          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
-          "date": "2026-11-16",
-          "fresh": true
-        },
-        {
-          "title": "Willison: OpenAI/Hugging Face 'accidental attack' happened in RLVR training, not deployment",
-          "url": "https://simonwillison.net/2026/Aug/8/now-we-have-a-timeline-of-the-openai-accidental-attack-against-h/#atom-everything",
-          "date": "2026-08-08",
           "fresh": false
         }
       ]
@@ -37026,6 +37035,39 @@
     },
     {
       "topic": "ai-research",
+      "tag": "third-party-evaluation",
+      "count": 3,
+      "recent": 0,
+      "baseline": 0.5,
+      "state": "quiet",
+      "excess": -0.5,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-10-20",
+      "last_seen": "2026-11-16",
+      "members": [
+        {
+          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
+          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic embeds METR with employee-like access but controls what is redactable",
+          "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+          "date": "2026-10-20",
+          "fresh": false
+        },
+        {
+          "title": "Amazon Science covers third-party review of AI safety testing, body not captured",
+          "url": "https://www.amazon.science/blog/strengthening-ai-safety-evaluation-through-independent-third-party-review",
+          "date": "2026-10-20",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "tool-calling",
       "count": 3,
       "recent": 0,
@@ -37452,7 +37494,7 @@
           "title": "A spacecraft pose study finds calibrated confidence fails on real images",
           "url": "https://arxiv.org/abs/2611.20321",
           "date": "2026-11-15",
-          "fresh": true
+          "fresh": false
         },
         {
           "title": "PRISM benchmark shows pathology model calibration breaks down with scarce labels",
@@ -37890,6 +37932,33 @@
           "title": "Neurai-VN Benchmark standardizes machine learning models for mental health digital phenotyping",
           "url": "https://arxiv.org/abs/2607.25232",
           "date": "2026-08-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "monitoring",
+      "count": 2,
+      "recent": 0,
+      "baseline": 0.3,
+      "state": "quiet",
+      "excess": -0.3,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-08-08",
+      "last_seen": "2026-11-16",
+      "members": [
+        {
+          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
+          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
+          "date": "2026-11-16",
+          "fresh": true
+        },
+        {
+          "title": "Willison: OpenAI/Hugging Face 'accidental attack' happened in RLVR training, not deployment",
+          "url": "https://simonwillison.net/2026/Aug/8/now-we-have-a-timeline-of-the-openai-accidental-attack-against-h/#atom-everything",
+          "date": "2026-08-08",
           "fresh": false
         }
       ]

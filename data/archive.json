@@ -55952,5 +55952,154 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "id": "alexgreensh-repo-forensics-416ef8eb39",
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "kind": "story",
+    "kind_reason": "Open-source tool release covering a broad agent supply-chain problem, not a single-vendor patch.",
+    "title": "Repo Forensics is an offline scanner for agent skills, plugins and MCP servers",
+    "source_url": "https://github.com/alexgreensh/repo-forensics",
+    "summary": "Repo Forensics scans untrusted repos, agent skills, plugins and MCP servers before they run on your machine. It runs 29 scanners plus correlation rules, and hooks into Claude Code, Codex and Cursor to block known-malicious packages and scan new installs and updates. The README claims are vendor-reported, and the raw text was truncated near the end.",
+    "lessons": [
+      {
+        "point": "Agent skills, plugins and MCP servers run with your credentials and file access, so they need a vetting step like a dependency audit.",
+        "excerpt": "Audit any repo, skill, MCP server, or plugin before it touches your machine.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Scanning should also cover updates, not just first install, because a clean install does not guarantee a clean later version.",
+        "excerpt": "A clean install today doesn't mean a clean update tomorrow",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Hooks can block known-malicious packages before an install command runs, using only a fast local indicator check.",
+        "excerpt": "Known-malicious packages are blocked before the command even runs.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Letting the host agent judge ambiguous scanner findings creates a new injection surface, so the snippets passed to it are sanitized.",
+        "excerpt": "Ambiguous WARN-tier findings can be adjudicated by the host agent (Claude Code, Codex, etc.) under a prompt-injection-safe protocol",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Treat third-party skills and MCP servers like dependencies: scan before install and on every update, ideally from a hook, and do not trust a single vendor's detection claims.",
+    "tags": [
+      "mcp-security",
+      "skill-scanning",
+      "supply-chain",
+      "claude-code-hooks",
+      "sarif",
+      "static-analysis"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Trial repo-forensics as an install and update gate for agent extensions",
+      "detail": "Run it on a few skills or MCP servers you already use and compare findings with your existing secrets and SAST tools. If it adds signal, enable the PreToolUse and PostToolUse hooks and export SARIF into CI. Check the PolyForm Noncommercial license first, since it restricts commercial use."
+    },
+    "scores": {
+      "novelty": 10.0,
+      "relevance": 58,
+      "newness": 8,
+      "credibility": 54.5,
+      "composite": 30.57,
+      "scored_at": "2026-12-15T18:04:28+00:00"
+    },
+    "prior_art": "data/archive.json already holds an entry titled 'alexgreensh/repo-forensics' and an actionable 'Trial repo-forensics as a PreToolUse/PostToolUse gate', plus the README's own comparisons to SkillSpector, mcp-scan and GuardDog. Minor nit: lesson 4 says the sanitization avoids 'a new injection surface', which the README phrases as 'without creating a new attack surface'; the raw file is truncated at the end, as the summary notes.",
+    "related_claims": [],
+    "threat": "Malicious or poisoned agent skills, plugins, MCP servers and npm packages that exfiltrate credentials or inject instructions after being installed.",
+    "conditions": "Users or agents install third-party extensions or packages without any pre-install or post-update vetting step.",
+    "mitigations": "Scan extensions and updates with an offline scanner via pre-install and post-install hooks, block known-malicious packages, and gate CI on the SARIF output.",
+    "article_url": "https://github.com/alexgreensh/repo-forensics",
+    "published": "2026-11-15",
+    "raw_path": "data/_raw/alexgreensh-repo-forensics-416ef8eb39.txt",
+    "source_id": "github_query:mcp-server-security-scanner",
+    "source_rank": 54.5,
+    "discovered_via": "github",
+    "source_name": "alexgreensh/repo-forensics",
+    "source_topics": [
+      "ai-security"
+    ],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: title_words 13 > 12"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "unreasonable-confidence-from-simulator-misspecif-de7cebd576",
+    "verified": true,
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "kind_reason": "Off-thesis vision research result on sim-to-real transfer.",
+    "related_claims": [],
+    "title": "A spacecraft pose study finds calibrated confidence fails on real images",
+    "source_url": "https://arxiv.org/abs/2611.20321",
+    "article_url": "https://arxiv.org/abs/2611.20321",
+    "published": "2026-11-15",
+    "date": "2026-11",
+    "raw_path": "data/_raw/unreasonable-confidence-from-simulator-misspecif-de7cebd576.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 47.7,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "summary": "A monocular satellite pose estimator trained on simulator images was tested on real hardware images of the SPEED+ benchmark. Confidence regions calibrated to 90% on synthetic data covered only 9-15% of rotation errors on one real domain and 21-38% on the other. Adapting the backbone's last stage carried most of the synthetic gain to real data. The topic is spacecraft vision, not security or LLM agents.",
+    "lessons": [
+      {
+        "point": "A calibrated uncertainty claim made on simulated data does not hold on real data, so a wrong output looks as confident as a right one.",
+        "excerpt": "regions conformally calibrated to 90% on synthetic data cover only 9-15% of rotation errors on sunlamp and 21-38% on lightbox",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Adapting the last backbone stage carried most of the extra synthetic gain to both real test domains.",
+        "excerpt": "adapting the backbone's last stage carried 63-83% of its extra synthetic gain to both real domains",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Off-thesis vision result: the one portable idea is to check calibration on real data, never only on the simulator.",
+    "tags": [
+      "calibration",
+      "sim-to-real",
+      "distribution-shift",
+      "off-thesis"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Check confidence calibration on held-out real data",
+      "detail": "If a detector or agent reports confidence trained on synthetic or simulated cases, measure its coverage on real cases before trusting the score. Coverage can collapse under distribution shift even while accuracy on synthetic data improves."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 8,
+      "newness": 8,
+      "credibility": 47.7,
+      "composite": 16.05,
+      "scored_at": "2026-12-15T18:04:31+00:00"
+    },
+    "prior_art": "Closest: 'agent-safety-evals-can-misread-production-behavior' and the benchmark-vs-production entries under air.evals, which share the lab-versus-real gap idea; none cover calibration under simulator misspecification or vision.",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
   }
 ]
