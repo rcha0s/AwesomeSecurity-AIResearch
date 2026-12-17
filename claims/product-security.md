@@ -98,7 +98,7 @@ Long-lived static cloud credentials are the most common cause of publicly docume
 
 _Tags: `aws`, `credentials`, `oidc`_
 
-<details><summary>Evidence (8)</summary>
+<details><summary>Evidence (9)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -110,6 +110,7 @@ _Tags: `aws`, `credentials`, `oidc`_
 | supports | [Northflank security breach leads to abuse of customers' AI API keys](https://www.bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys/) | Oct 31, 2026 |
 | supports | [Microsoft sees attack agents turn leaked GitHub secrets into Azure breaches](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/) | Nov 5, 2026 |
 | supports | [Radware breach exposed customer log-export cloud keys via unauthenticated management API](https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/) | Nov 24, 2026 |
+| supports | [Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories](https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186) | Dec 17, 2026 |
 
 </details>
 

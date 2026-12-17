@@ -24,7 +24,7 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 42,
+    "ingested": 43,
     "curated": 6
   },
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
@@ -32,7 +32,7 @@
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 67,
+    "ingested": 70,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -48,7 +48,7 @@
     "curated": 2
   },
   "research_index:https-www-anthropic-com-news": {
-    "ingested": 17,
+    "ingested": 18,
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
@@ -88,7 +88,7 @@
     "curated": 0
   },
   "rss:https-claude-com-blog-rss-xml": {
-    "ingested": 1,
+    "ingested": 2,
     "curated": 0
   },
   "rss:https-danielmiessler-com-feed-rss": {
@@ -96,8 +96,8 @@
     "curated": 0
   },
   "rss:https-developer-nvidia-com-blog-category-cyberse": {
-    "ingested": 2,
-    "curated": 0
+    "ingested": 3,
+    "curated": 1
   },
   "rss:https-doublepulsar-com-feed": {
     "ingested": 1,
@@ -126,6 +126,10 @@
   "rss:https-googleprojectzero-blogspot-com-feeds-posts": {
     "ingested": 1,
     "curated": 1
+  },
+  "rss:https-hamel-dev-index-xml": {
+    "ingested": 1,
+    "curated": 0
   },
   "rss:https-huggingface-co-blog-feed-xml": {
     "ingested": 15,
@@ -208,7 +212,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 27,
+    "ingested": 28,
     "curated": 2
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -264,12 +268,12 @@
     "curated": 1
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
-    "ingested": 23,
+    "ingested": 24,
     "curated": 3
   },
   "rss:https-www-wired-com-feed-category-security-lates": {
-    "ingested": 6,
-    "curated": 2
+    "ingested": 7,
+    "curated": 3
   },
   "rss:https-www-wiz-io-feed-rss-xml": {
     "ingested": 21,
@@ -284,7 +288,7 @@
     "curated": 0
   },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
-    "ingested": 6,
+    "ingested": 7,
     "curated": 0
   },
   "youtube:uce8j61abyduptdtjitd2vea": {

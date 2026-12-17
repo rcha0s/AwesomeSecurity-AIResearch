@@ -18,7 +18,7 @@ When an open-source vulnerability is fixed, the commit is public before any advi
 
 **Topic:** Product Security  ·  **Domain:** AI in the SDLC  
 **Source:** [Hugging Face Daily Papers](https://arxiv.org/abs/2612.13924)  ·  **Retrieved:** 2026-12-14  
-**Scores:** Newness 40 · Novelty 62 · Relevance 70 · Credibility 46 · **Composite 57** _(each 0-100)_  
+**Scores:** Newness 39 · Novelty 62 · Relevance 70 · Credibility 46 · **Composite 56** _(each 0-100)_  
 **Tags:** `patch-gap`, `silent-fixes`, `benchmark`, `coding-agents`, `vulnerability-triage`, `open-source`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: No existing entry in the pools or archive mentions the patchless window or silent security-fix detection. The nearest are general AI-augmented code review and vulnerability discovery entries.
 

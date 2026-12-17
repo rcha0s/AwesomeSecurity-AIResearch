@@ -1629,10 +1629,18 @@
           "published": "2026-11-24",
           "note": "Radware says customer cloud keys used for log export were potentially accessed, and customers reported AWS alerts; static keys are what a vendor breach exposes.",
           "source_name": "BleepingComputer"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186",
+          "title": "Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories",
+          "published": "2026-12-17",
+          "note": "A compromised access key and stolen GitHub tokens gave Redis attackers stored credentials and workflow write access; Aikido says the planted workflows could read AWS and EC2 keys and GitHub App private keys.",
+          "source_name": "The Register"
         }
       ],
       "first_seen": "2021-01",
-      "last_reviewed": "2026-11-25",
+      "last_reviewed": "2026-12-17",
       "guidance": "Migrate CI to OIDC federation. Enforce a max credential age on IAM users.",
       "tags": [
         "aws",

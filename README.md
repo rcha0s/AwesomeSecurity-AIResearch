@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--17-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-33-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--17-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-34-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -12,7 +12,8 @@
 
 _Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify. [Summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.md)._
 
-1. **[NemesIIS (CVE-2026-142748) in ASP.NET on IIS: A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis#week)** · _exploited in the wild, widely covered, very common software · CVE-2026-142748, CVE-2026-105519 · updated 2026-12-10_
+1. **[FortiWeb auth bypass: Attackers are using a critical FortiWeb login bypass to plant admin accounts that survive patching](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=fortiweb-auth-bypass#week)** · _exploited in the wild, widely covered · CVE-2026-142383 · updated 2026-12-17_
+2. **[NemesIIS (CVE-2026-142748) in ASP.NET on IIS: A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis#week)** · _exploited in the wild, widely covered, very common software · CVE-2026-142748, CVE-2026-105519 · updated 2026-12-10_
 
 ## Your focus
 
@@ -34,17 +35,17 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week)** · _Product Security · Dec 15, 2026 · 3 sources_
-2. **[Researchers using AI find critical NGINX HTTP/2 code execution flaws](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week)** · _Product Security · Dec 15, 2026 · 3 sources_
-3. **[OpenAI shows an AI model rewriting an NGINX exploit while it runs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-shows-an-ai-model-rewriting-an-nginx-expl-1511c9a1b2#week)** · _Product Security · Dec 16, 2026 · 2 sources_
+1. **[Barracuda patches ESG auth bypass chaining to root command injection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week)** · _Product Security · Dec 17, 2026 · 5 sources_
+2. **[PHP pre-announces and ships critical security fixes for all supported versions](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=upcoming-critical-php-security-release-3196cef81d#week)** · _Product Security · Dec 16, 2026 · 4 sources_
+3. **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week)** · _Product Security · Dec 15, 2026 · 3 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Researcher publishes unpatched iOS sandbox escape after months without an Apple fix](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-publishes-unpatched-ios-sandbox-escap-bb8b1eb3de#week)** · _Product Security · Dec 15, 2026 · 2 sources_
-2. **[Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week)** · _AI Security · Dec 10, 2026 · 2 sources_
-3. **[Trail of Bits discloses unpatched critical flaws in the orjson Python library](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week)** · _Product Security · Dec 11, 2026 · 2 sources_
+1. **[Researchers using AI find critical NGINX HTTP/2 code execution flaws](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week)** · _Product Security · Dec 15, 2026 · 3 sources_
+2. **[OpenAI shows an AI model rewriting an NGINX exploit while it runs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-shows-an-ai-model-rewriting-an-nginx-expl-1511c9a1b2#week)** · _Product Security · Dec 16, 2026 · 2 sources_
+3. **[Researcher publishes unpatched iOS sandbox escape after months without an Apple fix](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-publishes-unpatched-ios-sandbox-escap-bb8b1eb3de#week)** · _Product Security · Dec 15, 2026 · 2 sources_
 
 ## Claim changes
 

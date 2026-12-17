@@ -25,7 +25,7 @@ The authors built nlip-depsguard, a guard that checks a package and its whole de
 
 **Topic:** AI Security  ·  **Domain:** Agent & Harness Security  
 **Source:** [arxiv.org](https://arxiv.org/abs/2612.23238)  ·  **Author:** Mohannad Alhanahnah, Yazan Boshmaf  ·  **Retrieved:** 2026-12-17  
-**Scores:** Newness 83 · Novelty 70 · Relevance 88 · Credibility 50 · **Composite 76** _(each 0-100)_  
+**Scores:** Newness 81 · Novelty 70 · Relevance 88 · Credibility 50 · **Composite 75** _(each 0-100)_  
 **Tags:** `coding-agents`, `supply-chain`, `package-install`, `deterministic-controls`, `claude-code`, `auto-mode`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Earlier work shows agents install malicious or hallucinated packages and that LLM approvers are weak; the new part is a measured head-to-head of a deterministic guard against Claude Code auto mode on 630 runs.
 
