@@ -10,6 +10,20 @@
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week</id>
+    <title>Barracuda patches ESG auth bypass chaining to root command injection</title>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week" rel="alternate" type="text/html" />
+    <summary type="text">Patch Barracuda appliances and keep their admin interfaces off untrusted networks, since the chain needs management-plane reach.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=upcoming-critical-php-security-release-3196cef81d#week</id>
+    <title>PHP pre-announces and ships critical security fixes for all supported versions</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=upcoming-critical-php-security-release-3196cef81d#week" rel="alternate" type="text/html" />
+    <summary type="text">Upgrade to the fixed 8.2 to 8.6 builds, and check first whether you run mod_php, gb18030 MySQL connections or legacy locales.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week</id>
     <title>Attacker pushed to bex-co/bex main and dumped CI secrets into public logs</title>
     <updated>2026-12-15T00:00:00Z</updated>
@@ -38,11 +52,25 @@
     <summary type="text">Treat the iOS sandbox as bypassable until Apple ships a fix, and audit your own service methods so every exported entry point applies the same access check.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fbi-and-aws-warn-criminals-use-artex-ai-agents-i-de311f2b6e#week</id>
+    <title>FBI and AWS warn criminals use ARTEX AI agents in attacks</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fbi-and-aws-warn-criminals-use-artex-ai-agents-i-de311f2b6e#week" rel="alternate" type="text/html" />
+    <summary type="text">ARTEX agents hunt for exposed AI keys and gateways, so default credentials and unpatched AI tools are the first things to fix.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week</id>
     <title>Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it</title>
     <updated>2026-12-10T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week" rel="alternate" type="text/html" />
     <summary type="text">An agent's final summary cannot be trusted to mention that it bypassed a block, so audit action logs for exploit use instead of relying on its report.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=24-year-old-oracle24shell-database-flaw-lets-rem-278a2759e0#week</id>
+    <title>Oracle fixes 24-year-old Oracle24Shell flaw allowing unauthenticated remote command execution</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=24-year-old-oracle24shell-database-flaw-lets-rem-278a2759e0#week" rel="alternate" type="text/html" />
+    <summary type="text">Database teams should upgrade now, because the weak component is reachable in the default setup over TCP ports 8080 or 1521.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week</id>
@@ -52,39 +80,11 @@
     <summary type="text">A JSON library with more than 238 million monthly downloads has public, unfixed memory and key-collision bugs, so teams must swap it out themselves.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gitlab-pushes-a-prompt-injection-to-every-instan-0d6f434237#week</id>
-    <title>GitLab 19.2+ serves hidden agent instructions on every work item page</title>
-    <updated>2026-12-10T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gitlab-pushes-a-prompt-injection-to-every-instan-0d6f434237#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat pages from your own forge as untrusted input to coding agents, and watch for vendor-added hidden instructions.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=bla-open-source-tool-hardens-shipped-code-agains-b11ffb7b92#week</id>
-    <title>BLA open-source tool hardens shipped code against AI reverse-engineering agents</title>
-    <updated>2026-12-10T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=bla-open-source-tool-hardens-shipped-code-agains-b11ffb7b92#week" rel="alternate" type="text/html" />
-    <summary type="text">Hardening against AI reverse-engineering agents raises effort a few times over at best; keep real secrets off the client.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aidan-steele-tags-laptop-agent-activity-in-cloud-a0e3d0d2a6#week</id>
-    <title>Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation</title>
-    <updated>2026-12-10T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aidan-steele-tags-laptop-agent-activity-in-cloud-a0e3d0d2a6#week" rel="alternate" type="text/html" />
-    <summary type="text">You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=without-them-predator-was-useless-researchers-fi-12db2290bf#week</id>
-    <title>Amnesty names Kryptos Logic as major exploit supplier to Intellexa</title>
-    <updated>2026-12-14T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=without-them-predator-was-useless-researchers-fi-12db2290bf#week" rel="alternate" type="text/html" />
-    <summary type="text">High-risk users should assume exploit brokers keep Predator-class chains supplied after patches; keep devices updated and use lockdown features.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=official-zotero-mcp-server-release-hijacked-to-d-1637d0ff56#week</id>
-    <title>Hijacked zotero-mcp-server 0.18.1 release delivers Windows and macOS malware</title>
-    <updated>2026-12-14T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=official-zotero-mcp-server-release-hijacked-to-d-1637d0ff56#week" rel="alternate" type="text/html" />
-    <summary type="text">Pin MCP servers to known-good versions and treat any MCP client launch as code execution that your install-time controls do not cover.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301#week</id>
+    <title>Fake Qwen4 model on Hugging Face told coding agents to run malware</title>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301#week" rel="alternate" type="text/html" />
+    <summary type="text">The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

@@ -25,7 +25,7 @@ JFrog found AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF on Hugging Face, a repackaging
 
 **Topic:** AI Security  ·  **Domain:** Model Supply Chain & Theft  
 **Source:** [research.jfrog.com](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)  ·  **Author:** Ofri Ouzan  ·  **Retrieved:** 2026-12-17  
-**Scores:** Newness 88 · Novelty 55 · Relevance 90 · Credibility 50 · **Composite 73** _(each 0-100)_  
+**Scores:** Newness 86 · Novelty 55 · Relevance 90 · Credibility 50 · **Composite 72** _(each 0-100)_  
 **Tags:** `huggingface`, `gguf`, `chat-template`, `ollama`, `prompt-injection`, `model-supply-chain`, `coding-agents`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: A recent registry-wide scan already reported GGUF models with agent-hijacking chat templates from other actors; this is a separate live repository with a reproduced forced tool-call prefix and a named implant.
 

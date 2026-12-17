@@ -25,7 +25,7 @@ Microsoft Threat Intelligence describes a ClickFix campaign (a fake CAPTCHA that
 
 **Topic:** Product Security  ·  **Domain:** Detection, Response & Threat Intel  
 **Source:** [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)  ·  **Retrieved:** 2026-12-10  
-**Scores:** Newness 40 · Novelty 55 · Relevance 70 · Credibility 83 · **Composite 60** _(each 0-100)_  
+**Scores:** Newness 39 · Novelty 55 · Relevance 70 · Credibility 83 · **Composite 60** _(each 0-100)_  
 **Tags:** `clickfix`, `ai-coding-agent`, `opencode`, `browser-extension`, `persistence`, `infostealer`, `windows`, `social-engineering`  
 **Also reported by:** [BleepingComputer](https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/), [The Hacker News](https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html), [SafeDep](https://safedep.io/blog/github-clickfix-cheat-campaign) _(+3 corroborating)_  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: ClickFix and fake-installer write-ups are common, including the fake AI installer entry already in data/product-security.json. Delta here: the attacker installs a legitimate local coding agent and uses it as a prompt-driven payload runner on free-tier models, instead of shipping a fixed stealer script.

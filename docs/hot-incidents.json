@@ -3,6 +3,51 @@
   "bar": "Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify.",
   "incidents": [
     {
+      "id": "fortiweb-auth-bypass",
+      "name": "FortiWeb auth bypass",
+      "disclosed": "2026-12-09",
+      "updated": "2026-12-17",
+      "finding_id": "",
+      "headline": "Attackers are using a critical FortiWeb login bypass to plant admin accounts that survive patching",
+      "severity": "Critical. CVSS 9.8 (reported by The Hacker News, The Register, BleepingComputer and SecurityWeek). The CNA vector on NVD is network, low complexity, no privileges, no user interaction. NVD has not given its own score yet.",
+      "status": "Exploited in the wild. CISA added it to the KEV catalog on 2026-12-16 with a federal due date of 2026-12-19. Lava Security says attacks began on 2026-12-15. A public proof-of-concept appeared around 2026-12-13, per Lava as quoted by The Register and BleepingComputer. Fortinet's advisory did not report exploitation as of Monday, per The Register. Fortinet did not immediately respond to The Register. Status as of 2026-12-17.",
+      "affected": "Fortinet FortiWeb web application firewall: 8.0.2 through 8.0.5, 7.6.5 through 7.6.9, 7.4.10 through 7.4.13, and 7.2.12. Fixed in 8.0.6, 7.6.10, 7.4.14 and 7.2.13. Lava told The Register at least 200 FortiWeb hosts are exposed to the internet, but it cannot say how many are vulnerable or compromised.",
+      "root_cause": "A path traversal flaw (CWE-22) in the FortiWeb management GUI. Fortinet's advisory says it lets a remote, unauthenticated attacker bypass authentication and run requests as an administrator. BleepingComputer says Fortinet describes it as path confusion and found it internally.",
+      "conditions": "The attacker needs network access to the FortiWeb management interface. No account or user action is needed. Lava says most observed requests match the public proof-of-concept. The Hacker News and BleepingComputer advise taking the management interface off the internet or restricting access to it.",
+      "exploitation": "Attackers send crafted web requests to skip the login and create new administrator accounts. Lava says they then sign in with those accounts, download the full device configuration, and use the credentials found in it to reach internal web applications. In one case the attacker changed the WAF settings to reach internal sites and tried to take over an internal server. Counts differ: The Register and BleepingComputer say eight sources, SecurityWeek says seven, and The Hacker News lists ten addresses. Lava told The Register it sees at least five attackers.",
+      "impact": "Full administrator control of the web application firewall. The configuration can hold password hashes, credentials for other services and TLS private keys for protected sites (BleepingComputer). Attackers can use them to move into internal applications. Lava has not tied the attacks to any named group.",
+      "fix": "Upgrade to a fixed version. Patching does not remove admin accounts that attackers already planted (Lava, per The Hacker News, BleepingComputer and SecurityWeek). After upgrading, review the device for unknown admin accounts and restrict the management interface. If you find a compromise, assume the configuration was stolen. Rotate stored credentials and reissue certificates whose keys were on the device. Lava published indicators of compromise.",
+      "cves": [
+        "CVE-2026-142383"
+      ],
+      "bar": [
+        "exploited",
+        "wide-coverage"
+      ],
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/16/critical-fortinet-authentication-bypass-flaw-under-attack/5317115"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/"
+        },
+        {
+          "name": "NVD (CISA KEV listing)",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383"
+        }
+      ]
+    },
+    {
       "id": "nemesiis",
       "name": "NemesIIS (CVE-2026-142748) in ASP.NET on IIS",
       "disclosed": "2026-12-08",
