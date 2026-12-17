@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-16T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -31,13 +31,6 @@
     <summary type="text">Stop treating 'no reliable public exploit' as a reason to delay patching memory-safety bugs on internet-facing systems.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aikido-alleges-attackers-stole-hashicorp-release-978da8deb2#week</id>
-    <title>Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts</title>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aikido-alleges-attackers-stole-hashicorp-release-978da8deb2#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat vendor-signed releases as unverified until the vendor confirms credential rotation: pin known-good versions and cross-check install instructions.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-publishes-unpatched-ios-sandbox-escap-bb8b1eb3de#week</id>
     <title>Researcher publishes unpatched iOS sandbox escape after months without an Apple fix</title>
     <updated>2026-12-15T00:00:00Z</updated>
@@ -59,13 +52,6 @@
     <summary type="text">A JSON library with more than 238 million monthly downloads has public, unfixed memory and key-collision bugs, so teams must swap it out themselves.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week</id>
-    <title>Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems</title>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week" rel="alternate" type="text/html" />
-    <summary type="text">Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=gitlab-pushes-a-prompt-injection-to-every-instan-0d6f434237#week</id>
     <title>GitLab 19.2+ serves hidden agent instructions on every work item page</title>
     <updated>2026-12-10T00:00:00Z</updated>
@@ -85,6 +71,20 @@
     <updated>2026-12-10T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=aidan-steele-tags-laptop-agent-activity-in-cloud-a0e3d0d2a6#week" rel="alternate" type="text/html" />
     <summary type="text">You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=without-them-predator-was-useless-researchers-fi-12db2290bf#week</id>
+    <title>Amnesty names Kryptos Logic as major exploit supplier to Intellexa</title>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=without-them-predator-was-useless-researchers-fi-12db2290bf#week" rel="alternate" type="text/html" />
+    <summary type="text">High-risk users should assume exploit brokers keep Predator-class chains supplied after patches; keep devices updated and use lockdown features.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=official-zotero-mcp-server-release-hijacked-to-d-1637d0ff56#week</id>
+    <title>Hijacked zotero-mcp-server 0.18.1 release delivers Windows and macOS malware</title>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=official-zotero-mcp-server-release-hijacked-to-d-1637d0ff56#week" rel="alternate" type="text/html" />
+    <summary type="text">Pin MCP servers to known-good versions and treat any MCP client launch as code execution that your install-time controls do not cover.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>
