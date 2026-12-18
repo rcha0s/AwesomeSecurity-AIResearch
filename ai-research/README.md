@@ -2,7 +2,7 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_2 vetted findings · updated 2026-12-17 · ranked by composite · findings from the latest 31 days · [155 held for review](../REVIEW.md)._
+_2 vetted findings · updated 2026-12-18 · ranked by composite · findings from the latest 31 days · [158 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -48,7 +48,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
   _Why now: Concrete production numbers (92% to 100%, back to 91% after a vLLM default change) that any team self-hosting open-weight models for agents can act on immediately. · high-relevance · timely_
 - **[Letting the agent choose when to compact matches fixed-interval summarization cheaply](https://machinelearning.apple.com/research/self-compacting-language-agents)**
   _Why now: Directly usable harness change: a model-invoked compaction tool plus a fire/suppress rubric beats fixed token-threshold compaction across seven models. · trending · high-relevance_
-- **[Anthropic describes presenting MCP servers as code APIs to save tokens](https://www.anthropic.com/research/code-execution-with-mcp)**
 - **[Hugging Face launches an Open TTS Leaderboard ranking open text-to-speech models](https://huggingface.co/blog/open-tts-leaderboard)**
 - **[MentalHealthBench scores model replies against weighted expert-consensus rubrics](https://openai.com/index/introducing-mentalhealthbench)**
 - **[UK AISI publishes verified benchmark results showing scores shift with inference compute](https://huggingface.co/blog/evaleval-aisi)**

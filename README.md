@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--17-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-34-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--18-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-34-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -13,15 +13,14 @@
 _Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify. [Summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.md)._
 
 1. **[FortiWeb auth bypass: Attackers are using a critical FortiWeb login bypass to plant admin accounts that survive patching](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=fortiweb-auth-bypass#week)** · _exploited in the wild, widely covered · CVE-2026-142383 · updated 2026-12-17_
-2. **[NemesIIS (CVE-2026-142748) in ASP.NET on IIS: A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=nemesiis#week)** · _exploited in the wild, widely covered, very common software · CVE-2026-142748, CVE-2026-105519 · updated 2026-12-10_
 
 ## Your focus
 
 _Your focus areas, last 7 days: most areas matched first, then newest._
 
-1. **[F5 says critical BIG-IP APM flaw and an AI Guardrails flaw are exploited](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=f5-says-critical-big-ip-apm-flaw-and-an-ai-guard-c6799ad5a6#week)** · _Product Security · Dec 10, 2026 · 2 sources_
-2. **[Wiz Dev Companion scans coding-agent output inside the session via hooks](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=wiz-dev-companion-scans-coding-agent-output-insi-846d9455b3#week)** · _Product Security · Dec 10, 2026_
-3. **[UK AISI finds tested LLMs still fall to basic jailbreaks](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=advanced-ai-evaluations-at-aisi-may-update-aisi-b114e189e3#week)** · _AI Security · Dec 10, 2026_
+1. **[LiteLLM maintainers disclose five proxy flaws allowing admin takeover and key theft](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=critical-litellm-proxy-flaws-enable-admin-takeov-63ce47a27b#week)** · _AI Security · Dec 18, 2026_
+2. **[AI agents at Fortune 500 firms downloaded researcher-planted skill packages](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ai-agents-at-fortune-500-firms-download-research-ffe2055c13#week)** · _AI Security · Dec 17, 2026_
+3. **[Anthropic, OpenAI and Meta disrupt Russian deceptive recruitment network that used Claude](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-openai-and-meta-disrupt-russian-decept-3d40e954dc#week)** · _AI Security · Dec 15, 2026 · 3 sources_
 
 ## What to learn
 
@@ -29,23 +28,23 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 
 1. **[A no-LLM install guard stopped every risky coding-agent package install](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-no-llm-install-guard-stopped-every-risky-codin-25a744435f#week)** · _AI Security · Dec 14, 2026_
 2. **[Provider-side backdoor in memory-evolving agents turns a model unsafe after deployment](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=provider-side-backdoor-in-memory-evolving-agents-1c75d39850#week)** · _AI Security · Dec 4, 2026_
-3. **[Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-honeytokens-could-have-stopped-about-30d5c10ab5#week)** · _AI Security · Dec 3, 2026_
+3. **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week)** · _AI Security · Dec 9, 2026_
 
 ## Biggest this week
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[Barracuda patches ESG auth bypass chaining to root command injection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week)** · _Product Security · Dec 17, 2026 · 5 sources_
-2. **[PHP pre-announces and ships critical security fixes for all supported versions](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=upcoming-critical-php-security-release-3196cef81d#week)** · _Product Security · Dec 16, 2026 · 4 sources_
-3. **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week)** · _Product Security · Dec 15, 2026 · 3 sources_
+1. **[Barracuda patches ESG auth bypass chaining to root command injection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week)** · _Product Security · Dec 17, 2026 · 6 sources_
+2. **[PHP pre-announces and ships critical security fixes for all supported versions](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=upcoming-critical-php-security-release-3196cef81d#week)** · _Product Security · Dec 16, 2026 · 6 sources_
+3. **[Attackers exploit a maximum-severity Cisco ASA and FTD remote code execution flaw](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-cisco-secure-firewall-adaptive-security-cb6c0f81c5#week)** · _Product Security · Dec 16, 2026 · 5 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Researchers using AI find critical NGINX HTTP/2 code execution flaws](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week)** · _Product Security · Dec 15, 2026 · 3 sources_
-2. **[OpenAI shows an AI model rewriting an NGINX exploit while it runs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-shows-an-ai-model-rewriting-an-nginx-expl-1511c9a1b2#week)** · _Product Security · Dec 16, 2026 · 2 sources_
-3. **[Researcher publishes unpatched iOS sandbox escape after months without an Apple fix](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-publishes-unpatched-ios-sandbox-escap-bb8b1eb3de#week)** · _Product Security · Dec 15, 2026 · 2 sources_
+1. **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week)** · _Product Security · Dec 15, 2026 · 3 sources_
+2. **[Microsoft confirms attackers exploit IIS2Bleed HTTP.sys flaw to steal ASP.NET keys](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week)** · _Product Security · Dec 17, 2026 · 3 sources_
+3. **[Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week)** · _Product Security · Dec 17, 2026 · 3 sources_
 
 ## Claim changes
 
@@ -83,4 +82,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-17 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-18 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
