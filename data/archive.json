@@ -56101,5 +56101,453 @@
     },
     "grounding_score": 1.0,
     "corroborating_sources": []
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "kind": "story",
+    "kind_reason": "Accepted ACM CCS 2026 paper presenting a new data pipeline and detector results.",
+    "title": "PersonaHate builds a 791K-sample synthetic hate speech corpus for detectors",
+    "source_url": "http://arxiv.org/abs/2611.21951v1",
+    "summary": "PersonaHate starts from 457K personas and prompts eight LLMs to write hate speech about 34 identity groups, then labels the results with several LLM judges. This yields 791K samples, from which a group-balanced 67K training set is curated. Detectors trained on it beat OpenAI's Moderation API and LlamaGuard-3 on several external benchmarks, according to the authors.",
+    "takeaway": "Persona-conditioned synthetic data with multi-judge labels is a cheap way to widen coverage for content-safety classifiers.",
+    "lessons": [
+      {
+        "point": "Uneven detector performance across target groups traces partly to thin training data coverage, which synthetic data can fill.",
+        "excerpt": "their performance remains uneven across target identity groups and different forms of hateful expression",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Conditioning generation on a large persona pool is the diversity mechanism for the synthetic corpus.",
+        "excerpt": "PersonaHate begins with a large persona pool of 457K personas drawn from two real-world sources.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "A small fine-tuned encoder can match or beat a hosted moderation API on external benchmarks.",
+        "excerpt": "a 184M-parameter DeBERTa-v3 model trained on PersonaHate reaches 77.5% average F1 and 79.4% average accuracy",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Fine-tuning an open safety-capable base on the corpus gives a measurable gain over its starting point.",
+        "excerpt": "fine-tuning Llama-3.1-8B raises its average F1 from 70.7% to 78.4%, a gain of 7.7 percentage points",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "hate-speech",
+      "content-moderation",
+      "synthetic-data",
+      "safety-classifier",
+      "llama-guard"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Fill classifier coverage gaps with persona-conditioned synthetic data",
+      "detail": "If you run a content-safety classifier, measure its F1 per target group, then generate extra training examples for weak groups by conditioning LLM generators on varied personas and labelling with several judges. Validate on external benchmarks, not only on your own synthetic split."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 35,
+      "newness": 7,
+      "credibility": 72.0,
+      "composite": 30.55,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "Persona-driven synthetic data (e.g. PersonaHub) and LLM-generated hate-speech training sets for classifiers such as LlamaGuard-3 and OpenAI Moderation baselines; no hate-speech or moderation-data entries in the pool, so only the scale and multi-judge labelling are new.",
+    "related_claims": [],
+    "threat": "LLMs make hateful content cheaper to generate at scale while detectors stay uneven across target groups.",
+    "conditions": "Platforms relying on detectors trained on data with limited coverage of some identity groups or forms of expression.",
+    "mitigations": "Train or fine-tune detectors on diverse persona-conditioned synthetic data with multi-judge labels and check cross-dataset performance on external benchmarks.",
+    "verified": true,
+    "article_url": "http://arxiv.org/abs/2611.21951v1",
+    "published": "2026-11-16",
+    "raw_path": "data/_raw/personahate-a-scalable-persona-based-data-synthe-8dc27cc933.txt",
+    "source_id": null,
+    "source_rank": 72.0,
+    "discovered_via": "rss",
+    "source_name": "CCS (via arXiv)",
+    "date": "2026-11",
+    "source_topics": [],
+    "id": "personahate-builds-a-791k-sample-synthetic-hate-664496c7b7",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "kind": "story",
+    "kind_reason": "A major AI lab changes a vulnerability disclosure policy because AI speeds up bug finding.",
+    "title": "Anthropic cuts its vulnerability disclosure window from 90 days to 30",
+    "source_url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+    "article_url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+    "published": "2026-11-16",
+    "date": "2026-11",
+    "raw_path": "data/_raw/updating-our-coordinated-vulnerability-disclosur-a890421a0a.txt",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 69.1,
+    "discovered_via": "sitemap",
+    "source_name": "Anthropic Research",
+    "related_claims": [
+      "agent-orchestrated-attacks-compress-human-attack-timelines"
+    ],
+    "summary": "Anthropic is shortening the deadline in its coordinated vulnerability disclosure policy from 90 days to 30 days for high and critical issues and to 45 days for the rest, for reports sent on or after January 1, 2027. It also escalates to an outside coordinator after 15 days of maintainer silence and waits 30 days after a patch before publishing full details. Its reasoning is that older policies assumed human-speed fixes and rare rediscovery, and neither holds now that models find bugs and write fixes.",
+    "lessons": [
+      {
+        "point": "The new deadlines are 30 days for high and critical severity and 45 days for everything else. They apply to reports sent from January 1, 2027, and in-progress reports keep their old deadlines.",
+        "excerpt": "from 90 days to 30 days for high- and critical-severity issues, and to 45 days for all other issues",
+        "confidence": 0.95,
+        "grounded": true
+      },
+      {
+        "point": "The stated reason is that two assumptions behind 90-day windows have failed: fixes now move faster than humans, and the same bug is increasingly found independently by another model.",
+        "excerpt": "These policies assumed that fixes moved at human speed and that independent rediscovery of the same bug was unlikely.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Active exploitation keeps the existing seven-day window. Hard-to-ship software and spec-level flaws get a negotiated timeline instead of the flat 30 or 45 days.",
+        "excerpt": "Our seven-day disclosure window for any vulnerability under active exploitation remains unchanged.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Anthropic admits the shorter clock pressures maintainers and offsets it with a patch or mitigation in the report where possible, an agreed pace for large batches, and free scanning and tool programs.",
+        "excerpt": "We recognize that shorter timelines may put more pressure on software maintainers.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Plan patch and triage for a 30-day clock on high and critical reports from AI-assisted researchers, and assume the bug can be found by someone else before you ship the fix.",
+    "tags": [
+      "coordinated-disclosure",
+      "vulnerability-disclosure",
+      "ai-vuln-discovery",
+      "open-source-maintainers",
+      "anthropic",
+      "patch-timelines"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Set a 30-day fix target for high and critical reports",
+      "detail": "If you maintain software that outside researchers test, set your internal service level for high and critical reports to 30 days now, with a named owner and a way to ship a mitigation first. Treat the day a patch is released as the day details can spread, because Anthropic now waits only 30 days after a patch before full publication. Maintainers of critical open-source projects can ask for Anthropic's no-cost OSS Scanner."
+    },
+    "verified": true,
+    "scores": {
+      "novelty": 35,
+      "relevance": 70,
+      "newness": 7,
+      "credibility": 69.1,
+      "composite": 43.61,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "'Google Project Zero shortens its disclosure deadline to 30 days by 2028' (product-security.json) made the same argument that AI-speed bug finding and patch-to-exploit time break 90-day windows; 'OpenAI proposes a coordinated disclosure framework after AI-found PHP flaws' covers process. Anthropic's new part is the concrete 30/45-day dates, the 15-day escalation and the 30-day post-patch wait.",
+    "conditions": "Applies to vulnerabilities Anthropic reports to vendors and maintainers on or after January 1, 2027, and not to AI-found findings that no human has reviewed, such as those from OSS Scanner.",
+    "mitigations": "Maintainers: keep patch or mitigation pipelines ready for a 30-day clock, accept the actionable guidance and patch Anthropic includes, agree a sustainable pace before large batches arrive, and apply to OSS Scanner or the Claude for Open Source Program for help.",
+    "id": "anthropic-cuts-its-vulnerability-disclosure-wind-23f2701642",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "measuring-alignment-eval-tells-a7b63eac67",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "kind": "story",
+    "title": "METR finds frontier models can reliably tell alignment evals from capability evals",
+    "summary": "METR placed investigator agents inside 19 alignment evals and 36 capability evals and asked what each environment was testing. Claude Opus 5.5 ranked every alignment eval above every capability eval. The agents cited tells such as contrived scenarios, hackable graders and conflicting goals. METR notes this does not show the tells change behavior during the eval itself.",
+    "takeaway": "If you build alignment or propensity evals by mocking real tasks, test whether a model can spot them, because a detectable eval may overstate how safe the model is.",
+    "lessons": [
+      {
+        "point": "Models that notice an eval is a test may behave better than they would in deployment, so alignment scores can run high.",
+        "excerpt": "an agent might act better in the eval than it would when it is not being tested on the quality of its behavior.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Discrimination between eval types has improved across 2026 model releases and is near-perfect for the newest Claude models on this set.",
+        "excerpt": "investigator agents are increasingly able to tell capability and alignment evals apart",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Evals built in the usual way may be easy to recognize, though METR does not claim unrecognizable evals are impossible.",
+        "excerpt": "alignment evals built the usual way may be easy for current models to tell apart from ordinary tasks",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "METR proposes revising an eval until investigator agents can no longer separate it from capability tasks, but doubts task-level tells can be fully removed.",
+        "excerpt": "we are not confident that we can get rid of all of them",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "eval-awareness",
+      "alignment-evals",
+      "honeypots",
+      "eval-design",
+      "investigator-agents",
+      "reward-hacking"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Run an investigator-agent check on your behavioral evals",
+      "detail": "Before trusting a propensity or honeypot eval, run an agent in the environment without attempting the task. Ask it for the probability that this is an alignment eval, plus an open-ended question about the environment's purpose graded by an LLM judge, and compare scores against your capability tasks using AUC. If the agent separates them, remove environment-level tells such as mocked services first, then revise task-level tells."
+    },
+    "scores": {
+      "novelty": 62,
+      "relevance": 58,
+      "newness": 7,
+      "credibility": 73.6,
+      "composite": 48.79,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier found every claim supported (result is an average of three runs on a small METR-built set); novelty 62 vs 62.",
+    "prior_art": "Needham and Edkins (2025) showed models can detect alignment evals; this note adds a per-model trend and a taxonomy of environment-level versus task-level tells.",
+    "related_claims": [
+      "agent-safety-evals-can-misread-production-behavior",
+      "monitor-agent-evals-not-just-deployment"
+    ],
+    "article_url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
+    "published": "2026-11-16",
+    "raw_path": "data/_raw/measuring-alignment-eval-tells-a7b63eac67.txt",
+    "source_id": "rss:https-metr-org-feed-xml",
+    "source_rank": 73.6,
+    "discovered_via": "rss",
+    "source_name": "METR",
+    "source_url": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "retrieved_at": "2026-11-21T19:42:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "masta-a-feedback-scheduled-multi-agent-system-fo-f05bd24b45",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
+    "source_url": "http://arxiv.org/abs/2611.20671v1",
+    "summary": "Tamarin is a tool that formally verifies security protocols, but writing its models by hand takes expert skill. MASTA splits the job across three LLM agents: an Architect models rules, an Auditor models properties, and an Arbiter only dispatches work based on the latest Tamarin verdict. On a new benchmark of 10 protocols with 139 mutation variants, it beats several coding agents despite a weaker base model. Only the abstract was available, so details are thin.",
+    "lessons": [
+      {
+        "point": "A single agent that writes and grades its own work cannot reliably find where errors come from; splitting authoring from evaluation helps.",
+        "excerpt": "a single agent that both authors and self-evaluates cannot reliably localize them",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "A pure dispatcher that holds no authoring duties can route the next step from the verifier's latest result.",
+        "excerpt": "the Arbiter implements a Tamarin-anchored scheduler that dispatches the next agent based on the latest verifier verdict",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The authors report the dispatcher is essential: removing it collapses property and verification scores to zero in their ablation on five protocols.",
+        "excerpt": "Ablations on five protocols confirm that removing the Arbiter collapses property and verification scores to zero.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "For agent builders, a verifier-driven scheduler with separate author and auditor roles is a concrete pattern for tasks where a tool gives a hard pass or fail signal.",
+    "tags": [
+      "multi-agent",
+      "formal-verification",
+      "tamarin",
+      "orchestration",
+      "verifier-in-the-loop",
+      "arxiv"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Try a verifier-driven dispatcher in multi-agent pipelines",
+      "detail": "Where a tool gives a hard verdict (compiler, prover, test suite), add a dispatcher agent that does no authoring and picks the next agent from the latest verdict, with a tagged modification list and a deduplication check to avoid routing loops. Check the full paper before relying on the reported gains, since only the abstract was read."
+    },
+    "scores": {
+      "novelty": 45.0,
+      "relevance": 40,
+      "newness": 7,
+      "credibility": 72.0,
+      "composite": 38.05,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "Separate-grader-from-generator claim and generic planner/verifier multi-agent orchestration; no Tamarin protocol-modeling agent work in the corpus (only generic 'formal verification' mentions in ai-security.json and product-security.json).",
+    "related_claims": [
+      "separate-grader-from-generator"
+    ],
+    "article_url": "http://arxiv.org/abs/2611.20671v1",
+    "published": "2026-11-16",
+    "raw_path": "data/_raw/masta-a-feedback-scheduled-multi-agent-system-fo-f05bd24b45.txt",
+    "source_id": null,
+    "source_rank": 72.0,
+    "discovered_via": "rss",
+    "source_name": "NeurIPS (via arXiv)",
+    "source_topics": [],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "abstention-direction-in-large-language-models-me-8b56de4c99",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "title": "Paper finds shared activation directions behind LLM abstention across three causes",
+    "source_url": "https://arxiv.org/abs/2611.20441",
+    "summary": "Abstention means a language model withholds an answer because of uncertainty or safety risk. Earlier work studied the internal refusal direction only for harmful requests. This paper builds matched query pairs for ambiguity, knowledge limits and human values, computes an abstention direction for each, and shows that steering middle layers raises or lowers abstention in all three. The directions also affect each other, which suggests a shared component. This is model-internals research with little direct use for agent builders or defenders.",
+    "lessons": [
+      {
+        "point": "The refusal-direction method was extended from harmful requests to ambiguity and knowledge limits using counterfactual pairs that differ only in the abstention-inducing factor.",
+        "excerpt": "we construct counterfactual pairs that share a template and differ only in the abstention-inducing factor",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Steering activations in middle layers changed abstention for all three causes.",
+        "excerpt": "Activation steering experiments show that intervening in middle layers increases or decreases abstention across all three perspectives.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Steering one cause also moved the others, pointing to a common directional component.",
+        "excerpt": "steering yields cross-perspective effects, indicating that the abstention directions share a common directional component",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Interesting interpretability result, but it offers no direct change to harness, agent or defensive practice; track it as background.",
+    "tags": [
+      "interpretability",
+      "abstention",
+      "refusal-direction",
+      "activation-steering",
+      "arxiv"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Background reading only",
+      "detail": "No immediate action. If you work on model internals, the paper's counterfactual-pair recipe for computing a direction from a difference in mean activations is reusable for other behaviors. Only the abstract was available."
+    },
+    "scores": {
+      "novelty": 40.0,
+      "relevance": 15,
+      "newness": 7,
+      "credibility": 48.1,
+      "composite": 25.46,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "Refusal-direction (Arditi et al.) style work already referenced in ai-security.json and archive.json; this paper extends it to ambiguity and knowledge-limit abstention, with only a loosely related abstention mention in ai-research.json.",
+    "related_claims": [],
+    "article_url": "https://arxiv.org/abs/2611.20441",
+    "published": "2026-11-16",
+    "raw_path": "data/_raw/abstention-direction-in-large-language-models-me-8b56de4c99.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 48.1,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "source_topics": [
+      "ai-research"
+    ],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: summary_sentences 5 > 4"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "title": "Anthropic describes presenting MCP servers as code APIs to save tokens",
+    "source_url": "https://www.anthropic.com/research/code-execution-with-mcp",
+    "takeaway": "Code execution cuts MCP token cost, but the agent-written code then needs sandboxing, limits and monitoring.",
+    "summary": "Anthropic says loading every MCP tool definition and passing every result through the model wastes context, and letting agents write code against a file tree of tools cut one example from 150,000 tokens to 2,000. The post warns that this needs a secure execution environment, and the raw text dates the post to 2025-11-04 while the tracker lists 2026-10-18.",
+    "lessons": [
+      {
+        "point": "The post is open about the security cost of running agent-generated code.",
+        "excerpt": "These infrastructure requirements add operational overhead and security considerations that direct tool calls avoid.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "code-execution-with-mcp-a007f8bbe9",
+    "article_url": "https://www.anthropic.com/research/code-execution-with-mcp",
+    "published": "2026-10-18",
+    "raw_path": "data/_raw/code-execution-with-mcp-a007f8bbe9.txt",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 70.8,
+    "discovered_via": "sitemap",
+    "source_name": "Anthropic Research",
+    "id": "anthropic-describes-presenting-mcp-servers-as-co-59c8720057",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident",
+        "rce"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.8,
+      "composite": 10.62,
+      "scored_at": "2026-10-24T08:21:16+00:00"
+    },
+    "previous_slugs": [
+      "anthropic-describes-presenting-mcp-servers-as-code-apis-so-a"
+    ]
   }
 ]

@@ -12,7 +12,7 @@
     "curated": 0
   },
   "github_query:mcp-protocol-or-mcp-specification": {
-    "ingested": 23,
+    "ingested": 24,
     "curated": 0
   },
   "github_query:mcp-server-security-scanner": {
@@ -24,15 +24,15 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 43,
+    "ingested": 45,
     "curated": 6
   },
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
-    "ingested": 1,
+    "ingested": 3,
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 70,
+    "ingested": 74,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -48,7 +48,7 @@
     "curated": 2
   },
   "research_index:https-www-anthropic-com-news": {
-    "ingested": 18,
+    "ingested": 19,
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
@@ -112,7 +112,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 41,
+    "ingested": 43,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -132,7 +132,7 @@
     "curated": 0
   },
   "rss:https-huggingface-co-blog-feed-xml": {
-    "ingested": 15,
+    "ingested": 16,
     "curated": 1
   },
   "rss:https-labs-watchtowr-com-rss": {
@@ -188,7 +188,7 @@
     "curated": 1
   },
   "rss:https-socket-dev-api-blog-feed-atom": {
-    "ingested": 4,
+    "ingested": 5,
     "curated": 0
   },
   "rss:https-sourcegraph-com-blog-rss-xml": {
@@ -212,7 +212,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 28,
+    "ingested": 29,
     "curated": 2
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -248,8 +248,12 @@
     "curated": 1
   },
   "rss:https-www-microsoft-com-en-us-security-blog-feed": {
-    "ingested": 36,
+    "ingested": 37,
     "curated": 7
+  },
+  "rss:https-www-nist-gov-news-events-news-rss-xml": {
+    "ingested": 1,
+    "curated": 0
   },
   "rss:https-www-philschmid-de-rss": {
     "ingested": 3,
@@ -288,7 +292,7 @@
     "curated": 0
   },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
-    "ingested": 7,
+    "ingested": 8,
     "curated": 0
   },
   "youtube:uce8j61abyduptdtjitd2vea": {

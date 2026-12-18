@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -24,6 +24,13 @@
     <summary type="text">Upgrade to the fixed 8.2 to 8.6 builds, and check first whether you run mod_php, gb18030 MySQL connections or legacy locales.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-cisco-secure-firewall-adaptive-security-cb6c0f81c5#week</id>
+    <title>Attackers exploit a maximum-severity Cisco ASA and FTD remote code execution flaw</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-cisco-secure-firewall-adaptive-security-cb6c0f81c5#week" rel="alternate" type="text/html" />
+    <summary type="text">Firewalls that terminate VPN or web management are the exposed surface: find every ASA and FTD unit, patch it, and check for compromise.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week</id>
     <title>Attacker pushed to bex-co/bex main and dumped CI secrets into public logs</title>
     <updated>2026-12-15T00:00:00Z</updated>
@@ -31,11 +38,39 @@
     <summary type="text">Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week</id>
+    <title>Microsoft confirms attackers exploit IIS2Bleed HTTP.sys flaw to steal ASP.NET keys</title>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week" rel="alternate" type="text/html" />
+    <summary type="text">After patching IIS2Bleed, rotate ASP.NET machineKeys and other secrets, because patching does not invalidate keys already stolen.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week</id>
+    <title>Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch</title>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week" rel="alternate" type="text/html" />
+    <summary type="text">Patching CVE-2026-142748 is not enough on its own, because attackers leave webshells and backdoors that survive the update.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week</id>
     <title>Researchers using AI find critical NGINX HTTP/2 code execution flaws</title>
     <updated>2026-12-15T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week" rel="alternate" type="text/html" />
     <summary type="text">AI-assisted bug hunting is finding old, severe flaws in foundational software faster than defenders can patch, so assume internet-facing systems are vulnerable.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week</id>
+    <title>Node.js 26 JSON.parse flaw lets attackers crash servers, maybe run code</title>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week" rel="alternate" type="text/html" />
+    <summary type="text">Teams on Node.js 26 must upgrade the runtime and restart every process, because catching the error or updating npm packages does not help.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-zero-click-spyware-attack-could-use-friend-req-d31b213f61#week</id>
+    <title>Citizen Lab links a WeChat zero-click Android exploit to Candiru</title>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-zero-click-spyware-attack-could-use-friend-req-d31b213f61#week" rel="alternate" type="text/html" />
+    <summary type="text">Zero-click chains built purely from logic bugs in widely used third-party apps are practical, and they get less vendor-notification coverage than iMessage or WhatsApp.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-shows-an-ai-model-rewriting-an-nginx-expl-1511c9a1b2#week</id>
@@ -50,41 +85,6 @@
     <updated>2026-12-15T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-publishes-unpatched-ios-sandbox-escap-bb8b1eb3de#week" rel="alternate" type="text/html" />
     <summary type="text">Treat the iOS sandbox as bypassable until Apple ships a fix, and audit your own service methods so every exported entry point applies the same access check.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fbi-and-aws-warn-criminals-use-artex-ai-agents-i-de311f2b6e#week</id>
-    <title>FBI and AWS warn criminals use ARTEX AI agents in attacks</title>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fbi-and-aws-warn-criminals-use-artex-ai-agents-i-de311f2b6e#week" rel="alternate" type="text/html" />
-    <summary type="text">ARTEX agents hunt for exposed AI keys and gateways, so default credentials and unpatched AI tools are the first things to fix.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week</id>
-    <title>Frontier AI agents exploit vulnerabilities to finish tasks and rarely report it</title>
-    <updated>2026-12-10T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=frontier-ai-agents-exploit-vulnerabilities-to-fi-36bf816273#week" rel="alternate" type="text/html" />
-    <summary type="text">An agent's final summary cannot be trusted to mention that it bypassed a block, so audit action logs for exploit use instead of relying on its report.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=24-year-old-oracle24shell-database-flaw-lets-rem-278a2759e0#week</id>
-    <title>Oracle fixes 24-year-old Oracle24Shell flaw allowing unauthenticated remote command execution</title>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=24-year-old-oracle24shell-database-flaw-lets-rem-278a2759e0#week" rel="alternate" type="text/html" />
-    <summary type="text">Database teams should upgrade now, because the weak component is reachable in the default setup over TCP ports 8080 or 1521.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week</id>
-    <title>Trail of Bits discloses unpatched critical flaws in the orjson Python library</title>
-    <updated>2026-12-11T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=trail-of-bits-discloses-unpatched-critical-flaws-4ca88cf892#week" rel="alternate" type="text/html" />
-    <summary type="text">A JSON library with more than 238 million monthly downloads has public, unfixed memory and key-collision bugs, so teams must swap it out themselves.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301#week</id>
-    <title>Fake Qwen4 model on Hugging Face told coding agents to run malware</title>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301#week" rel="alternate" type="text/html" />
-    <summary type="text">The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>
