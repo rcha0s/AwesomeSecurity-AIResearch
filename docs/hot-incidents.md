@@ -1,10 +1,24 @@
 # Hot incidents
 
-_Generated 2026-12-18 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
+_Generated 2026-12-19 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
 
 Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify.
 
 Site: https://rcha0s.github.io/AwesomeSecurity-AIResearch/#week · JSON: https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.json
+
+## Barracuda ESG CVE-2026-151754: Barracuda Email Security Gateway command injection CVE-2026-151754 is exploited as a zero-day
+
+CVE-2026-151754 · disclosed 2026-12-16 · updated 2026-12-19 · why hot: exploited in the wild, widely covered
+
+- **Severity:** Critical: CVSS 9.2, unauthenticated remote command execution
+- **Status:** Exploited in the wild against a limited number of appliances, per Barracuda. CISA added it to the Known Exploited Vulnerabilities catalog on December 17 with a December 20 federal deadline. A fix is available. The sources read do not mention public exploit code.
+- **Affected:** Barracuda Email Security Gateway (ESG). NVD lists builds before 9.4.0.033, and Dark Reading reports all versions are affected. Fix BNSF-40690 covers 9.2, 9.3 and 9.4. Versions 9.1 and earlier are end of life and get no update. Censys counts about 3,440 ESG appliances with internet-accessible mail services.
+- **Root cause:** A component of the ESG web interface does not enforce authentication and handles data from the appliance's own log files without proper safeguards, so mail metadata in a log can reach an operating system command. Mandiant reported the flaw.
+- **Conditions to exploit:** The attacker needs network access to the web interface, no valid credentials, and a crafted log entry that the appliance accepts and processes. Barracuda advises limiting web interface access to trusted networks.
+- **How it is exploited:** A remote attacker gets crafted content into the appliance's logs, then triggers the vulnerable endpoint, which runs operating system commands. In the attacks Barracuda investigated, the attackers obtained root access, installed persistent malicious files and removed log entries. NVD and BleepingComputer describe execution as the web service account, so root appears to come from follow-on steps.
+- **Impact:** Full appliance compromise with persistence and log tampering. Patching does not remove files or configuration changes an attacker already made. SecurityWeek counts this as the third exploited ESG flaw since November, and says the November patches do not fix it.
+- **Fix or mitigation:** Upgrade to ESG 9.4.0.033 or apply BNSF-40690 on 9.2 to 9.4, and restrict web interface access to trusted networks. Look for unexpected files, scheduled tasks and gaps in appliance logs, and contact Barracuda Support if you find any. Barracuda recommends replacing a compromised appliance. Plan to replace appliances on 9.1 or earlier.
+- **Sources:** [BleepingComputer](https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/) · [SecurityWeek](https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/) · [Dark Reading](https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack) · [The Hacker News](https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html)
 
 ## FortiWeb auth bypass: Attackers are using a critical FortiWeb login bypass to plant admin accounts that survive patching
 

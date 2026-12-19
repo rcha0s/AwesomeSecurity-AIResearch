@@ -26,7 +26,7 @@ On December 15, 2026, someone using the maintainer's GitHub push credential comm
 
 **Topic:** Product Security  ·  **Domain:** Software Supply Chain  
 **Source:** [StepSecurity](https://www.stepsecurity.io/blog/bex-co-bex-compromise)  ·  **Retrieved:** 2026-12-15  
-**Scores:** Newness 37 · Novelty 65 · Relevance 90 · Credibility 56 · **Composite 64** _(each 0-100)_  
+**Scores:** Newness 35 · Novelty 65 · Relevance 90 · Credibility 56 · **Composite 64** _(each 0-100)_  
 **Tags:** `github-actions`, `ci-cd`, `secret-exfiltration`, `log-redaction`, `kubernetes`, `branch-protection`, `credential-theft`, `account-compromise`  
 **Also reported by:** [Socket](https://socket.dev/blog/bex-compromise?utm_medium=feed), [The Hacker News](https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html) _(+2 corroborating)_  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: product-security.json (Aikido on HashiCorp bot accounts) already records encoding values before printing to defeat GitHub log masking; wfx covers CI secret theft. Patching the project's own redactor, then probe, network exfil and log exfil stages, has no equivalent in the data.
