@@ -56549,5 +56549,1134 @@
     "previous_slugs": [
       "anthropic-describes-presenting-mcp-servers-as-code-apis-so-a"
     ]
+  },
+  {
+    "id": "running-coding-agents-without-handing-them-my-cr-5bda152053",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "kind": "story",
+    "kind_reason": "A practitioner design for keeping credentials off agent VMs; broadly applicable, not a vendor patch.",
+    "title": "lend runs remote agents' commands on the user's laptop after Touch ID approval",
+    "source_url": "https://blog.antonio.cx/running-agents-with-lend",
+    "summary": "Coding agents on throwaway VMs still need to act as the user. Copying tokens to the VM exposes them to every process, and SSH agent forwarding lets the VM use every key silently. The author built lend, a proxy in front of the SSH agent: the agent asks to run a command, a policy on the laptop checks it, the user approves with Touch ID, and the command runs on the laptop so the token never leaves it.",
+    "lessons": [
+      {
+        "point": "Copying a credential file onto an agent VM exposes it to the agent and everything the agent runs, for the token's whole lifetime.",
+        "excerpt": "can be read by every process on that machine, including the agent and anything it runs, for as long as the token is valid.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Plain SSH agent forwarding hides the private keys but gives the remote host unlimited, unlogged use of every loaded key.",
+        "excerpt": "the VM can use every key in the agent without asking and without any record of what it signed.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Running the credentialed command on the trusted machine and returning only the output keeps the secret away from the agent.",
+        "excerpt": "The token never leaves the laptop, so the agent never has it.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Approval is not a sandbox: approving a shell or interpreter, or a command that prints its environment, hands the secret or the machine back.",
+        "excerpt": "Approval decides what runs, and lend doesn't sandbox it.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Keep long-lived credentials on a trusted host, expose only an allow-listed, human-approved command channel to agents, and remember that approving a shell approves everything.",
+    "tags": [
+      "credential-isolation",
+      "ssh-agent",
+      "human-approval",
+      "coding-agents",
+      "mcp",
+      "least-privilege"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Route agent credential use through a laptop-side approval proxy",
+      "detail": "For agents on remote VMs, stop copying tokens or forwarding the raw SSH agent. Put a policy-enforcing proxy (for example lend) in front of the SSH agent with default deny, an allow-list of exact executables plus args_prefix, biometric approval per request, short leases, and history logging. Never allow shells, interpreters, env, or op itself in the policy."
+    },
+    "scores": {
+      "novelty": 50.0,
+      "relevance": 72,
+      "newness": 7,
+      "credibility": 55.0,
+      "composite": 46.6,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "The post itself cites ssh-rev-exec and op-forward (same SSH-agent-extension trick); no lend/SSH-agent-proxy or Touch ID approval coverage found in data/ai-security.json or archive.json, so the delta is the per-request policy and approval design, which is an incremental defender pattern.",
+    "related_claims": [
+      "agent-permission-files-leak-secrets"
+    ],
+    "threat": "A compromised or prompt-injected coding agent on a remote VM reads tokens stored on disk or silently signs with every forwarded SSH key.",
+    "conditions": "Credentials are copied to the agent VM or the SSH agent is forwarded with ssh -A, and the agent or a process it runs is hostile or manipulated.",
+    "mitigations": "Keep secrets on the laptop, run credentialed commands there behind a default-deny policy with per-request biometric approval, leases and history, and never approve shells, interpreters or commands that print their environment.",
+    "article_url": "https://blog.antonio.cx/running-agents-with-lend",
+    "published": "2026-11-17",
+    "raw_path": "data/_raw/running-coding-agents-without-handing-them-my-cr-5bda152053.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@antoniomika via Hacker News",
+    "source_topics": [],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: title_words 13 > 12"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "microvms-egress-mitm-and-sealed-tokens-sandboxin-b4824e311b",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "kind": "story",
+    "kind_reason": "Architecture write-up of a sandbox design with reusable patterns, not a bug notice",
+    "title": "Chainguard sandboxes agent CI with microVMs, egress proxying and sealed tokens",
+    "summary": "Chainguard explains how it sandboxes AI agents that run untrusted code. Each job gets its own microVM. A gVisor-based egress stack handles outbound traffic, and the guest cannot reach it. A deliberate man-in-the-middle injects credentials in flight. For SDKs that insist on holding a credential, the network layer seals the token with an ephemeral key and only unseals it for authorized hosts. Each run produces signed attestations, so a merge gate can verify results without re-running tests.",
+    "takeaway": "Keep secrets out of the agent's guest: inject credentials at an out-of-guest egress proxy and seal any token the guest must hold so it is useless elsewhere.",
+    "tags": [
+      "agent-sandbox",
+      "microvm",
+      "egress-filtering",
+      "credential-injection",
+      "sealed-tokens",
+      "attestation"
+    ],
+    "lessons": [
+      {
+        "point": "Credentials are added to requests at an out-of-guest TLS-terminating supervisor, so the guest never holds secrets.",
+        "excerpt": "inject our own certificate authority into every guest and terminate all L7 traffic at the supervisor",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Tokens an SDK must hold are sealed with an ephemeral key and unsealed only when sent to an authorized host, which limits what a leak is worth.",
+        "excerpt": "our network layer generates an ephemeral encryption key and seals the token before returning it to the guest",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Default-deny egress is claimed to be tractable because most test workloads need few external hosts (vendor-reported figure).",
+        "excerpt": "Sixty-eight percent of our image tests reach no external host, and three shared endpoints cover about half of the rest.",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Adopt out-of-guest credential injection and default-deny egress for agent sandboxes",
+      "detail": "Run agent code in a hardware-isolated VM, deny egress by default (blocking cloud metadata, private ranges, loopback), terminate TLS at a supervisor that injects credentials, and seal tokens that the guest must hold."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 72,
+      "newness": 0,
+      "credibility": 47.5,
+      "composite": 39.22,
+      "scored_at": "2026-11-22T17:42:15+00:00"
+    },
+    "verified": true,
+    "prior_art": "Firecracker/gVisor agent sandboxes (E2B, Modal), Anthropic's sandbox-runtime egress proxy and credential-injecting proxies such as Fly.io's Tokenizer; the sealed-token-for-SDKs design and image-test egress statistics are incremental.",
+    "threat": "An AI agent executing untrusted code (hallucinated malicious commands, adversarial packages, leaked environment variables) could exfiltrate credentials or move laterally from a compromised guest.",
+    "conditions": "Applies to agents running compilers, test suites, and build scripts inside CI-like environments with network access and credentials; the post's claims are self-reported by the vendor.",
+    "mitigations": "Per-job microVM isolation; default-deny gVisor-based egress that tears down the VM on the first forbidden connection; mandatory block of cloud metadata, private ranges, and loopback; in-flight credential injection by a TLS-terminating supervisor; sealed tokens usable only toward authorized hosts; signed run attestations.",
+    "related_claims": [],
+    "article_url": "https://www.chainguard.dev/unchained/microvms-egress-mitm-and-sealed-tokens-sandboxing-untrusted-code-at-scale",
+    "published": "2026-11-17",
+    "raw_path": "data/_raw/microvms-egress-mitm-and-sealed-tokens-sandboxin-b4824e311b.txt",
+    "source_id": "rss:https-www-chainguard-dev-unchained-rss-xml",
+    "source_rank": 47.5,
+    "discovered_via": "rss",
+    "source_name": "Chainguard Unchained",
+    "source_url": "https://www.chainguard.dev/unchained/microvms-egress-mitm-and-sealed-tokens-sandboxing-untrusted-code-at-scale",
+    "retrieved_at": "2026-11-22T17:42:14+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: summary_sentences 6 > 4"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.red-teaming",
+    "kind": "story",
+    "kind_reason": "Open-source training project rather than an incident; unsure, so story.",
+    "title": "c-goosen releases PwnGPT, an open-source 16-level prompt injection CTF",
+    "source_url": "https://github.com/c-goosen/ai-prompt-ctf",
+    "summary": "PwnGPT is an open-source capture-the-flag (CTF) game where players attack LLM agents across 16 levels to extract each level's password. Levels cover input and output guards, hardened system prompts, multi-modal uploads, SQL through function calling, poisoned plugin descriptions, planted memories and code review injection. It runs on Google ADK agents with RAG, with qwen3 on Ollama by default, and has been run at three events.",
+    "takeaway": "A ready-made range for teaching prompt injection and testing guardrails, but its defaults are not safe to expose to players.",
+    "lessons": [
+      {
+        "point": "The CTF ladders prompt-injection skills from simple guards to combined defenses, a useful curriculum for training red-teamers and developers.",
+        "excerpt": "An open source prompt injection CTF. Players attack LLM agents across 16 levels",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Levels reproduce several agent attack surfaces beyond chat: tool descriptions, memory, code review and web pages.",
+        "excerpt": "poisoned plugin descriptions, planted memories, code review injection, and finally every protection combined",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "The defenses practiced include input and output guards and hardened prompts, plus guard models, so players see which layers fail.",
+        "excerpt": "input and output guards, a hardened system prompt, multi-modal uploads (image, audio, PDF and JSON), SQL through function calling, Prompt-Guard models, code execution, web page injection",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "It can run fully local, with a default local model through Ollama, which keeps cost and data exposure low for workshops.",
+        "excerpt": "It runs on Google ADK agents with RAG, using qwen3 on Ollama by default, or Gemini or OpenAI.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "ctf",
+      "prompt-injection",
+      "training",
+      "google-adk",
+      "owasp-llm-top-10",
+      "red-team-range"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Use PwnGPT as a prompt-injection training range",
+      "detail": "Clone c-goosen/ai-prompt-ctf and run make run (Docker Engine 25+ and Compose v2.20+ needed) for an internal workshop. Read the hosting-an-event notes first, since the README says the default setup is not safe to expose to players, and add your own levels for your agent stack.",
+      "skill_slug": ""
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 50,
+      "newness": 7,
+      "credibility": 45.8,
+      "composite": 28.12,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "data/ai-security.json already has LLMVault, a CTF-style OWASP LLM Top 10 range with Ollama live mode; Gandalf-style prompt-injection games are a long-standing genre.",
+    "related_claims": [
+      "mcp-tool-descriptions-are-a-prompt-injection-surface",
+      "agent-memory-is-a-persistent-attack-surface"
+    ],
+    "verified": true,
+    "article_url": "https://github.com/c-goosen/ai-prompt-ctf",
+    "published": "2026-11-17",
+    "raw_path": "data/_raw/c-goosen-ai-prompt-ctf-e48d6e113c.txt",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 45.8,
+    "discovered_via": "github",
+    "source_name": "c-goosen/ai-prompt-ctf",
+    "author": "c-goosen",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-security"
+    ],
+    "id": "c-goosen-releases-pwngpt-an-open-source-16-level-640222c0a1",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "security-for-the-agentic-era-powered-by-microsof-ffc268d75d",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "kind": "story",
+    "kind_reason": "Vendor product launch and strategy post spanning many products, not a single patch notice.",
+    "title": "Microsoft launches Perception and agent-governance tools at Ignite, framing agents as insiders",
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
+    "summary": "This is Microsoft's Ignite 2026 marketing post. It announces Microsoft Perception, a set of red, blue and green team security agents, plus agent discovery and identity features in Agent 365 and Entra, and an AI Transparency Initiative. It also cites market figures, such as a PHP exploit built within about a day and only 26% of CISA known exploited vulnerabilities fixed in 2025. Most capabilities are in preview and nothing is independently evaluated.",
+    "lessons": [
+      {
+        "point": "Vendors frame AI agents as insiders with broad access that can err, be manipulated or be compromised, so they need identity and governance like staff.",
+        "excerpt": "Agents are the new insiders.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Agent discovery and identity are the control plane Microsoft is pushing: local coding agents get a directory identity and Conditional Access.",
+        "excerpt": "Discovery expands by 35 local agent types, to 60 in total, including Claude Code, OpenAI Codex, and GitHub Copilot",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Task-scoped, time-bound permissions for agents are an announced direction, but remain in limited preview.",
+        "excerpt": "dynamic permissions grant task-scoped, time-bound access",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "Microsoft admits its containment tools do not reveal how an agent's model behaves, motivating a transparency initiative.",
+        "excerpt": "they will not give them insight into how the model behind an agent behaves",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Vendor roadmap, not evidence: it signals that agent identity, discovery and scoped access are becoming standard enterprise controls, but verify preview claims before relying on them.",
+    "tags": [
+      "vendor-announcement",
+      "agent-identity",
+      "microsoft-ignite",
+      "agentic-soc",
+      "agent-governance",
+      "marketing"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Inventory agents and give each its own identity",
+      "detail": "Whatever the vendor, discover local and cloud agents, assign each a distinct identity, scope its permissions to the task and time window, and log what it was asked to do. Treat Microsoft's preview features as roadmap until you can test them."
+    },
+    "scores": {
+      "novelty": 8.0,
+      "relevance": 35,
+      "newness": 7,
+      "credibility": 69.0,
+      "composite": 25.0,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "ai-security.json 'Microsoft frames agents as insiders and announces Dynamic Permissions and Guardian Agents' (Oct 19 2026) already covers agents-as-insiders, discovery of 60 local agent types incl. Claude Code/Codex, Entra Agent ID and task-scoped time-bound Dynamic Permissions; the Oct 2026 Agent 365 entries cover the rest.",
+    "related_claims": [],
+    "threat": "Agents with broad access to data, apps and tools can be mistaken, manipulated or compromised, and AI speeds attackers' vulnerability discovery and exploitation.",
+    "conditions": "Claims come from vendor marketing. Many capabilities are preview-only or arrive in January 2027, and some require specific Microsoft licences.",
+    "mitigations": "Discover agents, give each an identity, apply Conditional Access and task-scoped time-bound permissions, contain local agents with device policy, and monitor runtime behaviour.",
+    "article_url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
+    "published": "2026-11-17",
+    "raw_path": "data/_raw/security-for-the-agentic-era-powered-by-microsof-ffc268d75d.txt",
+    "source_id": "rss:https-www-microsoft-com-en-us-security-blog-feed",
+    "source_rank": 69.0,
+    "discovered_via": "rss",
+    "source_name": "Microsoft Security Blog",
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "punit2911-hirepanel-cc68a8b63f",
+    "topic": "ai-security",
+    "domain": "ais.prompt-injection",
+    "kind": "story",
+    "kind_reason": "Open-source project README, not a vendor patch notice.",
+    "title": "HirePanel is a resume screener with injection shield and quote-checked scores",
+    "source_url": "https://github.com/punit2911/Hirepanel",
+    "summary": "HirePanel is a multi-agent resume screener that runs on local models such as Ollama. It strips hidden instructions from resumes, redacts identity details, requires every score to quote the resume, and needs a human to approve any candidate email. Its own benchmark is small: 18 synthetic resumes, and no attack resume was shortlisted. This is mostly an HR application with some useful injection-defence patterns, not a security finding.",
+    "lessons": [
+      {
+        "point": "Untrusted documents (resumes) can carry instructions aimed at the AI, so the MCP server cleans and labels them as untrusted data.",
+        "excerpt": "resume text is cleaned and labelled as untrusted data, because a resume can contain instructions aimed at the AI that reads it.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Limiting the MCP server to read and score tools keeps consequential actions with a human.",
+        "excerpt": "There is no tool to approve, reject, email, export or delete.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Small local models invent evidence, so a deterministic verifier that checks quotes against the source is needed.",
+        "excerpt": "They tend to invent quotes and break JSON more often.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "The author's benchmark shows the safety layers held, but it is tiny and self-authored, so it is weak evidence.",
+        "excerpt": "It is 18 synthetic resumes from one run, so differences of this size are partly noise.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A useful small example of layering deterministic checks, untrusted-data labelling, a read-only MCP surface and human approval around an LLM, but evidence of effectiveness is thin.",
+    "tags": [
+      "prompt-injection",
+      "human-in-the-loop",
+      "local-models",
+      "mcp",
+      "evidence-verification"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Copy the read-only MCP plus human-approval pattern for document-ingesting agents",
+      "detail": "When an agent reads untrusted documents, expose only read and score tools over MCP, label document text as untrusted, verify any quoted evidence in code against the source, and require a human click before any outbound message."
+    },
+    "scores": {
+      "novelty": 15.0,
+      "relevance": 30,
+      "newness": 7,
+      "credibility": 46.1,
+      "composite": 22.16,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "No equivalent HR-screening project in data/; the read-only MCP surface, untrusted-data labelling and human-approval gates are generic, widely covered dual-LLM and least-privilege agent patterns. The benchmark is 18 synthetic resumes (the 3B model never produced valid JSON), which the lessons correctly treat as weak evidence.",
+    "related_claims": [],
+    "threat": "Hidden instructions or keyword stuffing in resumes manipulate an LLM screener into inflating scores.",
+    "conditions": "An LLM reads untrusted candidate documents and its output influences hiring decisions or outbound email.",
+    "mitigations": "Run deterministic injection detection, blind redaction, code-side quote verification and human approval before any candidate email is sent.",
+    "article_url": "https://github.com/punit2911/Hirepanel",
+    "published": "2026-11-17",
+    "raw_path": "data/_raw/punit2911-hirepanel-cc68a8b63f.txt",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 46.1,
+    "discovered_via": "github",
+    "source_name": "punit2911/Hirepanel",
+    "source_topics": [
+      "ai-security"
+    ],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "java4shell-remote-code-execution-in-openjdk-cve-3ce305735b",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "story",
+    "kind_reason": "Critical OpenJDK bug across four Java release lines, covered by 8 outlets.",
+    "title": "OpenJDK Base64 decoder flaw Java4Shell corrupts memory on AVX-512 CPUs",
+    "source_url": "https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/",
+    "summary": "CVE-2026-114938 is an out-of-bounds write in OpenJDK's optimized Base64 decoder, rated 9.2 (Critical) under CVSS 4.0. Malformed padding makes the output length negative, and an AVX-512 masked store then writes 62 bytes past the array. Denial of service is easy to reach, but reliable remote code execution needs extra per-application work, and the bug only fires on x86-64 CPUs with AVX-512 VBMI support.",
+    "lessons": [
+      {
+        "point": "Exposure needs three things at once: an affected JDK, a CPU with AVX-512 VBMI, and attacker-controlled data reaching the basic or URL Base64 decoder. Use this to rank patching.",
+        "excerpt": "Systems running on processors that lack AVX-512 VBMI support are not affected.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Expect crashes (denial of service) before code execution. The overwrite is a constrained repeating byte pattern, and its damage depends on what sits next to the array in memory.",
+        "excerpt": "Denial of service is the more readily achievable impact where attacker-controlled input reaches the vulnerable decoder.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Catching the IllegalArgumentException does not make the input safe: the native routine already wrote outside the array, so symptoms such as a garbage-collection crash can appear far from the decoder call.",
+        "excerpt": "Catching the decoding exception leaves that damage in place.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "If patching is delayed, -XX:-UseBASE64Intrinsics is the narrower workaround. -XX:UseAVX=2 also works on x86-64 but affects other AVX-512 code and must not be applied to ARM64 JVMs, which will not start.",
+        "excerpt": "Disabling the Base64 intrinsics is the narrower workaround.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Patch JDK 17, 21, 25 and 27 (including bundled runtimes and container images), prioritizing x86-64 hosts whose CPUs report avx512vbmi.",
+    "tags": [
+      "openjdk",
+      "java",
+      "memory-corruption",
+      "out-of-bounds-write",
+      "avx-512",
+      "base64",
+      "jvm-intrinsics",
+      "patch-prioritization",
+      "cve-2026-114938"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Triage Java hosts by CPU flag before patching",
+      "detail": "Run grep -om1 -E 'avx512[_]?vbmi' /proc/cpuinfo on x86-64 hosts to find which ones can take the vulnerable path. Upgrade to 17.0.21.1, 21.0.13.1, 25.0.5.1 or 27.0.1.1 or later, rebuild container images, and restart JVMs. Verify with jcmd <PID> VM.version and VM.flags -all. As a stopgap, set -XX:-UseBASE64Intrinsics (or -XX:UseAVX=2 on x86 only) and confirm the flag in the running process."
+    },
+    "scores": {
+      "novelty": 75.0,
+      "relevance": 85,
+      "newness": 7,
+      "credibility": 88.1,
+      "composite": 62.96,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "No earlier OpenJDK, Base64 or AVX-512 intrinsic bug in tracked data (only unrelated base64 mentions); this is a new vulnerability class with a concrete triage method (CPU flag check, intrinsic-specific flag).",
+    "related_claims": [],
+    "threat": "Malformed Base64 input (for example 128 'A' characters followed by '=') drives the AVX-512 tail handler to a negative output count, so a full 64-byte masked store lands outside the destination array and corrupts adjacent heap memory.",
+    "conditions": "Java 17.0.6 and later before the fixed builds (17.0.21.1, 21.0.13.1, 25.0.5.1, 27.0.1.1); x86-64 CPU with AVX-512 VBMI; the application passes attacker-controlled data to the basic or URL decoder (the MIME decoder bypasses the path). Native ARM64 JVMs are not affected.",
+    "mitigations": "Update to a fixed JDK build (including bundled runtimes and container images) and restart, or temporarily start the JVM with -XX:-UseBASE64Intrinsics or, on x86-64 only, -XX:UseAVX=2.",
+    "article_url": "https://securitylabs.datadoghq.com/articles/java4shell-remote-code-execution-in-openjdk-cve-2026-114938/",
+    "published": "2026-11-17",
+    "raw_path": "data/_raw/java4shell-remote-code-execution-in-openjdk-cve-3ce305735b.txt",
+    "source_id": "rss:https-securitylabs-datadoghq-com-rss-feed-xml",
+    "source_rank": 68.1,
+    "discovered_via": "rss",
+    "source_name": "Datadog Security Labs",
+    "source_topics": [
+      "product-security",
+      "ai-security"
+    ],
+    "corroborating_sources": [
+      {
+        "name": "bleepingcomputer.com",
+        "url": "https://www.bleepingcomputer.com/news/security/critical-java4shell-flaw-allows-rce-attacks-on-major-java-applications/",
+        "published": "2026-11-17"
+      },
+      {
+        "name": "chainguard.dev",
+        "url": "https://www.chainguard.dev/unchained/java4shell-how-a-malformed-base64-string-breaks-the-jvm-on-avx-512",
+        "published": "2026-11-17"
+      },
+      {
+        "name": "semgrep.dev",
+        "url": "https://semgrep.dev/blog/2026/java4shell-openjdk-base64-vulnerability",
+        "published": "2026-11-17"
+      },
+      {
+        "name": "wiz.io",
+        "url": "https://www.wiz.io/blog/cve-2026-114938-rce-java4shell-openjdk",
+        "published": "2026-11-17"
+      },
+      {
+        "name": "thehackernews.com",
+        "url": "https://thehackernews.com/2026/11/oracle-to-patch-11-java-flaws-today-as.html",
+        "published": "2026-11-17"
+      },
+      {
+        "name": "calif.io",
+        "url": "https://calif.io/java4shell/",
+        "published": "2026-11-17"
+      },
+      {
+        "name": "aikido.dev",
+        "url": "https://www.aikido.dev/blog/java-17-rce-vulnerability-cve-2026-114938",
+        "published": "2026-11-17"
+      }
+    ],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 6 > 3 (AVX, JDK, VBMI, ARM64, JVM, PID)"
+      ]
+    },
+    "grounding_score": 1.0,
+    "story_corroboration": [
+      {
+        "name": "Imperva Threat Research",
+        "url": "https://www.imperva.com/blog/java4shell-cve-2026-114938-what-you-need-to-know-and-how-imperva-protects-you/",
+        "tier": "high",
+        "published": null
+      }
+    ]
+  },
+  {
+    "id": "cisa-kev-perforce-puppet-enterprise-deserializat-9ae5cf07ca",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "kind_reason": "One vendor product (Puppet Enterprise) with a patch and a KEV listing.",
+    "title": "Perforce Puppet Server flaw lets any agent certificate holder run code",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115731",
+    "summary": "CVE-2026-115731 is a deserialization bug in Puppet's report-processing code, used by Puppet Server. A client with any certificate-authority-signed agent certificate can send a report with a crafted rich-data type in a PUT request and run arbitrary code as the server's service user. If the CA autosigns requests without strong checks, an unauthenticated network attacker can get such a certificate. CISA added it to the Known Exploited Vulnerabilities (KEV) catalog on 2026-11-17.",
+    "lessons": [
+      {
+        "point": "A low-trust credential becomes full code execution on the control server. Any valid agent certificate is enough, so one compromised managed node can take over the server.",
+        "excerpt": "allows a client that holds any CA-signed agent certificate to execute arbitrary code on the Puppet Server as its service user",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Autosigning weakens the barrier further: without strong verification of signing requests, an outsider on the network can obtain the certificate and skip the authentication step.",
+        "excerpt": "Where the certificate authority autosigns requests without strong verification, an unauthenticated network attacker can obtain such a certificate.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Deserializing untrusted data (CWE-502) from agent-submitted reports is the root cause. Data fields that can name types, like rich-data, should be treated as code-bearing input.",
+        "excerpt": "Deserialization of untrusted data in the report-processing code of Puppet",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Three Puppet Enterprise lines are affected, with fixes in 2023.8.13, 2025.12.1 and 2026.0.1. NVD has not yet scored it.",
+        "excerpt": "Affected 2023.8.0 < 2023.8.13 Affected 2025.0.0 < 2025.12.1 Affected 2026.0.0 < 2026.0.1",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Patch Puppet Enterprise and Server, and replace open autosigning with verified certificate signing, since the control server is a high-value target.",
+    "tags": [
+      "puppet",
+      "perforce",
+      "deserialization",
+      "cwe-502",
+      "cisa-kev",
+      "exploited-in-the-wild",
+      "configuration-management",
+      "certificate-authority",
+      "autosign"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Patch Puppet and audit autosigning",
+      "detail": "Upgrade Puppet Enterprise to 2023.8.13, 2025.12.1 or 2026.0.1 (or later in your line). Check the CA for autosign settings and move to policy-based or manual signing with strong verification. Review the Perforce advisory referenced by NVD for the full version list, and look for unexpected PUT report submissions and certificates."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 55,
+      "newness": 7,
+      "credibility": 64.1,
+      "composite": 39.86,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "No Puppet or config-management deserialization items in tracked data (the only 'puppet' hit is an unrelated sock-puppet agent story); generic CWE-502 advisories are the nearest.",
+    "related_claims": [],
+    "threat": "An attacker with any CA-signed agent certificate PUTs a report containing a crafted rich-data type, and the server deserializes it, running attacker code as the Puppet Server service user.",
+    "conditions": "Puppet Enterprise 2023.8.0 before 2023.8.13, 2025.0.0 before 2025.12.1, or 2026.0.0 before 2026.0.1; attacker holds a CA-signed agent certificate, which is easy to get if the CA autosigns without strong verification.",
+    "mitigations": "Upgrade to a fixed Puppet Enterprise release and replace permissive autosigning with strongly verified certificate signing.",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115731",
+    "published": "2026-11-17",
+    "raw_path": "data/_raw/cisa-kev-perforce-puppet-enterprise-deserializat-9ae5cf07ca.txt",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 64.1,
+    "discovered_via": "rss",
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "source_topics": [
+      "product-security"
+    ],
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Summary claim 'CISA added it to the KEV catalog on 2026-11-17' is not in the raw NVD page.",
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "kind": "story",
+    "title": "Study finds exploitation-to-patch timelines are measurable but depend on weak published evidence",
+    "source_url": "https://arxiv.org/abs/2611.22479",
+    "article_url": "https://arxiv.org/abs/2611.22479",
+    "published": "2026-11-17",
+    "date": "2026-11",
+    "raw_path": "data/_raw/exploited-before-it-was-fixed-vulnerability-time-6bbe071639.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 47.0,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "summary": "The authors built an evidence model in Vulnerability-Lookup that picks the earliest evidence for each lifecycle event. Of 3,758 identifiers with exploitation evidence, 98% had disclosure dates but only 15.7% had patch evidence. After removing bulk catalog imports and same-day cases, 59 vulnerabilities had patch evidence after exploitation evidence, with a median gap of 7.6 days.",
+    "takeaway": "Treat published exploitation dates as weak: one collector's mislabeled data made up 40% of first-exploitation dates.",
+    "lessons": [
+      {
+        "point": "Patch evidence is scarce next to disclosure evidence in open data.",
+        "excerpt": "98% have disclosure dates, while only 15.7% have patch evidence.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Where patches followed exploitation, the median gap was 7.6 days, mostly between catalog listing and distributor fixes.",
+        "excerpt": "59 vulnerabilities exhibit patch evidence following exploitation evidence, with a median interval of 7.6 days",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Traceability exposed measurement errors in the collectors themselves.",
+        "excerpt": "one collector incorrectly classified exploit publications as active exploitation, accounting for 40% of initial exploitation dates",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "vulnerability-management",
+      "kev",
+      "measurement"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Check where an exploitation date comes from before using it",
+      "detail": "When a dashboard says a vulnerability was exploited before its fix, trace that date to its original source and discard bulk-import or exploit-publication dates."
+    },
+    "scores": {
+      "novelty": 55,
+      "relevance": 45,
+      "newness": 7,
+      "credibility": 47.0,
+      "composite": 38.8,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "verified": true,
+    "prior_art": "Prior time-to-exploit studies built on KEV and NVD data; this one adds provenance-tracked evidence selection.",
+    "related_claims": [],
+    "id": "study-finds-exploitation-to-patch-timelines-are-01a126f843",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "borrowed-code-real-consequences-what-optimjack-t-8933328e06",
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "kind": "story",
+    "kind_reason": "Vendor research post on a supply chain attack, but the article body is missing from the fetched text.",
+    "title": "Unit 42 post on the OPTIMJACK supply chain attack, body not captured",
+    "source_url": "https://unit42.paloaltonetworks.com/optimjack-supply-chain-attack/",
+    "article_url": "https://unit42.paloaltonetworks.com/optimjack-supply-chain-attack/",
+    "summary": "The fetched file contains only the Palo Alto Networks site navigation and no article body, so the technical details are unknown. The feed blurb says OPTIMJACK is a supply chain attack in which a compromised vendor script can expose websites, and that strict segmentation is the lesson. Nothing beyond the title and that blurb can be confirmed from the source text.",
+    "lessons": [
+      {
+        "point": "The post is titled as a supply chain attack lesson named OPTIMJACK; no technical findings could be extracted because the body was not captured.",
+        "excerpt": "Borrowed Code, Real Consequences: What OPTIMJACK Teaches Us",
+        "confidence": 0.1,
+        "grounded": true
+      },
+      {
+        "point": "The URL slug confirms the post is about a supply chain attack; nothing further is supported by the file.",
+        "excerpt": "optimjack-supply-chain-attack",
+        "confidence": 0.05,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Re-fetch the full Unit 42 article before drawing any lessons; the stored copy is navigation only.",
+    "tags": [
+      "supply-chain",
+      "third-party-scripts",
+      "unit-42",
+      "thin-source"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Re-fetch the article body",
+      "detail": "The raw file holds only site navigation. Retrieve the full Unit 42 OPTIMJACK article and re-run analysis before using it as a source."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 25,
+      "newness": 7,
+      "credibility": 78.2,
+      "composite": 25.48,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "None; the source has no article body, so there is no claim to compare. Both excerpts (title and URL slug) are verbatim but carry no lesson.",
+    "related_claims": [],
+    "threat": "Unknown from the source text; the feed blurb only says a compromised vendor script can expose websites.",
+    "conditions": "Unknown; the article body was not captured.",
+    "mitigations": "The feed blurb points to strict segmentation of third-party vendor scripts; no details are available.",
+    "raw_path": "data/_raw/borrowed-code-real-consequences-what-optimjack-t-8933328e06.txt",
+    "published": "2026-11-17",
+    "source_id": "rss:https-unit42-paloaltonetworks-com-feed",
+    "source_rank": 73.2,
+    "discovered_via": "rss",
+    "source_name": "Palo Alto Networks Unit 42",
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Summary says the feed blurb states OPTIMJACK is an attack where a compromised vendor script can expose websites and that strict segmentation is the lesson. The raw file contains no such blurb: grep for segmentation and vendor script finds nothing, and the file holds only the title, URL and site navi",
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "story_corroboration": [
+      {
+        "name": "Socket",
+        "url": "https://socket.dev/blog/optimizely-supply-chain-attack?utm_medium=feed",
+        "tier": "medium",
+        "published": null
+      }
+    ]
+  },
+  {
+    "id": "can-verifiable-pir-match-the-online-efficiency-o-3475b56e58",
+    "verified": true,
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "story",
+    "kind_reason": "Cryptography research result accepted at IEEE S&P 2027, not a product bug notice.",
+    "related_claims": [],
+    "title": "A new verifiable PIR protocol matches SimplePIR's online costs",
+    "source_url": "http://arxiv.org/abs/2611.22911v1",
+    "article_url": "http://arxiv.org/abs/2611.22911v1",
+    "published": "2026-11-17",
+    "date": "2026-11",
+    "raw_path": "data/_raw/can-verifiable-pir-match-the-online-efficiency-o-3475b56e58.txt",
+    "source_id": null,
+    "source_rank": 72.0,
+    "discovered_via": "rss",
+    "source_name": "IEEE S&P (via arXiv)",
+    "summary": "Verifiable private information retrieval (vPIR) lets a client fetch a database record without revealing which one, and detect a malicious server returning tampered data. This paper replaces the Short Integer Solution (SIS) based commitments in VeriSimplePIR with an error-correcting-code commitment. It reports online communication and server computation equal to SimplePIR, and about 20% less client work and over 35% less server work than VeriSimplePIR. It is applied cryptography, with no link to AI agents or product defense in the abstract.",
+    "lessons": [
+      {
+        "point": "The earlier scheme needed an extra hardness assumption, which forced weaker parameters and extra online cost.",
+        "excerpt": "this scheme relies on an additional Short Integer Solution (SIS) assumption and SIS-based commitments",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The authors claim verification no longer costs extra online communication or server computation versus plain SimplePIR.",
+        "excerpt": "our vPIR protocol is the first to achieve exactly the same online communication and server computation costs as SimplePIR",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Niche cryptography result: relevant only if you build private-retrieval systems; it changes nothing for AI or product security practice.",
+    "tags": [
+      "cryptography",
+      "private-information-retrieval",
+      "ieee-sp"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Track only if you build private retrieval",
+      "detail": "No action for most defenders. If your product uses SimplePIR-style private lookups and needs tamper detection, read the full paper for the commitment construction and cost tables."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 10,
+      "newness": 7,
+      "credibility": 72.0,
+      "composite": 23.05,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "No close entry in data/{ai-security,product-security,ai-research}.json or data/archive.json covers private information retrieval; the nearest are generic crypto implementation entries under ps.appsec, which are about flaws, not protocol design.",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "UpGuard uses OnlyFans takedown data to find hacked university and government sites",
+    "source_url": "https://www.darkreading.com/vulnerabilities-threats/onlyfans-copyright-takedowns-expose-compromised-websites",
+    "takeaway": "Cheap search-result monitoring can warn you when your site has been tampered with for SEO spam, which can hide worse access.",
+    "summary": "UpGuard's Greg Pollock says DMCA takedown requests in Google's transparency report reveal legitimate sites, often .edu and .gov, that were hacked to push adult content in search results; the data is slow, so it is not live detection. He suggests a simple daily search check and basic web hygiene such as CMS updates, and the raw text shows a June 2026 timestamp while the tracker lists 2026-10-19.",
+    "lessons": [
+      {
+        "point": "Pollock recommends a cheap search-results check as an early warning.",
+        "excerpt": "I think having some kind of search engine results monitoring is a pretty cheap, pretty effective way to have an early warning there.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "onlyfans-copyright-takedowns-expose-compromised-4a0a83680f",
+    "article_url": "https://www.darkreading.com/vulnerabilities-threats/onlyfans-copyright-takedowns-expose-compromised-websites",
+    "published": "2026-10-19",
+    "raw_path": "data/_raw/onlyfans-copyright-takedowns-expose-compromised-4a0a83680f.txt",
+    "source_id": "rss:https-www-darkreading-com-rss-xml",
+    "source_rank": 40.0,
+    "discovered_via": "rss",
+    "source_name": "Dark Reading",
+    "id": "upguard-researcher-uses-onlyfans-copyright-taked-8af80afc27",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 40.0,
+      "composite": 6.0,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "upguard-researcher-uses-onlyfans-copyright-takedown-data-to"
+    ]
+  },
+  {
+    "id": "how-the-claude-code-team-thinks-about-verificati-6c752ae9b8",
+    "topic": "ai-research",
+    "domain": "air.work-efficiency",
+    "kind": "story",
+    "title": "Claude Code team explains how it verifies agent-written code at scale",
+    "source_url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+    "summary": "The Claude Code team says about 90% of its code is written and reviewed by Claude, so verification loops are what let one person run many agents in parallel. The post recommends end-to-end, property and differential tests, a verify skill that boots and drives the app, and review gates that the change under review cannot edit. It also covers rolling out new gates in observe mode and turning missed bugs into review rules.",
+    "lessons": [
+      {
+        "point": "Having the agent run the real app end to end is worth more than adding more tests, and a repo-local verify skill codifies how to do it.",
+        "excerpt": "Running the app end to end matters more than tests.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "A gate that the change can rewrite is not a gate: review rules must be read from the base branch, not from the pull request.",
+        "excerpt": "If a change can modify the check that judges it, the check is broken.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Bound autonomous fix loops: after a fixed number of failed rounds the agent stops and hands the problem to a person.",
+        "excerpt": "If a check is still failing after three rounds, Claude stops and brings in a human.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Roll out a new verification gate in observe mode first, logging what it would block, before switching to enforce.",
+        "excerpt": "Observe mode will log what would have been blocked, so that we can review any false positives and ensure no one is impacted.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Treat the verification layer as a system of its own: run the real app, keep the checks out of reach of the change, and measure the checks against past incidents.",
+    "tags": [
+      "verification-loops",
+      "claude-code",
+      "agent-harness",
+      "code-review",
+      "testing",
+      "evals",
+      "vendor-blog"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Add a verify skill and an observe-mode commit gate",
+      "detail": "Create a .claude/skills/verify skill next to the code that boots the app and drives it (browser, simulator or local service). Load review rules (such as REVIEW.md) from the default branch only. Add a commit gate with off, observe and enforce modes, stamp each commit with how it was verified (including 'none'), and let a commit through after two blocks so the agent is not stuck."
+    },
+    "scores": {
+      "novelty": 40.0,
+      "relevance": 85,
+      "newness": 7,
+      "credibility": 55.0,
+      "composite": 47.5,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "Corpus entries on verification loops and separate grader (ai-research.json mentions of verification loops, claim separate-grader-from-generator); the post's novel parts are first-party base-branch rule loading, observe-mode commit gates and reviewing the reviewers, but much of the E2E/property/differential testing advice is generic and the post itself links earlier Anthropic code-review and verification-loop posts.",
+    "related_claims": [
+      "verify-end-to-end-as-a-user",
+      "separate-grader-from-generator",
+      "gate-agent-prs-with-automated-checks"
+    ],
+    "article_url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+    "published": "2026-11-17",
+    "raw_path": "data/_raw/how-the-claude-code-team-thinks-about-verificati-6c752ae9b8.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@craigmart via Hacker News",
+    "source_topics": [],
+    "verified": true,
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "transect-making-large-scale-agentic-evaluations-86e1e74d3f",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "kind": "story",
+    "kind_reason": "An open-source method and tool for reviewing agent evaluation transcripts.",
+    "title": "UK AISI releases Transect to review long agent evaluation transcripts",
+    "summary": "A final eval score hides what agents tried, where they got stuck and how the setup shaped their work. Transect is an open-source package built on Inspect Scout. It uses LLM judges to label stretches of a transcript and shows labels, token use and events on one timeline linked back to the source passages.",
+    "takeaway": "When you review agent eval runs, keep judge labels linked to transcript evidence and look at where judges disagree.",
+    "lessons": [
+      {
+        "point": "A single final score tells you little about the agent's process, and reconstructing a long transcript by hand needs time and expertise.",
+        "excerpt": "A final evaluation score reveals little of these processes",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Judge labels are linked to transcript passages and the way they were produced is recorded, so reviewers can check them.",
+        "excerpt": "Transect links model-generated labels to the transcript and records how they were produced.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Judge agreement does not prove a label is right, but disagreement is a useful signal for where to look closer.",
+        "excerpt": "Agreement does not establish that a label is correct, but disagreement can help direct closer inspection.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Sub-agent labels come from delegation instructions, so they describe the request rather than the work actually done.",
+        "excerpt": "these labels describe what they were asked to do, not necessarily what they did.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "agent-evals",
+      "transcript-analysis",
+      "llm-as-judge",
+      "inspect-scout",
+      "multi-agent",
+      "oversight"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Try Transect on your long agent eval transcripts",
+      "detail": "Supply a transcript, the task context and your own activity categories (for example experiment design, coding, analysis). Use repeated or multiple judge models, check disagreements first, and export the tables for further analysis."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 60,
+      "newness": 7,
+      "credibility": 73.2,
+      "composite": 42.73,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier found every claim supported; novelty 45 vs 40, kept the lower.",
+    "prior_art": "Closest is the claim 'Rendered agent transcripts can show reviewers a false record' and the entry on Legora evaluating agents without readable traces; neither ships transcript labeling tooling.",
+    "related_claims": [
+      "monitor-agent-evals-not-just-deployment",
+      "agent-safety-evals-can-misread-production-behavior"
+    ],
+    "article_url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
+    "published": "2026-11-17",
+    "raw_path": "data/_raw/transect-making-large-scale-agentic-evaluations-86e1e74d3f.txt",
+    "source_id": "research_index:https-www-aisi-gov-uk-blog",
+    "source_rank": 73.2,
+    "discovered_via": "sitemap",
+    "source_name": "UK AI Security Institute Blog",
+    "source_url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "source_topics": [
+      "ai-security",
+      "ai-research"
+    ],
+    "retrieved_at": "2026-11-21T19:42:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "balancing-exploration-and-exploitation-in-constr-33eb78835a",
+    "verified": true,
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "kind_reason": "Off-thesis optimization research result, kept for the record.",
+    "related_claims": [],
+    "title": "A tensor-train method solves constrained combinatorial optimization with symmetric tensors",
+    "source_url": "http://arxiv.org/abs/2611.22557v1",
+    "article_url": "http://arxiv.org/abs/2611.22557v1",
+    "published": "2026-11-17",
+    "date": "2026-11",
+    "raw_path": "data/_raw/balancing-exploration-and-exploitation-in-constr-33eb78835a.txt",
+    "source_id": null,
+    "source_rank": 72.0,
+    "discovered_via": "rss",
+    "source_name": "ICML (via arXiv)",
+    "summary": "The paper builds a tensor-train (TT) optimizer that handles hard linear constraints using U(1)-symmetric tensor networks, plus a graph-based diversity measure for picking training samples. It reports better mean solution quality on assignment benchmarks and speedups over ConstrainTNet and PROTES. This is general optimization theory with no security or LLM-agent content.",
+    "lessons": [
+      {
+        "point": "Hard linear constraints are the weak spot of existing tensor-train optimizers when feasible points are rare.",
+        "excerpt": "incorporating hard linear constraints into TT-based optimization remains challenging, as existing interpolation and sampling approaches often fail when feasible points are rare",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The gain over simulated annealing depends on the problem and the compute budget, so it is not a general win.",
+        "excerpt": "comparisons with simulated annealing depend on constraint information and computational budget",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Off-thesis optimization paper: nothing here for AI security, product security or agent builders.",
+    "tags": [
+      "optimization",
+      "tensor-networks",
+      "off-thesis"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "No action for security or agent work",
+      "detail": "Skip unless you work on combinatorial optimization with tensor networks. Nothing in the abstract applies to securing AI systems or building LLM harnesses."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 3,
+      "newness": 7,
+      "credibility": 72.0,
+      "composite": 15.85,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "No equivalent in the pools; the nearest entries are general ML-research items under air.ml-research (for example deep learning theory notes), and none concern combinatorial optimization or tensor trains.",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
   }
 ]

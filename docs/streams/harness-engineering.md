@@ -2,15 +2,15 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-12-18 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-12-19 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 12 vetted findings, 15 worth a look.
+33 live claims, 12 vetted findings, 16 worth a look.
 
 - [Cost efficiency](#cost-efficiency): 11 claims, 8 findings
 - [Work efficiency](#work-efficiency): 6 claims, 2 findings
-- [Speed and latency](#speed-latency): 0 claims, 0 findings
+- [Speed and latency](#speed-latency): 0 claims, 1 finding
 - [Reliability and recovery](#reliability): 0 claims, 1 finding
 - [Context and memory](#context-memory): 5 claims, 1 finding
 - [Tools and interfaces](#tools-interfaces): 3 claims, 2 findings
@@ -343,7 +343,11 @@ Evidence, newest first:
 
 _Wall-clock time per task, agent-loop and tool latency, parallel and speculative tool calls, cache reuse for speed._
 
-_Nothing yet: no live claim or finding in the window._
+**Worth a look** (1)
+
+- **[Anthropic's guide gives four model-eval practices drawn from six customer teams](https://claude.com/resources/articles/how-teams-evaluate-new-models)** · 2026-12-17 · Claude Blog
+  On each new model, rerun your own eval at every effort level and score cost, latency and variance, then retire saturated tasks.
+  Try: Add an effort-sweep and repeat-run step to your model-upgrade eval. When a new model ships, run your real-work eval at each effort level, several times each, and record pass rate, output tokens, turns, time and run-to-run variance. Pick the lowest effort that meets your quality bar as the new default, and retire or harden tasks that every model now passes.
 
 
 <a id="reliability"></a>

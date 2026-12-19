@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-12-18",
+    "generated": "2026-12-19",
     "library_days": 120,
     "subcategories": [
       {
@@ -60,7 +60,7 @@
     "counts": {
       "cost-efficiency": 8,
       "work-efficiency": 2,
-      "speed-latency": 0,
+      "speed-latency": 1,
       "reliability": 1,
       "context-memory": 1,
       "tools-interfaces": 2,
@@ -436,6 +436,42 @@
   },
   "items": [
     {
+      "id": "how-to-evaluate-new-models-four-best-practices-f-e54b0330e4",
+      "title": "Anthropic's guide gives four model-eval practices drawn from six customer teams",
+      "summary": "On each new model, rerun your own eval at every effort level and score cost, latency and variance, then retire saturated tasks.",
+      "content_text": "Anthropic describes how six teams test new models: build evals from real work, re-test every effort level, score speed, cost and consistency next to accuracy, and keep checking the eval itself. Optiver reports Opus 5.5 at medium effort scored 75.7% against 75.0% for Opus 5 at extra-high effort, with 53% fewer output tokens. The numbers come from customers' internal tests on Anthropic models, so treat them as vendor-reported.",
+      "date_published": "2026-12-17T00:00:00Z",
+      "tags": [
+        "Speed and latency",
+        "evals",
+        "effort-settings",
+        "model-upgrade",
+        "repeated-trials",
+        "benchmark-saturation",
+        "vendor-guide"
+      ],
+      "_stream": {
+        "subcategory": "speed-latency",
+        "tier": "watch",
+        "domain": "air.evals",
+        "source": "Claude Blog",
+        "takeaway": "On each new model, rerun your own eval at every effort level and score cost, latency and variance, then retire saturated tasks.",
+        "action": {
+          "type": "harness",
+          "title": "Add an effort-sweep and repeat-run step to your model-upgrade eval",
+          "detail": "When a new model ships, run your real-work eval at each effort level, several times each, and record pass rate, output tokens, turns, time and run-to-run variance. Pick the lowest effort that meets your quality bar as the new default, and retire or harden tasks that every model now passes."
+        },
+        "related_claims": [
+          "retest-harness-scaffolding-on-model-change",
+          "newer-model-is-always-an-upgrade",
+          "swe-bench-doesnt-generalize-to-production-tasks"
+        ],
+        "detail": null,
+        "on_site": false
+      },
+      "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models"
+    },
+    {
       "id": "ibm-s-cuga-agent-gains-on-vakra-by-changing-its-bff0b1301a",
       "title": "IBM's CUGA agent gains on VAKRA by changing its harness, not its model",
       "summary": "On open-weight models, harness choices (tool shortlisting, step-by-step execution, a controlled answer step) can narrow the gap to frontier models, but verify on your own tasks.",
@@ -741,11 +777,10 @@
           "separate-grader-from-generator",
           "gate-agent-prs-with-automated-checks"
         ],
-        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/work-efficiency/2026-11-claude-code-team-explains-how-it-verifies-agent-written-code.md",
-        "on_site": true
+        "detail": null,
+        "on_site": false
       },
-      "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
-      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=how-the-claude-code-team-thinks-about-verificati-6c752ae9b8#week"
+      "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"
     },
     {
       "id": "microsoft-research-focus-edition-98-87946c1829",

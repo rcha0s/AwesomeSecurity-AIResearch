@@ -2,12 +2,13 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_2 vetted findings · updated 2026-12-18 · ranked by composite · findings from the latest 31 days · [158 held for review](../REVIEW.md)._
+_1 vetted findings · updated 2026-12-19 · ranked by composite · findings from the latest 31 days · [164 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[OpenAI models write and tune inference kernels for new Etched chips](https://openai.com/index/faster-inference-with-etched)**
 - **[Claude Code now starts auto-compact in the background](https://x.com/ClaudeDevs/status/2132513194094846332)**
 - **[Hugging Face releases recall-eval to test memory tools on coding-agent transcripts](https://huggingface.co/blog/recall-eval)**
 - **[Google lets AI Ultra subscribers use Gemini 4 in third-party coding agents](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)**
@@ -63,16 +64,13 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Work Efficiency | 2 |
+| Work Efficiency | 1 |
 
 ## Work Efficiency
 
 - **[Anthropic verified its Python-to-Rust API migration against production traffic](work-efficiency/2026-11-anthropic-verified-its-python-to-rust-api-migration-against.md)** · composite **50.94** · Nov 25, 2026  
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.  
   _[Anthropic Research](https://www.anthropic.com/research/migrating-api-to-rust)_
-- **[Claude Code team explains how it verifies agent-written code at scale](work-efficiency/2026-11-claude-code-team-explains-how-it-verifies-agent-written-code.md)** · composite **47.5** · Nov 17, 2026  
-  Treat the verification layer as a system of its own: run the real app, keep the checks out of reach of the change, and measure the checks against past incidents.  
-  _[@craigmart via Hacker News](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)_
 
 ---
 

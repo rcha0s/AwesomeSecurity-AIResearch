@@ -25,7 +25,7 @@ A USENIX Security paper (conditionally accepted for 2027, extended version) audi
 
 **Topic:** AI Security  ·  **Domain:** Guardrails & Defensive Tooling  
 **Source:** [USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v3)  ·  **Retrieved:** 2026-12-10  
-**Scores:** Newness 37 · Novelty 60 · Relevance 70 · Credibility 72 · **Composite 59** _(each 0-100)_  
+**Scores:** Newness 35 · Novelty 60 · Relevance 70 · Credibility 72 · **Composite 59** _(each 0-100)_  
 **Tags:** `charset`, `scanner-evasion`, `agent-skills`, `rag`, `smuggling`, `guardrails`, `usenix-security`, `llm-pipeline`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Invisible Unicode and tag-character smuggling entries and the SkillCheck-Free skill linter in data/ai-security.json, plus the Unit 42 ClawHub item on scanner evasion by inflating file size. Delta: scanner evasion through charset conversion differences, measured across 20+ systems and 13 charsets.
 
