@@ -1,6 +1,6 @@
 # Agent efficiency: what to change in your harness
 
-_Generated 2026-12-19 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
+_Generated 2026-12-20 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Contested claims have evidence on both sides; weigh them before acting. New research lists the last month of findings that have not necessarily changed a claim yet.
 
@@ -276,7 +276,7 @@ Evidence, newest first:
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions."
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file."
 
-## New research, last 30 days (4)
+## New research, last 30 days (3)
 
 - **[OpenAI models write and tune inference kernels for new Etched chips](https://openai.com/index/faster-inference-with-etched)** · 2026-12-18 · OpenAI Blog
   Agents that test and check outputs against a reference can tune low-level code for new hardware, but these numbers are vendor-reported.
@@ -287,6 +287,3 @@ Evidence, newest first:
 - **[Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb)** · 2026-11-25 · Hugging Face Blog
   Agent-run optimisation works when the loop enforces controls, logging and correctness gates; reuse that protocol, not these exact flags.
   Try: Adopt the control-candidate-control hill-climbing loop for agent-run tuning. When letting an agent tune a serving stack, require one variable per run, two control runs around each candidate, a run ledger that records failures, an unmeasured warmup, and gates (long-context retrieval, concurrency, greedy equivalence) before deploying with a pinned image digest and model revision. The skill is published as sybil-solutions/inference-optimisation-skill.
-- **[Google adds Tool Retrieval to the Gemini API to defer tool schemas](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/)** · 2026-11-19 · Google AI Blog
-  Deferring tool schemas is now a built-in API feature, so large tool libraries need not be sent in full on every request.
-  Try: Defer tool schemas for large tool libraries. If your agent carries dozens of tools, keep names and one-line descriptions in context and load full parameter schemas only when a tool is chosen. In the Gemini Interactions API add a tool\_search tool and set defer\_loading true on the tools to hold back; it is in preview and needs Gemini 3.6 or later. Measure input tokens and tool-selection accuracy before and after, since the post reports no numbers in the text read.

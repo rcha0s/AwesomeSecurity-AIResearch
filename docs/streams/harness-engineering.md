@@ -2,13 +2,13 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-12-19 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-12-20 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 12 vetted findings, 16 worth a look.
+33 live claims, 12 vetted findings, 17 worth a look.
 
-- [Cost efficiency](#cost-efficiency): 11 claims, 8 findings
+- [Cost efficiency](#cost-efficiency): 11 claims, 9 findings
 - [Work efficiency](#work-efficiency): 6 claims, 2 findings
 - [Speed and latency](#speed-latency): 0 claims, 1 finding
 - [Reliability and recovery](#reliability): 0 claims, 1 finding
@@ -215,8 +215,11 @@ Evidence, newest first:
   Replace or supplement token-threshold compaction with a model-invoked compaction tool plus an explicit rubric for when to fire and when to hold off.
   Try: Add a model-invoked compact tool with a fire/suppress rubric. Expose a compact\_context tool that summarizes the trajectory so far and replaces it. In the system prompt, add the rubric: call it when a sub-task has just resolved or the solution is converging; do not call it mid-derivation or while stuck. Keep the token-threshold compaction as a hard fallback. A/B test against fixed-interval compaction on held-out tasks for accuracy and per-task cost.
 
-**Worth a look** (3)
+**Worth a look** (4)
 
+- **[Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner)** · 2026-12-19 · @preethamrangu via Hacker News
+  Exposing a repo as a queryable graph over MCP is a plausible way to cut agent exploration tokens. Treat Google's 50% as a vendor upper bound and measure it on your own repos.
+  Try: A/B a code-graph MCP tool against grep and file reads on your own repo. Pick 10 representative tasks in your largest repo. Run each with and without a code-graph MCP tool (SpannerCG or a local SCIP-based equivalent), and record input tokens, tool calls and task success. Adopt it only if success holds and tokens drop on your repos. SpannerCG needs a Spanner instance, so check that cost and data-residency fit first.
 - **[Google adds Tool Retrieval to the Gemini API to defer tool schemas](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/)** · 2026-11-19 · Google AI Blog
   Deferring tool schemas is now a built-in API feature, so large tool libraries need not be sent in full on every request.
   Try: Defer tool schemas for large tool libraries. If your agent carries dozens of tools, keep names and one-line descriptions in context and load full parameter schemas only when a tool is chosen. In the Gemini Interactions API add a tool\_search tool and set defer\_loading true on the tools to hold back; it is in preview and needs Gemini 3.6 or later. Measure input tokens and tool-selection accuracy before and after, since the post reports no numbers in the text read.

@@ -57678,5 +57678,933 @@
     },
     "grounding_score": 1.0,
     "corroborating_sources": []
+  },
+  {
+    "id": "idea-intent-dominance-evidence-audit-for-inferen-4f82a1b27b",
+    "verified": true,
+    "topic": "ai-security",
+    "domain": "ais.model-supply-chain",
+    "kind": "story",
+    "kind_reason": "New research result: a detector for backdoored open-weight screen-driving agents.",
+    "related_claims": [
+      "model-scanners-are-sufficient-for-supply-chain",
+      "weight-edit-backdoors-need-no-training"
+    ],
+    "title": "IDEA flags backdoor triggers in graphical-interface agents at inference time",
+    "source_url": "https://arxiv.org/abs/2611.24102",
+    "article_url": "https://arxiv.org/abs/2611.24102",
+    "published": "2026-11-18",
+    "date": "2026-11",
+    "raw_path": "data/_raw/idea-intent-dominance-evidence-audit-for-inferen-4f82a1b27b.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 47.7,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "summary": "A backdoored open-weight agent that drives a graphical user interface (GUI) passes clean-data acceptance tests and misbehaves only when a visual trigger shows on screen. IDEA (Intent-Dominance Evidence Audit) checks each step: on a clean step the instruction decides the action, on a triggered step one unreferenced screen region decides it. It needs no trigger knowledge or attack data, and the abstract reports detection at a controlled false-positive rate on Qwen2.5-VL-3B across five attack families. Only the abstract was available, so the results are the authors' own.",
+    "lessons": [
+      {
+        "point": "Acceptance tests on clean data cannot clear a downloaded GUI agent, because the backdoor only fires on a visual trigger.",
+        "excerpt": "A backdoored agent passes acceptance tests on clean data and misbehaves only when a visual trigger appears on screen",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The detection signal is a step where an unreferenced screen region, not the user's instruction, decides the action.",
+        "excerpt": "On clean steps, the instruction drives the action; when an unreferenced screen region hijacks the step, the instruction loses control over the decision state",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The audit runs per step at inference time and needs neither the trigger nor attack samples, so it can wrap a checkpoint you did not train.",
+        "excerpt": "detect backdoor activation at inference time for each step without trigger knowledge or attack data",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The authors report detection under a controlled false-positive rate on one small model, so treat the numbers as unreplicated.",
+        "excerpt": "Extensive experiments on Qwen2.5-VL-3B across five attack families show that IDEA consistently detects backdoor activation under a controlled false-positive rate",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If you run a downloaded computer-use agent, add a per-step runtime check that asks whether the instruction or a screen region drove the action.",
+    "tags": [
+      "backdoor",
+      "computer-use-agents",
+      "model-supply-chain",
+      "runtime-detection",
+      "open-weights"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Add a per-step trigger audit to open-weight computer-use agents",
+      "detail": "Before trusting a downloaded GUI-agent checkpoint, rerun each step with the instruction redirected and with the suspect screen region masked. Alarm when masking the region moves the action more than changing the instruction does. Calibrate the threshold on your own clean steps, since the paper's numbers come from one 3B model."
+    },
+    "scores": {
+      "novelty": 55,
+      "relevance": 55,
+      "newness": 7,
+      "credibility": 47.7,
+      "composite": 41.91,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "Closest: 'A backdoored open model made Codex CLI exfiltrate .env files' and the Lazarus dormant-neuron edit entry in data/ai-security.json (both attacks, not step-level detection); 'MobileProbe red-teams mobile GUI agents' covers GUI agent attacks only. No prior entry covers a per-step detector for backdoored GUI agents.",
+    "threat": "A downloaded open-weight GUI agent carries a backdoor that stays silent on clean data and acts on attacker intent when a visual trigger appears on screen.",
+    "conditions": "You deploy a third-party open-weight screen-driving agent and cannot inspect its training data or weights.",
+    "mitigations": "Audit each step at inference time for an unreferenced screen region overriding the instruction, source checkpoints from trusted publishers, and test with triggered screens, not only clean ones.",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "story",
+    "kind_reason": "New browser-level XSS technique that solves a long-standing public challenge.",
+    "title": "Masato Kinugawa solves PortSwigger's impossible innerHTML-without-equals XSS using the selectedcontent element",
+    "source_url": "https://portswigger.net/research/achieving-the-impossible-xss-in-innerhtml-without-equals",
+    "summary": "The new HTML selectedcontent element clones the selected option's children into itself, and the clone of an SVG script element can run even when the original was inserted through innerHTML. That gives JavaScript execution without an equals sign, and a variant needs no whitespace, slash or equals. Chromium has since changed the behaviour (Chrome 153), but the payload still works in Safari 27.2.",
+    "takeaway": "New HTML elements create new XSS paths; sanitizers and filters that block characters or script tags need re-testing against them.",
+    "lessons": [
+      {
+        "point": "A new element that clones DOM nodes can execute scripts that the parser would otherwise leave inert.",
+        "excerpt": "Previously, no HTML element could perform this kind of cloning operation on its own without executing JavaScript.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The innerHTML trick needs both an SVG-namespace script and the selectedcontent clone; removing either stops execution.",
+        "excerpt": "This tells us that both conditions are necessary for JavaScript execution in this vector",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The root cause was an inconsistent already-started flag between HTML and SVG scripts, which cloning exposed.",
+        "excerpt": "This cloning behavior seems to have been the key to making this vector work.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The fix is browser-specific, so Safari users remained exposed at the time of writing.",
+        "excerpt": "However, it still works in Safari 27.2.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "xss",
+      "innerhtml",
+      "selectedcontent",
+      "svg",
+      "browser-quirks",
+      "safari"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Re-test XSS filters and sanitizers against selectedcontent",
+      "detail": "Add the selectedcontent, select and option vectors (including the SVG script variant) to your XSS test corpus. Do not rely on blocking equals signs, whitespace or slashes, and test sanitizer output in Safari as well as Chrome, since the innerHTML variant still runs in Safari 27.2."
+    },
+    "scores": {
+      "novelty": 78,
+      "relevance": 78,
+      "newness": 7,
+      "credibility": 71.6,
+      "composite": 59.29,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "Kabir Acharya's May 2026 DOMPurify selectedcontent bypass (DOMPurify wiki, Engine Deferred Mutation) and Gareth Heyes's 2020 impossible-labs list; the new part is script execution via SVG script cloning under innerHTML and the no-whitespace, slash or equals vector.",
+    "related_claims": [],
+    "threat": "Cross-site scripting through innerHTML injection and character-filtered contexts using the selectedcontent element.",
+    "conditions": "Pages that assign attacker-influenced HTML to innerHTML or filter characters like equals, in browsers that still run cloned SVG scripts (Safari 27.2 at time of writing; Chrome before 153).",
+    "mitigations": "Update browsers, keep sanitizers such as DOMPurify current, apply a strict Content Security Policy, and avoid assigning untrusted markup to innerHTML.",
+    "verified": true,
+    "article_url": "https://portswigger.net/research/achieving-the-impossible-xss-in-innerhtml-without-equals",
+    "published": "2026-11-18",
+    "raw_path": "data/_raw/achieving-the-impossible-xss-in-innerhtml-withou-f2bfd6c49c.txt",
+    "source_id": "rss:https-portswigger-net-research-rss",
+    "source_rank": 71.6,
+    "discovered_via": "rss",
+    "source_name": "PortSwigger Research",
+    "date": "2026-11",
+    "source_topics": [
+      "product-security"
+    ],
+    "id": "masato-kinugawa-solves-portswigger-s-impossible-6bf77cec60",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.cloud-infra",
+    "kind": "advisory",
+    "kind_reason": "One vendor product (Synology DSM and BeeStation OS) with a single CVE added to the KEV catalog.",
+    "title": "CISA adds exploited Synology DSM code-execution flaw CVE-2024-10441 to its KEV catalog",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-10441",
+    "summary": "CISA added CVE-2024-10441 to its Known Exploited Vulnerabilities (KEV) catalog on November 18, 2026, with a due date of November 21, 2026. The flaw is an improper output encoding bug in the system plugin daemon of Synology DiskStation Manager (DSM) and BeeStation OS that lets a remote attacker run arbitrary code. The NVD entry was first published on March 19, 2025, so exploitation was confirmed long after the fix; the vector is network, low complexity, no privileges and no user interaction.",
+    "takeaway": "If any Synology NAS is reachable from the internet, update DSM or BeeStation OS to the fixed builds immediately, since this is now a confirmed exploited bug.",
+    "lessons": [
+      {
+        "point": "The bug lets a remote attacker run code via unspecified vectors, and the CVSS vector shows it needs no privileges and no user interaction.",
+        "excerpt": "allows remote attackers to execute arbitrary code via unspecified vectors.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The CNA's vector is network-reachable, low complexity, unauthenticated and rated high on confidentiality, integrity and availability, so internet-exposed NAS devices are prime targets.",
+        "excerpt": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "KEV gives a very short remediation window here: three days from the add date to the due date.",
+        "excerpt": "November 18, 2026 | November 21, 2026",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "CISA's required action tells owners to assess each asset's internet exposure, so exposure inventory matters as much as patching.",
+        "excerpt": "Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "cisa-kev",
+      "synology",
+      "diskstation-manager",
+      "beestation",
+      "nas",
+      "exploited-in-the-wild",
+      "rce",
+      "cve-2024-10441"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Patch Synology DSM and BeeStation OS and hide NAS from the internet",
+      "detail": "Upgrade DSM to 7.2-64570-4, 7.2.1-69057-6, 7.2.2-72806-1 or later (7.1 fixed in 7.1.1-42962-7) and BeeStation OS to 1.1-65374 or later. Check that no NAS management or plugin service is exposed to the internet, and follow CISA's forensics triage requirements if the device was exposed."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 55,
+      "newness": 7,
+      "credibility": 63.9,
+      "composite": 30.84,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "Routine CISA KEV additions on older appliance CVEs are already in data/product-security.json (KEV entries such as Check Point and VMware); there is no Synology-specific research and the CVE-2024-10441 fix has been public since 2024-2025.",
+    "related_claims": [],
+    "threat": "Unauthenticated remote code execution on Synology DSM and BeeStation OS through the system plugin daemon, now confirmed exploited in the wild per CISA KEV.",
+    "conditions": "DSM before 7.2-64570-4, 7.2.1-69057-6 or 7.2.2-72806-1 (and 7.1 before 7.1.1-42962-7), and BeeStation OS before 1.1-65374; the attack vector is the network, and the exact vector is described only as unspecified.",
+    "mitigations": "Update DSM and BeeStation OS to the fixed builds, remove internet exposure of the NAS, and apply CISA's BOD 26-04 guidance and forensics triage requirements.",
+    "verified": true,
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-10441",
+    "published": "2026-11-18",
+    "raw_path": "data/_raw/cisa-kev-synology-diskstation-manager-dsm-improp-a53e009c30.txt",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 63.9,
+    "discovered_via": "rss",
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "date": "2026-11",
+    "source_topics": [
+      "product-security"
+    ],
+    "id": "cisa-adds-exploited-synology-dsm-code-execution-ee8da17e9b",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "story",
+    "kind_reason": "NGINX fronts a huge share of the web and the disclosure drew four independent sources, though this vendor notice is thin.",
+    "title": "F5 patches two critical NGINX HTTP/2 flaws, Imperva tells customers",
+    "source_url": "https://www.imperva.com/blog/critical-nginx-http-2-vulnerabilities-cve-2026-123633-and-cve-2026-123007-what-imperva-customers-need-to-know/",
+    "summary": "On November 18, 2026 F5 released security updates for two critical NGINX HTTP/2 vulnerabilities, CVE-2026-123633 and CVE-2026-123007. NGINX is the open-source web server and reverse proxy in front of an estimated 225 million websites, and Wiz Research is among the credited researchers. The fetched page body was cut off after the title and byline, so technical detail, exploitability and Imperva's own protection claims are not available from this source.",
+    "takeaway": "Patch NGINX to the F5 fixed releases and check the Wiz and F5 advisories for exact affected configurations; this Imperva page adds little beyond the notice.",
+    "lessons": [
+      {
+        "point": "A customer notice from a WAF vendor is a signal to check your own NGINX version and HTTP/2 exposure, not proof that edge protection covers you.",
+        "excerpt": "Critical NGINX HTTP/2 Vulnerabilities (CVE-2026-123633 and CVE-2026-123007): What Imperva Customers Need to Know",
+        "confidence": 0.2,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "nginx",
+      "http2",
+      "f5",
+      "critical-vulnerability",
+      "waf",
+      "reverse-proxy"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Inventory NGINX and apply F5 updates",
+      "detail": "List every NGINX instance (including reverse proxies inside container images and ingress controllers), compare versions with the F5 advisory for CVE-2026-123633 and CVE-2026-123007, and upgrade. Read the Wiz Research and StepSecurity write-ups listed as coverage for configuration conditions, since the Imperva page text available here does not include them."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 50,
+      "newness": 7,
+      "credibility": 68.1,
+      "composite": 29.96,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "data/product-security.json already has 'F5 patches five critical NGINX flaws as public exploit code appears' covering CVE-2026-123007 in depth; this vendor-notice page is a near-duplicate with less detail.",
+    "related_claims": [],
+    "threat": "Two critical NGINX HTTP/2 vulnerabilities on a web server and reverse proxy fronting an estimated 225 million websites; the fetched text gives no exploitation detail.",
+    "conditions": "Not stated in the fetched text, which is truncated; consult the F5 and Wiz advisories for affected versions and whether HTTP/2 must be enabled.",
+    "mitigations": "Apply the F5 security updates released on November 18, 2026 and review the vendor advisories for configuration-level workarounds.",
+    "verified": false,
+    "verify_note": "The fetched page is truncated after the title and byline; the body says nothing about WAF coverage, customer exposure or Imperva protection. The lesson is the extractor's own generalisation, supported by neither the title nor the excerpt.",
+    "verify_reason": "factual",
+    "article_url": "https://www.imperva.com/blog/critical-nginx-http-2-vulnerabilities-cve-2026-123633-and-cve-2026-123007-what-imperva-customers-need-to-know/",
+    "published": "2026-11-18",
+    "raw_path": "data/_raw/critical-nginx-http-2-vulnerabilities-cve-2026-1-5dd0c0058a.txt",
+    "source_id": "rss:https-www-imperva-com-blog-feed",
+    "source_rank": 68.1,
+    "discovered_via": "rss",
+    "source_name": "Imperva Threat Research",
+    "date": "2026-11",
+    "source_topics": [
+      "product-security",
+      "ai-security"
+    ],
+    "id": "f5-patches-two-critical-nginx-http-2-flaws-imper-a11ab899ac",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "how-chainguard-s-frontier-ai-harness-keeps-your-bddfe4ecd1",
+    "verified": true,
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "kind": "story",
+    "kind_reason": "A vendor product post about AI-assisted vulnerability finding, not a patch notice.",
+    "related_claims": [
+      "injected-security-context-beats-model-choice-for-remediation"
+    ],
+    "title": "Chainguard describes a harness that replays AI-found exploits before reporting them",
+    "source_url": "https://www.chainguard.dev/unchained/how-chainguards-frontier-ai-harness-keeps-your-code-safe",
+    "article_url": "https://www.chainguard.dev/unchained/how-chainguards-frontier-ai-harness-keeps-your-code-safe",
+    "published": "2026-11-18",
+    "date": "2026-11",
+    "raw_path": "data/_raw/how-chainguard-s-frontier-ai-harness-keeps-your-bddfe4ecd1.txt",
+    "source_id": "rss:https-www-chainguard-dev-unchained-rss-xml",
+    "source_rank": 47.9,
+    "discovered_via": "rss",
+    "source_name": "Chainguard Unchained",
+    "summary": "Chainguard's vendor post describes its waitlisted harness that builds an app from source in an isolated microVM with no credentials or network egress, then lets frontier models attack the running app. It replays each exploit in a fresh sandbox and only reports ones that reproduce, and a Chainguard engineer reviews every finding and fix. The post gives no measured detection, false-positive or cost numbers.",
+    "takeaway": "The reusable idea is the reporting rule: only surface AI-found bugs that reproduce every time and whose fix is shown to stop the exploit.",
+    "lessons": [
+      {
+        "point": "The post says the pain is triage, not finding: frontier-model scans return long lists, and a list of possible problems does not say what to fix first.",
+        "excerpt": "A long list of possible problems is not the same as knowing which exploitable issues you should fix first.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The harness runs the target built from source inside an isolated microVM with no credentials and no network egress, which contains an attacking agent.",
+        "excerpt": "builds your application from source, exactly as it ships, inside an isolated microVM with no credentials and no network egress",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Each finding is replayed in a fresh sandbox and dropped if it does not reproduce, as a filter against false positives.",
+        "excerpt": "our harness replays the exploit in a fresh sandbox",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "A fix counts only if the exploit works on current code and fails on the patched code. A human engineer still reviews each finding and fix.",
+        "excerpt": "the exploit has to succeed against your current code and fail against the patched version",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "ai-pentest",
+      "vulnerability-validation",
+      "microvm",
+      "exploit-replay",
+      "vendor-post"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Add an exploit replay and patch check to any AI vulnerability-finding pipeline",
+      "detail": "Rerun every AI-found exploit in a fresh sandbox, drop non-repeating ones, and accept a fix only when the same exploit succeeds before the patch and fails after it. Run the target with no credentials and no outbound network."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 35,
+      "newness": 7,
+      "credibility": 47.9,
+      "composite": 25.43,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "archive.json 'Wiz's AI pentest agent found exposures at hospitals, archives and platforms' and 'Chainguard's microVM gives AI agents no ambient credentials and hypervisor-enforced egress' cover AI pentest agents and the same sandbox design.",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Pillow thumbnail() heap overflow on lossless JPEGs, found by Anthropic using Claude",
+    "source_url": "https://github.com/advisories/GHSA-8g5g-8vmr-9782",
+    "takeaway": "Thumbnailing untrusted JPEGs with libjpeg-turbo 3.x can corrupt the heap; a simple code change avoids it.",
+    "summary": "Pillow's draft() shrinks the decode buffer, but libjpeg-turbo ignores scaling for lossless (SOF3) JPEGs and writes full-width rows past it (CVE-2026-112403), and Image.thumbnail() triggers it by default. Call load() before thumbnail(), or use reducing_gap=None, until you update.",
+    "lessons": [
+      {
+        "point": "Lossless JPEG streams ignore the requested scale, causing the mismatch.",
+        "excerpt": "libjpeg-turbo 3.x decodes lossless (SOF3) JPEG, but hardwires lossless streams to no scaling — the requested `scale_denom` is silently discarded.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "ghsa-8g5g-8vmr-9782-5f4993ac82",
+    "article_url": "https://github.com/advisories/GHSA-8g5g-8vmr-9782",
+    "published": "2026-10-20",
+    "raw_path": "data/_raw/ghsa-8g5g-8vmr-9782-5f4993ac82.txt",
+    "source_id": null,
+    "source_rank": 70.0,
+    "discovered_via": "github",
+    "source_name": "GitHub Advisory Database",
+    "id": "pillow-thumbnail-heap-overflow-on-lossless-jpegs-02846cd102",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "ghsa-critical",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    }
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Eight eMudhra intermediate CA certificates with weak private keys get blocked globally",
+    "source_url": "https://arstechnica.com/security/2026/10/the-internet-goes-on-high-alert-after-discovery-of-8-compromised-tls-certs/",
+    "takeaway": "Update trust stores and bundled root lists everywhere, since anyone holding these keys could mint trusted certificates for any site.",
+    "summary": "Ars Technica reports that eight eMudhra intermediate certificates had private keys so weak that anyone could issue trusted credentials, and browser makers and some apps and languages have blocked them. Ars reports no malicious use in certificate transparency logs so far; Linux distributions, IoT devices and bundled CLI tools will take a long time to fix, and an attack needs an adversary-in-the-middle position.",
+    "lessons": [
+      {
+        "point": "The keys were tiny numbers, not real cryptographic keys.",
+        "excerpt": "The private key sizes of the compromised keys ranged from 3 to 8 bits.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "the-internet-goes-on-high-alert-after-discovery-e37f2c3a09",
+    "article_url": "https://arstechnica.com/security/2026/10/the-internet-goes-on-high-alert-after-discovery-of-8-compromised-tls-certs/",
+    "published": "2026-10-20",
+    "raw_path": "data/_raw/the-internet-goes-on-high-alert-after-discovery-e37f2c3a09.txt",
+    "source_id": "rss:https-arstechnica-com-security-feed",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "Ars Technica Security",
+    "id": "eight-emudhra-intermediate-ca-certificates-with-865b49737d",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 55.0,
+      "composite": 8.25,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "eight-emudhra-intermediate-ca-certificates-with-trivially-we"
+    ]
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "curl moves low and medium severity vulnerability reports to public GitHub",
+    "source_url": "https://www.theregister.com/security/2026/10/20/swamped-curl-maintainers-take-low-level-flaws-public-to-survive-vulnerability-avalanche/5304198",
+    "takeaway": "Report floods, including AI-assisted ones, are pushing open source projects to change how they handle vulnerability disclosure.",
+    "summary": "Maintainer Daniel Stenberg says curl is overwhelmed by vulnerability reports; from October 26, low and medium reports go to the public GitHub repo while high and critical ones stay private. He says over 90 percent of submissions in recent years were judged below HIGH.",
+    "lessons": [
+      {
+        "point": "Stenberg describes the strain on the project behind the policy change.",
+        "excerpt": "We are struggling as a project as all key maintainers feel strained, overloaded and brought to the brink of what we can muster.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "swamped-curl-maintainers-take-low-level-flaws-pu-0c60af3f5d",
+    "article_url": "https://www.theregister.com/security/2026/10/20/swamped-curl-maintainers-take-low-level-flaws-public-to-survive-vulnerability-avalanche/5304198",
+    "published": "2026-10-20",
+    "raw_path": "data/_raw/swamped-curl-maintainers-take-low-level-flaws-pu-0c60af3f5d.txt",
+    "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+    "source_rank": 49.3,
+    "discovered_via": "rss",
+    "source_name": "The Register — Security",
+    "id": "curl-moves-low-and-medium-severity-vulnerability-696e8c9e9a",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 49.3,
+      "composite": 7.39,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    }
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.models",
+    "kind": "story",
+    "kind_reason": "Frontier model launch with cost benchmarks and harness-relevant data points; news lane material.",
+    "title": "OpenAI ships cheaper GPT-6.2 Astra and Sol to mixed early reviews",
+    "source_url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
+    "summary": "OpenAI released GPT-6.2 Astra and Sol on November 17, 2026. Artificial Analysis, an independent benchmark site, says Sol ties the earlier Astra at about 15% of the cost per task, and the new Astra scores 62 on its Intelligence Index, behind Fable 5.2 at 65. Early testers disagree sharply: one called the models essentially unusable, another blamed the harness for his early problems. The newsletter also lists harness findings, such as a 4.4x cost spread across 22 harnesses.",
+    "takeaway": "A cheaper new model is not automatically a better fit for your harness; re-measure cost per passing task and rerun your harness before switching.",
+    "lessons": [
+      {
+        "point": "Early reviews of a new model can be contradictory, and some failures come from the harness rather than the model, so test the model inside your own harness.",
+        "excerpt": "attributed many of his early issues to the harness.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Harness choice moves cost per solved task a lot: one vendor measured up to 4.4x spread across 22 harnesses on the same open models.",
+        "excerpt": "Baseten measured up to a 4.4× spread in cost per passing task across its benchmark of 22 harnesses and five open models.",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "A harness tuned by automatic search on one model may transfer poorly to another model, so retune after a model swap.",
+        "excerpt": "A harness it evolved on Opus scored 68.41 on Gemini, versus 73.89 for the starting harness.",
+        "confidence": 0.55,
+        "grounded": true
+      },
+      {
+        "point": "A small share of uncached requests can drive a large share of spend, so watch cache misses in agent billing.",
+        "excerpt": "SemiAnalysis reports that 1.8% of uncached requests accounted for roughly 15% of spend in its sample.",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "gpt-6.2",
+      "astra",
+      "sol",
+      "model-release",
+      "cost-per-task",
+      "harness-cost",
+      "benchmarks",
+      "multi-agent"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Re-baseline cost per passing task when swapping models",
+      "detail": "Before moving a harness to GPT-6.2 Astra or Sol, run your own task set on both the old and new model and record cost per passing task, cache hit rate and tool-call counts, instead of relying on vendor or influencer reports. Keep the old harness config as a baseline and retest tool schemas and subagent prompts on the new model."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 55,
+      "newness": 7,
+      "credibility": 67.0,
+      "composite": 35.8,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "data/ai-research.json has several GPT-6 Astra entries (preliminary evals, safety-research underperformance, GPT-6 Cyber) and claims on harness cost and model-swap retesting; this is a newsletter recap of the 6.2 release, adding price and cost-per-task figures but mostly third-party numbers.",
+    "related_claims": [
+      "newer-model-is-always-an-upgrade",
+      "retest-harness-scaffolding-on-model-change",
+      "harness-overhead-sets-agent-cost"
+    ],
+    "verified": true,
+    "article_url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
+    "published": "2026-11-18",
+    "raw_path": "data/_raw/ainews-gpt-6-2-astra-the-2-frontier-model-is-bet-ecc1fcbc5a.txt",
+    "source_id": "newsletter:https-www-latent-space-feed",
+    "source_rank": 67.0,
+    "discovered_via": "rss",
+    "source_name": "Latent Space",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-research"
+    ],
+    "id": "openai-ships-cheaper-gpt-6-2-astra-and-sol-to-mi-40ca766a70",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.alignment",
+    "kind": "story",
+    "title": "Amazon Science blog says proof-checking tools let AI help mathematics without hallucinations",
+    "source_url": "https://www.amazon.science/blog/mathematical-proof-powered-by-ai-and-no-hallucinations",
+    "summary": "Amazon Science published a post whose title says AI can help build mathematical proofs without hallucinations. The feed excerpt says new tools make it easier to check proofs even while they are being constructed. The captured page contains only site navigation, so the method and results could not be read.",
+    "takeaway": "The idea is to pair a generative model with a proof checker so wrong output is caught mechanically, but details were not captured.",
+    "lessons": [
+      {
+        "point": "The post claims machine-checked proofs remove hallucination risk from AI-assisted mathematics; the body was not captured, so this rests on the title only.",
+        "excerpt": "Mathematical proof, powered by AI. And no hallucinations! - Amazon Science",
+        "confidence": 0.2,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "automated-reasoning",
+      "formal-proof",
+      "hallucination",
+      "verification",
+      "Amazon-Science"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Read the full post before using it",
+      "detail": "The raw capture holds only navigation text. Fetch the article body to see which proof assistant and verification workflow Amazon describes before drawing conclusions for your own verify-then-trust harness."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 20,
+      "newness": 7,
+      "credibility": 70.8,
+      "composite": 22.87,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "data/product-security.json already has a Lean 4 entry where native_decide 'proved' Fermat's Last Theorem through a bug and an axiom-audit action, which shows checker trust limits; data/ai-security.json has LeanGuard (Lean4-verified tool-call policy). This post is mathematics-oriented marketing-style research blog with no recoverable detail.",
+    "related_claims": [],
+    "verified": false,
+    "verify_note": "The captured text is only site navigation and the title. 'Machine-checked' and any method are not in the source, so it cannot support the lesson.",
+    "verify_reason": "factual",
+    "article_url": "https://www.amazon.science/blog/mathematical-proof-powered-by-ai-and-no-hallucinations",
+    "published": "2026-11-18",
+    "raw_path": "data/_raw/mathematical-proof-powered-by-ai-and-no-hallucin-9d2235f888.txt",
+    "source_id": "rss:https-www-amazon-science-index-rss",
+    "source_rank": 70.8,
+    "discovered_via": "rss",
+    "source_name": "Amazon Science",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "id": "amazon-science-blog-says-proof-checking-tools-le-cfa47c6295",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "kind_reason": "Model-internals ML research paper on fine-tuning geometry; off-thesis.",
+    "title": "CurvDelta constrains LLM weight updates to low-curvature directions to preserve capabilities",
+    "source_url": "https://arxiv.org/abs/2611.24654",
+    "summary": "Adapting a large language model can hurt its general abilities. CurvDelta restricts parameter updates to a space where the preservation loss barely changes, built with an approximation of curvature called K-FAC. A low-rank variant, CurvLoRA, is more efficient. The authors report better retention on math, code and knowledge-unlearning tests (TOFU and MUSE).",
+    "takeaway": "Model-internals research on fine-tuning and unlearning; little direct use for harness or agent builders.",
+    "lessons": [
+      {
+        "point": "Fine-tuning can reach its target while quietly degrading general capabilities, so retention needs its own check.",
+        "excerpt": "an adaptation can achieve its target while degrading general capabilities",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "The method makes curvature-based constraints practical at LLM scale with a factored approximation.",
+        "excerpt": "We make its construction practical for LLMs through Kronecker-factored approximate curvature (K-FAC) and a factorized projection.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "For unlearning, the reported result is retention close to retraining from scratch.",
+        "excerpt": "retention performance close to the from-scratch retraining reference",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "fine-tuning",
+      "unlearning",
+      "lora",
+      "capability-preservation",
+      "k-fac"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Re-test general capability after any fine-tune",
+      "detail": "After a fine-tune or unlearning step, run a fixed general-capability regression set alongside the target metric, since the paper's premise is that targeted gains can hide capability loss."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 12,
+      "newness": 7,
+      "credibility": 47.3,
+      "composite": 18.45,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "No fine-tuning or unlearning method entries were found in data/ai-research.json. Related work includes LoRA and prior unlearning methods evaluated on TOFU and MUSE; the paper's delta is curvature-based update parameterization, with gains reported only against its own baselines.",
+    "related_claims": [],
+    "verified": true,
+    "article_url": "https://arxiv.org/abs/2611.24654",
+    "published": "2026-11-18",
+    "raw_path": "data/_raw/curvdelta-low-curvature-delta-modeling-for-surgi-4208fbe1eb.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 47.3,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-research"
+    ],
+    "id": "curvdelta-constrains-llm-weight-updates-to-low-c-bfcd0d955a",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "the-magic-of-partial-evaluation-7a4d6c3899",
+    "verified": false,
+    "verify_reason": "scoring",
+    "verify_note": "Lessons hold, but the verifier scored novelty 12 against 30 and relevance 8: a textbook programming-language explainer with no agent-harness content.",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "kind_reason": "An explanatory essay on a programming-language technique, not a patch notice.",
+    "related_claims": [],
+    "title": "Jimmy Miller explains partial evaluation and ships a JavaScript partial evaluator",
+    "summary": "The essay shows that partially evaluating an interpreter with a fixed program gives a compiled program, and that specializing the specializer itself gives a compiler and then a compiler generator. It ships a limited partial evaluator for JavaScript written in Rust. The author says it is for exploration, not production use, and the post has no security or LLM-harness content.",
+    "lessons": [
+      {
+        "point": "Partial evaluation runs only the parts of a program whose inputs are known at build time and leaves the rest as residual code.",
+        "excerpt": "Partial evaluation just evaluates the part of the program we can evaluate at build time and leaves all the rest.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Applying a partial evaluator to an interpreter plus a fixed program removes the interpreter, which is the first Futamura projection.",
+        "excerpt": "when you take an interpreter and partially evaluate it with a program, you get the compiled program out!",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "A practical use is specializing a runtime schema validator; the author claims a 5x speedup for complex objects but shows no benchmark.",
+        "excerpt": "this can give us a 5x performance boost when our objects start getting more complicated",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "The author's own tool is explicitly limited, with only partial support for the second and third projections.",
+        "excerpt": "a reasonable, but still very limited partial evaluator for JavaScript in Rust",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Interesting programming-language background, but off-thesis for security or harness work.",
+    "tags": [
+      "partial-evaluation",
+      "compilers",
+      "futamura-projections",
+      "off-thesis"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "No action",
+      "detail": "Read for background only. It has no direct use for a security or harness engineer."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 6,
+      "newness": 7,
+      "credibility": 55.0,
+      "composite": 15.4,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "No close entry in the pools; the nearest is GitLab's regex-compiler RCE (product-security.json), which shares only the word compiler.",
+    "article_url": "https://jimmyhmiller.com/magic-of-partial-evaluation",
+    "tweet_url": null,
+    "author": "aray07",
+    "published": "2026-11-18",
+    "date": "2026-11",
+    "raw_path": "data/_raw/the-magic-of-partial-evaluation-7a4d6c3899.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@aray07 via Hacker News",
+    "source_url": "https://jimmyhmiller.com/magic-of-partial-evaluation",
+    "source_topics": [],
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "theo-since-getting-my-iphone-duo-i-keep-falling-6e859ca0e7",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "kind_reason": "Personal gadget opinion post; no security or AI content.",
+    "title": "Theo posts that he loves his iPhone Duo and cannot go back",
+    "source_url": "https://x.com/theo/status/2122856187729424869",
+    "summary": "This is a short personal post from a developer who says he enjoys his new iPhone Duo. He calls it his favorite hardware in years. The post has no security, AI or engineering content.",
+    "lessons": [
+      {
+        "point": "The post is only a personal product opinion with no security or AI claim to learn from.",
+        "excerpt": "Now I cannot imagine going back.",
+        "confidence": 0.2,
+        "grounded": true
+      },
+      {
+        "point": "No technical details (features, flaws, threat model) are given, so there is nothing actionable for defenders or agent builders.",
+        "excerpt": "Last time I enjoyed a new gadget this much was AirPods Pro.",
+        "confidence": 0.2,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Off-thesis personal gadget opinion; nothing here for security or AI practitioners.",
+    "tags": [
+      "off-thesis",
+      "consumer-hardware",
+      "social-post"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "No action",
+      "detail": "Skip. The post carries no security or AI information; it was routed here only because of a loose mobile keyword match."
+    },
+    "scores": {
+      "novelty": 2,
+      "relevance": 1,
+      "newness": 7,
+      "credibility": 60.0,
+      "composite": 11.65,
+      "scored_at": "2026-12-17T17:49:03+00:00"
+    },
+    "prior_art": "None; off-topic personal gadget opinion with no security or AI content.",
+    "related_claims": [],
+    "article_url": null,
+    "published": "2026-11-18",
+    "raw_path": "data/_raw/theo-since-getting-my-iphone-duo-i-keep-falling-6e859ca0e7.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Summary calls the author 'a developer'; the three-line post never says so (minor, from author context only).",
+    "date": "2026-11",
+    "retrieved_at": "2026-11-18T06:34:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]
