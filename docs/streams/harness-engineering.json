@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-12-19",
+    "generated": "2026-12-20",
     "library_days": 120,
     "subcategories": [
       {
@@ -58,7 +58,7 @@
     ],
     "watch_min_relevance": 60.0,
     "counts": {
-      "cost-efficiency": 8,
+      "cost-efficiency": 9,
       "work-efficiency": 2,
       "speed-latency": 1,
       "reliability": 1,
@@ -435,6 +435,41 @@
     ]
   },
   "items": [
+    {
+      "id": "google-releases-an-open-source-tool-that-reduces-31b3235d7f",
+      "title": "Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens",
+      "summary": "Exposing a repo as a queryable graph over MCP is a plausible way to cut agent exploration tokens. Treat Google's 50% as a vendor upper bound and measure it on your own repos.",
+      "content_text": "Google Cloud released SpannerCG, an open-source code-graph indexer and MCP tool. It stores repository structure (symbols, call paths, cross-repo dependencies) in Spanner, so coding agents query a graph instead of scanning files. Google reports up to 50% fewer tokens and up to 65% fewer tool calls in internal A/B tests on open-source repositories. Savings vary with codebase, language, reasoning effort and harness output limits. The numbers are vendor-measured, and the post gives no methodology or per-repo results.",
+      "date_published": "2026-12-19T00:00:00Z",
+      "tags": [
+        "Cost efficiency",
+        "token-cost",
+        "code-graph",
+        "mcp",
+        "coding-agents",
+        "context-efficiency",
+        "google-cloud"
+      ],
+      "_stream": {
+        "subcategory": "cost-efficiency",
+        "tier": "watch",
+        "domain": "air.cost-efficiency",
+        "source": "@preethamrangu via Hacker News",
+        "takeaway": "Exposing a repo as a queryable graph over MCP is a plausible way to cut agent exploration tokens. Treat Google's 50% as a vendor upper bound and measure it on your own repos.",
+        "action": {
+          "type": "harness",
+          "title": "A/B a code-graph MCP tool against grep and file reads on your own repo",
+          "detail": "Pick 10 representative tasks in your largest repo. Run each with and without a code-graph MCP tool (SpannerCG or a local SCIP-based equivalent), and record input tokens, tool calls and task success. Adopt it only if success holds and tokens drop on your repos. SpannerCG needs a Spanner instance, so check that cost and data-residency fit first."
+        },
+        "related_claims": [
+          "harness-overhead-sets-agent-cost",
+          "keep-bulk-tool-output-out-of-context"
+        ],
+        "detail": null,
+        "on_site": false
+      },
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+    },
     {
       "id": "how-to-evaluate-new-models-four-best-practices-f-e54b0330e4",
       "title": "Anthropic's guide gives four model-eval practices drawn from six customer teams",

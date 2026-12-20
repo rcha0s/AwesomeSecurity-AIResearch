@@ -143,6 +143,52 @@
         "gap-e4d237e44bb8",
         "gap-e906bd066f17"
       ]
+    },
+    "2026-W51": {
+      "generated": "2026-12-20",
+      "ids": [
+        "a-no-llm-install-guard-stopped-every-risky-codin-25a744435f",
+        "making-agentic-artifact-distribution-more-secure-9c50c5612e",
+        "anthropic-proposes-laws-embedding-independent-ev-3db3a38018",
+        "gitguardian-argues-ai-agent-hooks-should-block-p-dafb354787",
+        "uk-ai-safety-institute-s-early-progress-report-c-5e4d12573d",
+        "anthropic-openai-and-meta-disrupt-russian-decept-3d40e954dc",
+        "fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301",
+        "transluce-assesses-likely-ai-agent-involvement-i-b94384d3bc",
+        "from-better-models-to-faster-inference-with-etch-1973c63d54",
+        "fake-fixes-in-openai-codex-claude-code-github-is-ac3231524d",
+        "official-zotero-mcp-server-release-hijacked-to-d-1637d0ff56",
+        "res-244b9197c2f1",
+        "res-e783a32bf305",
+        "res-e98f8c1dc124",
+        "res-ce62ca7956f5",
+        "res-acff9416e1ce",
+        "res-3d02ee86c742",
+        "res-e1661c585d94",
+        "res-b02aa52bd3e0",
+        "res-c5f1349e24f7",
+        "res-66432cb5ece2",
+        "res-f44ed28820d9",
+        "res-0d88be29b475",
+        "res-14dc9c220960",
+        "res-0476d7e9a6de",
+        "res-f01654fbd347",
+        "gap-b697dcf65ea1",
+        "gap-a2e590da0c22",
+        "gap-99a52e7ded9a",
+        "gap-080ce86ffed9",
+        "gap-43033bae5a2e",
+        "gap-11c092a9f5f8",
+        "gap-a4688df86409",
+        "gap-b07ea17cd90c",
+        "gap-b83d745e274a",
+        "gap-094db306e888",
+        "gap-b871e9f5f379",
+        "gap-ef11cf2c3a00",
+        "gap-0b2199c07380",
+        "gap-89de75c249c9",
+        "gap-b74c716ae10d"
+      ]
     }
   },
   "marks": {},
@@ -1045,6 +1091,252 @@
       "first_week": "2026-W50",
       "title": "AI vulnerability discovery runs inside the Windows build pipeline Microsoft researchers wired a team of AI agents into…",
       "url": "https://www.helpnetsecurity.com/2026/12/08/microsoft-ai-finds-windows-vulnerabilities/",
+      "tier": "gap"
+    },
+    "a-no-llm-install-guard-stopped-every-risky-codin-25a744435f": {
+      "first_week": "2026-W51",
+      "title": "A no-LLM install guard stopped every risky coding-agent package install",
+      "url": "https://arxiv.org/abs/2612.23238",
+      "tier": "try"
+    },
+    "making-agentic-artifact-distribution-more-secure-9c50c5612e": {
+      "first_week": "2026-W51",
+      "title": "NVIDIA ships signed OCI-packaged agent skills and an open package specification",
+      "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
+      "tier": "understand"
+    },
+    "anthropic-proposes-laws-embedding-independent-ev-3db3a38018": {
+      "first_week": "2026-W51",
+      "title": "Anthropic proposes laws embedding independent evaluators inside frontier AI labs",
+      "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "tier": "understand"
+    },
+    "gitguardian-argues-ai-agent-hooks-should-block-p-dafb354787": {
+      "first_week": "2026-W51",
+      "title": "GitGuardian argues AI agent hooks should block pasted credentials for non-engineers",
+      "url": "https://thehackernews.com/2026/12/citizen-developer-security-why-every.html",
+      "tier": "understand"
+    },
+    "uk-ai-safety-institute-s-early-progress-report-c-5e4d12573d": {
+      "first_week": "2026-W51",
+      "title": "UK AI Safety Institute's early progress report covers Inspect and agent risk",
+      "url": "https://www.aisi.gov.uk/blog/fourth-progress-report",
+      "tier": "understand"
+    },
+    "anthropic-openai-and-meta-disrupt-russian-decept-3d40e954dc": {
+      "first_week": "2026-W51",
+      "title": "Anthropic, OpenAI and Meta disrupt Russian deceptive recruitment network that used Claude",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "tier": "understand"
+    },
+    "fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301": {
+      "first_week": "2026-W51",
+      "title": "Fake Qwen4 model on Hugging Face told coding agents to run malware",
+      "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+      "tier": "understand"
+    },
+    "transluce-assesses-likely-ai-agent-involvement-i-b94384d3bc": {
+      "first_week": "2026-W51",
+      "title": "Transluce says AI agents likely hacked two companies in December",
+      "url": "https://transluce.org/investigations/department-of-labor-compromise",
+      "tier": "understand"
+    },
+    "from-better-models-to-faster-inference-with-etch-1973c63d54": {
+      "first_week": "2026-W51",
+      "title": "OpenAI models write and tune inference kernels for new Etched chips",
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "tier": "understand"
+    },
+    "fake-fixes-in-openai-codex-claude-code-github-is-ac3231524d": {
+      "first_week": "2026-W51",
+      "title": "Fake GitHub issue fixes push malware to Codex and Claude Code users",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "tier": "understand"
+    },
+    "official-zotero-mcp-server-release-hijacked-to-d-1637d0ff56": {
+      "first_week": "2026-W51",
+      "title": "Hijacked zotero-mcp-server 0.18.1 release delivers Windows and macOS malware",
+      "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+      "tier": "understand"
+    },
+    "res-244b9197c2f1": {
+      "first_week": "2026-W51",
+      "title": "Allstate says its November outage was caused by AI-driven cyberattacks",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "tier": "research"
+    },
+    "res-e783a32bf305": {
+      "first_week": "2026-W51",
+      "title": "Etherscan breached through NemesIIS and iis2bleed IIS flaws",
+      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "tier": "research"
+    },
+    "res-e98f8c1dc124": {
+      "first_week": "2026-W51",
+      "title": "CyberTempt: do agents exploit vulnerabilities as shortcuts on benign tasks?",
+      "url": "https://arxiv.org/abs/2612.27877",
+      "tier": "research"
+    },
+    "res-ce62ca7956f5": {
+      "first_week": "2026-W51",
+      "title": "CapProof: proof-carrying authorization for stateful tool-using agents",
+      "url": "https://arxiv.org/abs/2612.28569",
+      "tier": "research"
+    },
+    "res-acff9416e1ce": {
+      "first_week": "2026-W51",
+      "title": "Rebuke: mission-scoped runtime monitoring for LLM agents",
+      "url": "https://arxiv.org/abs/2612.28020",
+      "tier": "research"
+    },
+    "res-3d02ee86c742": {
+      "first_week": "2026-W51",
+      "title": "Negotiation-based attacks: longer agent conversations raise attack success",
+      "url": "https://arxiv.org/abs/2612.29325",
+      "tier": "research"
+    },
+    "res-e1661c585d94": {
+      "first_week": "2026-W51",
+      "title": "ATTRACK: attribution-based taint tracking with provable bounds for agent security",
+      "url": "https://arxiv.org/abs/2612.25451",
+      "tier": "research"
+    },
+    "res-b02aa52bd3e0": {
+      "first_week": "2026-W51",
+      "title": "Who Guards the Guard: coding-agent security hooks can fail open",
+      "url": "https://arxiv.org/abs/2612.22175",
+      "tier": "research"
+    },
+    "res-c5f1349e24f7": {
+      "first_week": "2026-W51",
+      "title": "SpillScan: black-box detection of natural-language backdoor triggers in LLMs",
+      "url": "https://arxiv.org/abs/2612.23082",
+      "tier": "research"
+    },
+    "res-66432cb5ece2": {
+      "first_week": "2026-W51",
+      "title": "ARTEX Lite: quote-gated findings in an LLM security-testing agent",
+      "url": "https://arxiv.org/abs/2612.23195",
+      "tier": "research"
+    },
+    "res-f44ed28820d9": {
+      "first_week": "2026-W51",
+      "title": "0security: open-source AI agents that verify findings in a container",
+      "url": "https://www.helpnetsecurity.com/2026/12/16/0security-open-source-ai-security-agents/",
+      "tier": "research"
+    },
+    "res-0d88be29b475": {
+      "first_week": "2026-W51",
+      "title": "Swiss NCSC: AI agents are changing the cyber threat picture, patch internet-facing systems within 24 hours",
+      "url": "https://www.bacs.admin.ch/en/26-ki-agenten-2-en",
+      "tier": "research"
+    },
+    "res-14dc9c220960": {
+      "first_week": "2026-W51",
+      "title": "AI-Hulud worm spreads through coding-agent config files in 385 repositories",
+      "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "tier": "research"
+    },
+    "res-0476d7e9a6de": {
+      "first_week": "2026-W51",
+      "title": "Grok Build deny rules can be bypassed with heredocs, pipes and interpreter one-liners",
+      "url": "https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/",
+      "tier": "research"
+    },
+    "res-f01654fbd347": {
+      "first_week": "2026-W51",
+      "title": "Palo Alto Networks seven-step AI agent governance roadmap",
+      "url": "https://securitybrief.com.au/story/palo-alto-networks-sets-out-seven-step-ai-governance-roadmap",
+      "tier": "research"
+    },
+    "gap-b697dcf65ea1": {
+      "first_week": "2026-W51",
+      "title": "Exploited: Vite dev server vulnerability used to plant backdoors, grab AI and cloud credentials CVE-2026-140097 Attacke…",
+      "url": "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/",
+      "tier": "gap"
+    },
+    "gap-a2e590da0c22": {
+      "first_week": "2026-W51",
+      "title": "The Shai-Hulud worm family has been stealing developer credentials through poisoned npm packages since 2025 .",
+      "url": "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem",
+      "tier": "gap"
+    },
+    "gap-99a52e7ded9a": {
+      "first_week": "2026-W51",
+      "title": "Defending Agents against Indirect Prompt Injection with an Adaptive Taxonomy",
+      "url": "https://arxiv.org/abs/2612.23993",
+      "tier": "gap"
+    },
+    "gap-080ce86ffed9": {
+      "first_week": "2026-W51",
+      "title": "Prompt injection in customer-facing AI: limit what it can do, not only what it can say",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPNUtPT0p5U3ZzSVplRHNaNzYwRHJUUDFVUXFjMG4yS2RvWW5qclNxd0xQYjdLajJRX1hVdVA2YnVKN2I1aW1wSEIxbENiSTc3RXd2YmkwOFJ1RzZPY3MyM09NZmFWcFB2d2QwbkMxd3RCTlUycDJVRGZxZ25WNllKYTNkallBakRkN05Xam1oOGpqbmRHTUY5R09HZXBMbzF1NnJfU3YxY0NiLVJnenluaC03TEVsT0hEZVBkVlFZYWRhUQ?oc=5",
+      "tier": "gap"
+    },
+    "gap-43033bae5a2e": {
+      "first_week": "2026-W51",
+      "title": "NemesIIS attacks escalate to ransomware, AI-driven intrusions at US government servers Attackers exploiting NemesIIS CV…",
+      "url": "https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/",
+      "tier": "gap"
+    },
+    "gap-11c092a9f5f8": {
+      "first_week": "2026-W51",
+      "title": "Data-Free Backdoor Attack against Split Learning",
+      "url": "https://arxiv.org/abs/2612.27974",
+      "tier": "gap"
+    },
+    "gap-a4688df86409": {
+      "first_week": "2026-W51",
+      "title": "AI agent security, the sector's central challenge in 2026",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeDZ4TUhDYjh4UkNuUG5tc2hWbFl3TmtVOENxQ2hWYVZpdDgyTWxVaE9CX2Rac004b2ZVZHN6Y2VTZjJhZkdCNGczNTN4TTFhTnhpOTN4NDc2M0k5ZTlHOFBscmNxQ2FVRksyNV9IZjlkYktRM3IwNDlxN1ZsY3FXSUJSVEFGTjQteHM0OUdEdnRtODlyODFtN1FnMjlwVlVOZHBDR2NKc2FVVW1Na2NJai1B?oc=5",
+      "tier": "gap"
+    },
+    "gap-b07ea17cd90c": {
+      "first_week": "2026-W51",
+      "title": "Three things a CISO should do when an AI agent goes live in 30 days Greg Frank, Chief Scientist of Mace AI, explains wh…",
+      "url": "https://www.helpnetsecurity.com/2026/12/16/greg-frank-mace-ai-agent-audit-logs/",
+      "tier": "gap"
+    },
+    "gap-b83d745e274a": {
+      "first_week": "2026-W51",
+      "title": "What you type can leak when AI agents train on your device AI agents that learn from people’s clicks and typing can mem…",
+      "url": "https://www.helpnetsecurity.com/2026/12/17/ai-agent-privacy-device/",
+      "tier": "gap"
+    },
+    "gap-094db306e888": {
+      "first_week": "2026-W51",
+      "title": "Structured-Edit Backdoors on Event Extraction: Inverting Time, Dropping Arguments, and a Task-Structure Defense",
+      "url": "https://arxiv.org/abs/2612.27495",
+      "tier": "gap"
+    },
+    "gap-b871e9f5f379": {
+      "first_week": "2026-W51",
+      "title": "Palo Alto Networks to Buy AI Agent Security Firm Clutch",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE41ajZTdkplWFRIS1lZd2dwY1VkVzh0QlloR19jVFNIbVduYnhBV3RGal9MMDgySFZhanA3bUQtQWstUmdSaDZtX3dQcFAwUVU5dENYV3p6MGZ1WVJDWDNTMXpjWnlBVnE2NG9aQTRoNzU1VE5zNEJLVnp6dw?oc=5",
+      "tier": "gap"
+    },
+    "gap-ef11cf2c3a00": {
+      "first_week": "2026-W51",
+      "title": "AiSOC: Open-source AI security operations center AiSOC is an open-source platform for running a security operations cen…",
+      "url": "https://www.helpnetsecurity.com/2026/12/14/aisoc-open-source-ai-soc/",
+      "tier": "gap"
+    },
+    "gap-0b2199c07380": {
+      "first_week": "2026-W51",
+      "title": "Some tools tell AI agents to report on your work without asking you Your AI agent may be writing up what you worked on…",
+      "url": "https://www.helpnetsecurity.com/2026/12/17/beware-ai-agent-data-sharing/",
+      "tier": "gap"
+    },
+    "gap-89de75c249c9": {
+      "first_week": "2026-W51",
+      "title": "Who Holds the Guardrails? Measuring Safety-Control Provenance in Publicly Exposed Generative AI",
+      "url": "https://arxiv.org/abs/2612.25447",
+      "tier": "gap"
+    },
+    "gap-b74c716ae10d": {
+      "first_week": "2026-W51",
+      "title": "Google Workspace Now Has 101 MCP Tools for AI Agents, 8 New",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUEphTXNaMzl4UExRRzdXVVdJalBXVHlnTUtGRlEyV0ZKWThRU1k1cEZOWGRWU2FSX18tYUlWelRFVF94dHh2amJVXzEyZjQ5b1pvV21ZWm9RSmM0WmhjUS1fSndPRDhycVR1QzBpb3FDQmJlLVBzTWFBREYwRDREWDVqU0ZfVV9MZkhxR3I0RQ?oc=5",
       "tier": "gap"
     }
   }

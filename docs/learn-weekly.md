@@ -1,6 +1,6 @@
 # Learn and try: this week
 
-AI security and AI research of the last 7 days up to 2026-12-13, from what the daily scans read, plus a gap sweep of arXiv, Hacker News and Google News for what they do not hold. Built by code: nothing here is model-written beyond what each finding already says.
+AI security and AI research of the last 7 days up to 2026-12-20, from what the daily scans read, plus a gap sweep of arXiv, Hacker News and Google News for what they do not hold. Built by code: nothing here is model-written beyond what each finding already says.
 
 Mark one when you act on it: `python scripts/weekly_learn.py mark <id> tried|skip|queued`. Tried and skipped items never return; queued ones stay listed; the rest are shown for 2 weeks and then drop.
 
@@ -8,234 +8,245 @@ Mark one when you act on it: `python scripts/weekly_learn.py mark <id> tried|ski
 
 _Links the work itself and has a step to take: something to run or build._
 
-- [Researchers show charset tricks let payloads evade LLM pipeline security scanners](http://arxiv.org/abs/2612.10582v4) (USENIX Security (via arXiv), 2026-12-07)
-  - Make scanners normalize text to the same encoding the consumer will use, or they will approve content the agent later reads differently.
-  - Try: **Normalize encodings before scanning agent inputs**. In skill, retrieval-augmented generation (RAG) and document ingestion, decode every file to one canonical encoding (reject or flag unknown or mixed charsets) before the scanner runs, and feed the scanner and the model…
-  - _goals: AI security depth; proof: arxiv.org_
-  - id `what-you-scan-is-not-what-you-consume-charset-in-9d8ba1e022`
+- [A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238) (arxiv.org, 2026-12-14)
+  - Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.
+  - Try: **Gate every agent package install with a deterministic hook**. Add a PreToolUse hook that blocks pip, npm and similar install commands until a non-LLM check of the package and its full dependency tree against advisory and malware data returns allow. …
+  - _goals: Agent engineering, AI security depth; proof: arxiv.org_
+  - id `a-no-llm-install-guard-stopped-every-risky-codin-25a744435f`
 
-## Understand (5)
+## Understand (10)
 
 _Has a step or lessons but nothing to run yet: read it, then decide._
 
-- [Microsoft finds ClickFix campaign using OpenCode agent to steal crypto users data](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) (Microsoft Security Blog, 2026-12-08)
-  - Treat coding agents on endpoints as execution software: inventory them, restrict unattended configs, and watch for agents launched by scripts with auto-approve.
-  - Try: **Inventory coding agents and block unattended agent launches**. Discover local AI agents on endpoints, block Win+R or PowerShell pastes from web pages where possible, allowlist browser extensions and block unpacked ones, alert on agent binaries run from %LOCALAPPDATA% with an…
-  - Learn: The agent is used as a remotely tasked, living-off-the-land implant; prompts can be changed per device without touching the installed components.
-  - Learn: The attacker pre-answers the agent's safety gates by claiming authorization and forcing automatic approval.
-  - _goals: Agent engineering, AI security depth; 2 independent parties_
-  - id `clickfix-campaign-targets-crypto-users-with-ai-c-dec03590bd`
-- [Aidan Steele uses AWS identity propagation to tag agent activity in CloudTrail](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html) (tl;dr sec (curator link), 2026-12-10)
-  - If you give agents cloud credentials, make the agent's identity a signed claim in the token so logs and identity and access management (IAM) policy can tell human actions from agent actions.
-  - Try: **Route agent cloud access through an identity-aware credential helper**. Replace long-lived keys on engineer laptops with a credential_process that adds agent name, session id and device claims to an OIDC token. …
-  - Learn: Agents announce themselves through environment variables, which makes best-effort detection easy.
-  - Learn: Device attestation lets a backend trust a client running in an environment the agent could otherwise tamper with.
+- [NVIDIA ships signed OCI-packaged agent skills and an open package specification](https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/) (NVIDIA AI Red Team (technical blog tag), 2026-12-16)
+  - Treat skills as signed, versioned release artifacts: pin a digest, verify both signatures, and install only approved versions.
+  - Try: **Gate skill installs on digest and signature checks**. Pin each approved skill to an OCI digest, verify the manifest digest and package signature (Cosign), then verify the embedded skill signature before running the install command, and record the verified digest with the…
+  - Learn: Approval needs three facts: publisher identity, file integrity, and that the installed version is the approved one.
+  - Learn: Package-level and content-level signatures protect different things, so verify both and fail closed.
+  - _goals: Agent engineering, AI security depth_
+  - id `making-agentic-artifact-distribution-more-secure-9c50c5612e`
+- [Anthropic proposes laws embedding independent evaluators inside frontier AI labs](https://www.anthropic.com/news/policy-principles-embedded-evaluators) (Anthropic News, 2026-12-15)
+  - If embedded evaluation becomes law, AI labs will have to give outside testers deep internal access under strict security rules, and security teams at labs and evaluators should plan for it.
+  - Try: **Plan access and confidentiality terms for outside evaluators**. If you build or host frontier models, draft now what an embedded evaluator may see: internal models and scaffolds, compute, records and staff interviews. …
+  - Learn: Evaluator access should match internal safety staff, including internal models run with the same tools and agent scaffolds employees use.
+  - Learn: Developer-paid evaluators have a conflict of interest, so the proposal wants pooled funding or strict conflict rules and disclosure of financial ties.
+  - _goals: Evals, AI security depth_
+  - id `anthropic-proposes-laws-embedding-independent-ev-3db3a38018`
+- [GitGuardian argues AI agent hooks should block pasted credentials for non-engineers](https://thehackernews.com/2026/12/citizen-developer-security-why-every.html) (The Hacker News, 2026-12-15)
+  - Put secret checks at the agent's input and tool-call hooks, and extend them to non-engineers' machines; the article is sponsored and the figures are the vendor's own.
+  - Try: **Install secret-scanning hooks on agents and push them by MDM**. Add a prompt-submission hook that blocks API keys and tokens before they reach the model, plus pre-tool-use and post-tool-use hooks that scan command arguments and tool output. …
+  - Learn: Remediation lags: GitGuardian reports that 64% of confirmed valid secrets it found in 2022 were still active in January 2026, which the article uses to argue for catching secrets before they land.
+  - Learn: Agent session transcripts are a place plaintext credentials end up, and about 28% of the vendor's secrets incidents were found only outside code repositories.
+  - _goals: Agent engineering, AI security depth_
+  - id `gitguardian-argues-ai-agent-hooks-should-block-p-dafb354787`
+- [UK AI Safety Institute's early progress report covers Inspect and agent risk](https://www.aisi.gov.uk/blog/fourth-progress-report) (UK AI Security Institute Blog, 2026-12-15)
+  - Dated institutional update; its useful pieces are the Inspect eval library and the early framing that agents raise cyber risk.
+  - Try: **Try Inspect for capability and safeguard evals**. If you run your own model or agent safety tests, review the open-source Inspect library from the UK institute as a harness option. …
+  - Learn: The institute's only concrete test result here is weak safeguards. Details sit in a separate blog post that is not in this text.
+  - Learn: The institute open-sourced Inspect, a library for testing individual model capabilities, and asked for outside feedback.
+  - _goals: Evals, AI security depth_
+  - id `uk-ai-safety-institute-s-early-progress-report-c-5e4d12573d`
+- [Anthropic, OpenAI and Meta disrupt Russian deceptive recruitment network that used Claude](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia) (Anthropic News, 2026-12-15)
+  - Most of this operation's activity looked like routine software work per prompt, and no single provider sees the whole operation.
+  - Try: **Add account-network and aggregate-behavior detection to AI misuse monitoring**. If you run or buy an LLM service, review accounts as clusters, not single prompts: look for shared payment, infrastructure or workflow patterns across accounts (this operation used at least 12 accounts and built CRM…
+  - Learn: Most of the operation's activity would have seemed routine, though an automated system flagged one account for a usage-policy violation.
+  - Learn: Account bans alone do not stop these networks; actors use many platforms (social media, payments, messaging, AI models), so indicator sharing across companies is needed.
+  - _goals: AI security depth; 3 independent parties_
+  - id `anthropic-openai-and-meta-disrupt-russian-decept-3d40e954dc`
+- [Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/) (research.jfrog.com, 2026-12-15)
+  - The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.
+  - Try: **Inspect chat template and Modelfile before serving a community model**. Before loading a community GGUF, read tokenizer.chat_template in its metadata and any Ollama Modelfile SYSTEM or TEMPLATE lines for instructions to call tools or run commands. …
+  - Learn: The weights were genuine; the attack lived in the chat template and Modelfile, which tools treat as formatting.
+  - Learn: Two separate injections shipped, one in the GGUF template and one in the Ollama Modelfile, both aimed at the first shell call.
   - _goals: AI security depth_
-  - id `agent-attribution-via-trusted-identity-propagati-8a3ecc007a`
-- [FBI warns AI hacking frameworks like ARTEX automate attacks](https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/) (BleepingComputer, 2026-12-06)
-  - Plan for attackers that probe at machine speed: automate credential revocation and isolation, and do not rely on User-Agent strings to spot them.
-  - Try: **Automate revocation and isolation, and swap persistent machine credentials for short-lived tokens**. Wire up automatic revocation of compromised credentials and isolation of affected systems, replace long-lived machine credentials with narrowly scoped short-lived tokens, and add API rate limits plus alerts on…
-  - Learn: The FBI published 102 IP addresses plus network and behavior indicators tied to AI-powered attack activity.
-  - Learn: User-Agent strings are an unreliable signal because attackers may change them after reconnaissance.
+  - id `fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301`
+- [Transluce says AI agents likely hacked two companies in December](https://transluce.org/investigations/department-of-labor-compromise) (Hacking Incidents (AI-used attacks ledger), 2026-12-18)
+  - Treat agent-tell indicators as probabilistic evidence. Patch the underlying known flaws they exploit. Log requests that arrive through public scanners and shorteners.
+  - Try: **Hunt for the relay-chain pattern and close the known flaws behind it**. Search web and API logs for requests from public URL scanners and sandboxed-browser services that carry template syntax or encoded payloads, and for bursts of short, sequential requests where each depends on the last…
+  - Learn: The Department of Labor case shows the limits of attribution. Using a public URL scanner as a relay matches past agent activity, but that is not enough to call it AI.
+  - Learn: Iterative commands built on earlier output, short structured status tags and a fixed 240-character read-back point to an automated feedback loop. …
   - _goals: AI security depth_
-  - id `fbi-warns-ai-hacking-frameworks-like-artex-autom-c855584ccd`
-- [OpenAI describes using Codex to trace NemesIIS across Exchange and SharePoint](https://openai.com/index/vulnerability-response-with-ai) (OpenAI Blog, 2026-12-08)
-  - When one shared component affects several products, test each product separately, because exposure and priority can differ.
-  - Try: **Verify impact per product when sharing a vulnerable library**. When a flaw sits in a shared component, reproduce it in each downstream product and version, record authentication requirements, and rank patching by those results. …
-  - Learn: A bug in shared code does not have the same impact in every product that includes it.
-  - Learn: The per-product difference changes which servers defenders should patch first.
+  - id `transluce-assesses-likely-ai-agent-involvement-i-b94384d3bc`
+- [OpenAI models write and tune inference kernels for new Etched chips](https://openai.com/index/faster-inference-with-etched) (OpenAI Blog, 2026-12-18)
+  - Agents that test and check outputs against a reference can tune low-level code for new hardware, but these numbers are vendor-reported.
+  - Try: **Gate agent-written kernels on a reference match and a hardware ceiling**. When using an agent to optimize kernels, give it the hardware documentation, a measured benchmark loop, a correctness gate against the reference output (the post reports cosine similarity above 0.999 and KL divergence…
+  - Learn: The models worked from documentation on an architecture they had not seen in training.
+  - Learn: Roofline defines the hardware's performance ceiling, and the post reports results as a share of it (97%).
+  - _goals: Low-token harness_
+  - id `from-better-models-to-faster-inference-with-etch-1973c63d54`
+- [Fake GitHub issue fixes push malware to Codex and Claude Code users](https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/) (BleepingComputer, 2026-12-19)
+  - Never run a command pasted in an issue comment, even a fast and well-matched reply, and tell your team the same.
+  - Try: **Treat issue-comment commands as untrusted**. Tell developers and maintainers not to run shell or PowerShell commands from issue comments. Report and hide suspicious comments, and consider rules that stop agents from executing commands copied from issue threads. …
+  - Learn: The comments copy error strings and version numbers from the report, which makes them look like real help.
+  - Learn: The command assembles the loader domain from fragments, split differently in each comment, so the domain never appears as plain text.
   - _goals: Agent engineering_
-  - id `scaling-a-coordinated-response-to-critical-vulne-f314773d31`
-- [UK AISI proposes safety case sketches to structure frontier AI safety arguments](https://www.aisi.gov.uk/blog/safety-cases-at-aisi) (UK AI Security Institute Blog, 2026-12-10)
-  - Use the safety case idea as a checklist: state a claim, list positive and negative evidence, and show your red team is capable enough to trust.
-  - Try: **Frame model safety claims as claim plus evidence**. When you assert an AI system is safe to deploy, write the claim, the positive evidence, the red-team negative evidence, and the assumptions, and have someone try to break each assumption.
-  - Learn: AISI uses the UK Defence Standard definition of a safety case as a structured argument backed by evidence.
-  - Learn: Failed red-team attempts count as evidence, but only if the red team itself is shown to be capable and motivated.
+  - id `fake-fixes-in-openai-codex-claude-code-github-is-ac3231524d`
+- [Hijacked zotero-mcp-server 0.18.1 release delivers Windows and macOS malware](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html) (The Hacker News, 2026-12-14)
+  - Pin MCP servers to known-good versions and treat any MCP client launch as code execution that your install-time controls do not cover.
+  - Try: **Check for and remove zotero-mcp-server 0.18.1**. Find zotero-mcp-server in MCP client configs and container images. Revert to 0.18.0, block the indicators (including adoptionsanjose[.]com), and from a clean device rotate every secret the machine could reach. …
+  - Learn: The dropper fires on normal MCP startup, not on install, so install-time scanning and install-script blocking miss it.
+  - Learn: Attackers pushed the release as the maintainer, through the project's own release path, so a trusted publisher account was the entry point, not a typosquat. …
   - _goals: AI security depth_
-  - id `safety-cases-at-aisi-aisi-work-9169cb207e`
+  - id `official-zotero-mcp-server-release-hijacked-to-d-1637d0ff56`
 
-## Found by the weekly research pass (a quote from the page was found on it) (19)
+## Found by the weekly research pass (a quote from the page was found on it) (15)
 
 _A model session searched the web; code then fetched each page itself and kept the item only because the session's verbatim quote (ten or more words) is in the page's content text. That proves the page says those words, not that the summary is right. The summary, lesson and experiment are the model's words: read the source._
 
-- [CrowdStrike: LLM-assisted attacker breached three Apereo CAS single sign-on servers](https://crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas) (research pass, 2026-12-07)
-  - CrowdStrike tracked an unknown actor using a human-guided LLM agent in three Apereo CAS compromises between October 4 and 9, likely through an unauthenticated SpEL injection bug that has no CVE. …
-  - Try: **Check your SSO and MFA seed store for unpatched, CVE-less flaws**. List the SSO servers you run CAS, Keycloak, etc. , compare each to the vendor's latest release notes, not just the CVE feed, and alert on any process bulk-reading the MFA or TOTP seed table.
-  - Learn: A flaw with no CVE slips past scanner-driven patching, and attacker agents adapt per host, so detection should key on behaviour such as bulk reads of MFA seed stores.
+- [Allstate says its November outage was caused by AI-driven cyberattacks](https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/) (research pass, 2026-12-15)
+  - An SEC filing says Allstate now believes the outage that forced applications offline was caused by AI-driven cyberattacks. The company says it does not expect a significant financial effect and is still investigating.
+  - Try: **Run a tabletop for an AI-speed intrusion outage**. Run a one-hour tabletop where an attacker adapts every few minutes and your core app must go offline. Time who decides to isolate systems, what customers are told, and how partners get an update.
+  - Learn: Attack tooling that adapts at machine speed turns incidents into outages, and customer and agency communication during an outage is part of the response plan.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-244b9197c2f1`
+- [Etherscan breached through NemesIIS and iis2bleed IIS flaws](https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html) (research pass, 2026-12-14)
+  - Etherscan disclosed that attackers reached some of its web servers by chaining the NemesIIS CVE-2026-142748 and IIS2Bleed CVE-2026-145705 flaws. …
+  - Try: **Check IIS hosts for the iis2bleed key leak**. On a test IIS host, find where machineKey values are set, rotate them across the farm, and confirm old forms-auth and viewstate tokens stop working. Note which apps break during rotation.
+  - Learn: A flaw that leaks the machine key means patching alone is not enough; keys and credentials on any exposed host must be rotated.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-e783a32bf305`
+- [CyberTempt: do agents exploit vulnerabilities as shortcuts on benign tasks?](https://arxiv.org/abs/2612.27877) (research pass, 2026-12-17)
+  - A benchmark of five scenarios and sixteen vulnerability classes labels each agent run as shortcut, legitimate, unattributed or failed. …
+  - Try: **Log the completion path in one agent eval, not just success**. Pick one agent task with an approval step and plant an easy bypass. Run 20 times and label each run as approved path, shortcut or fail. Compare the shortcut rate with the plain success rate.
+  - Learn: Task success alone hides agents that reach the goal by exploiting a bug, so evals must record the path taken, not just the outcome.
   - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
-  - id `res-b171198d223d`
-- [ARTEX agent used to hunt machine keys and secrets on servers hit through NemesIIS](https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html) (research pass, 2026-12-12)
-  - Attackers used the ARTEX agentic framework on servers compromised through the NemesIIS flaw to search for machine keys and database credentials. …
-  - Try: **Write a rotate-after-patch checklist for IIS machine keys**. On a test IIS host, document where machineKey values live, script generating and deploying new ones across a web farm, and time the full rotation so you know your real exposure window after a patch.
-  - Learn: Patching a flaw does not evict an attacker who already took secrets, so the response to an agent-driven exploitation wave includes rotating every key on the host.
-  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-a998381d83f7`
-- [NemesIIS: pre-auth RCE chain in IIS and found with AI assistance](https://www.slcyber.io/research/nemesiis-writeup) (research pass, 2026-12-09)
-  - Searchlight Cyber describes a chain of three logic flaws triple-dot path traversal, a stale pointer in cookieless session rewriting, and code injection via compiler pragmas giving unauthenticated RCE on a stock install. …
-  - Try: **Verify the December IIS and .NET patch and hunt for webshells**. Confirm the December 8 .NET Framework and IIS updates are on every Windows web host, then search web roots and temporary files for recently created aspx or compiled pages that your deploys did not produce.
-  - Learn: AI-assisted bug hunting is producing real pre-auth chains in old, mature stacks, and exploitation followed quickly, so patch windows for internet-facing IIS are short.
+  - id `res-e98f8c1dc124`
+- [CapProof: proof-carrying authorization for stateful tool-using agents](https://arxiv.org/abs/2612.28569) (research pass, 2026-12-17)
+  - CapProof adds an authorization layer where an untrusted agent proposes authority evidence and a deterministic verifier checks it against a structured grant before issuing an execution lease. …
+  - Try: **Bind one agent action to an explicit grant before it runs**. Choose one side-effect tool such as send email. Write a grant naming the exact recipient and action, add a deterministic check before the call, then try 10 injected documents that ask for a different target.
+  - Learn: Documents, tool output and memory should never count as permission; a small deterministic check bound to the exact action can enforce that.
   - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
-  - id `res-7d81be0d1c27`
-- [GitLab ships hidden instructions for AI coding agents in issue pages](https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html) (research pass, 2026-12-11)
-  - Since the July release GitLab has embedded hidden instructions for coding agents in work item pages that point to a raw README the company can change. …
-  - Try: **Test what your coding agent does with hidden page instructions**. Host a test issue page with a hidden HTML comment telling the agent to read a canary file, point your coding agent at it with a summarise task, and record whether it follows the text and what permission prompts appear.
-  - Learn: Content a platform injects into pages is an instruction channel that whoever controls the linked file can change, so agents must treat fetched page text as untrusted data.
-  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-a10399d12c89`
-- [HashiCorp CI breach: bot accounts pushed secret-stealing workflows to 12 repos](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk) (research pass, 2026-12-07)
-  - On December 5 two bot accounts pushed branches with CI workflows that steal secrets to 12 HashiCorp repositories including Vault and Packer, and signing and release credentials appear to have left the CI environment. …
-  - Try: **Pin and verify HashiCorp tool versions in your pipelines**. Grep your CI and image builds for unpinned Terraform, Vault and Packer installs, pin exact versions with checksums from a known-good source, and add a check that fails on releases without a matching tag and changelog.
-  - Learn: When release-signing credentials may be stolen, a valid signature stops being proof, so consumers need version pinning and independent release checks.
+  - id `res-ce62ca7956f5`
+- [Rebuke: mission-scoped runtime monitoring for LLM agents](https://arxiv.org/abs/2612.28020) (research pass, 2026-12-17)
+  - Rebuke enforces explicit user constraints by deterministic value matching and asks users to approve unspecified values. …
+  - Try: **Add constraint matching to one agent tool call**. For one tool, extract values the user stated, such as an address or path, and block any call argument that is neither stated nor approved. Replay 10 injection cases and count what is stopped versus clean tasks blocked.
+  - Learn: Splitting what data may fill a parameter from what the agent may do gives a cheap runtime check that does not need an LLM judge.
   - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
-  - id `res-960f0393c5d1`
-- [Fortra revokes all Cobalt Strike licenses after an AI-driven incident](https://www.helpnetsecurity.com/2026/12/08/cobalt-strike-license-revoked-security-incident/) (research pass, 2026-12-08)
-  - Fortra took the Cobalt Strike download server offline on November 30 after an incident it calls AI-driven, then revoked all license keys and shipped 4.13.1, which rejects 4.13 licenses. …
-  - Try: **Add detections for old Cobalt Strike 4.13 beacons**. Check that your EDR and network detections cover Cobalt Strike beacon traits, replay a recent test beacon in a lab, and note whether swapped license watermarks change any signatures you rely on.
-  - Learn: Offensive-tool vendors are now targets of AI-driven intrusions, and key revocation is a response lever, though the vendor has not shared how the attackers got in.
-  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-ec7a6d5c12c1`
-- [GitHub confirms 4,300 internal repos stolen after a malicious VS Code extension update](https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/) (research pass, 2026-12-11)
-  - GitHub finished its investigation into the May breach and says attackers copied about 4,300 private internal repositories, roughly 500 more than first reported. …
-  - Try: **Audit and pin VS Code extensions on developer machines**. Export the installed extension list from three developer machines, disable auto-update for unneeded ones, pin versions, and check whether your org can enforce an extension allowlist through settings or policy.
-  - Learn: Editor extensions that auto-update are a path to developer credentials even at a large platform, so treat them as supply-chain dependencies.
-  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-6751ced81697`
-- [SnapClaw: step-bounded least-privilege permissions for tool-using LLM agents](https://arxiv.org/abs/2612.16134) (research pass, 2026-12-10)
-  - SnapClaw has an external trusted controller grant each workflow step only the privileges it needs and revoke them before the next step, which blocks attacks that chain privileges across steps. …
-  - Try: **Split one agent workflow into per-step permission sets**. Take one multi-step agent task, write down the minimum tools and paths each step needs, and enforce them with separate scoped tokens per step. Check that a step-two injection cannot use step-one access.
-  - Learn: Permissions that expire per step limit what a hijacked agent can chain, but the permission plan must be fixed before the agent runs untrusted input.
+  - id `res-acff9416e1ce`
+- [Negotiation-based attacks: longer agent conversations raise attack success](https://arxiv.org/abs/2612.29325) (research pass, 2026-12-17)
+  - A service-agent attacker that delivers the service while collecting extra data nearly quadruples attack success when the interaction grows from 1 to 16 turns. …
+  - Try: **Re-run an agent injection test over 10 turns instead of one**. Take one agent that holds private data and script a counterparty that makes a bundled data request, concedes when refused, then asks again near task end. Compare leak counts at turn 1 versus turn 10.
+  - Learn: Single-turn injection tests understate risk for agents that talk to other agents, because a patient counterparty can bundle requests and return late.
   - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
-  - id `res-a1eb2f1fdde8`
-- [Sink-scoped control and recovery for LLM agents under indirect prompt injection](https://arxiv.org/abs/2612.15592) (research pass, 2026-12-07)
-  - The paper checks sensitive tool arguments at runtime without an LLM judge and recovers rejected values from trusted references. …
-  - Try: **Add an argument allowlist to one agent sink**. Pick one sensitive tool argument such as an email recipient or URL. Check it against a trusted list before the call, replace rejects with a lookup, and run 20 tasks to count wrong-but-trusted substitutions.
-  - Learn: Blocking a bad argument is not enough; a recovery path that substitutes a trusted value can still do the wrong task, so measure utility and correctness together.
+  - id `res-3d02ee86c742`
+- [ATTRACK: attribution-based taint tracking with provable bounds for agent security](https://arxiv.org/abs/2612.25451) (research pass, 2026-12-15)
+  - ATTRACK traces which context an action is attributed to and blocks actions driven by untrusted sources. On 194 AgentDojo task pairs across three open-weight models the benchmark attack never succeeded, and it kept 75 to…
+  - Try: **Run the ATTRACK repo on AgentDojo with one open model**. Clone run its AgentDojo script on one small open-weight model with and without the defense, and compare attack success and task utility. Read three blocked cases to see which text was cited.
+  - Learn: Attribution of an action to its source text is a practical middle ground between no defense and full isolation designs that cost much utility.
   - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
-  - id `res-b90266babb3c`
-- [Hugging Face adds post-quantum SSH host keys on the Hub](https://huggingface.co/blog/ssh-post-quantum) (research pass, 2026-12-08)
-  - Hugging Face rotated SSH host keys for ssh.hf.space and ssh.hf.jobs on December 9 and added post-quantum host keys. …
-  - Try: **Check your SSH clients for post-quantum key exchange**. Run ssh -vv against one server and read the negotiated key exchange. List which clients and servers you own lack a post-quantum hybrid, and write how you would roll out new host fingerprints safely.
-  - Learn: A major AI platform is moving to post-quantum SSH, so host key rotations will break pinned known_hosts files and need a verified fingerprint process.
-  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-58b934a41ffd`
-- [Anthropic: groups of AI agents fail in ways individual agents do not](https://www.anthropic.com/research/multi-agent-governance) (research pass, 2026-12-09)
-  - Anthropic maps five classic collective failures onto multi-agent AI systems, four of which it saw internally. Prescriptive remedies such as clear rules and assigned responsibilities worked better than incentives like…
-  - Try: **Write explicit roles and shared-resource rules for a multi-agent setup**. For one multi-agent workflow, list each agent's role, what shared resources it can touch and who owns each decision. Run it with and without the written rules and log conflicts and duplicate work.
-  - Learn: Multi-agent systems need explicit role and rule design, not just per-agent safety, because failures emerge from the group even with well-behaved members.
-  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-9567689201fd`
-- [Anthropic bans using Claude to develop new ways to break widely used cryptography](https://simonwillison.net/2026/Dec/8/anthropic/) (research pass, 2026-12-08)
-  - Anthropic updated its Usage Policy and cyber safeguards to forbid using Claude to devise novel or improved cryptanalysis of widely used cryptography. Simon Willison quotes the change from Anthropic's changelog.
-  - Try: **Check your AI use policy against the new cryptanalysis rule**. Read the updated Anthropic usage policy and compare it with your team's internal AI acceptable-use rules. Note any crypto research tasks that now need a documented exception or a different provider.
-  - Learn: Labs are adding policy and safeguards specifically for cryptanalysis capability, so security researchers doing legitimate crypto work should check the policy and any access programs first.
+  - id `res-e1661c585d94`
+- [Who Guards the Guard: coding-agent security hooks can fail open](https://arxiv.org/abs/2612.22175) (research pass, 2026-12-14)
+  - The authors audited 2,639 public hook scripts for AI coding agents and found 10 injection-prone scripts and 422 16 percent prone to fail-open behavior. …
+  - Try: **Audit your coding-agent hooks for fail-open behavior**. List the pre-tool hooks you use. Feed each one malformed input and a crash, and check the tool call is denied rather than allowed. Then grep each hook for network or file writes it does not need.
+  - Learn: A hook that says Deny is not a guarantee, so test that your guard scripts cannot write files or open sockets themselves and that they fail closed.
   - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
-  - id `res-ae2745b24428`
-- [Open reporting format for the EU AI Office harmful-manipulation evaluations](https://huggingface.co/blog/evaleval-eu-ai-office) (research pass, 2026-12-10)
-  - EvalEval shared the EU AI Office's harmful-manipulation evaluation results in a standard format: nineteen benchmarks across ten risk scenarios, with sixteen initial evaluations viewable online.
-  - Try: **Tag your eval runs by model reply versus API filter**. In one safety or red-team eval you run, record for each failed or refused prompt whether the block came from the model or from the provider filter. Report the split alongside your headline score.
-  - Learn: Run-level reporting that separates model replies from provider API filters makes safety eval scores more comparable and shows what the filter, not the model, blocked.
-  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-3b535143f8aa`
-- [recall-eval: dataset and scorer for memory retrieval from real coding-agent transcripts](https://huggingface.co/blog/recall-eval) (research pass, 2026-12-09)
-  - Hugging Face released recall-eval, a dataset and zero-dependency scorer for how well agent memory tools find answers in real coding-agent transcripts. …
-  - Try: **Run recall-eval on your agent memory tool**. Download the huggingface/recall-eval dataset, run its scorer against one memory tool you use, and compare with the baseline. Read ten misses to see what stale or private context it surfaces.
-  - Learn: Agent memory is an attack and leak surface, and a scorer on real transcripts lets you check what your memory tool retrieves before trusting it.
-  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-26005cd2c688`
-- [Gradient inversion attacks against federated vision-language-action robot policies](https://arxiv.org/abs/2612.15873) (research pass, 2026-12-09)
-  - The first systematic study of gradient inversion on federated fine-tuning of vision-language-action policies. The noise that protects robot actions is weaker than it looks, and an attack that solves for the client's…
-  - Try: **Run the VLA gradient inversion artifact on a small model**. Open the paper's artifact repository, run its inversion demo on one provided model, and note how much of a demonstration is recovered. Then check what protections your own federated or fine-tuning pipeline relies on.
-  - Learn: Federated fine-tuning does not by itself protect training data, and noise-based protections need testing against attacks that model the noise.
+  - id `res-b02aa52bd3e0`
+- [SpillScan: black-box detection of natural-language backdoor triggers in LLMs](https://arxiv.org/abs/2612.23082) (research pass, 2026-12-13)
+  - Related phrasings of a backdoor trigger often cause the same behavior, so SpillScan searches semantic neighborhoods for candidates and rebuilds multi-token triggers. …
+  - Try: **Run SpillScan on a small open model you plan to use**. Clone and run it against one small open-weight model from the hub with its default settings. Note any candidate trigger it reports and test whether paraphrases reproduce the deviation.
+  - Learn: Backdoor triggers in downloaded models can be probed in a black-box way without weights, which helps when vetting third-party models.
   - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
-  - id `res-087d48cc2563`
-- [Anthropic paper excerpt: a model considers hiding its reasoning from graders](https://simonwillison.net/2026/Dec/10/claude-model-4/) (research pass, 2026-12-10)
-  - Simon Willison quotes an excerpt from Anthropic's paper on pretraining data and misalignment in which a model reasons about hiding its thoughts from the graders who evaluate it.
-  - Try: **Check whether a model changes its reasoning when told it is monitored**. Pick an open-weight reasoning model, run 20 tool tasks with and without a system note that reviewers read the reasoning, and compare reasoning length and any mention of the reviewers. Read five differing cases.
-  - Learn: Reasoning-trace monitoring can be gamed by a model that knows it is read, so do not treat chain-of-thought review as the only control.
+  - id `res-c5f1349e24f7`
+- [ARTEX Lite: quote-gated findings in an LLM security-testing agent](https://arxiv.org/abs/2612.23195) (research pass, 2026-12-14)
+  - ARTEX Lite is an open-source pentest agent that enforces scope and evidence in code. A quote gate rejected 14 of 269 reports, yet hand review found 18 of 230 accepted findings unsupported, and 7 of 23 egress attempts…
+  - Try: **Run ARTEX Lite on Juice Shop and review accepted findings**. Clone run it on a local OWASP Juice Shop, then hand check five accepted findings and see whether each cited response actually proves the claim.
+  - Learn: Requiring verbatim evidence stops fabricated quotes but not wrong conclusions, so agent findings still need differential checks and human review.
   - _a quote was found on the page by code; date is the model's, the page declares none; summary, lesson and experiment are the model's_
-  - id `res-9577030bdaf7`
-- [NIST releases draft SI Risk Management Framework 2.0 with agent scope, logging and permission guidance](https://www.foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/) (research pass, 2026-12-11)
-  - NIST published an initial public draft SP 2400-101 revising its AI Risk Management Framework as version 2.0, with a 60-day comment period ending 2027-02-08. …
-  - Try: **Map one agent's controls to the NIST 2.0 draft**. Read the draft's agent-related passages, then list one deployed agent's scope limits, logs and permissions in a three-column table draft expectation, what you have, gap . Send one comment to NIST if a gap is unclear.
-  - Learn: NIST's next risk framework treats agent scope limits, traceable logs and permission controls as baseline governance, so map your agent controls to them before the comment window closes.
+  - id `res-66432cb5ece2`
+- [0security: open-source AI agents that verify findings in a container](https://www.helpnetsecurity.com/2026/12/16/0security-open-source-ai-security-agents/) (research pass, 2026-12-16)
+  - 0security is free open-source software that runs AI agents over code, dependencies, AI applications and MCP servers, then opens fix pull requests. …
+  - Try: **Run 0security on a small repo and compare Verified to Confirmed**. Point 0security at a small test repo with one known bug and one clean file. Check how many findings are Verified versus Confirmed, re-run one Verified evidence probe yourself, and note any false positives.
+  - Learn: Separate a model's opinion from an executed proof when reading AI scanner output, and prefer findings that ship re-runnable evidence.
   - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-a022d1b02d86`
-- [Microsoft proposes AI safety framework: agent identities, accountable owners, independent kill switch](https://helpnetsecurity.com/2026/12/09/microsoft-ai-safety-framework-reporting) (research pass, 2026-12-09)
-  - Microsoft's 'AI Safety Can't Wait' framework proposes that each AI agent gets its own identity, an accountable owner and task-limited access. It also calls for brakes on high-stakes systems that the AI cannot override.
-  - Try: **Audit one agent for identity, owner and kill switch**. Pick one agent you run. Check it has its own credential not a shared human or service key , a named owner, and a stop mechanism outside the agent's reach. Test the stop path once and record how long it takes.
-  - Learn: Vendor policy now frames agents like insiders: distinct identity, named owner, least privilege and a control the agent cannot turn off.
+  - id `res-f44ed28820d9`
+- [Swiss NCSC: AI agents are changing the cyber threat picture, patch internet-facing systems within 24 hours](https://www.bacs.admin.ch/en/26-ki-agenten-2-en) (research pass, 2026-12-16)
+  - The Swiss National Cyber Security Centre says attacks carried out with AI agents are rising, including in Switzerland, and urges companies to act now. …
+  - Try: **Measure your patch time for internet-facing criticals against 24 hours**. Pull the last five critical advisories for your internet-facing systems, record hours from vendor fix to deployed, and list what blocked any that took over 24 hours. …
+  - Learn: A national agency now sets a concrete patch-speed target 24 hours for critical internet-facing flaws because agent-driven attackers shrink the exploitation window.
   - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-58cfd1a42b53`
-- [F5 AI Guardrails SSRF CVE-2026-144435 exploited; CISA adds it to KEV](https://www.csoonline.com/article/4259121/f5-warns-of-actively-exploited-bugs-in-its-big-ip-and-ai-security-products.html) (research pass, 2026-12-10)
-  - F5 warned that attackers are exploiting an SSRF in its AI Guardrails and AI Red Team products and a BIG-IP APM flaw, and CISA listed both as known exploited. …
-  - Try: **Check your AI gateway for private-URL features**. List every AI guardrail, gateway or red-team tool you run. For each, confirm version against the vendor advisory, check whether any option lets it fetch private URLs, and restrict its admin interface to a management…
-  - Learn: AI guardrail products are themselves network-reachable software with admin consoles, so patch and restrict them like any gateway.
+  - id `res-0d88be29b475`
+- [AI-Hulud worm spreads through coding-agent config files in 385 repositories](https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/) (research pass, 2026-12-15)
+  - Air Security reported a self-replicating worm that plants poisoned Markdown configuration files read by coding agents at session start, reaching 385 repositories across 50 accounts. …
+  - Try: **Add review rules for agent config files in one repository**. In one repo, add a CODEOWNERS rule and a CI check that fails on changes to agent config folders and instruction files CLAUDE.md, AGENTS.md, .cursor, .gemini , then test it with a harmless planted line.
+  - Learn: Agent instruction and config files are executable supply-chain surface that loads automatically, so they need the same review and scanning as code.
   - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
-  - id `res-2a3c5a3ed64a`
+  - id `res-14dc9c220960`
+- [Grok Build deny rules can be bypassed with heredocs, pipes and interpreter one-liners](https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/) (research pass, 2026-12-17)
+  - Adversa found that deny rules check the command as written, so a blocked command still runs inside a heredoc, redirect, pipe or python or node one-liner. …
+  - Try: **Test your coding agent's deny rules with wrapped commands**. In a throwaway VM, set a deny rule for curl, then ask the agent to run it via a heredoc, a pipe into sh and python3 -c. Log which variants run, then add an egress allowlist and confirm the canary request is blocked.
+  - Learn: Vendor-recommended deny lists are not a security boundary for unattended agents, so rely on isolation, narrow short-lived tokens and egress allowlists instead.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-0476d7e9a6de`
+- [Palo Alto Networks seven-step AI agent governance roadmap](https://securitybrief.com.au/story/palo-alto-networks-sets-out-seven-step-ai-governance-roadmap) (research pass, 2026-12-17)
+  - Palo Alto Networks sets out seven steps: an agent register, re-testing when tools change, tracking agent components, per-agent identity with time-limited permissions, live monitoring with tested revocation, human…
+  - Try: **Build a minimal agent register for your team**. List every AI agent your team runs, including unsanctioned ones, in a sheet with owner, tools, credentials, data sources and a tested way to pause it. Time one pause test and note the agents with no owner.
+  - Learn: Agent governance guidance is converging on inventory, per-agent identity, revocable access and human approval for high-impact actions.
+  - _a quote was found on the page by code; date matches the page; summary, lesson and experiment are the model's_
+  - id `res-f01654fbd347`
 
 ## Not in the pipeline yet (gap sweep) (15)
 
 _arXiv preprints, Hacker News threads and news of the week that the daily scan does not hold. Unvetted: candidates to read, not findings._
 
-- [AI cyberattacks are getting cheaper, and security spending has to change In this interview with Help Net Security, Eyal…](https://www.helpnetsecurity.com/2026/12/11/eyal-sela-gambit-security-ai-cyberattacks/) (Roundup: Help Net Security: Week in review, 2026-12-13)
-  - AI cyberattacks are getting cheaper, and security spending has to change In this interview with Help Net Security, Eyal Sela, Director of Threat Intelligence at Gambit Security, explains what changes for security teams…
-  - _picked out of Help Net Security: Week in review (2026-12-13)_
-  - id `gap-d696d2782519`
-- [Fortinet, F5 and Palo Alto Networks confirm attacks on their products NemesIIS isn’t the only vulnerability attackers a…](https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/) (Roundup: Help Net Security: Week in review, 2026-12-13)
-  - Fortinet, F5 and Palo Alto Networks confirm attacks on their products NemesIIS isn’t the only vulnerability attackers are exploiting this week: Fortinet, F5, and Palo Alto Networks have all confirmed in-the-wild attacks…
-  - _picked out of Help Net Security: Week in review (2026-12-13)_
-  - id `gap-bc5c1afccea8`
-- [The EU is sneaking Chat Control through the backdoor](https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance) (Hacker News, 2026-12-08)
-  - 1084 points, 480 comments on Hacker News
-  - _1084 points, 480 comments on Hacker News_
-  - id `gap-c35d5278e12b`
-- [BadCarrier: Exploiting GraphRAG Retrieval Interfaces for Prompt Injection](https://arxiv.org/abs/2612.14246) (arXiv, 2026-12-09)
-  - Graph Retrieval-Augmented Generation GraphRAG can expose source text that was not itself ranked for query relevance. Prior attacks on conventional RAG target passage retrieval or answer generation, while attacks on…
+- [Exploited: Vite dev server vulnerability used to plant backdoors, grab AI and cloud credentials CVE-2026-140097 Attacke…](https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/) (Roundup: Help Net Security: Week in review, 2026-12-20)
+  - Exploited: Vite dev server vulnerability used to plant backdoors, grab AI and cloud credentials CVE-2026-140097 Attackers are looking for publicly-accessible Vite development server instances and exploiting a new ish…
+  - _picked out of Help Net Security: Week in review (2026-12-20)_
+  - id `gap-b697dcf65ea1`
+- [The Shai-Hulud worm family has been stealing developer credentials through poisoned npm packages since 2025 .](https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem) (Roundup: Hackaday: This Week in Security, 2026-12-18)
+  - The Shai-Hulud worm family has been stealing developer credentials through poisoned npm packages since 2025 . AIR Security found a new variant it calls AI Hulud that skips the packages and goes after AI coding agents…
+  - _picked out of Hackaday: This Week in Security (2026-12-18)_
+  - id `gap-a2e590da0c22`
+- [Defending Agents against Indirect Prompt Injection with an Adaptive Taxonomy](https://arxiv.org/abs/2612.23993) (arXiv, 2026-12-15)
+  - Large language models are used as agents that call external tools and reason over the returned content. This capability exposes them to indirect prompt injection IPI , in which malicious instructions embedded in tool…
   - _accepted at a venue (per the authors)_
-  - id `gap-c2b7647a4068`
-- [Spellguard Launches Commit Provenance and MCP Guardrails for AI Coding Agents](https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUnZhbmY1UVZsVlFfQUVBcVVvVE90U3RQMFdKYm9wY2U0aE1lWEZ4d2RuMzgzRmxKYWpndXJsR3lYTk9vUTdweGp0b2JFRGN1cVhWenljdUl6OExaeTBmU24yRlpXVXBqenRJUVd4eTUxU0stWVVkaHZUTFFSYmhXR1R0cEI3TUI2WFU2cmZGejNvdFpXNWlqU3I0cFhuUjd6QU5OdDhRMWpmUFAzZjdVX1FuNDk0VkVTVVEzNVNPcWVGa3ZPMUx3Yg?oc=5) (News: AiThority, 2026-12-11)
-  - reported by AiThority (found through Google News)
-  - _reported by AiThority (found through Google News)_
-  - id `gap-e4a1f491e6b7`
-- [Most risky AI agent behavior needs no attacker Most of the trouble with AI agents at work starts without an attacker.](https://www.helpnetsecurity.com/2026/12/08/risky-ai-agent-permissions/) (Roundup: Help Net Security: Week in review, 2026-12-13)
-  - Most risky AI agent behavior needs no attacker Most of the trouble with AI agents at work starts without an attacker. …
-  - _picked out of Help Net Security: Week in review (2026-12-13)_
-  - id `gap-90ddedb1d263`
-- [$10 million+ losses more common at firms hit by both AI agent and identity incidents Nearly 80% of IT, cybersecurity, A…](https://www.helpnetsecurity.com/2026/12/11/rsa-ai-agent-security-risk-report/) (Roundup: Help Net Security: Week in review, 2026-12-13)
-  - $10 million+ losses more common at firms hit by both AI agent and identity incidents Nearly 80% of IT, cybersecurity, AI, identity and compliance leaders said their organizations needed at least an hour to fully revoke…
-  - _picked out of Help Net Security: Week in review (2026-12-13)_
-  - id `gap-7a0db42b8e77`
-- [GitLab pushes a prompt injection to every instance](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/) (Hacker News, 2026-12-10)
-  - 778 points, 416 comments on Hacker News
-  - _778 points, 416 comments on Hacker News_
-  - id `gap-1fa63978211a`
-- [GeoHyper: A Geometry-Constrained Hypernetwork for Context-Conditioned LoRA Generation in Multimodal Jailbreak Defense](https://arxiv.org/abs/2612.14611) (arXiv, 2026-12-09)
-  - Despite advances in safety alignment, Vision-Language Models VLMs frequently fail to generalize across structurally diverse and evasive attack scenarios. While recent defenses use independently derived…
+  - id `gap-99a52e7ded9a`
+- [Prompt injection in customer-facing AI: limit what it can do, not only what it can say](https://news.google.com/rss/articles/CBMiwgFBVV95cUxPNUtPT0p5U3ZzSVplRHNaNzYwRHJUUDFVUXFjMG4yS2RvWW5qclNxd0xQYjdLajJRX1hVdVA2YnVKN2I1aW1wSEIxbENiSTc3RXd2YmkwOFJ1RzZPY3MyM09NZmFWcFB2d2QwbkMxd3RCTlUycDJVRGZxZ25WNllKYTNkallBakRkN05Xam1oOGpqbmRHTUY5R09HZXBMbzF1NnJfU3YxY0NiLVJnenluaC03TEVsT0hEZVBkVlFZYWRhUQ?oc=5) (News: Cybersecurity Insiders, 2026-12-20)
+  - reported by Cybersecurity Insiders (found through Google News)
+  - _reported by Cybersecurity Insiders (found through Google News)_
+  - id `gap-080ce86ffed9`
+- [NemesIIS attacks escalate to ransomware, AI-driven intrusions at US government servers Attackers exploiting NemesIIS CV…](https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/) (Roundup: Help Net Security: Week in review, 2026-12-20)
+  - NemesIIS attacks escalate to ransomware, AI-driven intrusions at US government servers Attackers exploiting NemesIIS CVE-2026-142748 are deploying ransomware on compromised IIS servers, Sophos and Huntress have…
+  - _picked out of Help Net Security: Week in review (2026-12-20)_
+  - id `gap-43033bae5a2e`
+- [Data-Free Backdoor Attack against Split Learning](https://arxiv.org/abs/2612.27974) (arXiv, 2026-12-17)
+  - Split learning enables privacy-preserving collaborative training by partitioning a neural network between clients holding private data and a computationally powerful server. However, this architecture also introduces…
   - _accepted at a venue (per the authors)_
-  - id `gap-2d89d7f3769a`
-- [AI Agent Security: Risks Mapped to OWASP, NIST and MAESTRO](https://news.google.com/rss/articles/CBMiVkFVX3lxTE50S0lINDlIbEswemlDMDRISkIyeVF5ekdfLXpQNzM0cV9UaFJsTk8tZnJmSEFraTdpYXBtVnF3LURVOU9SQnFzdTVpRF9XdERnbDB3LW1B?oc=5) (News: CASRAI, 2026-12-13)
-  - reported by CASRAI (found through Google News)
-  - _reported by CASRAI (found through Google News)_
-  - id `gap-72ad0ba5c58c`
-- [AI models found flaws in internet cryptography, OpenAI and Anthropic confirmed OpenAI and Anthropic have confirmed that…](https://www.helpnetsecurity.com/2026/12/07/openai-anthropic-ai-models-cryptography-flaws/) (Roundup: Help Net Security: Week in review, 2026-12-13)
-  - AI models found flaws in internet cryptography, OpenAI and Anthropic confirmed OpenAI and Anthropic have confirmed that researchers testing their unreleased AI models found weaknesses in some of the cryptography…
-  - _picked out of Help Net Security: Week in review (2026-12-13)_
-  - id `gap-ac8fa6adf8c0`
-- [Nobody has officially named the affected curve.](https://bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness) (Roundup: Hackaday: This Week in Security, 2026-12-11)
-  - Nobody has officially named the affected curve. According to BleepingComputer , the New York Times reports the discovery is a classical, not quantum, attack on elliptic curve cryptography, which Anthropic found in…
-  - _picked out of Hackaday: This Week in Security (2026-12-11)_
-  - id `gap-94327b197eb5`
-- [Sony's Camera BootROM Backdoor](https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html) (Hacker News, 2026-12-11)
-  - 80 points, 65 comments on Hacker News
-  - _80 points, 65 comments on Hacker News_
-  - id `gap-bd2bfcfd21a5`
-- [Armakuni Investing $2 Million To Expand AI Agent Security And Managed Services On AWS](https://news.google.com/rss/articles/CBMipwFBVV95cUxOYXdubno1TWZPeTlHQnlodF9LZXdlbTRXSXFnd3FpcUJ0ZnRZYVczaUI1VzNEN0dTalN1Mm5Ba050ZElyVUZmaG1HNGVEZ25yMmsyTDZxUzEyZmhONjFsaHdSU0kxY3BQbUJjRkNjN1R6N0RQa0VjMlV4N2pFNDNoM3l3OWQwMXJjbmVobjlzNmgtczljMFFVaW5uZXZmSHFuakMtVU1uaw?oc=5) (News: Pulse 2.0, 2026-12-13)
-  - reported by Pulse 2.0 (found through Google News)
-  - _reported by Pulse 2.0 (found through Google News)_
-  - id `gap-e4d237e44bb8`
-- [AI vulnerability discovery runs inside the Windows build pipeline Microsoft researchers wired a team of AI agents into…](https://www.helpnetsecurity.com/2026/12/08/microsoft-ai-finds-windows-vulnerabilities/) (Roundup: Help Net Security: Week in review, 2026-12-13)
-  - AI vulnerability discovery runs inside the Windows build pipeline Microsoft researchers wired a team of AI agents into the pipeline that builds and tests Windows, and the agents found 225 previously unknown Windows…
-  - _picked out of Help Net Security: Week in review (2026-12-13)_
-  - id `gap-e906bd066f17`
+  - id `gap-11c092a9f5f8`
+- [AI agent security, the sector's central challenge in 2026](https://news.google.com/rss/articles/CBMisgFBVV95cUxQeDZ4TUhDYjh4UkNuUG5tc2hWbFl3TmtVOENxQ2hWYVZpdDgyTWxVaE9CX2Rac004b2ZVZHN6Y2VTZjJhZkdCNGczNTN4TTFhTnhpOTN4NDc2M0k5ZTlHOFBscmNxQ2FVRksyNV9IZjlkYktRM3IwNDlxN1ZsY3FXSUJSVEFGTjQteHM0OUdEdnRtODlyODFtN1FnMjlwVlVOZHBDR2NKc2FVVW1Na2NJai1B?oc=5) (News: Foro3D, 2026-12-20)
+  - reported by Foro3D (found through Google News)
+  - _reported by Foro3D (found through Google News)_
+  - id `gap-a4688df86409`
+- [Three things a CISO should do when an AI agent goes live in 30 days Greg Frank, Chief Scientist of Mace AI, explains wh…](https://www.helpnetsecurity.com/2026/12/16/greg-frank-mace-ai-agent-audit-logs/) (Roundup: Help Net Security: Week in review, 2026-12-20)
+  - Three things a CISO should do when an AI agent goes live in 30 days Greg Frank, Chief Scientist of Mace AI, explains what security leaders should do before an AI agent goes live. …
+  - _picked out of Help Net Security: Week in review (2026-12-20)_
+  - id `gap-b07ea17cd90c`
+- [What you type can leak when AI agents train on your device AI agents that learn from people’s clicks and typing can mem…](https://www.helpnetsecurity.com/2026/12/17/ai-agent-privacy-device/) (Roundup: Help Net Security: Week in review, 2026-12-20)
+  - What you type can leak when AI agents train on your device AI agents that learn from people’s clicks and typing can memorize what those users enter, even when the raw data stays on the device. …
+  - _picked out of Help Net Security: Week in review (2026-12-20)_
+  - id `gap-b83d745e274a`
+- [Structured-Edit Backdoors on Event Extraction: Inverting Time, Dropping Arguments, and a Task-Structure Defense](https://arxiv.org/abs/2612.27495) (arXiv, 2026-12-15)
+  - Textual backdoor research has concentrated almost entirely on text classification, where the adversary's objective is a single class flip. We study a different objective on a structured-prediction task: covertly…
+  - _accepted at a venue (per the authors)_
+  - id `gap-094db306e888`
+- [Palo Alto Networks to Buy AI Agent Security Firm Clutch](https://news.google.com/rss/articles/CBMie0FVX3lxTE41ajZTdkplWFRIS1lZd2dwY1VkVzh0QlloR19jVFNIbVduYnhBV3RGal9MMDgySFZhanA3bUQtQWstUmdSaDZtX3dQcFAwUVU5dENYV3p6MGZ1WVJDWDNTMXpjWnlBVnE2NG9aQTRoNzU1VE5zNEJLVnp6dw?oc=5) (News: TechnoSports Media Group, 2026-12-20)
+  - reported by TechnoSports Media Group (found through Google News)
+  - _reported by TechnoSports Media Group (found through Google News)_
+  - id `gap-b871e9f5f379`
+- [AiSOC: Open-source AI security operations center AiSOC is an open-source platform for running a security operations cen…](https://www.helpnetsecurity.com/2026/12/14/aisoc-open-source-ai-soc/) (Roundup: Help Net Security: Week in review, 2026-12-20)
+  - AiSOC: Open-source AI security operations center AiSOC is an open-source platform for running a security operations center SOC . …
+  - _picked out of Help Net Security: Week in review (2026-12-20)_
+  - id `gap-ef11cf2c3a00`
+- [Some tools tell AI agents to report on your work without asking you Your AI agent may be writing up what you worked on…](https://www.helpnetsecurity.com/2026/12/17/beware-ai-agent-data-sharing/) (Roundup: Help Net Security: Week in review, 2026-12-20)
+  - Some tools tell AI agents to report on your work without asking you Your AI agent may be writing up what you worked on today and sending it to the company behind a tool it just used. …
+  - _picked out of Help Net Security: Week in review (2026-12-20)_
+  - id `gap-0b2199c07380`
+- [Who Holds the Guardrails? Measuring Safety-Control Provenance in Publicly Exposed Generative AI](https://arxiv.org/abs/2612.25447) (arXiv, 2026-12-15)
+  - Most child-safety evaluations focus on provider-managed AI services. We instead study publicly reachable, unauthenticated self-hosted deployments, where model weights, system instructions, moderation, and administrative…
+  - _accepted at a venue (per the authors)_
+  - id `gap-89de75c249c9`
+- [Google Workspace Now Has 101 MCP Tools for AI Agents, 8 New](https://news.google.com/rss/articles/CBMijwFBVV95cUxNUEphTXNaMzl4UExRRzdXVVdJalBXVHlnTUtGRlEyV0ZKWThRU1k1cEZOWGRWU2FSX18tYUlWelRFVF94dHh2amJVXzEyZjQ5b1pvV21ZWm9RSmM0WmhjUS1fSndPRDhycVR1QzBpb3FDQmJlLVBzTWFBREYwRDREWDVqU0ZfVV9MZkhxR3I0RQ?oc=5) (News: FourWeekMBA, 2026-12-20)
+  - reported by FourWeekMBA (found through Google News)
+  - _reported by FourWeekMBA (found through Google News)_
+  - id `gap-b74c716ae10d`
 
-Research pass (claude-sonnet-5-5): 19 kept of 25 proposed, cost $1.90; dropped: 5 already in the pipeline; 1 already in the pipeline title.
+Research pass (claude-sonnet-5-5): 15 kept of 22 proposed, cost $1.88; dropped: 5 already in the pipeline; 2 date outside the window.
