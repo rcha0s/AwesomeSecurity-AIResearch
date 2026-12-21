@@ -1723,6 +1723,14 @@
       "kind": "done",
       "stories": 10,
       "cost_usd": 0
+    },
+    {
+      "run_id": "local-20261221T173005Z-66989",
+      "date": "2026-12-21",
+      "runner": "local",
+      "kind": "reserve",
+      "stories": 0,
+      "cost_usd": 24.7623
     }
   ]
 }

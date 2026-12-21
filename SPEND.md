@@ -1,6 +1,6 @@
 # Scan spend, 2026-12
 
-**$123.41 charged of $600.00.** Local runs are charged their measured `total_cost_usd`; a local run that died with no result is charged a typical run's cost when `dead_run_charge` is `typical` (else its ceiling); cloud runs can't read their cost, so they are charged their reserved ceiling.
+**$148.17 charged of $600.00.** Local runs are charged their measured `total_cost_usd`; a local run that died with no result is charged a typical run's cost when `dead_run_charge` is `typical` (else its ceiling); cloud runs can't read their cost, so they are charged their reserved ceiling.
 
 | Date | Runner | Run | Stories | Charged | Basis | Finished |
 |---|---|---|---|---|---|---|
@@ -26,5 +26,6 @@
 | 2026-12-19 | local | `local-20261219T173112Z-46255` | 0 | $4.87 | dead run, typical cost (not measured) | no |
 | 2026-12-19 | local | `local-20261219T213350Z-65630` | 15 + 6 news | $4.87 | measured | yes |
 | 2026-12-20 | local | `local-20261220T190958Z-79789` | 10 + 1 news | $3.47 | measured | yes |
+| 2026-12-21 | local | `local-20261221T173005Z-66989` | 0 | $24.76 | reserved ceiling | no |
 
 **Backfill 2026-09-09..2026-10-18:** $72.35 charged of $200.00, 6 of 6 runs started. Finished windows: 2026-09-09..2026-09-16, 2026-09-17..2026-09-24, 2026-09-25..2026-10-02, 2026-10-03..2026-10-10, 2026-10-11..2026-10-18.
