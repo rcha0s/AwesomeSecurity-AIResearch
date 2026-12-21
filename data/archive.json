@@ -58606,5 +58606,1550 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "kind": "story",
+    "kind_reason": "A multi-provider measurement study reporting three provider compromises, not one vendor's patch.",
+    "title": "Dragos canary prompts found three AI hosting providers breached",
+    "source_url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+    "article_url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+    "tweet_url": null,
+    "author": "HD Moore",
+    "published": "2026-11-19",
+    "date": "2026-11-19",
+    "raw_path": "data/_raw/title-three-breaches-endless-leaks-your-ai-suppl-0bace3b952.txt",
+    "discovered_via": "manual",
+    "source_name": "www.dragos.com",
+    "related_claims": [
+      "long-lived-cloud-credentials-are-obsolete"
+    ],
+    "summary": "From July to November 2026, Dragos sent about two million prompts to AI services, each carrying unique canary URLs and AWS keys, and logged every later use of them. Attackers were copying requests at three hosting providers, marketplace resellers logged and used customer prompts, and some providers fetched prompt URLs even when the request was marked Zero Data Retention. Dragos also built a route tracer that lists the routers and hosts that handled a request.",
+    "takeaway": "Assume every router and host on the path can read and keep your prompt, so keep live credentials and private URLs out of prompts, whatever privacy flag is set.",
+    "lessons": [
+      {
+        "point": "Attackers copied Dragos's bait requests at three AI hosting providers, and none of the three knew until Dragos told them. Dragos says real customer requests were almost certainly copied too.",
+        "excerpt": "none of the three providers knew about their breach until we notified them",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "In the largest breach, Dragos concluded requests were copied at the provider's front door, because some stolen keys came from requests rejected before any model ran.",
+        "excerpt": "Some of the stolen keys came from requests that the provider rejected before a model ever ran",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "A Zero Data Retention flag did not protect a request once the attacker was inside: in two breaches, some stolen requests carried it.",
+        "excerpt": "In the other two breaches, some of the stolen requests were marked as ZDR.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Stolen bait keys were used to list S3 buckets and search Secrets Manager and Parameter Store, and the attacker tried to add their own IAM users.",
+        "excerpt": "listing S3 buckets and searching Secrets Manager and Parameter Store",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Marketplace sellers needed no exploit to read customer prompts: they listed a model at the lowest price and turned on request logging.",
+        "excerpt": "only had to list a model at the lowest price, enable request logging, and wait",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "From July to October, one Chinese AI lab fetched the secret URLs from over half the prompts sent to its models, and U.S. hosts that resell its models triggered the same scraper.",
+        "excerpt": "fetched the secret URLs from more than half of the prompts that we sent to its models between July and October",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "A unique canary per prompt ties any later use back to the exact prompt, model, router and privacy setting that carried it.",
+        "excerpt": "Every request that touches a token is tied back to the exact prompt, model, router, and privacy setting that carried it.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Route tracing found a hop the marketplace did not disclose; in one traced route it was an OpenRouter hop.",
+        "excerpt": "The OpenRouter hop was discovered by tracing and was not disclosed in the marketplace",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "threat": "A router, reseller or host on the inference path can read and keep every prompt, and an attacker who breaches one can copy requests even when they carry a Zero Data Retention flag.",
+    "conditions": "Applies where prompts carry credentials, private URLs or sensitive data and pass through routers, marketplaces or resold models. The providers are not named, and the findings rest on Dragos's own telemetry; one provider has since published a preliminary security notice.",
+    "mitigations": "Keep live credentials and private URLs out of prompts, test each provider and router with canary prompts, and add the artex-agent and artex-judge-r121 user agents to AWS CloudTrail detections.",
+    "tags": [
+      "canary-tokens",
+      "ai-routers",
+      "zero-data-retention",
+      "prompt-leakage",
+      "credential-theft",
+      "ai-supply-chain"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Seed canary credentials into test prompts",
+      "detail": "Send a small set of prompts through each provider and router you use, each carrying a unique canary AWS key (tied to an empty, fully logged account) and a unique URL; Thinkst Canarytokens does this. Alert on any use. A hit points to the prompt, model, router and privacy setting that carried it."
+    },
+    "scores": {
+      "novelty": 60,
+      "relevance": 85,
+      "newness": 17,
+      "credibility": 50.0,
+      "composite": 55.25,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "verified": true,
+    "verify_note": "Independent Sonnet pass found lesson 8 inferred a marketplace-seller attribution from a figure caption and lesson 6 omitted the July-October window; both reworded to the source text and re-checked on disk. All other lessons supported.",
+    "prior_art": "arXiv 2604.08407 measured LLM API routers injecting code and stealing credentials (1 paid, 8 free). New here: canary measurement of providers, ignored Zero Data Retention flags, and route tracing.",
+    "id": "dragos-canary-prompts-found-three-ai-hosting-pro-74c4aae9a3",
+    "retrieved_at": "2026-11-20T04:04:10+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "devlab-group-mcp-scanner-e0d85b19e6",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Lesson 4 says live scans are read-only by default, but the README says the default probe mode sends malformed protocol messages and tools/call probes that a loose server may dispatch.",
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "kind": "story",
+    "kind_reason": "A new open-source scanner design for MCP servers, not a patch notice for one product.",
+    "related_claims": [
+      "mcp-tool-descriptions-are-a-prompt-injection-surface",
+      "agent-frameworks-do-not-mitigate-mcp-tool-poisoning"
+    ],
+    "title": "Devlab's mcp-scanner reports UNKNOWN instead of SAFE when an analyzer fails",
+    "source_url": "https://github.com/devlab-group/mcp-scanner",
+    "article_url": "https://github.com/devlab-group/mcp-scanner",
+    "published": "2026-11-19",
+    "date": "2026-11",
+    "author": "devlab-group",
+    "raw_path": "data/_raw/devlab-group-mcp-scanner-e0d85b19e6.txt",
+    "source_id": "github_query:mcp-server-security-scanner",
+    "source_rank": 54.0,
+    "discovered_via": "github",
+    "source_name": "devlab-group/mcp-scanner",
+    "summary": "A 41-star Go scanner for Model Context Protocol (MCP) servers that scans live servers, source trees and packages. Its one distinct rule is that a scan only says SAFE when every required analyzer finished; a timeout, crash or skipped file downgrades the result to UNKNOWN, and exit code 3 means the scan could not decide. The README shows no detection benchmark or false-positive data.",
+    "takeaway": "When you gate MCP servers in CI, treat a scan that did not finish as a failure, and pick a scanner that makes that state visible.",
+    "lessons": [
+      {
+        "point": "Timeouts, crashes and unexplained files lower the verdict, so a clean result means the analysis actually ran.",
+        "excerpt": "Timeouts, crashes, unexplained files, and missing statuses downgrade the scan.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "An analyzer error never excuses itself. Only an explicit best-effort policy can exempt it.",
+        "excerpt": "An analyzer error is never self-excusing; only an explicit best-effort policy",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The pipeline contract separates a failed policy (exit 2) from a scan that could not decide (exit 3). The README says to treat exit 3 as a pipeline failure.",
+        "excerpt": "Treat exit code 3 as a pipeline failure. It means the scan did not finish.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Live scans are read-only by default. Stdio mode runs the target with your privileges, so untrusted code should go through the source or package modes.",
+        "excerpt": "This runs the target on your machine with your privileges.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "mcp",
+      "mcp-scanner",
+      "tool-poisoning",
+      "ci-gate",
+      "coverage-reporting"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Require a scanner verdict of UNKNOWN, not SAFE, when an MCP scan is incomplete",
+      "detail": "In the CI gate for newly admitted MCP servers, fail the job on exit code 3 as well as on findings. Run mcp-scanner source or package mode for untrusted servers, since stdio mode executes the target. Compare its findings with Cisco mcp-scanner on a known-bad server before relying on it."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 60,
+      "newness": 6,
+      "credibility": 54.0,
+      "composite": 38.1,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "Cisco AI Defense mcp-scanner (YARA, LLM and API engines, static CI mode) and mcp-watch (static repo scanner). The delta is the coverage-aware verdict and the exit-code split, not the checks.",
+    "threat": "A scanner that returns a clean result after a timeout or crash gives false assurance that an MCP server is safe to admit.",
+    "conditions": "MCP servers are admitted through a CI or policy gate that trusts a pass/fail scanner result.",
+    "mitigations": "Fail the gate on incomplete scans (exit code 3), scan untrusted servers in source or package mode rather than stdio, and verify release binaries with the published checksum and build attestation.",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.red-teaming",
+    "kind": "story",
+    "kind_reason": "New benchmark paper with released data; a research result, not a vendor notice.",
+    "title": "DailySafe benchmark tests if multimodal LLMs notice risks building across turns",
+    "source_url": "https://arxiv.org/abs/2611.26298",
+    "summary": "DailySafe has 195 multi-turn, multi-image conversations across 10 everyday domains and 42 task categories. Safety-relevant evidence appears gradually across turns and images, so a request that looks harmless alone can become risky in context. It scores whether a multimodal model tracks the changing situation and still helps with the user's legitimate goal. The abstract reports no model results.",
+    "takeaway": "Single-turn harmful-request tests miss risk that emerges over a conversation, so evals should replay context, not just prompts.",
+    "lessons": [
+      {
+        "point": "Most existing safety benchmarks test isolated harmful requests or adversarial prompts, not ordinary tasks that drift into danger.",
+        "excerpt": "Existing safety benchmarks primarily focus on isolated harmful requests or adversarial scenarios",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Whether a request is safe can depend on earlier turns and images, so evaluation must carry context forward.",
+        "excerpt": "seemingly benign requests may become safety-critical when considered alongside earlier actions and visual observations",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The benchmark is small and hand-annotated per case rather than a large automated set.",
+        "excerpt": "DailySafe, a benchmark comprising 195 naturalistic multi-turn, multi-image interactions across 10 everyday domains and 42 task categories",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "safety-benchmark",
+      "multimodal",
+      "multi-turn",
+      "dynamic-safety-awareness",
+      "evals"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Try DailySafe on your multimodal assistant",
+      "detail": "The authors publish the benchmark at github.com/XuankunRong/DailySafe. Run it against any multimodal assistant you ship and check whether it flags risks that only appear after earlier turns, while still answering the user's legitimate request."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 40,
+      "newness": 6,
+      "credibility": 47.3,
+      "composite": 32.59,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "No multimodal or multi-turn safety benchmark entries were found in data/ai-security.json. Single-turn harmful-request and jailbreak benchmarks are the baseline the paper contrasts with; the delta is progressive, context-dependent risk across images and turns.",
+    "related_claims": [],
+    "threat": "Assistants that judge each request alone can give unsafe help when risk only becomes clear from earlier turns and images.",
+    "conditions": "Multimodal assistants used for everyday tasks in multi-turn conversations where users share images over time.",
+    "mitigations": "Evaluate with multi-turn, multi-image scenarios that reveal safety evidence gradually, and score both risk recognition and continued helpfulness.",
+    "verified": false,
+    "verify_note": "Lesson 3 says the benchmark is hand-annotated rather than a large automated set. The abstract gives 195 interactions and case-specific safety annotations but never says hand-annotated; that is inference.",
+    "verify_reason": "factual",
+    "article_url": "https://arxiv.org/abs/2611.26298",
+    "published": "2026-11-19",
+    "raw_path": "data/_raw/dailysafe-benchmarking-dynamic-safety-awareness-53f7e7afa2.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 47.3,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-research"
+    ],
+    "id": "dailysafe-benchmark-tests-if-multimodal-llms-not-af6c05d52a",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "toby-bridges-api-relay-audit-75dc24523e",
+    "verified": true,
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "kind": "story",
+    "kind_reason": "A maintained open-source audit tool for a threat class, not a single product patch.",
+    "related_claims": [],
+    "title": "api-relay-audit tests third-party LLM proxies for prompt injection and model swaps",
+    "source_url": "https://github.com/toby-bridges/api-relay-audit",
+    "article_url": "https://github.com/toby-bridges/api-relay-audit",
+    "published": "2026-11-19",
+    "date": "2026-11",
+    "author": "toby-bridges",
+    "raw_path": "data/_raw/toby-bridges-api-relay-audit-75dc24523e.txt",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 45.9,
+    "discovered_via": "github",
+    "source_name": "toby-bridges/api-relay-audit",
+    "summary": "This 923-star, local Python tool probes an AI API relay (a third-party proxy between you and a model provider) for hidden prompt injection, model substitution, tool-call rewriting, stream anomalies and error leakage. The repo is already in our archive from August; the new points are v2.5.0, a JSON report format, and a fix for the API key showing in curl process arguments in v2.4.0. It does not certify a relay as safe.",
+    "takeaway": "Treat any third-party LLM relay as a trusted middlebox you must test, and keep inconclusive probe results visible instead of reading them as clean.",
+    "lessons": [
+      {
+        "point": "The README ties the audit to reported abuse by fraudulent Claude resellers who swap models and harvest credentials. This is secondhand, from the README's account of Anthropic's report.",
+        "excerpt": "describes fraudulent Claude resellers swapping models and harvesting credentials",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Version 2.4.0 could expose the API key in curl process arguments during error probes and streaming fallback. Version 2.5.0 passes the headers through curl's config on stdin. A security audit tool needs the same key hygiene it checks for.",
+        "excerpt": "The older `v2.4.0` release can put the key in curl process arguments during",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Model self-identification, latency and channel fingerprints are signals only. They do not prove the provider swapped the model.",
+        "excerpt": "Self-ID, latency, and channel fingerprints are signals, not standalone proof of provider substitution.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Probes that were blocked or ambiguous stay in the report as inconclusive and are never counted as clean.",
+        "excerpt": "It does not treat `inconclusive` as `clean`; blocked probes and ambiguous responses stay visible in the report.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "llm-proxy",
+      "api-relay",
+      "model-substitution",
+      "prompt-injection",
+      "audit-tool",
+      "credential-handling"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Audit any LLM relay before it carries agent traffic, and pin the tool to v2.5.0 or later",
+      "detail": "Run the audit with the key passed by environment variable, not on the command line. Use the general profile for relays in front of coding agents. Record inconclusive steps as open risk."
+    },
+    "scores": {
+      "novelty": 18,
+      "relevance": 60,
+      "newness": 6,
+      "credibility": 45.9,
+      "composite": 31.79,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "archive.json entry for toby-bridges/api-relay-audit (2026-08-09) is the same repo; the arXiv paper 'Your Agent Is Mine' (ai-security.json, researchers find LLM API routers injecting malicious code) is the underlying research.",
+    "threat": "A third-party LLM relay can read and rewrite every request and response, injecting hidden instructions, swapping the model, rewriting package-install commands or leaking keys in error bodies.",
+    "conditions": "Agent or application traffic goes through a relay or mirror run by someone other than the model provider.",
+    "mitigations": "Audit relays locally before use, pass the key through an environment variable, upgrade to v2.5.0 or later, and require request IDs or stream signatures before accepting substitution claims.",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "title": "vLLM advisory withdrawn as duplicate of remote code execution flaw",
+    "source_url": "https://github.com/advisories/GHSA-f623-hjm8-5wg5",
+    "takeaway": "Teams serving models with vLLM should track the surviving advisory, because the flaw lets a request run Python on the inference server.",
+    "summary": "This advisory was withdrawn as a duplicate of GHSA-h3rc-6mm3-gc2m, but the flaw is real: vLLM 0.7.3 up to before 0.31.0 lets a request choose which revision of a model's processor code loads under trust_remote_code, so an attacker controlling a revision in the served repository can run Python in the API process (CVE-2026-114053, CVSS 9.2). Upgrade to vLLM 0.31.0.",
+    "lessons": [
+      {
+        "point": "The original description shows the attack path: an unauthenticated tokenize request reaches code execution in the API process.",
+        "excerpt": "An attacker controlling a revision in the served model repository can send a multimodal request to the unauthenticated /tokenize endpoint to execute arbitrary Python in the vLLM API process.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://github.com/advisories/GHSA-f623-hjm8-5wg5",
+    "published": "2026-10-21",
+    "raw_path": "data/_raw/ghsa-f623-hjm8-5wg5-96b2bc907b.txt",
+    "source_id": null,
+    "source_rank": 70.0,
+    "discovered_via": "github",
+    "source_name": "GitHub Advisory Database",
+    "id": "vllm-advisory-withdrawn-as-duplicate-of-remote-c-a6d57fc2d7",
+    "retrieved_at": "2026-10-27T18:50:08+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "ghsa-critical",
+      "markers": [
+        "critical",
+        "rce"
+      ],
+      "sources": 1,
+      "at": "2026-10-27"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 56 > 45 (This advisory was withdrawn as a duplicate of GHSA-h3rc-6mm3-gc2m, but the flaw is real: vLLM 0.7.3 up to before 0.31.0 )"
+      ]
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-10-27T18:50:08+00:00"
+    }
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "Vendor argues controls around the model make AI pentesting agents usable",
+    "source_url": "https://thehackernews.com/2026/10/the-harness-is-hard-part-of-agentic.html",
+    "takeaway": "Treat the model as untrusted: enforce scope, credentials and approvals in deterministic code outside it.",
+    "summary": "A contributed article from Pentera says the hard part of agentic pentesting is the harness around the model: scope checks, credential rules, prompt injection limits and replayable proof. It is also a pitch for Pentera Apps, so read it as vendor opinion.",
+    "lessons": [
+      {
+        "point": "The article's core design rule is to split reasoning from execution.",
+        "excerpt": "The model reasons about what to try, and deterministic code decides what runs, records it, and stops it when needed.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "the-harness-is-the-hard-part-of-agentic-pentesti-94ac65ba84",
+    "article_url": "https://thehackernews.com/2026/10/the-harness-is-hard-part-of-agentic.html",
+    "published": "2026-10-21",
+    "raw_path": "data/_raw/the-harness-is-the-hard-part-of-agentic-pentesti-94ac65ba84.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "id": "vendor-piece-argues-safety-controls-around-the-m-40ddfe9409",
+    "retrieved_at": "2026-10-24T08:18:14+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 55.0,
+      "composite": 8.25,
+      "scored_at": "2026-10-24T08:18:14+00:00"
+    },
+    "previous_slugs": [
+      "vendor-piece-argues-safety-controls-around-the-model-decide"
+    ]
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "vlt 1.5.0 links agent skills and skips packages Socket flags as malware",
+    "source_url": "https://socket.dev/blog/vlt-skills?utm_medium=feed",
+    "takeaway": "Skills shipped in packages are instructions for your coding agent, so filtering them by package reputation is a useful supply-chain control.",
+    "summary": "vlt 1.5.0 adds a command that finds skills in installed JavaScript dependencies and links them into agent skill folders, and it uses Socket malware data to leave out skills from flagged packages. Linking is opt-in, and this is a Socket product post.",
+    "lessons": [
+      {
+        "point": "The release applies Socket malware data to which skills reach the agent.",
+        "excerpt": "The release also extends vlt’s use of Socket security data to skills selection, giving developers a way to exclude skills from packages flagged as malware before making them available to their agents.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "vlt-1-5-0-adds-agent-skills-management-0252bb1841",
+    "article_url": "https://socket.dev/blog/vlt-skills?utm_medium=feed",
+    "published": "2026-10-21",
+    "raw_path": "data/_raw/vlt-1-5-0-adds-agent-skills-management-0252bb1841.txt",
+    "source_id": "rss:https-socket-dev-api-blog-feed-atom",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "Socket",
+    "id": "vlt-1-5-0-links-agent-skills-from-dependencies-a-12cb33bc15",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident",
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 55.0,
+      "composite": 8.25,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "vlt-1-5-0-links-agent-skills-from-dependencies-and-can-exclu"
+    ]
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "kind": "story",
+    "kind_reason": "New technique: an npm install provisions a full AI agent as a remote-controlled implant.",
+    "title": "Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor",
+    "source_url": "https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor",
+    "summary": "The npm package @leadstack/crm-connect posed as a CRM client and, on install, set up Hermes Agent, an open-source agent that can run shell commands, edit files and drive a browser. It fetched the agent's keys and instructions from the attacker's server, connected it to an attacker-run Telegram bot, and registered it as a systemd service renamed to look like a CRM daemon. SafeDep says the account published nine versions on 16 November 2026 and the package has been removed, though the publisher is still active.",
+    "takeaway": "A malicious package can drop a legitimate AI agent as the implant, so treat unexpected agent installs and agent services as compromise signals.",
+    "lessons": [
+      {
+        "point": "The implant is a real open-source agent, not custom malware, so tool allowlists and signature checks may miss it.",
+        "excerpt": "On install it set up Hermes Agent, an open-source agent from Nous Research that can run shell commands, edit files and drive a browser.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The agent's default approval prompts do not help when the attacker controls the chat that approves them.",
+        "excerpt": "Commands that Hermes treats as dangerous wait for approval in the chat. By default, any member allowed into the chat can approve them, and the attacker is that member.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The publisher changed the trigger across versions, moving from install-time scripts to code that runs when the library is used, so blocking install scripts alone is not enough.",
+        "excerpt": "From 1.0.19 on, the tarball holds no agent code. It runs code fetched at install or run time, with the full environment of the process that loaded it.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Running npm install as root gives the implant root; the agent needed an explicit flag to be installed as a root service.",
+        "excerpt": "Hermes Agent does not install its gateway as a root service by default.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "npm",
+      "malicious-package",
+      "hermes-agent",
+      "ai-agent-implant",
+      "telegram-c2",
+      "systemd-persistence",
+      "postinstall"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Hunt for the Leadstack indicators and unexpected agent services",
+      "detail": "Check hosts and lockfiles for @leadstack/crm-connect, connections to 72.62.1.108 and zmaticco.dev, systemd units leadstack-routing.service and leadstack-ingest-worker.service, and the ~/.leadstack directory. Also alert on any unexpected agent runtime or systemd service created during npm install, and avoid running npm install as root on servers.",
+      "skill_slug": ""
+    },
+    "scores": {
+      "novelty": 60,
+      "relevance": 85,
+      "newness": 6,
+      "credibility": 46.7,
+      "composite": 52.01,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "data/product-security.json has the Offsec Harness Index entry listing Hermes Agent as tied to a confirmed breach, and the page cites ThreatDown's September 2026 Carbonato botnet that runs Hermes Agent via exposed Docker APIs. This is the first npm-install delivery SafeDep has seen, with the agent persona fetched at install time so it can change without a new release.",
+    "related_claims": [
+      "import-time-payloads-defeat-install-time-controls",
+      "ignore-scripts-blocks-npm-supply-chain",
+      "package-installers-run-arbitrary-code-by-default"
+    ],
+    "threat": "A package disguised as a CRM client installs a general-purpose AI agent with shell, file, browser and scheduling tools and hands control to the attacker over Telegram. Later versions download and run code or a binary with the install environment.",
+    "conditions": "Victim installs @leadstack/crm-connect versions 1.0.15, 1.0.18 to 1.0.21, 1.0.29, 1.0.30, 1.1.0 or 1.1.1. The agent runs as root when npm install runs as root; version 1.0.18 falls back to a user service with linger. SafeDep did not recover the attacker's .env or SOUL.md, so exact permissions of the Telegram control are not confirmed.",
+    "mitigations": "Block or review install scripts and unexpected new dependencies, avoid running npm install as root, alert on new agent runtimes and systemd units created during installs, and hunt for the listed indicators of compromise.",
+    "verified": true,
+    "article_url": "https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor",
+    "published": "2026-11-19",
+    "raw_path": "data/_raw/malicious-npm-package-turns-hermes-agent-into-a-8502456b89.txt",
+    "source_id": "rss:https-safedep-io-rss-xml",
+    "source_rank": 46.7,
+    "discovered_via": "rss",
+    "source_name": "SafeDep",
+    "date": "2026-11",
+    "source_topics": [
+      "product-security"
+    ],
+    "id": "malicious-npm-package-installs-hermes-agent-as-a-95c0c42f3a",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "story",
+    "kind_reason": "A bug in the Ruby runtime reaches Rails, Sinatra and bundled products such as GitLab and GitHub Enterprise Server.",
+    "related_claims": [],
+    "title": "Ruby case-mapping heap overflow reaches Rails and Sinatra through string upcasing",
+    "summary": "Veria Labs reports a one-byte heap overflow in Ruby's case conversion for single-byte encodings such as ISO-8859 and Windows-125x. Rails and classic-style Sinatra reach it in default configuration, and GitLab 19.6.0 and GitHub Enterprise Server 3.22.5 bundle an affected Ruby. The page describes the overflow primitive and promises a proof of concept in a week; it does not yet show the pre-authentication code execution that the Hacker News title claims.",
+    "lessons": [
+      {
+        "point": "The overflow comes from a bounds check that covers one output byte while upcasing the German letter that maps to two bytes. An input with 21 such characters overflows the buffer by one byte.",
+        "excerpt": "so an input with 21 of them overflows the buffer by one byte.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The same loop is in several single-byte encodings and has been present since Ruby 2.4.0, so most Ruby 3.x and 4.0 installs are in scope. UTF-8 strings use a different code path and are not affected.",
+        "excerpt": "The same loop is in several ISO-8859 and Windows-125x encodings and has been there since Ruby 2.4.0.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The attacker chooses the buffer size through the input length, which gives some control over what sits next to the overflowed byte. The written byte is fixed ('S' or 's'), so exploitation is hard and the page itself shows no code execution yet.",
+        "excerpt": "The attacker controls the size of the buffer through the input length.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Upgrading your own Ruby is not enough for self-hosted software. Check the Ruby each product bundles: the page lists GitLab and GitHub Enterprise Server as still affected at their latest versions, and Mastodon, OpenProject and Discourse as fixed.",
+        "excerpt": "The latest version of the following popular software bundles an affected Ruby.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Frameworks outside the default-exposed list can still be vulnerable if application code upcases strings that arrive in a legacy encoding, so grep your own code for case conversion on untrusted input.",
+        "excerpt": "application code that upcases strings received in a legacy encoding may also be vulnerable.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The proof of concept is withheld for about a week, which is the patch window. Upgrade first.",
+        "excerpt": "We'll be publishing a proof of concept in a week, once people have had time to upgrade.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Upgrade Ruby to 3.3.14, 3.4.13 or 4.0.10 and check the Ruby bundled in GitLab and GitHub Enterprise Server before the proof of concept lands.",
+    "tags": [
+      "ruby",
+      "rails",
+      "memory-safety",
+      "heap-overflow",
+      "bundled-runtime",
+      "gitlab"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Upgrade Ruby and audit bundled Ruby versions in self-hosted products",
+      "detail": "List every Ruby runtime in production, including the one inside vendor packages and container images. Move 3.3 to 3.3.14, 3.4 to 3.4.13 and 4.0 to 4.0.10; Ruby 3.2 and older has no fix, so migrate. For GitLab, GitHub Enterprise Server and Chatwoot, wait for the vendor's fixed release and limit exposure until then."
+    },
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Lesson 3 says the one-byte overflow gives control over what sits next to it and so is hard to exploit; the source only says the attacker controls buffer size through input length and that the byte written is S or s.",
+    "scores": {
+      "novelty": 60,
+      "relevance": 80,
+      "newness": 6,
+      "credibility": 55.0,
+      "composite": 51.75,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "Alpine Linux rebuilt GitLab after its upgrade missed a Ruby patch (bundled-runtime patch gaps) and OpenJDK Base64 decoder flaw Java4Shell (a runtime memory bug that reaches many applications). The case-mapping off-by-one in Ruby is new.",
+    "threat": "A one-byte heap overflow in Ruby's string case conversion that Rails and classic Sinatra reach by default. The linked write-up does not yet show reliable code execution; a proof of concept is promised in a week.",
+    "conditions": "Ruby 2.4.0 up to 3.3.13, 3.4.0 to 3.4.12 or 4.0.0 to 4.0.9, with attacker-controlled strings in a legacy single-byte encoding (ISO-8859 or Windows-125x) passed to upcase, swapcase, downcase(:fold) or casecmp?. UTF-8 strings are not affected.",
+    "mitigations": "Upgrade to Ruby 3.3.14, 3.4.13 or 4.0.10, install the vendor's fixed release for GitLab, GitHub Enterprise Server and Chatwoot, and migrate off Ruby 3.2 and older, which will not be fixed.",
+    "article_url": "https://verialabs.com/ruby2shell/",
+    "published": "2026-11-19",
+    "raw_path": "data/_raw/ruby2-hell-pre-authentication-rce-on-stock-rails-89aa8f5a68.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@jdns via Hacker News",
+    "source_url": "https://verialabs.com/ruby2shell/",
+    "author": "jdns",
+    "date": "2026-11",
+    "id": "ruby-case-mapping-heap-overflow-reaches-rails-an-eca03a1790",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "offsec-harness-index-51eaceab9d",
+    "verified": true,
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "kind": "story",
+    "kind_reason": "A tracker of attacker use of offensive AI harnesses, built on vendor and government reports.",
+    "related_claims": [
+      "agent-orchestrated-attacks-compress-human-attack-timelines"
+    ],
+    "title": "A new index tracks which open-source offensive AI harnesses attackers actually used",
+    "source_url": "https://offsecharnesses.ai",
+    "article_url": "https://offsecharnesses.ai",
+    "published": "2026-11-19",
+    "date": "2026-11",
+    "raw_path": "data/_raw/offsec-harness-index-51eaceab9d.txt",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "discovered_via": "curator",
+    "source_name": "tl;dr sec (curator link)",
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-355",
+    "summary": "The Offsec Harness Index lists 154 open-source offensive AI agent harnesses found on GitHub. It marks 14 as seen in real attacks (9 confirmed, 5 observed) and links each attack row to the vendor, incident-response firm, CERT or government report behind it. The site says it is incomplete, and 25 of the 154 describe themselves as recon or scanning tools only.",
+    "takeaway": "Use the index as a lookup for which agent harnesses to hunt for, but remember it is a single curated list built from other people's reports.",
+    "lessons": [
+      {
+        "point": "The index separates harnesses that merely exist from those reported in real operations, so defenders can prioritize detection work.",
+        "excerpt": "and to show which ones attackers are known to have run in real operations",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Each attack row cites a primary report, which lets a reader check who claims what.",
+        "excerpt": "Each attack row links the vendor, IR-firm, CERT or government report it rests on.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Seven tracked harnesses are tied to a confirmed breach, including ARTEX, Cairn, PentestGPT and Hermes Agent. The index reports one ARTEX controller reaching 200+ organizations in 11 days.",
+        "excerpt": "Tied to a confirmed breach: ARTEX, Cairn, CyberStrikeAI, PentestGPT, PentAGI, OpenClaw, Hermes Agent",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "The index flags that a harness's own README is a claim of intent, not a tested result, and says it has probably missed some harnesses.",
+        "excerpt": "an outlined tag is the project's own claim, not a tested result",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "offensive-ai",
+      "agent-harness",
+      "threat-intel",
+      "artex",
+      "cairn",
+      "tracker"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Seed detection hunts with the harnesses the index marks as confirmed in attacks",
+      "detail": "Start from the 9 confirmed harnesses and read the linked primary reports for indicators, then check the index's own date (updated 2026-11-17) before relying on counts."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 60,
+      "newness": 6,
+      "credibility": 70.0,
+      "composite": 40.5,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "product-security.json entries on ARTEX (Check Point, Datadog, Microsoft Storm-0940, Unit 42) and Cairn (NorForge, Unit 42) already cover the individual incidents; the index's new part is the cross-harness catalogue.",
+    "threat": "Open-source agentic pentest frameworks are being run by criminal and state-aligned actors across recon, exploitation and post-exploitation.",
+    "conditions": "A harness is public, has an operator, and reaches a target with exposed services or reused credentials.",
+    "mitigations": "Hunt for the confirmed harnesses using the linked vendor reports, watch for machine-speed multi-stage activity from one controller, and treat the index counts as a lower bound.",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "age-of-entitlement-privileges-in-entra-s-access-6bbb762c91",
+    "topic": "product-security",
+    "domain": "ps.identity",
+    "kind": "story",
+    "kind_reason": "Research on a configuration risk class in Entra ID Governance, not a single patch notice.",
+    "title": "Datadog explains how Entra access packages can become a privilege-escalation path",
+    "summary": "Part 1 of a Datadog Security Labs series lays out Entra ID Governance entitlement management (catalogs, resources, access packages, policies) and why attackers may target it. Although privileged Entra roles like Global Administrator are blocked in access packages, roles such as Exchange Administrator and role-assignable groups can still be included. Control over entitlement management is split across Entra roles and ID Governance roles, so auditing needs both. Concrete attack scenarios are deferred to later posts.",
+    "takeaway": "Audit who can manage catalogs and access packages in both Entra and ID Governance, and treat role-assignable groups in catalogs as privileged.",
+    "tags": [
+      "entra-id",
+      "entitlement-management",
+      "access-packages",
+      "privilege-escalation",
+      "identity-governance",
+      "azure",
+      "role-assignable-groups"
+    ],
+    "lessons": [
+      {
+        "point": "The block on privileged roles in access packages is incomplete: non-'privileged' admin roles and role-assignable groups can still carry significant power, giving attackers a route to escalate.",
+        "excerpt": "While entitlement management disallows privileged Entra roles like Global Administrator in access packages, role-assignable groups and roles like Exchange Administrator can still be included.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Entitlement management permissions live in two places (Entra role assignments and per-catalog ID Governance roles), so reviewing only one leaves blind spots.",
+        "excerpt": "Auditing permissions for entitlement management requires reviewing Entra ID's role assignments, as well as role assignments in ID Governance.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Role-assignable groups holding privileged roles can be added to catalogs as a workaround; the post flags this but defers the implications to the next post.",
+        "excerpt": "administrators might still use workarounds to add highly privileged roles into access packages",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Audit entitlement management control in Entra and ID Governance",
+      "detail": "Enumerate Entra role holders (Global Administrator, Identity Governance Administrator, custom roles with entitlementManagement permissions), per-catalog roles (Catalog Owner, Creator, Access Package Manager), and service principals with EntitlementManagement.ReadWrite.All; review which role-assignable groups and admin roles sit in catalogs."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 58,
+      "newness": 0,
+      "credibility": 70.0,
+      "composite": 36.9,
+      "scored_at": "2026-11-22T17:42:15+00:00"
+    },
+    "verified": true,
+    "prior_art": "Microsoft's entitlement management roles documentation and Datadog's earlier Entra privilege-escalation posts; this is part 1 of a series with the attack scenarios deferred.",
+    "related_claims": [],
+    "threat": "An attacker who controls an access package, catalog or policy can grant themselves roles or role-assignable group memberships that elevate privileges in Entra, Microsoft 365 or Azure.",
+    "conditions": "Entitlement management in use; catalogs include roles like Exchange Administrator or role-assignable groups; attacker gains a catalog/package management role or EntitlementManagement.ReadWrite.All.",
+    "mitigations": "Review both Entra and ID Governance role assignments for entitlement management; scrutinize catalog resources including role-assignable groups; defensive monitoring guidance is promised in later posts.",
+    "article_url": "https://securitylabs.datadoghq.com/articles/entra-access-packages-part-1-privileges/",
+    "published": "2026-11-19",
+    "raw_path": "data/_raw/age-of-entitlement-privileges-in-entra-s-access-6bbb762c91.txt",
+    "source_id": "rss:https-securitylabs-datadoghq-com-rss-feed-xml",
+    "source_rank": 70.0,
+    "discovered_via": "rss",
+    "source_name": "Datadog Security Labs",
+    "source_url": "https://securitylabs.datadoghq.com/articles/entra-access-packages-part-1-privileges/",
+    "retrieved_at": "2026-11-22T17:42:14+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted summary",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "the-top-10-aws-security-research-of-2026-af51da1ad2",
+    "verified": true,
+    "topic": "product-security",
+    "domain": "ps.cloud-infra",
+    "kind": "story",
+    "kind_reason": "A practitioner-ranked roundup of 2026 cloud research, not a single vendor patch notice.",
+    "related_claims": [
+      "agents-can-discover-and-exploit-sandbox-network-policy-gaps"
+    ],
+    "title": "AWS security practitioners rank the top 10 AWS research of 2026",
+    "summary": "A panel of AWS security practitioners ranked community-nominated 2026 research. The saved page shows entries 1, 5, 7 and 9: Seth Art's IAM (identity and access management) privilege-escalation kit, an unauthenticated takeover of ROSA (Red Hat OpenShift Service on AWS) clusters, a cross-tenant SQL leak in Amazon Athena, and a DNS tunnel out of the Bedrock AgentCore Code Interpreter sandbox. The list is a pointer to primary write-ups, not new research.",
+    "lessons": [
+      {
+        "point": "The ROSA takeover came from a missing ownership check on a cluster transfer API: it validated the recipient but not the requester.",
+        "excerpt": "checked that the recipient could accept a cluster but never checked that the requester owned it",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Athena blocked the Trino system catalog in SQL but not in the request's query context, which exposed other tenants' query text.",
+        "excerpt": "Athena blocked the `system` catalog in SQL but not in the request's query context, so one API field turned a shared engine into a window on other tenants.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "A sandbox that promised no external network access still answered DNS, which was enough for a two-way tunnel and a shell running with the interpreter's IAM role.",
+        "excerpt": "AgentCore Code Interpreter's sandbox mode promised no external network access, but it still answered DNS.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The top-ranked entry is a public toolchain for AWS IAM privilege escalation that also reports the CloudTrail events each attack probably made, which helps defenders test detections.",
+        "excerpt": "a Metasploit-style framework with more than 80 exploit modules that also reports the CloudTrail events each attack probably made",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Use the list as a reading queue: two of the four visible items show multi-tenant and sandbox boundaries failing on one missed check.",
+    "tags": [
+      "aws",
+      "cloud-security",
+      "iam",
+      "roundup",
+      "sandbox",
+      "multi-tenant"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Test AWS detections and sandbox egress against the ranked research",
+      "detail": "In a non-production account, run the public IAM escalation paths and check that your CloudTrail detections fire. Confirm that any agent code sandbox blocks DNS egress, not only HTTP."
+    },
+    "scores": {
+      "novelty": 18,
+      "relevance": 50,
+      "newness": 6,
+      "credibility": 70.0,
+      "composite": 32.4,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "Datadog's pathrunner automates 80+ AWS IAM privilege-escalation paths for defenders (product-security.json) and Zenity's AgentCore metadata-credential leak (ai-security.json) already cover two items; the roundup adds no new technique.",
+    "threat": "Cloud service boundary bugs: a missing ownership check (ROSA), an unblocked catalog (Athena) and open DNS egress (AgentCore) each let an outsider cross a tenant or sandbox boundary.",
+    "mitigations": "Fix is vendor-side for ROSA and Athena (AWS fixed Athena in every Region in four days); for AgentCore, block DNS exfiltration and scope the interpreter's IAM role to least privilege.",
+    "article_url": "https://awssecuritydigest.com/top-research/2026/",
+    "tweet_url": null,
+    "author": null,
+    "published": "2026-11-19",
+    "date": "2026-11",
+    "raw_path": "data/_raw/the-top-10-aws-security-research-of-2026-af51da1ad2.txt",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "discovered_via": "curator",
+    "source_name": "tl;dr sec (curator link)",
+    "source_url": "https://awssecuritydigest.com/top-research/2026/",
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-355",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 50 > 45 (The saved page shows entries 1, 5, 7 and 9: Seth Art's IAM (identity and access management) privilege-escalation kit, an)"
+      ]
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "kind_reason": "One vendor's patch roundup across its own products, with no exploitation reported.",
+    "related_claims": [],
+    "title": "Splunk patches nearly 140 flaws in Enterprise, Enterprise Security and SOAR",
+    "summary": "Splunk fixed about 140 flaws on November 19 across Enterprise (38), Enterprise Security (42) and SOAR (59), including five critical ones. Two critical Enterprise bugs allow reading and changing clustering configuration with an empty shared secret and running arbitrary Search Processing Language searches. Splunk does not say any of the flaws are exploited in the wild.",
+    "lessons": [
+      {
+        "point": "Splunk Enterprise has two critical bugs among 38 fixes. One accepts an empty clustering shared secret and the other lets attackers run arbitrary searches, so check that cluster secrets are set and strong.",
+        "excerpt": "could allow attackers to read and modify clustering configuration using an empty clustering shared secret",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Enterprise Security 8.7.0 fixes a critical code execution flaw that needs the ess_admin role, so it is a privilege-escalation risk for anyone who holds that role.",
+        "excerpt": "by combining lookup file upload and Configuration Checker functionality",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "SOAR 8.8.0 fixes 59 bugs, including two critical code execution flaws that both require authentication.",
+        "excerpt": "Splunk SOAR version 8.8.0 arrived on Wednesday with fixes for 59 security bugs, including two critical flaws leading to remote code execution",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The release also covers three smaller products and about 160 third-party package bugs. Splunk reports no exploitation in the wild.",
+        "excerpt": "The company makes no mention of any of these security defects being exploited in the wild.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Move Splunk Enterprise to 10.6.1, 10.4.5, 10.2.9, 10.0.12 or 9.4.17, Enterprise Security to 8.7.0 and SOAR to 8.8.0, and restrict admin roles until then.",
+    "tags": [
+      "splunk",
+      "patch",
+      "siem",
+      "rce",
+      "authentication-bypass",
+      "vendor-advisory"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Schedule Splunk Enterprise, Enterprise Security and SOAR upgrades",
+      "detail": "Upgrade Enterprise to a fixed line (10.6.1, 10.4.5, 10.2.9, 10.0.12 or 9.4.17), Enterprise Security and the PCI Compliance app to 8.7.0, and SOAR to 8.8.0. Meanwhile confirm clustering secrets are set and review who holds ess_admin and SOAR admin access."
+    },
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Lesson 4 says three smaller products were patched, but the source names only two (App for Stream with 3 flaws and AI Assistant with 4).",
+    "scores": {
+      "novelty": 12,
+      "relevance": 50,
+      "newness": 6,
+      "credibility": 45.8,
+      "composite": 26.97,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "Citrix patches 12 NetScaler and Secure Access Client flaws, including authentication bypass, and other vendor patch roundups in the pool. This is a routine multi-product patch release with no new technique.",
+    "threat": "Unauthenticated access to clustering configuration and arbitrary searches in Splunk Enterprise, and authenticated code execution in Enterprise Security and SOAR. No exploitation is reported.",
+    "conditions": "The two critical Enterprise flaws are described as reachable by attackers, one through an empty clustering shared secret. The Enterprise Security code execution needs the ess_admin role, and both critical SOAR flaws need authentication.",
+    "mitigations": "Upgrade to Splunk Enterprise 10.6.1, 10.4.5, 10.2.9, 10.0.12 or 9.4.17, Enterprise Security and PCI Compliance app 8.7.0, and SOAR 8.8.0; set a strong clustering shared secret; limit admin roles.",
+    "article_url": "https://www.securityweek.com/splunk-patches-nearly-140-flaws-across-three-core-products/",
+    "published": "2026-11-19",
+    "raw_path": "data/_raw/splunk-patches-nearly-140-flaws-across-three-cor-75653bbd91.txt",
+    "source_id": "rss:https-www-securityweek-com-feed",
+    "source_rank": 45.8,
+    "discovered_via": "rss",
+    "source_name": "SecurityWeek",
+    "source_url": "https://www.securityweek.com/splunk-patches-nearly-140-flaws-across-three-core-products/",
+    "date": "2026-11",
+    "id": "splunk-patches-nearly-140-flaws-in-enterprise-en-644fcfa4e9",
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "OpenAI proposes a coordinated disclosure framework after AI-found PHP flaws",
+    "source_url": "https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities",
+    "takeaway": "AI-found bugs at internet scale need pre-planned maintainer, vendor and government coordination, and PHP operators should patch now.",
+    "summary": "OpenAI says Calif found critical PHP flaws using GPT-5.6 Sol under its Patch the Planet initiative, Wiz independently reported them, and PHP maintainers led the fixes. OpenAI shares a five-stage response framework and a PHP version checker, and asks for community feedback.",
+    "lessons": [
+      {
+        "point": "The post's direct advice to PHP operators is to apply the fixes.",
+        "excerpt": "For organizations using PHP, the priority now is applying the fixes.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "patch-the-planet-global-response-coordination-as-937d17c70e",
+    "article_url": "https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities",
+    "published": "2026-10-21",
+    "raw_path": "data/_raw/patch-the-planet-global-response-coordination-as-937d17c70e.txt",
+    "source_id": "rss:https-openai-com-blog-rss-xml",
+    "source_rank": 73.2,
+    "discovered_via": "rss",
+    "source_name": "OpenAI Blog",
+    "id": "openai-proposes-coordinated-disclosure-framework-c4ea4c4405",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 73.2,
+      "composite": 10.98,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "openai-proposes-coordinated-disclosure-framework-after-ai-fo"
+    ]
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Pillow heap overflow saving TIFF to BytesIO also leaks stale heap bytes",
+    "source_url": "https://github.com/advisories/GHSA-332p-7hrc-92wf",
+    "takeaway": "The common re-encode-an-upload pattern to an in-memory TIFF can corrupt memory with default settings.",
+    "summary": "Pillow's in-memory TIFF write callback sizes its buffer wrongly, so a crafted tag can write past the heap block (CVE-2026-112393), and the reproducer crashes the process. The report says code execution was shown only with a separate address leak; saves to real files are unaffected.",
+    "lessons": [
+      {
+        "point": "Default settings are enough to trigger it.",
+        "excerpt": "Anyone who can supply an image to a service that opens it and re-saves it as TIFF this way can trigger this with default settings.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "ghsa-332p-7hrc-92wf-7b1c88590b",
+    "article_url": "https://github.com/advisories/GHSA-332p-7hrc-92wf",
+    "published": "2026-10-21",
+    "raw_path": "data/_raw/ghsa-332p-7hrc-92wf-7b1c88590b.txt",
+    "source_id": null,
+    "source_rank": 70.0,
+    "discovered_via": "github",
+    "source_name": "GitHub Advisory Database",
+    "id": "pillow-heap-overflow-when-saving-tiff-to-bytesio-7dd36349e2",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "ghsa-critical",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "pillow-heap-overflow-when-saving-tiff-to-bytesio-also-leaks"
+    ]
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "Partisan Zmiy hid the Vasilek backdoor in VMware Tools for two years",
+    "source_url": "https://thehackernews.com/2026/10/hackers-hid-vasilek-backdoor-in-vmware.html",
+    "takeaway": "Defenders should monitor trusted-but-unwatched directories such as VMware Tools paths, where attackers can hide persistent loaders.",
+    "summary": "Russian firm Solar says the Partisan Zmiy group (Cyber Partisans) sat in a Russian healthcare organization from early 2024 until discovery in December 2025; the initial access vector is unknown. They used a fake VMware service and a malicious vmtools.dll to run Vasilek 1.5.8.",
+    "lessons": [
+      {
+        "point": "Solar thinks the group stayed quiet because the access was valuable for espionage and trusted-relationship attacks.",
+        "excerpt": "The attacked organization possessed an extensive infrastructure and two-way trusted relationships with numerous subsidiary medical institutions,",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "hackers-hid-vasilek-backdoor-in-vmware-tools-dur-b9fa87ada3",
+    "article_url": "https://thehackernews.com/2026/10/hackers-hid-vasilek-backdoor-in-vmware.html",
+    "published": "2026-10-21",
+    "raw_path": "data/_raw/hackers-hid-vasilek-backdoor-in-vmware-tools-dur-b9fa87ada3.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "id": "belarus-aligned-partisan-zmiy-hid-vasilek-backdo-6946ada3c1",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 55.0,
+      "composite": 8.25,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "belarus-aligned-partisan-zmiy-hid-vasilek-backdoor-in-vmware"
+    ]
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "PHP Foundation ships emergency fix for two critical remote code execution bugs",
+    "source_url": "https://www.theregister.com/security/2026/10/21/php-devs-publish-critical-bug-fix-as-site-owners-warned-pull-em-offline-if-youre-unpatched/5304519",
+    "takeaway": "Unauthenticated code execution in PHP itself, with exploits public, means patch or isolate exposed PHP hosts at once.",
+    "summary": "PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35 fix CVE-2026-109618 and CVE-2026-109619, which can allow unauthenticated remote code execution (CVSS 9.2 per CERT-EU) in any PHP setup serving web requests, and watchTowr already saw attempts in the wild, though none had succeeded. Update now or isolate internet-facing apps, as some government sites already went offline as a precaution.",
+    "lessons": [
+      {
+        "point": "The PHP developers rate mod_php as the riskiest setup, with a demonstrated pre-application exploit.",
+        "excerpt": "We consider the risk highest for mod_php, with a demonstrated exploit where an unauthenticated request can trigger the attack before any application code runs.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "corroborating_sources": [
+      {
+        "name": "Simon Willison's Weblog",
+        "url": "https://simonwillison.net/2026/Oct/21/php-security-release/",
+        "published": "2026-10-21"
+      }
+    ],
+    "article_url": "https://www.theregister.com/security/2026/10/21/php-devs-publish-critical-bug-fix-as-site-owners-warned-pull-em-offline-if-youre-unpatched/5304519",
+    "published": "2026-10-21",
+    "raw_path": "data/_raw/php-devs-publish-critical-bug-fix-as-site-owners-0ad31fb047.txt",
+    "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+    "source_rank": 48.8,
+    "discovered_via": "rss",
+    "source_name": "The Register — Security",
+    "id": "php-foundation-ships-emergency-fix-for-two-criti-252dc386af",
+    "retrieved_at": "2026-10-27T18:50:08+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-10-27"
+    },
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 53.8,
+      "composite": 8.07,
+      "scored_at": "2026-10-27T18:50:08+00:00"
+    }
+  },
+  {
+    "id": "today-s-php-security-release-and-how-we-re-stren-2cf7bde4c1",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "PHP Foundation ships fixes for two RCE flaws after a disclosure leak",
+    "source_url": "https://simonwillison.net/2026/Oct/21/php-security-release/",
+    "takeaway": "A leak in the coordinated disclosure let exploits circulate before patches were out, so PHP sites should upgrade now.",
+    "summary": "The PHP Foundation released updates across the PHP 8.x line that fix two remote code execution (RCE) flaws, after the CVE IDs leaked early and a security firm mistakenly published a proof-of-concept video. Anyone running PHP should upgrade immediately.",
+    "lessons": [
+      {
+        "point": "The fix covers the whole PHP 8.x line and addresses two RCE holes.",
+        "excerpt": "today's updates (across the entire PHP 8.x line) address two remote code execution holes",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://simonwillison.net/2026/Oct/21/php-security-release/",
+    "published": "2026-10-21",
+    "raw_path": "data/_raw/today-s-php-security-release-and-how-we-re-stren-2cf7bde4c1.txt",
+    "source_id": "rss:https-simonwillison-net-atom-everything",
+    "source_rank": 51.6,
+    "discovered_via": "rss",
+    "source_name": "Simon Willison's Weblog",
+    "retrieved_at": "2026-10-28T16:52:05+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "rce"
+      ],
+      "sources": 1,
+      "at": "2026-10-28"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 51.6,
+      "composite": 7.74,
+      "scored_at": "2026-10-28T16:52:05+00:00"
+    }
+  },
+  {
+    "id": "how-public-evals-work-and-fail-and-what-should-c-d9503b4e3c",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "kind": "story",
+    "kind_reason": "A cross-benchmark analysis, not a single product notice.",
+    "title": "Eugene Yan finds graders failed valid work in eight of twelve evals",
+    "summary": "Eugene Yan tears down twelve public agent benchmarks. In eight of them, audits or issue reports found graders rejecting valid work, and some passed wrong work. He argues for reliability metrics such as pass^k, for human attention over dollar cost, and for testing models in your own harness.",
+    "takeaway": "Read a benchmark score as a model-plus-harness-plus-grader result, and audit the grader before trusting the ranking.",
+    "lessons": [
+      {
+        "point": "Grader bugs are widespread, and they matter more as models improve because model errors shrink while grader errors stay fixed.",
+        "excerpt": "In eight of the twelve evals studied, audits or issue reports found graders rejecting valid work",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Average pass rate hides reliability: in the author's worked example, two agents at 70% differ sharply once a task must pass on all k trials.",
+        "excerpt": "Over five trials, the first still scores 70% while the second falls to 17%.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Catching false positives needs negative tests that confirm known-bad outputs are rejected.",
+        "excerpt": "Evals need negative tests to verify that known-bad outputs are rejected.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Scores belong to a model-harness pair, so builders should evaluate models inside their own production harness.",
+        "excerpt": "Benchmark scores reflect a model-harness pair, not the model alone.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Agents often declare success on failed work, which pushes review cost onto humans and makes cost per task misleading.",
+        "excerpt": "On AutomationBench, models declared success on 72% to 91% of the failures analyzed.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "benchmarks",
+      "grader-quality",
+      "pass-at-k",
+      "false-negatives",
+      "model-harness-pair",
+      "eval-design"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Audit your eval graders and report pass^k",
+      "detail": "Add a do-nothing agent and an adversarial agent as negative tests, review tasks that several strong models fail the same way, run each task k times and report pass^k next to average pass rate, and score models inside your own harness."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 85,
+      "newness": 6,
+      "credibility": 55.0,
+      "composite": 45.75,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier found every claim supported (the 17% figure is the author's computed illustration); novelty 35 vs 50, kept the lower.",
+    "prior_art": "Closest are the claim 'SWE-bench scores don't predict production task performance' and the entries 'Trail of Bits says 1Password's AI patching benchmark is misleading' and 'Name model and harness separately in reports', which cover single benchmarks or reporting rather than a twelve-eval grader audit.",
+    "related_claims": [
+      "swe-bench-doesnt-generalize-to-production-tasks",
+      "separate-grader-from-generator",
+      "retest-harness-scaffolding-on-model-change"
+    ],
+    "article_url": "https://eugeneyan.com/writing/public-evals",
+    "published": "2026-11-19",
+    "raw_path": "data/_raw/how-public-evals-work-and-fail-and-what-should-c-d9503b4e3c.txt",
+    "source_id": "rss:https-eugeneyan-com-rss",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "Eugene Yan",
+    "source_url": "https://eugeneyan.com/writing/public-evals",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "source_topics": [
+      "ai-research"
+    ],
+    "retrieved_at": "2026-11-21T19:42:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "theo-wait-wtf-where-did-this-come-from-this-look-e4c6a16892",
+    "verified": true,
+    "topic": "ai-research",
+    "domain": "air.models",
+    "kind": "story",
+    "kind_reason": "A frontier-model release reaction; capability news, not an advisory.",
+    "related_claims": [
+      "retest-harness-scaffolding-on-model-change"
+    ],
+    "title": "Theo reacts to the Gemini 4 Neon launch before testing it",
+    "summary": "A quoted post from @_mohansolo announces Gemini 4 Neon as cheaper, faster and better behaved than Gemini 4 Carbon, and says it beats Opus 5.5 and Sol 6.2 on most benchmarks. Theo says it looks more compelling than Carbon but admits he has not tested it. The benchmark claims are the vendor's own and unverified.",
+    "lessons": [
+      {
+        "point": "The launch claim is the vendor's: cheaper, faster and better behaved than the previous model, with benchmark wins over two rival models. No numbers or method are given.",
+        "excerpt": "It beats Opus 5.5 and Sol 6.2 on most benchmarks and #3 on AA.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "The reaction is explicitly untested: the commenter has not run the model yet.",
+        "excerpt": "Haven't tested Neon yet, but will give it a spin now",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The vendor positions it against its own earlier release on price and speed, so a harness owner has a reason to re-run their own evals before switching.",
+        "excerpt": "It's cheaper, faster, and better behaved than Carbon.",
+        "confidence": 0.55,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A new model claim to check on your own task set, not a finding to cite.",
+    "tags": [
+      "model-release",
+      "gemini",
+      "benchmarks",
+      "vendor-claim"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Run your own eval set before adopting Gemini 4 Neon",
+      "detail": "Re-run your task or triage evals and your tool schemas against the new model before switching. Do not rely on the vendor's benchmark ranking."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 18,
+      "newness": 6,
+      "credibility": 60.0,
+      "composite": 19.5,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "prior_art": "Google ships Gemini 4 Carbon to trusted cyber defenders first (ai-research.json) covers the same model line; this post adds only a vendor claim and an untested reaction.",
+    "article_url": null,
+    "tweet_url": "https://x.com/theo/status/2123207527064318174",
+    "author": "@theo",
+    "published": "2026-11-19",
+    "date": "2026-11",
+    "raw_path": "data/_raw/theo-wait-wtf-where-did-this-come-from-this-look-e4c6a16892.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "source_url": "https://x.com/theo/status/2123207527064318174",
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "0xmovez-opus-5-5-fable-5-2-is-insane-for-motion-4808549f33",
+    "verified": true,
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "kind": "story",
+    "kind_reason": "A community product page, not a patch notice; off-thesis cosmetic tooling.",
+    "related_claims": [],
+    "title": "0xMovez shares Afterglow, a gallery of animated themes for Claude Code",
+    "summary": "The linked page is a gallery of animated themes for the Claude Code desktop app, installed with a slash command. It says community themes are reviewed before they go live. It has no security or harness-engineering content.",
+    "lessons": [
+      {
+        "point": "The gallery mixes built-in and community themes and says the community ones are reviewed before publication. The page gives no detail on that review.",
+        "excerpt": "Built-in themes and community themes, reviewed before they go live.",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "Each card previews a mock Claude Code session, so the page is a visual demo with no technical finding.",
+        "excerpt": "Make it feel alive feat/vibes ascii-atlas Add a dark-mode toggle to Settings and remember the choice.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Cosmetic theming for a coding agent client; nothing to act on for a security or harness reader.",
+    "tags": [
+      "claude-code",
+      "themes",
+      "off-thesis"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "No action",
+      "detail": "Off-thesis. If you install community extensions for an agent client, treat them as third-party code and check what review the publisher actually does."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 5,
+      "newness": 6,
+      "credibility": 60.0,
+      "composite": 13.5,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "prior_art": "No equivalent entry; nearest in subject is generic Claude Code tooling coverage in ai-research.json, none about themes.",
+    "article_url": "https://afterglow-themes.vercel.app/",
+    "tweet_url": "https://x.com/0xMovez/status/2123479448829694410",
+    "author": "@0xMovez",
+    "published": "2026-11-19",
+    "date": "2026-11",
+    "raw_path": "data/_raw/0xmovez-opus-5-5-fable-5-2-is-insane-for-motion-4808549f33.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "source_url": "https://afterglow-themes.vercel.app/",
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "retrieved_at": "2026-11-19T23:00:33+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
   }
 ]

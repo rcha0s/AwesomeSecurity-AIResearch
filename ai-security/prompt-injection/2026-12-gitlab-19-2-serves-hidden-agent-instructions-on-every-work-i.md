@@ -24,7 +24,7 @@ A self-hoster found that GitLab 19.2+ puts a hidden div on every work item page.
 
 **Topic:** AI Security  ·  **Domain:** Prompt Injection & Jailbreaks  
 **Source:** [@gwehrli via Hacker News](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)  ·  **Author:** gwehrli  ·  **Retrieved:** 2026-12-14  
-**Scores:** Newness 33 · Novelty 70 · Relevance 82 · Credibility 55 · **Composite 62** _(each 0-100)_  
+**Scores:** Newness 32 · Novelty 70 · Relevance 82 · Credibility 55 · **Composite 62** _(each 0-100)_  
 **Tags:** `prompt-injection`, `gitlab`, `coding-agents`, `hidden-text`, `agents-md`, `vendor-trust`, `self-hosted`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Closest in the pool: the WhatsApp help pages with hidden instructions for a support chatbot (ai-security.json) and generic indirect-injection entries; a first-party vendor shipping hidden agent instructions to every self-hosted instance is new.
 

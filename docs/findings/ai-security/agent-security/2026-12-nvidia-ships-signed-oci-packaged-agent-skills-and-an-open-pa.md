@@ -25,7 +25,7 @@ NVIDIA says skills and plugins change what a coding agent reads and runs, so tea
 
 **Topic:** AI Security  ·  **Domain:** Agent & Harness Security  
 **Source:** [source](https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/)  ·  **Retrieved:** 2026-12-17  
-**Scores:** Newness 33 · Novelty 55 · Relevance 66 · Credibility 51 · **Composite 52** _(each 0-100)_  
+**Scores:** Newness 32 · Novelty 55 · Relevance 66 · Credibility 51 · **Composite 52** _(each 0-100)_  
 **Tags:** `agent-skills`, `skill-signing`, `oci`, `supply-chain`, `cosign`, `nvidia`, `sbom`, `agent-package-spec`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Chainguard's signed and digest-pinned agent skills and the ClawHub skill-registry poisoning item; the new part is NVIDIA's two-layer signature on OCI-packaged skills and the draft Agent Package Specification.
 
