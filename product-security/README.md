@@ -2,12 +2,26 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_12 vetted findings · updated 2026-12-20 · ranked by composite · findings from the latest 31 days · [102 held for review](../REVIEW.md)._
+_11 vetted findings · updated 2026-12-23 · ranked by composite · findings from the latest 31 days · [98 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI](https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer)**
+  _Why now: A bot account with push access released a credential stealer to PyPI through trusted publishing; widely reported and teaches that release-identity compromise defeats publish-token hygiene. · newsworthy · widely-reported · timely · high-relevance_
+- **[Trellix patches three critical HX appliance flaws, at least one exploited as a zero-day](https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/)**
+- **[Wiz CIRT sees 4.5x incident requests as AI-enabled attacks surge](https://www.wiz.io/blog/ai-cyber-incident-trends-data)**
+- **[Eclypsium InfraTrust report flags exploited network appliance flaws and AI agent attacks](https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/)**
+- **[Grafana patches critical SQL Expressions race condition reachable by Viewer-role users](https://thehackernews.com/2026/12/grafana-patches-critical-sql.html)**
+- **[MongoDB Ops Manager flaw lets unauthenticated attackers reset Global Owner passwords](https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html)**
+- **[Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials](https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108)**
+- **[Datasette export-database plugin 0.3a3 fixes malicious-filename code execution bug found by Claude](https://simonwillison.net/2026/Dec/22/datasette-export-database/)**
+- **[OpenWrt fixes 13-year-old unauthenticated root command execution flaw in uhttpd web server](https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html)**
+- **[Tophant's MopMonk offensive-security LLM beats its DeepSeek base on ExploitGym](https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html)**
+- **[Unit 42 details agentic offensive frameworks and defenses against them](https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/)**
+- **[Researcher chains Google Messages attachment bug into zero-click code execution](https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html)**
+- **[Omdia analyst says periodic penetration testing cannot keep pace with AI-driven attacks](https://www.darkreading.com/cybersecurity-operations/theresa-lanowitz-on-ai-driven-offensive-security-and-cyber-resilience)**
 - **[Mitel names eight exploited MiCollab and MiVB SVI flaws](https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/)**
 - **[Fake GitHub issue fixes push malware to Codex and Claude Code users](https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/)**
 - **[Microsoft's Project Hyenas AI scanner finds use-after-free in Linux ksmbd](https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/)**
@@ -499,20 +513,10 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
   _Why now: Exploited-in-the-wild Plex chain added to CISA KEV with a due date of today and a public plex2shell write-up; patch now. · active-exploitation · cve · timely_
 - **[ESET: UAC-0099 used MythicRatatoskr with C2 inside Yggdrasil before Sandworm struck](https://thehackernews.com/2026/10/russian-linked-hackers-used-new-mesh.html)**
 - **[Atlassian October 2026 bulletin lists 75 unique third-party CVEs](https://www.securityweek.com/atlassian-patches-75-third-party-flaws-in-data-center-and-server-products/)**
-- **[Critical Pillow flaw lets one crafted FlashPix file run code](https://github.com/advisories/GHSA-5x8w-8jj5-q52h)**
-- **[Abandoned Time4Popcorn updater allowed code execution on millions of PCs](https://www.bleepingcomputer.com/news/security/abandoned-popcorn-time-app-exposed-millions-of-device-to-rce-attacks/)**
 - **[Pillow DoS: a 5.6 KB MIC file hangs n_frames](https://github.com/advisories/GHSA-22hg-r758-rrw9)**
   _Why now: Fresh HIGH advisory in Pillow, which nearly every Python upload path uses; the fix pattern (formats allowlist, drop olefile, wall-clock timeouts) applies today. · cve · timely · high-relevance_
 - **[Wired: AWS logged PHP2Shell exploitation attempts days before the patch](https://www.wired.com/story/hackers-exploited-the-php-vulnerabilities-days-before-they-were-patched/)**
-- **[Pillow multi-frame loaders reuse stale buffers, causing out-of-bounds writes](https://github.com/advisories/GHSA-v9pv-5gc8-w2m6)**
-- **[Salesforce says AI finds vulnerabilities faster than engineers can fix them](https://www.salesforce.com/blog/managing-agentic-security-at-scale/)**
-- **[VulnCheck exploit defeats ASLR protection to achieve PHP2Shell remote code execution](https://www.theregister.com/security/2026/10/22/php2shell-exploit-bypasses-protections-designed-to-stop-remote-code-execution/5304883)**
 - **[Cloudflare pairs Daybreak findings with live traffic to draft WAF rules](https://openai.com/index/cloudflare-cyber)**
-- **[OpenAI proposes a coordinated disclosure framework after AI-found PHP flaws](https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities)**
-- **[Pillow heap overflow saving TIFF to BytesIO also leaks stale heap bytes](https://github.com/advisories/GHSA-332p-7hrc-92wf)**
-- **[Partisan Zmiy hid the Vasilek backdoor in VMware Tools for two years](https://thehackernews.com/2026/10/hackers-hid-vasilek-backdoor-in-vmware.html)**
-- **[PHP Foundation ships emergency fix for two critical remote code execution bugs](https://www.theregister.com/security/2026/10/21/php-devs-publish-critical-bug-fix-as-site-owners-warned-pull-em-offline-if-youre-unpatched/5304519)**
-- **[PHP Foundation ships fixes for two RCE flaws after a disclosure leak](https://simonwillison.net/2026/Oct/21/php-security-release/)**
 - **[Claude found 493 attack-surface issues across 25 open-source projects](https://www.anthropic.com/research/attack-surface-reduction)**
 - **[GitHub Security Lab found 24 Android vulnerabilities with its AI agent](https://github.blog/security/how-we-found-24-android-vulnerabilities-using-our-open-source-ai-security-agent/)**
   _Why now: 24 real, disclosed Android vulnerabilities (OsmAnd location tracking, a WebView account-takeover chain) found with an open-source agent you can run today, plus candid lessons on LLM severity misjudgment and false positives. · newsworthy · trending · timely · high-relevance_
@@ -529,21 +533,21 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | Domain | Findings |
 | --- | --- |
 | Application Security | 5 |
-| Software Supply Chain | 2 |
 | Detection, Response & Threat Intel | 2 |
+| Software Supply Chain | 1 |
 | Vulnerability Research & Red Teaming | 1 |
 | AI in the SDLC | 1 |
 | Mobile & Device Security | 1 |
 
 ## Application Security
 
-- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](appsec/2026-12-portswigger-finds-chrome-157-race-that-bypasses-https-first.md)** · composite **64.35** · Dec 8, 2026  
+- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](appsec/2026-12-portswigger-finds-chrome-157-race-that-bypasses-https-first.md)** · composite **63.1** · Dec 8, 2026  
   Browser downgrade protections can be raced; defenders should not treat HTTPS-First as a hard guarantee against HTTP-only origins.  
   _[PortSwigger Research](https://portswigger.net/research/racing-past-https-first)_
-- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](appsec/2026-12-bla-open-source-tool-hardens-shipped-code-against-ai-reverse.md)** · composite **60.75** · Dec 10, 2026  
+- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](appsec/2026-12-bla-open-source-tool-hardens-shipped-code-against-ai-reverse.md)** · composite **59.5** · Dec 10, 2026  
   Hardening against AI reverse-engineering agents raises effort a few times over at best; keep real secrets off the client.  
   _[tl;dr sec (curator link)](https://github.com/qybaihe/bla)_
-- **[OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](appsec/2026-11-opensec-reports-12-year-old-pre-auth-remote-root-bug-in-linu.md)** · composite **50.1** · Nov 25, 2026  
+- **[OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](appsec/2026-11-opensec-reports-12-year-old-pre-auth-remote-root-bug-in-linu.md)** · composite **49.85** · Nov 25, 2026  
   Patch and reboot every Linux NFS server on the fixed kernel branches (or confirm your distribution backport), and until then limit tcp/2049 to the storage network or turn off NFSv4.1 and 4.2.  
   _[@dm via Hacker News](https://opensec.in/blog/nfs2root-cve-2026-99362)_
 - **[Chainguard shows AI models chain low-severity findings into high-severity attack paths](appsec/undated-chainguard-shows-ai-models-chain-low-severity-findings-into.md)** · composite **46.93** · Nov 30, 2026  
@@ -553,33 +557,30 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
   Template injection comes from what the old engines allow templates to do, so the fix is a different interface, not a better sandbox; the migration claims are the vendor's own.  
   _[Chainguard Unchained](https://www.chainguard.dev/unchained/project-theseus-thwart-removes-template-injection-from-java-web-apps)_
 
-## Software Supply Chain
-
-- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](supply-chain/2026-12-attacker-pushed-to-bex-co-bex-main-and-dumped-ci-secrets-int.md)** · composite **63.2** · Dec 15, 2026 · 🔗 +2 sources  
-  Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.  
-  _[StepSecurity](https://www.stepsecurity.io/blog/bex-co-bex-compromise)_
-- **[Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](supply-chain/2026-11-malicious-npm-package-installs-hermes-agent-as-a-telegram-co.md)** · composite **52.01** · Nov 19, 2026  
-  A malicious package can drop a legitimate AI agent as the implant, so treat unexpected agent installs and agent services as compromise signals.  
-  _[SafeDep](https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor)_
-
 ## Detection, Response & Threat Intel
 
-- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](detection-response/2026-12-microsoft-details-clickfix-campaign-that-turns-opencode-agen.md)** · composite **58.26** · Dec 8, 2026 · 🔗 +3 sources  
+- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](detection-response/2026-12-microsoft-details-clickfix-campaign-that-turns-opencode-agen.md)** · composite **57.01** · Dec 8, 2026 · 🔗 +3 sources  
   Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.  
   _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_
 - **[CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](detection-response/undated-crowdstrike-links-three-apereo-cas-intrusions-to-one-llm-gui.md)** · composite **51.0** · Dec 7, 2026 · 🔗 +1 sources  
   Treat internet-facing SSO servers as top-tier targets and rely on behavior detection, since an agent writing bespoke tooling per host defeats signature and IOC matching.  
   _[Hacking Incidents (AI-used attacks ledger)](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/)_
 
+## Software Supply Chain
+
+- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](supply-chain/2026-12-attacker-pushed-to-bex-co-bex-main-and-dumped-ci-secrets-int.md)** · composite **61.95** · Dec 15, 2026 · 🔗 +2 sources  
+  Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.  
+  _[StepSecurity](https://www.stepsecurity.io/blog/bex-co-bex-compromise)_
+
 ## Vulnerability Research & Red Teaming
 
-- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **60.42** · Dec 2, 2026  
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **59.17** · Dec 2, 2026  
   Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.  
   _[Anthropic Research](https://www.anthropic.com/research/finding-logic-bugs)_
 
 ## AI in the SDLC
 
-- **[PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits](ai-code/2026-12-patchlessbench-tests-whether-coding-agents-can-spot-silent-h.md)** · composite **54.82** · Dec 8, 2026  
+- **[PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits](ai-code/2026-12-patchlessbench-tests-whether-coding-agents-can-spot-silent-h.md)** · composite **53.57** · Dec 8, 2026  
   Treat the window between a public fix commit and its advisory as exposed, and do not assume current coding agents close it.  
   _[Hugging Face Daily Papers](https://arxiv.org/abs/2612.13924)_
 

@@ -24,7 +24,7 @@ Anthropic describes five classic collective failures (tragedy of the commons, ru
 
 **Topic:** AI Security  ·  **Domain:** Agent & Harness Security  
 **Source:** [Anthropic Research](https://www.anthropic.com/research/multi-agent-governance)  ·  **Retrieved:** 2026-12-14  
-**Scores:** Newness 33 · Novelty 75 · Relevance 82 · Credibility 68 · **Composite 65** _(each 0-100)_  
+**Scores:** Newness 28 · Novelty 75 · Relevance 82 · Credibility 68 · **Composite 64** _(each 0-100)_  
 **Tags:** `multi-agent`, `agent-governance`, `rate-limits`, `coordination`, `rule-proliferation`, `anthropic`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: No equivalent in the repo: nearest are generic multi-agent cost entries (claim multi-agent-multiplies-token-spend) and agent-governance posts, none using political-economy interventions with measured reproductions.
 

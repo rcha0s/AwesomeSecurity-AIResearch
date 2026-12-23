@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -31,11 +31,11 @@
     <summary type="text">Firewalls that terminate VPN or web management are the exposed surface: find every ASA and FTD unit, patch it, and check for compromise.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week</id>
-    <title>Attacker pushed to bex-co/bex main and dumped CI secrets into public logs</title>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week</id>
+    <title>Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week" rel="alternate" type="text/html" />
+    <summary type="text">Put a human approval gate and branch protection around whatever identity can publish a release, and install new package versions only after a cooldown.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week</id>
@@ -52,13 +52,6 @@
     <summary type="text">Patching CVE-2026-142748 is not enough on its own, because attackers leave webshells and backdoors that survive the update.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week</id>
-    <title>Researchers using AI find critical NGINX HTTP/2 code execution flaws</title>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week" rel="alternate" type="text/html" />
-    <summary type="text">AI-assisted bug hunting is finding old, severe flaws in foundational software faster than defenders can patch, so assume internet-facing systems are vulnerable.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week</id>
     <title>Node.js 26 JSON.parse flaw lets attackers crash servers, maybe run code</title>
     <updated>2026-12-18T00:00:00Z</updated>
@@ -71,6 +64,13 @@
     <updated>2026-12-18T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9#week" rel="alternate" type="text/html" />
     <summary type="text">A severe kernel bug with an AI-written exploit is unfixed in major distributions, so patch where fixes exist and track Ubuntu and RHEL advisories.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week</id>
+    <title>Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week" rel="alternate" type="text/html" />
+    <summary type="text">The result changes nothing for deployed post-quantum cryptography today, so keep migrating, use hybrids, and stay able to swap algorithms.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-zero-click-spyware-attack-could-use-friend-req-d31b213f61#week</id>

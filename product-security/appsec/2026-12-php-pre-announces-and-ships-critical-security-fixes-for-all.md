@@ -25,7 +25,7 @@ On 16 Dec 2026 the PHP security team warned that a release due 17 Dec (14:00 to 
 
 **Topic:** Product Security  ·  **Domain:** Application Security  
 **Source:** [source](https://www.php.net/archive/2026.php)  ·  **Author:** xd  ·  **Retrieved:** 2026-12-17  
-**Scores:** Newness 33 · Novelty 22 · Relevance 72 · Credibility 75 · **Composite 48** _(each 0-100)_  
+**Scores:** Newness 28 · Novelty 22 · Relevance 72 · Credibility 75 · **Composite 46** _(each 0-100)_  
 **Tags:** `php`, `mod-php`, `apache`, `rce`, `sql-injection`, `use-after-free`, `patch-release`, `gb18030`  
 **Also reported by:** [BleepingComputer](https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/), [The Hacker News](https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html), [The Hacker News](https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html), [Imperva](https://www.imperva.com/blog/imperva-protects-against-cve-2026-151070-and-cve-2026-151113-php-vulnerabilities/) _(+4 corroborating)_  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Earlier monthly PHP critical releases in the pool (the November 2026 release with seven critical flaws, PHP2Shell emergency patches).

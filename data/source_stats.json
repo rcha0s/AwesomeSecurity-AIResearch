@@ -20,11 +20,11 @@
     "curated": 10
   },
   "github_query:prompt-injection-llm": {
-    "ingested": 27,
+    "ingested": 28,
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 46,
+    "ingested": 47,
     "curated": 6
   },
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
@@ -32,7 +32,7 @@
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 80,
+    "ingested": 81,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -52,7 +52,7 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 40,
+    "ingested": 41,
     "curated": 7
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -93,6 +93,10 @@
   },
   "rss:https-danielmiessler-com-feed-rss": {
     "ingested": 3,
+    "curated": 0
+  },
+  "rss:https-deepmind-google-blog-rss-xml": {
+    "ingested": 1,
     "curated": 0
   },
   "rss:https-developer-nvidia-com-blog-category-cyberse": {
@@ -152,11 +156,11 @@
     "curated": 2
   },
   "rss:https-openai-com-blog-rss-xml": {
-    "ingested": 31,
+    "ingested": 32,
     "curated": 1
   },
   "rss:https-portswigger-net-research-rss": {
-    "ingested": 10,
+    "ingested": 11,
     "curated": 5
   },
   "rss:https-research-checkpoint-com-feed": {
@@ -212,7 +216,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 31,
+    "ingested": 32,
     "curated": 2
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -252,7 +256,7 @@
     "curated": 1
   },
   "rss:https-www-microsoft-com-en-us-security-blog-feed": {
-    "ingested": 37,
+    "ingested": 39,
     "curated": 7
   },
   "rss:https-www-nist-gov-news-events-news-rss-xml": {
@@ -268,11 +272,11 @@
     "curated": 0
   },
   "rss:https-www-securityweek-com-feed": {
-    "ingested": 25,
+    "ingested": 27,
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
-    "ingested": 10,
+    "ingested": 12,
     "curated": 1
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
@@ -296,7 +300,7 @@
     "curated": 0
   },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
-    "ingested": 10,
+    "ingested": 11,
     "curated": 0
   },
   "youtube:uce8j61abyduptdtjitd2vea": {

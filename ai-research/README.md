@@ -2,7 +2,7 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_1 vetted findings · updated 2026-12-20 · ranked by composite · findings from the latest 31 days · [163 held for review](../REVIEW.md)._
+_1 vetted findings · updated 2026-12-23 · ranked by composite · findings from the latest 31 days · [151 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -68,7 +68,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Work Efficiency
 
-- **[Anthropic verified its Python-to-Rust API migration against production traffic](work-efficiency/2026-11-anthropic-verified-its-python-to-rust-api-migration-against.md)** · composite **50.69** · Nov 25, 2026  
+- **[Anthropic verified its Python-to-Rust API migration against production traffic](work-efficiency/2026-11-anthropic-verified-its-python-to-rust-api-migration-against.md)** · composite **50.44** · Nov 25, 2026  
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.  
   _[Anthropic Research](https://www.anthropic.com/research/migrating-api-to-rust)_
 
