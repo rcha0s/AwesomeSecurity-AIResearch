@@ -3963,14 +3963,14 @@
       "id": "install-counts-and-audit-badges-are-not-skill-safety-signals",
       "topic": "ai-security",
       "domain": "ais.mcp-tools",
-      "statement": "On the skills.sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing scanner audits, so popularity and badges did not signal safety.",
+      "statement": "On the skills[.]sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing scanner audits, so popularity and badges did not signal safety.",
       "status": "current",
       "confidence": 0.55,
       "evidence": [
         {
           "stance": "supports",
           "url": "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer",
-          "title": "Fake AI agent skills topped skills.sh and dropped a Windows infostealer",
+          "title": "Fake AI agent skills topped skills[.]sh and dropped a Windows infostealer",
           "published": "2026-12-22"
         },
         {
@@ -3988,7 +3988,7 @@
       "changed_on": "2026-12-23",
       "title": "Install counts and audit badges do not show a skill is safe",
       "guidance": "Treat a skill as untrusted third-party code regardless of install count or audit badge: verify the publisher, read SKILL.md and bundled scripts, and require approval before an agent runs scripts from a newly installed skill.",
-      "scope": "Shown on one directory (skills.sh) in one campaign, per vendor write-ups; does not show that every skill registry has a spoofable counter or that all audits miss malicious skills.",
+      "scope": "Shown on one directory (skills[.]sh) in one campaign, per vendor write-ups; does not show that every skill registry has a spoofable counter or that all audits miss malicious skills.",
       "applies_to": "agnostic"
     }
   ]
