@@ -54,7 +54,6 @@ SITE = "docs/index.html"
 # Paths that are a site's front page, not an article.
 ROOT_PATHS = re.compile(r"^/?((index|default|home)(\.html?|\.php)?|[a-z]{2}(-[a-z]{2})?)?/?$", re.I)
 LANES = ("findings", "editorial")
-RESOURCES_STREAM = "harness-engineering"  # the stream the page shows resources for
 
 
 # --- Rules -------------------------------------------------------------------
@@ -213,7 +212,7 @@ def harness_problems(payload: dict, by_id: dict) -> list[str]:
     import streams as st
 
     conf = c.load_config()
-    stream = st.load(known_domains=set(tx.get().domains)).get("harness-engineering")
+    stream = st.load(known_domains=set(tx.get().domains)).get(st.HARNESS_STREAM)
     out: list[str] = []
     for row in rows:
         rid = row.get("id") if isinstance(row, dict) else None
@@ -252,7 +251,7 @@ def resources_problems(payload: dict) -> list[str]:
     import streams as st
 
     try:
-        want = st.resource_rows(RESOURCES_STREAM)
+        want = st.resource_rows(st.HARNESS_STREAM)
     except ValueError as exc:
         return [f"[site] standing resources: {exc}"]
     shown = payload.get("resources")

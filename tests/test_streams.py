@@ -215,13 +215,19 @@ def test_a_sound_resource_has_no_problems():
     assert problems() == []  # no resource yet is fine
 
 
-def test_the_shipped_resources_file_is_valid_and_leads_with_the_leaderboard():
-    rows = st.load_resources()  # the structure; the future-date rule runs in `streams.py check`
-    board = next(r for r in rows if r["id"] == "hf-harness-leaderboard")
-    assert board["url"] == "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
-    assert board["kind"] == "leaderboard" and board["stream"] == "harness-engineering"
-    for caveat in ("open models only", "Ripple-65B-Preview", "volunteer", "636 of 114,658", "v0.1.19"):
-        assert caveat in board["caveats"]
+def test_the_shipped_resources_file_is_valid_and_has_the_leaderboard():
+    """Structure only, so a refresh of a row's wording or facts does not break it."""
+    rows = st.load_resources()  # the future-date rule runs in `streams.py check`
+    doc = json.loads((c.ROOT / "data" / "resources.json").read_text(encoding="utf-8"))
+    assert st.validate_resources(doc, {st.HARNESS_STREAM}) == []
+    shown = st.resource_rows(st.HARNESS_STREAM)
+    assert {r["id"] for r in shown} == {r["id"] for r in rows}
+    by_id = sorted(shown, key=lambda r: r["id"])
+    assert shown == sorted(by_id, key=lambda r: r["added"], reverse=True)  # newest first, then id
+    url = "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
+    board = next(r for r in shown if r["url"] == url)
+    assert board["kind"] == "leaderboard" and board["stream"] == st.HARNESS_STREAM
+    assert board["caveats"] and board["method"] and board["sources"]
 
 
 @pytest.mark.parametrize(
@@ -243,6 +249,16 @@ def test_the_shipped_resources_file_is_valid_and_leads_with_the_leaderboard():
         ({"caveats": "a\u202ebidi"}, "control"),
         ({"maintainer": "zero\u200bwidth"}, "control"),
         ({"maintainer": 7}, "maintainer"),
+        ({"title": " padded"}, "leading or trailing"),
+        ({"summary": "padded "}, "leading or trailing"),
+        ({"id": "a" * (st.ID_CAP + 1)}, "kebab"),
+        ({"url": "https://example.com/a(b)"}, "https"),
+        ({"url": "https://example.com/a\u202eb"}, "https"),
+        ({"url": "https://example.com/a\u200bb"}, "https"),
+        ({"url": "https://example.com/a\x00b"}, "https"),
+        ({"sources": [{"title": "t" * (st.SOURCE_TITLE_CAP + 1), "url": "https://example.com/x"}]}, "over 160"),
+        ({"sources": [{"title": "t\u202e", "url": "https://example.com/x"}]}, "control"),
+        ({"sources": [{"title": "t", "url": "https://example.com/x(1)"}]}, "https"),
         ({"added": "12/01/2026"}, "added"),
         ({"added": "2026-02-30"}, "real date"),
         ({"checked": "2026-12-24"}, "future"),
@@ -271,6 +287,32 @@ def test_ids_and_urls_must_be_unique():
     assert any("id repeats" in p for p in problems(resource(), twin))
     same_url = resource(id="b-board")
     assert any("url repeats" in p for p in problems(resource(), same_url))
+
+
+@pytest.mark.parametrize(
+    "variant",
+    [
+        "https://example.com/board/",  # trailing slash
+        "https://EXAMPLE.com/board",  # host case
+        "https://example.com./board",  # trailing-dot host
+        "https://example.com/board#top",  # fragment
+    ],
+)
+def test_url_uniqueness_is_judged_on_a_normalized_form(variant):
+    assert any("url repeats" in p for p in problems(resource(), resource(id="b-board", url=variant)))
+
+
+def test_url_uniqueness_still_tells_different_pages_apart():
+    other = [
+        "https://example.com/Board",  # a path's case can name another page
+        "https://example.com/board?tab=2",  # so can a query
+        "https://example.com:8443/board",
+        "https://example.org/board",
+    ]
+    for i, url in enumerate(other):
+        assert problems(resource(), resource(id=f"b-{i}", url=url)) == [], url
+    # a port past 65535 is not an error in the comparison (the URL rule is the regex's)
+    assert st.url_key("https://example.com:99999/x") != st.url_key("https://example.com:88888/x")
 
 
 @pytest.mark.parametrize("doc", [[], {}, {"resources": {}}, {"resources": [], "more": 1}, "x"])
@@ -319,6 +361,10 @@ def test_the_stream_page_and_feed_carry_the_resources_at_the_top():
     rows = [resource(title="A [Board](https://evil.example)")]
     md = gs.render_md(stream(), [], [], set(), "2026-12-23", rows)
     assert md.index("## Standing resources") < md.index("## Cost")  # above every sub-category
+    # the index comes first and lists the resources: its bullets do not sit under the last card
+    top = md.index("## Standing resources")
+    assert md.index("- [Standing resources](#resources): 1 resource") < md.index("- [Cost](#cost)") < top
+    assert md.index("- [Design](#design)") < top
     assert "**How it measures:** How it measures." in md and "**Caveats:** What it leaves out." in md
     assert "[Its README](https://example.com/readme)" in md
     assert "[A \\[Board\\](https://evil.example)](https://example.com/board)" in md  # brackets escaped: no link

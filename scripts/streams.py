@@ -30,6 +30,7 @@ import unicodedata
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -41,12 +42,13 @@ TEXT_FIELDS = ("title", "takeaway", "summary", "statement")
 
 # --- Standing resources (data/resources.json) -----------------------------------
 RESOURCES_NAME = "resources.json"
+HARNESS_STREAM = "harness-engineering"  # the stream the site page shows resources and findings for
 RESOURCE_KINDS = ("leaderboard", "tool", "dataset", "dictionary")
 RESOURCE_TEXT_CAPS = {  # characters; the title is also capped at TITLE_WORDS words
     "title": 120,
     "summary": 400,
     "method": 700,
-    "caveats": 1200,
+    "caveats": 1600,
     "maintainer": 120,
 }
 RESOURCE_FIELDS = (
@@ -212,9 +214,32 @@ def _text_problems(where: str, value: object, cap: int) -> list[str]:
 
 
 def _url_problems(where: str, value: object) -> list[str]:
-    if not isinstance(value, str) or len(value) > URL_CAP or not RESOURCE_URL.fullmatch(value):
+    """An https URL that is safe in HTML and in a Markdown link: no whitespace, quote,
+    angle bracket, backtick, backslash or parenthesis (efficiency_feed._url drops a link
+    with one, so the URL would validate and then lose its link on the stream page), and
+    no control, format (bidi, zero-width) or unassigned character."""
+    if (
+        not isinstance(value, str)
+        or len(value) > URL_CAP
+        or not RESOURCE_URL.fullmatch(value)
+        or any(ch in "()" or unicodedata.category(ch) in UNSAFE_CATEGORIES for ch in value)
+    ):
         return [f"{where} is not an https URL of at most {URL_CAP} characters"]
     return []
+
+
+def url_key(url: str) -> str:
+    """The form two URLs are compared in for uniqueness: host lowercased with no trailing
+    dot, no trailing slash on the path, no fragment. Unlike common.normalize_url it keeps
+    the path's case and the query, which can name a different page."""
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower().rstrip(".")
+    try:
+        port = f":{parts.port}" if parts.port else ""
+    except ValueError:  # a port past 65535: keep the raw text so two such URLs still differ
+        port = ":" + parts.netloc.rpartition(":")[2]
+    query = f"?{parts.query}" if parts.query else ""
+    return f"{host}{port}{parts.path.rstrip('/')}{query}"
 
 
 def _date_problems(where: str, value: object, today: date | None) -> tuple[list[str], date | None]:
@@ -285,10 +310,16 @@ def validate_resources(doc: object, stream_ids: set[str], today: date | None = N
             continue
         for key, seen in (("id", seen_ids), ("url", seen_urls)):
             value = row.get(key)
-            if isinstance(value, str) and value in seen:
+            if not isinstance(value, str):
+                continue
+            try:
+                norm = url_key(value) if key == "url" else value
+            except ValueError:  # not a URL at all: its own problem is reported above
+                norm = value
+            if norm in seen:
                 out.append(f"resources[{i}].{key} repeats an earlier resource")
-            elif isinstance(value, str):
-                seen.add(value)
+            else:
+                seen.add(norm)
     return out
 
 

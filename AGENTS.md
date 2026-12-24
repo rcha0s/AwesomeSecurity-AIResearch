@@ -609,8 +609,11 @@ top of the site's Harness section, at the top of `docs/streams/<id>.md` and in t
 (a scan PR that touches it, even to delete it, never auto-merges), `Edit(data/resources.json)`
 is denied in the scan and weekly-research sessions (`scan_containment.sh`), and
 `eval_integrity.resources_problems` refuses a page whose `resources` differ from the file, so a
-scan PR cannot smuggle a row in through `docs/index.html`. Add a row only after reading the
-resource's own pages, and put the caveats in it.
+scan PR cannot smuggle a row in through `docs/index.html`. **Not checked by the gate:** the
+`docs/streams/<id>.md` and `<id>.json` copies (a scan PR may rewrite them, as it already can
+for the rest of those files); a follow-up check of `_stream.resources` against
+`streams.resource_rows(id)` is the fix. Add a row only after reading the resource's own pages,
+and put the caveats in it.
 
 ### Harness watch (between scans, no model, no spend)
 
@@ -986,7 +989,8 @@ on a `claude/scan-*` branch.
   `config.yaml`, `requirements*.txt`, `*.toml`, `*.cfg`, `ISA.md`, `AGENTS.md`,
   `CLAUDE.md`, any dotfile, the source registry (`data/sources.json`,
   `data/source_proposals.json`: what scans fetch changes only through reviewed
-  add-source PRs), the pipeline tuning under `data/` (`cluster_keywords.yaml`,
+  add-source PRs), the curated standing resources list (`data/resources.json`),
+  the pipeline tuning under `data/` (`cluster_keywords.yaml`,
   `interests.yaml`, `source_blocklist.json`, any `.yaml`), staging files
   (`data/_*`, `candidates.json`, `analysis_out.json`, `editorial_out.json`),
   symlinks, submodules, executables and type changes. So does a PR from a fork,

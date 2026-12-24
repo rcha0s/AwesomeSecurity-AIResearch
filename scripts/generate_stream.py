@@ -296,6 +296,7 @@ def render_resources(resources: list[dict]) -> list[str]:
     if not resources:
         return []
     out = [
+        "",
         '<a id="resources"></a>',
         "",
         "## Standing resources",
@@ -351,10 +352,12 @@ def render_md(
         f"{_count(len(claims), 'live claim')}, {_count(vetted, 'vetted finding')}, {watch} worth a look.",
         "",
     ]
-    out += render_resources(resources or [])
+    if resources:
+        out.append(f"- [Standing resources](#resources): {_count(len(resources), 'resource')}")
     for sub in stream.subcategories:
         n_claims, n_rows = len(claims_by_sub[sub.id]), len(by_sub[sub.id])
         out.append(f"- [{ef._md(sub.name)}](#{sub.id}): {_count(n_claims, 'claim')}, {_count(n_rows, 'finding')}")
+    out += render_resources(resources or [])
     for sub in stream.subcategories:
         out += ["", f'<a id="{sub.id}"></a>', "", f"## {ef._md(sub.name)}", "", f"_{ef._md(sub.scope)}_", ""]
         for claim in claims_by_sub[sub.id]:

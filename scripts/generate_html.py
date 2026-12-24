@@ -40,6 +40,7 @@ import efficiency_feed
 import hot_incidents as hot
 import newsworthy as nw
 import story_ledger as sl
+import streams
 import taxonomy
 import verify_citations as vc
 
@@ -721,7 +722,6 @@ def learn_rows(archive: list, conf: c.Config, snapshot_days: int, ctx) -> list[d
     return [{**{k: row[k] for k in LEARN_KEYS}, "why": why[row["id"]]} for row in picks]
 
 
-HARNESS_STREAM = "harness-engineering"
 HARNESS_DAYS = 30
 HARNESS_MAX = 15
 
@@ -746,7 +746,7 @@ def harness_rows(conf: c.Config, now: str, archive: list, ctx) -> list[dict]:
     import generate_stream as gs
     import streams as st
 
-    stream = st.load(known_domains=set(taxonomy.get().domains)).get(HARNESS_STREAM)
+    stream = st.load(known_domains=set(taxonomy.get().domains)).get(streams.HARNESS_STREAM)
     if stream is None:
         return []
     try:
@@ -782,7 +782,7 @@ def resource_rows() -> list[dict]:
     recomputes this and compares it with the payload (eval_integrity.resources_problems)."""
     import streams as st
 
-    return st.resource_rows(HARNESS_STREAM)
+    return st.resource_rows(streams.HARNESS_STREAM)
 
 
 def front_page(
