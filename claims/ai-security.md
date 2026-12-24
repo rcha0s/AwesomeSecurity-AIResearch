@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_33 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-21_
+_34 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-24_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -618,6 +618,27 @@ _Tags: `jailbreak`, `adversarial`, `transfer`_
 | --- | --- | --- |
 | supports | [Universal and Transferable Adversarial Attacks on Aligned Language Models](https://arxiv.org/abs/2307.15043) | Jul 2023 |
 | supports | [One Leak Away: How Pretrained Model Exposure Amplifies Jailbreak Risks in Finetuned LLMs](https://arxiv.org/abs/2512.14751) | Dec 2025 |
+
+</details>
+
+<a id="claim-install-counts-and-audit-badges-are-not-skill-safety-signals"></a>
+
+### Install counts and audit badges do not show a skill is safe
+
+`install-counts-and-audit-badges-are-not-skill-safety-signals` · confidence **0.55** · model-agnostic · MCP, Tools & Skills · standing since Dec 23, 2026
+
+On the skills[.]sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing scanner audits, so popularity and badges did not signal safety.
+
+**Do this —** Treat a skill as untrusted third-party code regardless of install count or audit badge: verify the publisher, read SKILL.md and bundled scripts, and require approval before an agent runs scripts from a newly installed skill.
+
+**Conditions —** Shown on one directory (skills[.]sh) in one campaign, per vendor write-ups; does not show that every skill registry has a spoofable counter or that all audits miss malicious skills.
+
+<details><summary>Evidence (2)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Fake AI agent skills topped skills[.]sh and dropped a Windows infostealer](https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer) | Dec 22, 2026 |
+| supports | [Vercel removes 9,100 malicious AI skills stealing Windows credentials](https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/) | Dec 22, 2026 |
 
 </details>
 

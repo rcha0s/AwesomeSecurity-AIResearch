@@ -1,4 +1,4 @@
-# 📰 Security & AI Research — Daily Snapshot (2026-12-21)
+# 📰 Security & AI Research — Daily Snapshot (2026-12-24)
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
@@ -29,6 +29,9 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 _Not new ideas, but what the field is watching right now — held back by the novelty gate, surfaced by the editorial pass for being timely and teachable._
 
+- **[StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer](https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer)**
+  Treat agent skills as executable third-party code: pin to known publishers, read SKILL.md and bundled scripts, and require approval before an agent runs a newly installed skill's scripts.
+  _Why now: About 9,100 fake agent skills used spoofable install counts to reach skills.sh Hot and Trending lists; reported by several outlets and shows popularity and audit badges are not safety signals. · trending · widely-reported · timely · high-relevance_
 - **[SafeDep finds 120 malicious agent skills dropping a Windows stealer](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer)**
   Treat every third-party agent skill as executable code: read its scripts and any bundled node_modules before installing, and do not trust stars or install counts.
   _Why now: A live campaign of 120 booby-trapped agent skills on skills.sh, reported by two outlets the same day, with concrete checks a defender can run today. · newsworthy · widely-reported · timely · high-relevance_
@@ -41,15 +44,12 @@ _Not new ideas, but what the field is watching right now — held back by the no
 - **[StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks](https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure)**
   Treat every MCP server cloned from GitHub or found in a directory as untrusted code, and check the exact repo (not forks or listings) before adding it to an agent config.
   _Why now: Measured follow-up on a live malicious-MCP campaign: 910 repos, forks outlive takedowns, directories rank unvetted servers; directly actionable for anyone adding MCP servers to an agent. · trending · newsworthy · high-relevance · timely_
-- **[Docker Sandboxes ignored approved domains, letting updated agent kits receive real API keys](https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html)**
-  Upgrade to 0.55.0, rotate keys behind any third-party kit approved while vulnerable, and bind agent approvals to a pinned digest.
-  _Why now: Named CVE in a popular agent sandbox: approvals recorded domains but never enforced them, the clear lesson being to bind approvals to the artifact; patch available. · cve · newsworthy · timely · high-relevance_
 
 **📈 Emerging trends**
 
-- **mcp** (🔺 rising) — 55 findings from 27 sources since 2026-02.
-- **artex** (🔺 rising) — 9 findings from 5 sources since 2026-11-23.
-- **coding-agents** (🔺 rising) — 35 findings from 24 sources since 2026-08-06.
+- **mcp** (🔺 rising) — 56 findings from 27 sources since 2026-02.
+- **supply-chain** (🔺 rising) — 25 findings from 20 sources since 2026-06-23.
+- **artex** (🔺 rising) — 11 findings from 5 sources since 2026-11-23.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -78,6 +78,9 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 _Not new ideas, but what the field is watching right now — held back by the novelty gate, surfaced by the editorial pass for being timely and teachable._
 
+- **[Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI](https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer)**
+  Put a human approval gate and branch protection around whatever identity can publish a release, and install new package versions only after a cooldown.
+  _Why now: A bot account with push access released a credential stealer to PyPI through trusted publishing; widely reported and teaches that release-identity compromise defeats publish-token hygiene. · newsworthy · widely-reported · timely · high-relevance_
 - **[Microsoft's Project Hyenas AI scanner finds use-after-free in Linux ksmbd](https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/)**
   A lock around a table does not protect pointers you keep after unlocking, so audit the first use after unlock and who owns the reference.
   _Why now: Microsoft's worked example of an AI audit workflow finding a ksmbd use-after-free; teaches the lifetime-not-locking bug class and where to look in kernel and C code review. · trending · high-relevance · timely_
@@ -90,15 +93,12 @@ _Not new ideas, but what the field is watching right now — held back by the no
 - **[PHP pre-announces and ships critical security fixes for all supported versions](https://www.php.net/archive/2026.php)**
   Upgrade to the fixed 8.2 to 8.6 builds, and check first whether you run mod_php, gb18030 MySQL connections or legacy locales.
   _Why now: PHP's monthly security release fixes five critical flaws across all supported branches, including two Apache mod_php code-execution bugs, and the exposure depends on specific configurations teams can check today. · newsworthy · widely-reported · cve · timely_
-- **[Fortinet FortiAnalyzer and FortiManager authentication flaw is exploited, CISA warns](https://nvd.nist.gov/vuln/detail/CVE-2026-147577)**
-  Inventory FortiAnalyzer and FortiManager versions now, patch or isolate management interfaces, and triage exposed devices for compromise.
-  _Why now: Fresh (Dec 10) unauthenticated command-execution flaw in Fortinet management planes, exploited in the wild with a 3-day CISA deadline; a narrow set of affected versions to check now. · newsworthy · cve · active-exploitation · timely_
 
 **📈 Emerging trends**
 
 - **exploited-in-the-wild** (🔺 rising) — 63 findings from 7 sources since 2026-09-23.
 - **rce** (🔺 rising) — 42 findings from 22 sources since 2026-06-29.
-- **iis** (🔺 rising) — 8 findings from 7 sources since 2026-11-23.
+- **authentication-bypass** (🔺 rising) — 15 findings from 6 sources since 2026-10-02.
 
 [→ Full Product Security database](product-security/README.md)
 
@@ -110,7 +110,7 @@ _Practitioner AI: improving your harness, understanding, and architecture for us
 
 **🔬 Latest research**
 
-- **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · _Anthropic Research_ · composite 50.69
+- **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · _Anthropic Research_ · composite 50.44
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
 
 **📈 Trending & In the News**
@@ -128,7 +128,7 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 - **coding-agents** (🔺 rising) — 33 findings from 18 sources since 2026-07-21.
 - **opinion** (🔺 rising) — 21 findings from 10 sources since 2026-10-25.
-- **agent-harness** (🔺 rising) — 24 findings from 17 sources since 2026-07-28.
+- **claude-code** (🔺 rising) — 24 findings from 15 sources since 2026-06.
 
 [→ Full AI Research database](ai-research/README.md)
 
@@ -136,4 +136,4 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 _Every finding links its original source. Curated by the AwesomeSecurity-AIResearch analyzer; low-confidence or unverified items are held for review and not shown here._
 
-<sub>Generated by scripts/generate_newsletter.py on 2026-12-21.</sub>
+<sub>Generated by scripts/generate_newsletter.py on 2026-12-24.</sub>

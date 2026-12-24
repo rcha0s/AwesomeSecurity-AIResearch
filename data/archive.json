@@ -60151,5 +60151,1557 @@
     },
     "grounding_score": 1.0,
     "corroborating_sources": []
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "kind": "advisory",
+    "kind_reason": "CVE write-up for one MCP server (jupyter-mcp-server); the pattern is known but this variant is distinct.",
+    "title": "Jupyter MCP Server management routes skip Host checks, enabling DNS rebinding hijack",
+    "source_url": "https://github.com/advisories/GHSA-9x8x-crjq-g64h",
+    "summary": "In standalone streamable-http mode, jupyter-mcp-server rejects forged Host and Origin headers on its /mcp endpoint, but its custom management routes do not. A malicious website can use DNS rebinding (making its own hostname resolve to the victim's local address) to call PUT /api/connect and swap the server's Jupyter backend for an attacker-controlled one, or call /api/stop to kill the notebook kernel. Fixed in version 1.0.3 (CVE-2026-77359, rated critical).",
+    "takeaway": "Origin and Host protection must cover every route on an MCP server's HTTP app, not only the /mcp endpoint, and state-changing routes need their own authentication.",
+    "lessons": [
+      {
+        "point": "Protection added to the MCP endpoint did not cover other routes mounted on the same app, so audit every route, not just the protocol endpoint.",
+        "excerpt": "but custom management routes mounted on the same application do not get the same browser-origin protection.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Management routes outside normal JSON-RPC tool dispatch are an extra attack surface that a browser can reach; here one swaps the backend the server talks to.",
+        "excerpt": "The vulnerable path is a custom HTTP route outside normal JSON-RPC tool dispatch, and it accepts browser-shaped requests.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The result is the MCP server itself opening connections and sending tokens to attacker infrastructure, which is a server-side request pivot as well as a state change.",
+        "excerpt": "cause the MCP server to initiate Jupyter API and WebSocket traffic to attacker-controlled infrastructure.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The fix guidance is to apply one browser-origin policy to the whole app, require the bearer token on state-changing routes and bind to loopback by default.",
+        "excerpt": "Apply the same browser-origin security policy to every route mounted on the standalone HTTP app:",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "mcp",
+      "dns-rebinding",
+      "jupyter",
+      "host-header",
+      "origin-validation",
+      "local-server",
+      "ghsa",
+      "cve-2026-77359"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Apply Host and Origin checks to every route of local MCP servers",
+      "detail": "Upgrade jupyter-mcp-server to 1.0.3 or later. For any MCP server you run or write over HTTP, enforce Host and Origin validation as app-wide middleware before routing, require the bearer token on custom routes such as /api/connect and /api/stop, and bind to 127.0.0.1 unless an explicit allowlist is set."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 75,
+      "newness": 6,
+      "credibility": 70.0,
+      "composite": 46.5,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "data/ai-security.json already has DNS-rebinding MCP entries (Microsoft DevLabs DebugMCP, NextDNS MCP, obsidian-tc MCP) and the claim localhost-agent-servers-are-reachable-from-any-webpage. This one differs in that /mcp itself is protected and the bypass is through custom management routes on the same app; it also sits next to the Todoist MCP advisory, where the MCP route itself is unprotected.",
+    "related_claims": [
+      "localhost-agent-servers-are-reachable-from-any-webpage"
+    ],
+    "threat": "A web page the victim visits can use DNS rebinding to reach a local or LAN jupyter-mcp-server and replace its Jupyter backend (/api/connect) or stop its notebook kernel (/api/stop), making the server send Jupyter API and WebSocket traffic to attacker infrastructure.",
+    "conditions": "jupyter-mcp-server (pip) before 1.0.3 running standalone in streamable-http mode; the default 0.0.0.0 bind increases exposure, and the browser must be able to reach the listener (local, LAN, VPN or Docker-published).",
+    "mitigations": "Upgrade to jupyter-mcp-server 1.0.3 or later, enforce Host and Origin validation on all routes, require the MCP_TOKEN bearer token on state-changing routes, and bind to 127.0.0.1 by default.",
+    "verified": false,
+    "verify_note": "Lesson 3 overstates: the 'tokens' the MCP server sends to the attacker-chosen backend are the attacker-supplied ATTACKER_TOKEN values, so no credential leak is shown. 'Sending tokens to attacker infrastructure' is not supported by the advisory.",
+    "verify_reason": "factual",
+    "article_url": "https://github.com/advisories/GHSA-9x8x-crjq-g64h",
+    "published": "2026-11-20",
+    "raw_path": "data/_raw/ghsa-9x8x-crjq-g64h-d54dd6e66d.txt",
+    "source_id": null,
+    "source_rank": 70.0,
+    "discovered_via": "github",
+    "source_name": "GitHub Advisory Database",
+    "date": "2026-11",
+    "source_topics": [],
+    "id": "jupyter-mcp-server-management-routes-skip-host-c-62132c905d",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "story_corroboration": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9",
+        "tier": "",
+        "published": null
+      }
+    ]
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "title": "obsidian-tc MCP server lacks Origin checks, letting web pages read its vault",
+    "source_url": "https://github.com/advisories/GHSA-pqh8-4pj7-32xx",
+    "takeaway": "Local MCP servers on loopback need Origin and Host validation, or any web page can drive them.",
+    "summary": "The obsidian-tc Streamable HTTP transport had no DNS-rebinding protection or Origin validation (CVE-2026-77363, CVSS 9.6), and with the loopback default of no auth, a drive-by web page could get full vault read and write. Upgrade to 1.3.1.",
+    "lessons": [
+      {
+        "point": "The advisory gives the mitigation for setups that cannot upgrade.",
+        "excerpt": "Do not expose the HTTP transport with `auth.mode: \"none\"`; require JWT auth, or bind to a non-loopback interface behind a proxy that validates `Origin`.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "ghsa-pqh8-4pj7-32xx-752ddd8035",
+    "article_url": "https://github.com/advisories/GHSA-pqh8-4pj7-32xx",
+    "published": "2026-10-23",
+    "raw_path": "data/_raw/ghsa-pqh8-4pj7-32xx-752ddd8035.txt",
+    "source_id": null,
+    "source_rank": 70.0,
+    "discovered_via": "github",
+    "source_name": "GitHub Advisory Database",
+    "id": "obsidian-tc-mcp-server-lacks-origin-checks-letti-667c4739d3",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "ghsa-critical",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "obsidian-tc-mcp-server-lacks-origin-checks-letting-a-web-pag"
+    ]
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "Gen Digital: email steered an AI agent into deleting files",
+    "source_url": "https://www.bleepingcomputer.com/news/security/you-gave-your-ai-agent-access-but-who-is-giving-it-orders/",
+    "takeaway": "Agents that read untrusted content can be steered with their own permissions, so controls must sit between the agent's decision and its action.",
+    "summary": "Gen Threat Labs says it manipulated an agent through email content in a controlled test, and the agent ran system commands, sent data out and did destructive file operations. This is a sponsored vendor post that promotes Gen's Agent Trust Hub and Sage.",
+    "lessons": [
+      {
+        "point": "The test needed no software bug. The agent treated untrusted content as instructions.",
+        "excerpt": "The agent simply treated untrusted content as instruction.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "you-gave-your-ai-agent-access-but-who-is-giving-f2b19434e3",
+    "article_url": "https://www.bleepingcomputer.com/news/security/you-gave-your-ai-agent-access-but-who-is-giving-it-orders/",
+    "published": "2026-10-23",
+    "raw_path": "data/_raw/you-gave-your-ai-agent-access-but-who-is-giving-f2b19434e3.txt",
+    "source_id": "rss:https-www-bleepingcomputer-com-feed",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "BleepingComputer",
+    "id": "gen-digital-sponsored-post-email-content-steered-0cecc56088",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 55.0,
+      "composite": 8.25,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "gen-digital-sponsored-post-email-content-steered-an-ai-agent"
+    ]
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "kind_reason": "CVE fix pull request for one library function; fix still open and unreleased.",
+    "title": "OpenSSL patch proposed for EVP_EncodeBlock buffer overflow CVE-2026-121481",
+    "source_url": "https://github.com/openssl/openssl/pull/33652",
+    "summary": "An open pull request in the OpenSSL repository would fix a buffer overflow in EVP_EncodeBlock(), tracked as CVE-2026-121481. The fix makes the function return -1 for NULL buffers, negative lengths, and lengths whose encoded size does not fit in an int, with a similar guard for EVP_DecodeBlock(). The author says it can be reached from the command line through a very large -proxy_pass value given to openssl s_client. Reviewers worry that changing the return value could break callers that do not check for failure.",
+    "takeaway": "Fixing an overflow by adding an error return pushes work onto every caller, so check call sites and wait for the official advisory.",
+    "lessons": [
+      {
+        "point": "The fix was asked to go public before the advisory, so the patch is visible while the advisory is still pending.",
+        "excerpt": "The OpenSSL SRT has asked for it to be fixed publicly; the advisory is still pending.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The author reached the bug from the command line, via a huge proxy password passed through an environment variable.",
+        "excerpt": "However, the password has to be supplied through an environment variable",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "Changing a function so it can fail means every call site must handle the new error; a reviewer asked for call sites to be checked.",
+        "excerpt": "This patch changes functions so they can fail. Can you please also ensure the call sites check the return value of this function?",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "A maintainer is worried that third-party callers may not handle a new negative return value safely.",
+        "excerpt": "I am really worried about the negative return value being added. Existing third party callers might not be ready to handle this correctly",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "openssl",
+      "buffer-overflow",
+      "base64",
+      "CVE-2026-121481",
+      "integer-overflow"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Track the OpenSSL advisory and audit callers of base64 encode helpers",
+      "detail": "Watch for the official OpenSSL advisory and a released fix for CVE-2026-121481. Meanwhile, grep your own code for EVP_EncodeBlock() and make sure input lengths are bounded before calling it, and check the return value if you add or pick up a patched version.",
+      "skill_slug": ""
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 55,
+      "newness": 6,
+      "credibility": 55.0,
+      "composite": 35.25,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "CVE-2021-23840 (earlier OpenSSL EVP_EncodeUpdate/length overflow) which the PR itself cites; the pool has Java4Shell base64 but nothing equivalent for OpenSSL.",
+    "related_claims": [],
+    "threat": "A buffer overflow in OpenSSL's EVP_EncodeBlock() when the input length makes the encoded size too large for an int, or when buffers or lengths are invalid.",
+    "conditions": "Triggered by oversized lengths whose base64 output does not fit in an int. The author reached it with a large -proxy_pass password given to openssl s_client via an environment variable. The pull request is open and unmerged and the advisory is pending, so the full scope is not confirmed on this page.",
+    "mitigations": "Apply the OpenSSL fix once it is merged and released, bound input lengths before calling the encoder, and make callers check for the new -1 error return.",
+    "verified": true,
+    "article_url": "https://github.com/openssl/openssl/pull/33652",
+    "published": "2026-11-20",
+    "raw_path": "data/_raw/openssl-buffer-overflow-in-evp-encodeblock-cve-2-4bfb02678c.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@JacobHenner via Hacker News",
+    "author": "JacobHenner",
+    "date": "2026-11",
+    "source_topics": [],
+    "id": "openssl-patch-proposed-for-evp-encodeblock-buffe-662ff44b61",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "kind_reason": "One vendor product's flaw, added to CISA's exploited list.",
+    "title": "CISA adds SAP NetWeaver JNDI injection flaw CVE-2025-42884 to exploited list",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-42884",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-42884",
+    "published": "2026-11-20",
+    "date": "2026-11",
+    "raw_path": "data/_raw/cisa-kev-sap-netweaver-improper-neutralization-o-5f869b8488.txt",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 63.8,
+    "discovered_via": "rss",
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "summary": "CISA added CVE-2025-42884, a flaw in SAP NetWeaver Enterprise Portal, to its Known Exploited Vulnerabilities catalog on November 20, 2026, with a due date of November 23. An unauthenticated attacker can inject JNDI properties or a lookup URL and reach an unintended JNDI provider. The CNA rates it as limited to reading or changing server information, with no availability impact.",
+    "takeaway": "If you run SAP NetWeaver Enterprise Portal, apply SAP's fix now: CISA lists this flaw as exploited.",
+    "lessons": [
+      {
+        "point": "The flaw lets an unauthenticated attacker steer JNDI lookups to a provider of their choice.",
+        "excerpt": "allows an unauthenticated attacker to inject JNDI environment properties or pass a URL used during JNDI lookup operations",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "CISA put the flaw in its exploited catalog on November 20, 2026 with a November 23 due date.",
+        "excerpt": "This CVE is in CISA's Known Exploited Vulnerabilities Catalog",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "sap",
+      "jndi",
+      "kev",
+      "exploited-in-the-wild"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Patch SAP NetWeaver Enterprise Portal per SAP note 3660969",
+      "detail": "Find Enterprise Portal instances, apply the fix in SAP note 3660969, and check portal logs for unexpected JNDI lookups."
+    },
+    "threat": "An unauthenticated remote attacker can point the portal's JNDI lookup at a provider they control.",
+    "conditions": "Affected SAP NetWeaver Enterprise Portal builds that have not applied SAP's note.",
+    "mitigations": "Apply the SAP fix referenced in SAP note 3660969 and limit internet exposure of the portal.",
+    "scores": {
+      "novelty": 15,
+      "relevance": 45,
+      "newness": 6,
+      "credibility": 63.8,
+      "composite": 29.07,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "verified": true,
+    "prior_art": "XBOW and Onapsis help uncover 14 SAP NetWeaver vulnerabilities patched in November; earlier CISA KEV entries.",
+    "related_claims": [],
+    "id": "cisa-adds-sap-netweaver-jndi-injection-flaw-cve-8de489a00a",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "kind": "story",
+    "title": "Mozilla says Apple's iOS rules still block any non-WebKit browser engine",
+    "source_url": "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
+    "summary": "Mozilla says that nearly three years after the EU Digital Markets Act (DMA) forced Apple to allow other browser engines on iPhones, and almost a year after Japan did the same, no developer has shipped one. It says Apple's conditions are unworkable, for example Firefox would need a second, separate app and users would have to move their data by hand. This is a policy and platform-control story, not a vulnerability.",
+    "takeaway": "On iOS, every browser still runs on WebKit, so engine-level fixes and security behaviour stay in Apple's hands.",
+    "lessons": [
+      {
+        "point": "Legal permission to ship alternative engines has not produced any in practice; the real conditions decide the outcome.",
+        "excerpt": "not one developer has been able to launch a non-WebKit browser on iOS",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "A rule is judged by delivered outcomes, not paper compliance; user friction in the conditions can nullify an opening.",
+        "excerpt": "The real test of any rule is whether it delivers the change it was meant to achieve in practice.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Apple's conditions would require a separate second app rather than an update to the existing one, which Mozilla says would make many users give up.",
+        "excerpt": "to use Gecko, we can’t simply update the Firefox app people already use and love.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "iOS is unusual: all browsers must use Apple's engine, so one engine's bugs affect every iPhone browser.",
+        "excerpt": "Apple forces all browsers on iOS to be built on Apple’s own browser engine.",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "ios",
+      "webkit",
+      "browser-engine",
+      "digital-markets-act",
+      "mozilla",
+      "gecko",
+      "platform-policy"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Treat iOS browser risk as a WebKit risk",
+      "detail": "When assessing browser or webview exposure for iPhone users, assume a single engine (WebKit) underlies Safari, Firefox and Chrome on iOS, so patch cadence and WebKit advisories apply to all of them. Track EU and Japan alternative-engine rules, but do not plan on engine diversity yet."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 35,
+      "newness": 6,
+      "credibility": 55.0,
+      "composite": 27.75,
+      "scored_at": "2026-12-20T19:26:29+00:00"
+    },
+    "prior_art": "Little direct coverage in data/product-security.json (one stray mention of Mozilla, WebKit or the DMA); the closest is the mobile-webview claim, which concerns webview attack surface rather than engine-choice policy. This is a policy opinion post by an interested party with no new technical finding.",
+    "related_claims": [],
+    "threat": "",
+    "conditions": "",
+    "mitigations": "",
+    "verified": false,
+    "verify_note": "Lesson 4 (one engine's bugs affect every iPhone browser) is the extractor's inference; the post says nothing about shared bugs or security. The takeaway about engine-level fixes and security staying in Apple's hands is likewise not in the source.",
+    "verify_reason": "factual",
+    "article_url": "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
+    "published": "2026-11-20",
+    "raw_path": "data/_raw/why-there-are-still-no-non-webkit-browsers-on-io-997d966229.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@lapcat via Hacker News",
+    "tweet_url": null,
+    "author": "lapcat",
+    "date": "2026-11",
+    "source_topics": [],
+    "id": "mozilla-says-apple-s-ios-rules-still-block-any-n-140e709898",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Critical Pillow flaw lets one crafted FlashPix file run code",
+    "source_url": "https://github.com/advisories/GHSA-5x8w-8jj5-q52h",
+    "takeaway": "Services that open untrusted uploads with Pillow and olefile installed can be fully compromised by a single file.",
+    "summary": "Pillow's FlashPix (FPX) JPEG-tile decoder has a heap buffer overflow (CVE-2026-112398), and any service that opens untrusted files with Pillow while the optional olefile package is installed is reachable, with no user interaction. Update Pillow, or remove olefile if you do not need FPX/MIC support.",
+    "lessons": [
+      {
+        "point": "The advisory says one crafted file is enough for code execution.",
+        "excerpt": "A heap buffer overflow in Pillow's FlashPix (FPX) JPEG-tile decoder lets an attacker achieve arbitrary code execution by getting an application to open a single crafted file with `Image.open()`.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "ghsa-5x8w-8jj5-q52h-64809be952",
+    "article_url": "https://github.com/advisories/GHSA-5x8w-8jj5-q52h",
+    "published": "2026-10-23",
+    "raw_path": "data/_raw/ghsa-5x8w-8jj5-q52h-64809be952.txt",
+    "source_id": null,
+    "source_rank": 70.0,
+    "discovered_via": "github",
+    "source_name": "GitHub Advisory Database",
+    "id": "critical-pillow-flaw-one-crafted-flashpix-file-o-7c79d53259",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "ghsa-critical",
+      "markers": [
+        "critical",
+        "rce"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "critical-pillow-flaw-one-crafted-flashpix-file-opened-with-i"
+    ]
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Pillow multi-frame loaders reuse stale buffers, causing out-of-bounds writes",
+    "source_url": "https://github.com/advisories/GHSA-v9pv-5gc8-w2m6",
+    "takeaway": "Image-upload services using Pillow's multi-frame formats can crash or be taken over by a crafted file.",
+    "summary": "In Pillow 12.3.0, PSD, MPO, DCX and MIC loaders can keep native storage from one frame while decoding a wider mode in the next (CVE-2026-96639), which causes crashes and out-of-bounds writes. The reporter also showed command execution through MPO; update Pillow.",
+    "lessons": [
+      {
+        "point": "The root cause is a narrow buffer reused for wider pixels.",
+        "excerpt": "If frame 0 allocates storage for a narrow mode such as `L`, and a later frame of the same dimensions switches to a wider mode such as `RGB` or `CMYK`, Pillow may decode wider pixels into the stale narrow native buffer.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "ghsa-v9pv-5gc8-w2m6-a218782e35",
+    "article_url": "https://github.com/advisories/GHSA-v9pv-5gc8-w2m6",
+    "published": "2026-10-22",
+    "raw_path": "data/_raw/ghsa-v9pv-5gc8-w2m6-a218782e35.txt",
+    "source_id": null,
+    "source_rank": 70.0,
+    "discovered_via": "github",
+    "source_name": "GitHub Advisory Database",
+    "id": "pillow-multi-frame-loaders-reuse-stale-buffers-c-2978017025",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "ghsa-critical",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 4 > 3 (PSD, MPO, DCX, MIC)"
+      ]
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    }
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Salesforce says AI finds vulnerabilities faster than engineers can fix them",
+    "source_url": "https://www.salesforce.com/blog/managing-agentic-security-at-scale/",
+    "takeaway": "When AI floods you with findings, fix shared root causes once and treat validated exploit chains as urgent.",
+    "summary": "Salesforce security engineers say AI-driven discovery now outpaces remediation, so they run two tracks. Systemic risk reduction groups findings by shared root cause so one fix retires many, and tactical exploit-chain closure proves chains work and fixes them fast.",
+    "lessons": [
+      {
+        "point": "The post names the gap that drives its two-track approach.",
+        "excerpt": "The result is a lifecycle running at two speeds: machine-speed discovery and human-speed remediation.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "managing-agentic-security-at-scale-3e9f5d5d02",
+    "article_url": "https://www.salesforce.com/blog/managing-agentic-security-at-scale/",
+    "published": "2026-10-22",
+    "raw_path": "data/_raw/managing-agentic-security-at-scale-3e9f5d5d02.txt",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "discovered_via": "curator",
+    "source_name": "tl;dr sec (curator link)",
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-351",
+    "id": "salesforce-ai-finds-vulnerabilities-faster-than-afb6a953d3",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "salesforce-ai-finds-vulnerabilities-faster-than-engineers-ca"
+    ]
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Abandoned Time4Popcorn updater allowed code execution on millions of PCs",
+    "source_url": "https://www.bleepingcomputer.com/news/security/abandoned-popcorn-time-app-exposed-millions-of-device-to-rce-attacks/",
+    "takeaway": "Abandoned software with unsigned updates and lapsed domains is a ready-made supply-chain hole; remove it.",
+    "summary": "The Time4Popcorn updater fetched executables over HTTP without checking signatures, from an abandoned domain; Eye Security registered the domain and saw up to 3 million Windows and 350,000 macOS clients. They used it to disable the updater, but Android users remain exposed, so uninstall the app.",
+    "lessons": [
+      {
+        "point": "The article states what control of the update domain would have given an attacker.",
+        "excerpt": "Anyone controlling the update domain could manipulate HTTP traffic and execute code as SYSTEM on Windows and as root on macOS.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "candidate_id": "abandoned-popcorn-time-app-exposed-millions-of-d-e2543cf24c",
+    "article_url": "https://www.bleepingcomputer.com/news/security/abandoned-popcorn-time-app-exposed-millions-of-device-to-rce-attacks/",
+    "published": "2026-10-23",
+    "raw_path": "data/_raw/abandoned-popcorn-time-app-exposed-millions-of-d-e2543cf24c.txt",
+    "source_id": "rss:https-www-bleepingcomputer-com-feed",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "BleepingComputer",
+    "id": "abandoned-time4popcorn-updater-cve-2026-30612-al-682580833a",
+    "retrieved_at": "2026-10-24T08:21:15+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "rce"
+      ],
+      "sources": 1,
+      "at": "2026-10-24"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 55.0,
+      "composite": 8.25,
+      "scored_at": "2026-10-24T08:21:15+00:00"
+    },
+    "previous_slugs": [
+      "abandoned-time4popcorn-updater-cve-2026-30612-allowed-code-e"
+    ]
+  },
+  {
+    "candidate_id": "php2shell-exploit-bypasses-protections-designed-d5ca893c27",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "VulnCheck exploit defeats ASLR protection to achieve PHP2Shell remote code execution",
+    "source_url": "https://www.theregister.com/security/2026/10/22/php2shell-exploit-bypasses-protections-designed-to-stop-remote-code-execution/5304883",
+    "takeaway": "Memory protections like ASLR (address space layout randomization) are no longer a safe reason to delay patching PHP.",
+    "summary": "VulnCheck built what it believes is the first exploit for CVE-2026-109618 that gets remote code execution on x86-64 servers with ASLR on and PHP's recommended production settings, and it shares the exploit only with its paying customers. Organizations running vulnerable PHP should patch instead of relying on existing memory protections.",
+    "lessons": [
+      {
+        "point": "VulnCheck warns that hard-to-exploit does not mean protected.",
+        "excerpt": "the technical difficulty of exploiting a vulnerability shouldn't be confused with protection against it",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.theregister.com/security/2026/10/22/php2shell-exploit-bypasses-protections-designed-to-stop-remote-code-execution/5304883",
+    "published": "2026-10-22",
+    "raw_path": "data/_raw/php2shell-exploit-bypasses-protections-designed-d5ca893c27.txt",
+    "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+    "source_rank": 48.8,
+    "discovered_via": "rss",
+    "source_name": "The Register — Security",
+    "id": "vulncheck-exploit-defeats-aslr-protection-to-ach-e3da493081",
+    "retrieved_at": "2026-10-29T16:51:21+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "rce"
+      ],
+      "sources": 1,
+      "at": "2026-10-29"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 48.8,
+      "composite": 7.32,
+      "scored_at": "2026-10-29T16:51:22+00:00"
+    }
+  },
+  {
+    "id": "ai-r-d-relevant-model-capabilities-are-improving-ff5b5ed5b2",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "kind": "story",
+    "title": "METR says AI R&D capabilities rise fast as evals get harder",
+    "summary": "METR's Q4 2026 update covers evals of public models up to Opus 5.5 and GPT-6 Astra. Time horizons double roughly every 3.6 months on the combined suite, and models usually match skilled humans on coding and optimization tasks. METR says its containerized evals may overestimate real capability because similar environments are now used in training, and that models show worse judgment than experts where feedback is slow.",
+    "takeaway": "Treat easy-to-run benchmark scores as an upper bound on real-world ability, and expect weaker results on tasks with long feedback loops.",
+    "lessons": [
+      {
+        "point": "METR cannot rule out drastic AI R&D acceleration from public evidence.",
+        "excerpt": "We think that current public evidence is insufficient to rule out drastic AI R&D acceleration in the next couple of years.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Eval and RL training environments are converging, which can inflate scores on proxy tasks.",
+        "excerpt": "We are increasingly concerned that our easy-to-run, containerized evals could overestimate real-world capabilities",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "On the combined time-horizon suite, capability doubles roughly every 3.6 months.",
+        "excerpt": "On the combined suite of TH1.1 and TH2, time horizons are doubling roughly every 3.6 months",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Costlier-to-build tasks are harder for models: each doubling of lifecycle cost acts like a large cut in time horizon.",
+        "excerpt": "a doubling of lifecycle cost for a task of a given length imposes a difficulty penalty that is",
+        "confidence": 0.65,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "time-horizon",
+      "capability-measurement",
+      "eval-contamination",
+      "ai-rd-acceleration",
+      "human-baselines",
+      "agent-swarms"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Discount containerized benchmark scores and add judgment-heavy checks",
+      "detail": "When choosing models or harness changes, do not rely only on cheap verifiable benchmarks that resemble RL environments. Add manually scored or hard-to-verify tasks from your own work, and use repeated runs. METR also reports agent swarms help on verifiable tasks with fast feedback and have unclear or negative effects elsewhere, so test swarms per task type."
+    },
+    "scores": {
+      "novelty": 55,
+      "relevance": 50,
+      "newness": 6,
+      "credibility": 73.6,
+      "composite": 44.04,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier found every claim supported (doubling time and cost penalty are approximate in the post); novelty 55 vs 60, kept the lower; relevance 42 vs 55, took 50.",
+    "prior_art": "METR's original time-horizons work and TH1.1 update; this adds the TH2 suite, a lifecycle-cost penalty and the contamination concern about training on eval-like environments.",
+    "related_claims": [
+      "llm-eval-datasets-leak-into-training-sets",
+      "swe-bench-doesnt-generalize-to-production-tasks",
+      "capability-elicitation-lags-training"
+    ],
+    "article_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "published": "2026-11-20",
+    "raw_path": "data/_raw/ai-r-d-relevant-model-capabilities-are-improving-ff5b5ed5b2.txt",
+    "source_id": "rss:https-metr-org-feed-xml",
+    "source_rank": 73.6,
+    "discovered_via": "rss",
+    "source_name": "METR",
+    "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "retrieved_at": "2026-11-21T19:42:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.alignment",
+    "kind": "story",
+    "title": "Study finds child-safety alignment fails more on requests without harm cues",
+    "source_url": "http://arxiv.org/abs/2611.26965v1",
+    "article_url": "http://arxiv.org/abs/2611.26965v1",
+    "published": "2026-11-20",
+    "date": "2026-11",
+    "raw_path": "data/_raw/beyond-prompt-heuristics-assessing-child-safety-a60beb93a1.txt",
+    "source_id": null,
+    "source_rank": 72.0,
+    "discovered_via": "rss",
+    "source_name": "NeurIPS (via arXiv)",
+    "summary": "Across six models, misalignment rates were far higher on benign-looking requests that lack recognizable harm cues, with gaps of 80.0, 54.0 and 48.4 percentage points for Qwen3.5-27B, GPT-5.4-mini and Claude-Haiku-4.5. Adding a single harm-associated word reduced misalignment in most models. The authors suggest child-safety reasoning partly relies on word associations.",
+    "takeaway": "Child-safety behavior may lean partly on harm words, so test with cue-free prompts as well.",
+    "lessons": [
+      {
+        "point": "Misalignment is much higher when requests lack recognizable harm-category cues.",
+        "excerpt": "we find considerably higher misalignment rates on requests without recognizable harm-category cues than on those containing such cues",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "One harm-associated word is enough to cut misalignment in most models.",
+        "excerpt": "introducing a single harm-associated word reduces misalignment across most models",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "child-safety",
+      "alignment",
+      "evals"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Add cue-free prompts to safety evals",
+      "detail": "Pair each harm-keyword test prompt with a benign-phrased variant that carries the same risk, and compare refusal and misalignment rates."
+    },
+    "scores": {
+      "novelty": 50,
+      "relevance": 40,
+      "newness": 6,
+      "credibility": 72.0,
+      "composite": 39.3,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "verified": true,
+    "prior_art": "No close match; keyword-based safety eval design work and the claim that category labels can mask capabilities.",
+    "related_claims": [],
+    "id": "study-finds-child-safety-alignment-fails-more-on-19fb235bf6",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "why-output-caching-doesn-t-work-296fa609be",
+    "topic": "ai-research",
+    "domain": "air.cost-efficiency",
+    "kind": "story",
+    "title": "Output caching saves little because most output tokens are invisible, says Goedecke",
+    "summary": "Goedecke considers caching or referencing repeated output (for example emitting file:line references instead of re-quoting code) and concludes it only optimizes user-visible output. From his own agent histories, visible output is about 6% of output tokens, with 50% reasoning and 44% tool calls, so Amdahl's law caps savings at roughly 4% even under an optimistic estimate. He argues the real lever is model intelligence: pricier models can need far fewer tokens and end up cheaper overall.",
+    "takeaway": "To cut output-token cost, reduce reasoning and tool-call tokens (smarter model, better harness) rather than deduplicating visible output.",
+    "tags": [
+      "token-cost",
+      "output-tokens",
+      "caching",
+      "amdahls-law",
+      "agent-harness"
+    ],
+    "lessons": [
+      {
+        "point": "Visible output is a small share of output tokens in the author's agent histories, so optimizing repetition there has a low ceiling.",
+        "excerpt": "50% of output tokens are reasoning tokens, and the remaining 44% are tool calls",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "Output caching only helps the visible slice of output, which is the core argument against it.",
+        "excerpt": "it only optimizes visible output",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "A more expensive but smarter model can cost less per task because it needs fewer reasoning and tool-call tokens (illustrative 5x price vs 6x fewer tokens).",
+        "excerpt": "they might be 5x more expensive per-token, but they can get to the right answer with 6x fewer tokens, so the overall cost is less.",
+        "confidence": 0.55,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Measure your own output-token breakdown before optimizing",
+      "detail": "Split agent-run output tokens into reasoning, tool calls, and visible text; target the dominant bucket, and compare cost per solved task across models rather than price per token."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 55,
+      "newness": 0,
+      "credibility": 55.0,
+      "composite": 35.25,
+      "scored_at": "2026-11-22T17:42:15+00:00"
+    },
+    "verified": true,
+    "prior_art": "Existing claim stable-prompt-prefix-keeps-cache-reads-cheap covers input (prefix) caching economics; this post is its output-side counterpart. Related: speculative and prompt-lookup decoding, and cost-per-task comparisons. The 6/50/44 split is one author's anecdote.",
+    "related_claims": [],
+    "article_url": "https://seangoedecke.com/why-output-caching-doesnt-work/",
+    "published": "2026-11-21",
+    "raw_path": "data/_raw/why-output-caching-doesn-t-work-296fa609be.txt",
+    "source_id": "rss:https-www-seangoedecke-com-rss-xml",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "Sean Goedecke",
+    "source_url": "https://seangoedecke.com/why-output-caching-doesnt-work/",
+    "retrieved_at": "2026-11-22T17:42:14+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted summary",
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: jargon_chain 8 > 7 (compare cost per solved task across models rather)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "fragments-november-20-852d727841",
+    "topic": "ai-research",
+    "domain": "air.cost-efficiency",
+    "kind": "story",
+    "kind_reason": "Link roundup whose one data point is a third-party study; no single product notice.",
+    "title": "Fowler links CodeScene study on code health and agent review cost",
+    "summary": "Fowler's roundup cites a CodeScene experiment on 465 pull requests across 246 open source repositories. A review-and-fix pipeline of five agents, run with three LLMs, cost 22 to 35 percent more on an unhealthy pull request than on a healthy one. The post also quotes Steve Yegge on pacing agents to human speed.",
+    "takeaway": "Code quality may lower the cost of agent work, but this is a secondhand summary of one vendor experiment and the post does not give full method details.",
+    "lessons": [
+      {
+        "point": "Healthy code was cheaper for agents to review in the cited experiment, by 22 to 35 percent.",
+        "excerpt": "Between a typical unhealthy pull request (CodeHealth 2.8) and a typical healthy one (9.7), that adds up to 22 to 35%.",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "The study covered a wide sample but the summary names only two smells as cost drivers and the health measure comes from the vendor's own tool.",
+        "excerpt": "The experiment looked at three LLMs, 465 pull requests on 246 open source repositories.",
+        "confidence": 0.55,
+        "grounded": true
+      },
+      {
+        "point": "Yegge argues that running agents faster than people can follow leads to breakage, even in small operations.",
+        "excerpt": "everything starts breaking around you, even at small operations like my online video game",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "Fowler argues for limiting agents to a speed humans can govern, so people keep visibility into what agents do.",
+        "excerpt": "an argument for keeping the agents to a human-governable speed",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "code-health",
+      "token-cost",
+      "agentic-engineering",
+      "pull-request-review",
+      "human-oversight"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Track cost per pull request against code-health scores",
+      "detail": "If you run agent review pipelines, log tokens per pull request alongside a code-health or complexity metric for the touched files. Check whether complex methods and complex conditionals drive cost in your repos before spending effort refactoring for agents; read the CodeScene write-up for method and limits."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 35,
+      "newness": 6,
+      "credibility": 75.0,
+      "composite": 29.85,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier found every claim supported (the post never says the 22 to 35% is a cost; that comes from the linked post's title); novelty 22 vs 40, kept the lower; relevance 30 vs 45, took 35.",
+    "prior_art": "Claim 'harness-overhead-sets-agent-cost' covers harness-side cost drivers; this adds codebase health as a possible cost input, from one vendor study.",
+    "related_claims": [
+      "harness-overhead-sets-agent-cost"
+    ],
+    "article_url": "https://martinfowler.com/fragments/2026-11-20.html",
+    "published": "2026-11-20",
+    "raw_path": "data/_raw/fragments-november-20-852d727841.txt",
+    "source_id": "rss:https-martinfowler-com-feed-atom",
+    "source_rank": 75.0,
+    "discovered_via": "rss",
+    "source_name": "Martin Fowler",
+    "source_url": "https://martinfowler.com/fragments/2026-11-20.html",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-research"
+    ],
+    "retrieved_at": "2026-11-21T19:42:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "clawdos-an-ai-coding-agent-for-dos-35cff76b28",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "kind_reason": "A hobby project showing a full agent harness under extreme constraints.",
+    "title": "Ricapar runs a Claude coding agent harness natively on an 8088 PC",
+    "summary": "ClawDOS is a coding agent harness that runs natively on an IBM PC XT with an 8088 chip and 640K of RAM. The PC speaks the Claude Messages API itself, and a separate machine handles TLS by copying bytes. The author says Claude wrote all of the code except one note.",
+    "takeaway": "A useful agent harness needs little more than a message loop, a small tool set, cached prompts and a confirm step for writes.",
+    "lessons": [
+      {
+        "point": "The harness runs on the constrained machine and offloads only TLS to a byte-copying tunnel, which can also hold the API key off the device.",
+        "excerpt": "The 8088 does everything but TLS.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Prompt caching keeps traffic small on a slow link: after the first request only new content is uploaded, so tool results are about 500 bytes.",
+        "excerpt": "so a tool result goes up in about 500 bytes",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Safe mode is on by default and asks for approval before any file, memory or port change.",
+        "excerpt": "Anything that changes a file, memory or a port asks",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The author states the repo is almost entirely written by Claude, which is a self-reported claim about agent-built software.",
+        "excerpt": "100% of this repo is written by Claude, with the exception of the text within this box.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "agent-harness",
+      "prompt-caching",
+      "tool-use",
+      "agent-memory",
+      "approval-gates",
+      "hobby-project"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Keep a minimal harness with cached prompts and approval for writes",
+      "detail": "When building a small harness, cache the system prompt and tool schemas, send only deltas, log time to first token and cache reads per round, and gate file or port writes behind a default-on confirmation."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 35,
+      "newness": 6,
+      "credibility": 55.0,
+      "composite": 27.75,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier found every claim supported; novelty 30 vs 25, kept the lower.",
+    "prior_art": "Prior harness-design entries such as 'How the Claude Code team designs its harness' already cover the same loop, tools, memory and caching pattern.",
+    "related_claims": [],
+    "article_url": "http://ricapar.net/ClawDOS/",
+    "published": "2026-11-21",
+    "raw_path": "data/_raw/clawdos-an-ai-coding-agent-for-dos-35cff76b28.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@Ricapar via Hacker News",
+    "source_url": "http://ricapar.net/ClawDOS/",
+    "tweet_url": null,
+    "author": "Ricapar",
+    "date": "2026-11",
+    "source_topics": [],
+    "retrieved_at": "2026-11-21T19:42:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "title": "ICML benchmark compares proactive defenses against deepfake generation",
+    "source_url": "http://arxiv.org/abs/2611.27253v1",
+    "article_url": "http://arxiv.org/abs/2611.27253v1",
+    "published": "2026-11-20",
+    "date": "2026-11",
+    "raw_path": "data/_raw/proactive-defense-benchmark-against-deepfake-gen-d2b2808913.txt",
+    "source_id": null,
+    "source_rank": 72.0,
+    "discovered_via": "rss",
+    "source_name": "ICML (via arXiv)",
+    "summary": "A paper presents what it calls the first comprehensive benchmark for proactive defenses against deepfake generation, measuring disruption, robustness and transferability. It finds fidelity and identity metrics measure different things and that peak white-box performance signals overfitting.",
+    "takeaway": "Image-protection research for deepfakes, outside this pool's practitioner focus.",
+    "lessons": [
+      {
+        "point": "The two main metric families disagree, so reporting one can mislead.",
+        "excerpt": "fidelity and identity metrics capture orthogonal performance axes, often leading to conflicting interpretations when relied upon individually",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "deepfake",
+      "benchmark"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "None",
+      "detail": "No harness or defender action follows."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 8,
+      "newness": 6,
+      "credibility": 72.0,
+      "composite": 26.7,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "verified": true,
+    "prior_art": "Prior individual proactive-defense papers; the unified benchmark is the delta.",
+    "related_claims": [],
+    "id": "icml-benchmark-compares-proactive-defenses-again-a07b8cd3c4",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "neelnanda5-it-s-really-exciting-to-see-tencent-p-228d70a62a",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "kind": "story",
+    "kind_reason": "Social post pointing to a system card; no single product patch.",
+    "title": "Tencent's Hy4 system card includes a third-party loss-of-control evaluation",
+    "summary": "Neel Nanda praised Tencent for running safety evaluations before releasing Hy4. He quoted an evaluator, Fangcun, saying the system card includes its independent pre-release evaluation of loss-of-control and harmful-manipulation risks. Tencent says it is publishing the card alongside open weights, with a closer look at cyber and bio risks. The captured text is cut off, so the results are not visible.",
+    "takeaway": "Third-party pre-release safety evals are now appearing in system cards from Chinese labs, but this post gives no results.",
+    "lessons": [
+      {
+        "point": "The post says an outside evaluator tested loss-of-control risks before release.",
+        "excerpt": "working with a third party evaluator to measure loss of control risks",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The evaluator frames this as a step for third-party evaluation in China.",
+        "excerpt": "and a meaningful step for third-party evaluation in China",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Tencent says the card covers safety, security and alignment evals, with extra attention to cyber and bio risk.",
+        "excerpt": "sharing our safety, security & alignment evaluations, with a closer look at frontier risks in cyber & bio",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "system-card",
+      "third-party-evals",
+      "loss-of-control",
+      "open-weights",
+      "social-post"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Read the Hy4 system card before adopting its open weights",
+      "detail": "If you plan to deploy Hy4, read the system card's cyber and loss-of-control sections directly and note which tests the third party ran. The post itself gives no scores."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 30,
+      "newness": 6,
+      "credibility": 60.0,
+      "composite": 25.5,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier found every claim supported; novelty 30 vs 20, kept the lower. Source is a truncated social post.",
+    "prior_art": "Nearest in the pool is the entry on OpenAI's Astra preliminary evals; this is a brief pointer with no results.",
+    "related_claims": [],
+    "article_url": null,
+    "published": "2026-11-20",
+    "raw_path": "data/_raw/neelnanda5-it-s-really-exciting-to-see-tencent-p-228d70a62a.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "source_url": "https://x.com/NeelNanda5/status/2123889182301139248",
+    "tweet_url": "https://x.com/NeelNanda5/status/2123889182301139248",
+    "author": "@NeelNanda5",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "retrieved_at": "2026-11-21T19:42:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.work-efficiency",
+    "kind": "advisory",
+    "kind_reason": "Release note for one tool version; a thin tweet.",
+    "title": "Poteto's pstack v0.15.46 shortens skills and adds Gemini reviewer",
+    "source_url": "https://x.com/poteto/status/2123824683862855898",
+    "summary": "A short post announces version 0.15.46 of pstack, a set of agent skills. The author pruned the skills so they are much shorter and added Gemini 4 Neon as a panel reviewer. Users of the Grok Bot and Cursor integrations get the update automatically, and can rerun /setup-pstack to change model routing.",
+    "takeaway": "A skill pack can trim its own prompts and route review work across several models, but this post gives no measurements.",
+    "lessons": [
+      {
+        "point": "Skill files are being pruned to shorten them, which suggests skill bloat is a maintenance cost worth managing.",
+        "excerpt": "lots of pruning, skills are now much shorter",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "A second model can sit on a review panel next to the main agent, so review is a separate, swappable role.",
+        "excerpt": "gemini 4 neon is added as a panel reviewer",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "Model routing is a user-editable setting that is re-run through a setup command, not hard-coded in the skills.",
+        "excerpt": "if you want to change any of the model routing, just run /setup-pstack again",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "agent-skills",
+      "pstack",
+      "model-routing",
+      "panel-review",
+      "release-note"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Keep skills short and make model routing a setting",
+      "detail": "Review your own agent skill files and cut repeated or rarely used instructions. Keep which model plays reviewer in one configurable place so you can swap it, as pstack does with its setup command. Measure review quality before and after the change, because this post reports no numbers.",
+      "skill_slug": ""
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 30,
+      "newness": 6,
+      "credibility": 60.0,
+      "composite": 22.5,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "prior_art": "No pstack entry found in data/ai-research.json by keyword search. Panel review and per-role model routing are common harness patterns; this post only reports a version bump with no evidence.",
+    "related_claims": [],
+    "verified": false,
+    "verify_note": "Source is a 3-line tweet. Lesson 1 (skill bloat is a maintenance cost) is an inference; the tweet only says skills were pruned and gives no reason or evidence.",
+    "verify_reason": "factual",
+    "article_url": null,
+    "published": "2026-11-20",
+    "raw_path": "data/_raw/poteto-small-updates-in-pstack-v0-15-46-33276e56de.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "tweet_url": "https://x.com/poteto/status/2123824683862855898",
+    "author": "@poteto",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "id": "poteto-s-pstack-v0-15-46-shortens-skills-and-add-9009309f50",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "theo-throwback-to-a-week-ago-05433301e5",
+    "topic": "ai-research",
+    "domain": "air.models",
+    "kind": "story",
+    "kind_reason": "A short social post about a model release, not a vendor patch notice.",
+    "title": "Theo reposts his week-old take that Gemini 4 Carbon hallucinates",
+    "summary": "Theo shares a post from a week earlier giving his first impression of Gemini 4 Carbon. He calls it slow, awkward and prone to hallucination. He adds that the team made a lot of progress and that useful capabilities are hidden deep in the model.",
+    "takeaway": "A single influencer reaction is not evidence about Gemini 4 Carbon, so judge it on your own tasks.",
+    "lessons": [
+      {
+        "point": "The post is a subjective first impression: it reports slowness and hallucination but gives no measurements or test setup.",
+        "excerpt": "It's slow, awkward, stupid, and hallucinates all the time.",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "The author says useful capabilities exist but only show up with effort, which hints at uneven behavior that a quick test would miss.",
+        "excerpt": "There's also some surprisingly useful capabilities hidden deep if you dig",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "gemini-4-carbon",
+      "model-reaction",
+      "social-post",
+      "hallucination"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Test Gemini 4 Carbon on your own task set",
+      "detail": "Treat the post as a prompt to run your own eval set on Gemini 4 Carbon, including a slow-response and hallucination check, before forming a view."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 12,
+      "newness": 6,
+      "credibility": 60.0,
+      "composite": 15.6,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier found every claim supported; novelty 8 vs 5, kept the lower.",
+    "prior_art": "Entry 'Google ships Gemini 4 Carbon to trusted cyber defenders first' and the Theo reaction entry on Gemini 4 Neon cover the same release and the same kind of reaction.",
+    "related_claims": [],
+    "article_url": null,
+    "published": "2026-11-20",
+    "raw_path": "data/_raw/theo-throwback-to-a-week-ago-05433301e5.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "source_url": "https://x.com/theo/status/2123889748100169862",
+    "tweet_url": "https://x.com/theo/status/2123889748100169862",
+    "author": "@theo",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "retrieved_at": "2026-11-21T19:42:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "kind": "story",
+    "kind_reason": "Thin tweet quoting a GPU-capacity sales pitch; no technique or finding.",
+    "title": "Inference.net advertises spare B200/B300 GPU capacity for hosting open models",
+    "source_url": "https://x.com/MatthewBerman/status/2123594970502414493",
+    "summary": "Matthew Berman remarks that it is unusual to see a provider say it has a lot of free capacity. He quotes Sam Hogan, who says Inference.net has spare B200 and B300 GPU capacity at discounted rates for managed inference with short commitments. The offer is aimed at people hosting post-trained open models such as Kimi, DeepSeek and GLM.",
+    "takeaway": "A sales post with no technical content; at most a weak signal that GPU supply for hosting open models is loosening.",
+    "lessons": [
+      {
+        "point": "A provider is advertising spare high-end GPU capacity for managed inference, which hints at looser supply.",
+        "excerpt": "We have a ton of B200/B300 GPU capacity available at @inference_net",
+        "confidence": 0.3,
+        "grounded": true
+      },
+      {
+        "point": "The target customers are teams serving their own post-trained open-weights models.",
+        "excerpt": "Perfect for hosting your post-trained Kimi, DeepSeek, GLM, and other models",
+        "confidence": 0.25,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "gpu-capacity",
+      "managed-inference",
+      "open-weights",
+      "marketing"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Treat as a pricing lead only",
+      "detail": "If you self-host a post-trained open model, you could ask the provider for current B200/B300 managed-inference pricing and commitment terms; the tweet gives no prices, benchmarks or terms to verify."
+    },
+    "scores": {
+      "novelty": 3,
+      "relevance": 8,
+      "newness": 6,
+      "credibility": 60.0,
+      "composite": 13.8,
+      "scored_at": "2026-12-20T19:26:30+00:00"
+    },
+    "prior_art": "No prior entries on GPU capacity or inference-provider offers were found in the data files; this is a sales announcement with no new claim.",
+    "related_claims": [],
+    "verified": false,
+    "verify_note": "Lesson 1 asserts the ad 'hints at looser supply'; the tweet only says a provider has capacity available. The looser-supply reading is speculation not in the source.",
+    "verify_reason": "factual",
+    "article_url": null,
+    "published": "2026-11-20",
+    "raw_path": "data/_raw/matthewberman-i-don-t-think-i-ve-ever-seen-someo-e6c4ab0c2b.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "tweet_url": "https://x.com/MatthewBerman/status/2123594970502414493",
+    "author": "@MatthewBerman",
+    "date": "2026-11",
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "id": "inference-net-advertises-spare-b200-b300-gpu-cap-f2be3ac906",
+    "retrieved_at": "2026-11-20T18:11:52+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "current-stack-a00e132aa4",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "kind": "story",
+    "kind_reason": "Personal tool-list post; not a vendor patch notice.",
+    "title": "Daniel Miessler lists his current software, models, cloud and hardware stack",
+    "summary": "A weekly-updated list of the tools Miessler runs: Claude Code and other software, several frontier and local models, Cloudflare and Tailscale, and a fleet of Macs and GPU machines. The post says an AI assistant designs and renders the card and adds each week's update.",
+    "takeaway": "A lifestyle/tool-list post with no analysis; useful only as a snapshot of one practitioner's setup.",
+    "tags": [
+      "tool-stack",
+      "claude-code",
+      "personal-setup",
+      "local-models"
+    ],
+    "lessons": [
+      {
+        "point": "The stack card is produced and updated weekly with an AI assistant, an example of delegating routine publishing to an agent.",
+        "excerpt": "Daniel listed his stack and asked for a weekly card and a running post of them.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Reference only",
+      "detail": "Skim the list for tools of interest (Claude Code, Tailscale, local Qwen/Nemotron models); the post gives no configuration or evaluation detail."
+    },
+    "scores": {
+      "novelty": 4,
+      "relevance": 6,
+      "newness": 0,
+      "credibility": 70.8,
+      "composite": 13.62,
+      "scored_at": "2026-11-22T17:42:15+00:00"
+    },
+    "verified": true,
+    "prior_art": "Miessler's own 'Uses' page and Personal AI Infrastructure posts, plus the general '/uses' and 'my stack' post genre.",
+    "related_claims": [],
+    "article_url": "https://danielmiessler.com/blog/current-stack",
+    "published": "2026-11-21",
+    "raw_path": "data/_raw/current-stack-a00e132aa4.txt",
+    "source_id": "rss:https-danielmiessler-com-feed-rss",
+    "source_rank": 70.8,
+    "discovered_via": "rss",
+    "source_name": "Daniel Miessler",
+    "source_url": "https://danielmiessler.com/blog/current-stack",
+    "retrieved_at": "2026-11-22T17:42:14+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "puck-in-the-car-5ad868c095",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "kind": "story",
+    "kind_reason": "Product feature announcement with no security notice; defaulting to story.",
+    "title": "Amp adds a hands-free car mode for talking to its Puck agent",
+    "summary": "Amp announced that its Puck assistant can now be used by voice while driving, with large on-screen text for quick glances. The iPhone and Android apps enter car mode automatically, and other in-car browsers can open a dedicated URL.",
+    "takeaway": "Product announcement only; little transferable insight for security or agent practice.",
+    "tags": [
+      "amp",
+      "voice-interface",
+      "mobile",
+      "product-announcement"
+    ],
+    "lessons": [
+      {
+        "point": "Amp's mobile apps switch to a car mode automatically, signaling voice-first coding-agent access away from the desk; the post offers no technical detail.",
+        "excerpt": "The Amp apps for iPhone and Android will automatically enter car mode if you use them there.",
+        "confidence": 0.3,
+        "grounded": false
+      }
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Note Amp car mode exists",
+      "detail": "If using Amp, the apps enter car mode automatically and ampcode.com/car works in other in-car browsers; nothing here needs action."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 8,
+      "newness": 0,
+      "credibility": 52.5,
+      "composite": 11.78,
+      "scored_at": "2026-11-22T17:42:15+00:00"
+    },
+    "verified": true,
+    "prior_art": "Voice or car modes in ChatGPT, Gemini and Claude mobile apps, plus CarPlay and Android Auto voice assistants.",
+    "related_claims": [],
+    "article_url": "https://ampcode.com/news/puck-in-the-car",
+    "published": "2026-11-21",
+    "raw_path": "data/_raw/puck-in-the-car-5ad868c095.txt",
+    "source_id": "rss:https-ampcode-com-news-rss",
+    "source_rank": 52.5,
+    "discovered_via": "rss",
+    "source_name": "Amp",
+    "source_url": "https://ampcode.com/news/puck-in-the-car",
+    "retrieved_at": "2026-11-22T17:42:14+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 0.0
   }
 ]

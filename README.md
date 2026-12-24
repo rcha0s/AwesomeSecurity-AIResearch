@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--21-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-29-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-86-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--24-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-29-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -20,32 +20,30 @@ _Only incidents that are critical, covered by 3+ independent outlets, and clear 
 _Your focus areas, last 7 days: most areas matched first, then newest._
 
 1. **[SafeDep finds 120 malicious agent skills dropping a Windows stealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=safedep-finds-120-malicious-agent-skills-droppin-ec7c7875f6#week)** · _AI Security · Dec 21, 2026 · 2 sources_
-2. **[LiteLLM maintainers disclose five proxy flaws allowing admin takeover and key theft](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=critical-litellm-proxy-flaws-enable-admin-takeov-63ce47a27b#week)** · _AI Security · Dec 18, 2026_
-3. **[AI agents at Fortune 500 firms downloaded researcher-planted skill packages](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ai-agents-at-fortune-500-firms-download-research-ffe2055c13#week)** · _AI Security · Dec 17, 2026_
+2. **[StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=leaderboardcoup-fake-skills-on-skills-sh-drop-a-13b24d1b39#week)** · _AI Security · Dec 22, 2026 · 3 sources_
+3. **[OpenAI releases GPT-6.2 Cyber, a binary-analysis model limited to Daybreak Red customers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-releases-gpt-6-2-cyber-a-binary-analysis-e34a2e4fcd#week)** · _AI Security · Dec 22, 2026 · 2 sources_
 
 ## What to learn
 
 _From the last 14 days: each has proof (the work itself or a measured comparison) and serves one of your goals; more independent sources rank first._
 
 1. **[A no-LLM install guard stopped every risky coding-agent package install](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-no-llm-install-guard-stopped-every-risky-codin-25a744435f#week)** · _AI Security · Dec 14, 2026_
-2. **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-political-economy-of-multi-agent-governance-dc62e9dc9d#week)** · _AI Security · Dec 9, 2026_
-3. **[PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=patchlessbench-can-coding-agents-spot-high-sever-5b703ff0f3#week)** · _Product Security · Dec 8, 2026_
 
 ## Biggest this week
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[PHP pre-announces and ships critical security fixes for all supported versions](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=upcoming-critical-php-security-release-3196cef81d#week)** · _Product Security · Dec 16, 2026 · 8 sources_
-2. **[Barracuda patches ESG auth bypass chaining to root command injection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week)** · _Product Security · Dec 17, 2026 · 6 sources_
-3. **[Attackers exploit a maximum-severity Cisco ASA and FTD remote code execution flaw](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-cisco-secure-firewall-adaptive-security-cb6c0f81c5#week)** · _Product Security · Dec 16, 2026 · 5 sources_
+1. **[Barracuda patches ESG auth bypass chaining to root command injection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week)** · _Product Security · Dec 17, 2026 · 6 sources_
+2. **[Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week)** · _Product Security · Dec 17, 2026 · 4 sources_
+3. **[Microsoft confirms attackers exploit IIS2Bleed HTTP.sys flaw to steal ASP.NET keys](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week)** · _Product Security · Dec 17, 2026 · 3 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week)** · _Product Security · Dec 15, 2026 · 3 sources_
-2. **[Microsoft confirms attackers exploit IIS2Bleed HTTP.sys flaw to steal ASP.NET keys](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week)** · _Product Security · Dec 17, 2026 · 3 sources_
-3. **[Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week)** · _Product Security · Dec 17, 2026 · 4 sources_
+1. **[Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week)** · _Product Security · Dec 22, 2026 · 3 sources_
+2. **[Node.js 26 JSON.parse flaw lets attackers crash servers, maybe run code](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week)** · _Product Security · Dec 18, 2026 · 3 sources_
+3. **[Linux kernel TCP flaw rated 9.8 lacks fixes in Ubuntu and RHEL](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9#week)** · _Product Security · Dec 18, 2026 · 3 sources_
 
 ## Claim changes
 
@@ -83,4 +81,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-21 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-24 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
