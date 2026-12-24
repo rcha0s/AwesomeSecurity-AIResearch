@@ -66,7 +66,7 @@
       "tools-interfaces": 2,
       "orchestration": 1,
       "harness-evals": 7,
-      "harness-design": 5
+      "harness-design": 6
     },
     "claims": [
       {
@@ -435,6 +435,39 @@
     ]
   },
   "items": [
+    {
+      "id": "anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab",
+      "title": "Anthropic reports its researchers' agent spend grew about 100 times in 2026",
+      "summary": "Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.",
+      "content_text": "Anthropic measured how its own staff use AI agents for AI research, using work traces (records left in internal chats and documents) rated by Claude. Median agent spend per researcher rose about 100 times since January, and about half of AI R&D work is now at Automation Level 4, where humans manage and agents do the task. Humans still decide what ships, and fuzzy goals such as choosing what to work on stay far less automated than clear ones. Anthropic says the numbers are uncalibrated and approximate.",
+      "date_published": "2026-12-21T00:00:00Z",
+      "tags": [
+        "Harness design",
+        "agents",
+        "automation",
+        "ai-rd",
+        "human-oversight",
+        "anthropic",
+        "metrics"
+      ],
+      "_stream": {
+        "subcategory": "harness-design",
+        "tier": "vetted",
+        "domain": "air.agents",
+        "source": "Anthropic Research",
+        "takeaway": "Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.",
+        "action": {
+          "type": "harness",
+          "title": "Track which of six ingredients your agents lack",
+          "detail": "For your own agent workflows, sample a few runs per workflow and mark where a person had to supply initiative, remit, access, context, capability or authority. Use the result to decide which gap (often access or release authority, a policy choice) to close first, and count output as done only when it was finished and used."
+        },
+        "related_claims": [],
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/agents/undated-anthropic-reports-its-researchers-agent-spend-grew-about-100.md",
+        "on_site": true
+      },
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week"
+    },
     {
       "id": "google-releases-an-open-source-tool-that-reduces-31b3235d7f",
       "title": "Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens",

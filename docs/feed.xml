@@ -73,18 +73,18 @@
     <summary type="text">CI secrets reachable by workflows are the blast radius; keep signing keys out of Actions and pin to pre-14 Dec Redis releases until review ends.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week</id>
+    <title>OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week" rel="alternate" type="text/html" />
+    <summary type="text">Assume attackers can reach automated binary-level exploit discovery, so patch faster, scan shipped builds before release, and do not rely on ASLR or canaries alone.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week</id>
     <title>OpenAI draft safety cases for RL training allow no chain-of-thought in graders</title>
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week" rel="alternate" type="text/html" />
     <summary type="text">For anyone running agents at scale in training or eval, these controls form a ready-made containment and incident-response checklist: immutable logs, closed side channels, fail-closed monitors with SLA-bound auto-pause, and incident regression evals.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week</id>
-    <title>Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials</title>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week" rel="alternate" type="text/html" />
-    <summary type="text">Stored third-party application credentials are a high-value target for automated attack tooling, and scoped, rotatable integration secrets limit the damage.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

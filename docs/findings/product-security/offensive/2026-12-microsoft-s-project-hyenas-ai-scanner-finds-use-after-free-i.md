@@ -24,7 +24,7 @@ Microsoft researchers used Project Hyenas, a research prototype of its MDASH mul
 
 **Topic:** Product Security  ·  **Domain:** Vulnerability Research & Red Teaming  
 **Source:** [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/)  ·  **Retrieved:** 2026-12-18  
-**Scores:** Newness 32 · Novelty 45 · Relevance 68 · Credibility 68 · **Composite 52** _(each 0-100)_  
+**Scores:** Newness 27 · Novelty 45 · Relevance 68 · Credibility 68 · **Composite 51** _(each 0-100)_  
 **Tags:** `ksmbd`, `linux-kernel`, `use-after-free`, `ai-vulnerability-research`, `mdash`, `project-hyenas`, `refcount`, `race-condition`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Microsoft FORGE Lab finds soundness bugs in Rust's standard library (archive) used the same Hyenas/MDASH scanner; Trend Micro's AI-found KSMBD reports are the closest ksmbd entry.
 

@@ -6,7 +6,7 @@ _Generated 2026-12-24 from the claim ledger, the pools and the archive of [Aweso
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 12 vetted findings, 17 worth a look.
+33 live claims, 13 vetted findings, 17 worth a look.
 
 - [Cost efficiency](#cost-efficiency): 11 claims, 9 findings
 - [Work efficiency](#work-efficiency): 6 claims, 2 findings
@@ -16,7 +16,7 @@ This page is meant to be fetched by an agent harness, like [efficiency.md](https
 - [Tools and interfaces](#tools-interfaces): 3 claims, 2 findings
 - [Orchestration and multi-agent](#orchestration): 0 claims, 1 finding
 - [Evaluating harnesses](#harness-evals): 2 claims, 7 findings
-- [Harness design](#harness-design): 6 claims, 5 findings
+- [Harness design](#harness-design): 6 claims, 6 findings
 
 <a id="cost-efficiency"></a>
 
@@ -661,8 +661,11 @@ Evidence, newest first:
 - supports: [When History Lies: Evaluating and Improving Tool Use under Misleading Multi-Turn Histories](https://arxiv.org/abs/2608.06057) (2026-08-06) Misleading multi-turn history flips 32.1% of otherwise-correct tool decisions.
 - supports: [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) (2025-05-09) 15 LLMs drop 39% on average from single- to multi-turn; the reasoning models (o3, DeepSeek-R1) deteriorate the same way.
 
-**New research** (1)
+**New research** (2)
 
+- **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://www.anthropic.com/research/ai-changing-ai-research)** · 2026-12-21 · Anthropic Research
+  Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.
+  Try: Track which of six ingredients your agents lack. For your own agent workflows, sample a few runs per workflow and mark where a person had to supply initiative, remit, access, context, capability or authority. Use the result to decide which gap (often access or release authority, a policy choice) to close first, and count output as done only when it was finished and used.
 - **[When Context Gets Root: Instruction Privilege Escalation in LLM Harnesses](https://arxiv.org/abs/2608.27299)** · 2026-08-27 · arXiv cs.CR
   How a harness assembles context is a privilege boundary; if it can promote untrusted data, model-side instruction hierarchy provides little protection.
   Try: Preserve provenance labels through harness context assembly. Audit how your agent harness concatenates system prompts, tool outputs, files, memory, and scheduled tasks; ensure untrusted content keeps its low-privilege label end-to-end and cannot be relocated into higher-trust sections, and test with attacker-controlled tool/file content aiming for RCE and exfiltration objectives.

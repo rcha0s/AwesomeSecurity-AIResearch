@@ -25,7 +25,7 @@ On December 22, 2026 the Milvus automation account sre-ci-robot pushed an unsign
 
 **Topic:** Product Security  ·  **Domain:** Software Supply Chain  
 **Source:** [StepSecurity](https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer)  ·  **Retrieved:** 2026-12-23  
-**Scores:** Newness 28 · Novelty 38 · Relevance 86 · Credibility 58 · **Composite 53** _(each 0-100)_  
+**Scores:** Newness 27 · Novelty 38 · Relevance 86 · Credibility 58 · **Composite 53** _(each 0-100)_  
 **Tags:** `pypi`, `trusted-publishing`, `release-pipeline`, `bot-account`, `import-time-payload`, `credential-stealer`, `vector-database`, `cooldown`  
 **Also reported by:** [Socket](https://socket.dev/blog/pymilvus-compromise), [Snyk](https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/) _(+2 corroborating)_  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Close prior entries: 'Microsoft's Python agent-framework on PyPI hijacked to steal developer credentials', 'Malicious Microsoft agent-framework PyPI versions steal Azure and CI credentials', and 'Attackers used Ethersphere's own release pipeline to ship backdoored bee-js and Swarm Desktop'; LiteLLM release-pipeline compromise is referenced too. Delta: trusted-publishing release by a hijacked automation account with a rehearsal PR and a payload broken by two bugs, plus a 3.3M monthly downloads AI-adjacent SDK.
