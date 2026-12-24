@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_32 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-20_
+_33 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-21_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -451,6 +451,26 @@ _Tags: `defense`, `architecture`, `dual-llm`_
 | supports | [The Dual LLM pattern](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) | Apr 2023 |
 | supports | [The Framing Gap: only a capability-isolating planner/reader split (and destination allow-lists) stop reframed exfiltration](https://arxiv.org/abs/2608.27092) | Aug 27, 2026 |
 | supports | [Defeating Prompt Injections by Design (CaMeL): control/data-flow separation with capabilities solves 77% of AgentDojo tasks with provable security](https://arxiv.org/abs/2503.18813) | Mar 24, 2025 |
+
+</details>
+
+<a id="claim-skill-directory-popularity-is-not-trust"></a>
+
+### Agent skill directory install counts and stars are not trust signals
+
+`skill-directory-popularity-is-not-trust` · confidence **0.60** · model-agnostic · MCP, Tools & Skills · standing since Dec 21, 2026
+
+Install counts, star counts and listing rank on agent-skill directories can be manufactured by an attacker, so a popular-looking skill repository can still be malware.
+
+**Do this —** Treat every third-party skill as untrusted code: read the SKILL.md and any scripts or bundled node_modules before install, and do not let popularity or ranking stand in for review.
+
+**Conditions —** Does not apply to skills you wrote or that come from a publisher whose releases you already verify.
+
+<details><summary>Evidence (1)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Malicious Agent Skills on skills[.]sh Drop a Windows Stealer](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer) | Dec 21, 2026 |
 
 </details>
 

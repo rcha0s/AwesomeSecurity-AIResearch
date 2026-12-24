@@ -3958,6 +3958,30 @@
       "guidance": "Plant long random honeytokens (at least eight characters) in directories, secrets keys and hostnames agents should never reach, wire them to an inference hook that aborts the completion, and keep sandboxing in place.",
       "scope": "Does not apply where there is no place to plant a token, or to agents that know their target path or run scripts without probing; the 93% is a vendor replay on a synthetic eval, not live containment.",
       "applies_to": "agnostic"
+    },
+    {
+      "id": "skill-directory-popularity-is-not-trust",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "statement": "Install counts, star counts and listing rank on agent-skill directories can be manufactured by an attacker, so a popular-looking skill repository can still be malware.",
+      "status": "current",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "stance": "supports",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "title": "Malicious Agent Skills on skills[.]sh Drop a Windows Stealer",
+          "published": "2026-12-21"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_reviewed": "2026-12-21",
+      "added_on": "2026-12-21",
+      "changed_on": "2026-12-21",
+      "title": "Agent skill directory install counts and stars are not trust signals",
+      "guidance": "Treat every third-party skill as untrusted code: read the SKILL.md and any scripts or bundled node_modules before install, and do not let popularity or ranking stand in for review.",
+      "scope": "Does not apply to skills you wrote or that come from a publisher whose releases you already verify.",
+      "applies_to": "agnostic"
     }
   ]
 }

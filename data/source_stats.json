@@ -12,7 +12,7 @@
     "curated": 0
   },
   "github_query:mcp-protocol-or-mcp-specification": {
-    "ingested": 24,
+    "ingested": 25,
     "curated": 0
   },
   "github_query:mcp-server-security-scanner": {
@@ -32,7 +32,7 @@
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 80,
+    "ingested": 81,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -112,7 +112,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 43,
+    "ingested": 44,
     "curated": 1
   },
   "rss:https-genai-owasp-org-feed": {
@@ -120,7 +120,7 @@
     "ingested": 2
   },
   "rss:https-github-blog-tag-github-security-lab-feed": {
-    "ingested": 3,
+    "ingested": 4,
     "curated": 0
   },
   "rss:https-googleprojectzero-blogspot-com-feeds-posts": {
@@ -168,7 +168,7 @@
     "curated": 0
   },
   "rss:https-safedep-io-rss-xml": {
-    "ingested": 14,
+    "ingested": 15,
     "curated": 1
   },
   "rss:https-securitylabs-datadoghq-com-rss-feed-xml": {
@@ -239,6 +239,10 @@
     "ingested": 9,
     "curated": 1
   },
+  "rss:https-www-insideprivacy-com-feed": {
+    "ingested": 1,
+    "curated": 0
+  },
   "rss:https-www-insurancejournal-com-rss-news-national": {
     "ingested": 2,
     "curated": 0
@@ -268,7 +272,7 @@
     "curated": 0
   },
   "rss:https-www-securityweek-com-feed": {
-    "ingested": 25,
+    "ingested": 27,
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {

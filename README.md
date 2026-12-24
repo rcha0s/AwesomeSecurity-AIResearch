@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--20-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-31-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-85-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--21-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-29-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-86-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -19,9 +19,9 @@ _Only incidents that are critical, covered by 3+ independent outlets, and clear 
 
 _Your focus areas, last 7 days: most areas matched first, then newest._
 
-1. **[LiteLLM maintainers disclose five proxy flaws allowing admin takeover and key theft](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=critical-litellm-proxy-flaws-enable-admin-takeov-63ce47a27b#week)** · _AI Security · Dec 18, 2026_
-2. **[AI agents at Fortune 500 firms downloaded researcher-planted skill packages](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ai-agents-at-fortune-500-firms-download-research-ffe2055c13#week)** · _AI Security · Dec 17, 2026_
-3. **[Unit 42 warns static OAuth tokens leave AI agents open to hijack](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=the-future-of-oauth-threats-8e8f536f69#week)** · _AI Security · Dec 16, 2026_
+1. **[SafeDep finds 120 malicious agent skills dropping a Windows stealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=safedep-finds-120-malicious-agent-skills-droppin-ec7c7875f6#week)** · _AI Security · Dec 21, 2026 · 2 sources_
+2. **[LiteLLM maintainers disclose five proxy flaws allowing admin takeover and key theft](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=critical-litellm-proxy-flaws-enable-admin-takeov-63ce47a27b#week)** · _AI Security · Dec 18, 2026_
+3. **[AI agents at Fortune 500 firms downloaded researcher-planted skill packages](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ai-agents-at-fortune-500-firms-download-research-ffe2055c13#week)** · _AI Security · Dec 17, 2026_
 
 ## What to learn
 
@@ -45,7 +45,7 @@ _The last 7 days, most covered first._
 
 1. **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week)** · _Product Security · Dec 15, 2026 · 3 sources_
 2. **[Microsoft confirms attackers exploit IIS2Bleed HTTP.sys flaw to steal ASP.NET keys](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week)** · _Product Security · Dec 17, 2026 · 3 sources_
-3. **[Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week)** · _Product Security · Dec 17, 2026 · 3 sources_
+3. **[Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week)** · _Product Security · Dec 17, 2026 · 4 sources_
 
 ## Claim changes
 
@@ -83,4 +83,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-20 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-21 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
