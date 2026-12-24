@@ -470,7 +470,7 @@ Install counts, star counts and listing rank on agent-skill directories can be m
 
 | Stance | Source | Published |
 | --- | --- | --- |
-| supports | [Malicious Agent Skills on skills.sh Drop a Windows Stealer](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer) | Dec 21, 2026 |
+| supports | [Malicious Agent Skills on skills[.]sh Drop a Windows Stealer](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer) | Dec 21, 2026 |
 
 </details>
 
