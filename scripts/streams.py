@@ -9,17 +9,26 @@ order and the first match wins: a finding whose domain is in `domains` always
 matches; one whose domain is in `from` matches only when a `keywords` phrase
 appears as whole words in its text (scripts/focus.py's matcher).
 
-Pure apart from load(): generate_stream.py and the tests share these rules.
+Pure apart from load() and load_resources(): generate_stream.py and the tests share
+these rules.
+
+It also owns data/resources.json, the standing resources list (a leaderboard, a tool,
+a dataset, a dictionary): curated references that never age out. `validate_resources`
+is the one rule set; the file is written by reviewed PRs only (see AGENTS.md).
 
 Usage:
     python scripts/streams.py list    # each stream's sub-categories and rules
+    python scripts/streams.py check   # validate data/resources.json
 """
 
 from __future__ import annotations
 
+import json
+import re
 import sys
+import unicodedata
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import yaml
@@ -29,6 +38,30 @@ import focus
 
 STREAMS_FILE = Path(__file__).resolve().parent.parent / "data" / "streams.yaml"
 TEXT_FIELDS = ("title", "takeaway", "summary", "statement")
+
+# --- Standing resources (data/resources.json) -----------------------------------
+RESOURCES_NAME = "resources.json"
+RESOURCE_KINDS = ("leaderboard", "tool", "dataset", "dictionary")
+RESOURCE_TEXT_CAPS = {  # characters; the title is also capped at TITLE_WORDS words
+    "title": 120,
+    "summary": 400,
+    "method": 700,
+    "caveats": 1200,
+    "maintainer": 120,
+}
+RESOURCE_FIELDS = (
+    ("id", "title", "url", "kind", "stream", "summary", "method", "caveats")
+    + ("maintainer", "added", "checked", "sources")
+)
+TITLE_WORDS = 12
+MAX_SOURCES = 6
+SOURCE_TITLE_CAP = 160
+URL_CAP = 400
+ID_CAP = 80
+RESOURCE_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+RESOURCE_URL = re.compile(r"https://[A-Za-z0-9.-]+(?::\d+)?(?:/[^\s\"<>`\\]*)?")
+DATE_FORMAT = re.compile(r"\d{4}-\d{2}-\d{2}")
+UNSAFE_CATEGORIES = frozenset({"Cc", "Cf", "Cs", "Co", "Cn", "Zl", "Zp"})
 
 
 @dataclass(frozen=True)
@@ -163,10 +196,147 @@ def in_library(item: dict, now: datetime, days: int) -> bool:
     return c.is_fresh(item, days, when)
 
 
+def _text_problems(where: str, value: object, cap: int) -> list[str]:
+    """One plain line: a non-empty string, at most `cap` characters, no control,
+    format (bidi, zero-width), line-break or unassigned characters."""
+    if not isinstance(value, str) or not value.strip():
+        return [f"{where} is empty or not text"]
+    out = []
+    if value != value.strip():
+        out.append(f"{where} has leading or trailing space")
+    if len(value) > cap:
+        out.append(f"{where} is over {cap} characters")
+    if any(unicodedata.category(ch) in UNSAFE_CATEGORIES for ch in value):
+        out.append(f"{where} has a control, format or line-break character")
+    return out
+
+
+def _url_problems(where: str, value: object) -> list[str]:
+    if not isinstance(value, str) or len(value) > URL_CAP or not RESOURCE_URL.fullmatch(value):
+        return [f"{where} is not an https URL of at most {URL_CAP} characters"]
+    return []
+
+
+def _date_problems(where: str, value: object, today: date | None) -> tuple[list[str], date | None]:
+    if not isinstance(value, str) or not DATE_FORMAT.fullmatch(value):
+        return [f"{where} is not YYYY-MM-DD"], None
+    try:
+        when = date.fromisoformat(value)
+    except ValueError:
+        return [f"{where} is not a real date"], None
+    if today is not None and when > today:
+        return [f"{where} is in the future"], when
+    return [], when
+
+
+def _source_problems(where: str, sources: object) -> list[str]:
+    if not isinstance(sources, list) or not 1 <= len(sources) <= MAX_SOURCES:
+        return [f"{where} needs 1 to {MAX_SOURCES} sources"]
+    out: list[str] = []
+    for j, src in enumerate(sources):
+        if not isinstance(src, dict) or set(src) != {"title", "url"}:
+            out.append(f"{where}[{j}] must be exactly {{title, url}}")
+            continue
+        out += _text_problems(f"{where}[{j}].title", src["title"], SOURCE_TITLE_CAP)
+        out += _url_problems(f"{where}[{j}].url", src["url"])
+    return out
+
+
+def _resource_problems(row: object, where: str, stream_ids: set[str], today: date | None) -> list[str]:
+    if not isinstance(row, dict):
+        return [f"{where} is not an object"]
+    out = [f"{where} has no {k}" for k in RESOURCE_FIELDS if k not in row]
+    out += [f"{where} has an unknown field {k!r}" for k in row if k not in RESOURCE_FIELDS]
+    if out:
+        return out
+    rid = row["id"]
+    if not isinstance(rid, str) or len(rid) > ID_CAP or not RESOURCE_ID.fullmatch(rid):
+        out.append(f"{where}.id is not a kebab-case id of at most {ID_CAP} characters")
+    for key, cap in RESOURCE_TEXT_CAPS.items():
+        out += _text_problems(f"{where}.{key}", row[key], cap)
+    if isinstance(row["title"], str) and len(row["title"].split()) > TITLE_WORDS:
+        out.append(f"{where}.title is over {TITLE_WORDS} words")
+    out += _url_problems(f"{where}.url", row["url"])
+    if row["kind"] not in RESOURCE_KINDS:
+        out.append(f"{where}.kind must be one of {', '.join(RESOURCE_KINDS)}")
+    if not isinstance(row["stream"], str) or row["stream"] not in stream_ids:
+        out.append(f"{where}.stream is not a stream in data/streams.yaml")
+    added_problems, added = _date_problems(f"{where}.added", row["added"], today)
+    checked_problems, checked = _date_problems(f"{where}.checked", row["checked"], today)
+    out += added_problems + checked_problems
+    if added and checked and checked < added:
+        out.append(f"{where}.checked is before .added")
+    return out + _source_problems(f"{where}.sources", row["sources"])
+
+
+def validate_resources(doc: object, stream_ids: set[str], today: date | None = None) -> list[str]:
+    """Every problem with a parsed data/resources.json, [] when it is sound. Pure: the
+    stream ids and the date for the "not in the future" rule (`today`, skipped when
+    None) come from the caller. https URLs only, unique ids and URLs, text one plain
+    line within its cap, every field present and no other."""
+    if not isinstance(doc, dict) or set(doc) != {"resources"} or not isinstance(doc["resources"], list):
+        return ["resources.json must be an object with exactly one key, a `resources` list"]
+    out: list[str] = []
+    seen_ids: set[str] = set()
+    seen_urls: set[str] = set()
+    for i, row in enumerate(doc["resources"]):
+        out += _resource_problems(row, f"resources[{i}]", stream_ids, today)
+        if not isinstance(row, dict):
+            continue
+        for key, seen in (("id", seen_ids), ("url", seen_urls)):
+            value = row.get(key)
+            if isinstance(value, str) and value in seen:
+                out.append(f"resources[{i}].{key} repeats an earlier resource")
+            elif isinstance(value, str):
+                seen.add(value)
+    return out
+
+
+def load_resources(
+    path: Path | None = None, stream_ids: set[str] | None = None, today: date | None = None
+) -> list[dict]:
+    """The standing resources, validated; [] when the file does not exist (a sandbox, or
+    no resource yet). Raises ValueError on a file that breaks `validate_resources`,
+    so a bad file fails the render and the merge gate instead of drawing."""
+    target = path or c.DATA_DIR / RESOURCES_NAME
+    if not target.exists():
+        return []
+    try:
+        doc = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"{RESOURCES_NAME}: unreadable ({exc})") from exc
+    ids = set(load()) if stream_ids is None else stream_ids
+    problems = validate_resources(doc, ids, today)
+    if problems:
+        raise ValueError(f"{RESOURCES_NAME}: " + "; ".join(problems[:5]))
+    return doc["resources"]
+
+
+def resource_rows(stream_id: str | None = None, path: Path | None = None) -> list[dict]:
+    """The rows the site payload, the stream page and the JSON Feed carry: every field
+    in a fixed order, newest `added` first then by id, optionally one stream's only.
+    The merge gate recomputes this from the file and compares (eval_integrity)."""
+    rows = [r for r in load_resources(path) if stream_id in (None, r["stream"])]
+    rows.sort(key=lambda r: r["id"])
+    rows.sort(key=lambda r: r["added"], reverse=True)
+    return [
+        {**{k: r[k] for k in RESOURCE_FIELDS if k != "sources"}, "sources": [dict(s) for s in r["sources"]]}
+        for r in rows
+    ]
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
+    if args[:1] == ["check"]:
+        try:
+            rows = load_resources(today=c.utcnow().date())
+        except ValueError as exc:
+            print(exc)
+            return 1
+        print(f"{len(rows)} standing resources, all valid.")
+        return 0
     if args[:1] != ["list"]:
-        print(__doc__.strip().splitlines()[-1])
+        print("\n".join(__doc__.strip().splitlines()[-2:]))
         return 2
     for stream in load().values():
         print(f"{stream.id}: {stream.name} (library {stream.library_days} days)")

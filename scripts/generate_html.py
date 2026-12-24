@@ -474,6 +474,7 @@ def build_payload(ledger: dict, conf: c.Config, now: str) -> dict:
         "archive": archived,
         "learn": learn_rows(archive, conf, snapshot_days, ctx),
         "harness": harness_rows(conf, now, archive, ctx),
+        "resources": resource_rows(),
         "hot_incidents": hot_rows,
         "hot_bar": hot.BAR_NOTE,
         "arguments": arguments.shown(
@@ -773,6 +774,15 @@ def harness_rows(conf: c.Config, now: str, archive: list, ctx) -> list[dict]:
             }
         )
     return out[:HARNESS_MAX]
+
+
+def resource_rows() -> list[dict]:
+    """The standing resources for the Harness section (data/resources.json, validated and
+    ordered by streams.resource_rows). Not windowed: they never age out. The merge gate
+    recomputes this and compares it with the payload (eval_integrity.resources_problems)."""
+    import streams as st
+
+    return st.resource_rows(HARNESS_STREAM)
 
 
 def front_page(

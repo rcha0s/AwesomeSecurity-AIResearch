@@ -54,6 +54,7 @@ SITE = "docs/index.html"
 # Paths that are a site's front page, not an article.
 ROOT_PATHS = re.compile(r"^/?((index|default|home)(\.html?|\.php)?|[a-z]{2}(-[a-z]{2})?)?/?$", re.I)
 LANES = ("findings", "editorial")
+RESOURCES_STREAM = "harness-engineering"  # the stream the page shows resources for
 
 
 # --- Rules -------------------------------------------------------------------
@@ -240,6 +241,26 @@ def harness_problems(payload: dict, by_id: dict) -> list[str]:
     return out
 
 
+def resources_problems(payload: dict) -> list[str]:
+    """The Standing resources block: the page's `resources` must be exactly what
+    data/resources.json gives (streams.resource_rows), and that file must be valid.
+    The page is compared with its own payload, so without this a scan PR could embed
+    any resource (a link and a 'how it measures' of its own) without touching the file
+    that merge_guard keeps out of scan PRs. A missing key counts as no resources, so a
+    page that drops a row fails too. The "checked is not in the future" rule is not
+    judged here (the suite's clock is frozen); `streams.py check` runs it in CI."""
+    import streams as st
+
+    try:
+        want = st.resource_rows(RESOURCES_STREAM)
+    except ValueError as exc:
+        return [f"[site] standing resources: {exc}"]
+    shown = payload.get("resources")
+    if (shown if shown is not None else []) != want:
+        return ["[site] the page's standing resources are not data/resources.json's"]
+    return []
+
+
 def data_warnings(pools: list[tuple[str, dict]], archive: list[dict]) -> list[str]:
     live = {e.get("id") for _, e in pools}
     out = [f"{label(e)}: in a pool and in the archive" for e in archive if e.get("id") in live]
@@ -273,6 +294,7 @@ def run(page: str | None = None) -> dict:
     every = {**{e.get("id"): e for e in archive}, **by_id}
     problems += learn_problems(payload, every, tax)
     problems += harness_problems(payload, every)
+    problems += resources_problems(payload)
     warnings = data_warnings(pools, archive)
     return {
         "passed": not problems,

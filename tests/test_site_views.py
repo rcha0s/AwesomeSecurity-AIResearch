@@ -228,6 +228,11 @@ FNS = [
     "efficiencyClaimHTML",
     "efficiencyHTML",
     "efficiencyNote",
+    "resourceSourcesHTML",
+    "resourceCardHTML",
+    "resourcesHTML",
+    "harnessCardHTML",
+    "harnessHTML",
     "learningWhy",
     "learningCardHTML",
     "learningHTML",
@@ -1389,6 +1394,51 @@ def test_learning_lane_renders_hostile_rows_inert():
     html = run_js(data, "learningHTML({})")
     assert "Try this." in html and "What to learn" in html
     assert_inert(html)
+
+
+def evil_resource(**over):
+    row = {
+        "id": EVIL, "title": EVIL, "url": EVIL_URL, "kind": EVIL, "stream": EVIL, "summary": EVIL,
+        "method": EVIL, "caveats": EVIL, "maintainer": EVIL, "added": EVIL, "checked": EVIL,
+        "sources": [
+            {"title": EVIL, "url": EVIL_URL},
+            {"title": EVIL, "url": 'https://ok.example/a"onmouseover=alert(1) x="'},
+            "junk",
+        ],
+    }  # fmt: skip
+    return {**row, **over}
+
+
+def test_standing_resources_render_hostile_values_inert():
+    html = run_js({"resources": [evil_resource(url="https://ok.example/x")]}, "resourcesHTML()")
+    assert "Standing resources" in html and EVIL not in html
+    assert_inert(html)
+    html = run_js({"resources": [evil_resource()], "harness": []}, "harnessHTML(5)")
+    assert EVIL not in html and 'href="#"' in html  # a javascript: link goes nowhere
+    assert_inert(html)
+    for bad in ("x", 7, {"a": 1}, [None, "junk", {"title": "no link"}]):
+        assert run_js({"resources": bad}, "resourcesHTML()") == ""
+
+
+def test_standing_resources_show_on_their_own_and_with_research():
+    row = {
+        "id": "a", "title": "A Board", "url": "https://example.com/board", "kind": "leaderboard",
+        "summary": "What it is.", "method": "How it measures.", "caveats": "What it leaves out.",
+        "maintainer": "Someone", "checked": "2026-12-23",
+        "sources": [{"title": "Its README", "url": "https://example.com/readme"}],
+    }  # fmt: skip
+    # No research rows in 30 days: the section still draws, because a standing resource never ages out.
+    html = run_js({"resources": [row], "harness": []}, "harnessHTML(5)")
+    assert "Harness engineering" in html and "A Board" in html and "How it measures:" in html
+    assert "Caveats:" in html and "Its README" in html and "Checked Dec 23, 2026" in html
+    assert "New research, last 30 days" not in html
+    finding = {"id": "f", "title": "Finding", "url": "https://example.com/f", "tier": "vetted"}
+    both = run_js({"resources": [row], "harness": [finding]}, "harnessHTML(5)")
+    assert both.index("A Board") < both.index("Finding") and "New research, last 30 days" in both
+    only_research = run_js({"resources": [], "harness": [finding]}, "harnessHTML(5)")
+    assert "Standing resources" not in only_research and "Finding" in only_research
+    assert run_js({"resources": [], "harness": []}, "harnessHTML(5)") == ""
+    assert run_js({}, "harnessHTML(5)") == ""
 
 
 def test_learning_lane_says_so_when_nothing_cleared_the_bar():

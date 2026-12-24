@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import date, datetime
 
 import pytest
 
@@ -189,3 +189,159 @@ def test_markdown_lists_every_subcategory():
     md = gs.render_md(stream(), rows, [], set(), "2026-11-18")
     for name in ("## Cost", "## Speed", "## Design", "Finding v"):
         assert name in md
+
+
+# --- Standing resources (data/resources.json) ------------------------------------
+STREAM_IDS = {"harness-engineering"}
+TODAY = date(2026, 12, 23)
+
+
+def resource(**over) -> dict:
+    row = {
+        "id": "a-board", "title": "A Board", "url": "https://example.com/board", "kind": "leaderboard",
+        "stream": "harness-engineering", "summary": "What it is.", "method": "How it measures.",
+        "caveats": "What it leaves out.", "maintainer": "Someone", "added": "2026-12-01",
+        "checked": "2026-12-02", "sources": [{"title": "Its README", "url": "https://example.com/readme"}],
+    }  # fmt: skip
+    return {**row, **over}
+
+
+def problems(*rows, today=TODAY) -> list[str]:
+    return st.validate_resources({"resources": list(rows)}, STREAM_IDS, today)
+
+
+def test_a_sound_resource_has_no_problems():
+    assert problems(resource()) == []
+    assert problems() == []  # no resource yet is fine
+
+
+def test_the_shipped_resources_file_is_valid_and_leads_with_the_leaderboard():
+    rows = st.load_resources()  # the structure; the future-date rule runs in `streams.py check`
+    board = next(r for r in rows if r["id"] == "hf-harness-leaderboard")
+    assert board["url"] == "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
+    assert board["kind"] == "leaderboard" and board["stream"] == "harness-engineering"
+    for caveat in ("open models only", "Ripple-65B-Preview", "volunteer", "636 of 114,658", "v0.1.19"):
+        assert caveat in board["caveats"]
+
+
+@pytest.mark.parametrize(
+    ("over", "word"),
+    [
+        ({"url": "http://example.com/board"}, "https"),
+        ({"url": "https://example.com/a b"}, "https"),
+        ({"url": "https://user@example.com/board"}, "https"),
+        ({"url": "javascript:alert(1)"}, "https"),
+        ({"url": "https://example.com/" + "a" * 400}, "https"),
+        ({"id": "Not Kebab"}, "kebab"),
+        ({"kind": "blog"}, "kind"),
+        ({"stream": "nope"}, "stream"),
+        ({"stream": ["harness-engineering"]}, "stream"),
+        ({"title": " ".join(["word"] * 13)}, "12 words"),
+        ({"title": ""}, "title"),
+        ({"summary": "x" * 401}, "over 400"),
+        ({"method": "line one\nline two"}, "control"),
+        ({"caveats": "a\u202ebidi"}, "control"),
+        ({"maintainer": "zero\u200bwidth"}, "control"),
+        ({"maintainer": 7}, "maintainer"),
+        ({"added": "12/01/2026"}, "added"),
+        ({"added": "2026-02-30"}, "real date"),
+        ({"checked": "2026-12-24"}, "future"),
+        ({"checked": "2026-11-30"}, "before"),
+        ({"sources": []}, "sources"),
+        ({"sources": [{"title": "t", "url": "http://example.com/x"}]}, "https"),
+        ({"sources": [{"title": "t", "url": "https://example.com/x", "extra": 1}]}, "exactly"),
+        ({"sources": [{"title": "t", "url": "https://example.com/x"}] * 7}, "sources"),
+    ],
+)
+def test_a_bad_resource_field_is_named(over, word):
+    found = problems(resource(**over))
+    assert found and any(word in p for p in found), found
+
+
+def test_a_missing_or_unknown_field_is_a_problem():
+    row = resource()
+    del row["method"]
+    assert any("no method" in p for p in problems(row))
+    assert any("unknown field" in p for p in problems(resource(rank=1)))
+    assert problems("junk") and problems(None)
+
+
+def test_ids_and_urls_must_be_unique():
+    twin = resource(url="https://example.com/other")
+    assert any("id repeats" in p for p in problems(resource(), twin))
+    same_url = resource(id="b-board")
+    assert any("url repeats" in p for p in problems(resource(), same_url))
+
+
+@pytest.mark.parametrize("doc", [[], {}, {"resources": {}}, {"resources": [], "more": 1}, "x"])
+def test_the_file_must_be_an_object_with_one_list(doc):
+    assert st.validate_resources(doc, STREAM_IDS, TODAY)
+
+
+def test_the_future_rule_is_skipped_without_a_date():
+    assert st.validate_resources({"resources": [resource(checked="2999-01-01")]}, STREAM_IDS) == []
+
+
+def test_load_resources_reads_the_data_dir_and_raises_on_a_bad_file(sandbox):
+    assert st.load_resources() == [] and st.resource_rows() == []  # no file: nothing, not an error
+    path = sandbox / "data" / "resources.json"
+    path.write_text(json.dumps({"resources": [resource(url="http://insecure.example/")]}))
+    with pytest.raises(ValueError, match="resources.json"):
+        st.load_resources()
+    path.write_text("{not json")
+    with pytest.raises(ValueError, match="unreadable"):
+        st.load_resources()
+
+
+def test_resource_rows_are_newest_first_filtered_and_ordered_by_field(sandbox):
+    rows = [
+        resource(id="old", url="https://example.com/old", added="2026-10-01", checked="2026-10-01"),
+        resource(id="b-new", url="https://example.com/b", added="2026-12-01"),
+        resource(id="a-new", url="https://example.com/a", added="2026-12-01"),
+    ]
+    (sandbox / "data" / "resources.json").write_text(json.dumps({"resources": rows}))
+    out = st.resource_rows("harness-engineering")
+    assert [r["id"] for r in out] == ["a-new", "b-new", "old"]
+    assert list(out[0]) == list(st.RESOURCE_FIELDS)
+    assert st.resource_rows("some-other-stream") == []
+
+
+def test_the_check_command_reports_a_bad_file(sandbox, capsys):
+    path = sandbox / "data" / "resources.json"
+    path.write_text(json.dumps({"resources": [resource(checked="2999-01-01")]}))
+    assert st.main(["check"]) == 1 and "future" in capsys.readouterr().out
+    past = resource(added="2026-06-01", checked="2026-06-02")  # the suite's clock is 2026-07-15
+    path.write_text(json.dumps({"resources": [past]}))
+    assert st.main(["check"]) == 0 and "1 standing resources" in capsys.readouterr().out
+
+
+def test_the_stream_page_and_feed_carry_the_resources_at_the_top():
+    rows = [resource(title="A [Board](https://evil.example)")]
+    md = gs.render_md(stream(), [], [], set(), "2026-12-23", rows)
+    assert md.index("## Standing resources") < md.index("## Cost")  # above every sub-category
+    assert "**How it measures:** How it measures." in md and "**Caveats:** What it leaves out." in md
+    assert "[Its README](https://example.com/readme)" in md
+    assert "[A \\[Board\\](https://evil.example)](https://example.com/board)" in md  # brackets escaped: no link
+    feed = json.loads(gs.render_feed(stream(), [], [], set(), "2026-12-23", rows))
+    assert [r["id"] for r in feed["_stream"]["resources"]] == ["a-board"]
+
+
+def test_a_stream_without_resources_draws_none():
+    assert "Standing resources" not in gs.render_md(stream(), [], [], set(), "2026-12-23")
+    assert json.loads(gs.render_feed(stream(), [], [], set(), "2026-12-23"))["_stream"]["resources"] == []
+
+
+def test_a_resource_is_not_aged_out_by_the_library_window(sandbox):
+    old = resource(added="2025-01-01", checked="2025-01-02")
+    (sandbox / "data" / "resources.json").write_text(json.dumps({"resources": [old]}))
+    out = gs.build(c.load_config(), datetime(2026, 12, 23))["docs/streams/harness-engineering.md"]
+    assert "## Standing resources" in out and "A Board" in out
+
+
+def test_no_scan_session_may_edit_the_resources_file():
+    """The daily scan (the golden run reuses it) and the weekly research session."""
+    text = (c.ROOT / "scripts" / "scan_containment.sh").read_text()
+    daily = text[text.index("SETTINGS='") : text.index("RESEARCH_STAGE=")]
+    research = text[text.index("RESEARCH_SETTINGS=") :]
+    assert '"Edit(data/resources.json)"' in daily
+    assert '"Edit(data/resources.json)"' in research
