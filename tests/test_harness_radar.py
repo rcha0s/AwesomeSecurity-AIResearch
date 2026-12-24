@@ -391,6 +391,8 @@ def test_a_space_that_is_old_quiet_hidden_or_off_topic_is_dropped(monkeypatch):
         space_row("acme/harness-gated", gated="auto"),
         space_row("acme/dashboard", likes=900),
         space_row("superharness/x", likes=900),  # the term must start a word
+        space_row("acme/harnessing-the-power", likes=900),  # whole word: not "harnessing"
+        space_row("acme/demo", likes=900, cardData={"short_description": "Harnessing LLMs"}),
         "not a row",
         None,
     ]
@@ -524,6 +526,26 @@ def test_no_terms_and_no_orgs_asks_nothing(monkeypatch):
     assert hw.space_candidates(conf(3, 0)) == ([], 0) and calls == []
     bad = conf(3, 0, harness_watch_space_orgs=["a/b", "x y", "../z"])
     assert hw.space_candidates(bad) == ([], 0) and calls == []  # invalid org names never queried
+
+
+def test_space_terms_are_whole_words_with_an_optional_plural():
+    yes = ["agent-harnesses", "my_harness_kit", "the harness: a demo", "coding agents", "swarms"]
+    no = ["harnessing", "superharness", "harnessed", "coding-agentic", "harness2"]
+    for text in yes:
+        assert any(hw._space_term_in(text, t) for t in ("harness", "coding agent", "swarm")), text
+    for text in no:
+        assert not any(hw._space_term_in(text, t) for t in ("harness", "coding agent")), text
+    assert hw._space_term_in("x", "") is False
+
+
+def test_an_orgs_only_space_lane_that_answers_nothing_is_still_flagged(monkeypatch, capsys):
+    real = c.load_config()
+    only_orgs = c.Config(
+        **{**real.__dict__, "limits": {**real.limits, "harness_watch_space_terms": []}}
+    )
+    monkeypatch.setattr(hw.c, "load_config", lambda: only_orgs)
+    assert run_main(monkeypatch, ([], 1), ([], 1), ([], 1), ([], 0)) == 0
+    assert "Hugging Face Spaces" in capsys.readouterr().out
 
 
 def test_a_feed_item_cannot_borrow_the_space_flag(monkeypatch, capsys):

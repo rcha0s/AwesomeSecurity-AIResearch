@@ -291,6 +291,16 @@ def repo_candidates(conf: c.Config) -> tuple[list[dict], int]:
     return out, answered
 
 
+def _space_term_in(text: str, term: str) -> bool:
+    """`term` as whole words in a Space's id or description: its words in order, separated by
+    space, hyphen or underscore, an optional plural `s`/`es`, then no letter or digit. Stricter
+    than `_term_in` (a word prefix): "harnessing" is not "harness", a common demo-name word
+    that would keep every "Harnessing the power of ..." Space with a few likes."""
+    words = term.lower().split()
+    pattern = r"[\s_-]+".join(map(re.escape, words)) + r"(?:es|s)?(?![a-z0-9])"
+    return bool(words and re.search(r"(?<![a-z0-9])" + pattern, text))
+
+
 def _space_row(row: object, cutoff: str, floor: int, terms: list[str], orgs: tuple) -> dict | None:
     """One Hub API row as a candidate, or None. The id is validated (`author/name`, no `..`)
     and the link is built from it, never from a URL field of the response; a private, gated
@@ -311,7 +321,7 @@ def _space_row(row: object, cutoff: str, floor: int, terms: list[str], orgs: tup
     card = row.get("cardData") if isinstance(row.get("cardData"), dict) else {}
     desc = card.get("short_description") if isinstance(card.get("short_description"), str) else ""
     text = f"{sid} {desc}".lower().replace("_", " ")
-    named = any(_term_in(text, t) for t in terms)
+    named = any(_space_term_in(text, t) for t in terms)
     org = sid.split("/", 1)[0].lower()
     if not (org in orgs[0] or (named and (org in orgs[1] or likes >= floor))):
         return None
@@ -497,7 +507,15 @@ def main(argv: list[str] | None = None) -> int:
     for lane, asked, ok in (
         ("Hacker News", _strs(conf, "harness_watch_hn_terms"), hn_ok),
         ("GitHub organizations", _strs(conf, "harness_watch_orgs"), repo_ok),
-        ("Hugging Face Spaces", _strs(conf, "harness_watch_space_terms"), space_ok),
+        (
+            "Hugging Face Spaces",
+            _strs(conf, "harness_watch_space_terms")
+            + sorted(
+                _orgs(conf, "harness_watch_space_orgs")
+                | _orgs(conf, "harness_watch_space_lab_orgs")
+            ),
+            space_ok,
+        ),
     ):
         if asked and not ok:
             print(f"::warning::harness watch: the {lane} lane answered nothing this run")
