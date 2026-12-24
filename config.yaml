@@ -549,6 +549,26 @@ limits:
     - copilot
     - skills
     - llm
+  # Hugging Face Spaces (harness_watch.py): huggingface.co/blog is the only Hugging Face feed, so
+  # harness-hub/harness-leaderboard (a Space that ranks coding agent harnesses) was found by
+  # hand. The keyless Hub API lists Spaces by search term and by organization, newest first. A
+  # Space is kept when it was created in the last harness_watch_space_days days, is not private,
+  # gated or disabled, and its id or short description names a term with at least
+  # harness_watch_space_min_likes likes (a new Space starts at zero), or when its organization is
+  # in harness_watch_space_orgs (any new Space) or harness_watch_space_lab_orgs (it must still
+  # name a term; no likes needed). The link is built from the validated author/name id.
+  harness_watch_space_days: 10
+  harness_watch_space_min_likes: 5
+  harness_watch_space_limit: 50      # rows asked of the Hub per search (at most 100)
+  harness_watch_space_terms:         # whole-word phrases, matched in the id or description
+    - harness
+    - agent harness
+    - coding agent
+    - swarm
+  harness_watch_space_orgs:          # every new Space of these organizations
+    - harness-hub
+  harness_watch_space_lab_orgs:      # new Spaces of these that name a term
+    - huggingface
   batch_marker_bonus: 4 # deal score points for any severity / AI-incident marker
   batch_corroboration_bonus: 3  # ...plus this per extra source covering the story (max 3)
   max_turns: 360          # hard turn cap on the local model session. Sized for 25 deep
