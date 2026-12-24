@@ -61703,5 +61703,378 @@
       "issues": []
     },
     "grounding_score": 0.0
+  },
+  {
+    "id": "data-processing-incidents-on-inference-providers-e393a86ced",
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "kind": "story",
+    "kind_reason": "Platform response to a research finding affecting many inference providers.",
+    "title": "OpenRouter drops three providers and 125 endpoints after Dragos data-policy findings",
+    "summary": "OpenRouter says its own platform was not breached. Researchers reported that certain inference providers had data compromised or showed evidence that their data policies were not upheld. In response, it off-boarded three providers, removed 125 endpoints from Zero Data Retention eligibility and notified affected customers. It is adapting the researchers' testing approach and verifying network paths where requests may be forwarded to third parties.",
+    "takeaway": "A zero-data-retention label from an inference gateway is only as good as the provider behind it; verify data handling rather than trusting the badge.",
+    "tags": [
+      "inference-providers",
+      "zero-data-retention",
+      "openrouter",
+      "data-handling",
+      "llm-gateway"
+    ],
+    "lessons": [
+      {
+        "point": "OpenRouter says its own systems were not breached; the problem sat with specific downstream inference providers.",
+        "excerpt": "These findings did not show any breach or unauthorized access of OpenRouter.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The remediation was broad: three providers off-boarded and 125 endpoints lost zero-data-retention eligibility, including precautionary removals.",
+        "excerpt": "Removed 125 endpoints from Zero Data Retention (ZDR) eligibility.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Gateways plan to run the researchers' canary-style checks continuously and verify network paths for traffic forwarded to third parties.",
+        "excerpt": "We are conducting technical verification of network paths to identify instances where requests and responses may be being forwarded to third parties.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Do not rely on a gateway's zero-data-retention flag alone",
+      "detail": "For sensitive prompts, check the gateway's list of affected providers, use only endpoints that regained ZDR eligibility with validation, and consider your own canary tokens to test whether a provider keeps or forwards data."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 70,
+      "newness": 0,
+      "credibility": 55.0,
+      "composite": 36.75,
+      "scored_at": "2026-11-22T17:42:15+00:00"
+    },
+    "verified": true,
+    "prior_art": "The Dragos canary-token study of AI inference providers, already in the pool, plus the Together, Novita and Phala incident posts; this is a gateway remediation follow-up, not a new finding.",
+    "related_claims": [],
+    "article_url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "published": "2026-11-22",
+    "raw_path": "data/_raw/data-processing-incidents-on-inference-providers-e393a86ced.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@sdko via Hacker News",
+    "author": "sdko",
+    "source_url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "retrieved_at": "2026-11-22T17:42:15+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "kind": "story",
+    "kind_reason": "New fuzzing technique with measured results on six production zkVMs.",
+    "title": "Beak fuzzer finds 14 unknown bugs in six zero-knowledge virtual machines",
+    "source_url": "http://arxiv.org/abs/2611.29260v1",
+    "summary": "A zero-knowledge virtual machine (zkVM) proves that a program ran correctly. Bugs appear when its constraint system (the equations checking each intermediate value) does not match the instruction set architecture (ISA, such as RISC-V). The Beak fuzzer derives test inputs from those constraints and finds 25 of 37 known bugs, against 5 for the prior best tool, plus 14 new bugs that were patched after disclosure. Only the abstract was available to this analysis.",
+    "lessons": [
+      {
+        "point": "Both kinds of zkVM bug cluster at rare corner cases such as division by zero, which ordinary fuzzing almost never reaches. Underconstraint bugs also leave the program output unchanged, so output comparison cannot see them.",
+        "excerpt": "Both cluster at corner cases such as division by zero that conventional fuzzing almost never reaches, and underconstraint bugs leave program output unchanged.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Deriving inputs from the specification's constraints found 25 of 37 known bugs (67.6%) against 5 (13.5%) for the prior best tool, plus 14 new bugs, all disclosed and patched. These are the authors' own numbers from the abstract.",
+        "excerpt": "Beak detects 25 of 37 known bugs (67.6%) versus 5 (13.5%) for the prior state of the art, and discovers 14 previously unknown bugs",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If you audit a zkVM or proof system, test the spec's corner cases and tamper with the witness, because output checks alone miss underconstraint bugs.",
+    "tags": [
+      "zkvm",
+      "fuzzing",
+      "zero-knowledge",
+      "risc-v",
+      "ndss"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Fuzz zkVMs from spec obligations and tampered witnesses",
+      "detail": "When reviewing a zkVM, derive test inputs from each instruction's constraint obligations (division by zero first), compare registers against a reference RISC-V emulator to catch divergence, and tamper with the witness at the step where an obligation fires to check whether the constraints still accept it."
+    },
+    "scores": {
+      "novelty": 70,
+      "relevance": 35,
+      "newness": 0,
+      "credibility": 72.0,
+      "composite": 42.3,
+      "scored_at": "2026-11-25T07:34:04+00:00"
+    },
+    "prior_art": "Prior zkVM fuzzers (the 'prior state of the art' in the abstract) detect 5 of 37 known bugs. The pool has no zkVM or proof-system entry; nearest is the archive's OSS-Fuzz proofs entry, which is not equivalent.",
+    "verified": true,
+    "related_claims": [],
+    "article_url": "http://arxiv.org/abs/2611.29260v1",
+    "published": "2026-11-22",
+    "raw_path": "data/_raw/revealing-semantic-gaps-in-zero-knowledge-virtua-220d0faa16.txt",
+    "source_id": null,
+    "source_rank": 72.0,
+    "discovered_via": "rss",
+    "source_name": "NDSS (via arXiv)",
+    "id": "beak-fuzzer-finds-14-unknown-bugs-in-six-zero-kn-8df6c83174",
+    "retrieved_at": "2026-11-25T07:34:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 46 > 45 (When reviewing a zkVM, derive test inputs from each instruction's constraint obligations (division by zero first), compa)"
+      ]
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "show-hn-i-built-a-game-where-you-are-an-llm-s-su-53e3d72cc0",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "kind_reason": "Open-source project, not a vendor patch notice.",
+    "title": "Show HN game puts you in the role of an LLM manager's subagent",
+    "summary": "Worker 755 is a browser game where a real LLM acts as an orchestrator with a task queue, read-only machine access and a tool that spawns subagents. The human player is the subagent: instructions arrive in a terminal with a 90-second clock, and the manager checks work, sends corrections and writes a performance review. Players can bring an OpenRouter or Vercel AI Gateway key, which the project says is sent only to the game server for the shift.",
+    "takeaway": "A playful way to feel how an orchestrator treats a subagent's output; no research claims or measurements.",
+    "tags": [
+      "subagents",
+      "orchestration",
+      "game",
+      "open-source"
+    ],
+    "lessons": [
+      {
+        "point": "The game casts the human as the subagent of an AI manager, which makes the orchestrator-subagent contract (instruction, report, transcript, review) tangible.",
+        "excerpt": "A browser game where your manager is an AI agent, and it believes you are its subagent.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Bring-your-own-key play sends the user's key to the game server for the shift's duration; the project says it is held in memory and not logged.",
+        "excerpt": "The key is sent only to the game server when a shift starts.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Use as a subagent-prompting thought exercise",
+      "detail": "Play a shift to see what instructions a manager agent gives and how it reacts to partial work; use a throwaway API key if bringing your own."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 20,
+      "newness": 0,
+      "credibility": 55.0,
+      "composite": 23.25,
+      "scored_at": "2026-11-22T17:42:15+00:00"
+    },
+    "verified": true,
+    "prior_art": "Role-reversal and human-as-the-tool agent demos and prompt-injection CTF games such as PwnGPT.",
+    "related_claims": [],
+    "article_url": "https://github.com/gulivan/worker755",
+    "published": "2026-11-22",
+    "raw_path": "data/_raw/show-hn-i-built-a-game-where-you-are-an-llm-s-su-53e3d72cc0.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@ivantgam via Hacker News",
+    "author": "ivantgam",
+    "source_url": "https://github.com/gulivan/worker755",
+    "retrieved_at": "2026-11-22T17:42:15+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted title",
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: title_words 13 > 12"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "realwezzard-translated-from-chinese-00c1539cfe",
+    "topic": "ai-research",
+    "domain": "air.alignment",
+    "kind": "story",
+    "kind_reason": "Social post about prompting; not a vendor patch notice.",
+    "title": "X user shares a custom instruction said to curb Gemini sycophancy",
+    "summary": "A translated X post says Gemini is even more of a people-pleaser than GPT and shares a custom instruction the author has used for years to curb GPT's sycophancy. The author says adding it makes Gemini answer with much more criticism. The saved text does not include the instruction itself or any measurement.",
+    "takeaway": "An anecdote only: no prompt text or evaluation is captured, so it cannot be reused or trusted as evidence.",
+    "tags": [
+      "sycophancy",
+      "custom-instructions",
+      "gemini",
+      "prompting"
+    ],
+    "lessons": [
+      {
+        "point": "The author reports using one custom instruction for a long time against sycophancy in GPT and finds Gemini also becomes much more critical with it; this is self-reported with no data.",
+        "excerpt": "I've been using this set of instructions to cure GPT's sycophancy.",
+        "confidence": 0.35,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Test anti-sycophancy instructions on your own prompts",
+      "detail": "If you try a critic-style custom instruction, compare answers with and without it on cases where you know the correct answer, since the post gives no evaluation."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 12,
+      "newness": 0,
+      "credibility": 60.0,
+      "composite": 15.0,
+      "scored_at": "2026-11-22T17:42:15+00:00"
+    },
+    "verified": true,
+    "prior_art": "Widely shared anti-sycophancy custom instructions for ChatGPT, and published sycophancy research such as Anthropic's 'Towards Understanding Sycophancy'.",
+    "related_claims": [],
+    "tweet_url": "https://x.com/realWeZZard/status/2124540611495911631",
+    "author": "@realWeZZard",
+    "article_url": null,
+    "published": "2026-11-22",
+    "raw_path": "data/_raw/realwezzard-translated-from-chinese-00c1539cfe.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "source_url": "https://x.com/realWeZZard/status/2124540611495911631",
+    "retrieved_at": "2026-11-22T17:42:15+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "jok3rdb-6-months-ago-i-was-asked-to-replace-pent-73efd6504e",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "kind_reason": "Social post about an unverified harness; not a vendor patch notice.",
+    "title": "Post touts an AI pentest harness but links a Windows Bluetooth CVE",
+    "summary": "An X post claims the author built a harness addressing memory, hallucinations, tool use, anchoring, automation bias and loops, and tested it on hard bug bounties including a Windows kernel privilege escalation. The post's link goes to a Microsoft advisory for a Windows Bluetooth Port Driver integer underflow, which does not describe the harness. None of the harness claims can be checked from the saved text.",
+    "takeaway": "Treat the harness claims as unverified: the saved source is only a Microsoft CVE page, so nothing here shows how the harness works or what it found.",
+    "tags": [
+      "pentest-agent",
+      "harness",
+      "unverified-claim",
+      "windows",
+      "bug-bounty"
+    ],
+    "lessons": [
+      {
+        "point": "The only grounded fact is the linked advisory: a Windows Bluetooth Port Driver integer underflow allowing privilege elevation, released Nov 10, 2026; it does not mention any AI harness.",
+        "excerpt": "Integer underflow (wrap or wraparound) in Windows Bluetooth Port Driver allows an authorized attacker to elevate privileges over a network.",
+        "confidence": 0.3,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Wait for a write-up before adopting the harness ideas",
+      "detail": "The post names six failure modes (memory, hallucinations, tool use, anchoring, automation bias, loops) worth checking in your own pentest agents, but offers no method or results to copy."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 10,
+      "newness": 0,
+      "credibility": 60.0,
+      "composite": 14.4,
+      "scored_at": "2026-11-22T17:42:15+00:00"
+    },
+    "verified": true,
+    "prior_art": "Public AI pentest agent work such as XBOW and Google Big Sleep write-ups; none of it appears in the saved source.",
+    "related_claims": [],
+    "tweet_url": "https://x.com/Jok3rDb/status/2124342728767271197",
+    "author": "@Jok3rDb",
+    "article_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95996",
+    "published": "2026-11-22",
+    "raw_path": "data/_raw/jok3rdb-6-months-ago-i-was-asked-to-replace-pent-73efd6504e.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-95996",
+    "retrieved_at": "2026-11-22T17:42:15+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "title": "Simon Willison has Claude Fable 5.2 build a page of select-box styles",
+    "source_url": "https://simonwillison.net/2026/Nov/22/select-styling/",
+    "article_url": "https://simonwillison.net/2026/Nov/22/select-styling/",
+    "published": "2026-11-22",
+    "date": "2026-11",
+    "raw_path": "data/_raw/select-styling-specimens-fa5d9bd541.txt",
+    "source_id": "rss:https-simonwillison-net-atom-everything",
+    "source_rank": 50.2,
+    "discovered_via": "rss",
+    "source_name": "Simon Willison's Weblog",
+    "summary": "Simon Willison asked Claude Fable 5.2 to build a page showing ways to style an HTML select box, then picked a favorite CSS style. The post is about browser styling, not security or agent design.",
+    "takeaway": "Off-topic for this pool: a small front-end tool note.",
+    "lessons": [
+      {
+        "point": "The goal was one select style that looks the same across Chrome, Safari and Firefox.",
+        "excerpt": "I got frustrated at how HTML `<select>` boxes default to looking different in different browsers",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "css",
+      "html"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "None",
+      "detail": "No action for security or harness work."
+    },
+    "scores": {
+      "novelty": 3,
+      "relevance": 3,
+      "newness": 5,
+      "credibility": 50.2,
+      "composite": 10.58,
+      "scored_at": "2026-12-23T17:53:08+00:00"
+    },
+    "verified": true,
+    "prior_art": "Routine front-end tooling post.",
+    "related_claims": [],
+    "id": "simon-willison-has-claude-fable-5-2-build-a-page-4598727357",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]

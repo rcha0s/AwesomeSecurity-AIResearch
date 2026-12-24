@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--24-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-29-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--24-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-31-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -28,6 +28,7 @@ _Your focus areas, last 7 days: most areas matched first, then newest._
 _From the last 14 days: each has proof (the work itself or a measured comparison) and serves one of your goals; more independent sources rank first._
 
 1. **[A no-LLM install guard stopped every risky coding-agent package install](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-no-llm-install-guard-stopped-every-risky-codin-25a744435f#week)** · _AI Security · Dec 14, 2026_
+2. **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week)** · _AI Research · Dec 21, 2026_
 
 ## Biggest this week
 

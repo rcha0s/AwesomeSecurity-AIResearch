@@ -12,7 +12,7 @@
     "curated": 0
   },
   "github_query:mcp-protocol-or-mcp-specification": {
-    "ingested": 25,
+    "ingested": 26,
     "curated": 0
   },
   "github_query:mcp-server-security-scanner": {
@@ -24,7 +24,7 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 47,
+    "ingested": 48,
     "curated": 6
   },
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
@@ -32,7 +32,7 @@
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 81,
+    "ingested": 84,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -40,7 +40,7 @@
     "curated": 0
   },
   "newsletter:https-www-latent-space-feed": {
-    "ingested": 14,
+    "ingested": 15,
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
@@ -52,8 +52,8 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 41,
-    "curated": 7
+    "ingested": 42,
+    "curated": 8
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
     "ingested": 34,
@@ -93,6 +93,10 @@
   },
   "rss:https-danielmiessler-com-feed-rss": {
     "ingested": 3,
+    "curated": 0
+  },
+  "rss:https-deepmind-google-blog-rss-xml": {
+    "ingested": 1,
     "curated": 0
   },
   "rss:https-developer-nvidia-com-blog-category-cyberse": {
@@ -168,7 +172,7 @@
     "curated": 0
   },
   "rss:https-safedep-io-rss-xml": {
-    "ingested": 15,
+    "ingested": 16,
     "curated": 1
   },
   "rss:https-securitylabs-datadoghq-com-rss-feed-xml": {
@@ -188,7 +192,7 @@
     "curated": 1
   },
   "rss:https-socket-dev-api-blog-feed-atom": {
-    "ingested": 5,
+    "ingested": 6,
     "curated": 0
   },
   "rss:https-sourcegraph-com-blog-rss-xml": {
@@ -256,7 +260,7 @@
     "curated": 1
   },
   "rss:https-www-microsoft-com-en-us-security-blog-feed": {
-    "ingested": 39,
+    "ingested": 40,
     "curated": 7
   },
   "rss:https-www-nist-gov-news-events-news-rss-xml": {
@@ -280,7 +284,7 @@
     "curated": 1
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
-    "ingested": 24,
+    "ingested": 25,
     "curated": 3
   },
   "rss:https-www-wired-com-feed-category-security-lates": {
@@ -303,12 +307,12 @@
     "ingested": 11,
     "curated": 0
   },
-  "youtube:uce8j61abyduptdtjitd2vea": {
-    "ingested": 2,
+  "youtube:ucbuw0vvet-kb7lpj-xsnq9q": {
+    "ingested": 1,
     "curated": 0
   },
-  "rss:https-deepmind-google-blog-rss-xml": {
-    "ingested": 1,
+  "youtube:uce8j61abyduptdtjitd2vea": {
+    "ingested": 2,
     "curated": 0
   }
 }

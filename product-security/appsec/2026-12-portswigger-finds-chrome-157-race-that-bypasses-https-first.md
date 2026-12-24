@@ -25,7 +25,7 @@ PortSwigger's Gareth Heyes found that two checks in Chrome's HTTPS-upgrade code 
 
 **Topic:** Product Security  ·  **Domain:** Application Security  
 **Source:** [PortSwigger Research](https://portswigger.net/research/racing-past-https-first)  ·  **Retrieved:** 2026-12-08  
-**Scores:** Newness 32 · Novelty 78 · Relevance 72 · Credibility 74 · **Composite 64** _(each 0-100)_  
+**Scores:** Newness 27 · Novelty 78 · Relevance 72 · Credibility 74 · **Composite 63** _(each 0-100)_  
 **Tags:** `chrome`, `https-first`, `race-condition`, `cors`, `browser-security`, `portswigger`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: No prior Chrome HTTPS-Upgrades race found; PortSwigger research appears in the pools only for other topics (browser-powered desync attacks, CRLF desync).
 

@@ -2,7 +2,7 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_1 vetted findings · updated 2026-12-24 · ranked by composite · findings from the latest 31 days · [155 held for review](../REVIEW.md)._
+_2 vetted findings · updated 2026-12-24 · ranked by composite · findings from the latest 31 days · [154 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -65,12 +65,19 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | Domain | Findings |
 | --- | --- |
 | Work Efficiency | 1 |
+| Agents & Harnesses | 1 |
 
 ## Work Efficiency
 
 - **[Anthropic verified its Python-to-Rust API migration against production traffic](work-efficiency/2026-11-anthropic-verified-its-python-to-rust-api-migration-against.md)** · composite **50.44** · Nov 25, 2026  
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.  
   _[Anthropic Research](https://www.anthropic.com/research/migrating-api-to-rust)_
+
+## Agents & Harnesses
+
+- **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](agents/undated-anthropic-reports-its-researchers-agent-spend-grew-about-100.md)** · composite **45.22** · Dec 21, 2026  
+  Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.  
+  _[Anthropic Research](https://www.anthropic.com/research/ai-changing-ai-research)_
 
 ---
 
