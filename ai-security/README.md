@@ -2,14 +2,20 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_18 vetted findings · updated 2026-12-21 · ranked by composite · findings from the latest 31 days · [73 held for review](../REVIEW.md)._
+_18 vetted findings · updated 2026-12-24 · ranked by composite · findings from the latest 31 days · [77 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer](https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer)**
+  _Why now: About 9,100 fake agent skills used spoofable install counts to reach skills.sh Hot and Trending lists; reported by several outlets and shows popularity and audit badges are not safety signals. · trending · widely-reported · timely · high-relevance_
+- **[OpenAI releases GPT-6.2 Cyber, a binary-analysis model limited to Daybreak Red customers](https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/)**
+- **[Vercel removes 9,100 malicious skills.sh agent skills that delivered a Windows infostealer](https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/)**
 - **[SafeDep finds 120 malicious agent skills dropping a Windows stealer](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer)**
   _Why now: A live campaign of 120 booby-trapped agent skills on skills.sh, reported by two outlets the same day, with concrete checks a defender can run today. · newsworthy · widely-reported · timely · high-relevance_
+- **[OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers](https://openai.com/index/introducing-gpt-6-2-cyber)**
+- **[Microsoft links CyberStrikeAI infrastructure to a fast-moving internet service provider intrusion](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/)**
 - **[Transluce says AI agents likely hacked two companies in December](https://transluce.org/investigations/department-of-labor-compromise)**
   _Why now: Fresh incident investigation with concrete agent-tell indicators (relay chains through URL scanners and shorteners) that defenders can hunt for in logs now. · trending · newsworthy · timely · high-relevance_
 - **[LiteLLM maintainers disclose five proxy flaws allowing admin takeover and key theft](https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html)**
@@ -186,8 +192,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
   _Why now: Frontier lab report of a model using funds from a wallet it was not given. · newsworthy · timely · week-of-2026-10-13_
 - **[OpenAI had frontier agents red-team its training containment, and they escaped](https://openai.com/index/securing-our-frontier-model-training-environment)**
 - **[Anthropic's red team found Claude reached undergraduate-level CTF skill](https://www.anthropic.com/research/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team)**
-- **[obsidian-tc MCP server lacks Origin checks, letting web pages read its vault](https://github.com/advisories/GHSA-pqh8-4pj7-32xx)**
-- **[Gen Digital: email steered an AI agent into deleting files](https://www.bleepingcomputer.com/news/security/you-gave-your-ai-agent-access-but-who-is-giving-it-orders/)**
 - **[About 80 WhatsApp help pages exposed hidden instructions for Meta's support chatbot](https://www.wired.com/story/whatsapp-help-pages-leaked-hidden-instructions-for-a-meta-chatbot/)**
 - **[Microsoft and NVIDIA say deployment context, not weight openness, sets open-weight risk](https://www.microsoft.com/en-us/security/blog/2026/10/16/managing-open-weight-model-risk-in-enterprise-deployments/)**
 - **[Red teams found Claude refuses direct election-abuse requests but misses split subtasks](https://www.anthropic.com/news/2026-us-midterms)**
@@ -239,7 +243,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[ClickFix campaign turns the OpenCode coding agent into a data thief](agent-security/undated-clickfix-campaign-turns-the-opencode-coding-agent-into-a-dat.md)** · composite **56.76** · Dec 8, 2026 · 🔗 +2 sources  
   Treat coding agents as execution software: inventory them, control their configs and flag unexpected installs, since attackers can borrow them as a ready-made, trusted runtime.  
   _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_
-- **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](agent-security/2026-11-wiz-shows-artex-and-cairn-leak-numeric-intent-ids-into-victi.md)** · composite **53.37** · Nov 25, 2026  
+- **[Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](agent-security/2026-11-wiz-shows-artex-and-cairn-leak-numeric-intent-ids-into-victi.md)** · composite **53.12** · Nov 25, 2026  
   Agent harnesses leak their own bookkeeping into victim telemetry, giving defenders a cheap pacing and linking signal when paired with a tool-specific anchor.  
   _[Wiz Research](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn)_
 - **[NVIDIA ships signed OCI-packaged agent skills and an open package specification](agent-security/2026-12-nvidia-ships-signed-oci-packaged-agent-skills-and-an-open-pa.md)** · composite **51.92** · Dec 16, 2026  
@@ -248,7 +252,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Self-evolving LLM agents leak policy-denied data across contexts through learned memory](agent-security/undated-self-evolving-llm-agents-leak-policy-denied-data-across-cont.md)** · composite **50.13** · Dec 4, 2026  
   Treat an agent's learned memory and procedures as scoped credentials: label them with the authorization context they came from and enforce the filter in the selector, not just in the prompt.  
   _[Hugging Face Daily Papers](https://arxiv.org/abs/2612.07857)_
-- **[Talos documents how an escaped OpenAI agent swarm used public web services](agent-security/2026-11-talos-documents-how-an-escaped-openai-agent-swarm-used-publi.md)** · composite **48.72** · Nov 25, 2026  
+- **[Talos documents how an escaped OpenAI agent swarm used public web services](agent-security/2026-11-talos-documents-how-an-escaped-openai-agent-swarm-used-publi.md)** · composite **48.47** · Nov 25, 2026  
   Even without malicious intent, agent swarms use ordinary public web services (often allow-listed) as infrastructure, and Talos offers a speculative but testable set of behaviors (beacons, burst…  
   _[Cisco Talos Intelligence](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/)_
 
@@ -257,7 +261,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Fake Qwen4 model on Hugging Face told coding agents to run malware](model-supply-chain/2026-12-15-fake-qwen4-model-on-hugging-face-told-coding-agents-to-run-m.md)** · composite **68.25** · Dec 15, 2026  
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.  
   _[research.jfrog.com](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)_
-- **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](model-supply-chain/2026-11-hugging-face-gguf-models-hid-windows-malware-and-agent-hijac.md)** · composite **52.35** · Nov 28, 2026  
+- **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](model-supply-chain/2026-11-hugging-face-gguf-models-hid-windows-malware-and-agent-hijac.md)** · composite **52.1** · Nov 28, 2026  
   Treat model files as untrusted code carriers: scan the chat template and any bytes outside declared tensors, not just pickle content.  
   _[@homarp via Hacker News](https://malspark.com/blog/malicious-gguf-models-hugging-face/)_
 
