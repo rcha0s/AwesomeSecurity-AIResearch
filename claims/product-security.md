@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_13 current · 0 contested · 1 superseded · 1 refuted · updated 2026-12-24_
+_13 current · 0 contested · 1 superseded · 1 refuted · updated 2026-12-25_
 
 [← Claim index](README.md) · [Product Security findings feed](../product-security/README.md) · [Home](../README.md)
 
@@ -176,7 +176,7 @@ npm supply-chain payloads delivered at IMPORT time defeat --ignore-scripts, and 
 
 _Tags: `supply-chain`, `npm`, `provenance`_
 
-<details><summary>Evidence (4)</summary>
+<details><summary>Evidence (5)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -184,6 +184,7 @@ _Tags: `supply-chain`, `npm`, `provenance`_
 | supports | [MemTensor npm and PyPI packages hit by a Go worm](https://safedep.io/memtensor-sckit-worm-npm-pypi) | Sep 23, 2026 |
 | supports | [Trojanized Claude Code extension on Cursor Marketplace plants persistent SSH backdoor](https://phorion.io/blog/offical-claude-code-vsx-compromise/) | Oct 30, 2026 |
 | supports | [The npm Malware Window: What Databricks' 5,400 Packages Say About Your Install Defenses](https://safedep.io/blog/npm-malware-window-databricks-5400-packages) | Nov 30, 2026 |
+| supports | [Backdoored AdalFlow versions on PyPI steal credentials when imported](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) | Dec 25, 2026 |
 
 </details>
 

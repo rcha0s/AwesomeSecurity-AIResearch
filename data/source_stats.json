@@ -20,7 +20,7 @@
     "curated": 10
   },
   "github_query:prompt-injection-llm": {
-    "ingested": 28,
+    "ingested": 29,
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
@@ -32,7 +32,7 @@
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 84,
+    "ingested": 86,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -48,11 +48,11 @@
     "curated": 2
   },
   "research_index:https-www-anthropic-com-news": {
-    "ingested": 20,
+    "ingested": 22,
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 42,
+    "ingested": 43,
     "curated": 8
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -84,7 +84,7 @@
     "ingested": 7
   },
   "rss:https-citizenlab-ca-feed": {
-    "ingested": 9,
+    "ingested": 10,
     "curated": 0
   },
   "rss:https-claude-com-blog-rss-xml": {
@@ -116,8 +116,8 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 44,
-    "curated": 1
+    "ingested": 45,
+    "curated": 2
   },
   "rss:https-genai-owasp-org-feed": {
     "curated": 0,
@@ -280,7 +280,7 @@
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
-    "ingested": 12,
+    "ingested": 13,
     "curated": 1
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
@@ -304,7 +304,7 @@
     "curated": 0
   },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
-    "ingested": 11,
+    "ingested": 12,
     "curated": 0
   },
   "youtube:ucbuw0vvet-kb7lpj-xsnq9q": {

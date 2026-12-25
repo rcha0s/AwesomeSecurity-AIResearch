@@ -24,7 +24,7 @@ Researchers found that security scanners and the LLM pipelines behind them often
 
 **Topic:** AI Security  ·  **Domain:** MCP, Tools & Skills  
 **Source:** [USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v1)  ·  **Retrieved:** 2026-12-08  
-**Scores:** Newness 27 · Novelty 72 · Relevance 78 · Credibility 72 · **Composite 63** _(each 0-100)_  
+**Scores:** Newness 25 · Novelty 72 · Relevance 78 · Credibility 72 · **Composite 62** _(each 0-100)_  
 **Tags:** `charset`, `scanner-evasion`, `agent-skills`, `rag`, `poisonedchar`, `usenix-security`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: 'ASCII Smuggling Crosses Over From AI Prompt-Injection Research Into Mainstream Phishing Evasion' and 'Build a tuned Unicode Tags-block detector' (data/ai-security.json) cover Unicode hiding, not charset mismatch between scanner and consumer.
 
