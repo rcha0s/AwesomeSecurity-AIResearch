@@ -25,7 +25,7 @@ A campaign dubbed LeaderboardCoup published thousands of fake agent skills on Ve
 
 **Topic:** AI Security  ·  **Domain:** MCP, Tools & Skills  
 **Source:** [StepSecurity](https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer)  ·  **Retrieved:** 2026-12-23  
-**Scores:** Newness 27 · Novelty 45 · Relevance 88 · Credibility 58 · **Composite 55** _(each 0-100)_  
+**Scores:** Newness 25 · Novelty 45 · Relevance 88 · Credibility 58 · **Composite 55** _(each 0-100)_  
 **Tags:** `agent-skills`, `skills-sh`, `supply-chain`, `infostealer`, `EtherHiding`, `install-count-manipulation`, `LeaderboardCoup`  
 **Also reported by:** [SafeDep](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer), [The Hacker News](https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html) _(+2 corroborating)_  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Existing entries cover malicious skills at scale: 'AI agent skill registry poisoned at scale (ClawHub)', 'OpenClaw's ClawHub skill marketplace: an agentic supply-chain attack surface', 'TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos', and 'Unit 42 finds 531 domains serving a fake backup skill to coding agents'. Delta: skills.sh as the target, a spoofable unauthenticated install counter driving Hot/Trending rankings, surge.sh /.well-known/agent-skills hosting, and audit badges that passed.

@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--24-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-31-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--25-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-31-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -13,7 +13,6 @@
 _Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify. [Summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/hot-incidents.md)._
 
 1. **[Barracuda ESG CVE-2026-151754: Barracuda Email Security Gateway command injection CVE-2026-151754 is exploited as a zero-day](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=barracuda-esg-cve-2026-151754#week)** · _exploited in the wild, widely covered · CVE-2026-151754 · updated 2026-12-19_
-2. **[FortiWeb auth bypass: Attackers are using a critical FortiWeb login bypass to plant admin accounts that survive patching](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?hot=fortiweb-auth-bypass#week)** · _exploited in the wild, widely covered · CVE-2026-142383 · updated 2026-12-17_
 
 ## Your focus
 
@@ -34,17 +33,17 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[Barracuda patches ESG auth bypass chaining to root command injection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week)** · _Product Security · Dec 17, 2026 · 6 sources_
-2. **[Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week)** · _Product Security · Dec 17, 2026 · 4 sources_
-3. **[Microsoft confirms attackers exploit IIS2Bleed HTTP.sys flaw to steal ASP.NET keys](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week)** · _Product Security · Dec 17, 2026 · 3 sources_
+1. **[Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week)** · _Product Security · Dec 22, 2026 · 4 sources_
+2. **[Linux kernel TCP flaw rated 9.8 lacks fixes in Ubuntu and RHEL](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9#week)** · _Product Security · Dec 18, 2026 · 4 sources_
+3. **[Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week)** · _Product Security · Dec 21, 2026 · 3 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week)** · _Product Security · Dec 22, 2026 · 3 sources_
-2. **[Node.js 26 JSON.parse flaw lets attackers crash servers, maybe run code](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week)** · _Product Security · Dec 18, 2026 · 3 sources_
-3. **[Linux kernel TCP flaw rated 9.8 lacks fixes in Ubuntu and RHEL](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9#week)** · _Product Security · Dec 18, 2026 · 3 sources_
+1. **[Node.js 26 JSON.parse flaw lets attackers crash servers, maybe run code](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week)** · _Product Security · Dec 18, 2026 · 3 sources_
+2. **[OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week)** · _AI Security · Dec 21, 2026 · 2 sources_
+3. **[OpenAI draft safety cases for RL training allow no chain-of-thought in graders](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week)** · _AI Security · Dec 22, 2026 · 2 sources_
 
 ## Claim changes
 
@@ -82,4 +81,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-24 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-25 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>

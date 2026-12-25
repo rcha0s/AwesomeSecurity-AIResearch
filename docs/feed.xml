@@ -6,43 +6,15 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-24T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week</id>
-    <title>Barracuda patches ESG auth bypass chaining to root command injection</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week" rel="alternate" type="text/html" />
-    <summary type="text">Patch Barracuda appliances and keep their admin interfaces off untrusted networks, since the chain needs management-plane reach.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week</id>
-    <title>Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week" rel="alternate" type="text/html" />
-    <summary type="text">Patching CVE-2026-142748 is not enough on its own, because attackers leave webshells and backdoors that survive the update.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week</id>
-    <title>Microsoft confirms attackers exploit IIS2Bleed HTTP.sys flaw to steal ASP.NET keys</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week" rel="alternate" type="text/html" />
-    <summary type="text">After patching IIS2Bleed, rotate ASP.NET machineKeys and other secrets, because patching does not invalidate keys already stolen.</summary>
-  </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week</id>
     <title>Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI</title>
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week" rel="alternate" type="text/html" />
     <summary type="text">Put a human approval gate and branch protection around whatever identity can publish a release, and install new package versions only after a cooldown.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week</id>
-    <title>Node.js 26 JSON.parse flaw lets attackers crash servers, maybe run code</title>
-    <updated>2026-12-18T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week" rel="alternate" type="text/html" />
-    <summary type="text">Teams on Node.js 26 must upgrade the runtime and restart every process, because catching the error or updating npm packages does not help.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9#week</id>
@@ -59,18 +31,11 @@
     <summary type="text">The result changes nothing for deployed post-quantum cryptography today, so keep migrating, use hybrids, and stay able to swap algorithms.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-zero-click-spyware-attack-could-use-friend-req-d31b213f61#week</id>
-    <title>Citizen Lab links a WeChat zero-click Android exploit to Candiru</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-zero-click-spyware-attack-could-use-friend-req-d31b213f61#week" rel="alternate" type="text/html" />
-    <summary type="text">Zero-click chains built purely from logic bugs in widely used third-party apps are practical, and they get less vendor-notification coverage than iMessage or WhatsApp.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=redis-recovering-after-attackers-creamed-creds-b-9af5eef6f3#week</id>
-    <title>Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=redis-recovering-after-attackers-creamed-creds-b-9af5eef6f3#week" rel="alternate" type="text/html" />
-    <summary type="text">CI secrets reachable by workflows are the blast radius; keep signing keys out of Actions and pin to pre-14 Dec Redis releases until review ends.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week</id>
+    <title>Node.js 26 JSON.parse flaw lets attackers crash servers, maybe run code</title>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week" rel="alternate" type="text/html" />
+    <summary type="text">Teams on Node.js 26 must upgrade the runtime and restart every process, because catching the error or updating npm packages does not help.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week</id>
@@ -85,6 +50,41 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week" rel="alternate" type="text/html" />
     <summary type="text">For anyone running agents at scale in training or eval, these controls form a ready-made containment and incident-response checklist: immutable logs, closed side channels, fail-closed monitors with SLA-bound auto-pause, and incident regression evals.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week</id>
+    <title>Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week" rel="alternate" type="text/html" />
+    <summary type="text">Stored third-party application credentials are a high-value target for automated attack tooling, and scoped, rotatable integration secrets limit the damage.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-chains-google-messages-attachment-bug-d7baf8f1f2#week</id>
+    <title>Researcher chains Google Messages attachment bug into zero-click code execution</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-chains-google-messages-attachment-bug-d7baf8f1f2#week" rel="alternate" type="text/html" />
+    <summary type="text">Messaging apps that auto-download attachments turn a simple filename bug into a zero-click entry point, and fixes that ship through app stores depend on users staying updated.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=elastic-finds-rust-backdoor-suomirat-with-worm-m-c998525a5d#week</id>
+    <title>Elastic finds Rust backdoor SUOMIRAT with worm module in ClickFix attacks</title>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=elastic-finds-rust-backdoor-suomirat-with-worm-m-c998525a5d#week" rel="alternate" type="text/html" />
+    <summary type="text">Defenders should watch for signed-binary DLL sideloading and script changes on shares, and note that sinkholing the shared domain scheme can cut both delivery and command channels.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week</id>
+    <title>Calif shows a flaw letting nearby attackers push AirDrop files unprompted</title>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week" rel="alternate" type="text/html" />
+    <summary type="text">Update every device on an Apple Account to the fixed release, and set AirDrop to Receiving Off where you cannot.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=transluce-assesses-likely-ai-agent-involvement-i-b94384d3bc#week</id>
+    <title>Transluce says AI agents likely hacked two companies in December</title>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=transluce-assesses-likely-ai-agent-involvement-i-b94384d3bc#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat agent-tell indicators as probabilistic evidence. Patch the underlying known flaws they exploit. Log requests that arrive through public scanners and shorteners.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

@@ -62076,5 +62076,869 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "kind": "story",
+    "title": "Wiz counts twenty more disclosed incidents since Black October amid agentic attacks",
+    "source_url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks",
+    "article_url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks",
+    "published": "2026-11-23",
+    "date": "2026-11",
+    "raw_path": "data/_raw/agentic-attacks-in-the-wild-17ace08c69.txt",
+    "source_id": "rss:https-www-wiz-io-feed-rss-xml",
+    "source_rank": 66.1,
+    "discovered_via": "rss",
+    "source_name": "Wiz Research",
+    "summary": "Wiz Research says disclosed incidents have more than tripled since its Black October post, adding twenty more related ones, and describes a clear trend of attackers using agentic offensive frameworks such as ARTEX, though details are too thin to link every incident to one. It describes noisy, self-labeled campaigns routed through residential proxies, and a case where an exposed attacker server showed a four-day intrusion across two AWS accounts and seven EKS clusters. Attackers prioritized AI provider and cloud keys.",
+    "takeaway": "Expect fast, noisy, credential-focused intrusions that move from CI to cloud, and alert on stolen credentials used outside their home cloud.",
+    "lessons": [
+      {
+        "point": "Wiz reports a sharp rise in successful agentic attacks over three weeks.",
+        "excerpt": "There has been explosive growth in successful agentic attacks, just in the last three weeks",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Attacker consoles are left open, so defenders can read the operators' prompts and logs.",
+        "excerpt": "ARTEX shipped with its web console exposed to the internet by default, often still on default credentials",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Attackers target environment variables and stored secrets, preferring AI provider and cloud keys that can be validated and resold.",
+        "excerpt": "Attackers go straight for environment variables and stored customer secrets, prioritizing AI provider and cloud keys",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Residential proxy rotation makes IP blocking and IOC sharing weak defenses.",
+        "excerpt": "Requests rotate through commercial residential proxy inventory, often a new exit for every single request.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "agentic-attacks",
+      "artex",
+      "cloud-intrusion",
+      "credential-theft",
+      "ci-cd"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Alert on cloud credentials used from outside their cloud",
+      "detail": "Enable detections for EC2 or ECS task credentials used outside AWS, mass secret retrieval, mass access-denied bursts and unusual GetCallerIdentity calls; restrict CI workload identity trust to specific branches; and rotate AI provider keys held in environment variables."
+    },
+    "threat": "Agent-driven operators run many parallel intrusion attempts and pivot from stolen repo or CI credentials into cloud and Kubernetes.",
+    "conditions": "Long-lived credentials in CI or environment variables, permissive CI-to-cloud trust, default-credential or exposed services.",
+    "mitigations": "Detect credentials used off-platform, scope CI trust, drop long-lived keys and watch for privileged pod creation in clusters.",
+    "scores": {
+      "novelty": 40,
+      "relevance": 75,
+      "newness": 5,
+      "credibility": 66.1,
+      "composite": 45.66,
+      "scored_at": "2026-12-23T17:53:07+00:00"
+    },
+    "verified": true,
+    "prior_art": "FBI and AWS warn criminals use ARTEX AI agents in attacks; earlier Wiz posts (Black October, rise of agentic attacks) and the Check Point ARTEX story; this adds new case detail and incident counts.",
+    "related_claims": [
+      "agent-orchestrated-attacks-compress-human-attack-timelines"
+    ],
+    "id": "wiz-counts-twenty-more-disclosed-incidents-since-611d85c561",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "fatcat-fault-injection-attacks-targeting-chip-le-fef7794c87",
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "kind": "story",
+    "kind_reason": "Research paper on a new attack class, not a vendor patch notice.",
+    "related_claims": [
+      "model-internal-refusal-is-not-a-security-boundary"
+    ],
+    "title": "FATCAT paper uses electromagnetic pulses to strip LLM refusals on GPU chips",
+    "summary": "Researchers show that an electromagnetic pulse timed to the prompt prefill phase can corrupt memory transactions on NVIDIA Jetson devices and make small LLMs (Llama 3.2 1B, Gemma 3 1B) answer requests they would normally refuse, without crashing the system. The attack needs physical access but no software privileges. A demo on a robot arm driven by a vision-language-action model produced hazardous motions, including two attempts to pinch the author.",
+    "lessons": [
+      {
+        "point": "Alignment-based refusal assumes the hardware computes faithfully; a physical attacker with access can break that assumption, so refusal is not a hard security boundary on devices exposed to physical tampering.",
+        "excerpt": "model-level alignment provides no robust security guarantees without hardware-level fault tolerance",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The attack requires no code execution or model access, so software hardening and model-layer defenses do not apply.",
+        "excerpt": "requiring neither software execution privileges nor model-layer access",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Tested only on small models and two Jetson platforms; results may not carry over to datacenter GPUs or larger models.",
+        "excerpt": "Evaluated on an NVIDIA Jetson Orin Nano and AGX Thor running Llama 3.2 1B and Gemma 3 1B",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "For embodied systems the consequence is physical: silently corrupted policies can cause harmful movement.",
+        "excerpt": "in two instances the robotic arm attempted to pinch the paper author",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "For robots and edge devices an attacker can touch, do not rely on model alignment alone; add hardware fault tolerance and independent safety limits.",
+    "tags": [
+      "fault-injection",
+      "hardware-security",
+      "alignment",
+      "edge-ai",
+      "robotics",
+      "refusal-bypass",
+      "paper"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Put a non-model safety limit under embodied AI actuators",
+      "detail": "For LLM or vision-language-action systems on edge hardware that attackers could physically reach, enforce speed, force, and workspace limits in independent hardware or firmware instead of relying on the model refusing or behaving. Treat fault-tolerant memory and tamper resistance as part of the threat model."
+    },
+    "scores": {
+      "novelty": 72,
+      "relevance": 40,
+      "newness": 5,
+      "credibility": 46.7,
+      "composite": 41.85,
+      "scored_at": "2026-12-23T17:53:07+00:00"
+    },
+    "prior_art": "No prior fault-injection entry on LLM refusal in data/*.json. The closest is the existing claim 'model-internal-refusal-is-not-a-security-boundary' (software-level refusal bypass) and weight-edit backdoor entries; FATCAT extends this to physical hardware faults. Analysis rests on the abstract only.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: the claim that software hardening and model-layer defenses do not apply is the extractor's inference; the abstract only says the attack needs no software execution privileges or model-layer access.",
+    "article_url": "https://arxiv.org/abs/2611.31129",
+    "source_url": "https://arxiv.org/abs/2611.31129",
+    "published": "2026-11-23",
+    "date": "2026-11",
+    "raw_path": "data/_raw/fatcat-fault-injection-attacks-targeting-chip-le-fef7794c87.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 46.7,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "threat": "Non-invasive electromagnetic fault injection, triggered by an RF side channel during prompt prefill, corrupts LPDDR5 DRAM and on-chip memory interface transactions so the model complies with restricted requests.",
+    "conditions": "Physical proximity to a GPU-accelerated system-on-chip (NVIDIA Jetson Orin Nano and AGX Thor tested); evaluated on 1B-parameter models and one robot arm demo.",
+    "mitigations": "The abstract points to hardware-level fault tolerance as the missing defense; it describes no concrete countermeasure.",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "kind": "story",
+    "title": "Datadog launches Mitigeddon, a site tracking exploited CVEs and their prevalence",
+    "source_url": "https://securitylabs.datadoghq.com/articles/introducing-mitigeddon/",
+    "article_url": "https://securitylabs.datadoghq.com/articles/introducing-mitigeddon/",
+    "published": "2026-11-23",
+    "date": "2026-11",
+    "raw_path": "data/_raw/introducing-mitigeddon-real-world-exploitation-a-79e3f761fe.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-securitylabs-datadoghq-com-rss-feed-xml",
+    "source_rank": 69.3,
+    "source_name": "Datadog Security Labs",
+    "summary": "Datadog released Mitigeddon, a public site that joins osv.dev, CISA KEV, VulnCheck KEV and Datadog telemetry to show which CVEs are exploited and how common they are. Its data shows that in 2026 the median time from disclosure to exploitation is 33 days, down from 60 in 2025 and 163 in 2024.",
+    "lessons": [
+      {
+        "point": "Only a tiny share of CVEs are exploited: 0.8% of application CVEs, against 12% exploitable and 38% present in monitored environments.",
+        "excerpt": "Of 34k CVEs applicable to software applications, 38% are present in the sample of environments Datadog monitors, 12% are exploitable, and only 0.8% are known to be exploited in the wild",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Exploitation is getting faster: for KEV-listed bugs, excluding zero-days, the median disclosure-to-exploitation time dropped to 33 days in 2026.",
+        "excerpt": "The median time from disclosure to exploitation was 33 days, down from 60 days in 2025 and 163 days in 2024",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Among vulnerabilities reported as exploited (CISA or VulnCheck KEV), 17% in 2026 were exploited the day they were released and 20% more within a week.",
+        "excerpt": "In 2026 so far, 17% of vulnerabilities reported as exploited in the wild were exploited on the same day the vulnerability was released, and another 20% within a week.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Prioritize by exploitation and prevalence data, and expect a growing share of exploitation within a week of disclosure.",
+    "tags": [
+      "kev",
+      "vulnerability-management",
+      "exploitation-timeline",
+      "datadog"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Use exploitation and prevalence data to rank patches",
+      "detail": "Check new CVEs on Mitigeddon or KEV feeds for exploit timeline and prevalence before ordering patch work, and set a same-week target for internet-facing software."
+    },
+    "scores": {
+      "novelty": 45,
+      "relevance": 70,
+      "newness": 5,
+      "credibility": 69.3,
+      "composite": 46.14,
+      "scored_at": "2026-12-23T17:53:07+00:00"
+    },
+    "prior_art": "KEV and EPSS already rank exploitation; the prevalence overlay and the 33-day median trend are the new parts, from Datadog's own sample.",
+    "related_claims": [],
+    "verified": true,
+    "id": "datadog-launches-mitigeddon-a-site-tracking-expl-19e15f4182",
+    "retrieved_at": "2026-11-24T18:16:40+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "title": "CISA adds MONAI Label path traversal to its exploited-vulnerabilities list",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
+    "published": "2026-11-23",
+    "date": "2026-11",
+    "raw_path": "data/_raw/cisa-kev-project-monai-monai-label-path-traversa-9f95efa02d.txt",
+    "discovered_via": "rss",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 63.8,
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "summary": "CVE-2026-133968 is a directory traversal in MONAI Label before 0.8.6 that leads to remote code execution through the image parameter of the PUT /datastore/image endpoint. NVD says it has been exploited in the wild since September 2026. CISA added it to its known-exploited list on November 23 with a November 26 due date.",
+    "lessons": [
+      {
+        "point": "MONAI Label before 0.8.6 lets a request to PUT /datastore/image traverse directories and reach code execution, and it has been exploited since September 2026.",
+        "excerpt": "monailabel (aka MONAI Label) before 0.8.6 allows directory traversal, with resultant remote code execution, via the image parameter to the PUT /datastore/image endpoint, as exploited in the wild starting in September 2026.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "NVD lists an AWS blog post about Chinese-nexus actors whose Cairn AI agents found a zero-day on their own among this CVE's references.",
+        "excerpt": "chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Upgrade MONAI Label to 0.8.6 or later and keep its server off untrusted networks.",
+    "tags": [
+      "monai",
+      "path-traversal",
+      "kev",
+      "medical-imaging",
+      "cve-2026-133968"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Patch MONAI Label",
+      "detail": "Find MONAI Label servers (pip package monailabel), upgrade to 0.8.6 or later, and restrict network access to the datastore endpoints."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 35,
+      "newness": 5,
+      "credibility": 63.8,
+      "composite": 28.82,
+      "scored_at": "2026-12-23T17:53:07+00:00"
+    },
+    "prior_art": "A routine path-traversal-to-RCE advisory; the Amazon report on Cairn agents finding this MONAI Label zero-day is already in data/ai-security.json, and the new part is the KEV listing and fix version.",
+    "related_claims": [
+      "path-traversal-defenses-must-cover-symlink-resolution"
+    ],
+    "verified": true,
+    "id": "cisa-adds-monai-label-path-traversal-to-its-expl-da22c17b96",
+    "retrieved_at": "2026-11-24T18:16:40+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "kind": "story",
+    "title": "Check Point's weekly report covers FBI, RIKEN and European Commission breaches",
+    "source_url": "https://research.checkpoint.com/2026/23rd-november-threat-intelligence-report/",
+    "article_url": "https://research.checkpoint.com/2026/23rd-november-threat-intelligence-report/",
+    "published": "2026-11-23",
+    "date": "2026-11",
+    "raw_path": "data/_raw/dinosn-23rd-november-threat-intelligence-report-7014115a2b.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_name": "X list",
+    "summary": "Check Point's weekly digest lists breaches at the FBI's NCIC database, Japan's RIKEN and the European Commission, plus PHP, NGINX, Java and Drupal patches. It also reports a record 2,830 ransomware victims in Q3 2026 and a China-linked actor whose AI agents reportedly reached root on a university server in about 11 minutes.",
+    "lessons": [
+      {
+        "point": "Check Point counted a record 2,830 ransomware victims in Q3 2026 across 117 brands, so the market is fragmenting.",
+        "excerpt": "a record 2,830 ransomware victims in Q3 2026, claimed by 117 ransomware brands, up from 91 in the previous quarter",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The digest repeats a report that autonomous agents found and exploited an unknown flaw in medical imaging software and got root in about 11 minutes.",
+        "excerpt": "Autonomous agents discovered and exploited a previously unknown vulnerability in open-source medical imaging software, reportedly obtaining root privileges within approximately 11 minutes.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A weekly digest of items covered elsewhere; use it as a checklist, not a source.",
+    "tags": [
+      "threat-intel",
+      "weekly-digest",
+      "ransomware"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Use as a coverage checklist",
+      "detail": "Cross-check this week's PHP, NGINX, Java and Drupal patch status against your estate; the digest itself adds no new analysis."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 30,
+      "newness": 5,
+      "credibility": 60.0,
+      "composite": 22.25,
+      "scored_at": "2026-12-23T17:53:07+00:00"
+    },
+    "prior_art": "Most items (PHP, NGINX, Java4Shell, Cairn agents) are already tracked as separate stories.",
+    "related_claims": [],
+    "verified": false,
+    "verify_reason": "scoring",
+    "verify_note": "Not independently verified; weekly digest of items covered elsewhere.",
+    "id": "check-point-s-weekly-report-covers-fbi-riken-and-7dd5f414d3",
+    "retrieved_at": "2026-11-24T18:16:40+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 5 > 3 (FBI, RIKEN, NCIC, PHP, NGINX)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "kind": "story",
+    "title": "Citizen Lab's Ron Deibert says spyware abuse persists without consequences",
+    "source_url": "https://citizenlab.ca/gangsters-run-the-world-citizen-lab-founder-ron-deibert-warns-of-unchecked-spyware-buse/",
+    "article_url": "https://citizenlab.ca/gangsters-run-the-world-citizen-lab-founder-ron-deibert-warns-of-unchecked-spyware-buse/",
+    "published": "2026-11-23",
+    "date": "2026-11",
+    "raw_path": "data/_raw/gangsters-run-the-world-citizen-lab-founder-ron-5fa07005f4.txt",
+    "source_id": "rss:https-citizenlab-ca-feed",
+    "source_rank": 69.6,
+    "discovered_via": "rss",
+    "source_name": "The Citizen Lab",
+    "summary": "In an interview with IRPI Media, Ron Deibert calls spyware abuse a pandemic that lets governments surveil opponents. He sees hope in Apple now notifying victims, but warns nothing changes without oversight and consequences. The page is a short summary of the interview.",
+    "takeaway": "Commentary rather than new findings: the interview calls for oversight and consequences for spyware abuse.",
+    "lessons": [
+      {
+        "point": "Deibert says abuse will continue unless those responsible face oversight and consequences.",
+        "excerpt": "Without oversight and consequences for those responsible for spyware abuses, however, he warns that nothing will change.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "spyware",
+      "mercenary-spyware"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Treat Apple threat notifications as high-confidence signals",
+      "detail": "Escalate any Apple threat notification received by an at-risk user to incident response."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 25,
+      "newness": 5,
+      "credibility": 69.6,
+      "composite": 22.19,
+      "scored_at": "2026-12-23T17:53:07+00:00"
+    },
+    "verified": true,
+    "prior_art": "Prior Citizen Lab reporting and interviews on mercenary spyware.",
+    "related_claims": [],
+    "id": "citizen-lab-s-ron-deibert-says-spyware-abuse-per-826787e4f2",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "php2shell-exploitation-attempts-continue-amid-su-93a905cdf3",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "PHP2Shell exploitation continues as Unit 42 retracts its government-attack claim",
+    "source_url": "https://thehackernews.com/2026/10/php2shell-exploitation-hits-government.html",
+    "takeaway": "Attacks on PHP2Shell are real and growing, but attribution is shaky, so patch PHP itself rather than wait for clear answers.",
+    "summary": "Researchers report scanning for the two critical PHP remote code execution flaws (CVE-2026-109618 and CVE-2026-109619), including a suspected North Korea-linked campaign probing 216 hosts and a first confirmed in-the-wild exploit on a honeypot, while Palo Alto Networks Unit 42 withdrew its claim that a European government attack used these flaws. Update PHP on the host, because a web application firewall or plugin update will not close the gap.",
+    "lessons": [
+      {
+        "point": "Unit 42 walked back its link between the government intrusion and PHP2Shell.",
+        "excerpt": "We are unable to confirm that initial access is associated with the specific PHP2Shell CVEs.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://thehackernews.com/2026/10/php2shell-exploitation-hits-government.html",
+    "published": "2026-10-25",
+    "raw_path": "data/_raw/php2shell-exploitation-attempts-continue-amid-su-93a905cdf3.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 48.8,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "id": "php2shell-exploitation-continues-as-unit-42-retr-02dbd1e3db",
+    "retrieved_at": "2026-10-29T16:51:21+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "exploited"
+      ],
+      "sources": 1,
+      "at": "2026-10-29"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 50 > 45 (Researchers report scanning for the two critical PHP remote code execution flaws (CVE-2026-109618 and CVE-2026-109619), )"
+      ]
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 48.8,
+      "composite": 7.32,
+      "scored_at": "2026-10-29T16:51:22+00:00"
+    }
+  },
+  {
+    "candidate_id": "this-shit-is-hard-shipping-upstream-releases-at-d5a7745680",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "title": "Chainguard describes how scoped agents and a separate reviewer ship upstream releases",
+    "source_url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale",
+    "summary": "Chainguard's Factory builds more than 30,000 packages and uses agents to find new upstream releases and fix broken builds. The updater agent may change only the package it works on, its patches and tests. A separate review bot never talks to it, so a failed review is just another failed CI check.",
+    "takeaway": "Scope what an agent may edit, verify everything it cites against the real source, and keep its reviewer separate so it cannot argue past it; this is the vendor's design, with no measured results.",
+    "lessons": [
+      {
+        "point": "The update agent can only change the package it is working on plus that package's patches and tests; anything beyond that is for a person.",
+        "excerpt": "The updater can only change the package it's working on, plus that package's patches and tests.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The reviewer never talks to the updater, so a failed review is just another failed CI check and the updater cannot argue its way past the reviewer.",
+        "excerpt": "The two bots never talk to each other. To the updater, a failed review is just another failed CI check to fix, so it can't argue its way past the reviewer.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Every tag and release the discovery agent cites is looked up in the real repository or API, and one that does not exist is dropped.",
+        "excerpt": "Every tag and release it cites is looked up in the real repository or API.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Separate the agent from its reviewer and verify cited facts",
+      "detail": "In an agent harness that edits code, restrict the writable scope, run the reviewer as an independent check the agent sees only as a failed CI result, and re-check every external reference the agent cites against the real source."
+    },
+    "tags": [
+      "agent-harness",
+      "guardrails",
+      "ci",
+      "chainguard"
+    ],
+    "scores": {
+      "novelty": 40,
+      "relevance": 75,
+      "newness": 0,
+      "credibility": 46.9,
+      "composite": 41.53,
+      "scored_at": "2026-11-29T17:39:37+00:00"
+    },
+    "prior_art": "Pool claim 'gate-agent-prs-with-automated-checks' and the Chainguard microVM entry cover the generic idea; the reviewer isolation and lookup-or-drop check are less covered.",
+    "verified": true,
+    "verify_note": "Verifier found all lessons supported; vendor design description with no measured results.",
+    "related_claims": [],
+    "article_url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale",
+    "published": "2026-11-23",
+    "raw_path": "data/_raw/this-shit-is-hard-shipping-upstream-releases-at-d5a7745680.txt",
+    "source_id": "rss:https-www-chainguard-dev-unchained-rss-xml",
+    "source_rank": 46.9,
+    "discovered_via": "rss",
+    "source_name": "Chainguard Unchained",
+    "id": "chainguard-describes-how-scoped-agents-and-a-sep-290f565705",
+    "retrieved_at": "2026-11-29T17:39:36+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.work-efficiency",
+    "kind": "story",
+    "kind_reason": "Anthropic research publication on how companies adopt AI.",
+    "title": "Anthropic interviews 58 companies on AI adoption and work reorganization",
+    "source_url": "https://www.anthropic.com/research/working-with-ai",
+    "summary": "Anthropic interviewed 66 people at 58 enterprise customers about how they use AI. Interviewees mostly reported added output rather than cost cuts, and the highest-value uses came with changes to processes or roles. The sample is not random and value claims are mostly self-reported, so the findings are qualitative. The fetched text was cut off partway through the section on top-down automation.",
+    "lessons": [
+      {
+        "point": "Interviewees said AI mostly adds value by raising output, not by cutting costs. These are self-reported, qualitative views from a non-random sample of Anthropic customers.",
+        "excerpt": "Interviewees report that most uses of AI add value by increasing their output, rather than by cutting costs.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The more valuable deployments required changes to how work is done, such as AI review of every code commit. Light-touch uses that fit existing structures were rated lower in value.",
+        "excerpt": "Higher-value deployments tend to require changes to processes, like AI review of every code commit",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "When coding speeds up, other steps become the bottleneck, including code review, sales and strategic decision-making.",
+        "excerpt": "As coding speeds up, for example, other tasks—like code review, sales, and strategic decision-making—increasingly need to keep pace.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Most of the software that interviewees built with AI automated manual work rather than replacing purchased software.",
+        "excerpt": "Eighty percent of this software automated previously manual work",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Speeding up code generation moves the bottleneck to review and decisions, so plan the surrounding workflow, not just the agent.",
+    "tags": [
+      "ai-adoption",
+      "enterprise",
+      "coding-agents",
+      "bottlenecks",
+      "qualitative-study"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Plan for the review bottleneck when you speed up coding",
+      "detail": "Before rolling out coding agents widely, decide how code review and decisions will keep pace, for example AI review of every commit, because the study found faster coding shifts the bottleneck to those steps."
+    },
+    "scores": {
+      "novelty": 35,
+      "relevance": 40,
+      "newness": 0,
+      "credibility": 68.2,
+      "composite": 32.73,
+      "scored_at": "2026-11-25T07:34:04+00:00"
+    },
+    "prior_art": "No pool entry reports interview-based enterprise adoption findings; the claims on harness cost and parallel agents measure different things.",
+    "verified": true,
+    "related_claims": [],
+    "article_url": "https://www.anthropic.com/research/working-with-ai",
+    "published": "2026-11-23",
+    "raw_path": "data/_raw/working-with-ai-fd81001162.txt",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 68.2,
+    "discovered_via": "sitemap",
+    "source_name": "Anthropic Research",
+    "id": "anthropic-interviews-58-companies-on-ai-adoption-334b151d1b",
+    "retrieved_at": "2026-11-25T07:34:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "small-learned-projections-for-semantic-reversal-c02b9724fb",
+    "topic": "ai-research",
+    "domain": "air.context",
+    "kind": "story",
+    "related_claims": [
+      "hybrid-search-beats-pure-vector-for-most-domains",
+      "retrieval-quality-dominates-generation-quality-in-rag"
+    ],
+    "title": "Paper trains small projections so retrievers stop returning meaning-reversed near-copies",
+    "summary": "The paper shows that cosine search over E5-Large-v2 embeddings often ranks a near-copy document with a meaning-flipping edit (a trap) in the top 10. A small learned projection to 11 or 32 dimensions removes the declared traps in legal, medical, patent and financial tests while keeping most correct matches, and also shrinks the index about 90 times. The result holds only for the declared trap cases on the measured pools, and the accelerator is closed source.",
+    "lessons": [
+      {
+        "point": "Raw cosine similarity over a strong embedding model is highly vulnerable to near-copies that reverse meaning, which matters for legal, medical and financial retrieval.",
+        "excerpt": "raw cosine over E5-Large-v2 places B in the top-10 for 82-100% of queries at a pool of 5,000",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "The headline zero-trap result is scoped narrowly: declared cases only, measured pools, no probabilistic guarantee.",
+        "excerpt": "The claim is scoped to the declared cases on the measured pools, with no probabilistic bound",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Transfer is limited: a projection trained for one domain only partly helps in others, and correct-answer rate drops for reworded queries.",
+        "excerpt": "A projection transfers only partly to other domains, which we report in full.",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "Small per-domain or per-tenant projected indexes could replace one large vector store, at a large size saving.",
+        "excerpt": "a hardened, specialised index per domain or tenant is ~90x smaller and dimension-proportionally faster than the full embedding",
+        "confidence": 0.45,
+        "grounded": true
+      },
+      {
+        "point": "Reproducibility caveat: the recipe and trap sets are AGPL-licensed, but the speed accelerator is a reserved commercial component.",
+        "excerpt": "the accelerator's implementation is a reserved commercial component",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Embedding-only retrieval can surface documents that say the opposite; test your retriever with meaning-flipped near-copies before trusting it.",
+    "tags": [
+      "retrieval",
+      "embeddings",
+      "adversarial-retrieval",
+      "rag",
+      "negation",
+      "vector-search"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Add meaning-reversal trap pairs to your retrieval evals",
+      "detail": "For high-stakes RAG, build a small set of query, correct document and near-copy document with a negated or flipped fact, then check how often the trap lands in the top 10. If it does, add a reranker or exact-match check rather than relying on cosine alone. Treat this paper's zero-trap numbers as in-sample for the declared cases."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 35,
+      "newness": 0,
+      "credibility": 46.7,
+      "composite": 29.5,
+      "scored_at": "2026-11-27T17:43:02+00:00"
+    },
+    "prior_art": "ai-research.json claim 'hybrid-search-beats-pure-vector-for-most-domains' and archive.json 'Pair local and path-based diagnostics for embedding trust'; no prior entry on meaning-reversal traps in dense retrieval.",
+    "verified": true,
+    "article_url": "https://arxiv.org/abs/2611.31442",
+    "published": "2026-11-23",
+    "raw_path": "data/_raw/small-learned-projections-for-semantic-reversal-c02b9724fb.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 46.7,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "source_url": "https://arxiv.org/abs/2611.31442",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.models",
+    "kind": "story",
+    "title": "GLM-5.4 reaches Coding Plan users with vision and more quota",
+    "source_url": "https://x.com/MatthewBerman/status/2124753232480424259",
+    "tweet_url": "https://x.com/MatthewBerman/status/2124753232480424259",
+    "author": "@MatthewBerman",
+    "published": "2026-11-23",
+    "date": "2026-11",
+    "raw_path": "data/_raw/matthewberman-glm-5-4-66a9266cea.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "summary": "A quoted post says GLM-5.4 is now available to all GLM Coding Plan users, with new vision capabilities and stronger coding performance. Users with weekly quotas get 50% more quota than on GLM-5.3. The post gives no benchmarks.",
+    "takeaway": "A model release note with no measurements.",
+    "lessons": [
+      {
+        "point": "GLM-5.4 gives weekly-quota users 50% more quota than GLM-5.3.",
+        "excerpt": "For users with weekly quotas, GLM-5.4 now comes with 50% more quota compared to GLM-5.3.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "model-release",
+      "glm"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "None",
+      "detail": "Test it on your own tasks before changing a harness's model."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 25,
+      "newness": 5,
+      "credibility": 60.0,
+      "composite": 20.15,
+      "scored_at": "2026-12-23T17:53:08+00:00"
+    },
+    "verified": true,
+    "prior_art": "Routine model-release posts.",
+    "related_claims": [],
+    "id": "glm-5-4-reaches-coding-plan-users-with-vision-an-0a029fd408",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "title": "0xMovez promotes a T3 Code multi-model agent team setup",
+    "source_url": "https://x.com/0xMovez/status/2124889339444297905",
+    "tweet_url": "https://x.com/0xMovez/status/2124889339444297905",
+    "author": "@0xMovez",
+    "published": "2026-11-23",
+    "date": "2026-11",
+    "raw_path": "data/_raw/0xmovez-t3-code-founder-shared-an-11-page-pdf-wi-0077a92bc7.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "summary": "A post says the T3 Code founder shared an 11-page PDF on a multi-agent setup in which one model writes the spec, another builds, and a bot files tasks over MCP. The quoted course promises a six-step build with 14 prompts. The post gives no results, measurements or code.",
+    "takeaway": "This is promotional: nothing here is evidence that a multi-model team beats a single agent.",
+    "lessons": [
+      {
+        "point": "The setup routes tasks into T3 Code through MCP, with one model writing the spec and another building.",
+        "excerpt": "Grok Bot files tasks into T3 Code over MCP",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "multi-agent",
+      "mcp",
+      "t3-code"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Skip until it shows measured results",
+      "detail": "Treat this as a pointer to a course, not as guidance, and do not copy the setup without a measured comparison."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 20,
+      "newness": 5,
+      "credibility": 60.0,
+      "composite": 18.65,
+      "scored_at": "2026-12-23T17:53:08+00:00"
+    },
+    "verified": true,
+    "prior_art": "Many existing spec-then-build multi-agent harness write-ups; no measurements here.",
+    "related_claims": [],
+    "id": "0xmovez-promotes-a-t3-code-multi-model-agent-tea-d52ab4e34e",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.alignment",
+    "kind": "story",
+    "title": "Citizen Lab researchers warn AI bias and predictive policing can harm people",
+    "source_url": "https://citizenlab.ca/who-does-ai-listen-to/",
+    "article_url": "https://citizenlab.ca/who-does-ai-listen-to/",
+    "published": "2026-11-23",
+    "date": "2026-11",
+    "raw_path": "data/_raw/who-does-ai-listen-to-e9d6ebf691.txt",
+    "source_id": "rss:https-citizenlab-ca-feed",
+    "source_rank": 69.6,
+    "discovered_via": "rss",
+    "source_name": "The Citizen Lab",
+    "summary": "Citizen Lab's Emile Dirks and Mohamed Ahmed appear in a Radio Free Asia video series on AI bias. Dirks says predictive policing can lead to false accusations, and Ahmed says training data can reinforce biases and that AI output should be fact-checked. The page links to the interviews and gives no data.",
+    "takeaway": "A general commentary: check AI output before acting on it, especially in high-stakes uses.",
+    "lessons": [
+      {
+        "point": "Dirks warns that AI mistakes in predictive policing can put people at risk of false accusations.",
+        "excerpt": "using it for predictive policing could put people at risk of being falsely accused of crimes",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "bias",
+      "predictive-policing"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Fact-check AI output in high-stakes use",
+      "detail": "Do not take AI answers at face value where a mistake harms a person; add a human check."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 15,
+      "newness": 5,
+      "credibility": 69.6,
+      "composite": 18.59,
+      "scored_at": "2026-12-23T17:53:08+00:00"
+    },
+    "verified": true,
+    "prior_art": "Widely repeated AI-bias commentary; no new finding.",
+    "related_claims": [],
+    "id": "citizen-lab-researchers-warn-ai-bias-and-predict-fe46edb41f",
+    "retrieved_at": "2026-11-23T17:44:08+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]
