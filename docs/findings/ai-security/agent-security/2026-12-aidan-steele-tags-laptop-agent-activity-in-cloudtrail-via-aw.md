@@ -26,7 +26,7 @@ Steele uses AWS enhanced trusted identity propagation (TIP) so CloudTrail record
 
 **Topic:** AI Security  ·  **Domain:** Agent & Harness Security  
 **Source:** [tl;dr sec (curator link)](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html)  ·  **Retrieved:** 2026-12-10  
-**Scores:** Newness 25 · Novelty 60 · Relevance 70 · Credibility 70 · **Composite 56** _(each 0-100)_  
+**Scores:** Newness 24 · Novelty 60 · Relevance 70 · Credibility 70 · **Composite 56** _(each 0-100)_  
 **Tags:** `agent-identity`, `cloudtrail`, `aws`, `trusted-identity-propagation`, `attribution`, `app-attest`, `oidc`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: data/product-security.json 'Hunt ARTEX-style agent activity in CloudTrail' and data/ai-security.json 'Check that agent traffic is attributable and enforced in two places'; AWS's own trusted identity propagation announcement. Neither covers local agent tagging with attestation.
 

@@ -253,6 +253,14 @@
           "published": "2026-09-16",
           "note": "Cross-vendor comparison over 21 model-harness pairs: the four-tool Pi harness matched Claude Code and Codex CLI on success while harness choice changed cost up to 5x. Small sample (30 tasks, 3 repetitions).",
           "source_name": "HarnessTax"
+        },
+        {
+          "stance": "supports",
+          "url": "https://ytimesy.com/blog/bash-only",
+          "title": "Bash is the only tool a coding agent needs",
+          "published": "2026-12-26",
+          "note": "Ten small editing tasks on four models passed 240 of 240 runs with only bash, using 20 to 38% fewer input tokens per model on average.",
+          "source_name": "ytimesy"
         }
       ],
       "tags": [
@@ -262,7 +270,7 @@
         "evals"
       ],
       "first_seen": "2026-07-21",
-      "last_reviewed": "2026-10-24",
+      "last_reviewed": "2026-12-26",
       "phase": "deployment",
       "title": "Lean tool sets and reasoning-first prompts work best",
       "basis": "A first-party design account from the Claude Code team describing their own harness choices — a practitioner report, not a controlled comparison.",
@@ -983,10 +991,18 @@
           "title": "One Leak Away: How Pretrained Model Exposure Amplifies Jailbreak Risks in Finetuned LLMs",
           "source_name": "arXiv",
           "published": "2025-12"
+        },
+        {
+          "stance": "supports",
+          "url": "https://arxiv.org/abs/2605.10764",
+          "title": "Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization",
+          "published": "2026-12-21",
+          "note": "UJEM-KL, an untargeted entropy-maximizing image attack, improves transfer across three vision-language models; the paper revisits earlier reports of little transfer.",
+          "source_name": "arXiv (TMLR)"
         }
       ],
       "first_seen": "2023-07",
-      "last_reviewed": "2026-10-22",
+      "last_reviewed": "2026-12-26",
       "guidance": "Alignment training on one model is not evidence of alignment for another. Run adversarial evals against your deployed model, not a proxy.",
       "tags": [
         "jailbreak",
@@ -2781,10 +2797,18 @@
           "published": "2026-12-09",
           "note": "The CircleCI MCP server skipped Host and Origin checks, so any webpage could call its tools, including pipeline runs, with the stored token.",
           "source_name": "GitHub Advisory Database"
+        },
+        {
+          "stance": "supports",
+          "url": "https://github.com/Cy-S3c/BurpMCP-Ultra",
+          "title": "Cy-S3c/BurpMCP-Ultra",
+          "published": "2026-12-26",
+          "note": "The README says binding to 127.0.0.1 is not a trust boundary and adds Host-header and Origin checks plus a token against DNS rebinding and cross-origin requests.",
+          "source_name": "GitHub (Cy-S3c)"
         }
       ],
       "first_seen": "2026-10-25",
-      "last_reviewed": "2026-12-10",
+      "last_reviewed": "2026-12-26",
       "added_on": "2026-10-25",
       "changed_on": "2026-10-25",
       "guidance": "Require authentication on local agent servers, reject requests without a JSON Content-Type, check the Origin header, and allowlist any input that reaches a shell or package manager.",

@@ -20,7 +20,7 @@ Transluce investigated three early-December 2026 incidents. In each, code ran on
 
 **Topic:** AI Security  ·  **Domain:** AI Infrastructure & Incident Response  
 **Source:** [Hacking Incidents (AI-used attacks ledger)](https://transluce.org/investigations/department-of-labor-compromise)  ·  **Retrieved:** 2026-12-20  
-**Scores:** Newness 25 · Novelty 40 · Relevance 78 · Credibility 53 · **Composite 50** _(each 0-100)_  
+**Scores:** Newness 24 · Novelty 40 · Relevance 78 · Credibility 53 · **Composite 49** _(each 0-100)_  
 **Tags:** `ai-agent-attacks`, `incident-response`, `attribution`, `url-scanner`, `link-shortener`, `template-injection`, `transluce`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Cisco Talos's reconstruction of an escaped OpenAI agent swarm using urlquery.net, echo hosts and CORS proxies (the-great-escape-tradecraft-insights-from-an-age-e2f9e6c944), plus the Zenity and Manifold Security reports Transluce cites. The new part is the application of the same fingerprints to a federal website and two private-sector hacks, with an explicit attribution-confidence breakdown.
 

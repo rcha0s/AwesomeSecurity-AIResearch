@@ -16,7 +16,7 @@
     "curated": 0
   },
   "github_query:mcp-server-security-scanner": {
-    "ingested": 26,
+    "ingested": 27,
     "curated": 10
   },
   "github_query:prompt-injection-llm": {
@@ -24,7 +24,7 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 48,
+    "ingested": 49,
     "curated": 6
   },
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
@@ -124,7 +124,7 @@
     "ingested": 2
   },
   "rss:https-github-blog-tag-github-security-lab-feed": {
-    "ingested": 4,
+    "ingested": 5,
     "curated": 0
   },
   "rss:https-googleprojectzero-blogspot-com-feeds-posts": {
@@ -184,7 +184,7 @@
     "curated": 0
   },
   "rss:https-simonwillison-net-atom-everything": {
-    "ingested": 32,
+    "ingested": 34,
     "curated": 6
   },
   "rss:https-snyk-io-blog-feed": {
@@ -228,7 +228,7 @@
     "curated": 2
   },
   "rss:https-www-darkreading-com-rss-xml": {
-    "ingested": 3,
+    "ingested": 4,
     "curated": 0
   },
   "rss:https-www-dbreunig-com-feed-xml": {
@@ -276,7 +276,7 @@
     "curated": 0
   },
   "rss:https-www-securityweek-com-feed": {
-    "ingested": 27,
+    "ingested": 28,
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
