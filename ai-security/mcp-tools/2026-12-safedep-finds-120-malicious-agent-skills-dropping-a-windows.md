@@ -26,7 +26,7 @@ SafeDep found 10 GitHub repositories listed on skills.sh, each with 12 skills, t
 
 **Topic:** AI Security  ·  **Domain:** MCP, Tools & Skills  
 **Source:** [SafeDep](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer)  ·  **Retrieved:** 2026-12-21  
-**Scores:** Newness 25 · Novelty 50 · Relevance 85 · Credibility 52 · **Composite 55** _(each 0-100)_  
+**Scores:** Newness 24 · Novelty 50 · Relevance 85 · Credibility 52 · **Composite 54** _(each 0-100)_  
 **Tags:** `agent-skills`, `skills-sh`, `infostealer`, `supply-chain`, `windows`  
 **Also reported by:** [The Hacker News](https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html) _(+1 corroborating)_  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: JFrog's LeaderboardCoup report on the same campaign and the TrojanPony trojanized-skills item; this post adds the trigger files, the fake @tsconfig/strictest package and the timeline of one repository.

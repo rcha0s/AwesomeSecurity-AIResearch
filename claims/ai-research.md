@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_36 current · 3 contested · 2 superseded · 1 refuted · updated 2026-12-25_
+_36 current · 3 contested · 2 superseded · 1 refuted · updated 2026-12-26_
 
 [← Claim index](README.md) · [AI Research findings feed](../ai-research/README.md) · [Home](../README.md)
 
@@ -153,12 +153,13 @@ Coding-agent harnesses work better with few distinct tools and a lean system pro
 
 _Tags: `harness`, `agents`, `prompting`, `evals`_
 
-<details><summary>Evidence (2)</summary>
+<details><summary>Evidence (3)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [How the Claude Code team designs its harness](https://simonwillison.net/2026/Jul/21/cat-and-thariq/) | Jul 21, 2026 |
 | supports | [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://harnesstax.github.io/) | Sep 16, 2026 |
+| supports | [Bash is the only tool a coding agent needs](https://ytimesy.com/blog/bash-only) | Dec 26, 2026 |
 
 </details>
 

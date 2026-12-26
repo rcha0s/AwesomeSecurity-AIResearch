@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--25-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-31-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--26-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-30-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -20,7 +20,7 @@ _Your focus areas, last 7 days: most areas matched first, then newest._
 
 1. **[SafeDep finds 120 malicious agent skills dropping a Windows stealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=safedep-finds-120-malicious-agent-skills-droppin-ec7c7875f6#week)** · _AI Security · Dec 21, 2026 · 2 sources_
 2. **[StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=leaderboardcoup-fake-skills-on-skills-sh-drop-a-13b24d1b39#week)** · _AI Security · Dec 22, 2026 · 3 sources_
-3. **[OpenAI releases GPT-6.2 Cyber, a binary-analysis model limited to Daybreak Red customers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-releases-gpt-6-2-cyber-a-binary-analysis-e34a2e4fcd#week)** · _AI Security · Dec 22, 2026 · 2 sources_
+3. **[MASIF extends information-flow control to multi-agent LLM systems against prompt infection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=masif-extends-information-flow-control-to-multi-e819013bf5#week)** · _AI Security · Dec 22, 2026 · 2 sources_
 
 ## What to learn
 
@@ -34,16 +34,16 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
 1. **[Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week)** · _Product Security · Dec 22, 2026 · 4 sources_
-2. **[Linux kernel TCP flaw rated 9.8 lacks fixes in Ubuntu and RHEL](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9#week)** · _Product Security · Dec 18, 2026 · 4 sources_
-3. **[Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week)** · _Product Security · Dec 21, 2026 · 3 sources_
+2. **[Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week)** · _Product Security · Dec 21, 2026 · 3 sources_
+3. **[OpenAI draft safety cases for RL training allow no chain-of-thought in graders](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week)** · _AI Security · Dec 22, 2026 · 2 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Node.js 26 JSON.parse flaw lets attackers crash servers, maybe run code](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week)** · _Product Security · Dec 18, 2026 · 3 sources_
-2. **[OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week)** · _AI Security · Dec 21, 2026 · 2 sources_
-3. **[OpenAI draft safety cases for RL training allow no chain-of-thought in graders](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week)** · _AI Security · Dec 22, 2026 · 2 sources_
+1. **[OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week)** · _AI Security · Dec 21, 2026 · 2 sources_
+2. **[Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week)** · _Product Security · Dec 22, 2026 · 2 sources_
+3. **[Researcher chains Google Messages attachment bug into zero-click code execution](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-chains-google-messages-attachment-bug-d7baf8f1f2#week)** · _Product Security · Dec 21, 2026 · 2 sources_
 
 ## Claim changes
 
@@ -81,4 +81,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-25 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-26 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>

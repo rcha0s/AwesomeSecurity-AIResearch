@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-12-25",
+    "generated": "2026-12-26",
     "library_days": 120,
     "subcategories": [
       {
@@ -58,15 +58,15 @@
     ],
     "watch_min_relevance": 60.0,
     "counts": {
-      "cost-efficiency": 9,
+      "cost-efficiency": 10,
       "work-efficiency": 2,
       "speed-latency": 1,
       "reliability": 1,
-      "context-memory": 1,
+      "context-memory": 2,
       "tools-interfaces": 2,
       "orchestration": 1,
-      "harness-evals": 7,
-      "harness-design": 6
+      "harness-evals": 6,
+      "harness-design": 5
     },
     "claims": [
       {
@@ -435,6 +435,69 @@
     ]
   },
   "items": [
+    {
+      "id": "ytimesy-finds-coding-agents-pass-edit-tasks-with-d76c0049e8",
+      "title": "ytimesy finds coding agents pass edit tasks with only a bash tool",
+      "summary": "Before you give a harness read, write and edit tools, test whether bash alone passes your tasks for fewer tokens.",
+      "content_text": "The author of the ytimesy coding agent ran ten small editing tasks on four models, once with read, write, edit and bash tools and once with only bash. Every run passed both ways, and bash-only used 20 to 38% fewer input tokens. In his own Claude Code history, Opus 5.6 (data from December 21) made 0.3% of its file changes with the edit tool, and none on code.",
+      "date_published": "2026-12-26T00:00:00Z",
+      "tags": [
+        "Cost efficiency",
+        "tool-use",
+        "harness",
+        "token-cost",
+        "bash"
+      ],
+      "_stream": {
+        "subcategory": "cost-efficiency",
+        "tier": "watch",
+        "domain": "air.tooling",
+        "source": "@hkpatel via Hacker News",
+        "takeaway": "Before you give a harness read, write and edit tools, test whether bash alone passes your tasks for fewer tokens.",
+        "action": {
+          "type": "harness",
+          "title": "Trial a bash-only tool list",
+          "detail": "Rerun your own editing tasks with read, write and edit removed and the bash tool described as also reading and changing files. Compare pass rate and input tokens before and after."
+        },
+        "related_claims": [
+          "few-distinct-tools-beat-many",
+          "retest-harness-scaffolding-on-model-change"
+        ],
+        "detail": null,
+        "on_site": false
+      },
+      "url": "https://ytimesy.com/blog/bash-only"
+    },
+    {
+      "id": "github-s-qubot-analytics-agent-learns-between-re-d6a309b671",
+      "title": "GitHub's Qubot analytics agent learns between requests with two automated loops",
+      "summary": "Mine your agent's own session logs and users' proven work for reusable context, and filter hard so noise does not crowd the context.",
+      "content_text": "GitHub added two automated learning loops to Qubot, its in-house data analytics agent. A nightly job turns proven, deduplicated queries from query history into a searchable library, and a weekly job reads session logs and opens pull requests that fix recurring failures. In GitHub's offline tests, the library raised accuracy on hard questions by about 20 percentage points with no meaningful slowdown.",
+      "date_published": "2026-12-22T00:00:00Z",
+      "tags": [
+        "Context and memory",
+        "self-improving-agents",
+        "session-logs",
+        "context",
+        "evals"
+      ],
+      "_stream": {
+        "subcategory": "context-memory",
+        "tier": "watch",
+        "domain": "air.context",
+        "source": "GitHub Security Lab",
+        "takeaway": "Mine your agent's own session logs and users' proven work for reusable context, and filter hard so noise does not crowd the context.",
+        "action": {
+          "type": "harness",
+          "title": "Add an offline log-mining loop",
+          "detail": "Schedule a job that groups repeated errors and user corrections in agent session logs and opens one pull request per recurring pattern against the agent's skills or docs."
+        },
+        "related_claims": [],
+        "detail": null,
+        "on_site": false
+      },
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+    },
     {
       "id": "anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab",
       "title": "Anthropic reports its researchers' agent spend grew about 100 times in 2026",
@@ -1402,70 +1465,6 @@
         "on_site": false
       },
       "url": "https://openai.com/index/introducing-the-agents-api"
-    },
-    {
-      "id": "when-context-gets-root-instruction-privilege-esc-6fe71d0c",
-      "title": "When Context Gets Root: Instruction Privilege Escalation in LLM Harnesses",
-      "summary": "How a harness assembles context is a privilege boundary; if it can promote untrusted data, model-side instruction hierarchy provides little protection.",
-      "content_text": "Model-side instruction hierarchy assigns privilege by source, but the agent harness reassembles context each turn and can silently promote low-privilege attacker content into a higher instruction level. The authors call this 'instruction privilege escalation' and achieve all 13 attack objectives (confidentiality, integrity, availability, RCE) across six coding-agent harnesses, even under automatic permission review.",
-      "date_published": "2026-08-27T00:00:00Z",
-      "tags": [
-        "Harness design",
-        "llm-agents",
-        "harness-security",
-        "instruction-hierarchy",
-        "privilege-escalation",
-        "coding-agents",
-        "prompt-injection"
-      ],
-      "_stream": {
-        "subcategory": "harness-design",
-        "tier": "vetted",
-        "domain": "air.agents",
-        "source": "arXiv cs.CR",
-        "takeaway": "How a harness assembles context is a privilege boundary; if it can promote untrusted data, model-side instruction hierarchy provides little protection.",
-        "action": {
-          "type": "takeaway",
-          "title": "Preserve provenance labels through harness context assembly",
-          "detail": "Audit how your agent harness concatenates system prompts, tool outputs, files, memory, and scheduled tasks; ensure untrusted content keeps its low-privilege label end-to-end and cannot be relocated into higher-trust sections, and test with attacker-controlled tool/file content aiming for RCE and exfiltration objectives."
-        },
-        "related_claims": [],
-        "detail": null,
-        "on_site": false
-      },
-      "url": "https://arxiv.org/abs/2608.27299"
-    },
-    {
-      "id": "redevoagent-automatic-red-teaming-agent-with-exp-f0ca5c22",
-      "title": "RedEvoAgent: Automatic Red-Teaming Agent with Experience-Driven Skill Evolution",
-      "summary": "Effective automated red-teaming of agent harnesses should evolve reusable, attributable attack skills rather than replay fixed attacks or full trajectories.",
-      "content_text": "Because LLM agents in product execution harnesses turn jailbreaks into harmful tool use and persistent state changes, red-teaming must target harnesses, not just text output. RedEvoAgent is a black-box red-teaming agent that distills cross-case attack trajectories into a concise human-readable 'attack skill' which evolves via tool-effectiveness profiling, Deciding-Tool Attribution, and a validation ratchet that keeps only improving updates.",
-      "date_published": "2026-08-27T00:00:00Z",
-      "tags": [
-        "Evaluating harnesses",
-        "red-teaming",
-        "jailbreak",
-        "llm-agents",
-        "harness-security",
-        "skill-evolution",
-        "black-box"
-      ],
-      "_stream": {
-        "subcategory": "harness-evals",
-        "tier": "vetted",
-        "domain": "air.evals",
-        "source": "arXiv cs.CR",
-        "takeaway": "Effective automated red-teaming of agent harnesses should evolve reusable, attributable attack skills rather than replay fixed attacks or full trajectories.",
-        "action": {
-          "type": "takeaway",
-          "title": "Red-team the harness, not just the model",
-          "detail": "Adopt an evolving-skill red-team loop that profiles which jailbreak tools actually decide success (tool attribution), distills wins into concise reusable skills, and gates updates behind a validation ratchet; evaluate transfer across multiple target harnesses and attacker models to estimate real-world risk."
-        },
-        "related_claims": [],
-        "detail": null,
-        "on_site": false
-      },
-      "url": "https://arxiv.org/abs/2608.27439"
     }
   ]
 }

@@ -25,7 +25,7 @@ Security firm Calif found that a certificate parsing bug in Apple's BoringSSL bu
 
 **Topic:** Product Security  ·  **Domain:** Mobile & Device Security  
 **Source:** [The Hacker News](https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html)  ·  **Retrieved:** 2026-12-25  
-**Scores:** Newness 25 · Novelty 68 · Relevance 70 · Credibility 44 · **Composite 54** _(each 0-100)_  
+**Scores:** Newness 24 · Novelty 68 · Relevance 70 · Credibility 44 · **Composite 54** _(each 0-100)_  
 **Tags:** `ios`, `airdrop`, `boringssl`, `certificate-validation`, `cve-2026-114015`, `calif`, `consent-bypass`, `zero-click`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Apple fixes iOS flaw possibly exploited, but not the public sandbox escape; no prior AirDrop entry. Loose analogue: Canonical LXD and MicroCloud accepted forged client certificate chains.
 
