@@ -286,7 +286,7 @@ phase_pre() {
     data/analysis_out.json data/editorial_out.json data/story_shortlist.json data/story_verdicts.json \
     data/_story_outcomes.md data/_merge_outcomes.json data/_scan_backlog.json \
     data/_editorial_outcomes.md data/_analysis_draft.json data/_readability_outcomes.md \
-    data/_cross_review_outcomes.md
+    data/_cross_review_outcomes.md data/_scan_lane_outcomes.md
   local rc=0 run_id
   run_id="${SCAN_RUN_ID:-$RUNNER-$(date -u +%Y%m%dT%H%M%SZ)-$$}"
   check_and_reserve "$run_id" || rc=$?
@@ -415,7 +415,7 @@ phase_post() {
   # promotions and removals), never the model's word for them.
   local record
   for record in data/_story_outcomes.md data/_editorial_outcomes.md data/_readability_outcomes.md \
-    data/_cross_review_outcomes.md; do
+    data/_scan_lane_outcomes.md data/_cross_review_outcomes.md; do
     if [[ -f "$record" ]]; then body+=$'\n\n'"$("$PY" scripts/scrub.py "$record" "")"; fi
   done
   # The readability rewrite is fact-checked against the pre-rewrite draft.

@@ -542,7 +542,7 @@ profile is unavailable, so a closed Chrome never fails a scan.
 - **Read-only, in its own tab.** It drives the Interceptor CLI (arg arrays, never a
   shell string) in the `interceptor-test` profile and the `x-list` tab group, and pins
   every call after `open` to its own tab id with `--tab`. The only verbs it can run are
-  `open`, `read`, `links`, `scroll down` and `tab close`, enforced in `build_command`
+  `open`, `read`, `links`, `scroll down`, `tab close`, `query` and `html` (posts only), enforced in `build_command`
   and tested; it never clicks, types, evals, posts, likes, follows or replies. The
   profile is signed into Rohan's main X account, so the lane stays read-only.
 - **24-hour lookback, hard** (`x_list.lookback_hours`). A post is dated by its status id
@@ -565,6 +565,12 @@ profile is unavailable, so a closed Chrome never fails a scan.
   job `scripts/install_launchd.sh --xlist` (`--uninstall-xlist` removes it) runs
   `--collect` every 3 hours from the runner clone, with the same local-only refusals,
   never activating the tab, logging `[x-list]` lines to `data/_scan.log`.
+- **How a post is read (2026-12-26).** X leaves the posts out of a background tab's page
+  text, so when the text holds none the lane finds the post elements with `query` and
+  reads each with `html` (the selector and the ref shape are pinned in `build_command`).
+  A page that opens and yields no post logs `X list: WARNING ...`, and in a scan the same
+  line goes into the PR body (`data/_scan_lane_outcomes.md`): from 2026-12-22 the lane had
+  read 0 posts for four days without saying so.
 - **Hardening.** `open` is limited to an `https://x.com/i/lists/<id>` URL with only
   `--text-only`, `--full`, `--json` and `--timeout <int>` (`--activate` is refused). The tab
   id is read from `open --json` (`data.tabId`) or the first output line only, never the

@@ -213,7 +213,7 @@ def test_main_soft_fails_when_the_profile_is_unavailable(monkeypatch, capsys, sa
 
 # --- Read-only enforcement -----------------------------------------------------
 def test_the_verb_allowlist_is_read_only():
-    assert xl.ALLOWED_VERBS == {"open", "read", "links", "scroll", "tab"}
+    assert xl.ALLOWED_VERBS == {"open", "read", "links", "scroll", "tab", "query", "html"}
     forbidden = ["click", "type", "act", "keys", "eval", "navigate", "select", "check", "drag"]
     for verb in forbidden:
         with pytest.raises(ValueError, match="not allowed"):
@@ -231,6 +231,248 @@ def test_scroll_and_tab_are_narrowed_and_pinned_to_our_tab():
     assert cmd[-2:] == ["--tab", "42"]
     assert cmd[cmd.index("--context") + 1] == "interceptor-test"
     assert cmd[cmd.index("--group") + 1] == "x-list"
+
+
+def test_query_and_html_only_read_the_lists_posts():
+    ok = xl.build_command("query", [xl.POST_CSS, "--json"], xl.DEFAULTS, "42")
+    assert ok[1] == "query" and ok[-2:] == ["--tab", "42"]
+    assert xl.build_command("html", ["e12"], xl.DEFAULTS, "42")[1:3] == ["html", "e12"]
+    for verb, args in (
+        ("query", ["button", "--json"]),
+        ("query", [xl.POST_CSS]),
+        ("html", ["button:Post"]),
+        ("html", ["e1", "--main"]),
+        ("html", ["e1\n"]),
+        ("html", []),
+    ):
+        with pytest.raises(ValueError, match="limited to"):
+            xl.build_command(verb, args, xl.DEFAULTS, "42")
+    for verb, args in (("query", [xl.POST_CSS, "--json"]), ("html", ["e1"])):
+        with pytest.raises(ValueError, match="own tab"):
+            xl.build_command(verb, args, xl.DEFAULTS, None)
+
+
+# --- Posts read from their own elements (a background tab's text has none) -------
+def article(sid: str, age: str = "2h", inner: str = "", handle: str = "dev_tooling") -> str:
+    return (
+        '<article role="none"><div><a href="/alpha_papers">Alpha Papers reposted</a></div>'
+        f'<article><div><a tabindex="-1" href="/{handle}/status/{sid}"></a>'
+        f'<a href="/{handle}"><div>Dev Tooling</div></a><a href="/{handle}"><span>@{handle}</span></a>'
+        f'<span><a href="/{handle}/status/{sid}">{age}</a><script>window.x?.run("t", {{"a":1}});'
+        "</script></span><button><span>More</span></button></div>"
+        f'<div lang="en"><span>A coding agent &amp; its harness{inner}</span></div>'
+        f'<a href="/{handle}/status/{sid}/photo/1"></a>'
+        "<div><button><svg><path></path></svg><span>12</span></button></div></article></article>"
+    )
+
+
+def test_a_post_is_read_from_its_own_element():
+    link = f' <a href="{TCO}">example.org/post</a> by <a href="/someone">@someone</a>'
+    post = xl.parse_article(article(HARNESS_ID, inner=link))
+    assert (post.handle, post.age, post.status_id) == ("dev_tooling", "2h", HARNESS_ID)
+    assert post.text == "A coding agent & its harness example.org/post by @someone"
+    assert post.links == [TCO]
+
+
+def test_a_quoted_post_folds_into_the_post_that_quotes_it():
+    quote = f'<div>Quote A @quote_a</div><a href="/quote_a/status/{NOTEBOOK_ID}">Dec 24</a><div>old</div>'
+    post = xl.parse_article(article(HARNESS_ID, inner=quote))
+    assert post.status_id == HARNESS_ID and "[quoting @quote_a]\nold" in post.text
+
+
+def test_a_quoted_posts_link_is_never_the_parents_citation():
+    own = f'<a href="{TCO}">example.org/post</a>'
+    quote = (
+        f'<a href="/quote_a/status/{NOTEBOOK_ID}">3h</a><a href="https://quoted.example/x">q</a>'
+    )
+    assert xl.parse_article(article(HARNESS_ID, inner=own + quote)).links == [TCO]
+    assert xl.parse_article(article(HARNESS_ID, inner=quote)).links == []
+
+
+def test_a_quoted_author_never_stands_in_for_the_parent():
+    """The parent's own link has no text and the quote's has an age: skip the post."""
+    quote = '<article><a href="/quote/status/222">3h</a>quoted words</article>'
+    assert xl.parse_article(f'<article><a href="/own/status/111"></a>{quote}</article>') is None
+    twice = '<a href="/own/status/111"></a><a href="/own/status/111">3h</a>words'
+    assert xl.parse_article(f"<article>{twice}</article>").status_id == "111"
+
+
+def test_xs_quote_card_is_a_quote():
+    """The card as X renders it (captured 2026-12-26): an empty link, then a nested
+    post whose time is plain text."""
+    own = f'<a href="{TCO}">example.org/post</a>'
+    card = (
+        f'</span></div><div role="link"><a aria-hidden="true" href="/quote_a/status/{NOTEBOOK_ID}"'
+        ' tabindex="-1"></a><article><div><span><div dir="auto">Quote A</div></span><span><span'
+        ' dir="ltr">@quote_a</span></span><span><span>2h</span><script>window.x("t")</script>'
+        '</span></div><div lang="en"><span>old news <a href="https://quoted.example/x">q</a>'
+        "</span></div></article></div><div><span>"
+    )
+    post = xl.parse_article(article(HARNESS_ID, inner=own + card))
+    assert (post.handle, post.status_id, post.links) == ("dev_tooling", HARNESS_ID, [TCO])
+    assert "[quoting @quote_a]\nQuote A" in post.text and "old news" in post.text
+    empty_at_the_end = '<a href="/a/status/1">1h</a><a href="/b/status/2"></a>'
+    assert xl.parse_article(empty_at_the_end).status_id == "1"
+
+
+@pytest.mark.parametrize("reply", ["not json", "{}", '{"data": null}', None])
+def test_a_failed_post_lookup_is_reported_and_keeps_the_posts(monkeypatch, capsys, reply):
+    """The first pass reads a post; the second pass's lookup fails."""
+    lookups = iter([json.dumps({"data": {"elements": [{"ref": "e1"}]}}), reply])
+
+    def fake(verb, args, cfg, tab=None):
+        if verb == "open":
+            return json.dumps({"data": {"tabId": 5, "text": "Home"}})
+        if verb == "query":
+            out = next(lookups)
+            if out is None:
+                raise xl.Skip("interceptor query failed: TimeoutExpired")
+            return out
+        if verb == "links":
+            return json.dumps({"data": links()})
+        return article(HARNESS_ID) if verb == "html" else "Home"
+
+    monkeypatch.setattr(xl, "interceptor", fake)
+    found = xl.read_list_posts(xl.DEFAULTS, NOW - timedelta(days=4000), sleep=lambda s: None)
+    assert [p.status_id for p in found] == [HARNESS_ID]
+    assert "read cut short" in capsys.readouterr().out
+
+
+def test_an_element_without_a_time_link_is_not_a_post():
+    assert xl.parse_article("<article><a href='https://ads.example/x'>Ad</a></article>") is None
+
+
+def _background_tab(monkeypatch, html: str | None):
+    """Interceptor as it is since 2026-12-22: page text and links, but no post text."""
+
+    def fake(verb, args, cfg, tab=None):
+        xl.build_command(verb, args, cfg, tab)  # every call must pass the real allowlist
+        if verb == "open":
+            return json.dumps({"data": {"tabId": 5, "text": "Home\nAI Researchers\nTimeline"}})
+        if verb == "links":
+            return json.dumps({"data": links()})
+        if verb == "query":
+            found = [{"index": 0, "ref": "e1", "tag": "article"}] if html else []
+            return json.dumps({"success": True, "data": {"count": len(found), "elements": found}})
+        return html if verb == "html" else "Home\nAI Researchers\nTimeline"
+
+    monkeypatch.setattr(xl, "interceptor", fake)
+    monkeypatch.setattr(xl.time, "sleep", lambda s: None)
+    monkeypatch.setattr(xl, "check_version", lambda: None)
+    for name in xl.SKIP_ENV:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("SCAN_RUNNER", "local")
+
+
+def test_a_background_tab_still_yields_its_posts(monkeypatch):
+    _background_tab(monkeypatch, article(HARNESS_ID))
+    found = xl.read_list_posts(xl.DEFAULTS, NOW - timedelta(hours=24), sleep=lambda s: None)
+    assert [(p.handle, p.status_id) for p in found] == [("dev_tooling", HARNESS_ID)]
+
+
+def test_a_read_that_finds_no_post_is_said_out_loud(monkeypatch, capsys, sandbox):
+    record = common.DATA_DIR / "_scan_lane_outcomes.md"
+    _background_tab(monkeypatch, None)
+    assert xl.main(["--collect"]) == 0
+    assert xl.BLIND in capsys.readouterr().out and not record.exists()
+    assert xl.main([]) == 0
+    assert xl.BLIND in capsys.readouterr().out and xl.BLIND in record.read_text()
+
+
+def test_the_blind_note_reaches_the_scan_pr():
+    script = (Path(__file__).parent.parent / "scripts" / "run_scan.sh").read_text()
+    note = "data/_scan_lane_outcomes.md"
+    pre = script[script.index("\nphase_pre() {") :]
+    cleared = pre[pre.index("rm -f ") : pre.index("local rc=0 run_id")]
+    assert note in cleared and pre.index(note) < pre.index('for ing in "${INGESTORS[@]}"')
+    at = script.index("  for record in ")
+    loop = script[at : script.index("\n  done", at)]
+    assert note in loop[: loop.index("; do")] and 'scrub.py "$record"' in loop
+
+
+def test_one_unreadable_post_never_costs_the_others(monkeypatch):
+    def fake(verb, args, cfg, tab=None):
+        if verb == "query":
+            return json.dumps({"data": {"elements": [{"ref": r} for r in ("e1", "e2", "e3")]}})
+        if args == ["e1"]:
+            raise xl.Skip("interceptor html failed")
+        bad_link = '<a href="https://[bad/x">y</a>'
+        return article(HARNESS_ID, inner=bad_link if args == ["e2"] else "")
+
+    monkeypatch.setattr(xl, "interceptor", fake)
+    found = xl.read_articles(xl.DEFAULTS, "5")
+    assert HARNESS_ID in [p.status_id for p in found]
+
+
+def test_a_hung_browser_cannot_outlast_the_read_budget(monkeypatch, capsys):
+    """Every call but the open hangs until its own timeout; the clock only moves with them."""
+    clock = {"now": 1000.0}
+    closed: list[float] = []
+
+    def fake_run(argv, timeout, **kw):
+        if argv[1] == "open":
+            out = json.dumps({"data": {"tabId": 5, "text": page()}})
+            return subprocess.CompletedProcess(argv, 0, stdout=out, stderr="")
+        clock["now"] += timeout
+        if argv[1] == "tab":
+            closed.append(timeout)
+        raise subprocess.TimeoutExpired(argv, timeout)
+
+    monkeypatch.setattr(xl.shutil, "which", lambda name: "/bin/interceptor")
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(xl.time, "monotonic", lambda: clock["now"])
+    assert xl.read_list_posts(xl.DEFAULTS, NOW - timedelta(hours=24), sleep=lambda s: None) == []
+    assert "read cut short" in capsys.readouterr().out
+    assert clock["now"] - 1000.0 <= xl.READ_BUDGET_S + xl.CLOSE_TIMEOUT_S and len(closed) == 1
+
+    cfg = {**xl.DEFAULTS, "deadline": clock["now"] + 7}
+    with pytest.raises(xl.Skip, match="TimeoutExpired"):
+        xl.interceptor("links", [], cfg, "5")  # gets the 7 s that are left, not 90
+    with pytest.raises(xl.Skip, match="budget is spent"):
+        xl.interceptor("links", [], cfg, "5")
+
+
+def test_a_read_cut_short_keeps_what_it_read(monkeypatch):
+    def fake(verb, args, cfg, tab=None):
+        if verb == "open":
+            return json.dumps({"data": {"tabId": 5, "text": page()}})
+        if verb == "scroll":
+            raise xl.Skip("the 180 s read budget is spent")
+        return json.dumps({"data": links()}) if verb == "links" else "ok"
+
+    monkeypatch.setattr(xl, "interceptor", fake)
+    # a lookback longer than the page, so the read has to scroll
+    found = xl.read_list_posts(xl.DEFAULTS, NOW - timedelta(days=4000), sleep=lambda s: None)
+    assert len(found) == 9
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        "",
+        "<article>",
+        "</a></article>",
+        "<a href",
+        "<article><svg>",
+        "<a>1h</a>",
+        "&#xffffffff;",
+        "<![x",
+    ],
+)
+def test_broken_markup_is_no_post_and_no_crash(html):
+    assert xl.parse_article(html) is None
+
+
+def test_a_post_cannot_name_another_author_or_id():
+    fake_post = '<a href="https://x.com/evil/status/1">x.com/evil/status/1</a>'
+    post = xl.parse_article(article(HARNESS_ID, inner=fake_post))
+    assert (post.handle, post.status_id, post.links) == ("dev_tooling", HARNESS_ID, [])
+
+
+def test_nested_links_keep_both_urls():
+    nested = '<a href="https://a.example/1">out <a href="https://b.example/2">in</a></a>'
+    post = xl.parse_article(article(HARNESS_ID, inner=nested))
+    assert sorted(post.links) == ["https://a.example/1", "https://b.example/2"]
 
 
 def test_every_call_in_a_full_run_is_allowed_and_in_the_group(monkeypatch):
@@ -276,6 +518,8 @@ def test_an_empty_render_is_retried_once(monkeypatch):
             return "Tab: 5 | https://x.com/i/lists/1\nHome\nExplore"  # no posts yet
         if verb == "links":
             return json.dumps({"success": True, "data": links()})
+        if verb == "query":  # what Interceptor answers for a page with no posts
+            return json.dumps({"success": True, "data": {"count": 0, "elements": []}})
         if verb == "read":
             state["reads"] += 1
             return page()
