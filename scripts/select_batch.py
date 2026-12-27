@@ -106,13 +106,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from collections import Counter
 from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
-from urllib.parse import urlparse
 
 import briefing
 import common as c
@@ -322,35 +320,24 @@ def lab_source(cand: dict, conf: c.Config, key: str = "batch_lab_hosts") -> bool
     entry's path or under it. "openai.com" covers alignment.openai.com but not
     notopenai.com; "microsoft.com/en-us/research" covers /en-us/research/blog/x
     but not /en-us/researchx. A URL that won't parse is not a lab post."""
-    try:
-        url = urlparse(cand.get("article_url") or cand.get("source_url") or "")
-        host = (url.hostname or "").lower().rstrip(".").removeprefix("www.")
-    except ValueError:
-        return False
-    path = url.path.lower().strip("/")
-    for entry in conf.limits.get(key) or []:
-        want_host, _, want_path = str(entry).lower().strip("/").partition("/")
-        if host != want_host and not host.endswith("." + want_host):
-            continue
-        if not want_path or path == want_path or path.startswith(want_path + "/"):
-            return True
-    return False
+    return c.url_under(cand.get("article_url") or cand.get("source_url"), conf.limits.get(key))
 
 
 def lab_terms_hit(text: str, conf: c.Config, key: str = "batch_lab_terms") -> bool:
     """One of the `key` terms (`batch_lab_terms`, or `batch_eff_terms`) as a whole
     word or phrase (a plural s allowed): "security" but not "securities",
     "evals" but not "retrievals"."""
-    for term in conf.limits.get(key) or []:
-        if re.search(rf"\b{re.escape(str(term).lower())}s?\b", text):
-            return True
-    return False
+    return c.term_hit(text, conf.limits.get(key))
 
 
 def lab_relevant(cand: dict, conf: c.Config) -> bool:
     """A lab post on-thesis for this tracker: a `batch_lab_terms` word in its
     title or excerpt. Labs also post customer stories and launches ("Uber brings
-    ChatGPT Work to all employees"), which this skips."""
+    ChatGPT Work to all employees"), which this skips. Research by Anthropic or OpenAI
+    needs no word: "Preserving human understanding" was staged for days in December 2026
+    and never picked."""
+    if c.lab_research(cand, conf):
+        return True
     if not lab_source(cand, conf):
         return False
     return lab_terms_hit(f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower(), conf)
@@ -396,13 +383,15 @@ def lab_rescue(dropped: list[dict], conf: c.Config) -> list[dict]:
     """Relevant lab and standards posts the prefilter dropped only for a catch-all
     class with no marker (Cloudflare + OpenAI on vulnerability discovery,
     2026-10-21; OWASP's Agent Control Standard, guess_label ais.agent-security).
-    Excluded-term and duplicate drops stand. The prefilter checks catch-alls
+    Excluded-term and duplicate drops stand, except that Anthropic and OpenAI research
+    is rescued from every drop but a duplicate. The prefilter checks catch-alls and terms
     before duplicates, so a rescued post is re-checked against the pools here."""
     if not (lab_on(conf) or std_on(conf) or int(setting(conf, "batch_eff_max")) > 0):
         return []
     picks = [
         x for x in dropped
-        if str((x.get("prefilter") or {}).get("reason") or "").startswith("catch-all")
+        if (lab_on(conf) and c.lab_research(x, conf))
+        or str((x.get("prefilter") or {}).get("reason") or "").startswith("catch-all")
         and ((lab_on(conf) and lab_relevant(x, conf)) or (std_on(conf) and std_relevant(x, conf))
              or (lab_source(x, conf) and eff_relevant(x, conf)))
     ]  # fmt: skip
@@ -410,7 +399,39 @@ def lab_rescue(dropped: list[dict], conf: c.Config) -> list[dict]:
         return []
     urls = c.known_urls()
     titles = [e.get("title", "") for e in c.all_pool_entries()]
-    return [x for x in picks if not pf.duplicate_of_pool(x, urls, titles)]
+    # For Anthropic and OpenAI research a look-alike title is not a duplicate; a URL is.
+    return [
+        x for x in picks
+        if not pf.duplicate_of_pool(x, urls, [] if c.lab_research(x, conf) else titles)
+    ]  # fmt: skip
+
+
+def ledger_urls() -> set[str]:
+    """Every article URL the story ledger covers: a post the scan already judged, even one
+    folded into another story with no pool entry of its own."""
+    return {
+        c.normalize_url(str(src.get("url") or ""))
+        for story in (sl.load_ledger().get("stories") or {}).values()
+        for src in story.get("sources") or []
+    }
+
+
+def must_have_lab(cand: dict, conf: c.Config, judged: set[str]) -> bool:
+    """Anthropic or OpenAI research no scan has judged yet (`judged`: `ledger_urls`)."""
+    url = c.normalize_url(str(cand.get("article_url") or cand.get("source_url") or ""))
+    return url not in judged and c.lab_research(cand, conf)
+
+
+def lab_split(pool: list[dict], conf: c.Config) -> tuple[frozenset[int], frozenset[int]]:
+    """id() of the pool's Anthropic and OpenAI research: (not judged yet, already judged).
+    A judged one waits in the backlog: with no pool entry of its own it was staged, and
+    dealt, again every day of the window."""
+    if not lab_on(conf):
+        return frozenset(), frozenset()
+    judged = ledger_urls()
+    posts = [x for x in pool if c.lab_research(x, conf)]
+    must = frozenset(id(x) for x in posts if must_have_lab(x, conf, judged))
+    return must, frozenset(id(x) for x in posts) - must
 
 
 def lab_lane(
@@ -419,15 +440,32 @@ def lab_lane(
     """Up to `limit` recent posts from the major AI labs (rank order: newest,
     most credible first), at most `batch_lab_per_source` per source. They carry
     no severity marker, so without a lane they sank below the cut: OpenAI's
-    "Securing our frontier model training environment" (2026-10-23) did."""
+    "Securing our frontier model training environment" (2026-10-23) did.
+
+    Order (Rohan, 2026-12-26): Anthropic and OpenAI research first, with no per-source
+    cap, no deny list and no "the ledger may know this story" skip (the scan's judge
+    decides that, once: a URL the ledger already covers is not dealt again); then the
+    other frontier labs; then the rest of `batch_lab_hosts`.
+    """
     days = int(setting(conf, "batch_story_days"))
+    judged = ledger_urls()
+    first = [x for x in ranked if must_have_lab(x, conf, judged) and recent(x, days)]
+    first = first[: max(0, limit)]
+    taken = {id(x) for x in first}
     eligible = [
         x for x in ranked
-        if id(x) not in known and lab_relevant(x, conf) and recent(x, days)
-        and not c.news_denylist_hit(x)
+        if id(x) not in known and id(x) not in taken and lab_relevant(x, conf)
+        and recent(x, days) and not c.news_denylist_hit(x)
     ]  # fmt: skip
     per_source = max(1, int(setting(conf, "batch_lab_per_source")))
-    return deal(eligible, limit, per_source, used=used, fill=False)
+    used = Counter(used) + Counter(source_key(x) for x in first)
+    out = list(first)
+    for tier in (True, False):  # the frontier labs, then every other lab host
+        group = [x for x in eligible if (c.lab_tier(x, conf) is not None) is tier]
+        picks = deal(group, limit - len(out), per_source, used=used, fill=False)
+        used += Counter(source_key(x) for x in picks)
+        out += picks
+    return out
 
 
 def std_relevant(cand: dict, conf: c.Config) -> bool:
@@ -603,14 +641,24 @@ def lane_worthy(cand: dict, sig: nw.Signal, conf: c.Config) -> bool:
 
 
 def story_lane(
-    pool: list[dict], sigs: list, conf: c.Config, pos: dict, per_source: int, size: int
+    pool: list[dict],
+    sigs: list,
+    conf: c.Config,
+    pos: dict,
+    per_source: int,
+    size: int,
+    must: frozenset[int] = frozenset(),
+    repeat: frozenset[int] = frozenset(),
 ) -> tuple[list[dict], dict[int, dict], dict[int, tuple]]:
     """(lane, siblings, groups). Every multi-source story keeps ONE copy in
     play, its most credible; the others wait (siblings: id(copy) -> that head),
     since the judge would only call them `same`. Up to `batch_story_max`
     lane-worthy stories take a lane slot, at most `per_source` heads from one
     source. `groups` maps id(head) -> (leader's signal, lane-worthy, the other
-    copies) for every story left without a lane slot (the news tier reads it)."""
+    copies) for every story left without a lane slot (the news tier reads it).
+    `must` (first-tier lab research no scan has judged) never waits as a copy: a lab's
+    study naming an incident's CVE is its own item, and an outlet leads the incident
+    even when the lab outranks it. `repeat` (such a post already judged) comes last."""
     limit = min(size, int(setting(conf, "batch_story_max")))
     hot_max = max(0, int(setting(conf, "batch_hot_max")))
     lane: list[dict] = []
@@ -627,7 +675,13 @@ def story_lane(
     for i in order:
         group = found[i]
         by_trust = sorted(
-            group, key=lambda k: (-(pool[k].get("source_rank") or 0), pos[id(pool[k])])
+            group,
+            key=lambda k: (
+                id(pool[k]) in repeat,
+                id(pool[k]) in must,
+                -(pool[k].get("source_rank") or 0),
+                pos[id(pool[k])],
+            ),
         )
         open_heads = [k for k in by_trust if used[source_key(pool[k])] < per_source]
         lead = group_signal(sigs, group)
@@ -645,7 +699,9 @@ def story_lane(
         else:
             head = by_trust[0]
             groups[id(pool[head])] = (lead, worthy, [pool[k] for k in group if k != head])
-        siblings |= {id(pool[k]): pool[head] for k in group if k != head}
+        siblings |= {
+            id(pool[k]): pool[head] for k in group if k != head and id(pool[k]) not in must
+        }
     return lane, siblings, groups
 
 
@@ -752,9 +808,10 @@ def select_tiers(
     pos = {id(x): i for i, x in enumerate(ranked)}
     size = batch_size(conf)
     per_source = max(1, int(setting(conf, "batch_per_source")))
-    stories, siblings, groups = story_lane(pool, sigs, conf, pos, per_source, size)
+    must, repeat = lab_split(pool, conf)
+    stories, siblings, groups = story_lane(pool, sigs, conf, pos, per_source, size, must, repeat)
     heads = {s.pop("_head") for s in stories}
-    out = heads | set(siblings)
+    out = heads | set(siblings) | repeat
     open_ = [x for x in ranked if id(x) not in out]
     lane_max = min(size - len(stories), max(0, int(setting(conf, "batch_priority_max"))))
     gone = [x for x in open_ if ghsa_dropped(x, conf, groups)]
@@ -805,7 +862,8 @@ def select_tiers(
     sig_of = {id(x): sig for x, sig in zip(pool, sigs, strict=True)}
     news = news_tier(left, sig_of, groups, conf)
     news_ids = {n.pop("_cand") for n in news}
-    rest = [x for x in left if id(x) not in news_ids] + [x for x in ranked if id(x) in siblings]
+    rest = [x for x in left if id(x) not in news_ids]
+    rest += [x for x in ranked if id(x) in siblings or id(x) in repeat - heads]
     batch = (
         stories
         + [{**x, "batch_priority": lane_tag(x, eff_ids, std_ids, conf)} for x in lane]
@@ -832,10 +890,15 @@ NEWS_ORDER = ("story", "priority", "standard", "marker", "lab", "efficiency")  #
 
 
 def news_reason(
-    cand: dict, sig: nw.Signal | None, group: tuple | None, conf: c.Config
+    cand: dict, sig: nw.Signal | None, group: tuple | None, conf: c.Config, must: bool = False
 ) -> str | None:
-    """Why a candidate the deep batch left over is relevant news, else None."""
-    if not recent(cand, int(setting(conf, "batch_story_days"))) or c.news_denylist_hit(cand):
+    """Why a candidate the deep batch left over is relevant news, else None. `must`: it is
+    a first-tier lab's research post no scan has judged (`must_have_lab`)."""
+    if not recent(cand, int(setting(conf, "batch_story_days"))):
+        return None
+    if must:
+        return "lab"  # Anthropic and OpenAI research always gets at least a brief
+    if c.news_denylist_hit(cand):
         return None
     if group is not None and group[1]:
         return "story"
@@ -869,16 +932,24 @@ def news_tier(left: list[dict], sig_of: dict, groups: dict, conf: c.Config) -> l
     limit = max(0, int(setting(conf, "max_news_per_run")))
     if not limit:
         return []
-    found = [(news_reason(x, sig_of.get(id(x)), groups.get(id(x)), conf), x) for x in left]
+    judged = ledger_urls() if lab_on(conf) else set()
+    must = {id(x) for x in left if lab_on(conf) and must_have_lab(x, conf, judged)}
+    found = [
+        (news_reason(x, sig_of.get(id(x)), groups.get(id(x)), conf, id(x) in must), x)
+        for x in left
+    ]  # fmt: skip
     order = {r: i for i, r in enumerate(NEWS_ORDER)}
-    picks = sorted(((r, x) for r, x in found if r), key=lambda rx: order[rx[0]])  # stable
+    picks = sorted(  # stable; Anthropic and OpenAI research ahead of every reason
+        ((r, x) for r, x in found if r),
+        key=lambda rx: (id(rx[1]) not in must, order[rx[0]]),
+    )
     per_source = max(1, int(setting(conf, "batch_news_per_source")))
     used: Counter = Counter()
     out: list[dict] = []
     for reason, cand in picks:
         if len(out) >= limit:
             break
-        if used[source_key(cand)] >= per_source:
+        if used[source_key(cand)] >= per_source and id(cand) not in must:
             continue
         used[source_key(cand)] += 1
         out.append(news_entry(cand, reason, sig_of.get(id(cand)), groups.get(id(cand)), conf))

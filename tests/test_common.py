@@ -447,6 +447,114 @@ def test_is_news_curated_rejects_denylist_stock_story():
     assert not c.is_news_curated(entry, conf, sources)
 
 
+# --- Priority labs (Rohan, 2026-12-26: "never miss them") ----------------------
+RISK = "https://www.anthropic.com/news/risk-report-updates"
+
+
+def _lab_entry(url=RISK, **over):
+    base = {"title": "Updates to our risk report", "source_url": url, "source_id": "x:none",
+            "needs_review": True, "grounding_score": 1.0, "verified": True,
+            "scores": {"novelty": 20, "relevance": 30}}  # fmt: skip
+    return _news_entry(**{**base, **over})
+
+
+def test_a_held_first_tier_lab_post_shows_as_news_without_a_track():
+    """The Dec 10 risk-report update was analyzed, grounded and hidden: its source had no
+    `track`. The same entry from an unlisted host still stays out."""
+    conf = c.load_config()
+    assert c.is_news_curated(_lab_entry(), conf, {})
+    assert c.is_news_curated(_lab_entry("https://openai.com/index/x"), conf, {})
+    assert not c.is_news_curated(_lab_entry("https://blog.example/x"), conf, {})
+
+
+def test_a_priority_lab_post_still_needs_its_integrity():
+    conf = c.load_config()
+    assert not c.is_news_curated(_lab_entry(grounding_score=0.5), conf, {})
+    refuted = {"verified": False, "verify_reason": "factual"}
+    assert not c.is_news_curated(_lab_entry(**refuted), conf, {})
+    assert not c.is_news_curated(_lab_entry(verified=False), conf, {})  # unlabeled: unknown
+    assert c.is_news_curated(_lab_entry(verified=False, verify_reason="scoring"), conf, {})
+
+
+def test_a_first_tier_business_post_needs_relevance_like_any_other():
+    conf = c.load_config()
+    deal = {"title": "Anthropic expands its discount deal", "takeaway": "", "summary": "Prices."}
+    assert not c.is_news_curated(_lab_entry(**deal), conf, {})  # relevance 30
+    relevant = {"scores": {"novelty": 20, "relevance": 60}}
+    assert c.is_news_curated(_lab_entry(**deal, **relevant), conf, {})
+
+
+def test_a_look_alike_title_does_not_drop_first_tier_research(sandbox):
+    """ "GPT-6.3 system card" is 0.95 similar to "GPT-6.2 system card"."""
+
+    def cand(n, host):
+        url = f"https://{host}/index/card-{n}"
+        return {"id": f"{host}{n}", "title": f"GPT-6.{n} system card", "source_url": url,
+                "article_url": url, "published": c.utcnow().strftime("%Y-%m-%d")}  # fmt: skip
+
+    lab = c.add_candidates([cand(2, "openai.com"), cand(3, "openai.com"), cand(3, "openai.com")])
+    assert [x["id"] for x in lab] == ["openai.com2", "openai.com3"]  # the same URL still is one
+    assert c.add_candidates([cand(4, "blog.example")]) == []
+
+
+def test_index_team_and_undated_lab_pages_are_never_news():
+    conf = c.load_config()
+    for url in (
+        "https://www.anthropic.com/research/team/interpretability",
+        "https://www.anthropic.com/news/security",
+        "https://openai.com/business/customer-stories/qodo",
+    ):
+        assert not c.is_news_curated(_lab_entry(url), conf, {}), url
+    assert c.lab_tier(_lab_entry(published=None), conf) is None
+
+
+def test_the_next_tier_needs_relevance_and_passes_the_deny_list():
+    conf = c.load_config()
+    url = "https://deepmind.google/blog/an-oversight-agent"
+    assert c.lab_tier(_lab_entry(url), conf) == "next"
+    assert not c.is_news_curated(_lab_entry(url), conf, {})  # relevance 30
+    good = {"scores": {"novelty": 20, "relevance": 85}}
+    assert c.is_news_curated(_lab_entry(url, **good), conf, {})
+    stock = _lab_entry(url, title="Alphabet stock jumps 4% on AI hype", **good)
+    assert not c.is_news_curated(stock, conf, {})
+
+
+def test_a_fresh_vetted_lab_finding_stays_a_finding(monkeypatch):
+    conf = c.load_config()
+    monkeypatch.setattr(c, "is_curated", lambda entry, conf: True)
+    assert not c.is_news_curated(_lab_entry(), conf, {})
+
+
+def test_lab_research_reads_the_feeds_category_before_loose_words():
+    conf = c.load_config()
+
+    def post(title, section=None, url="https://openai.com/index/x", excerpt=""):
+        return {"title": title, "article_url": url, "published": "2026-07-14",
+                "excerpt": excerpt, "feed_sections": [section] if section else []}  # fmt: skip
+
+    assert c.lab_research(post("Animating worlds", "Research"), conf)
+    assert c.lab_research(post("A Sonnet for Another Machine", "Safety and Alignment"), conf)
+    # A marketing post that says "customer research" is filed under Product...
+    ad = "Turn customer research into campaign briefs"
+    assert not c.lab_research(post("Market beyond your means", "Product", excerpt=ad), conf)
+    # The two posts that were staged for days and never picked, in their real categories.
+    human = "Preserving human understanding in the age of superintelligence"
+    assert c.lab_research(post(human, "Company"), conf)
+    leaps = "Access to the next major leaps in AI capabilities"
+    assert c.lab_research(post("Introducing OpenAI Voyager", "Release", excerpt=leaps), conf)
+    # A pool row's text is our own summary, so loose words count in its title only.
+    credits = "Credits for science funders and research institutions"
+    assert not c.lab_research(post("Expanding credits", excerpt=credits), conf, loose=False)
+    assert c.lab_research(post("Blocking pretraining research"), conf, loose=False)
+    # ...while a security term counts in any category, and "research" when there is none.
+    assert c.lab_research(post("Fixing a sandbox vulnerability", "Product"), conf)
+    assert c.lab_research(post("Pausing pretraining research"), conf)
+    assert not c.lab_research(post("Opening an office in Canada", "Company"), conf)
+    paper = "https://alignment.anthropic.com/2026/x/"
+    assert c.lab_research(post("Untitled", url=paper), conf)
+    assert not c.lab_research(post("AI safety research", url="https://deepmind.google/x"), conf)
+
+
 def test_is_news_curated_rejects_untopiced():
     """The classifier assigns `topic` at ingest; without it, the item is out."""
     conf = c.load_config()

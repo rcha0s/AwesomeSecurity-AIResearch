@@ -173,6 +173,34 @@ launchd passes no environment, so when the variable is unset the wrapper reads i
 `~/.config/awesomesec/env`: the first `DIGEST_NOTIFY_URL=value` line (optional matching
 quotes, `http(s)://` values only), parsed as text and never sourced; no other key is read.
 
+## Priority labs (config.yaml `limits.priority_labs`)
+
+Rohan, 2026-12-26: "prioritize anthropic and openai research articles. never miss them" and
+"frontier labs are the next in priority". `first` is Anthropic and OpenAI; `next` is the
+other frontier labs. `common.lab_tier` and `common.lab_research` are the one rule, judged on
+the article's own URL, and every step uses them. A first-tier post is research when it sits
+under `research_paths`, its feed files it under `sections` (OpenAI's own categories), or its
+title or excerpt names one of `terms`; the looser `unsorted_terms` ("research") count unless the
+feed files it under `business_sections` (Product, Startup, ...). Customer stories, team and category pages (`skip`) and undated pages never
+count. For first-tier research:
+
+- **Ingest:** staged even when no router keyword matches (`aggregate.lab_label`). A site with
+  no sitemap is read from its static index page (`ingest_sitemap.fetch_index`:
+  alignment.anthropic.com).
+- **Batch:** back in after any prefilter drop but the same URL, never set aside as a copy of
+  another outlet's story (the outlet still leads that story), and dealt first in the lab lane
+  with no per-source cap and whatever the deny list says. A leftover always gets a news brief,
+  ahead of every other brief. Once the story ledger covers its URL (a scan judged it), it
+  waits in the backlog (`select_batch.lab_split`). The next tier is dealt after it.
+- **Shown:** in the news lane whatever its feed's `track` or scores, once its quotes ground
+  and it is not refuted. The next tier, and a first-tier post that is not research, needs
+  relevance `next_min_relevance`. A fresh vetted finding stays a finding.
+- **Checked:** `harness_watch.py` reads the first-tier labs' own listings every 3 hours and
+  opens a "Missed lab post" issue for research published `miss_after_days` to
+  `miss_window_days` ago that the pools, archive and story ledger do not hold. Close it by
+  adding the post (/add-resource). What it cannot see: a post on neither lab's registered
+  listings.
+
 ## What to learn (config.yaml `learning:`)
 
 The Briefing's second lane, right after Your focus, shows at most `max` (3)
@@ -687,7 +715,9 @@ that write failed the next tick ran a paid catch-up that force-pushed over the o
   Meta, Microsoft, ...) that name one of `batch_lab_terms` (security and safety
   words), tagged `batch_priority: lab`. Lab posts carry no severity marker, so they
   used to sink below the cut. A relevant lab post the prefilter dropped only as a
-  catch-all without a marker is let back in; excluded-term and duplicate drops stand. Then an efficiency lane of up to
+  catch-all without a marker is let back in; excluded-term and duplicate drops stand.
+  Anthropic and OpenAI research leads this lane under its own rules (see Priority labs), then
+  the other frontier labs. Then an efficiency lane of up to
   `batch_eff_max` slots (at most `batch_eff_per_source` per feed) takes recent candidates whose
   title or excerpt name one of `batch_eff_terms` (token usage, prompt caching, subagents,
   parallel agents, harness, coding agent, claude code, agent sdk, ...; 6 slots, 2 per feed since

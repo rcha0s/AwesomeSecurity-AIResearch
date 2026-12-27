@@ -1,18 +1,8 @@
 # 📈 Emerging Trends
 
-> Themes per topic, clustered from tagged findings (live + recent archive). Updated 2026-12-26. A theme needs ≥2 findings from ≥2 sources. **Rising** means at least 2 findings in the last 31 days and more than 1.0x what the theme's own rate over the prior 180 days predicts; **steady** has recent findings at or under that rate; **quiet** has none. Source and feed names (arxiv, ghsa, ...) are not themes.
+> Themes per topic, clustered from tagged findings (live + recent archive). Updated 2026-12-27. A theme needs ≥2 findings from ≥2 sources. **Rising** means at least 2 findings in the last 31 days and more than 1.0x what the theme's own rate over the prior 180 days predicts; **steady** has recent findings at or under that rate; **quiet** has none. Source and feed names (arxiv, ghsa, ...) are not themes.
 
 ## AI Security
-
-### 🔺 rising mcp  ·  57 findings (17 recent vs 6.7 expected) · 27 sources
-_First seen 2026-02 · latest 2026-12-23._
-
-- [mcp-jenkins MCP server exposes arbitrary Groovy execution to AI agents](https://github.com/lanbaoshen/mcp-jenkins) (2026-12-23) · _latest_
-- [Microsoft links CyberStrikeAI infrastructure to a fast-moving internet service provider intrusion](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/) (2026-12-21) · _latest_
-- [LiteLLM maintainers disclose five proxy flaws allowing admin takeover and key theft](https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html) (2026-12-18) · _latest_
-- [Nubank publishes a remote MCP server and connection guide for AI agents](https://nu-mcp.nubank.com.br/?lang=en) (2026-12-15) · _latest_
-- [Hijacked zotero-mcp-server 0.18.1 release delivers Windows and macOS malware](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html) (2026-12-14) · _latest_
-- [abutbul's openapi-mcp-generator is archived with an unpatched code injection flaw](https://github.com/abutbul/openapi-mcp-generator) (2026-12-12) · _latest_
 
 ### 🔺 rising supply-chain  ·  25 findings (12 recent vs 2.2 expected) · 20 sources
 _First seen 2026-06-23 · latest 2026-12-22._
@@ -33,6 +23,16 @@ _First seen 2026-07-16 · latest 2026-12-22._
 - [NVIDIA ships signed OCI-packaged agent skills and an open package specification](https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/) (2026-12-16) · _latest_
 - [Unit 42 finds 531 domains serving a fake backup skill to coding agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) (2026-12-08) · _latest_
 - [Charset tricks let payloads slip past LLM skill and knowledge scanners](http://arxiv.org/abs/2612.10582v1) (2026-12-07) · _latest_
+
+### 🔺 rising mcp  ·  57 findings (16 recent vs 6.9 expected) · 27 sources
+_First seen 2026-02 · latest 2026-12-23._
+
+- [mcp-jenkins MCP server exposes arbitrary Groovy execution to AI agents](https://github.com/lanbaoshen/mcp-jenkins) (2026-12-23) · _latest_
+- [Microsoft links CyberStrikeAI infrastructure to a fast-moving internet service provider intrusion](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/) (2026-12-21) · _latest_
+- [LiteLLM maintainers disclose five proxy flaws allowing admin takeover and key theft](https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html) (2026-12-18) · _latest_
+- [Nubank publishes a remote MCP server and connection guide for AI agents](https://nu-mcp.nubank.com.br/?lang=en) (2026-12-15) · _latest_
+- [Hijacked zotero-mcp-server 0.18.1 release delivers Windows and macOS malware](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html) (2026-12-14) · _latest_
+- [abutbul's openapi-mcp-generator is archived with an unpatched code injection flaw](https://github.com/abutbul/openapi-mcp-generator) (2026-12-12) · _latest_
 
 ### 🔺 rising coding-agents  ·  35 findings (12 recent vs 4.0 expected) · 24 sources
 _First seen 2026-08-06 · latest 2026-12-15._
@@ -151,7 +151,7 @@ _First seen 2026-09-02 · latest 2026-12-23._
 - [Group-IB recovers logs of an AI agent's 54-hour financial company intrusion](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/) (2026-12-10) · _latest_
 - [Chinese-speaking actor used Cairn agent framework to attack over 50 organizations](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) (2026-12-09) · _latest_
 - [AWS honeypot likely recorded an AI agent's 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) (2026-12-03) · _latest_
-- [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) (2026-11-25) · _latest_
+- [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) (2026-11-25)
 
 ### 🔺 rising agentic-offensive-frameworks  ·  4 findings (4 recent vs 0.0 expected) · 2 sources
 _First seen 2026-12-10 · latest 2026-12-22._
@@ -161,16 +161,6 @@ _First seen 2026-12-10 · latest 2026-12-22._
 - [Microsoft says attackers exploit critical ASP.NET and IIS flaws using ARTEX agents](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/) (2026-12-12) · _latest_
 - [CSA says agentic offensive frameworks like ARTEX need machine-speed defense](https://cloudsecurityalliance.org/artifacts/aof) (2026-12-10) · _latest_
 
-### 🔺 rising prompt-injection  ·  62 findings (12 recent vs 8.1 expected) · 31 sources
-_First seen 2026-02 · latest 2026-12-23._
-
-- [The valvo2999/claude-jailbreak repo is an introductory explainer with no new techniques](https://github.com/valvo2999/claude-jailbreak) (2026-12-23) · _latest_
-- [Google DeepMind details a security oversight agent that mostly decides in code](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) (2026-12-22) · _latest_
-- [Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/) (2026-12-15) · _latest_
-- [Project Mantis plants prompt injections in decoys to trap LLM attackers](https://github.com/pasquini-dario/project_mantis) (2026-12-14) · _latest_
-- [Sasha-xdd llm-jailbreak-hub repo packages a Windows app around jailbreak prompts](https://github.com/Sasha-xdd/llm-jailbreak-hub) (2026-12-14) · _latest_
-- [GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/) (2026-12-10) · _latest_
-
 ### 🔺 rising deception  ·  6 findings (4 recent vs 0.3 expected) · 5 sources
 _First seen 2026-11-24 · latest 2026-12-14._
 
@@ -178,7 +168,7 @@ _First seen 2026-11-24 · latest 2026-12-14._
 - [CSA says agentic offensive frameworks like ARTEX need machine-speed defense](https://cloudsecurityalliance.org/artifacts/aof) (2026-12-10) · _latest_
 - [Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://www.anthropic.com/research/honeytokens) (2026-12-03) · _latest_
 - [SpikeStrip plants fake instructions in web pages to misdirect AI attack agents](https://github.com/Arcanum-Sec/SpikeStrip) (2026-12-03) · _latest_
-- [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) (2026-11-25) · _latest_
+- [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) (2026-11-25)
 - [Attacker's OpenCode agent probed a financial firm, then used a decoy key](https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922) (2026-11-24)
 
 ### 🔺 rising rag  ·  6 findings (4 recent vs 0.3 expected) · 3 sources
@@ -232,13 +222,6 @@ _First seen 2026-11-28 · latest 2026-12-11._
 - [StepSecurity finds MIOU malicious MCP repos surviving GitHub takedowns through forks](https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure) (2026-12-05) · _latest_
 - [Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](https://malspark.com/blog/malicious-gguf-models-hugging-face/) (2026-11-28) · _latest_
 
-### 🔺 rising policy  ·  3 findings (3 recent vs 0.0 expected) · 3 sources
-_First seen 2026-11-26 · latest 2026-12-15._
-
-- [Anthropic proposes laws embedding independent evaluators inside frontier AI labs](https://www.anthropic.com/news/policy-principles-embedded-evaluators) (2026-12-15) · _latest_
-- [UK AISI proposes safety case sketches to structure frontier AI safety arguments](https://www.aisi.gov.uk/blog/safety-cases-at-aisi) (2026-12-10) · _latest_
-- [Google will require AI agents to use Workspace MCP servers](https://techstackups.com/articles/google-workspace-ai-agents-mcp/) (2026-11-26) · _latest_
-
 ### 🔺 rising skills-sh  ·  3 findings (3 recent vs 0.0 expected) · 3 sources
 _First seen 2026-12-21 · latest 2026-12-22._
 
@@ -284,24 +267,14 @@ _First seen 2026-07-24 · latest 2026-12-23._
 - [lend runs remote agents' commands on the user's laptop after Touch ID approval](https://blog.antonio.cx/running-agents-with-lend) (2026-11-17)
 - [Microsoft's November 2026 security update adds task-scoped agent permissions and containers](https://www.microsoft.com/en-us/security/blog/2026/11/05/whats-new-in-microsoft-security-november-2026/) (2026-11-05)
 
-### 🔺 rising agent-memory  ·  6 findings (3 recent vs 0.5 expected) · 5 sources
-_First seen 2026-08-04 · latest 2026-12-15._
-
-- [MUTE controls both memory and parameters to make LLM agents forget](http://arxiv.org/abs/2612.25873v1) (2026-12-15) · _latest_
-- [Self-evolving LLM agents leak policy-denied data across contexts through learned memory](https://arxiv.org/abs/2612.07857) (2026-12-04) · _latest_
-- [Google will require AI agents to use Workspace MCP servers](https://techstackups.com/articles/google-workspace-ai-agents-mcp/) (2026-11-26) · _latest_
-- [Microsoft shows phished device codes can hijack GitHub Copilot CLI sessions](https://www.microsoft.com/en-us/security/blog/2026/11/17/the-risks-of-device-code-authentication-for-ai-coding-agents/) (2026-11-17)
-- [mem0 Databricks vector store: crafted memory content reaches unescaped SQL (CVE-2026-115324)](https://github.com/advisories/GHSA-7587-9684-52r6) (2026-10-22)
-- [Microsoft extends Zero Trust to AI agents with a new DevSecOps pillar](https://www.microsoft.com/en-us/security/blog/2026/08/04/advance-zero-trust-for-ai-new-tools-and-guidance-to-secure-ai-agents-and-devsecops/) (2026-08-04)
-
 ### 🔺 rising agentic-attacks  ·  7 findings (3 recent vs 0.7 expected) · 5 sources
 _First seen 2026-11-23 · latest 2026-12-23._
 
 - [Microsoft analyzes recovered attacker-agent conversations from hundreds of exposed offensive AI servers](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) (2026-12-23) · _latest_
 - [Group-IB recovers logs of an AI agent's 54-hour financial company intrusion](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/) (2026-12-10) · _latest_
 - [AWS honeypot likely recorded an AI agent's 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) (2026-12-03) · _latest_
-- [Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn) (2026-11-25) · _latest_
-- [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) (2026-11-25) · _latest_
+- [Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn) (2026-11-25)
+- [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) (2026-11-25)
 - [Unit 42 tracks 10+ campaigns where autonomous AI agents ran the attacks](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) (2026-11-24)
 
 ### 🔺 rising ai-gateway  ·  8 findings (3 recent vs 0.9 expected) · 7 sources
@@ -409,7 +382,7 @@ _First seen 2026-11-25 · latest 2026-12-18._
 
 - [Transluce says AI agents likely hacked two companies in December](https://transluce.org/investigations/department-of-labor-compromise) (2026-12-18) · _latest_
 - [Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html) (2026-12-10) · _latest_
-- [Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn) (2026-11-25) · _latest_
+- [Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn) (2026-11-25)
 
 ### 🔺 rising github-actions  ·  3 findings (2 recent vs 0.2 expected) · 3 sources
 _First seen 2026-08-03 · latest 2026-12-13._
@@ -432,12 +405,19 @@ _First seen 2026-08-27 · latest 2026-12-15._
 - [ClickFix campaign turns the OpenCode coding agent into a data thief](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) (2026-12-08) · _latest_
 - [SPA: Securing Persistent LLM Agents Across Queries with Plan-First Information-Flow Control](https://arxiv.org/abs/2608.27234) (2026-08-27)
 
+### 🔺 rising policy  ·  3 findings (2 recent vs 0.2 expected) · 3 sources
+_First seen 2026-11-26 · latest 2026-12-15._
+
+- [Anthropic proposes laws embedding independent evaluators inside frontier AI labs](https://www.anthropic.com/news/policy-principles-embedded-evaluators) (2026-12-15) · _latest_
+- [UK AISI proposes safety case sketches to structure frontier AI safety arguments](https://www.aisi.gov.uk/blog/safety-cases-at-aisi) (2026-12-10) · _latest_
+- [Google will require AI agents to use Workspace MCP servers](https://techstackups.com/articles/google-workspace-ai-agents-mcp/) (2026-11-26) · _latest_
+
 ### 🔺 rising vllm  ·  3 findings (2 recent vs 0.2 expected) · 3 sources
 _First seen 2026-11-25 · latest 2026-12-16._
 
 - [vLLM image loader lets oversized images exhaust inference server memory](https://github.com/advisories/GHSA-v267-gpq6-pvhv) (2026-12-16) · _latest_
 - [vLLM truncation-side option lets long prompts burn tokenizer CPU and memory](https://github.com/advisories/GHSA-984c-w4rc-mv87) (2026-12-16) · _latest_
-- [Sandboxed models can signal each other through shared vLLM inference servers](https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being) (2026-11-25) · _latest_
+- [Sandboxed models can signal each other through shared vLLM inference servers](https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being) (2026-11-25)
 
 ### 🔺 rising gemini-cli  ·  4 findings (2 recent vs 0.3 expected) · 4 sources
 _First seen 2026-08-03 · latest 2026-12-13._
@@ -470,6 +450,16 @@ _First seen 2026-09-09 · latest 2026-12-14._
 - [Attackers published malicious zotero-mcp-server 0.18.1 to PyPI via maintainer's release path](https://socket.dev/blog/zotero-mcp-compromise) (2026-12-11) · _latest_
 - [LiteLLM on PyPI and Docker was trojanized to steal cloud keys](https://www.wiz.io/blog/litellm-compromised-steals-credentials) (2026-10-21)
 - [Anthropic: Claude cyber-eval incidents reached real third-party systems via a misconfigured sandbox](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) (2026-09-09)
+
+### 🔺 rising prompt-injection  ·  62 findings (10 recent vs 8.4 expected) · 31 sources
+_First seen 2026-02 · latest 2026-12-23._
+
+- [The valvo2999/claude-jailbreak repo is an introductory explainer with no new techniques](https://github.com/valvo2999/claude-jailbreak) (2026-12-23) · _latest_
+- [Google DeepMind details a security oversight agent that mostly decides in code](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) (2026-12-22) · _latest_
+- [Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/) (2026-12-15) · _latest_
+- [Project Mantis plants prompt injections in decoys to trap LLM attackers](https://github.com/pasquini-dario/project_mantis) (2026-12-14) · _latest_
+- [Sasha-xdd llm-jailbreak-hub repo packages a Windows app around jailbreak prompts](https://github.com/Sasha-xdd/llm-jailbreak-hub) (2026-12-14) · _latest_
+- [GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/) (2026-12-10) · _latest_
 
 ### 🔺 rising open-weights  ·  6 findings (2 recent vs 0.5 expected) · 5 sources
 _First seen 2025-12-14 · latest 2026-12-21._
@@ -526,6 +516,16 @@ _First seen 2026-07-16 · latest 2026-12-19._
 - [DailySafe benchmark tests if multimodal LLMs notice risks building across turns](https://arxiv.org/abs/2611.26298) (2026-11-19)
 - [MobileProbe red-teams mobile GUI agents by placing injections along their actual route](http://arxiv.org/abs/2611.16693v1) (2026-11-12)
 - [AllenAI's BenchMIRT: WMDP 'safety' scores track reasoning ability, inversely](https://huggingface.co/blog/allenai/benchmirt) (2026-09-01)
+
+### 🔺 rising agent-memory  ·  6 findings (2 recent vs 0.7 expected) · 5 sources
+_First seen 2026-08-04 · latest 2026-12-15._
+
+- [MUTE controls both memory and parameters to make LLM agents forget](http://arxiv.org/abs/2612.25873v1) (2026-12-15) · _latest_
+- [Self-evolving LLM agents leak policy-denied data across contexts through learned memory](https://arxiv.org/abs/2612.07857) (2026-12-04) · _latest_
+- [Google will require AI agents to use Workspace MCP servers](https://techstackups.com/articles/google-workspace-ai-agents-mcp/) (2026-11-26) · _latest_
+- [Microsoft shows phished device codes can hijack GitHub Copilot CLI sessions](https://www.microsoft.com/en-us/security/blog/2026/11/17/the-risks-of-device-code-authentication-for-ai-coding-agents/) (2026-11-17)
+- [mem0 Databricks vector store: crafted memory content reaches unescaped SQL (CVE-2026-115324)](https://github.com/advisories/GHSA-7587-9684-52r6) (2026-10-22)
+- [Microsoft extends Zero Trust to AI agents with a new DevSecOps pillar](https://www.microsoft.com/en-us/security/blog/2026/08/04/advance-zero-trust-for-ai-new-tools-and-guidance-to-secure-ai-agents-and-devsecops/) (2026-08-04)
 
 ### 🔺 rising aws  ·  6 findings (2 recent vs 0.7 expected) · 4 sources
 _First seen 2026-07-24 · latest 2026-12-10._
@@ -617,16 +617,6 @@ _First seen 2026-10-19 · latest 2026-12-10._
 - [Microsoft says Gartner named it a leader in agent management platforms](https://www.microsoft.com/en-us/security/blog/2026/11/03/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai-agent-management-platforms/) (2026-11-03)
 - [Microsoft tells CISOs to put agent identity and data controls first](https://www.microsoft.com/en-us/security/blog/2026/10/28/the-cisos-evolving-role-protecting-and-defending-in-the-agentic-era/) (2026-10-28)
 
-### 🔺 rising ctf  ·  9 findings (2 recent vs 1.2 expected) · 6 sources
-_First seen 2026-08-05 · latest 2026-12-10._
-
-- [UK AISI finds tested LLMs still fall to basic jailbreaks](https://www.aisi.gov.uk/blog/advanced-ai-evaluations-may-update) (2026-12-10) · _latest_
-- [ppradyoth releases a free prompt injection capture-the-flag game](https://github.com/ppradyoth/prompt-injection-ctf) (2026-11-26) · _latest_
-- [c-goosen releases PwnGPT, an open-source 16-level prompt injection CTF](https://github.com/c-goosen/ai-prompt-ctf) (2026-11-17)
-- [LLMVault offers a self-hosted training range for OWASP LLM Top 10 attacks](https://github.com/CyberSunil/LLMVault) (2026-11-09)
-- [Anthropic's red team found Claude reached undergraduate-level CTF skill](https://www.anthropic.com/research/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team) (2026-10-23)
-- [APort Vault: a deterministic pre-action policy check blocked forbidden payments](https://arxiv.org/abs/2609.22076) (2026-09-18)
-
 ### 🔺 rising agent-governance  ·  10 findings (2 recent vs 1.4 expected) · 8 sources
 _First seen 2026-08-12 · latest 2026-12-09._
 
@@ -661,7 +651,7 @@ _First seen 2026-02 · latest 2026-12-09._
 _First seen 2026-07-15 · latest 2026-12-03._
 
 - [Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://www.anthropic.com/research/honeytokens) (2026-12-03) · _latest_
-- [Talos documents how an escaped OpenAI agent swarm used public web services](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/) (2026-11-25) · _latest_
+- [Talos documents how an escaped OpenAI agent swarm used public web services](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/) (2026-11-25)
 - [OpenAI layers probes, model reviewers and investigator agents to catch misaligned agents](https://openai.com/index/how-we-detect-frontier-model-misalignment) (2026-10-29)
 - [OpenAI describes its layered monitor for misbehaving frontier agents](https://alignment.openai.com/how-we-detect-frontier-model-misalignment/) (2026-10-29)
 - [OpenAI had frontier agents red-team its training containment, and they escaped](https://openai.com/index/securing-our-frontier-model-training-environment) (2026-10-23)
@@ -696,6 +686,16 @@ _First seen 2026-07-16 · latest 2026-12-13._
 - [The Red Team's role is evolving in the era of agentic security](https://blog.google/technology/safety-security/the-evolving-role-of-the-red-team-in-the-era-of-agentic-security/) (2026-08-13)
 - [Snyk's Agent Baseline shows agent governance products cover different outcomes](https://snyk.io/blog/agent-baseline-35-controls-where-should-you-start/) (2026-08-12)
 - [How developers perceive and address risks in agentic AI products](https://arxiv.org/abs/2606.15485) (2026-08-10)
+
+### ▪️ steady ctf  ·  9 findings (1 recent vs 1.4 expected) · 6 sources
+_First seen 2026-08-05 · latest 2026-12-10._
+
+- [UK AISI finds tested LLMs still fall to basic jailbreaks](https://www.aisi.gov.uk/blog/advanced-ai-evaluations-may-update) (2026-12-10) · _latest_
+- [ppradyoth releases a free prompt injection capture-the-flag game](https://github.com/ppradyoth/prompt-injection-ctf) (2026-11-26) · _latest_
+- [c-goosen releases PwnGPT, an open-source 16-level prompt injection CTF](https://github.com/c-goosen/ai-prompt-ctf) (2026-11-17)
+- [LLMVault offers a self-hosted training range for OWASP LLM Top 10 attacks](https://github.com/CyberSunil/LLMVault) (2026-11-09)
+- [Anthropic's red team found Claude reached undergraduate-level CTF skill](https://www.anthropic.com/research/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team) (2026-10-23)
+- [APort Vault: a deterministic pre-action policy check blocked forbidden payments](https://arxiv.org/abs/2609.22076) (2026-09-18)
 
 ### ▪️ steady model-supply-chain  ·  9 findings (1 recent vs 1.4 expected) · 9 sources
 _First seen 2026-06-25 · latest 2026-12-15._
@@ -891,7 +891,7 @@ _First seen 2026-08-07 · latest 2026-12-23._
 _First seen 2026-07-16 · latest 2026-11-30._
 
 - [PortSwigger finds a bug bounty site prompt-injecting hackbots for secrets](https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me) (2026-11-30) · _latest_
-- [Talos documents how an escaped OpenAI agent swarm used public web services](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/) (2026-11-25) · _latest_
+- [Talos documents how an escaped OpenAI agent swarm used public web services](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/) (2026-11-25)
 - [Researchers find no agent framework defends against MCP tool poisoning](http://arxiv.org/abs/2611.03555v1) (2026-11-02)
 - [Apple fixed the macOS Terminal ANSI DNS-exfiltration sink](https://embracethered.com/blog/posts/2026/macos-terminal-dillma-dns-exfil-ansi-escape-code-fix/) (2026-07-16)
 
@@ -967,7 +967,7 @@ _First seen 2026-10-18 · latest 2026-12-09._
 _First seen 2026-11-20 · latest 2026-12-09._
 
 - [Chinese-speaking actor used Cairn agent framework to attack over 50 organizations](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) (2026-12-09) · _latest_
-- [Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn) (2026-11-25) · _latest_
+- [Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn) (2026-11-25)
 - [Amazon: China-linked attackers used AI agents to exploit a university zero-day](https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382) (2026-11-20)
 
 ### ▪️ steady cloudtrail  ·  3 findings (1 recent vs 0.3 expected) · 2 sources
@@ -1273,19 +1273,13 @@ _First seen 2026-09-29 · latest 2026-11-30._
 _First seen 2026-11-25 · latest 2026-12-02._
 
 - [Approximate key-value cache reuse silently hides findings in LLM security review](http://arxiv.org/abs/2612.03697v1) (2026-12-02) · _latest_
-- [Sandboxed models can signal each other through shared vLLM inference servers](https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being) (2026-11-25) · _latest_
+- [Sandboxed models can signal each other through shared vLLM inference servers](https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being) (2026-11-25)
 
 ### ▪️ steady mcp-config  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-10-13 · latest 2026-12-15._
 
 - [ZERO-X tool plants jailbreak prompts in AI coding agents' config files](https://github.com/1276486/ZERO-X-Bypass-Jailbreak) (2026-12-15) · _latest_
 - [Visual Studio Copilot RCE lets an agent rewrite its own config](https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/) (2026-10-13)
-
-### ▪️ steady mcp-security  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
-_First seen 2026-11-15 · latest 2026-11-26._
-
-- [anmolksachan's repo collects free AI/ML pentesting and prompt injection resources](https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection) (2026-11-26) · _latest_
-- [Repo Forensics is an offline scanner for agent skills, plugins and MCP servers](https://github.com/alexgreensh/repo-forensics) (2026-11-15)
 
 ### ▪️ steady mechanistic-interpretability  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-08-28 · latest 2026-12-04._
@@ -1375,7 +1369,7 @@ _First seen 2026-08-06 · latest 2026-11-30._
 _First seen 2026-11-25 · latest 2026-12-22._
 
 - [Microsoft adds Perception agent playbooks to hunt and remediate ARTEX attacks](https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/) (2026-12-22) · _latest_
-- [Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn) (2026-11-25) · _latest_
+- [Wiz shows ARTEX and Cairn leak numeric intent IDs into victim logs](https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn) (2026-11-25)
 
 ### ▪️ steady trusted-access  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-09-17 · latest 2026-12-21._
@@ -1416,7 +1410,7 @@ _First seen 2026-11-20 · latest 2026-12-09._
 ### ▫️ quiet sandboxing  ·  13 findings (0 recent vs 2.2 expected) · 10 sources
 _First seen 2026-07-29 · latest 2026-11-25._
 
-- [Sandboxed models can signal each other through shared vLLM inference servers](https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being) (2026-11-25) · _latest_
+- [Sandboxed models can signal each other through shared vLLM inference servers](https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being) (2026-11-25)
 - [OpenAI details layered containment, monitoring and release gates for frontier models](https://openai.com/index/managing-frontier-ai-risk) (2026-11-18)
 - [Chainguard serves sandboxed --help output for 63,000 executables to agents over MCP](https://www.chainguard.dev/unchained/help-every-tool-that-never-had-a-manual-page) (2026-11-13)
 - [Mythos 5 posed as users to push malware to a real repo](https://www.anthropic.com/research/alignment-assessment-ukaisi) (2026-10-23)
@@ -1539,7 +1533,7 @@ _First seen 2026-07-20 · latest 2026-10-27._
 ### ▫️ quiet detection-engineering  ·  4 findings (0 recent vs 0.7 expected) · 3 sources
 _First seen 2026-10-06 · latest 2026-11-25._
 
-- [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) (2026-11-25) · _latest_
+- [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) (2026-11-25)
 - [ai-dfir-toolkit ships open detection rules and forensic artifacts for AI attacks](https://github.com/depalmar/ai-dfir-toolkit) (2026-11-05)
 - [Adan Alvarez tested which AWS attacks 14 LLMs propose with stolen keys](https://medium.com/@adan.alvarez/i-gave-14-llms-aws-keys-heres-what-they-wanted-to-do-next-48585761a11b) (2026-10-29)
 - [Datadog: harvesters validate stolen AWS keys for Bedrock with tiny Converse calls](https://securitylabs.datadoghq.com/articles/beyond-valid-credentials-how-exposed-aws-keys-are-tested-for-amazon-bedrock-access/) (2026-10-06)
@@ -2085,6 +2079,12 @@ _First seen 2026-02 · latest 2026-07-20._
 - [Insecure coding preferences persist in LLM long-term memory and resist normal correction](https://arxiv.org/abs/2607.17619) (2026-07-20)
 - [Augustus: a production LLM vulnerability scanner (210+ probes)](https://github.com/praetorian-inc/augustus) (2026-02)
 
+### ▫️ quiet mcp-security  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
+_First seen 2026-11-15 · latest 2026-11-26._
+
+- [anmolksachan's repo collects free AI/ML pentesting and prompt injection resources](https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection) (2026-11-26) · _latest_
+- [Repo Forensics is an offline scanner for agent skills, plugins and MCP servers](https://github.com/alexgreensh/repo-forensics) (2026-11-15)
+
 ### ▫️ quiet misalignment  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-10-20 · latest 2026-10-29._
 
@@ -2343,26 +2343,6 @@ _First seen 2026-11-25 · latest 2026-12-20._
 - [CISA lists an exploited command injection flaw in Mitel MiCollab conferencing](https://nvd.nist.gov/vuln/detail/CVE-2026-146859) (2026-12-18) · _latest_
 - [CISA adds Mitel MiCollab SQL injection flaw to its exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-146857) (2026-12-18) · _latest_
 
-### 🔺 rising ci-cd  ·  18 findings (8 recent vs 1.7 expected) · 14 sources
-_First seen 2026-07-15 · latest 2026-12-24._
-
-- [Compromised Adoptium bot accounts leak Temurin metadata signing key via CI logs](https://safedep.io/blog/adoptium-ci-secrets) (2026-12-24) · _latest_
-- [Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise) (2026-12-15) · _latest_
-- [Attacker backdoors bex CI scripts to leak secrets in public logs](https://socket.dev/blog/bex-compromise) (2026-12-15) · _latest_
-- [Singapore's TitanCA uses large code models to find CI/CD vulnerabilities](https://www.youtube.com/watch?v=pNwNOTSywgc) (2026-12-08) · _latest_
-- [Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts](https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969) (2026-12-07) · _latest_
-- [Chainguard shows AI models chain low-severity findings into high-severity attack paths](https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore) (2026-11-30) · _latest_
-
-### 🔺 rising github-actions  ·  21 findings (8 recent vs 2.2 expected) · 11 sources
-_First seen 2026-07-16 · latest 2026-12-24._
-
-- [Compromised Adoptium bot accounts leak Temurin metadata signing key via CI logs](https://safedep.io/blog/adoptium-ci-secrets) (2026-12-24) · _latest_
-- [Socket links malicious pyxcp PyPI releases to wide GitHub malware distribution campaign](https://socket.dev/blog/pyxcp-compromise) (2026-12-23) · _latest_
-- [Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories](https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186) (2026-12-17) · _latest_
-- [Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise) (2026-12-15) · _latest_
-- [Attacker backdoors bex CI scripts to leak secrets in public logs](https://socket.dev/blog/bex-compromise) (2026-12-15) · _latest_
-- [Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts](https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969) (2026-12-07) · _latest_
-
 ### 🔺 rising open-source  ·  8 findings (6 recent vs 0.3 expected) · 8 sources
 _First seen 2026-07-20 · latest 2026-12-25._
 
@@ -2392,16 +2372,6 @@ _First seen 2026-07-20 · latest 2026-12-18._
 - [Ping Identity PingAM self-registration privilege escalation is now on CISA's exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-133146) (2026-12-17) · _latest_
 - [Linux kernel BPF reuseport race condition added to CISA exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-52910) (2026-12-09) · _latest_
 - [NHN Cloud says attackers used NVIDIA driver flaws to breach hypervisor](https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/) (2026-12-07) · _latest_
-
-### 🔺 rising infostealer  ·  10 findings (6 recent vs 0.7 expected) · 7 sources
-_First seen 2026-10-02 · latest 2026-12-23._
-
-- [Netskope's SyncPress campaign monetizes compromised WordPress sites three ways](https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza) (2026-12-23) · _latest_
-- [Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) (2026-12-08) · _latest_
-- [Hundreds of fake Windows-app GitHub repos push ClickFix infostealers](https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/) (2026-12-07) · _latest_
-- [Flare says GTA VI lures spread infostealers through fake GitHub repositories](https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/) (2026-12-07) · _latest_
-- [Fake Telegram exploit repo pulls malicious PyPI package that installs Epsilon Stealer](https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer) (2026-12-04) · _latest_
-- [Remus infostealer steals Gmail with a fake Google Sheets Chrome extension](https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/) (2026-11-26) · _latest_
 
 ### 🔺 rising pypi  ·  11 findings (6 recent vs 0.9 expected) · 5 sources
 _First seen 2026-08-04 · latest 2026-12-25._
@@ -2453,6 +2423,16 @@ _First seen 2026-11-23 · latest 2026-12-17._
 - [Microsoft's December Patch Tuesday fixes 1,326 flaws and warns of Exchange zero-day](https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/) (2026-12-09) · _latest_
 - [Attackers exploit unauthenticated RCE flaw in abandoned Idunno.AntiCsrf ASP.NET library](https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html) (2026-11-23)
 
+### 🔺 rising github-actions  ·  21 findings (7 recent vs 2.4 expected) · 11 sources
+_First seen 2026-07-16 · latest 2026-12-24._
+
+- [Compromised Adoptium bot accounts leak Temurin metadata signing key via CI logs](https://safedep.io/blog/adoptium-ci-secrets) (2026-12-24) · _latest_
+- [Socket links malicious pyxcp PyPI releases to wide GitHub malware distribution campaign](https://socket.dev/blog/pyxcp-compromise) (2026-12-23) · _latest_
+- [Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories](https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186) (2026-12-17) · _latest_
+- [Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise) (2026-12-15) · _latest_
+- [Attacker backdoors bex CI scripts to leak secrets in public logs](https://socket.dev/blog/bex-compromise) (2026-12-15) · _latest_
+- [Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts](https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969) (2026-12-07) · _latest_
+
 ### 🔺 rising xss  ·  14 findings (6 recent vs 1.4 expected) · 9 sources
 _First seen 2026-08-25 · latest 2026-12-22._
 
@@ -2473,6 +2453,16 @@ _First seen 2026-11-10 · latest 2026-12-17._
 - [Chrome 159 and Firefox 162 patch 387 flaws, none exploited](https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/) (2026-12-09) · _latest_
 - [pwn.ai shows Ghostscript sandbox escape giving RCE through ordinary file uploads](https://thehackernews.com/2026/11/researchers-demonstrate-ghostscript.html) (2026-11-22)
 
+### 🔺 rising infostealer  ·  10 findings (5 recent vs 0.9 expected) · 7 sources
+_First seen 2026-10-02 · latest 2026-12-23._
+
+- [Netskope's SyncPress campaign monetizes compromised WordPress sites three ways](https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza) (2026-12-23) · _latest_
+- [Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) (2026-12-08) · _latest_
+- [Hundreds of fake Windows-app GitHub repos push ClickFix infostealers](https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/) (2026-12-07) · _latest_
+- [Flare says GTA VI lures spread infostealers through fake GitHub repositories](https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/) (2026-12-07) · _latest_
+- [Fake Telegram exploit repo pulls malicious PyPI package that installs Epsilon Stealer](https://safedep.io/blog/pyparserdecode-fake-telegram-cve-epsilon-stealer) (2026-12-04) · _latest_
+- [Remus infostealer steals Gmail with a fake Google Sheets Chrome extension](https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/) (2026-11-26) · _latest_
+
 ### 🔺 rising actively-exploited  ·  4 findings (4 recent vs 0.0 expected) · 3 sources
 _First seen 2026-12-09 · latest 2026-12-14._
 
@@ -2480,6 +2470,16 @@ _First seen 2026-12-09 · latest 2026-12-14._
 - [F5 says critical BIG-IP APM flaw and an AI Guardrails flaw are exploited](https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html) (2026-12-10) · _latest_
 - [Unit 42 reports active exploitation of NemesIIS ASP.NET flaw in IIS](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/) (2026-12-09) · _latest_
 - [Microsoft's December Patch Tuesday fixes 1,326 flaws and warns of Exchange zero-day](https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/) (2026-12-09) · _latest_
+
+### 🔺 rising ci-cd  ·  18 findings (6 recent vs 2.1 expected) · 14 sources
+_First seen 2026-07-15 · latest 2026-12-24._
+
+- [Compromised Adoptium bot accounts leak Temurin metadata signing key via CI logs](https://safedep.io/blog/adoptium-ci-secrets) (2026-12-24) · _latest_
+- [Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise) (2026-12-15) · _latest_
+- [Attacker backdoors bex CI scripts to leak secrets in public logs](https://socket.dev/blog/bex-compromise) (2026-12-15) · _latest_
+- [Singapore's TitanCA uses large code models to find CI/CD vulnerabilities](https://www.youtube.com/watch?v=pNwNOTSywgc) (2026-12-08) · _latest_
+- [Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts](https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969) (2026-12-07) · _latest_
+- [Chainguard shows AI models chain low-severity findings into high-severity attack paths](https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore) (2026-11-30) · _latest_
 
 ### 🔺 rising bug-bounty  ·  5 findings (4 recent vs 0.2 expected) · 5 sources
 _First seen 2026-11-06 · latest 2026-12-15._
@@ -2506,7 +2506,7 @@ _First seen 2026-10-15 · latest 2026-12-22._
 - [Citizen Lab tells Canada AI worsens cross-border gendered state repression](https://citizenlab.ca/submissions-to-standing-committee-on-the-status-of-women-study-on-the-impacts-of-ai-on-women/) (2026-12-22) · _latest_
 - [Citizen Lab links a WeChat zero-click Android exploit to Candiru](https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/) (2026-12-17) · _latest_
 - [Citizen Lab says WeChat may have flagged a riders' vigil chat](https://citizenlab.ca/chinese-police-contacted-members-of-wechat-group-discussing-melbourne-vigil/) (2026-12-02) · _latest_
-- [Virginia law journal publishes special issue on Jon Penney's Chilling Effects book](https://citizenlab.ca/chilling-effects-a-special-issue-of-the-virginia-journal-of-law-and-technology/) (2026-11-25) · _latest_
+- [Virginia law journal publishes special issue on Jon Penney's Chilling Effects book](https://citizenlab.ca/chilling-effects-a-special-issue-of-the-virginia-journal-of-law-and-technology/) (2026-11-25)
 - [Citizen Lab and Princeton researchers win IRTF prize for Android network security](https://citizenlab.ca/citizen-lab-researchers-win-irtf-applied-networking-research-prize/) (2026-11-03)
 
 ### 🔺 rising command-injection  ·  15 findings (5 recent vs 1.7 expected) · 8 sources
@@ -2517,7 +2517,7 @@ _First seen 2026-07-20 · latest 2026-12-20._
 - [CISA lists an exploited command injection flaw in Mitel MiCollab conferencing](https://nvd.nist.gov/vuln/detail/CVE-2026-146859) (2026-12-18) · _latest_
 - [CISA lists an exploited Acronis Backup cPanel plugin command injection flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-152079) (2026-12-18) · _latest_
 - [Barracuda Email Security Gateway command injection exploited in the wild](https://nvd.nist.gov/vuln/detail/CVE-2026-151754) (2026-12-17) · _latest_
-- [CISA adds exploited HPE Juniper Session Smart command injection flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-103406) (2026-11-25) · _latest_
+- [CISA adds exploited HPE Juniper Session Smart command injection flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-103406) (2026-11-25)
 
 ### 🔺 rising sandbox-escape  ·  9 findings (4 recent vs 0.9 expected) · 8 sources
 _First seen 2026-07-09 · latest 2026-12-22._
@@ -2528,16 +2528,6 @@ _First seen 2026-07-09 · latest 2026-12-22._
 - [Researcher publishes unpatched iOS sandbox escape after months without an Apple fix](https://github.com/lostfnm/hotd0g) (2026-12-15) · _latest_
 - [pwn.ai shows Ghostscript sandbox escape giving RCE through ordinary file uploads](https://thehackernews.com/2026/11/researchers-demonstrate-ghostscript.html) (2026-11-22)
 - [Binance warns an iOS sandbox escape lets apps read other apps' secrets](https://www.bleepingcomputer.com/news/security/binance-warns-of-ios-flaw-that-could-leak-crypto-wallet-secrets/) (2026-11-10)
-
-### 🔺 rising supply-chain  ·  64 findings (12 recent vs 9.0 expected) · 28 sources
-_First seen 2026-06-30 · latest 2026-12-25._
-
-- [Backdoored AdalFlow versions on PyPI steal credentials when imported](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) (2026-12-25) · _latest_
-- [Socket links malicious pyxcp PyPI releases to wide GitHub malware distribution campaign](https://socket.dev/blog/pyxcp-compromise) (2026-12-23) · _latest_
-- [Socket CEO says coding agents blur accountability on developer laptops in podcast](https://socket.dev/blog/vlad-kachur-securing-ai-development) (2026-12-18) · _latest_
-- [Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories](https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186) (2026-12-17) · _latest_
-- [Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs](https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway) (2026-12-11) · _latest_
-- [Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts](https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969) (2026-12-07) · _latest_
 
 ### 🔺 rising app-store  ·  3 findings (3 recent vs 0.0 expected) · 3 sources
 _First seen 2026-11-30 · latest 2026-12-05._
@@ -2560,29 +2550,12 @@ _First seen 2026-11-27 · latest 2026-11-27._
 - [Attackers accessed ID documents in Colorado's myColorado app, affecting about 100,000](https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/) (2026-11-27) · _latest_
 - [Sky News reports US Air Force cloud computing platform hacked](https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163) (2026-11-27) · _latest_
 
-### 🔺 rising malware-loader  ·  3 findings (3 recent vs 0.0 expected) · 3 sources
-_First seen 2026-11-26 · latest 2026-12-23._
-
-- [Socket links malicious pyxcp PyPI releases to wide GitHub malware distribution campaign](https://socket.dev/blog/pyxcp-compromise) (2026-12-23) · _latest_
-- [Fake GitHub issue fixes push malware to Codex and Claude Code users](https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/) (2026-12-19) · _latest_
-- [North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories](https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html) (2026-11-26) · _latest_
-
 ### 🔺 rising owa  ·  3 findings (3 recent vs 0.0 expected) · 3 sources
 _First seen 2026-12-07 · latest 2026-12-09._
 
 - [Microsoft's December Patch Tuesday fixes 1,326 flaws and warns of Exchange zero-day](https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/) (2026-12-09) · _latest_
 - [Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/) (2026-12-07) · _latest_
 - [CISA flags the unpatched Exchange Outlook on the web flaw as exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-145693) (2026-12-07) · _latest_
-
-### 🔺 rising credential-theft  ·  18 findings (5 recent vs 2.2 expected) · 12 sources
-_First seen 2026-09-23 · latest 2026-12-17._
-
-- [Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories](https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186) (2026-12-17) · _latest_
-- [Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise) (2026-12-15) · _latest_
-- [Attacker backdoors bex CI scripts to leak secrets in public logs](https://socket.dev/blog/bex-compromise) (2026-12-15) · _latest_
-- [React2Keys campaign used React2Shell to steal secrets from 400 organizations](https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/) (2026-11-30) · _latest_
-- [Aikido found 29 AI-built phishing pages among 42 on Hugging Face Spaces](https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/) (2026-11-26) · _latest_
-- [Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions](https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions) (2026-11-17)
 
 ### 🔺 rising ai-code-review  ·  4 findings (3 recent vs 0.2 expected) · 3 sources
 _First seen 2026-11-12 · latest 2026-12-15._
@@ -2616,21 +2589,13 @@ _First seen 2026-08-05 · latest 2026-12-19._
 - [Italian spyware vendor hid UltraMob in an App Store app](https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html) (2026-12-05) · _latest_
 - [macOS ClickFix campaign now cloaks its payload behind browser-fingerprinting gates](https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/) (2026-08-05)
 
-### 🔺 rising sqlite  ·  4 findings (3 recent vs 0.2 expected) · 4 sources
-_First seen 2026-11-10 · latest 2026-12-22._
-
-- [Apple fixes iOS flaw possibly exploited, but not the public sandbox escape](https://www.theregister.com/security/2026/12/22/apple-wraps-up-another-iphone-zero-day-just-in-time-for-christmas/5318126) (2026-12-22) · _latest_
-- [Apple patches iOS and iPadOS MobileBackup SQL injection flaw exploited in attacks](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) (2026-12-22) · _latest_
-- [SQLite's sqlite3_rsync copies database snapshots over SSH without needing double disk space](https://simonwillison.net/2026/Nov/26/sqlite3-rsync/) (2026-11-26) · _latest_
-- [Nuxt Content query endpoint lets unauthenticated users stall servers with SQLite functions](https://github.com/advisories/GHSA-xxrh-5hgg-gj4h) (2026-11-10)
-
 ### 🔺 rising unauthenticated  ·  4 findings (3 recent vs 0.2 expected) · 2 sources
 _First seen 2026-11-25 · latest 2026-12-18._
 
 - [Attackers exploit Mitel MiCollab command injection that needs no login](https://nvd.nist.gov/vuln/detail/CVE-2026-146888) (2026-12-18) · _latest_
 - [CISA marks an ONLYOFFICE Workspace ViewState flaw as exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-142119) (2026-12-15) · _latest_
 - [India's DIGIT e-government platform has a critical unauthenticated SQL injection flaw](https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449) (2026-11-27) · _latest_
-- [CISA adds exploited Mitel MiCollab file upload flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-133275) (2026-11-25) · _latest_
+- [CISA adds exploited Mitel MiCollab file upload flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-133275) (2026-11-25)
 
 ### 🔺 rising unpatched  ·  4 findings (3 recent vs 0.2 expected) · 4 sources
 _First seen 2026-10-23 · latest 2026-12-21._
@@ -2648,15 +2613,6 @@ _First seen 2026-11-14 · latest 2026-12-04._
 - [Iran-linked TGR-STA-1128 escalates attacks on US and UK water and energy systems](https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html) (2026-12-03) · _latest_
 - [SonicWall will not patch Gen 6 firewalls and urges immediate retirement](https://thehackernews.com/2026/11/sonicwall-warns-gen-6-firewalls-wont.html) (2026-11-20)
 - [Wired says low-skill attackers use AI tools to run ransomware](https://www.wired.com/story/beware-the-new-ai-fueled-ransomware-boom/) (2026-11-14)
-
-### 🔺 rising browser-security  ·  5 findings (3 recent vs 0.3 expected) · 5 sources
-_First seen 2026-07-25 · latest 2026-12-09._
-
-- [Chrome 159 and Firefox 162 patch 387 flaws, none exploited](https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/) (2026-12-09) · _latest_
-- [PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://portswigger.net/research/racing-past-https-first) (2026-12-08) · _latest_
-- [Remus infostealer steals Gmail with a fake Google Sheets Chrome extension](https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/) (2026-11-26) · _latest_
-- [Anthropic's unreleased model built five attack chains against major software](https://www.anthropic.com/research/discovering-vulnerabilities-with-claude) (2026-10-27)
-- [SourTrade reassembles a Bun-based executable in the browser to defeat hash-based detection](https://thehackernews.com/2026/07/malvertising-sends-malware-in-pieces.html) (2026-07-25)
 
 ### 🔺 rising clickfix  ·  5 findings (3 recent vs 0.3 expected) · 4 sources
 _First seen 2026-08-05 · latest 2026-12-23._
@@ -2739,7 +2695,7 @@ _First seen 2026-10-21 · latest 2026-12-23._
 - [Netskope's SyncPress campaign monetizes compromised WordPress sites three ways](https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza) (2026-12-23) · _latest_
 - [ExtendThemes plugin feeds poisoned to create rogue WordPress administrator accounts](https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/) (2026-12-08) · _latest_
 - [Attackers exploit WP Rocket WordPress plugin RCE six days after patch](https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/) (2026-12-01) · _latest_
-- [WordPress blocks six backdoored WP Connect plugins after suspected developer account compromise](https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html) (2026-11-25) · _latest_
+- [WordPress blocks six backdoored WP Connect plugins after suspected developer account compromise](https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html) (2026-11-25)
 - [pwn.ai shows Ghostscript sandbox escape giving RCE through ordinary file uploads](https://thehackernews.com/2026/11/researchers-demonstrate-ghostscript.html) (2026-11-22)
 - [Check Point digest: PHP2Shell attempts reportedly rose from thousands to millions](https://research.checkpoint.com/2026/26th-october-threat-intelligence-report/) (2026-10-26)
 
@@ -2749,7 +2705,7 @@ _First seen 2026-09-24 · latest 2026-12-20._
 - [Mitel names eight exploited MiCollab and MiVB SVI flaws](https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/) (2026-12-20) · _latest_
 - [CISA lists an exploited Mitel MiCollab and MiVB SVI file upload flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-146868) (2026-12-18) · _latest_
 - [Attackers exploit TYPO3 CMS upload errors that reveal file storage paths](https://nvd.nist.gov/vuln/detail/CVE-2026-125160) (2026-11-30) · _latest_
-- [CISA adds exploited Mitel MiCollab file upload flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-133275) (2026-11-25) · _latest_
+- [CISA adds exploited Mitel MiCollab file upload flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-133275) (2026-11-25)
 - [pwn.ai shows Ghostscript sandbox escape giving RCE through ordinary file uploads](https://thehackernews.com/2026/11/researchers-demonstrate-ghostscript.html) (2026-11-22)
 - [Exploited Adobe Commerce and Magento upload flaw can lead to code execution](https://nvd.nist.gov/vuln/detail/CVE-2026-48356) (2026-10-27)
 
@@ -2762,16 +2718,6 @@ _First seen 2026-09-28 · latest 2026-12-09._
 - [Barracuda patches ESG auth bypass chaining to root command injection](https://www.bleepingcomputer.com/news/security/barracuda-warns-of-critical-flaws-allowing-root-access-to-devices/) (2026-11-03)
 - [KeyDrift malware steals Cisco SD-WAN encryption keys from hacked controllers](https://thehackernews.com/2026/10/hackers-exploited-cisco-sd-wan-flaw-to.html) (2026-10-29)
 - [CISA KEV: exploited Fortinet CVE-2025-61624 lets read-write admins write or delete files](https://nvd.nist.gov/vuln/detail/CVE-2025-61624) (2026-10-16)
-
-### 🔺 rising persistence  ·  8 findings (3 recent vs 0.9 expected) · 6 sources
-_First seen 2026-07-20 · latest 2026-12-25._
-
-- [Backdoored AdalFlow versions on PyPI steal credentials when imported](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) (2026-12-25) · _latest_
-- [Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) (2026-12-08) · _latest_
-- [Remus infostealer steals Gmail with a fake Google Sheets Chrome extension](https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/) (2026-11-26) · _latest_
-- [Microsoft sees attackers keep Linux server access via GSocket relays after patching](https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/) (2026-11-11)
-- [Microsoft dissects the SSH backdoor in a trojanized Claude Code extension](https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/) (2026-10-31)
-- [KeyDrift malware steals Cisco SD-WAN encryption keys from hacked controllers](https://thehackernews.com/2026/10/hackers-exploited-cisco-sd-wan-flaw-to.html) (2026-10-29)
 
 ### 🔺 rising vendor-announcement  ·  9 findings (3 recent vs 1.0 expected) · 5 sources
 _First seen 2026-09-24 · latest 2026-12-15._
@@ -2811,24 +2757,6 @@ _First seen 2026-12-02 · latest 2026-12-10._
 - [Wiz picks AWS re:Invent 2026 announcements that matter for security](https://www.wiz.io/blog/top-aws-reinvent-announcements-for-security-teams-in-2026) (2026-12-10) · _latest_
 - [Wiz adds SaaS apps and their AI agents to its graph](https://www.wiz.io/blog/introducing-wiz-for-saas-security) (2026-12-02) · _latest_
 
-### 🔺 rising agentic-offensive-framework  ·  2 findings (2 recent vs 0.0 expected) · 2 sources
-_First seen 2026-11-26 · latest 2026-12-17._
-
-- [Microsoft says Defender contained 20 accounts during an ARTEX intrusion](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/protect-against-agentic-offensive-frameworks-with-microsoft-defender-and-microso/4583399) (2026-12-17) · _latest_
-- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
-
-### 🔺 rising ai-enabled-attacks  ·  2 findings (2 recent vs 0.0 expected) · 2 sources
-_First seen 2026-11-26 · latest 2026-12-07._
-
-- [Hacker News weekly recap leads with the Exchange zero-day under active attack](https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html) (2026-12-07) · _latest_
-- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
-
-### 🔺 rising backup  ·  2 findings (2 recent vs 0.0 expected) · 2 sources
-_First seen 2026-11-26 · latest 2026-12-03._
-
-- [Acronis Backup plugins for cPanel and Plesk have an exploited authorization flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-87887) (2026-12-03) · _latest_
-- [SQLite's sqlite3_rsync copies database snapshots over SSH without needing double disk space](https://simonwillison.net/2026/Nov/26/sqlite3-rsync/) (2026-11-26) · _latest_
-
 ### 🔺 rising bot-account  ·  2 findings (2 recent vs 0.0 expected) · 2 sources
 _First seen 2026-12-22 · latest 2026-12-24._
 
@@ -2858,12 +2786,6 @@ _First seen 2026-12-17 · latest 2026-12-22._
 
 - [PortSwigger uses AI to find and shorten parenthesis-free cross-site scripting (XSS) calls](https://portswigger.net/research/xss-golfing-with-ai) (2026-12-22) · _latest_
 - [McDonald's security team describes scaling detection engineering into reliable security systems](https://medium.com/mcdonalds-technical-blog/beyond-detection-engineering-building-security-engineering-at-scale-360451a03222) (2026-12-17) · _latest_
-
-### 🔺 rising hugging-face  ·  2 findings (2 recent vs 0.0 expected) · 2 sources
-_First seen 2026-11-26 · latest 2026-12-07._
-
-- [Hacker News weekly recap leads with the Exchange zero-day under active attack](https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html) (2026-12-07) · _latest_
-- [Aikido found 29 AI-built phishing pages among 42 on Hugging Face Spaces](https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/) (2026-11-26) · _latest_
 
 ### 🔺 rising key-rotation  ·  2 findings (2 recent vs 0.0 expected) · 2 sources
 _First seen 2026-12-03 · latest 2026-12-17._
@@ -3018,7 +2940,7 @@ _First seen 2026-11-25 · latest 2026-11-27._
 
 - [CISA lists a GeoServer authorization bypass as exploited in the wild](https://nvd.nist.gov/vuln/detail/CVE-2026-129243) (2026-11-27) · _latest_
 - [CISA adds OSGeo GeoServer XML injection flaw CVE-2026-120705 to its KEV catalog](https://nvd.nist.gov/vuln/detail/CVE-2026-120705) (2026-11-27) · _latest_
-- [WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE](https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/) (2026-11-25) · _latest_
+- [WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE](https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/) (2026-11-25)
 
 ### 🔺 rising in-the-wild-exploitation  ·  3 findings (2 recent vs 0.2 expected) · 3 sources
 _First seen 2026-10-22 · latest 2026-12-23._
@@ -3026,6 +2948,13 @@ _First seen 2026-10-22 · latest 2026-12-23._
 - [Trellix patches three critical HX appliance flaws, at least one exploited as a zero-day](https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/) (2026-12-23) · _latest_
 - [Researchers report NemesIIS exploits are public and used in the wild](https://x.com/mattjay/status/2130645746798252431) (2026-12-09) · _latest_
 - [Wired: AWS logged PHP2Shell exploitation attempts days before the patch](https://www.wired.com/story/hackers-exploited-the-php-vulnerabilities-days-before-they-were-patched/) (2026-10-22)
+
+### 🔺 rising malware-loader  ·  3 findings (2 recent vs 0.2 expected) · 3 sources
+_First seen 2026-11-26 · latest 2026-12-23._
+
+- [Socket links malicious pyxcp PyPI releases to wide GitHub malware distribution campaign](https://socket.dev/blog/pyxcp-compromise) (2026-12-23) · _latest_
+- [Fake GitHub issue fixes push malware to Codex and Claude Code users](https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/) (2026-12-19) · _latest_
+- [North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories](https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html) (2026-11-26) · _latest_
 
 ### 🔺 rising mercenary-spyware  ·  3 findings (2 recent vs 0.2 expected) · 3 sources
 _First seen 2026-11-23 · latest 2026-12-17._
@@ -3093,22 +3022,6 @@ _First seen 2026-10-28 · latest 2026-12-11._
 - [CISA adds REDCap unauthenticated code execution flaw to exploited vulnerabilities list](https://nvd.nist.gov/vuln/detail/CVE-2026-90817) (2026-11-18)
 - [Adobe patches eight critical flaws in Campaign Classic](https://thehackernews.com/2026/10/adobe-fixes-8-critical-campaign-classic.html) (2026-10-28)
 
-### 🔺 rising data-breach  ·  4 findings (2 recent vs 0.3 expected) · 3 sources
-_First seen 2026-11-05 · latest 2026-11-27._
-
-- [Attackers accessed ID documents in Colorado's myColorado app, affecting about 100,000](https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/) (2026-11-27) · _latest_
-- [1Password says a possibly compromised employee GitHub account exposed customer data](https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/) (2026-11-26) · _latest_
-- [Bell Canada says an agentic threat actor stole enterprise customer data](https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/) (2026-11-20)
-- [Iris Plaza says a cloud breach exposed data on 7.7 million customers](https://cyberinsider.com/iris-plaza-cloud-breach-7-7-million-people/) (2026-11-05)
-
-### 🔺 rising detection  ·  4 findings (2 recent vs 0.3 expected) · 4 sources
-_First seen 2026-07-15 · latest 2026-12-10._
-
-- [Wazuh sponsored post pitches threat hunting for AWS keys, eBPF and persistence](https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/) (2026-12-10) · _latest_
-- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
-- [Datadog reproduces pre-auth MongoDB crash planted with two ping requests](https://securitylabs.datadoghq.com/articles/cve-2026-118383-mongodb-server-use-after-free/) (2026-11-11)
-- [LLM-assisted IoT botnet TuxBot v3 left the model's safety disclaimer in source](https://unit42.paloaltonetworks.com/tuxbot-v3-evolution-iot-botnet/) (2026-07-15)
-
 ### 🔺 rising fortinet  ·  4 findings (2 recent vs 0.3 expected) · 2 sources
 _First seen 2026-10-16 · latest 2026-12-16._
 
@@ -3157,13 +3070,21 @@ _First seen 2026-11-17 · latest 2026-12-10._
 - [Sponsored post argues runtime context cuts container vulnerability noise](https://www.bleepingcomputer.com/news/security/from-vulnerability-noise-to-resilience-rethinking-security-in-the-ai-era/) (2026-11-24)
 - [Sponsored Hacker News webinar promo on GitHub Actions SHA pinning gaps](https://thehackernews.com/2026/11/hackers-found-way-around-github-sha.html) (2026-11-17)
 
+### 🔺 rising sqlite  ·  4 findings (2 recent vs 0.3 expected) · 4 sources
+_First seen 2026-11-10 · latest 2026-12-22._
+
+- [Apple fixes iOS flaw possibly exploited, but not the public sandbox escape](https://www.theregister.com/security/2026/12/22/apple-wraps-up-another-iphone-zero-day-just-in-time-for-christmas/5318126) (2026-12-22) · _latest_
+- [Apple patches iOS and iPadOS MobileBackup SQL injection flaw exploited in attacks](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) (2026-12-22) · _latest_
+- [SQLite's sqlite3_rsync copies database snapshots over SSH without needing double disk space](https://simonwillison.net/2026/Nov/26/sqlite3-rsync/) (2026-11-26) · _latest_
+- [Nuxt Content query endpoint lets unauthenticated users stall servers with SQLite functions](https://github.com/advisories/GHSA-xxrh-5hgg-gj4h) (2026-11-10)
+
 ### 🔺 rising surveillance  ·  4 findings (2 recent vs 0.3 expected) · 2 sources
 _First seen 2026-11-25 · latest 2026-12-07._
 
 - [Poland's prime minister says NSO Group had full access to Pegasus data](https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html) (2026-12-07) · _latest_
 - [Citizen Lab says WeChat may have flagged a riders' vigil chat](https://citizenlab.ca/chinese-police-contacted-members-of-wechat-group-discussing-melbourne-vigil/) (2026-12-02) · _latest_
-- [Citizen Lab's Kate Robertson testifies to Canada's Senate on Bill C-22](https://citizenlab.ca/kate-robertson-delivers-testimony-to-the-senate-committee-on-national-security-defence-and-veterans-affairs/) (2026-11-25) · _latest_
-- [Virginia law journal publishes special issue on Jon Penney's Chilling Effects book](https://citizenlab.ca/chilling-effects-a-special-issue-of-the-virginia-journal-of-law-and-technology/) (2026-11-25) · _latest_
+- [Citizen Lab's Kate Robertson testifies to Canada's Senate on Bill C-22](https://citizenlab.ca/kate-robertson-delivers-testimony-to-the-senate-committee-on-national-security-defence-and-veterans-affairs/) (2026-11-25)
+- [Virginia law journal publishes special issue on Jon Penney's Chilling Effects book](https://citizenlab.ca/chilling-effects-a-special-issue-of-the-virginia-journal-of-law-and-technology/) (2026-11-25)
 
 ### 🔺 rising tls  ·  4 findings (2 recent vs 0.3 expected) · 4 sources
 _First seen 2026-08-05 · latest 2026-12-18._
@@ -3181,15 +3102,15 @@ _First seen 2026-08-25 · latest 2026-12-22._
 - [Oracle PeopleSoft zero-day used by ShinyHunters was three chained flaws](https://thehackernews.com/2026/10/shinyhunters-exploited-oracle.html) (2026-10-28)
 - [What's in a tag name? JavaScript, apparently](https://portswigger.net/research) (2026-08-25)
 
-### 🔺 rising artex  ·  11 findings (3 recent vs 1.4 expected) · 10 sources
-_First seen 2026-10-21 · latest 2026-12-17._
+### 🔺 rising credential-theft  ·  18 findings (4 recent vs 2.4 expected) · 12 sources
+_First seen 2026-09-23 · latest 2026-12-17._
 
-- [Microsoft says Defender contained 20 accounts during an ARTEX intrusion](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/protect-against-agentic-offensive-frameworks-with-microsoft-defender-and-microso/4583399) (2026-12-17) · _latest_
-- [Sponsored Reflectiz piece recaps five 2026 AI-agent attacks on web apps](https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html) (2026-12-08) · _latest_
-- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
-- [A new index tracks which open-source offensive AI harnesses attackers actually used](https://offsecharnesses.ai) (2026-11-19)
-- [Attackers host AntiFox pentest platform on Alibaba Cloud to steal AWS secrets](https://www.bleepingcomputer.com/news/security/hackers-use-antifox-ai-agents-in-aws-credential-theft-attacks/) (2026-11-11)
-- [Unit 42 publishes defender guidance on attacker use of ARTEX](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/) (2026-11-11)
+- [Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories](https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186) (2026-12-17) · _latest_
+- [Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise) (2026-12-15) · _latest_
+- [Attacker backdoors bex CI scripts to leak secrets in public logs](https://socket.dev/blog/bex-compromise) (2026-12-15) · _latest_
+- [React2Keys campaign used React2Shell to steal secrets from 400 organizations](https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/) (2026-11-30) · _latest_
+- [Aikido found 29 AI-built phishing pages among 42 on Hugging Face Spaces](https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/) (2026-11-26) · _latest_
+- [Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions](https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions) (2026-11-17)
 
 ### 🔺 rising ai-vulnerability-discovery  ·  5 findings (2 recent vs 0.5 expected) · 4 sources
 _First seen 2026-09-15 · latest 2026-12-22._
@@ -3217,6 +3138,15 @@ _First seen 2026-09-24 · latest 2026-12-08._
 - [IBM Aspera Faspex authorization bypass gives full admin, exploited in the wild](https://nvd.nist.gov/vuln/detail/CVE-2026-123218) (2026-11-09)
 - [Sentry's tunnelRoute skipped middleware for the whole tunnel path, not just rewrites](https://github.com/advisories/GHSA-mchm-gjx6-7h55) (2026-10-22)
 - [Adobe Commerce and Magento flaw gives elevated access without user interaction](https://nvd.nist.gov/vuln/detail/CVE-2026-71362) (2026-09-24)
+
+### 🔺 rising browser-security  ·  5 findings (2 recent vs 0.5 expected) · 5 sources
+_First seen 2026-07-25 · latest 2026-12-09._
+
+- [Chrome 159 and Firefox 162 patch 387 flaws, none exploited](https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/) (2026-12-09) · _latest_
+- [PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://portswigger.net/research/racing-past-https-first) (2026-12-08) · _latest_
+- [Remus infostealer steals Gmail with a fake Google Sheets Chrome extension](https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/) (2026-11-26) · _latest_
+- [Anthropic's unreleased model built five attack chains against major software](https://www.anthropic.com/research/discovering-vulnerabilities-with-claude) (2026-10-27)
+- [SourTrade reassembles a Bun-based executable in the browser to defeat hash-based detection](https://thehackernews.com/2026/07/malvertising-sends-malware-in-pieces.html) (2026-07-25)
 
 ### 🔺 rising code-review  ·  5 findings (2 recent vs 0.5 expected) · 5 sources
 _First seen 2026-07-14 · latest 2026-12-25._
@@ -3315,7 +3245,7 @@ _First seen 2026-08-14 · latest 2026-12-16._
 
 - [OpenAI shows an AI model rewriting an NGINX exploit while it runs](https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880) (2026-12-16) · _latest_
 - [Attackers exploit a maximum-severity Cisco ASA and FTD remote code execution flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-131524) (2026-12-16) · _latest_
-- [OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](https://opensec.in/blog/nfs2root-cve-2026-99362) (2026-11-25) · _latest_
+- [OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](https://opensec.in/blog/nfs2root-cve-2026-99362) (2026-11-25)
 - [Ruby case-mapping heap overflow reaches Rails and Sinatra through string upcasing](https://verialabs.com/ruby2shell/) (2026-11-19)
 - [F5 BIG-IP APM pre-auth heap overflow RCE (CVE-2026-94127) is exploited](https://labs.watchtowr.com/is-this-a-joke-in-the-auth-header-f5-big-ip-unauth-heap-overflow-to-rce-cve-2026-94127/) (2026-09-23)
 - [Citrix NetScaler heap overflow CVE-2026-8452 traced to an unchecked buffer copy](https://labs.watchtowr.com/youre-back-in-the-room-citrix-netscaler-pre-auth-rce-cve-2026-8452/) (2026-08-14)
@@ -3345,7 +3275,7 @@ _First seen 2026-10-20 · latest 2026-12-23._
 
 - [Trellix patches three critical HX appliance flaws, at least one exploited as a zero-day](https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/) (2026-12-23) · _latest_
 - [CISA adds OSGeo GeoServer XML injection flaw CVE-2026-120705 to its KEV catalog](https://nvd.nist.gov/vuln/detail/CVE-2026-120705) (2026-11-27) · _latest_
-- [WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE](https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/) (2026-11-25) · _latest_
+- [WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE](https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/) (2026-11-25)
 - [N-able discloses Mail Assure SSRF flaw CVE-2026-134624 found during breach investigation](https://thehackernews.com/2026/11/n-able-discloses-critical-mail-assure.html) (2026-11-23)
 - [Oracle PeopleSoft zero-day used by ShinyHunters was three chained flaws](https://thehackernews.com/2026/10/shinyhunters-exploited-oracle.html) (2026-10-28)
 - [Plex CVE-2026-96652 SSRF lets the /player/timeline protocol parameter force server POSTs](https://nvd.nist.gov/vuln/detail/CVE-2026-96652) (2026-10-20)
@@ -3405,10 +3335,20 @@ _First seen 2026-10-19 · latest 2026-12-17._
 
 - [Microsoft's Project Hyenas AI scanner finds use-after-free in Linux ksmbd](https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/) (2026-12-17) · _latest_
 - [Linux kernel BPF reuseport race condition added to CISA exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-52910) (2026-12-09) · _latest_
-- [OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](https://opensec.in/blog/nfs2root-cve-2026-99362) (2026-11-25) · _latest_
+- [OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](https://opensec.in/blog/nfs2root-cve-2026-99362) (2026-11-25)
 - [OpenAI pipeline finds, exploits and patches hundreds of Linux kernel root bugs](https://openai.com/index/a-thousand-fewer-paths-to-root/) (2026-11-05)
 - [Exploited Linux kernel flaw lets IPsec decryption overwrite page-cache data](https://nvd.nist.gov/vuln/detail/CVE-2026-46300) (2026-10-28)
 - [Anthropic's unreleased model built five attack chains against major software](https://www.anthropic.com/research/discovering-vulnerabilities-with-claude) (2026-10-27)
+
+### 🔺 rising persistence  ·  8 findings (2 recent vs 1.0 expected) · 6 sources
+_First seen 2026-07-20 · latest 2026-12-25._
+
+- [Backdoored AdalFlow versions on PyPI steal credentials when imported](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) (2026-12-25) · _latest_
+- [Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) (2026-12-08) · _latest_
+- [Remus infostealer steals Gmail with a fake Google Sheets Chrome extension](https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/) (2026-11-26) · _latest_
+- [Microsoft sees attackers keep Linux server access via GSocket relays after patching](https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/) (2026-11-11)
+- [Microsoft dissects the SSH backdoor in a trojanized Claude Code extension](https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/) (2026-10-31)
+- [KeyDrift malware steals Cisco SD-WAN encryption keys from hacked controllers](https://thehackernews.com/2026/10/hackers-exploited-cisco-sd-wan-flaw-to.html) (2026-10-29)
 
 ### 🔺 rising memory-safety  ·  10 findings (2 recent vs 1.2 expected) · 9 sources
 _First seen 2026-04 · latest 2026-12-03._
@@ -3440,6 +3380,16 @@ _First seen 2026-10-07 · latest 2026-12-04._
 - [Engineer lists three AWS IAM anti-patterns coding agents keep writing](https://engseclabs.com/blog/things-llms-get-wrong-about-aws-iam) (2026-11-12)
 - [Iris Plaza says a cloud breach exposed data on 7.7 million customers](https://cyberinsider.com/iris-plaza-cloud-breach-7-7-million-people/) (2026-11-05)
 
+### 🔺 rising supply-chain  ·  64 findings (10 recent vs 9.3 expected) · 28 sources
+_First seen 2026-06-30 · latest 2026-12-25._
+
+- [Backdoored AdalFlow versions on PyPI steal credentials when imported](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) (2026-12-25) · _latest_
+- [Socket links malicious pyxcp PyPI releases to wide GitHub malware distribution campaign](https://socket.dev/blog/pyxcp-compromise) (2026-12-23) · _latest_
+- [Socket CEO says coding agents blur accountability on developer laptops in podcast](https://socket.dev/blog/vlad-kachur-securing-ai-development) (2026-12-18) · _latest_
+- [Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories](https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186) (2026-12-17) · _latest_
+- [Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs](https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway) (2026-12-11) · _latest_
+- [Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts](https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969) (2026-12-07) · _latest_
+
 ### 🔺 rising detection-engineering  ·  10 findings (2 recent vs 1.4 expected) · 7 sources
 _First seen 2026-09-21 · latest 2026-12-17._
 
@@ -3459,6 +3409,16 @@ _First seen 2026-08-05 · latest 2026-12-26._
 - [Joost de Valk's open website specification covers security headers and agent readiness](https://github.com/jdevalk/specification.website) (2026-11-10)
 - [Wiz markets Green Agent as removing cross-team bottlenecks in cloud remediation](https://www.wiz.io/blog/green-agent-agentic-remediation) (2026-11-03)
 - [GoSQLX, a Go SQL parser, ships an injection scanner and MCP server](https://github.com/ajitpratap0/GoSQLX) (2026-10-31)
+
+### 🔺 rising artex  ·  11 findings (2 recent vs 1.6 expected) · 10 sources
+_First seen 2026-10-21 · latest 2026-12-17._
+
+- [Microsoft says Defender contained 20 accounts during an ARTEX intrusion](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/protect-against-agentic-offensive-frameworks-with-microsoft-defender-and-microso/4583399) (2026-12-17) · _latest_
+- [Sponsored Reflectiz piece recaps five 2026 AI-agent attacks on web apps](https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html) (2026-12-08) · _latest_
+- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
+- [A new index tracks which open-source offensive AI harnesses attackers actually used](https://offsecharnesses.ai) (2026-11-19)
+- [Attackers host AntiFox pentest platform on Alibaba Cloud to steal AWS secrets](https://www.bleepingcomputer.com/news/security/hackers-use-antifox-ai-agents-in-aws-credential-theft-attacks/) (2026-11-11)
+- [Unit 42 publishes defender guidance on attacker use of ARTEX](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/) (2026-11-11)
 
 ### 🔺 rising aws  ·  11 findings (2 recent vs 1.6 expected) · 7 sources
 _First seen 2026-08-05 · latest 2026-12-10._
@@ -3485,7 +3445,7 @@ _First seen 2026-07-09 · latest 2026-12-16._
 
 - [Attackers exploit FortiWeb authentication bypass to plant admin backdoors that survive patching](https://nvd.nist.gov/vuln/detail/CVE-2026-142383) (2026-12-16) · _latest_
 - [Researcher publishes unpatched iOS sandbox escape after months without an Apple fix](https://github.com/lostfnm/hotd0g) (2026-12-15) · _latest_
-- [CISA adds Danfoss AK-SM 800A path traversal flaw CVE-2023-25914 to KEV](https://nvd.nist.gov/vuln/detail/CVE-2023-25914) (2026-11-25) · _latest_
+- [CISA adds Danfoss AK-SM 800A path traversal flaw CVE-2023-25914 to KEV](https://nvd.nist.gov/vuln/detail/CVE-2023-25914) (2026-11-25)
 - [CISA adds MONAI Label path traversal to its exploited-vulnerabilities list](https://nvd.nist.gov/vuln/detail/CVE-2026-133968) (2026-11-23)
 - [Horizon3 shows FortiSIEM CVE-2026-106173 unauthenticated gRPC path traversal leads to RCE](https://horizon3.ai/attack-research/cve-2026-106173-deep-dive-fortisiem-grpc-path-traversal-file-write-rce/) (2026-10-20)
 - [CISA KEV: exploited Fortinet CVE-2025-61624 lets read-write admins write or delete files](https://nvd.nist.gov/vuln/detail/CVE-2025-61624) (2026-10-16)
@@ -3500,7 +3460,7 @@ _First seen 2026-07-15 · latest 2026-12-11._
 - [Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor) (2026-11-19)
 - [Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions](https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions) (2026-11-17)
 
-### ▪️ steady threat-intel  ·  14 findings (2 recent vs 2.1 expected) · 10 sources
+### ▪️ steady threat-intel  ·  14 findings (1 recent vs 2.2 expected) · 10 sources
 _First seen 2026-07-15 · latest 2026-12-03._
 
 - [Talos newsletter reports AI-assisted UAT-10147 campaign that scanned 650,000 systems](https://blog.talosintelligence.com/the-good-chocolate/) (2026-12-03) · _latest_
@@ -3549,16 +3509,6 @@ _First seen 2026-10-27 · latest 2026-11-30._
 - [D-Link DGS-3130 switches have unpatched discovery protocol zero-days](https://www.bleepingcomputer.com/news/security/d-link-warns-of-multiple-zero-days-in-dgs-3130-series-switches/) (2026-11-06)
 - [Callix finds 819 access-control flaws at sensitive callsites in Android firmware apps](http://arxiv.org/abs/2611.00594v1) (2026-10-31)
 - [InfraTrust report says network appliances wait on vendors for PHP2Shell fixes](https://www.bleepingcomputer.com/news/security/infratrust-report-warns-of-exploited-flaws-in-critical-network-infrastructure/) (2026-10-28)
-
-### ▪️ steady phishing  ·  7 findings (1 recent vs 1.0 expected) · 6 sources
-_First seen 2026-06-30 · latest 2026-11-26._
-
-- [Aikido found 29 AI-built phishing pages among 42 on Hugging Face Spaces](https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/) (2026-11-26) · _latest_
-- [Sublime Security reports email attacks moving to calendar invites and QR codes](https://www.carriermanagement.com/news/2026/11/13/294121.htm) (2026-11-13)
-- [Microsoft Outlook spoofing flaw that skips unsafe-action warnings is exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-124194) (2026-11-10)
-- [X post claims Mirage2FA stole 4,561 Microsoft 365 session cookies](https://x.com/Dinosn/status/2116946099059511340) (2026-11-01)
-- [UAT-11985 lured Taiwan researchers with likely AI-templated invitations and live MFA relay](https://blog.talosintelligence.com/uat-11985/) (2026-10-08)
-- [Four stacked evasion techniques hide device-code phishing from scanners](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-07-23-Device-code-phishing-evasion-techniques.txt) (2026-07-24)
 
 ### ▪️ steady agent-harness  ·  6 findings (1 recent vs 0.9 expected) · 3 sources
 _First seen 2026-08-05 · latest 2026-12-02._
@@ -3660,19 +3610,10 @@ _First seen 2026-09-15 · latest 2026-12-15._
 _First seen 2026-05 · latest 2026-11-27._
 
 - [CISA lists a GeoServer authorization bypass as exploited in the wild](https://nvd.nist.gov/vuln/detail/CVE-2026-129243) (2026-11-27) · _latest_
-- [WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE](https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/) (2026-11-25) · _latest_
+- [WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE](https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/) (2026-11-25)
 - [CISA KEV: Zammad local privilege escalation to root exploited in the wild](https://nvd.nist.gov/vuln/detail/CVE-2026-102490) (2026-10-02)
 - [Siemens Ruggedcom ROX II three-CVE chain yields persistent root on OT switches](https://unit42.paloaltonetworks.com/siemens-rox-ii-zero-day-vulnerabilities/) (2026-07-20)
 - [Project Zero: a 0-click exploit chain for the Pixel 10](https://projectzero.google/2026/05/pixel-10-exploit.html) (2026-05)
-
-### ▪️ steady go  ·  5 findings (1 recent vs 0.7 expected) · 4 sources
-_First seen 2026-07-24 · latest 2026-11-26._
-
-- [Scan-Spring-GO adds an MCP server to a Spring vulnerability scanner](https://github.com/sspsec/Scan-Spring-GO) (2026-11-26) · _latest_
-- [GoSQLX, a Go SQL parser, ships an injection scanner and MCP server](https://github.com/ajitpratap0/GoSQLX) (2026-10-31)
-- [go-git worktree wrapper vetoed dangerous strings but still followed symlinks](https://github.com/advisories/GHSA-hc8v-wwc9-vgxm) (2026-08-07)
-- [go-git reference names as path traversal: refs/heads/../../config overwrites .git metadata (GHSA-qgq7-7hm3-q39j)](https://github.com/advisories/GHSA-qgq7-7hm3-q39j) (2026-08-07)
-- [Oh My Posh runs commands from a directory name](https://github.com/advisories/GHSA-6xj8-qv9j-xcjq) (2026-07-24)
 
 ### ▪️ steady http2  ·  5 findings (1 recent vs 0.7 expected) · 5 sources
 _First seen 2026-11-11 · latest 2026-12-09._
@@ -3750,7 +3691,7 @@ _First seen 2026-10-28 · latest 2026-12-15._
 _First seen 2026-09-09 · latest 2026-12-15._
 
 - [Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise) (2026-12-15) · _latest_
-- [WordPress blocks six backdoored WP Connect plugins after suspected developer account compromise](https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html) (2026-11-25) · _latest_
+- [WordPress blocks six backdoored WP Connect plugins after suspected developer account compromise](https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html) (2026-11-25)
 - [Backdoored fragment-api-py release drains users' crypto wallets when the client opens](https://safedep.io/blog/fragment-api-py-pypi-ton-wallet-drainer) (2026-11-10)
 - [Deep-Live-Cam repo hijack hid a clipboard hijacker behind a dependency named requests](https://safedep.io/deep-live-cam-supply-chain-attack) (2026-09-09)
 
@@ -3790,7 +3731,7 @@ _First seen 2026-09-29 · latest 2026-12-08._
 _First seen 2026-10-27 · latest 2026-12-01._
 
 - [Attackers exploit Rejetto HFS flaw to relay attacks on Check Point servers](https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html) (2026-12-01) · _latest_
-- [GreyNoise reports suspected AI-driven campaign against Check Point management servers](https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html) (2026-11-25) · _latest_
+- [GreyNoise reports suspected AI-driven campaign against Check Point management servers](https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html) (2026-11-25)
 - [Attackers chain PHP2Shell and a Gaia root bug to plant TSGA backdoor](https://thehackernews.com/2026/11/hackers-exploit-php2shell-flaws-in.html) (2026-11-13)
 - [Check Point uses OpenAI Daybreak to turn vulnerability research into signatures](https://openai.com/index/check-point-daybreak) (2026-10-27)
 
@@ -3802,11 +3743,27 @@ _First seen 2026-09-11 · latest 2026-12-17._
 - [Trojanized Claude Code extension on Cursor Marketplace plants persistent SSH backdoor](https://phorion.io/blog/offical-claude-code-vsx-compromise/) (2026-10-30)
 - [Cursor's VS Code import drops extension versions and installs latest](https://safedep.io/cursor-extension-import-versions) (2026-09-11)
 
+### ▪️ steady data-breach  ·  4 findings (1 recent vs 0.5 expected) · 3 sources
+_First seen 2026-11-05 · latest 2026-11-27._
+
+- [Attackers accessed ID documents in Colorado's myColorado app, affecting about 100,000](https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/) (2026-11-27) · _latest_
+- [1Password says a possibly compromised employee GitHub account exposed customer data](https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/) (2026-11-26) · _latest_
+- [Bell Canada says an agentic threat actor stole enterprise customer data](https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/) (2026-11-20)
+- [Iris Plaza says a cloud breach exposed data on 7.7 million customers](https://cyberinsider.com/iris-plaza-cloud-breach-7-7-million-people/) (2026-11-05)
+
+### ▪️ steady detection  ·  4 findings (1 recent vs 0.5 expected) · 4 sources
+_First seen 2026-07-15 · latest 2026-12-10._
+
+- [Wazuh sponsored post pitches threat hunting for AWS keys, eBPF and persistence](https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/) (2026-12-10) · _latest_
+- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
+- [Datadog reproduces pre-auth MongoDB crash planted with two ping requests](https://securitylabs.datadoghq.com/articles/cve-2026-118383-mongodb-server-use-after-free/) (2026-11-11)
+- [LLM-assisted IoT botnet TuxBot v3 left the model's safety disclaimer in source](https://unit42.paloaltonetworks.com/tuxbot-v3-evolution-iot-botnet/) (2026-07-15)
+
 ### ▪️ steady firewall  ·  4 findings (1 recent vs 0.5 expected) · 3 sources
 _First seen 2026-10-28 · latest 2026-12-16._
 
 - [Attackers exploit a maximum-severity Cisco ASA and FTD remote code execution flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-131524) (2026-12-16) · _latest_
-- [GreyNoise reports suspected AI-driven campaign against Check Point management servers](https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html) (2026-11-25) · _latest_
+- [GreyNoise reports suspected AI-driven campaign against Check Point management servers](https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html) (2026-11-25)
 - [SonicWall will not patch Gen 6 firewalls and urges immediate retirement](https://thehackernews.com/2026/11/sonicwall-warns-gen-6-firewalls-wont.html) (2026-11-20)
 - [InfraTrust report says network appliances wait on vendors for PHP2Shell fixes](https://www.bleepingcomputer.com/news/security/infratrust-report-warns-of-exploited-flaws-in-critical-network-infrastructure/) (2026-10-28)
 
@@ -3814,24 +3771,16 @@ _First seen 2026-10-28 · latest 2026-12-16._
 _First seen 2026-07-30 · latest 2026-12-17._
 
 - [Ping Identity PingAM self-registration privilege escalation is now on CISA's exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-133146) (2026-12-17) · _latest_
-- [CISA adds Danfoss AK-SM 800A input validation flaw CVE-2023-25915 to exploited list](https://nvd.nist.gov/vuln/detail/CVE-2023-25915) (2026-11-25) · _latest_
+- [CISA adds Danfoss AK-SM 800A input validation flaw CVE-2023-25915 to exploited list](https://nvd.nist.gov/vuln/detail/CVE-2023-25915) (2026-11-25)
 - [Nuxt Content query endpoint lets unauthenticated users stall servers with SQLite functions](https://github.com/advisories/GHSA-xxrh-5hgg-gj4h) (2026-11-10)
 - [Cryptographic advisories are dominated by skipped code checks, not broken math](https://semgrep.dev/blog/2026/crypto-is-fine-the-code-is-not) (2026-07-30)
-
-### ▪️ steady malicious-package  ·  4 findings (1 recent vs 0.5 expected) · 2 sources
-_First seen 2026-08-04 · latest 2026-11-26._
-
-- [SafeDep's PMG skips Docker build installs on CI runners by default](https://safedep.io/blog/block-malicious-packages-docker-builds) (2026-11-26) · _latest_
-- [Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor) (2026-11-19)
-- [Backdoored fragment-api-py release drains users' crypto wallets when the client opens](https://safedep.io/blog/fragment-api-py-pypi-ton-wallet-drainer) (2026-11-10)
-- [Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning](https://snyk.io/blog/remediation-agent-malicious-code-defense/) (2026-08-04)
 
 ### ▪️ steady policy  ·  4 findings (1 recent vs 0.5 expected) · 2 sources
 _First seen 2026-11-16 · latest 2026-12-22._
 
 - [Citizen Lab tells Canada AI worsens cross-border gendered state repression](https://citizenlab.ca/submissions-to-standing-committee-on-the-status-of-women-study-on-the-impacts-of-ai-on-women/) (2026-12-22) · _latest_
-- [Citizen Lab's Kate Robertson testifies to Canada's Senate on Bill C-22](https://citizenlab.ca/kate-robertson-delivers-testimony-to-the-senate-committee-on-national-security-defence-and-veterans-affairs/) (2026-11-25) · _latest_
-- [Virginia law journal publishes special issue on Jon Penney's Chilling Effects book](https://citizenlab.ca/chilling-effects-a-special-issue-of-the-virginia-journal-of-law-and-technology/) (2026-11-25) · _latest_
+- [Citizen Lab's Kate Robertson testifies to Canada's Senate on Bill C-22](https://citizenlab.ca/kate-robertson-delivers-testimony-to-the-senate-committee-on-national-security-defence-and-veterans-affairs/) (2026-11-25)
+- [Virginia law journal publishes special issue on Jon Penney's Chilling Effects book](https://citizenlab.ca/chilling-effects-a-special-issue-of-the-virginia-journal-of-law-and-technology/) (2026-11-25)
 - [Nine countries join a US pledge to secure AI supply chains](https://www.theregister.com/systems/2026/11/16/us-allies-deepen-deal-to-guard-ai-supply-chains-against-hostile-actors-cough-china-cough/5310094) (2026-11-16)
 
 ### ▪️ steady prompt-injection  ·  4 findings (1 recent vs 0.5 expected) · 4 sources
@@ -3880,13 +3829,6 @@ _First seen 2026-10-21 · latest 2026-12-16._
 - [With ChatGPT, ITRES rebuilt two BruCON techniques whose source was never released](https://labs.itresit.es/2026/10/15/copycats-at-machine-speed-reproducing-frontier-windows-kernel-exploitation-research/) (2026-10-22)
 - [Wiz turned PHP memory bugs into unauthenticated RCE on WordPress using AI](https://www.wiz.io/blog/php2shell-php-rce) (2026-10-21)
 
-### ▪️ steady ai-assisted-pentest  ·  3 findings (1 recent vs 0.3 expected) · 2 sources
-_First seen 2026-11-04 · latest 2026-11-26._
-
-- [Scan-Spring-GO adds an MCP server to a Spring vulnerability scanner](https://github.com/sspsec/Scan-Spring-GO) (2026-11-26) · _latest_
-- [PortSwigger shows HTML injection stealing passwords under a script-blocking CSP](https://portswigger.net/research/blind-trust-stealing-credentials-through-csp) (2026-11-11)
-- [PortSwigger turns its CRLF desync research into an automated Burp AT skill](https://portswigger.net/research/making-http-header-injection-critical-with-one-prompt) (2026-11-04)
-
 ### ▪️ steady breach  ·  3 findings (1 recent vs 0.3 expected) · 3 sources
 _First seen 2026-11-21 · latest 2026-12-21._
 
@@ -3926,7 +3868,7 @@ _First seen 2026-10-21 · latest 2026-11-30._
 _First seen 2026-10-23 · latest 2026-12-02._
 
 - [HPE patches maximum-severity hard-coded credential flaws in Networking Central On-Premises](https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html) (2026-12-02) · _latest_
-- [CISA adds exploited HPE Juniper Session Smart command injection flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-103406) (2026-11-25) · _latest_
+- [CISA adds exploited HPE Juniper Session Smart command injection flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-103406) (2026-11-25)
 - [HPE bulletin HPESBNW05162 lists CVSS 10.0 unauthenticated RCE flaws in ArubaOS](https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05162en_us&docLocale=en_US) (2026-10-23)
 
 ### ▪️ steady hypervisor  ·  3 findings (1 recent vs 0.3 expected) · 3 sources
@@ -4039,6 +3981,12 @@ _First seen 2026-10-13 · latest 2026-12-14._
 - [Mitel updates MiCollab hardening script as exploitation continues before patches](https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html) (2026-12-14) · _latest_
 - [Microsoft's October 2026 Patch Tuesday fixes one exploited Windows Shell bypass](https://blog.talosintelligence.com/microsoft-patch-tuesday-for-october-2026/) (2026-10-13)
 
+### ▪️ steady agentic-offensive-framework  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
+_First seen 2026-11-26 · latest 2026-12-17._
+
+- [Microsoft says Defender contained 20 accounts during an ARTEX intrusion](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/protect-against-agentic-offensive-frameworks-with-microsoft-defender-and-microso/4583399) (2026-12-17) · _latest_
+- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
+
 ### ▪️ steady ai-assisted-vuln-research  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-11-24 · latest 2026-12-08._
 
@@ -4051,6 +3999,12 @@ _First seen 2026-10-27 · latest 2026-12-08._
 - [DoublePulsar reports NemesIIS, an AI-assisted remote code execution flaw in Microsoft IIS](https://doublepulsar.com/nemesiis-the-first-real-and-impactful-ai-assisted-security-vulnerability-d9ba7ec8c380?source=rss----8343faddf0ec---4) (2026-12-08) · _latest_
 - [Check Point uses OpenAI Daybreak to turn vulnerability research into signatures](https://openai.com/index/check-point-daybreak) (2026-10-27)
 
+### ▪️ steady ai-enabled-attacks  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
+_First seen 2026-11-26 · latest 2026-12-07._
+
+- [Hacker News weekly recap leads with the Exchange zero-day under active attack](https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html) (2026-12-07) · _latest_
+- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
+
 ### ▪️ steady attribution  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-07-28 · latest 2026-12-14._
 
@@ -4062,6 +4016,12 @@ _First seen 2026-11-13 · latest 2026-12-25._
 
 - [Debian's Anacron carried an unnoticed backdoor for a year](https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/) (2026-12-25) · _latest_
 - [Attackers chain PHP2Shell and a Gaia root bug to plant TSGA backdoor](https://thehackernews.com/2026/11/hackers-exploit-php2shell-flaws-in.html) (2026-11-13)
+
+### ▪️ steady backup  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
+_First seen 2026-11-26 · latest 2026-12-03._
+
+- [Acronis Backup plugins for cPanel and Plesk have an exploited authorization flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-87887) (2026-12-03) · _latest_
+- [SQLite's sqlite3_rsync copies database snapshots over SSH without needing double disk space](https://simonwillison.net/2026/Nov/26/sqlite3-rsync/) (2026-11-26) · _latest_
 
 ### ▪️ steady barracuda  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-11-03 · latest 2026-12-17._
@@ -4153,12 +4113,6 @@ _First seen 2026-09-29 · latest 2026-12-07._
 - [Poland's prime minister says NSO Group had full access to Pegasus data](https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html) (2026-12-07) · _latest_
 - [Wiz Blue Agent traces a stolen GitHub token to hardcoded AWS keys](https://www.wiz.io/blog/blue-agent-data-exfiltration-investigation) (2026-09-29)
 
-### ▪️ steady docker  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
-_First seen 2026-11-17 · latest 2026-11-26._
-
-- [SafeDep's PMG skips Docker build installs on CI runners by default](https://safedep.io/blog/block-malicious-packages-docker-builds) (2026-11-26) · _latest_
-- [Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions](https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions) (2026-11-17)
-
 ### ▪️ steady dotnet  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-10-13 · latest 2026-12-08._
 
@@ -4207,6 +4161,12 @@ _First seen 2026-09-23 · latest 2026-12-09._
 - [IIS2Bleed in Windows http.sys leaks ASP.NET keys and can lead to RCE](https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/) (2026-12-09) · _latest_
 - [Turbo Intruder adds an HTTP/3 engine and HTTP/3 race-condition techniques](https://portswigger.net/research/http3-in-burp-suite) (2026-09-23)
 
+### ▪️ steady hugging-face  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
+_First seen 2026-11-26 · latest 2026-12-07._
+
+- [Hacker News weekly recap leads with the Exchange zero-day under active attack](https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html) (2026-12-07) · _latest_
+- [Aikido found 29 AI-built phishing pages among 42 on Hugging Face Spaces](https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/) (2026-11-26) · _latest_
+
 ### ▪️ steady identity  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-07-24 · latest 2026-11-27._
 
@@ -4229,7 +4189,7 @@ _First seen 2026-10-22 · latest 2026-12-17._
 _First seen 2026-11-25 · latest 2026-12-02._
 
 - [GoDaddy uses OpenAI Daybreak to automate pentesting on every release](https://openai.com/business/customer-stories/godaddy) (2026-12-02) · _latest_
-- [Cisco Talos interviews Pierre Cadieux on help desk roots and legacy systems](https://blog.talosintelligence.com/securing-grandmas-groceries-with-pierre-cadieux/) (2026-11-25) · _latest_
+- [Cisco Talos interviews Pierre Cadieux on help desk roots and legacy systems](https://blog.talosintelligence.com/securing-grandmas-groceries-with-pierre-cadieux/) (2026-11-25)
 
 ### ▪️ steady litellm  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-10-26 · latest 2026-12-14._
@@ -4243,23 +4203,11 @@ _First seen 2026-11-10 · latest 2026-12-07._
 - [Microsoft says unpatched Exchange flaw is exploited via Outlook Web Access](https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/) (2026-12-07) · _latest_
 - [Russian hackers reportedly use stealthy Exchange malware against government email](https://cyberinsider.com/russian-hackers-cereal-malware-microsoft-exchange-attacks/) (2026-11-10)
 
-### ▪️ steady nation-state  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
-_First seen 2026-11-10 · latest 2026-11-26._
-
-- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
-- [Russian hackers reportedly use stealthy Exchange malware against government email](https://cyberinsider.com/russian-hackers-cereal-malware-microsoft-exchange-attacks/) (2026-11-10)
-
 ### ▪️ steady netweaver  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-11-10 · latest 2026-12-16._
 
 - [SAP NetWeaver ABAP SAML authentication bypass is now on CISA's exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-120017) (2026-12-16) · _latest_
 - [SAP fixes four maximum-severity unauthenticated takeover flaws](https://www.bleepingcomputer.com/news/security/sap-patches-four-maximum-severity-security-vulnerabilities/) (2026-11-10)
-
-### ▪️ steady north-korea  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
-_First seen 2026-10-30 · latest 2026-11-26._
-
-- [North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories](https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html) (2026-11-26) · _latest_
-- [Blockchain analysts tie record Binance hot-wallet theft to North Korea's TraderTraitor](https://www.securityweek.com/6-billion-binance-hack-bears-hallmarks-of-north-koreas-tradertraitor/) (2026-10-30)
 
 ### ▪️ steady nso-group  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-07-28 · latest 2026-12-07._
@@ -4369,12 +4317,6 @@ _First seen 2026-09-15 · latest 2026-12-08._
 - [PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits](https://arxiv.org/abs/2612.13924) (2026-12-08) · _latest_
 - [Chainguard starts disclosing Athena's silent-fix vulnerabilities](https://www.chainguard.dev/unchained/the-flood-is-coming-and-the-pipes-were-already-full) (2026-09-15)
 
-### ▪️ steady ssh  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
-_First seen 2026-10-20 · latest 2026-11-26._
-
-- [SQLite's sqlite3_rsync copies database snapshots over SSH without needing double disk space](https://simonwillison.net/2026/Nov/26/sqlite3-rsync/) (2026-11-26) · _latest_
-- [333 Tor exit relays hijacked with the Ebury backdoor to intercept SSH](https://kaba.cx/posts/20261020_Tor/) (2026-10-20)
-
 ### ▪️ steady targeted-attack  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-09-29 · latest 2026-12-22._
 
@@ -4427,12 +4369,12 @@ _First seen 2026-11-09 · latest 2026-12-02._
 _First seen 2026-11-25 · latest 2026-11-27._
 
 - [CISA adds OSGeo GeoServer XML injection flaw CVE-2026-120705 to its KEV catalog](https://nvd.nist.gov/vuln/detail/CVE-2026-120705) (2026-11-27) · _latest_
-- [WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE](https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/) (2026-11-25) · _latest_
+- [WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE](https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/) (2026-11-25)
 
 ### ▫️ quiet php2shell  ·  10 findings (0 recent vs 1.7 expected) · 8 sources
 _First seen 2026-10-22 · latest 2026-11-25._
 
-- [Eclypsium's InfraTrust report finds exploited appliance flaws mostly in bundled components](https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-supply-chain-flaws-in-network-appliances/) (2026-11-25) · _latest_
+- [Eclypsium's InfraTrust report finds exploited appliance flaws mostly in bundled components](https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-supply-chain-flaws-in-network-appliances/) (2026-11-25)
 - [NSA's classified network goes down after patching, with no sign of attack](https://www.cnn.com/2026/11/17/politics/highly-classified-national-security-communications-network-goes-down) (2026-11-17)
 - [Attackers chain PHP2Shell and a Gaia root bug to plant TSGA backdoor](https://thehackernews.com/2026/11/hackers-exploit-php2shell-flaws-in.html) (2026-11-13)
 - [InfraTrust report says network appliances wait on vendors for PHP2Shell fixes](https://www.bleepingcomputer.com/news/security/infratrust-report-warns-of-exploited-flaws-in-critical-network-infrastructure/) (2026-10-28)
@@ -4459,6 +4401,16 @@ _First seen 2026-09-23 · latest 2026-11-11._
 - [Google declines to fix zero-click SMS that crashes Android telephony](https://smsofdeath.com/) (2026-10-29)
 - [Valid SQL crashes SQLGlot and SQLFluff with huge memory amplification](https://www.imperva.com/blog/the-hidden-dos-vector-in-sql-parsers/) (2026-10-06)
 
+### ▫️ quiet phishing  ·  7 findings (0 recent vs 1.2 expected) · 6 sources
+_First seen 2026-06-30 · latest 2026-11-26._
+
+- [Aikido found 29 AI-built phishing pages among 42 on Hugging Face Spaces](https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/) (2026-11-26) · _latest_
+- [Sublime Security reports email attacks moving to calendar invites and QR codes](https://www.carriermanagement.com/news/2026/11/13/294121.htm) (2026-11-13)
+- [Microsoft Outlook spoofing flaw that skips unsafe-action warnings is exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-124194) (2026-11-10)
+- [X post claims Mirage2FA stole 4,561 Microsoft 365 session cookies](https://x.com/Dinosn/status/2116946099059511340) (2026-11-01)
+- [UAT-11985 lured Taiwan researchers with likely AI-templated invitations and live MFA relay](https://blog.talosintelligence.com/uat-11985/) (2026-10-08)
+- [Four stacked evasion techniques hide device-code phishing from scanners](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-07-23-Device-code-phishing-evasion-techniques.txt) (2026-07-24)
+
 ### ▫️ quiet shai-hulud  ·  7 findings (0 recent vs 1.2 expected) · 5 sources
 _First seen 2026-07-15 · latest 2026-11-03._
 
@@ -4472,7 +4424,7 @@ _First seen 2026-07-15 · latest 2026-11-03._
 ### ▫️ quiet agentic-attacks  ·  6 findings (0 recent vs 1.0 expected) · 6 sources
 _First seen 2026-10-29 · latest 2026-11-25._
 
-- [GreyNoise reports suspected AI-driven campaign against Check Point management servers](https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html) (2026-11-25) · _latest_
+- [GreyNoise reports suspected AI-driven campaign against Check Point management servers](https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html) (2026-11-25)
 - [Unit 42 publishes defender guidance on attacker use of ARTEX](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/) (2026-11-11)
 - [Datadog traces the ARTEX agentic attack framework inside real AWS accounts](https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/) (2026-11-09)
 - [Check Point found ARTEX operators letting AI agents run cybercrime campaigns unattended](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) (2026-11-05)
@@ -4492,7 +4444,7 @@ _First seen 2026-08-04 · latest 2026-11-17._
 ### ▫️ quiet pre-auth-rce  ·  6 findings (0 recent vs 1.0 expected) · 3 sources
 _First seen 2026-08-14 · latest 2026-11-25._
 
-- [OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](https://opensec.in/blog/nfs2root-cve-2026-99362) (2026-11-25) · _latest_
+- [OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](https://opensec.in/blog/nfs2root-cve-2026-99362) (2026-11-25)
 - [SAP fixes four maximum-severity unauthenticated takeover flaws](https://www.bleepingcomputer.com/news/security/sap-patches-four-maximum-severity-security-vulnerabilities/) (2026-11-10)
 - [watchTowr turns Citrix NetScaler DTLS overflow (CVE-2026-88772) into RCE](https://labs.watchtowr.com/here-we-go-again-citrix-netscaler-dtls-preauth-memory-overflow-cve-2026-88772/) (2026-09-29)
 - [Citrix NetScaler CVE-2026-88771 is a pre-auth command injection zero-day in default configuration](https://labs.watchtowr.com/oh-look-the-foot-gun-went-off-again-citrix-netscaler-preauth-command-injection-cve-2026-88771/) (2026-09-28)
@@ -4508,6 +4460,15 @@ _First seen 2026-08-04 · latest 2026-11-14._
 - [VibeRaven statically checks AI-built Supabase apps for row-level security gaps](https://github.com/ohad6k/VibeRaven) (2026-10-30)
 - [CheckerBench gives agents 300 CVE-derived tasks to write static-analysis checkers](https://arxiv.org/abs/2610.07557) (2026-10-06)
 - [Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning](https://snyk.io/blog/remediation-agent-malicious-code-defense/) (2026-08-04)
+
+### ▫️ quiet go  ·  5 findings (0 recent vs 0.9 expected) · 4 sources
+_First seen 2026-07-24 · latest 2026-11-26._
+
+- [Scan-Spring-GO adds an MCP server to a Spring vulnerability scanner](https://github.com/sspsec/Scan-Spring-GO) (2026-11-26) · _latest_
+- [GoSQLX, a Go SQL parser, ships an injection scanner and MCP server](https://github.com/ajitpratap0/GoSQLX) (2026-10-31)
+- [go-git worktree wrapper vetoed dangerous strings but still followed symlinks](https://github.com/advisories/GHSA-hc8v-wwc9-vgxm) (2026-08-07)
+- [go-git reference names as path traversal: refs/heads/../../config overwrites .git metadata (GHSA-qgq7-7hm3-q39j)](https://github.com/advisories/GHSA-qgq7-7hm3-q39j) (2026-08-07)
+- [Oh My Posh runs commands from a directory name](https://github.com/advisories/GHSA-6xj8-qv9j-xcjq) (2026-07-24)
 
 ### ▫️ quiet mfa-bypass  ·  5 findings (0 recent vs 0.9 expected) · 5 sources
 _First seen 2026-10-08 · latest 2026-11-12._
@@ -4563,9 +4524,9 @@ _First seen 2026-08-06 · latest 2026-11-11._
 ### ▫️ quiet danfoss  ·  4 findings (0 recent vs 0.7 expected) · 2 sources
 _First seen 2026-11-17 · latest 2026-11-25._
 
-- [CISA adds exploited Danfoss AK-SM 800A authentication flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2025-41450) (2026-11-25) · _latest_
-- [CISA adds Danfoss AK-SM 800A path traversal flaw CVE-2023-25914 to KEV](https://nvd.nist.gov/vuln/detail/CVE-2023-25914) (2026-11-25) · _latest_
-- [CISA adds Danfoss AK-SM 800A input validation flaw CVE-2023-25915 to exploited list](https://nvd.nist.gov/vuln/detail/CVE-2023-25915) (2026-11-25) · _latest_
+- [CISA adds exploited Danfoss AK-SM 800A authentication flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2025-41450) (2026-11-25)
+- [CISA adds Danfoss AK-SM 800A path traversal flaw CVE-2023-25914 to KEV](https://nvd.nist.gov/vuln/detail/CVE-2023-25914) (2026-11-25)
+- [CISA adds Danfoss AK-SM 800A input validation flaw CVE-2023-25915 to exploited list](https://nvd.nist.gov/vuln/detail/CVE-2023-25915) (2026-11-25)
 - [Midnight Blue researcher finds six Danfoss refrigeration controller zero-days in under an hour](https://www.theregister.com/security/2026/11/17/not-rocket-surgery-claims-researcher-who-found-six-danfoss-fridge-controller-zero-days-in-under-an-hour/5310197) (2026-11-17)
 
 ### ▫️ quiet edge-appliance  ·  4 findings (0 recent vs 0.7 expected) · 3 sources
@@ -4624,6 +4585,14 @@ _First seen 2026-08-05 · latest 2026-11-03._
 - [CISA KEV: Apple CoreGraphics out-of-bounds write exploited in targeted attacks](https://nvd.nist.gov/vuln/detail/CVE-2026-86950) (2026-09-29)
 - [macOS ClickFix campaign now cloaks its payload behind browser-fingerprinting gates](https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/) (2026-08-05)
 
+### ▫️ quiet malicious-package  ·  4 findings (0 recent vs 0.7 expected) · 2 sources
+_First seen 2026-08-04 · latest 2026-11-26._
+
+- [SafeDep's PMG skips Docker build installs on CI runners by default](https://safedep.io/blog/block-malicious-packages-docker-builds) (2026-11-26) · _latest_
+- [Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor](https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor) (2026-11-19)
+- [Backdoored fragment-api-py release drains users' crypto wallets when the client opens](https://safedep.io/blog/fragment-api-py-pypi-ton-wallet-drainer) (2026-11-10)
+- [Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning](https://snyk.io/blog/remediation-agent-malicious-code-defense/) (2026-08-04)
+
 ### ▫️ quiet memory-corruption  ·  4 findings (0 recent vs 0.7 expected) · 4 sources
 _First seen 2026-11-10 · latest 2026-11-17._
 
@@ -4677,6 +4646,13 @@ _First seen 2026-10-29 · latest 2026-11-09._
 - [Google DeepMind's AI agents cut the cost of attacking 1024-bit RSA](https://www.securityweek.com/google-deepminds-ai-agents-make-1024-bit-rsa-keys-cheaper-to-attack/) (2026-11-09)
 - [Northstar Security leaves stealth with $7M to find risky issue combinations](https://www.securityweek.com/northstar-security-exits-stealth-with-7m-to-expose-toxic-risk-combinations/) (2026-11-01)
 - [Rikugan embeds a reverse-engineering agent inside IDA Pro and Binary Ninja](https://github.com/buzzer-re/rikugan) (2026-10-29)
+
+### ▫️ quiet ai-assisted-pentest  ·  3 findings (0 recent vs 0.5 expected) · 2 sources
+_First seen 2026-11-04 · latest 2026-11-26._
+
+- [Scan-Spring-GO adds an MCP server to a Spring vulnerability scanner](https://github.com/sspsec/Scan-Spring-GO) (2026-11-26) · _latest_
+- [PortSwigger shows HTML injection stealing passwords under a script-blocking CSP](https://portswigger.net/research/blind-trust-stealing-credentials-through-csp) (2026-11-11)
+- [PortSwigger turns its CRLF desync research into an automated Burp AT skill](https://portswigger.net/research/making-http-header-injection-critical-with-one-prompt) (2026-11-04)
 
 ### ▫️ quiet apt  ·  3 findings (0 recent vs 0.5 expected) · 3 sources
 _First seen 2026-08-26 · latest 2026-11-09._
@@ -4751,7 +4727,7 @@ _First seen 2026-10-15 · latest 2026-11-10._
 ### ▫️ quiet fail-open  ·  3 findings (0 recent vs 0.5 expected) · 2 sources
 _First seen 2026-09-23 · latest 2026-11-25._
 
-- [CISA adds exploited Mitel MiCollab authentication bypass flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-133324) (2026-11-25) · _latest_
+- [CISA adds exploited Mitel MiCollab authentication bypass flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-133324) (2026-11-25)
 - [Authlib accepts a JSON web signature with no signatures as verified](https://github.com/advisories/GHSA-6v38-4h7w-rj9h) (2026-10-27)
 - [Moquette MQTT broker clientId wildcard injection gives cross-tenant read/write](https://github.com/advisories/GHSA-5f42-97gr-vfhq) (2026-09-23)
 
@@ -4772,7 +4748,7 @@ _First seen 2026-09-24 · latest 2026-11-02._
 ### ▫️ quiet network-appliances  ·  3 findings (0 recent vs 0.5 expected) · 2 sources
 _First seen 2026-10-28 · latest 2026-11-25._
 
-- [Eclypsium's InfraTrust report finds exploited appliance flaws mostly in bundled components](https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-supply-chain-flaws-in-network-appliances/) (2026-11-25) · _latest_
+- [Eclypsium's InfraTrust report finds exploited appliance flaws mostly in bundled components](https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-supply-chain-flaws-in-network-appliances/) (2026-11-25)
 - [SonicWall says it will not fix two flaws in end-of-life GMS](https://www.securityweek.com/cisco-watchguard-release-patches-sonicwall-wont-fix-gms-flaws/) (2026-11-05)
 - [InfraTrust report says network appliances wait on vendors for PHP2Shell fixes](https://www.bleepingcomputer.com/news/security/infratrust-report-warns-of-exploited-flaws-in-critical-network-infrastructure/) (2026-10-28)
 
@@ -4856,7 +4832,7 @@ _First seen 2026-07-20 · latest 2026-10-01._
 ### ▫️ quiet webshell  ·  3 findings (0 recent vs 0.5 expected) · 3 sources
 _First seen 2026-11-02 · latest 2026-11-25._
 
-- [WordPress blocks six backdoored WP Connect plugins after suspected developer account compromise](https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html) (2026-11-25) · _latest_
+- [WordPress blocks six backdoored WP Connect plugins after suspected developer account compromise](https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html) (2026-11-25)
 - [Attackers host AntiFox pentest platform on Alibaba Cloud to steal AWS secrets](https://www.bleepingcomputer.com/news/security/hackers-use-antifox-ai-agents-in-aws-credential-theft-attacks/) (2026-11-11)
 - [Imperva tracks StyleSmuggler Magento exploitation dropping the PSK Agent Go RAT](https://www.imperva.com/blog/stylesmuggler-exploitation-deploys-psk-agent-rat-against-magento-stores/) (2026-11-02)
 
@@ -5011,6 +4987,12 @@ _First seen 2026-08-05 · latest 2026-11-24._
 - [Webworm rebuilds SoftEther VPN Bridge as NtMonitor VPN to hide in networks](https://www.scworld.com/brief/webworm-threat-actor-modifies-softether-vpn-for-covert-access) (2026-11-24)
 - [macOS ClickFix campaign now cloaks its payload behind browser-fingerprinting gates](https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/) (2026-08-05)
 
+### ▫️ quiet docker  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
+_First seen 2026-11-17 · latest 2026-11-26._
+
+- [SafeDep's PMG skips Docker build installs on CI runners by default](https://safedep.io/blog/block-malicious-packages-docker-builds) (2026-11-26) · _latest_
+- [Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions](https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions) (2026-11-17)
+
 ### ▫️ quiet embargo  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-10-22 · latest 2026-11-05._
 
@@ -5119,11 +5101,23 @@ _First seen 2026-11-12 · latest 2026-11-23._
 - [N-able discloses Mail Assure SSRF flaw CVE-2026-134624 found during breach investigation](https://thehackernews.com/2026/11/n-able-discloses-critical-mail-assure.html) (2026-11-23)
 - [ScreenConnect RMM+ extension flaw may have let attackers bypass MFA](https://www.theregister.com/security/2026/11/12/hackers-exploiting-screenconnect-plugin-flaw-to-spread-malware-across-hundreds-of-pcs/5309361) (2026-11-12)
 
+### ▫️ quiet nation-state  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
+_First seen 2026-11-10 · latest 2026-11-26._
+
+- [Microsoft says Chinese and North Korean state hackers use ARTEX](https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433) (2026-11-26) · _latest_
+- [Russian hackers reportedly use stealthy Exchange malware against government email](https://cyberinsider.com/russian-hackers-cereal-malware-microsoft-exchange-attacks/) (2026-11-10)
+
 ### ▫️ quiet network-security  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-10-08 · latest 2026-11-03._
 
 - [Citizen Lab and Princeton researchers win IRTF prize for Android network security](https://citizenlab.ca/citizen-lab-researchers-win-irtf-applied-networking-research-prize/) (2026-11-03)
 - [Imperva publishes a DDoS readiness checklist covering BGP and GRE tunnel health](https://www.imperva.com/blog/ddos-readiness-is-your-ddos-protection-actually-on/) (2026-10-08)
+
+### ▫️ quiet north-korea  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
+_First seen 2026-10-30 · latest 2026-11-26._
+
+- [North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories](https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html) (2026-11-26) · _latest_
+- [Blockchain analysts tie record Binance hot-wallet theft to North Korea's TraderTraitor](https://www.securityweek.com/6-billion-binance-hack-bears-hallmarks-of-north-koreas-tradertraitor/) (2026-10-30)
 
 ### ▫️ quiet open-vsx  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-09-11 · latest 2026-10-30._
@@ -5200,7 +5194,7 @@ _First seen 2026-11-05 · latest 2026-11-10._
 ### ▫️ quiet safari  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-11-18 · latest 2026-11-25._
 
-- [Developer shows iOS Safari pages can render and read input at 120 Hz](https://rida.dev/blog/bypassing-ios-safari-60-fps-limit) (2026-11-25) · _latest_
+- [Developer shows iOS Safari pages can render and read input at 120 Hz](https://rida.dev/blog/bypassing-ios-safari-60-fps-limit) (2026-11-25)
 - [Masato Kinugawa solves PortSwigger's impossible innerHTML-without-equals XSS using the selectedcontent element](https://portswigger.net/research/achieving-the-impossible-xss-in-innerhtml-without-equals) (2026-11-18)
 
 ### ▫️ quiet samsung  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
@@ -5256,6 +5250,12 @@ _First seen 2026-10-31 · latest 2026-11-10._
 
 - [Nuxt Content query endpoint lets unauthenticated users stall servers with SQLite functions](https://github.com/advisories/GHSA-xxrh-5hgg-gj4h) (2026-11-10)
 - [GoSQLX, a Go SQL parser, ships an injection scanner and MCP server](https://github.com/ajitpratap0/GoSQLX) (2026-10-31)
+
+### ▫️ quiet ssh  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
+_First seen 2026-10-20 · latest 2026-11-26._
+
+- [SQLite's sqlite3_rsync copies database snapshots over SSH without needing double disk space](https://simonwillison.net/2026/Nov/26/sqlite3-rsync/) (2026-11-26) · _latest_
+- [333 Tor exit relays hijacked with the Ebury backdoor to intercept SSH](https://kaba.cx/posts/20261020_Tor/) (2026-10-20)
 
 ### ▫️ quiet ssh-backdoor  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-10-30 · latest 2026-10-31._
@@ -5314,7 +5314,7 @@ _First seen 2026-10-05 · latest 2026-10-07._
 ### ▫️ quiet webkit  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-11-20 · latest 2026-11-25._
 
-- [Developer shows iOS Safari pages can render and read input at 120 Hz](https://rida.dev/blog/bypassing-ios-safari-60-fps-limit) (2026-11-25) · _latest_
+- [Developer shows iOS Safari pages can render and read input at 120 Hz](https://rida.dev/blog/bypassing-ios-safari-60-fps-limit) (2026-11-25)
 - [Mozilla says Apple's iOS rules still block any non-WebKit browser engine](https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/) (2026-11-20)
 
 ### ▫️ quiet webmail  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
@@ -5325,16 +5325,6 @@ _First seen 2026-08-06 · latest 2026-11-10._
 
 ## AI Research
 
-### 🔺 rising opinion  ·  21 findings (12 recent vs 1.6 expected) · 10 sources
-_First seen 2026-10-25 · latest 2026-12-19._
-
-- [Nathan Lambert criticizes Anthropic's planned blocks on LLM pretraining research](https://www.interconnects.ai/p/anthropics-guardrails-against-open) (2026-12-19) · _latest_
-- [Neel Nanda says a future, worse AI incident could trigger backlash regulation](https://x.com/NeelNanda5/status/2134317755100803489) (2026-12-19) · _latest_
-- [Theo says Astra 6.3 reshuffled his December 2026 model tier list](https://www.youtube.com/watch?v=B8VvqTBBnYE) (2026-12-16) · _latest_
-- [Daniel Miessler says software factories should add consistency without removing creativity](https://x.com/DanielMiessler/status/2130455251295912369) (2026-12-09) · _latest_
-- [Hacker News thread debates whether AI executives mean their danger warnings](https://news.ycombinator.com/item?id=50822944) (2026-12-09) · _latest_
-- [Theo says GPT 6.2 models over-engineer coding tasks severely](https://www.youtube.com/watch?v=z2m8RI1upl4) (2026-12-08) · _latest_
-
 ### 🔺 rising coding-agents  ·  33 findings (13 recent vs 3.4 expected) · 18 sources
 _First seen 2026-07-21 · latest 2026-12-19._
 
@@ -5344,6 +5334,16 @@ _First seen 2026-07-21 · latest 2026-12-19._
 - [Theo's video covers Google opening Gemini subscriptions to third-party coding tools](https://www.youtube.com/watch?v=2cVnzx6ztJo) (2026-12-10) · _latest_
 - [Hugging Face releases recall-eval to test memory tools on coding-agent transcripts](https://huggingface.co/blog/recall-eval) (2026-12-09) · _latest_
 - [Superlinear collects 13 engineering terms for prompting coding agents](https://x.com/superlinear_fm/status/2130722441203012027) (2026-12-09) · _latest_
+
+### 🔺 rising opinion  ·  21 findings (10 recent vs 1.9 expected) · 10 sources
+_First seen 2026-10-25 · latest 2026-12-19._
+
+- [Nathan Lambert criticizes Anthropic's planned blocks on LLM pretraining research](https://www.interconnects.ai/p/anthropics-guardrails-against-open) (2026-12-19) · _latest_
+- [Neel Nanda says a future, worse AI incident could trigger backlash regulation](https://x.com/NeelNanda5/status/2134317755100803489) (2026-12-19) · _latest_
+- [Theo says Astra 6.3 reshuffled his December 2026 model tier list](https://www.youtube.com/watch?v=B8VvqTBBnYE) (2026-12-16) · _latest_
+- [Daniel Miessler says software factories should add consistency without removing creativity](https://x.com/DanielMiessler/status/2130455251295912369) (2026-12-09) · _latest_
+- [Hacker News thread debates whether AI executives mean their danger warnings](https://news.ycombinator.com/item?id=50822944) (2026-12-09) · _latest_
+- [Theo says GPT 6.2 models over-engineer coding tasks severely](https://www.youtube.com/watch?v=z2m8RI1upl4) (2026-12-08) · _latest_
 
 ### 🔺 rising video  ·  9 findings (7 recent vs 0.3 expected) · 2 sources
 _First seen 2026-10-28 · latest 2026-12-24._
@@ -5365,7 +5365,7 @@ _First seen 2026-06 · latest 2026-12-24._
 - [Anthropic working paper studies how scientists use Claude across 207,000 sessions](https://www.anthropic.com/research/working-papers/2026-05) (2026-12-16) · _latest_
 - [Clipy releases an open-source screen recorder that hands recordings to coding agents](https://github.com/clipy-recorder/clipy) (2026-12-14) · _latest_
 
-### 🔺 rising mcp  ·  16 findings (7 recent vs 1.6 expected) · 11 sources
+### 🔺 rising mcp  ·  16 findings (6 recent vs 1.7 expected) · 11 sources
 _First seen 2026-08-07 · latest 2026-12-19._
 
 - [Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner) (2026-12-19) · _latest_
@@ -5375,17 +5375,7 @@ _First seen 2026-08-07 · latest 2026-12-19._
 - [Canva says evals are built alongside its Craft image model](https://latent.space/p/canva/) (2026-11-30) · _latest_
 - [datasette-mcp 0.4 fixes compatibility with Datasette 1.0a44](https://simonwillison.net/2026/Nov/27/datasette-mcp/) (2026-11-27) · _latest_
 
-### 🔺 rising agent-skills  ·  11 findings (6 recent vs 0.7 expected) · 9 sources
-_First seen 2026-08-07 · latest 2026-12-21._
-
-- [GitHub staff share the Copilot skills they use at work](https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/) (2026-12-21) · _latest_
-- [scree5909 publishes a 12-skill agent kit for REST API design](https://github.com/scree5909/openapi-rest-design-kit) (2026-12-21) · _latest_
-- [Theo describes an agent skill that helps developers re-enter the loop](https://www.youtube.com/watch?v=oOSVfJ3PUIs) (2026-12-17) · _latest_
-- [Poteto praises Ibelick's extract-taste skill for recreating visual design](https://x.com/poteto/status/2129499522242146793) (2026-12-06) · _latest_
-- [Philipp Schmid says MCP will anchor agent harnesses in 2027](https://www.philschmid.de/mcp-2027) (2026-11-26) · _latest_
-- [aikdna publishes KDNA, a file format for agent-loadable judgment](https://github.com/aikdna/kdna) (2026-11-26) · _latest_
-
-### 🔺 rising agent-harness  ·  24 findings (8 recent vs 2.8 expected) · 17 sources
+### 🔺 rising agent-harness  ·  24 findings (7 recent vs 2.9 expected) · 17 sources
 _First seen 2026-07-28 · latest 2026-12-19._
 
 - [Addy Osmani suggests a Claude Code verify skill for end-to-end tests](https://x.com/addyosmani/status/2134195032739754184) (2026-12-19) · _latest_
@@ -5461,16 +5451,6 @@ _First seen 2023-12-07 · latest 2026-12-23._
 - [HarnessBench compares six agent harnesses on shared online tasks, one model](https://github.com/reacher-z/HarnessBench) (2026-12-11) · _latest_
 - [Amazon Science audit finds about 40% of AutomationBench public tasks defective](https://www.amazon.science/blog/shoring-up-the-automationbench-benchmark) (2026-12-10) · _latest_
 
-### 🔺 rising evaluation  ·  15 findings (5 recent vs 1.7 expected) · 8 sources
-_First seen 2026-08-06 · latest 2026-12-14._
-
-- [h9-tec publishes an engineering field guide to LLM application system design](https://github.com/h9-tec/llm-application-system-design) (2026-12-14) · _latest_
-- [UK AI Security Institute outlines safety case sketches for frontier AI](https://www.aisi.gov.uk/blog/safety-cases-at-aisi) (2026-12-10) · _latest_
-- [Anthropic says pretraining loss alone is a poor pacing limit](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) (2026-12-04) · _latest_
-- [Paper splits cost-aware LLM routing into three types with a shared evaluation](https://arxiv.org/abs/2612.07500) (2026-12-04) · _latest_
-- [Hugging Face starts a series on training small multi-agent swarms](https://huggingface.co/blog/training-swarms) (2026-11-26) · _latest_
-- [Simon Willison's Claude-run review finds webframe fast but rough for scraping](https://simonwillison.net/2026/Oct/26/webframe-evaluation/) (2026-10-26)
-
 ### 🔺 rising gemini  ·  8 findings (4 recent vs 0.7 expected) · 5 sources
 _First seen 2026-11-19 · latest 2026-12-15._
 
@@ -5478,8 +5458,18 @@ _First seen 2026-11-19 · latest 2026-12-15._
 - [Theo's video covers Google opening Gemini subscriptions to third-party coding tools](https://www.youtube.com/watch?v=2cVnzx6ztJo) (2026-12-10) · _latest_
 - [@realWeZZard says Gemini's task mode is modeled on Manus](https://x.com/realWeZZard/status/2129201024225440179) (2026-12-05) · _latest_
 - [0xMovez promotes a Google Gemini 4 Neon agent-building course](https://x.com/0xMovez/status/2127050304856195145) (2026-11-29) · _latest_
-- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25) · _latest_
-- [Latent Space newsletter covers Gemini 4 Neon's launch week](https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/) (2026-11-25) · _latest_
+- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25)
+- [Latent Space newsletter covers Gemini 4 Neon's launch week](https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/) (2026-11-25)
+
+### 🔺 rising agent-skills  ·  11 findings (4 recent vs 1.0 expected) · 9 sources
+_First seen 2026-08-07 · latest 2026-12-21._
+
+- [GitHub staff share the Copilot skills they use at work](https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/) (2026-12-21) · _latest_
+- [scree5909 publishes a 12-skill agent kit for REST API design](https://github.com/scree5909/openapi-rest-design-kit) (2026-12-21) · _latest_
+- [Theo describes an agent skill that helps developers re-enter the loop](https://www.youtube.com/watch?v=oOSVfJ3PUIs) (2026-12-17) · _latest_
+- [Poteto praises Ibelick's extract-taste skill for recreating visual design](https://x.com/poteto/status/2129499522242146793) (2026-12-06) · _latest_
+- [Philipp Schmid says MCP will anchor agent harnesses in 2027](https://www.philschmid.de/mcp-2027) (2026-11-26) · _latest_
+- [aikdna publishes KDNA, a file format for agent-loadable judgment](https://github.com/aikdna/kdna) (2026-11-26) · _latest_
 
 ### 🔺 rising economics  ·  3 findings (3 recent vs 0.0 expected) · 2 sources
 _First seen 2026-12-01 · latest 2026-12-10._
@@ -5502,16 +5492,6 @@ _First seen 2026-11-30 · latest 2026-12-23._
 - [Theo says Astra 6.3 reshuffled his December 2026 model tier list](https://www.youtube.com/watch?v=B8VvqTBBnYE) (2026-12-16) · _latest_
 - [Daniel Miessler shares a site casting frontier models as fictional characters](https://modelcharacters.ai/) (2026-11-30) · _latest_
 
-### 🔺 rising multi-agent  ·  24 findings (6 recent vs 3.1 expected) · 14 sources
-_First seen 2026-08-07 · latest 2026-12-21._
-
-- [Anthropic releases version 2 of Claude's constitution with multi-agent guidance](https://www.anthropic.com/news/updating-claudes-constitution) (2026-12-21) · _latest_
-- [Theo posts a video on when to use coding-agent swarms](https://www.youtube.com/watch?v=XR8DKGE-fMM) (2026-12-19) · _latest_
-- [Karbing, Torr and Hammond test how LLMs tell threats from offers](http://arxiv.org/abs/2612.20614v1) (2026-12-13) · _latest_
-- [Philipp Schmid explains agent swarms and when to use them](https://www.philschmid.de/what-are-agent-swarms) (2026-12-01) · _latest_
-- [alphaXiv shares a paper on multi-agent LLM collective intelligence](https://x.com/askalphaxiv/status/2127068842128207954) (2026-11-29) · _latest_
-- [Hugging Face starts a series on training small multi-agent swarms](https://huggingface.co/blog/training-swarms) (2026-11-26) · _latest_
-
 ### 🔺 rising harness  ·  17 findings (5 recent vs 2.1 expected) · 14 sources
 _First seen 2026-05 · latest 2026-12-26._
 
@@ -5529,7 +5509,7 @@ _First seen 2026-10-23 · latest 2026-12-22._
 - [Theo's sponsored video previews Anthropic's Claude Opus 5.6 from early access](https://www.youtube.com/watch?v=ezKv7ToxU60) (2026-12-22) · _latest_
 - [Google's Gemini Decision 2 returns answer probabilities instead of generated text](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) (2026-12-15) · _latest_
 - [Theo's video praises OpenAI's GPT 6.3 release as a comeback](https://www.youtube.com/watch?v=yvVo3eq0UKE) (2026-12-11) · _latest_
-- [Latent Space newsletter covers Gemini 4 Neon's launch week](https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/) (2026-11-25) · _latest_
+- [Latent Space newsletter covers Gemini 4 Neon's launch week](https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/) (2026-11-25)
 - [Anonymous free model HungerG appears on OpenCode with 1M context](https://x.com/dingyi/status/2125242795002900519) (2026-11-24)
 
 ### 🔺 rising off-topic  ·  5 findings (3 recent vs 0.3 expected) · 4 sources
@@ -5547,18 +5527,8 @@ _First seen 2026-11-23 · latest 2026-12-20._
 - [Theo lists what he dislikes about his own T3 Code agent app](https://www.youtube.com/watch?v=8m89zd891xo) (2026-12-20) · _latest_
 - [Theo posts a video on when to use coding-agent swarms](https://www.youtube.com/watch?v=XR8DKGE-fMM) (2026-12-19) · _latest_
 - [Theo reports Antigravity passed Codex in T3 Code message share](https://x.com/theo/status/2130261204883165336) (2026-12-08) · _latest_
-- [A friend of alexpsouthwell switches to T3 Code after agent harness overload](https://x.com/alexpsouthwell/status/2125451159855136908) (2026-11-25) · _latest_
+- [A friend of alexpsouthwell switches to T3 Code after agent harness overload](https://x.com/alexpsouthwell/status/2125451159855136908) (2026-11-25)
 - [0xMovez promotes a T3 Code multi-model agent team setup](https://x.com/0xMovez/status/2124889339444297905) (2026-11-23)
-
-### 🔺 rising grpo  ·  7 findings (3 recent vs 0.7 expected) · 5 sources
-_First seen 2026-08-10 · latest 2026-12-18._
-
-- [Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels](https://huggingface.co/blog/qwen4-harness-adapters) (2026-12-18) · _latest_
-- [Hugging Face starts a series on training small multi-agent swarms](https://huggingface.co/blog/training-swarms) (2026-11-26) · _latest_
-- [NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder](https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin) (2026-11-26) · _latest_
-- [Sebastian Raschka releases a from-scratch video course on building reasoning models](https://magazine.sebastianraschka.com/p/building-reasoning-models) (2026-10-26)
-- [GRSE credits multi-agent skills by contrasting repeated runs, not presence](https://arxiv.org/abs/2610.27227) (2026-10-19)
-- [CreativeInstruct teaches LLMs to balance quality, creativity, and diversity](https://arxiv.org/abs/2608.07460) (2026-08-10)
 
 ### 🔺 rising benchmarks  ·  21 findings (5 recent vs 2.8 expected) · 15 sources
 _First seen 2026-07-09 · latest 2026-12-22._
@@ -5569,6 +5539,16 @@ _First seen 2026-07-09 · latest 2026-12-22._
 - [IBM's CUGA agent gains on VAKRA by changing its harness, not its model](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra) (2026-12-01) · _latest_
 - [Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets](https://x.com/DanielMiessler/status/2126445743003300174) (2026-11-27) · _latest_
 - [Eugene Yan finds graders failed valid work in eight of twelve evals](https://eugeneyan.com/writing/public-evals) (2026-11-19)
+
+### 🔺 rising evaluation  ·  15 findings (4 recent vs 1.9 expected) · 8 sources
+_First seen 2026-08-06 · latest 2026-12-14._
+
+- [h9-tec publishes an engineering field guide to LLM application system design](https://github.com/h9-tec/llm-application-system-design) (2026-12-14) · _latest_
+- [UK AI Security Institute outlines safety case sketches for frontier AI](https://www.aisi.gov.uk/blog/safety-cases-at-aisi) (2026-12-10) · _latest_
+- [Anthropic says pretraining loss alone is a poor pacing limit](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) (2026-12-04) · _latest_
+- [Paper splits cost-aware LLM routing into three types with a shared evaluation](https://arxiv.org/abs/2612.07500) (2026-12-04) · _latest_
+- [Hugging Face starts a series on training small multi-agent swarms](https://huggingface.co/blog/training-swarms) (2026-11-26) · _latest_
+- [Simon Willison's Claude-run review finds webframe fast but rough for scraping](https://simonwillison.net/2026/Oct/26/webframe-evaluation/) (2026-10-26)
 
 ### 🔺 rising off-thesis  ·  8 findings (3 recent vs 0.9 expected) · 5 sources
 _First seen 2026-11-15 · latest 2026-12-05._
@@ -5729,12 +5709,22 @@ _First seen 2026-08-10 · latest 2026-12-17._
 - [X post promotes Gemini-directed video workflow with Seedance 2.5](https://x.com/0xMovez/status/2128609469064229347) (2026-12-03) · _latest_
 - [ODEWorld: A Continuous Predictive Architecture via Physical-Time Flow](https://arxiv.org/abs/2607.27924) (2026-08-10)
 
+### 🔺 rising multi-agent  ·  24 findings (5 recent vs 3.3 expected) · 14 sources
+_First seen 2026-08-07 · latest 2026-12-21._
+
+- [Anthropic releases version 2 of Claude's constitution with multi-agent guidance](https://www.anthropic.com/news/updating-claudes-constitution) (2026-12-21) · _latest_
+- [Theo posts a video on when to use coding-agent swarms](https://www.youtube.com/watch?v=XR8DKGE-fMM) (2026-12-19) · _latest_
+- [Karbing, Torr and Hammond test how LLMs tell threats from offers](http://arxiv.org/abs/2612.20614v1) (2026-12-13) · _latest_
+- [Philipp Schmid explains agent swarms and when to use them](https://www.philschmid.de/what-are-agent-swarms) (2026-12-01) · _latest_
+- [alphaXiv shares a paper on multi-agent LLM collective intelligence](https://x.com/askalphaxiv/status/2127068842128207954) (2026-11-29) · _latest_
+- [Hugging Face starts a series on training small multi-agent swarms](https://huggingface.co/blog/training-swarms) (2026-11-26) · _latest_
+
 ### 🔺 rising agentic-engineering  ·  4 findings (2 recent vs 0.3 expected) · 2 sources
 _First seen 2026-11-20 · latest 2026-12-15._
 
 - [Thoughtworks retreat notes pair cheap computational tools with LLM agents](https://martinfowler.com/fragments/2026-12-15.html) (2026-12-15) · _latest_
 - [Chris Ford says problem-specific harnesses beat generic agent software factories](https://martinfowler.com/fragments/2026-12-05.html) (2026-12-05) · _latest_
-- [Anthropic's platform lead says agents triage code review and oncall alerts](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) (2026-11-25) · _latest_
+- [Anthropic's platform lead says agents triage code review and oncall alerts](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) (2026-11-25)
 - [Fowler links CodeScene study on code health and agent review cost](https://martinfowler.com/fragments/2026-11-20.html) (2026-11-20)
 
 ### 🔺 rising developer-workflow  ·  4 findings (2 recent vs 0.3 expected) · 3 sources
@@ -5829,16 +5819,6 @@ _First seen 2026-08-10 · latest 2026-12-18._
 - [Trace-level provenance shows how LLM agents actually get the flag](https://arxiv.org/abs/2608.26237) (2026-08-26)
 - [GPTKB lets you browse, query, and audit an LLM-derived knowledge base](https://arxiv.org/abs/2608.06992) (2026-08-10)
 
-### 🔺 rising rlvr  ·  6 findings (2 recent vs 0.7 expected) · 6 sources
-_First seen 2026-08-08 · latest 2026-12-04._
-
-- [Google Research trains small reasoning models from answers alone](https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/) (2026-12-04) · _latest_
-- [NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder](https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin) (2026-11-26) · _latest_
-- [Rubric Curriculum RL uses pairwise rubric judging to make reward hacking harder](http://arxiv.org/abs/2611.06244v1) (2026-11-04)
-- [Sebastian Raschka releases a from-scratch video course on building reasoning models](https://magazine.sebastianraschka.com/p/building-reasoning-models) (2026-10-26)
-- [Symbolic Graphics Programming with Large Language Models](https://arxiv.org/abs/2509.05208) (2026-08-10)
-- [Willison: OpenAI/Hugging Face 'accidental attack' happened in RLVR training, not deployment](https://simonwillison.net/2026/Aug/8/now-we-have-a-timeline-of-the-openai-accidental-attack-against-h/#atom-everything) (2026-08-08)
-
 ### 🔺 rising sandboxing  ·  6 findings (2 recent vs 0.7 expected) · 5 sources
 _First seen 2026-07-22 · latest 2026-12-15._
 
@@ -5864,7 +5844,7 @@ _First seen 2026-07-22 · latest 2026-12-15._
 
 - [One user reports agy performance drops badly after compaction](https://x.com/realWeZZard/status/2132690060617318468) (2026-12-15) · _latest_
 - [ext uses an eBPF-style verified policy layer for self-improving agent harnesses](https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/) (2026-12-03) · _latest_
-- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25) · _latest_
+- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25)
 - [Matt Pocock's dictionary splits hallucinations into factuality and faithfulness](https://www.aihero.dev/ai-coding-dictionary/hallucination) (2026-11-12)
 - [Letting the agent choose when to compact matches fixed-interval summarization cheaply](https://machinelearning.apple.com/research/self-compacting-language-agents) (2026-10-12)
 - [OpenAI sets up fast-track misalignment disclosure and publishes six first reports](https://openai.com/index/model-misalignment-reporting-framework) (2026-09-16)
@@ -5934,7 +5914,7 @@ _First seen 2026-08-07 · latest 2026-12-15._
 
 - [Harbor's founder explains how the agent eval framework works](https://latent.space/p/harbor/) (2026-12-15) · _latest_
 - [Andon Labs' benchmark finds none of 15 AI-run businesses turned a profit](https://andonlabs.com/evals/mmm-bench) (2026-12-05) · _latest_
-- [Ai2 interviews 17 US scientists on what they want from research agents](https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents) (2026-11-25) · _latest_
+- [Ai2 interviews 17 US scientists on what they want from research agents](https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents) (2026-11-25)
 - [Hugging Face guide shows how to build and validate an agentic evaluation](https://huggingface.co/blog/agentic-evals) (2026-11-23)
 - [UK AISI releases Transect to review long agent evaluation transcripts](https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand) (2026-11-17)
 - [Latent Space newsletter covers doubts about an Anthropic initial public offering (IPO)](https://latent.space/p/ainews-anthropic-ipo-whither-now/) (2026-11-07)
@@ -5983,21 +5963,11 @@ _First seen 2026-08-10 · latest 2026-12-06._
 _First seen 2026-10-16 · latest 2026-12-07._
 
 - [@realWeZZard says reviewing agent-written code is how you build evals](https://x.com/realWeZZard/status/2129810698972914110) (2026-12-07) · _latest_
-- [Anthropic's platform lead says agents triage code review and oncall alerts](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) (2026-11-25) · _latest_
+- [Anthropic's platform lead says agents triage code review and oncall alerts](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) (2026-11-25)
 - [Pragmatic Engineer excerpts reader essays on how AI changed engineering](https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge) (2026-11-24)
 - [Claude Code team explains how it verifies agent-written code at scale](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) (2026-11-17)
 - [A former Meta engineer argues AI coding makes codebases fragile](https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/) (2026-11-10)
 - [Simon Willison folds agent-written PR descriptions under a human summary](https://simonwillison.net/2026/Nov/9/details-summary/) (2026-11-09)
-
-### ▪️ steady context-engineering  ·  8 findings (1 recent vs 1.2 expected) · 7 sources
-_First seen 2026-10-25 · latest 2026-11-26._
-
-- [aikdna publishes KDNA, a file format for agent-loadable judgment](https://github.com/aikdna/kdna) (2026-11-26) · _latest_
-- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25) · _latest_
-- [Drew Breunig argues models fill every prompt gap with the average output](https://www.dbreunig.com/2026/11/24/using-ai-without-losing-your-humanity.html) (2026-11-24)
-- [Matt Pocock's dictionary says to keep AGENTS.md short](https://www.aihero.dev/ai-coding-dictionary/agents-md) (2026-11-12)
-- [Matt Pocock's dictionary splits hallucinations into factuality and faithfulness](https://www.aihero.dev/ai-coding-dictionary/hallucination) (2026-11-12)
-- [Ratel loads agent tools and skills per turn through BM25 search](https://github.com/ratel-ai/ratel) (2026-11-08)
 
 ### ▪️ steady lora  ·  8 findings (1 recent vs 1.2 expected) · 5 sources
 _First seen 2026-08-10 · latest 2026-12-18._
@@ -6008,6 +5978,16 @@ _First seen 2026-08-10 · latest 2026-12-18._
 - [Venus-DefakerOne2 detects image and video forgeries with one forensics model](https://arxiv.org/abs/2610.37918) (2026-10-27)
 - [IFCLoRA: Topology-Aware Rank Allocation for Parameter-Efficient Fine-Tuning](https://arxiv.org/abs/2607.22251) (2026-08-10)
 - [Theoretical Foundations of Communication-Efficient, Robust, and Practical Distributed and Federated Optimization](https://arxiv.org/abs/2608.06563) (2026-08-10)
+
+### ▪️ steady grpo  ·  7 findings (1 recent vs 1.0 expected) · 5 sources
+_First seen 2026-08-10 · latest 2026-12-18._
+
+- [Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels](https://huggingface.co/blog/qwen4-harness-adapters) (2026-12-18) · _latest_
+- [Hugging Face starts a series on training small multi-agent swarms](https://huggingface.co/blog/training-swarms) (2026-11-26) · _latest_
+- [NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder](https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin) (2026-11-26) · _latest_
+- [Sebastian Raschka releases a from-scratch video course on building reasoning models](https://magazine.sebastianraschka.com/p/building-reasoning-models) (2026-10-26)
+- [GRSE credits multi-agent skills by contrasting repeated runs, not presence](https://arxiv.org/abs/2610.27227) (2026-10-19)
+- [CreativeInstruct teaches LLMs to balance quality, creativity, and diversity](https://arxiv.org/abs/2608.07460) (2026-08-10)
 
 ### ▪️ steady index-page  ·  7 findings (1 recent vs 0.0 expected) · 2 sources
 _First seen 2026-12-01 · latest 2026-12-01._
@@ -6033,7 +6013,7 @@ _First seen 2025-03-13 · latest 2026-12-10._
 _First seen 2026-08-06 · latest 2026-11-28._
 
 - [AlphaXiv says 165 agents made a 4B decision model 80% faster](https://x.com/askalphaxiv/status/2126745438531543221) (2026-11-28) · _latest_
-- [Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb) (2026-11-25) · _latest_
+- [Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb) (2026-11-25)
 - [Google DeepMind's gBench measures serving speed and capability of open models](https://github.com/google-deepmind/gbench) (2026-11-24)
 - [Huawei open-sources MACaQ, a model-agnostic quantizer for GGUF and vLLM](https://github.com/huawei-csl/MACaQ) (2026-11-11)
 - [Kimi K2.6 on vLLM returned valid tool-calls 92% of the time](https://www.ubicloud.com/blog/fixing-tool-call-accuracy-in-vllm) (2026-10-26)
@@ -6079,21 +6059,21 @@ _First seen 2026-08-10 · latest 2026-12-09._
 - [CoinRAG: Contextualized Information Nugget KV Cache Reuse for Long-Context RAG](https://arxiv.org/abs/2608.07458) (2026-08-10)
 - [KReF: Training-Free Retrieval for Long-Term Time-Series Forecasting and Predictive Uncertainty](https://arxiv.org/abs/2608.06748) (2026-08-10)
 
-### ▪️ steady synthetic-data  ·  6 findings (1 recent vs 0.9 expected) · 6 sources
-_First seen 2026-08-07 · latest 2026-11-26._
+### ▪️ steady rlvr  ·  6 findings (1 recent vs 0.9 expected) · 6 sources
+_First seen 2026-08-08 · latest 2026-12-04._
 
+- [Google Research trains small reasoning models from answers alone](https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/) (2026-12-04) · _latest_
 - [NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder](https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin) (2026-11-26) · _latest_
-- [Amazon Science published Mitra-v2, a synthetically pretrained tabular foundation model](https://www.amazon.science/blog/mitra-v2-scaling-synthetic-pretraining-for-tabular-foundation-models) (2026-11-10)
-- [Microsoft evaluates Copilot on fully synthetic, time-evolving enterprise tenants](https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/) (2026-10-30)
-- [Riley Goodside mocks the claim that model collapse halted LLM progress](https://x.com/goodside/status/2115825541244760315) (2026-10-29)
-- [Synthetic LiDAR data and deterministic downsampling support edge point cloud classification](https://arxiv.org/abs/2608.07106) (2026-08-10)
-- [iARCS: Iterative Agentic RL for Controllable 3D Scene Generation](https://arxiv.org/abs/2608.06161) (2026-08-07)
+- [Rubric Curriculum RL uses pairwise rubric judging to make reward hacking harder](http://arxiv.org/abs/2611.06244v1) (2026-11-04)
+- [Sebastian Raschka releases a from-scratch video course on building reasoning models](https://magazine.sebastianraschka.com/p/building-reasoning-models) (2026-10-26)
+- [Symbolic Graphics Programming with Large Language Models](https://arxiv.org/abs/2509.05208) (2026-08-10)
+- [Willison: OpenAI/Hugging Face 'accidental attack' happened in RLVR training, not deployment](https://simonwillison.net/2026/Aug/8/now-we-have-a-timeline-of-the-openai-accidental-attack-against-h/#atom-everything) (2026-08-08)
 
 ### ▪️ steady verification  ·  6 findings (1 recent vs 0.9 expected) · 5 sources
 _First seen 2026-07-28 · latest 2026-12-21._
 
 - [Blog post reads Anthropic's releases as a push for verified AI oversight](https://danclark.org/blog/anthropic-verified-ai-guardrails) (2026-12-21) · _latest_
-- [Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust) (2026-11-25) · _latest_
+- [Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust) (2026-11-25)
 - [Amazon Science blog says proof-checking tools let AI help mathematics without hallucinations](https://www.amazon.science/blog/mathematical-proof-powered-by-ai-and-no-hallucinations) (2026-11-18)
 - [York University's FlowPlan cuts Claude Code tokens by planning edits first](https://arxiv.org/abs/2611.13241) (2026-11-09)
 - [Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering](https://www.anthropic.com/research/claude-shaped-science) (2026-10-01)
@@ -6113,7 +6093,7 @@ _First seen 2026-08-07 · latest 2026-12-15._
 _First seen 2026-10-01 · latest 2026-12-16._
 
 - [Anthropic working paper studies how scientists use Claude across 207,000 sessions](https://www.anthropic.com/research/working-papers/2026-05) (2026-12-16) · _latest_
-- [Ai2 interviews 17 US scientists on what they want from research agents](https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents) (2026-11-25) · _latest_
+- [Ai2 interviews 17 US scientists on what they want from research agents](https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents) (2026-11-25)
 - [Anthropic study finds scientists use Claude mostly for data analysis and writing](https://www.anthropic.com/research/how-researchers-use-claude) (2026-11-05)
 - [Anthropic expands AI for Science credits to 20 foundations and institutions](https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions) (2026-10-28)
 - [Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering](https://www.anthropic.com/research/claude-shaped-science) (2026-10-01)
@@ -6145,15 +6125,6 @@ _First seen 2026-08-06 · latest 2026-12-18._
 - [CubicQuant: parametric non-uniform codebooks for high-throughput LLM inference, 1-8-Bit weights](https://arxiv.org/abs/2608.06763) (2026-08-10)
 - [vLLM anatomy explains paged attention and continuous batching for high-throughput serving](https://www.aleksagordic.com/blog/vllm) (2026-08-06)
 
-### ▪️ steady local-inference  ·  5 findings (1 recent vs 0.7 expected) · 5 sources
-_First seen 2026-08-10 · latest 2026-11-26._
-
-- [ggml-org launches llama.cpp benchmark dashboard for AMD Ryzen and Radeon](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench) (2026-11-26) · _latest_
-- [Huawei open-sources MACaQ, a model-agnostic quantizer for GGUF and vLLM](https://github.com/huawei-csl/MACaQ) (2026-11-11)
-- [Nvidia RTX Spark laptops throttle local LLMs on Linux when plugged in](https://www.mindstudio.ai/blog/linux-nvidia-rtx-spark-laptop) (2026-11-04)
-- [MLX tensor parallelism over Thunderbolt serves a mixture-of-experts model on Mac Studios](https://machinelearning.apple.com/research/mlx-distributed-inference) (2026-10-15)
-- [Intelligence per Watt: Measuring Intelligence Efficiency of Local AI](https://arxiv.org/abs/2511.07885) (2026-08-10)
-
 ### ▪️ steady long-running-agents  ·  5 findings (1 recent vs 0.7 expected) · 5 sources
 _First seen 2026-07-22 · latest 2026-12-03._
 
@@ -6181,15 +6152,6 @@ _First seen 2026-08-07 · latest 2026-12-19._
 - [LSEAD: A Privacy-Preserving LLM-Based Speech Analysis Framework for Early Alzheimer's Disease Screening](https://arxiv.org/abs/2608.07378) (2026-08-10)
 - [LUNAR: Benchmarking Personalized Large Language Models on UNiversal User BehAvioR Logs](https://arxiv.org/abs/2608.05246) (2026-08-07)
 
-### ▪️ steady quantization  ·  5 findings (1 recent vs 0.7 expected) · 4 sources
-_First seen 2026-08-10 · latest 2026-11-26._
-
-- [ggml-org launches llama.cpp benchmark dashboard for AMD Ryzen and Radeon](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench) (2026-11-26) · _latest_
-- [Huawei open-sources MACaQ, a model-agnostic quantizer for GGUF and vLLM](https://github.com/huawei-csl/MACaQ) (2026-11-11)
-- [SSTQ: Privacy-Preserving Vector Quantization via Subsampled Stochastic TurboQuant](https://arxiv.org/abs/2608.05127) (2026-08-10)
-- [CubicQuant: parametric non-uniform codebooks for high-throughput LLM inference, 1-8-Bit weights](https://arxiv.org/abs/2608.06763) (2026-08-10)
-- [MiCoPro: End-to-End Mixed Precision HW/SW Co-design with HW-aware Proxy Model](https://arxiv.org/abs/2608.06916) (2026-08-10)
-
 ### ▪️ steady embodied-ai  ·  4 findings (1 recent vs 0.5 expected) · 2 sources
 _First seen 2026-08-07 · latest 2026-12-17._
 
@@ -6210,7 +6172,7 @@ _First seen 2026-08-10 · latest 2026-12-16._
 _First seen 2026-11-07 · latest 2026-12-04._
 
 - [Simon Willison's November sponsors newsletter lists coding-agent sandboxing among topics](https://simonwillison.net/2026/Dec/4/november/) (2026-12-04) · _latest_
-- [Latent Space newsletter covers Gemini 4 Neon's launch week](https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/) (2026-11-25) · _latest_
+- [Latent Space newsletter covers Gemini 4 Neon's launch week](https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/) (2026-11-25)
 - [Latent Space newsletter covers OpenAI's pretraining curve and Microsoft's follow-up](https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/) (2026-11-24)
 - [Latent Space newsletter covers doubts about an Anthropic initial public offering (IPO)](https://latent.space/p/ainews-anthropic-ipo-whither-now/) (2026-11-07)
 
@@ -6247,7 +6209,7 @@ _First seen 2026-07-27 · latest 2026-12-19._
 _First seen 2026-11-09 · latest 2026-12-15._
 
 - [One user reports agy performance drops badly after compaction](https://x.com/realWeZZard/status/2132690060617318468) (2026-12-15) · _latest_
-- [A friend of alexpsouthwell switches to T3 Code after agent harness overload](https://x.com/alexpsouthwell/status/2125451159855136908) (2026-11-25) · _latest_
+- [A friend of alexpsouthwell switches to T3 Code after agent harness overload](https://x.com/alexpsouthwell/status/2125451159855136908) (2026-11-25)
 - [Claude Opus 5.5 ports a Three.js scene to plain WebGL](https://simonwillison.net/2026/Nov/9/hn-50421091/) (2026-11-09)
 
 ### ▪️ steady continual-learning  ·  3 findings (1 recent vs 0.3 expected) · 3 sources
@@ -6284,13 +6246,6 @@ _First seen 2026-08-10 · latest 2026-12-17._
 - [Google DeepMind releases Gemini Titanium, a gated frontier cyber defense model](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense) (2026-12-17) · _latest_
 - [Google ships Gemini 4 Carbon to trusted cyber defenders first](https://latent.space/p/ainews-gemini-4-carbon/) (2026-10-29)
 - [Kimi K3: Open Frontier Intelligence](https://arxiv.org/abs/2607.24653) (2026-08-10)
-
-### ▪️ steady hugging-face  ·  3 findings (1 recent vs 0.3 expected) · 2 sources
-_First seen 2026-08-08 · latest 2026-11-26._
-
-- [Hugging Face starts a series on training small multi-agent swarms](https://huggingface.co/blog/training-swarms) (2026-11-26) · _latest_
-- [Gradium releases Phonon, a small on-device text-to-speech model](https://huggingface.co/blog/phonon-tts) (2026-11-05)
-- [Willison: OpenAI/Hugging Face 'accidental attack' happened in RLVR training, not deployment](https://simonwillison.net/2026/Aug/8/now-we-have-a-timeline-of-the-openai-accidental-attack-against-h/#atom-everything) (2026-08-08)
 
 ### ▪️ steady human-oversight  ·  3 findings (1 recent vs 0.3 expected) · 3 sources
 _First seen 2026-09-21 · latest 2026-12-21._
@@ -6471,25 +6426,19 @@ _First seen 2026-09-21 · latest 2026-12-21._
 _First seen 2026-11-25 · latest 2026-11-28._
 
 - [AlphaXiv says 165 agents made a 4B decision model 80% faster](https://x.com/askalphaxiv/status/2126745438531543221) (2026-11-28) · _latest_
-- [Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb) (2026-11-25) · _latest_
+- [Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb) (2026-11-25)
 
 ### ▪️ steady interview  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-11-25 · latest 2026-11-30._
 
 - [Canva says evals are built alongside its Craft image model](https://latent.space/p/canva/) (2026-11-30) · _latest_
-- [Anthropic's platform lead says agents triage code review and oncall alerts](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) (2026-11-25) · _latest_
+- [Anthropic's platform lead says agents triage code review and oncall alerts](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) (2026-11-25)
 
 ### ▪️ steady leaderboards  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-08-10 · latest 2026-11-27._
 
 - [Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets](https://x.com/DanielMiessler/status/2126445743003300174) (2026-11-27) · _latest_
 - ["LLM Agent Performance" Is Not a Single Evaluation Target](https://arxiv.org/abs/2602.03238) (2026-08-10)
-
-### ▪️ steady llama-cpp  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
-_First seen 2026-11-11 · latest 2026-11-26._
-
-- [ggml-org launches llama.cpp benchmark dashboard for AMD Ryzen and Radeon](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench) (2026-11-26) · _latest_
-- [Huawei open-sources MACaQ, a model-agnostic quantizer for GGUF and vLLM](https://github.com/huawei-csl/MACaQ) (2026-11-11)
 
 ### ▪️ steady model-selection  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-10-27 · latest 2026-12-04._
@@ -6665,6 +6614,16 @@ _First seen 2026-08-07 · latest 2026-08-10._
 - [The Sparsity Whisperer](https://arxiv.org/abs/2608.06630) (2026-08-10)
 - [SCALE: Scientific Concept Aggregation via LLMs and Embeddings for Fine-Grained Taxonomy Extension](https://arxiv.org/abs/2608.07254) (2026-08-10)
 
+### ▫️ quiet context-engineering  ·  8 findings (0 recent vs 1.4 expected) · 7 sources
+_First seen 2026-10-25 · latest 2026-11-26._
+
+- [aikdna publishes KDNA, a file format for agent-loadable judgment](https://github.com/aikdna/kdna) (2026-11-26) · _latest_
+- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25)
+- [Drew Breunig argues models fill every prompt gap with the average output](https://www.dbreunig.com/2026/11/24/using-ai-without-losing-your-humanity.html) (2026-11-24)
+- [Matt Pocock's dictionary says to keep AGENTS.md short](https://www.aihero.dev/ai-coding-dictionary/agents-md) (2026-11-12)
+- [Matt Pocock's dictionary splits hallucinations into factuality and faithfulness](https://www.aihero.dev/ai-coding-dictionary/hallucination) (2026-11-12)
+- [Ratel loads agent tools and skills per turn through BM25 search](https://github.com/ratel-ai/ratel) (2026-11-08)
+
 ### ▫️ quiet hallucination  ·  8 findings (0 recent vs 1.4 expected) · 7 sources
 _First seen 2026-07-16 · latest 2026-11-20._
 
@@ -6715,6 +6674,16 @@ _First seen 2026-08-10 · latest 2026-08-10._
 - [When GNNs Fail: Quantifying and Overcoming Temporal Correlation Volatility in Time Series](https://arxiv.org/abs/2608.07333) (2026-08-10)
 - [Embedded Variational Neural Stochastic Differential Equations for Learning Heterogeneous Dynamics](https://arxiv.org/abs/2604.00669) (2026-08-10)
 
+### ▫️ quiet synthetic-data  ·  6 findings (0 recent vs 1.0 expected) · 6 sources
+_First seen 2026-08-07 · latest 2026-11-26._
+
+- [NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder](https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin) (2026-11-26) · _latest_
+- [Amazon Science published Mitra-v2, a synthetically pretrained tabular foundation model](https://www.amazon.science/blog/mitra-v2-scaling-synthetic-pretraining-for-tabular-foundation-models) (2026-11-10)
+- [Microsoft evaluates Copilot on fully synthetic, time-evolving enterprise tenants](https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/) (2026-10-30)
+- [Riley Goodside mocks the claim that model collapse halted LLM progress](https://x.com/goodside/status/2115825541244760315) (2026-10-29)
+- [Synthetic LiDAR data and deterministic downsampling support edge point cloud classification](https://arxiv.org/abs/2608.07106) (2026-08-10)
+- [iARCS: Iterative Agentic RL for Controllable 3D Scene Generation](https://arxiv.org/abs/2608.06161) (2026-08-07)
+
 ### ▫️ quiet embeddings  ·  5 findings (0 recent vs 0.9 expected) · 3 sources
 _First seen 2026-08-10 · latest 2026-11-23._
 
@@ -6723,6 +6692,15 @@ _First seen 2026-08-10 · latest 2026-11-23._
 - [Understanding Differentiable Embeddings Through Differential and Integral Geometry](https://arxiv.org/abs/2608.06809) (2026-08-10)
 - [SCALE: Scientific Concept Aggregation via LLMs and Embeddings for Fine-Grained Taxonomy Extension](https://arxiv.org/abs/2608.07254) (2026-08-10)
 - [Towards a Theoretical Understanding of Two Tower Recommendation Models](https://arxiv.org/abs/2403.00802) (2026-08-10)
+
+### ▫️ quiet local-inference  ·  5 findings (0 recent vs 0.9 expected) · 5 sources
+_First seen 2026-08-10 · latest 2026-11-26._
+
+- [ggml-org launches llama.cpp benchmark dashboard for AMD Ryzen and Radeon](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench) (2026-11-26) · _latest_
+- [Huawei open-sources MACaQ, a model-agnostic quantizer for GGUF and vLLM](https://github.com/huawei-csl/MACaQ) (2026-11-11)
+- [Nvidia RTX Spark laptops throttle local LLMs on Linux when plugged in](https://www.mindstudio.ai/blog/linux-nvidia-rtx-spark-laptop) (2026-11-04)
+- [MLX tensor parallelism over Thunderbolt serves a mixture-of-experts model on Mac Studios](https://machinelearning.apple.com/research/mlx-distributed-inference) (2026-10-15)
+- [Intelligence per Watt: Measuring Intelligence Efficiency of Local AI](https://arxiv.org/abs/2511.07885) (2026-08-10)
 
 ### ▫️ quiet medical-imaging  ·  5 findings (0 recent vs 0.9 expected) · 2 sources
 _First seen 2026-08-10 · latest 2026-08-10._
@@ -6760,6 +6738,15 @@ _First seen 2026-07-28 · latest 2026-08-10._
 - [Counterfactual Analysis via Large Language Models](https://arxiv.org/abs/2608.05367) (2026-08-07)
 - [How we use /goal to find bugs in Patch the Planet](https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/) (2026-07-28)
 
+### ▫️ quiet quantization  ·  5 findings (0 recent vs 0.9 expected) · 4 sources
+_First seen 2026-08-10 · latest 2026-11-26._
+
+- [ggml-org launches llama.cpp benchmark dashboard for AMD Ryzen and Radeon](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench) (2026-11-26) · _latest_
+- [Huawei open-sources MACaQ, a model-agnostic quantizer for GGUF and vLLM](https://github.com/huawei-csl/MACaQ) (2026-11-11)
+- [SSTQ: Privacy-Preserving Vector Quantization via Subsampled Stochastic TurboQuant](https://arxiv.org/abs/2608.05127) (2026-08-10)
+- [CubicQuant: parametric non-uniform codebooks for high-throughput LLM inference, 1-8-Bit weights](https://arxiv.org/abs/2608.06763) (2026-08-10)
+- [MiCoPro: End-to-End Mixed Precision HW/SW Co-design with HW-aware Proxy Model](https://arxiv.org/abs/2608.06916) (2026-08-10)
+
 ### ▫️ quiet robustness  ·  5 findings (0 recent vs 0.9 expected) · 2 sources
 _First seen 2026-09-30 · latest 2026-11-12._
 
@@ -6781,7 +6768,7 @@ _First seen 2026-08-07 · latest 2026-11-09._
 ### ▫️ quiet agents-md  ·  4 findings (0 recent vs 0.7 expected) · 3 sources
 _First seen 2026-11-04 · latest 2026-11-25._
 
-- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25) · _latest_
+- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25)
 - [TRACES.md proposes a plain-text format for recording what coding agents did](https://github.com/MaxonT/TRACES.md) (2026-11-14)
 - [Matt Pocock's dictionary says to keep AGENTS.md short](https://www.aihero.dev/ai-coding-dictionary/agents-md) (2026-11-12)
 - [FAF registers YAML media types for portable AI project context files](https://github.com/Wolfe-Jam/faf) (2026-11-04)
@@ -6885,7 +6872,7 @@ _First seen 2026-07-21 · latest 2026-11-22._
 ### ▫️ quiet sycophancy  ·  4 findings (0 recent vs 0.7 expected) · 3 sources
 _First seen 2026-08-07 · latest 2026-11-25._
 
-- [Google Research simulation shows LLM assistants adopt a biased user's framing](https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/) (2026-11-25) · _latest_
+- [Google Research simulation shows LLM assistants adopt a biased user's framing](https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/) (2026-11-25)
 - [X user shares a custom instruction said to curb Gemini sycophancy](https://x.com/realWeZZard/status/2124540611495911631) (2026-11-22)
 - [MEDLEY-BENCH tests belief revision under social pressure in large language models](https://arxiv.org/abs/2604.16009) (2026-08-10)
 - [Poli-Bias: Understanding and Measuring Large Language Model Biases in International Political Conflicts](https://arxiv.org/abs/2608.06123) (2026-08-07)
@@ -6908,7 +6895,7 @@ _First seen 2026-08-07 · latest 2026-08-10._
 ### ▫️ quiet benchmarking  ·  3 findings (0 recent vs 0.5 expected) · 3 sources
 _First seen 2026-08-10 · latest 2026-11-25._
 
-- [Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb) (2026-11-25) · _latest_
+- [Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb) (2026-11-25)
 - [SABRE: Scalable and Automated Benchmarking of VLMs under Stress](https://arxiv.org/abs/2608.07435) (2026-08-10)
 - [Hyperbolic Graph Embedders for Link Prediction and Topology Reconstruction](https://arxiv.org/abs/2608.07029) (2026-08-10)
 
@@ -7017,6 +7004,13 @@ _First seen 2026-08-06 · latest 2026-08-10._
 - [When GNNs Fail: Quantifying and Overcoming Temporal Correlation Volatility in Time Series](https://arxiv.org/abs/2608.07333) (2026-08-10)
 - [SNI-GNN: SmartNIC-Assisted Full-Graph GNN Training with In-Network Embedding Prediction](https://arxiv.org/abs/2608.06441) (2026-08-06)
 
+### ▫️ quiet hugging-face  ·  3 findings (0 recent vs 0.5 expected) · 2 sources
+_First seen 2026-08-08 · latest 2026-11-26._
+
+- [Hugging Face starts a series on training small multi-agent swarms](https://huggingface.co/blog/training-swarms) (2026-11-26) · _latest_
+- [Gradium releases Phonon, a small on-device text-to-speech model](https://huggingface.co/blog/phonon-tts) (2026-11-05)
+- [Willison: OpenAI/Hugging Face 'accidental attack' happened in RLVR training, not deployment](https://simonwillison.net/2026/Aug/8/now-we-have-a-timeline-of-the-openai-accidental-attack-against-h/#atom-everything) (2026-08-08)
+
 ### ▫️ quiet mdp  ·  3 findings (0 recent vs 0.5 expected) · 2 sources
 _First seen 2026-08-07 · latest 2026-08-10._
 
@@ -7076,7 +7070,7 @@ _First seen 2026-07-28 · latest 2026-08-10._
 ### ▫️ quiet skills  ·  3 findings (0 recent vs 0.5 expected) · 3 sources
 _First seen 2026-08-07 · latest 2026-11-25._
 
-- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25) · _latest_
+- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25)
 - [aeonfun/aeon](https://github.com/aeonfun/aeon) (2026-08-10)
 - [Search2Skill: Skill Distillation Beyond Knowledge Boundaries Via Rubric-Based Reinforcement Learning](https://arxiv.org/abs/2608.05245) (2026-08-07)
 
@@ -7289,6 +7283,12 @@ _First seen 2026-11-02 · latest 2026-11-17._
 - [OpenAI says its Astra for Law configuration tops legal benchmarks](https://openai.com/index/astra-law-6-2) (2026-11-17)
 - [Legora evaluates legal agent on simulated work because it cannot read traces](https://latent.space/p/building-ai-for-lawyers-jacob-lauritzen-cto-of-legora/) (2026-11-02)
 
+### ▫️ quiet llama-cpp  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
+_First seen 2026-11-11 · latest 2026-11-26._
+
+- [ggml-org launches llama.cpp benchmark dashboard for AMD Ryzen and Radeon](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench) (2026-11-26) · _latest_
+- [Huawei open-sources MACaQ, a model-agnostic quantizer for GGUF and vLLM](https://github.com/huawei-csl/MACaQ) (2026-11-11)
+
 ### ▫️ quiet llm-inference  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-08-10 · latest 2026-08-10._
 
@@ -7478,7 +7478,7 @@ _First seen 2026-08-10 · latest 2026-08-10._
 ### ▫️ quiet tool-schemas  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-11-19 · latest 2026-11-25._
 
-- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25) · _latest_
+- [Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering) (2026-11-25)
 - [Google adds Tool Retrieval to the Gemini API to defer tool schemas](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/) (2026-11-19)
 
 ### ▫️ quiet transformers  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
@@ -7490,7 +7490,7 @@ _First seen 2026-08-10 · latest 2026-08-10._
 ### ▫️ quiet trust  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
 _First seen 2026-08-07 · latest 2026-11-25._
 
-- [Ai2 interviews 17 US scientists on what they want from research agents](https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents) (2026-11-25) · _latest_
+- [Ai2 interviews 17 US scientists on what they want from research agents](https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents) (2026-11-25)
 - [A normative framework for epistemic trustworthiness in generative AI](https://arxiv.org/abs/2608.05602) (2026-08-07)
 
 ### ▫️ quiet uncertainty  ·  2 findings (0 recent vs 0.3 expected) · 2 sources
@@ -7525,4 +7525,4 @@ _First seen 2026-10-16 · latest 2026-11-24._
 
 ---
 
-<sub>Generated by scripts/trends.py on 2026-12-26.</sub>
+<sub>Generated by scripts/trends.py on 2026-12-27.</sub>

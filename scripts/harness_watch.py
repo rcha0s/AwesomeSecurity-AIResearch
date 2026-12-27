@@ -17,6 +17,11 @@ carries a key built from the post's URL, and a URL already in any harness-radar 
 or closed) never opens a second. The next daily scan ingests and analyzes the post; nothing
 is written to the pools or the site here.
 
+It also checks that no Anthropic or OpenAI research post was missed (Rohan, 2026-12-26:
+"never miss them"): `lab_candidates` reads those labs' own listings and any research post
+still not in the pipeline `priority_labs.miss_after_days` days after it was published opens a
+"Missed lab post" issue the same way.
+
 The issue is public, so it carries only what the feed already published: the headline (plain
 text, no markup, no @mentions) and an https link. No model runs here and nothing is logged
 beyond those public headlines. If no watched source answers, the job exits non-zero so the
@@ -38,9 +43,11 @@ import sys
 from datetime import timedelta
 from urllib.parse import urlparse
 
+import aggregate as agg
 import common as c
 import hot_incidents as hot
 import hot_watch as hw
+import ingest_sitemap as ism
 import requests
 import select_batch as sb
 import sources_registry as sr
@@ -48,7 +55,7 @@ import sources_registry as sr
 HN_URL = "https://hn.algolia.com/api/v1/search_by_date"
 ORG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,38}$")  # a GitHub login: it becomes a path
 REPO_RE = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
-RADARS = ("hn", "org")  # set only by this module's own fetchers, never read from a feed
+RADARS = ("hn", "org", "lab")  # set only by this module's own fetchers, never read from a feed
 LABEL = "harness-radar"
 KEY_RE = re.compile(
     r"^<!-- harness-key: ([a-f0-9]{16}) -->$", re.M
@@ -56,6 +63,7 @@ KEY_RE = re.compile(
 DEFAULT_DAYS = 3
 DEFAULT_MAX = 5
 DEFAULT_DAILY_MAX = 10
+DEFAULT_MISSED_MAX = 2
 
 
 def watch_sources(conf: c.Config) -> list[dict]:
@@ -112,6 +120,12 @@ def key_for(url: str) -> str:
     return hashlib.sha256(ident(url).encode()).hexdigest()[:16]
 
 
+def missed_key(url: str) -> str:
+    """Its own key: the "Harness:" issue a post got on day 0 ("the next scan ingests it")
+    must not silence the "Missed lab post" issue when the scan then did not."""
+    return hashlib.sha256(f"missed:{ident(url)}".encode()).hexdigest()[:16]
+
+
 def swamps(cand: dict) -> bool:
     """A GitHub repo or a Hacker News item: their volume would swamp the watch. Not
     github.blog, which newsworthy.publisher also files under GitHub."""
@@ -141,25 +155,28 @@ def detect(cands: list[dict], conf: c.Config, known: set[str]) -> list[dict]:
             continue
         text = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower()
         radar = cand.get("radar") in RADARS  # already filtered by its own rule (below)
-        if c.news_denylist_hit(cand) or (swamps(cand) and not radar):
+        lab = cand.get("radar") == "lab"  # a missed lab post counts whatever its wording
+        if (c.news_denylist_hit(cand) and not lab) or (swamps(cand) and not radar):
             continue
         if not radar and not sb.lab_terms_hit(text, conf, "batch_eff_terms"):
             continue
         seen.add(nurl)
         out.append(
             {
-                "key": key_for(url),
+                "key": missed_key(url) if lab else key_for(url),
                 "title": inert(cand.get("title")),
                 "url": url,
                 "source": inert(cand.get("source_name")),
                 "published": str(cand.get("published") or "")[:10],
-                "radar": radar,
+                "radar": radar and not lab,
+                "missed": lab,
             }
         )
     # Newest first, but a feed item ahead of a Hacker News or repo item, so the radar lanes
     # cannot use up the per-run and daily caps while a lab's own post waits.
     out.sort(key=lambda x: x["published"], reverse=True)
-    out.sort(key=lambda x: x["radar"])
+    # A missed Anthropic or OpenAI post goes ahead of both.
+    out.sort(key=lambda x: (not x["missed"], x["radar"]))
     return out
 
 
@@ -283,10 +300,58 @@ def repo_candidates(conf: c.Config) -> tuple[list[dict], int]:
     return out, answered
 
 
+def lab_sources(conf: c.Config) -> list[dict]:
+    """The active feeds and sitemap sources on a first-tier lab's own site."""
+    first = (conf.limits.get("priority_labs") or {}).get("first")
+    return [
+        s for s in sr.load_sources()
+        if s.get("active", True) is not False and s.get("type") in ("rss", "research_index")
+        and c.url_under(s.get("url") or s.get("handle"), first)
+    ]  # fmt: skip
+
+
+def lab_candidates(conf: c.Config, held: set[str]) -> tuple[list[dict], int]:
+    """(research posts of the first-tier labs that a scan should hold by now and doesn't,
+    how many listings were asked). Read from the labs' own feeds and sitemaps, the same way
+    the scan reads them, for posts `miss_after_days` to `miss_window_days` old. A page's own
+    publish date decides, so a site rebuild that re-dates old posts raises nothing."""
+    labs = conf.limits.get("priority_labs") or {}
+    sources = lab_sources(conf)
+    if not sources:
+        return [], 0
+    rules = c.load_yaml(c.SOURCES_FILE)["classification"]
+    cutoff = c.utcnow() - timedelta(days=int(labs.get("miss_window_days", 10)))
+    due = (c.utcnow() - timedelta(days=int(labs.get("miss_after_days", 2)))).strftime("%Y-%m-%d")
+    found: list[dict] = []
+    for source in (s for s in sources if s["type"] == "rss"):
+        feed = agg.feed_from_source(source)
+        parsed = agg.parse_feed(feed["url"])
+        if not parsed.entries:
+            print(f"::warning::harness watch: {source['name']} listed nothing this run")
+        for entry in parsed.entries or []:
+            if c.in_ingest_window(c.entry_datetime(entry), cutoff, None):
+                found.append(agg.build_candidate(entry, feed, rules) or {})
+    index = [s for s in sources if s["type"] == "research_index"]
+    found += ism.collect(
+        rules,
+        cutoff,
+        sources=index,
+        held=held,
+        max_pages=int(labs.get("miss_max_pages", 15)),
+        deadline_s=float(labs.get("miss_deadline_s", 240)),
+    )
+    missed = [
+        {**x, "radar": "lab"} for x in found
+        if c.lab_research(x, conf) and str(x.get("published") or "")[:10] <= due
+        and c.normalize_url(x["article_url"]) not in held
+    ]  # fmt: skip
+    return missed, len(sources)
+
+
 def held_urls() -> set[str]:
-    """What the pipeline already holds: the pools, the archive, and the covering sources of
-    every entry (a post the scan folded into a story as a copy)."""
-    urls = set(c.known_urls())
+    """What the pipeline already holds: the pools, the archive, every story-ledger source
+    and the covering sources of every entry (a post the scan folded into a story as a copy)."""
+    urls = set(c.known_urls()) | sb.ledger_urls()
     for entry in c.load_json(c.ARCHIVE_FILE, default=[]) or []:
         if isinstance(entry, dict):
             urls |= {
@@ -303,13 +368,21 @@ def held_urls() -> set[str]:
 def issue_body(item: dict) -> str:
     return "\n".join(
         [
-            "A new harness-engineering item from a watched source, not yet in the pipeline.",
+            (
+                "An Anthropic or OpenAI research post the daily scan has not picked up."
+                if item.get("missed")
+                else "A new harness-engineering item from a watched source, not yet in the pipeline."
+            ),
             "",
             f"- {item['title']}",
             f"- Source: {item['source']}" + (f", {item['published']}" if item["published"] else ""),
             f"- Link: <{item['url']}>",  # an autolink: nothing inside is read as markdown
             "",
-            "The next daily scan ingests it. To read it first, open the link.",
+            (
+                "Add it with /add-resource; scans stop looking for it a week after it was published."
+                if item.get("missed")
+                else "The next daily scan ingests it. To read it first, open the link."
+            ),
             "",
             f"<!-- harness-key: {item['key']} -->",
         ]
@@ -341,9 +414,16 @@ def known_keys(repo: str) -> tuple[set[str], int]:
     return keys, sum(1 for row in rows if str(row.get("c") or "") >= cutoff)
 
 
-def alert(items: list[dict], repo: str, limit: int, daily: int = DEFAULT_DAILY_MAX) -> int:
+def alert(
+    items: list[dict],
+    repo: str,
+    limit: int,
+    daily: int = DEFAULT_DAILY_MAX,
+    missed_max: int = DEFAULT_MISSED_MAX,
+) -> int:
     """Open one `harness-radar` issue per new item: at most `limit` a run and `daily` in any
-    24 hours (an unexpected flood must not become 40 notifications); returns how many."""
+    24 hours (an unexpected flood must not become 40 notifications); returns how many. At
+    most `missed_max` a run are missed lab posts, so a backlog of them leaves room."""
     if not items:
         return 0
     try:
@@ -353,21 +433,22 @@ def alert(items: list[dict], repo: str, limit: int, daily: int = DEFAULT_DAILY_M
         if "already_exists" not in str(exc):
             raise
     seen, last_day = known_keys(repo)
-    opened = failed = 0
+    opened = failed = missed = 0
     for item in items:
         if opened >= limit or last_day + opened >= daily:
             break
-        if item["key"] in seen:
+        if item["key"] in seen or (item.get("missed") and missed >= missed_max):
             continue
         try:
             hw._gh(f"repos/{repo}/issues", "--method", "POST", "--input", "-",
-                   body={"title": f"Harness: {item['title']}"[:200], "body": issue_body(item), "labels": [LABEL]})  # fmt: skip
+                   body={"title": f"{'Missed lab post' if item.get('missed') else 'Harness'}: {item['title']}"[:200], "body": issue_body(item), "labels": [LABEL]})  # fmt: skip
         except RuntimeError as exc:  # one rejected issue must not block the ones behind it
             print(f"harness watch: could not open an issue for {item['key']}: {str(exc)[:120]}")
             failed += 1
             continue
         seen.add(item["key"])
         opened += 1
+        missed += bool(item.get("missed"))
     if failed:
         raise RuntimeError(f"{failed} issue(s) could not be opened ({opened} were)")
     return opened
@@ -397,8 +478,16 @@ def main(argv: list[str] | None = None) -> int:
         cand.pop("radar", None)  # only this module's own fetchers below may set it
     hn, hn_ok = hn_candidates(conf, days)
     repos, repo_ok = repo_candidates(conf)
-    cands += hn + repos
+    held = held_urls()
+    try:
+        missed, listings = lab_candidates(conf, held)
+    except Exception as exc:  # noqa: BLE001 - this check must never stop the harness watch
+        print(f"::warning::harness watch: the missed-lab-post check failed: {type(exc).__name__}")
+        missed, listings = [], 0
+    # First, so the feed watch's copy of the same post can't take its place in `detect`.
+    cands = missed + cands + hn + repos
     print(f"harness watch: {len(hn)} Hacker News and {len(repos)} new-repo candidate(s)")
+    print(f"harness watch: {len(missed)} missed lab post(s) in {listings} lab listing(s)")
     if not answered:  # the feeds alone decide this: a live radar lane must not hide a dead one
         print(f"harness watch: none of the {len(sources)} watched sources answered; failing")
         return 1
@@ -408,7 +497,7 @@ def main(argv: list[str] | None = None) -> int:
     ):
         if asked and not ok:
             print(f"::warning::harness watch: the {lane} lane answered nothing this run")
-    items = detect(cands, conf, held_urls())
+    items = detect(cands, conf, held)
     for item in items:
         print(f"HARNESS: {item['title']} [{item['source']}, {item['published']}]")
     print(f"harness watch: {len(items)} new post(s) from {len(sources)} sources")
@@ -417,7 +506,10 @@ def main(argv: list[str] | None = None) -> int:
         if not re.match(r"^[\w.-]+/[\w.-]+$", repo):
             print("harness watch: --alert needs --repo owner/name or GITHUB_REPOSITORY")
             return 2
-        print(f"harness watch: opened {alert(items, repo, limit, daily)} issue(s)")
+        labs = conf.limits.get("priority_labs") or {}
+        missed_max = int(labs.get("miss_max_issues", DEFAULT_MISSED_MAX))
+        opened = alert(items, repo, limit, daily, missed_max)
+        print(f"harness watch: opened {opened} issue(s)")
     return 0
 
 

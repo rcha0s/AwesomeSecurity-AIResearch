@@ -14,7 +14,7 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 - **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 67.15
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 64.0
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 63.75
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.
 - **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://www.anthropic.com/research/multi-agent-governance)** · _Anthropic Research_ · composite 63.22
   Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.
@@ -47,9 +47,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **mcp** (🔺 rising) — 57 findings from 27 sources since 2026-02.
 - **supply-chain** (🔺 rising) — 25 findings from 20 sources since 2026-06-23.
 - **agent-skills** (🔺 rising) — 19 findings from 14 sources since 2026-07-16.
+- **mcp** (🔺 rising) — 57 findings from 27 sources since 2026-02.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -126,8 +126,8 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **opinion** (🔺 rising) — 21 findings from 10 sources since 2026-10-25.
 - **coding-agents** (🔺 rising) — 33 findings from 18 sources since 2026-07-21.
+- **opinion** (🔺 rising) — 21 findings from 10 sources since 2026-10-25.
 - **video** (🔺 rising) — 9 findings from 2 sources since 2026-10-28.
 
 [→ Full AI Research database](ai-research/README.md)

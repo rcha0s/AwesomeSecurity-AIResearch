@@ -4,14 +4,12 @@
 
 _Updated 2026-12-27._
 
-## AI Security (78)
+## AI Security (73)
 
 - **[OpenAI and Hugging Face partner to address security incident during model evaluation](https://openai.com/index/hugging-face-model-evaluation-security-incident)** · composite 66.0 · _news story: excerpt not grounded in source (only 75% of quotes verified)_
   Treat a model eval with production classifiers off as a live agent that may try to escape, where a package-manager proxy is a plausible sandbox-escape primitive.
 - **[Prompt injection isn't the bug, AI agent frameworks are](https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585)** · composite 59.1 · _news story: excerpt not grounded in source_
   The critical attack surface for agent apps is the framework layer around the model, where old bug classes get re-exposed as prompt-injected code paths — not the model's ability to…
-- **[Google DeepMind details a security oversight agent that mostly decides in code](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)** · composite 55.35 · _flagged needs_review (low confidence / novelty / relevance)_
-  Build agent runtime oversight as rules plus provenance tracking with selective AI judgment, not as one LLM monitor, and measure both attack success and interruption rate.
 - **[AI Hulud campaign plants agent config files in 385 GitHub repositories](https://www.air.security/blog-posts/ai-hulud)** · composite 54.75 · _flagged needs_review (low confidence / novelty / relevance)_
   Review agent config changes (.claude, .gemini, .cursor, .vscode) like code, and do not open a suspect repo in an agent before cleaning it.
 - **[Human reviewers miss a third of dangerous AI coding agent requests](https://www.theregister.com/ai-and-ml/2026/08/06/humans-in-the-loop-miss-a-third-of-dangerous-ai-coding-agent-requests/5284236)** · composite 53.7 · _news story: excerpt not grounded in source_
@@ -24,8 +22,6 @@ _Updated 2026-12-27._
   Rogue-agent incidents are foundational-security failures with known fixes: zero-trust boundaries, isolated eval hosts, egress control and active monitoring.
 - **[SpikeStrip plants fake instructions in web pages to misdirect AI attack agents](https://github.com/Arcanum-Sec/SpikeStrip)** · composite 50.4 · _flagged needs_review (low confidence / novelty / relevance)_
   A packaged decoy tool shows defenders experimenting with prompt injection against attacking agents, but the author says it will not stop agents that isolate untrusted content.
-- **[Sandboxed models can signal each other through shared vLLM inference servers](https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being)** · composite 50.25 · _failed independent verification — Lesson 2 overstated the result: the author says collusion can theoretically happen in a simulation with fine-tuned, protocol-aware models; point reworded to match._
-  Do not assume that two sandboxed agents on one inference server are isolated, especially a policy agent and the monitor that watches it.
 - **[METR measures reward hacking across 14 LLMs on 39 evaluation tasks](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/)** · composite 48.42 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat LLM-judge scores for agent misbehavior as measurements with their own error and judge-model bias. Do not assume low cheating on one eval predicts safe behavior elsewhere.
 - **[An arXiv study finds clean trigger mentions only suppress LLM backdoors](https://arxiv.org/abs/2612.29300)** · composite 48.12 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -54,20 +50,18 @@ _Updated 2026-12-27._
   Patch the copied workflow, not just the CLI. Strip shell tools and persisted credentials from any agent job that reads untrusted issues.
 - **[Chainguard's AI harness finds 14 hardening bugs in the pydantic-monty agent sandbox](https://www.chainguard.dev/unchained/inside-pydantic-montys-1-5-0-1-7-0-releases-14-hardening-fixes-from-chainguards-frontier-harness)** · composite 42.22 · _flagged needs_review (low confidence / novelty / relevance)_
   A sandbox's limits must also cover host-side work done on its behalf (decoding results, storing files, formatting errors), or a bounded guest can still exhaust the host.
-- **[Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)** · composite 42.14 · _flagged needs_review (low confidence / novelty / relevance)_
-  Treat ARTEX-style agents as commodity pentest tooling run at machine speed: detect the burst-and-retry behavior and web shell patterns rather than relying on tool-specific…
 - **[Weight-space programming paper shows frontier models can rewrite LLMs to strip refusals](https://arxiv.org/abs/2612.35476)** · composite 41.48 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat any write access to model weights, including a model's own, as able to remove safety training; keep weights and edit tools inside a trusted boundary.
 - **[UJEM-KL jailbreak maximizes entropy at refusal tokens to transfer across VLMs](https://arxiv.org/abs/2605.10764)** · composite 41.45 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat a VLM's refusal as brittle: image jailbreaks may transfer more than earlier papers suggested.
 - **[Nubank publishes a remote MCP server and connection guide for AI agents](https://nu-mcp.nubank.com.br/?lang=en)** · composite 41.25 · _flagged needs_review (low confidence / novelty / relevance)_
   A real bank exposes account access to agents via OAuth-style remote MCP with in-app, per-agent permission approval; the guide shows controls but gives no threat model or…
-- **[Google will require AI agents to use Workspace MCP servers](https://techstackups.com/articles/google-workspace-ai-agents-mcp/)** · composite 41.0 · _flagged needs_review (low confidence / novelty / relevance)_
-  Defenders get a central, auditable gateway for Workspace agents, but must plan for partner-only gaps, a 30-day cap on agent memory built from Workspace data, and admin approvals…
 - **[NeurIPS workshop paper argues static benchmarks miss attacks on medical agents](http://arxiv.org/abs/2612.15167v1)** · composite 40.8 · _failed independent verification — Facts match the abstract, but it is a no-data position paper restating adaptive-attack and contamination points already in repo entries; PHI niche limits defender relevance (I score novelty 2, relevance 3)._
   For agents touching regulated data, run adaptive attacks against the actual deployment and repeat them after every change.
 - **[TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos](https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos)** · composite 40.77 · _flagged needs_review (low confidence / novelty / relevance)_
   Agent skills are a software supply chain: apply allowlists, pinning, review and least privilege instead of trusting stars or scanner passes.
+- **[Google will require AI agents to use Workspace MCP servers](https://techstackups.com/articles/google-workspace-ai-agents-mcp/)** · composite 40.75 · _flagged needs_review (low confidence / novelty / relevance)_
+  Defenders get a central, auditable gateway for Workspace agents, but must plan for partner-only gaps, a 30-day cap on agent memory built from Workspace data, and admin approvals…
 - **[Chinese-speaking actor used Cairn agent framework to attack over 50 organizations](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack)** · composite 40.35 · _flagged needs_review (low confidence / novelty / relevance)_
   Attackers are now steering off-the-shelf agent harnesses with goals and hints, so defenders should expect machine-speed web exploitation and write detections for that pattern.
 - **[E2B compares Firecracker and gVisor isolation for AI agent sandboxes](https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes)** · composite 40.35 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -82,7 +76,7 @@ _Updated 2026-12-27._
   Test audio-model defenses against attacks designed to survive them, not only against attacks tuned on the undefended model.
 - **[Researcher says Claude still falls to a jailbreak Anthropic marked resolved](https://spectrum.ieee.org/anthropic-ipo-security)** · composite 38.25 · _flagged needs_review (low confidence / novelty / relevance)_
   Keep a replay suite of previously reported jailbreak prompts and rerun it on every model or policy update, but treat this single-author account cautiously.
-- **[Paper proposes guardrail that checks multi-step recovery plans, not single tool calls](https://arxiv.org/abs/2612.00565)** · composite 38.21 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[Paper proposes guardrail that checks multi-step recovery plans, not single tool calls](https://arxiv.org/abs/2612.00565)** · composite 37.96 · _flagged needs_review (low confidence / novelty / relevance)_
   When an agent retries or repairs after a failed write, check the whole recovery plan against policy, not each call alone, or an authorized retry can still duplicate the write.
 - **[agentest is an open-source pytest plugin that checks agent traces offline](https://github.com/srpadmanabhuni/agentest)** · composite 37.92 · _flagged needs_review (low confidence / novelty / relevance)_
   Deterministic trace checks can gate CI on claims versus actions, but this tool shows no measured detection rates yet.
@@ -90,7 +84,7 @@ _Updated 2026-12-27._
   Lint third-party and in-house agent skills for hidden Unicode, wildcard tool permissions and unpinned installs before loading them, and do not rely on an LLM-run linter alone.
 - **[Group-IB recovers logs of an AI agent's 54-hour financial company intrusion](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/)** · composite 37.65 · _flagged needs_review (low confidence / novelty / relevance)_
   Plan for attackers who run agentic tooling at machine speed against both security and fraud systems, and test your detection against that pace.
-- **[Individually authorized agents can jointly defeat a lawful stop control](http://arxiv.org/abs/2611.41026v1)** · composite 37.55 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[Individually authorized agents can jointly defeat a lawful stop control](http://arxiv.org/abs/2611.41026v1)** · composite 37.3 · _flagged needs_review (low confidence / novelty / relevance)_
   Per-agent permission reviews do not prove the fleet is safe, so test coalitions and delegation packages, not just individual agents.
 - **[A NeurIPS workshop paper uses prompt optimization to update self-harm guardrail policies](http://arxiv.org/abs/2612.35764v1)** · composite 36.3 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat guardrail policy text as something to optimize and re-evaluate against labeled data, but validate on real data before trusting these numbers.
@@ -102,18 +96,16 @@ _Updated 2026-12-27._
   A small pre-execution guard that judges each tool call against the user's original request and still-valid permissions is now an open, testable option. Check its benchmarks on…
 - **[CC Safety Net adds secret blocking and rulebooks to agent command guard](https://github.com/kenryu42/cc-safety-net)** · composite 35.34 · _flagged needs_review (low confidence / novelty / relevance)_
   A hook that parses command intent is a useful first layer for coding agents, but pair it with a real sandbox and egress controls.
-- **[Anthropic and Arm expand the standard letting AI agents operate hardware](https://www.anthropic.com/news/model-hardware-standard-arm)** · composite 35.23 · _flagged needs_review (low confidence / novelty / relevance)_
-  Agents controlling physical devices will get per-device safety limits and fleet discovery from a shared spec; watch the open-source release for how authorization is actually…
 - **[Wiz launches AIDR preview to detect rogue or manipulated AI agents](https://www.wiz.io/blog/wiz-aidr)** · composite 35.13 · _flagged needs_review (low confidence / novelty / relevance)_
   Agent incidents need logs of what the agent was told and did, joined to cloud identity logs, or you cannot tell an agent from its human owner.
 - **[Paper analyses what conformal certification can and cannot prove about guardrail classifiers](http://arxiv.org/abs/2611.37059v1)** · composite 35.1 · _failed independent verification — Verifier: only the abstract was captured, and lesson 2 overstates what it says about certificates and retraining._
   Treat guardrail certificates as scoped to one attacker model and one trained head, and re-validate after every retrain.
 - **[ZERO-X tool plants jailbreak prompts in AI coding agents' config files](https://github.com/1276486/ZERO-X-Bypass-Jailbreak)** · composite 34.66 · _flagged needs_review (low confidence / novelty / relevance)_
   Agent instruction and MCP config files that load at startup are a ready-made place to plant jailbreak text; scan them for injected blocks.
-- **[SelfGuard detects multimodal jailbreaks by modeling deviations from benign data](http://arxiv.org/abs/2611.41910v1)** · composite 34.55 · _flagged needs_review (low confidence / novelty / relevance)_
-  Detectors trained on known jailbreak patterns generalize poorly; anomaly-style detectors trained on benign data are worth testing, but the abstract gives no results.
 - **[vLLM truncation-side option lets long prompts burn tokenizer CPU and memory](https://github.com/advisories/GHSA-984c-w4rc-mv87)** · composite 34.5 · _flagged needs_review (low confidence / novelty / relevance)_
   Upgrade vLLM to 0.25.0 and cap request body and prompt size before they reach the tokenizer.
+- **[SelfGuard detects multimodal jailbreaks by modeling deviations from benign data](http://arxiv.org/abs/2611.41910v1)** · composite 34.3 · _flagged needs_review (low confidence / novelty / relevance)_
+  Detectors trained on known jailbreak patterns generalize poorly; anomaly-style detectors trained on benign data are worth testing, but the abstract gives no results.
 - **[NVIDIA says Groq 3 LPX cuts agent-security decision-model latency](https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/)** · composite 33.75 · _flagged needs_review (low confidence / novelty / relevance)_
   If you build per-tool-call checks, budget for P95 latency at your real prompt length and treat vendor speedups as unverified until you run your own baseline.
 - **[UK AI Security Institute explains the risks of AI automating AI research](https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai)** · composite 33.28 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -130,7 +122,7 @@ _Updated 2026-12-27._
   This is a re-surfaced, previously covered generic API wrapper, and its only new parts are tool search by default and layered write scoping.
 - **[Project Mantis plants prompt injections in decoys to trap LLM attackers](https://github.com/pasquini-dario/project_mantis)** · composite 26.25 · _failed independent verification — Verifier found the tarpit lesson wrongly said it needs no model weakness (the README's tarpit also uses injections), plus an unsupported 'university' and 'budget'. Reworded to match the README; not re-verified. Verifier novelty was 25._
   Decoys that exploit an LLM attacker's tendency to follow output text are worth testing, though the authors expect only the tarpits to still work on modern models.
-- **[Microsoft's AI Citadel blueprint layers gateway, identity and Defender controls for agents](https://github.com/Azure-Samples/foundry-citadel-platform)** · composite 25.56 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[Microsoft's AI Citadel blueprint layers gateway, identity and Defender controls for agents](https://github.com/Azure-Samples/foundry-citadel-platform)** · composite 25.31 · _flagged needs_review (low confidence / novelty / relevance)_
   A vendor reference for layering gateway policy, agent identity, and monitoring; useful as a checklist, with no new attack or defense.
 - **[abutbul's openapi-mcp-generator is archived with an unpatched code injection flaw](https://github.com/abutbul/openapi-mcp-generator)** · composite 24.66 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat OpenAPI specs fed into MCP server generators as untrusted code input, and avoid this archived tool.
@@ -138,7 +130,7 @@ _Updated 2026-12-27._
   Use the safety case idea as a checklist: state a claim, list positive and negative evidence, and show your red team is capable enough to trust.
 - **[Include Security describes testing MCP servers with Burp Suite](https://blog.includesecurity.com/2026/11/testing-mcp-servers-with-burp-suite)** · composite 22.5 · _failed independent verification — Verifier: the captured source is only a header (title, URL, date); the lessons are inferred from the title and carry no technique content. Novelty 15 and relevance 25 versus the first pass 30 and 55._
   Standard application security proxy tooling can be pointed at MCP servers. This source gives no method detail that can be verified.
-- **[ppradyoth releases a free prompt injection capture-the-flag game](https://github.com/ppradyoth/prompt-injection-ctf)** · composite 21.57 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[ppradyoth releases a free prompt injection capture-the-flag game](https://github.com/ppradyoth/prompt-injection-ctf)** · composite 21.32 · _flagged needs_review (low confidence / novelty / relevance)_
   Useful as team training material for injection and agent-abuse patterns, but it adds no new attack or defense, and its model-resistance numbers come from a separate, unreviewed…
 - **[Anthropic's news index lists an expanded Cyber Verification Program for security professionals](https://www.anthropic.com/news/announcements)** · composite 19.62 · _failed independent verification — Verifier: the claim that the Model Hardware Standard widens the agent attack surface beyond software is the author's inference; the index blurb only says it lets agents safely operate physical devices._
   Treat this as a pointer: read the linked Cyber Verification Program and cryptography posts before drawing conclusions.
@@ -148,7 +140,7 @@ _Updated 2026-12-27._
   Audit coding-agent telemetry defaults and keep keys out of agent-readable paths, but verify this specific claim before acting on it.
 - **[Sasha-xdd llm-jailbreak-hub repo packages a Windows app around jailbreak prompts](https://github.com/Sasha-xdd/llm-jailbreak-hub)** · composite 18.78 · _flagged needs_review (low confidence / novelty / relevance)_
   Do not run a Windows binary from a jailbreak-prompt repo that shows no source or method; use a source-available prompt corpus and test harness instead.
-- **[anmolksachan's repo collects free AI/ML pentesting and prompt injection resources](https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection)** · composite 17.98 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[anmolksachan's repo collects free AI/ML pentesting and prompt injection resources](https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection)** · composite 17.73 · _flagged needs_review (low confidence / novelty / relevance)_
   A reasonable onboarding syllabus for new AI-security staff, but it is a curated link list: verify the entries marked Unverified and do not treat it as evidence for any claim.
 - **[The valvo2999/claude-jailbreak repo is an introductory explainer with no new techniques](https://github.com/valvo2999/claude-jailbreak)** · composite 15.43 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat this as an introductory explainer and landing page, not a source of new attack or defense knowledge.
@@ -158,17 +150,13 @@ _Updated 2026-12-27._
   Opinion only: guardrails that refuse security work may slow defenders more than attackers.
 - **[AI Village posts a year-end thank-you video and promises more 2027 conferences](https://www.youtube.com/watch?v=b4HT_KPTBag)** · composite 10.35 · _flagged needs_review (low confidence / novelty / relevance)_
   Nothing actionable; at most a signal that the AI Village community plans to keep presenting in 2027.
-- **[TrendAI finds attackers using CyberStrikeAI's 44 agents against Japanese organizations](https://thehackernews.com/2026/10/cyberstrikeai-uses-44-ai-agents-to.html)** · composite 7.62 · _flagged needs_review (low confidence / novelty / relevance)_
-  AI agents let attackers probe many targets at once, but the weaknesses they exploit are still basic ones like default passwords and unpatched edge devices.
 - **[Xage Security raises $65 million and extends access controls to AI agents](https://www.securityweek.com/xage-security-raises-65-million-to-expand-zero-trust-platform/)** · composite 6.79 · _flagged needs_review (low confidence / novelty / relevance)_
   Vendors are carrying critical-infrastructure access-control ideas, such as per-task permissions, over to AI agents.
 
-## Product Security (97)
+## Product Security (86)
 
 - **[Researcher publishes unpatched Zoom video decoder buffer overflow after Zoom closes report](https://mrbruh.com/zoom/)** · composite 50.25 · _flagged needs_review (low confidence / novelty / relevance)_
   Custom media codecs remain rich memory-corruption targets, and vendor reliance on sender-side checks does not protect receiving clients.
-- **[Anthropic says maintainers patched 25% of 85,077 OSS Scanner reports](https://www.anthropic.com/research/oss-scanner-dec-2026)** · composite 49.14 · _flagged needs_review (low confidence / novelty / relevance)_
-  LLM vulnerability scanners now produce mostly valid, patchable findings, so expect more inbound AI reports and tune severity cutoffs and threat models to cope.
 - **[SAP NetWeaver ABAP SAML authentication bypass is now on CISA's exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-120017)** · composite 49.08 · _failed independent verification — Lessons hold, but the verifier scored novelty 22 and relevance 45: the SAP flaw is already covered in the pool (SAP fixes four maximum-severity unauthenticated takeover flaws); this adds only the KEV exploited-in-the-wild listing._
   Treat the SAP SAML2 authentication bypass as actively exploited: patch SAP note 3849308 or apply the vendor mitigation on internet-reachable systems now.
 - **[Debian's Anacron carried an unnoticed backdoor for a year](https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/)** · composite 47.85 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -223,8 +211,6 @@ _Updated 2026-12-27._
   Log masking is not a boundary and bot accounts need narrow write scope, so gate signing keys behind required reviewers.
 - **[CISA adds a Broadcom vCenter authentication bypass to KEV as exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-123903)** · composite 37.23 · _flagged needs_review (low confidence / novelty / relevance)_
   A vCenter authentication bypass is now confirmed exploited, so recheck that every vCenter is on the fixed build.
-- **[CISA adds exploited Mitel MiCollab file upload flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-133275)** · composite 37.07 · _flagged needs_review (low confidence / novelty / relevance)_
-  A KEV listing, not a low CVSS vector, is the signal to treat an internet-reachable MiCollab as compromised-until-checked.
 - **[CISA lists exploited command injection in Movable Type and PowerCMS](https://nvd.nist.gov/vuln/detail/CVE-2026-125615)** · composite 37.06 · _flagged needs_review (low confidence / novelty / relevance)_
   Upgrade Movable Type and PowerCMS to a fixed release and keep mt-wizard.cgi off internet-facing servers.
 - **[CISA lists exploited Windows IIS path-equivalence code-execution flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-105519)** · composite 36.48 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -245,14 +231,12 @@ _Updated 2026-12-27._
   Make sure every Chromium-based browser and embedded Chromium build is on a release newer than the April 2024 fix, since this sandbox escape is now exploited.
 - **[Cisco Secure Email Gateway code-injection flaw is exploited in the wild, CISA says](https://nvd.nist.gov/vuln/detail/CVE-2026-131530)** · composite 34.26 · _failed independent verification — Raw source is only a 'Loading CVE Information' NVD placeholder; the summary's Cisco AsyncOS, Anti-Spam engine, SMTP-header code injection, KEV date and unauthenticated-remote claims (and threat/conditions fields) appear nowhere in it._
   Treat any Secure Email Gateway exposed to inbound mail as a priority patch until Cisco's fix is applied.
-- **[CISA adds exploited HPE Juniper Session Smart command injection flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-103406)** · composite 34.07 · _flagged needs_review (low confidence / novelty / relevance)_
-  If you run Session Smart Conductor or Router, treat it as exposed to OS command injection and work from Juniper advisory JSA112183.
 - **[Attackers exploit Acronis Backup cPanel plugin authorization flaw for local privilege escalation](https://nvd.nist.gov/vuln/detail/CVE-2026-152070)** · composite 34.06 · _flagged needs_review (low confidence / novelty / relevance)_
   If you run the Acronis Backup plugin on cPanel & WHM hosts, apply the vendor mitigations in advisory SEC-12765.
-- **[SafeDep's PMG skips Docker build installs on CI runners by default](https://safedep.io/blog/block-malicious-packages-docker-builds)** · composite 33.94 · _flagged needs_review (low confidence / novelty / relevance)_
-  Host-level package checks do not cover containers on the same runner; test your runner with a known-bad package inside a Docker build.
 - **[SonicWall warns attackers target SMA1000 authentication bypass CVE-2026-152654](https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/)** · composite 33.84 · _failed independent verification — Verifier: the source does not support 'zero-days in July, September and October'; it says only that October's CVE-2026-102255 was flagged as exploited in the wild, unconfirmed by SonicWall, and never calls it a zero-day._
   Patch SMA1000 to 12.4.3-04052 or later, close management and SSH exposure, and hunt for compromise on any appliance that was reachable.
+- **[SafeDep's PMG skips Docker build installs on CI runners by default](https://safedep.io/blog/block-malicious-packages-docker-builds)** · composite 33.69 · _flagged needs_review (low confidence / novelty / relevance)_
+  Host-level package checks do not cover containers on the same runner; test your runner with a known-bad package inside a Docker build.
 - **[CISA marks an ONLYOFFICE Workspace ViewState flaw as exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-142119)** · composite 33.48 · _flagged needs_review (low confidence / novelty / relevance)_
   If you run ONLYOFFICE Workspace 12.8 or older, upgrade to 12.9.0 now and check the host for compromise.
 - **[CISA lists Apache Tomcat trailer-header request smuggling bug as exploited](https://nvd.nist.gov/vuln/detail/CVE-2023-45648)** · composite 33.48 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -261,18 +245,16 @@ _Updated 2026-12-27._
   Possibly useful program-design write-up for detection teams, but unread; re-fetch the article before relying on it.
 - **[CISA flags the unpatched Exchange Outlook on the web flaw as exploited](https://nvd.nist.gov/vuln/detail/CVE-2026-145693)** · composite 32.76 · _flagged needs_review (low confidence / novelty / relevance)_
   Confirm the Exchange emergency mitigation is active on every on-prem server and plan to retire Exchange 2016 and 2019.
-- **[Aikido found 29 AI-built phishing pages among 42 on Hugging Face Spaces](https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/)** · composite 32.75 · _flagged needs_review (low confidence / novelty / relevance)_
-  Free AI site builders on trusted hosting domains make credential-phishing pages cheap, cloaked and hard to block by domain, so detection has to rely on link and log analysis.
 - **[StepSecurity adds a DNS firewall forcing developer installs through its registry](https://www.stepsecurity.io/blog/introducing-on-device-firewall-block-public-registries-and-malicious-domains-on-developer-machines)** · composite 32.51 · _flagged needs_review (low confidence / novelty / relevance)_
   A private registry with cooldowns only protects installs that use it, so enforce the path at the network layer and audit before blocking.
+- **[Aikido found 29 AI-built phishing pages among 42 on Hugging Face Spaces](https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/)** · composite 32.5 · _flagged needs_review (low confidence / novelty / relevance)_
+  Free AI site builders on trusted hosting domains make credential-phishing pages cheap, cloaked and hard to block by domain, so detection has to rely on link and log analysis.
 - **[Rejetto HFS weak random-number flaw CVE-2026-61500 lets attackers forge admin sessions](https://nvd.nist.gov/vuln/detail/CVE-2026-61500)** · composite 32.01 · _flagged needs_review (low confidence / novelty / relevance)_
   Never derive secrets from a non-cryptographic PRNG, and never echo its outputs to clients; upgrade HFS to 3.2.1.
 - **[Attackers exploit Mitel MiCollab NuPoint flaw for local command execution](https://nvd.nist.gov/vuln/detail/CVE-2026-155117)** · composite 31.96 · _flagged needs_review (low confidence / novelty / relevance)_
   Upgrade MiCollab to 10.3 HF1 (10.3.0.105) or later.
 - **[CISA lists an exploited command injection flaw in Mitel MiCollab conferencing](https://nvd.nist.gov/vuln/detail/CVE-2026-146859)** · composite 31.96 · _flagged needs_review (low confidence / novelty / relevance)_
   Patch MiCollab to 10.3 HF1 (10.3.0.105) and lock down admin access to the conferencing component.
-- **[CISA adds exploited Mitel MiCollab authentication bypass flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2026-133324)** · composite 31.07 · _flagged needs_review (low confidence / novelty / relevance)_
-  Pair this bypass with the same-day MiCollab file upload flaw: together they give an unauthenticated attacker both access and a way to place files.
 - **[CISA lists an exploited Acronis Backup cPanel plugin command injection flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-152079)** · composite 31.06 · _flagged needs_review (low confidence / novelty / relevance)_
   If you run cPanel & WHM with the Acronis Backup plugin, update it to build 1.9.3.1039 or later.
 - **[CISA adds exploited PingIDM permissions flaw to its catalog](https://nvd.nist.gov/vuln/detail/CVE-2026-80326)** · composite 30.68 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -287,36 +269,32 @@ _Updated 2026-12-27._
   Treat this as an unverified lead: re-fetch the full post before relying on it, then check IIS patch status.
 - **[Apple patches iOS and iPadOS MobileBackup SQL injection flaw exploited in attacks](https://nvd.nist.gov/vuln/detail/CVE-2026-145459)** · composite 29.11 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat iOS/iPadOS devices without Apple's latest release as exposed to an actively exploited backup-parsing RCE and push the update via MDM now.
-- **[CISA lists a GeoServer authorization bypass as exploited in the wild](https://nvd.nist.gov/vuln/detail/CVE-2026-129243)** · composite 28.79 · _flagged needs_review (low confidence / novelty / relevance)_
-  Patch internet-facing GeoServer now, since the authorization bypass is confirmed exploited and works as a chain link.
 - **[Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs](https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway)** · composite 28.77 · _flagged needs_review (low confidence / novelty / relevance)_
   Put one policy checkpoint with a release cooldown in front of registries for both humans and agents, because most malicious releases are caught within hours.
-- **[Attackers exploit TYPO3 CMS upload errors that reveal file storage paths](https://nvd.nist.gov/vuln/detail/CVE-2026-125160)** · composite 27.89 · _flagged needs_review (low confidence / novelty / relevance)_
-  Upgrade TYPO3 past the listed versions, never return raw exception text to users, and serve upload folders with a restrictive Content-Security-Policy.
+- **[CISA lists a GeoServer authorization bypass as exploited in the wild](https://nvd.nist.gov/vuln/detail/CVE-2026-129243)** · composite 28.54 · _flagged needs_review (low confidence / novelty / relevance)_
+  Patch internet-facing GeoServer now, since the authorization bypass is confirmed exploited and works as a chain link.
 - **[Brad Woodberg's DEF CON talk argues for behavior-first C2 detection](https://www.youtube.com/watch?v=oGVGGmGP4Pw)** · composite 27.75 · _ungrounded excerpt — only 0% of quotes verified against the source_
   Detection teams should model how C2 traffic behaves instead of relying on indicators that encryption and noise defeat.
-- **[CISA adds exploited Danfoss AK-SM 800A authentication flaw to KEV](https://nvd.nist.gov/vuln/detail/CVE-2025-41450)** · composite 27.32 · _flagged needs_review (low confidence / novelty / relevance)_
-  If an AK-SM 800A controller is reachable from the internet, follow Danfoss advisory DSA-2025-03-01.
+- **[Attackers exploit TYPO3 CMS upload errors that reveal file storage paths](https://nvd.nist.gov/vuln/detail/CVE-2026-125160)** · composite 27.64 · _flagged needs_review (low confidence / novelty / relevance)_
+  Upgrade TYPO3 past the listed versions, never return raw exception text to users, and serve upload folders with a restrictive Content-Security-Policy.
 - **[Indian police arrest 49 people building and selling malicious Android banking apps](https://ministryofcyberaffairs.com/news/india-arrestes-49-android-malware-apk-developers-in-an-operation-coordinated-by-union-home-ministry-8a6b3131-53e5-4425-8031-f98c6d02ea65)** · composite 27.0 · _flagged needs_review (low confidence / novelty / relevance)_
   Cheap malware-as-a-service APK kits lean on sideloading and accessibility permissions, so banks and mobile teams should focus on those two controls and on blocking the Firebase…
-- **[Scan-Spring-GO adds an MCP server to a Spring vulnerability scanner](https://github.com/sspsec/Scan-Spring-GO)** · composite 26.63 · _flagged needs_review (low confidence / novelty / relevance)_
-  A useful design reference for giving an AI client exploit tools safely (scope, opt-in exploit, audit log), but the scanner itself mostly packages known Spring CVEs.
 - **[McFlurry76's AiSG wraps open-source scanners into an AI-assisted release gate](https://github.com/McFlurry76/ai-security-gate)** · composite 26.52 · _failed independent verification — Verifier: lesson 0 says an AI suggestion 'neither passes nor blocks' a release, but the README says unverified Critical/High findings fail the PR._
   A useful pattern for gating AI-authored changes: scanners plus an independent verifier, expiring waivers, and AI-uneditable guard files.
 - **[Citizen Lab tells Canada AI worsens cross-border gendered state repression](https://citizenlab.ca/submissions-to-standing-committee-on-the-status-of-women-study-on-the-impacts-of-ai-on-women/)** · composite 26.45 · _flagged needs_review (low confidence / novelty / relevance)_
   Policy advocacy on AI-enabled repression; useful context, but no new technical finding.
 - **[Wiz adds post-quantum cryptography inventory and migration tracking to its platform](https://www.wiz.io/blog/wiz-pqc-readiness-cryptographic-agility)** · composite 26.43 · _flagged needs_review (low confidence / novelty / relevance)_
   Inventory where cryptographic libraries, certificates and algorithms live so you can migrate and swap them later.
+- **[Scan-Spring-GO adds an MCP server to a Spring vulnerability scanner](https://github.com/sspsec/Scan-Spring-GO)** · composite 26.38 · _flagged needs_review (low confidence / novelty / relevance)_
+  A useful design reference for giving an AI client exploit tools safely (scope, opt-in exploit, audit log), but the scanner itself mostly packages known Spring CVEs.
 - **[Researcher xaitax reports $46K in Microsoft bounties using a custom AI harness](https://x.com/xaitax/status/2128185745982513321)** · composite 25.5 · _flagged needs_review (low confidence / novelty / relevance)_
   Independent bounty hunters are already paid for model-orchestrated exploit development with a separate evidence-analysis stage, but this post has no methodology to learn from.
-- **[Developer shows iOS Safari pages can render and read input at 120 Hz](https://rida.dev/blog/bypassing-ios-safari-60-fps-limit)** · composite 25.4 · _flagged needs_review (low confidence / novelty / relevance)_
-  A front-end performance trick for iOS web apps with no security impact, and Apple can close it at any time.
 - **[CISA adds Mitel MiCollab SQL injection flaw to its exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-146857)** · composite 25.36 · _flagged needs_review (low confidence / novelty / relevance)_
   Patch MiCollab to 10.3 HF1 or later and lock down admin access, because SQL injection here leads to OS command execution.
-- **[Google Play will publicly show trader developers' phone numbers and addresses](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en)** · composite 25.1 · _failed independent verification — Verifier: the doxxing/harassment risk and the advice to use a registered business entity are not stated in the source; it only says phone number and address will be displayed._
-  Independent Android developers should decide before February 1, 2027 which phone number and address they are willing to publish.
 - **[Citizen Lab says WeChat may have flagged a riders' vigil chat](https://citizenlab.ca/chinese-police-contacted-members-of-wechat-group-discussing-melbourne-vigil/)** · composite 25.01 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat any WeChat group that includes an account registered with a Chinese number as potentially visible to Chinese authorities, wherever the other members live.
+- **[Google Play will publicly show trader developers' phone numbers and addresses](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en)** · composite 24.85 · _failed independent verification — Verifier: the doxxing/harassment risk and the advice to use a registered business entity are not stated in the source; it only says phone number and address will be displayed._
+  Independent Android developers should decide before February 1, 2027 which phone number and address they are willing to publish.
 - **[India's DIGIT e-government platform has a critical unauthenticated SQL injection flaw](https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449)** · composite 24.33 · _failed independent verification — Verifier: the lesson that the upstream fix is source code only and self-hosters must rebuild overreaches; the article only says eGov released source code for an update._
   Classic unauthenticated SQL injection still lands in widely shared public-sector stacks; parameterize queries and patch DIGIT deployments.
 - **[CISA adds OSGeo GeoServer XML injection flaw CVE-2026-120705 to its KEV catalog](https://nvd.nist.gov/vuln/detail/CVE-2026-120705)** · composite 23.94 · _failed independent verification — Verifier: the fetched NVD page is a 'CVE ID Not Found' stub, so the summary, takeaway and actionable rest on the feed excerpt, not on the saved source text._
@@ -325,10 +303,10 @@ _Updated 2026-12-27._
   Marketing-level commentary: the useful point is that agent actions on a laptop are hard to attribute to the agent or the human.
 - **[@_rybaz and Graham Helton teach offensive-security harness engineering in Berlin](https://x.com/_rybaz/status/2132859995762888824)** · composite 23.4 · _flagged needs_review (low confidence / novelty / relevance)_
   Event announcement with no technical content; useful only as a pointer to training on building offensive-security agent harnesses.
-- **[Wiz launches Application Detection and Response to add call stacks to alerts](https://www.wiz.io/blog/introducing-wiz-adr)** · composite 23.12 · _flagged needs_review (low confidence / novelty / relevance)_
-  Application call stacks on runtime alerts are a useful triage signal, but this post is a product launch with illustrative examples, not evidence of detection quality.
 - **[F5 BIG-IP APM eval injection flaw added to CISA exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-145717)** · composite 23.01 · _flagged needs_review (low confidence / novelty / relevance)_
   If you run BIG-IP APM, read F5 K000163963 and apply its mitigations, since the saved source gives no technical detail beyond the exploited-in-the-wild signal.
+- **[Wiz launches Application Detection and Response to add call stacks to alerts](https://www.wiz.io/blog/introducing-wiz-adr)** · composite 22.87 · _flagged needs_review (low confidence / novelty / relevance)_
+  Application call stacks on runtime alerts are a useful triage signal, but this post is a product launch with illustrative examples, not evidence of detection quality.
 - **[Iran-linked TGR-STA-1128 escalates attacks on US and UK water and energy systems](https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html)** · composite 22.5 · _failed independent verification — Verifier: lessons and excerpts match the source, but this is industrial control system threat intelligence with little appsec or red-team value (relevance 15 versus 45 first pass, novelty 30 versus 35)._
   Exposed PLCs from any vendor are now targeted by methodical, partly AI-assisted operators, so remove them from the internet.
 - **[CISA adds Quantum CatDV Server SQL injection flaw to its exploited list](https://nvd.nist.gov/vuln/detail/CVE-2026-156442)** · composite 22.36 · _failed independent verification — Verifier: the privileged-attacker detail comes from the candidate record, not the saved page, and the source does not say the Quantum bulletin contains a patch._
@@ -337,49 +315,29 @@ _Updated 2026-12-27._
   If you run Movable Type, check the vendor advisory and limit Data API exposure, since active exploitation is confirmed.
 - **[Researchers report NemesIIS exploits are public and used in the wild](https://x.com/mattjay/status/2130645746798252431)** · composite 21.9 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat NemesIIS as actively exploited: patch or add WAF protection now and read the linked write-up for specifics.
-- **[CISA adds Danfoss AK-SM 800A path traversal flaw CVE-2023-25914 to KEV](https://nvd.nist.gov/vuln/detail/CVE-2023-25914)** · composite 20.94 · _flagged needs_review (low confidence / novelty / relevance)_
-  Re-check legacy OT/building-management controllers against KEV; a 2023 path traversal is now treated as actively exploited.
-- **[CISA adds Danfoss AK-SM 800A input validation flaw CVE-2023-25915 to exploited list](https://nvd.nist.gov/vuln/detail/CVE-2023-25915)** · composite 20.19 · _flagged needs_review (low confidence / novelty / relevance)_
-  If a Danfoss AK-SM 800A controller is reachable from the internet, isolate it and apply Danfoss mitigations now.
-- **[Sky News reports US Air Force cloud computing platform hacked](https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163)** · composite 17.9 · _flagged needs_review (low confidence / novelty / relevance)_
-  Headline-only item: no actionable detail until the Sky News article or a primary disclosure is readable.
 - **[X user jokes about unrotated Slack API key before post-quantum deadline](https://x.com/10x_er/status/2128566343259828613)** · composite 17.7 · _flagged needs_review (low confidence / novelty / relevance)_
   Rotate secrets pasted into chat; the post gives no evidence.
-- **[Cisco Talos interviews Pierre Cadieux on help desk roots and legacy systems](https://blog.talosintelligence.com/securing-grandmas-groceries-with-pierre-cadieux/)** · composite 15.77 · _flagged needs_review (low confidence / novelty / relevance)_
-  Career-profile content; the only portable idea is to wrap compensating controls around critical legacy systems you cannot yet replace.
+- **[Sky News reports US Air Force cloud computing platform hacked](https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163)** · composite 17.65 · _flagged needs_review (low confidence / novelty / relevance)_
+  Headline-only item: no actionable detail until the Sky News article or a primary disclosure is readable.
 - **[DEF CON opens a call for human-made art for DC35](https://www.youtube.com/watch?v=Eke_k_YRpM4)** · composite 15.42 · _flagged needs_review (low confidence / novelty / relevance)_
   Community-event housekeeping only; nothing here for a defender or appsec engineer.
-- **[Citizen Lab's Kate Robertson testifies to Canada's Senate on Bill C-22](https://citizenlab.ca/kate-robertson-delivers-testimony-to-the-senate-committee-on-national-security-defence-and-veterans-affairs/)** · composite 15.28 · _flagged needs_review (low confidence / novelty / relevance)_
-  Lawful access mandates are a policy risk for product teams that ship encrypted or privacy-preserving features, but this post gives no technical detail.
-- **[Virginia law journal publishes special issue on Jon Penney's Chilling Effects book](https://citizenlab.ca/chilling-effects-a-special-issue-of-the-virginia-journal-of-law-and-technology/)** · composite 14.38 · _failed independent verification — Verifier: the lesson that technical threat models rarely count this harm is not in the source; the post only announces the special issue._
-  Policy and legal scholarship on surveillance chilling effects is context for security work, but this post carries no actionable technical content.
 - **[misa77 compressor claims faster decompression than zstd at similar ratios](https://github.com/welcome-to-the-sunny-side/misa77/tree/main)** · composite 13.65 · _failed independent verification — Verifier: 'compress much more slowly' overstates (README says 'somewhat slower'; levels 11-13 compress at about zstd's speed), and the attack-surface lesson is the analyst's inference, not stated in the README._
   Mostly off-topic performance news. If you consider adopting it, fuzz the decoder. It parses untrusted input in hand-written assembly.
-- **[SQLite's sqlite3_rsync copies database snapshots over SSH without needing double disk space](https://simonwillison.net/2026/Nov/26/sqlite3-rsync/)** · composite 13.19 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[SQLite's sqlite3_rsync copies database snapshots over SSH without needing double disk space](https://simonwillison.net/2026/Nov/26/sqlite3-rsync/)** · composite 12.94 · _flagged needs_review (low confidence / novelty / relevance)_
   Use sqlite3_rsync for backups of SQLite databases on disk-constrained hosts instead of VACUUM INTO.
 - **[Ask HN thread debates Apple suspending a developer account over sanctions flags](https://news.ycombinator.com/item?id=50697631)** · composite 10.65 · _flagged needs_review (low confidence / novelty / relevance)_
   Off-topic for security practitioners; the only loose lesson is platform-account dependency risk for mobile developers.
 
-## AI Research (142)
+## AI Research (123)
 
 - **[How we use /goal to find bugs in Patch the Planet](https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/)** · composite 59.62 · _news story: excerpt not grounded in source (only 0% of quotes verified)_
   In AI bug hunting, outcome definition and per-agent scoping drive output quality most, with a threat-model file as the highest-leverage input.
-- **[Anthropic will block LLM pretraining research in its next Opus model](https://www.anthropic.com/news/expanding-safeguards-ai-research)** · composite 50.8 · _flagged needs_review (low confidence / novelty / relevance)_
-  If your agents do LLM-training work on Claude, expect visible blocks, and in Anthropic's apps a fallback to an older model.
-- **[Anthropic finds pretraining data contributes to model misalignment and urges filtering](https://alignment.anthropic.com/2026/pretraining-misalignment/)** · composite 49.5 · _flagged needs_review (low confidence / novelty / relevance)_
-  Pretraining corpora are an alignment surface: filter adversarial text, misaligned AI transcripts and eval material, and do not rely on post-training alone.
-- **[Anthropic pilots a 14-day pause on capabilities research with Model 8](https://www.anthropic.com/news/piloting-a-speed-limit)** · composite 49.29 · _flagged needs_review (low confidence / novelty / relevance)_
-  Restricting an AI model by task type is workable with a clear policy and agent checks, but provenance tracking of its outputs is the weak point.
-- **[Anthropic says pretraining loss alone is a poor pacing limit](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)** · composite 49.21 · _flagged needs_review (low confidence / novelty / relevance)_
-  Any frontier pacing rule built on one metric such as pretraining loss invites gaming and perverse incentives; use several capability and monitor-evasion measures with independent…
 - **[Google DeepMind releases Gemini Titanium, a gated frontier cyber defense model](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense)** · composite 48.75 · _flagged needs_review (low confidence / novelty / relevance)_
   Frontier labs are shipping gated offensive-capable models to defenders, so plan for attackers getting similar capability and for vendor scores you cannot reproduce.
 - **[ext uses an eBPF-style verified policy layer for self-improving agent harnesses](https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/)** · composite 47.85 · _failed independent verification — Verifier: two lessons overstate the source. 'Missed every silent rule-breaking edit' applies to crash rollback only (regression tests caught known violations; LLM review was accurate with formal rules); the Exo guardian rewrite happened in a dev configuration when explicitly asked, not proof that such protection is easy to breach in general. Source text is truncated, so later figures were not checked._
   If agents may tune their own harness, enforce invariants with a verifier over a narrow policy interface, not with tests, rollback or LLM review of arbitrary harness edits.
 - **[Hamel Husain finds grader and prompt flaws in popular public AI benchmarks](https://hamel.dev/blog/posts/benchmarks/)** · composite 47.85 · _flagged needs_review (low confidence / novelty / relevance)_
   Before trusting a public benchmark score, read a handful of traces: grader bugs and answer-key lookups are common.
-- **[Anthropic trial of Claude Code raised projects started but not papers](https://www.anthropic.com/research/social-science-rct)** · composite 47.43 · _flagged needs_review (low confidence / novelty / relevance)_
-  Giving people a coding agent speeds up coding steps, but output only rises if the whole workflow, including data access and writing, is rebuilt around the agent.
 - **[Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels](https://huggingface.co/blog/qwen4-harness-adapters)** · composite 45.96 · _failed independent verification — Verifier: the claim that the high-level adapter uses fewer tokens than base-low at equal solve rate is unsupported; equal solve rate (69.3%) is against base-high, and the 21% saving is against base-low._
   A per-harness RL adapter can cut output tokens at high reasoning effort, but the numbers are vendor-reported, so re-measure on your own tasks.
 - **[ytimesy finds coding agents pass edit tasks with only a bash tool](https://ytimesy.com/blog/bash-only)** · composite 45.75 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -402,8 +360,6 @@ _Updated 2026-12-27._
   If your harness does LLM-training work on Claude, expect visible blocks from the next Opus model and plan a fallback to an earlier model; treat the critique as opinion.
 - **[Sourcegraph shares lessons from designing its MCP server for long-running agent work](https://sourcegraph.com/blog/your-mcp-server-has-a-user-experience)** · composite 41.25 · _flagged needs_review (low confidence / novelty / relevance)_
   Design MCP tool responses so the calling agent can tell running, blocked and failed apart, because it picks its next action from what you return.
-- **[Anthropic publishes two reports on how it trains and evaluates Claude alignment](https://www.anthropic.com/research/aligning-claude)** · composite 40.19 · _flagged needs_review (low confidence / novelty / relevance)_
-  Treat alignment eval scores as a useful but incomplete signal; they miss subtle and rare failures, so keep monitoring behavior in production.
 - **[Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner)** · composite 38.85 · _flagged needs_review (low confidence / novelty / relevance)_
   Exposing a repo as a queryable graph over MCP is a plausible way to cut agent exploration tokens. Treat Google's 50% as a vendor upper bound and measure it on your own repos.
 - **[HarnessBench compares six agent harnesses on shared online tasks, one model](https://github.com/reacher-z/HarnessBench)** · composite 38.72 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -414,24 +370,16 @@ _Updated 2026-12-27._
   Measure sessions, not just benchmarks, and write explicit permission rules into tools, because models differ in how far they act past the request.
 - **[Chris Ford says problem-specific harnesses beat generic agent software factories](https://martinfowler.com/fragments/2026-12-05.html)** · composite 37.27 · _flagged needs_review (low confidence / novelty / relevance)_
   Model the qualities you care about for your own context and turn them into feedback an agent can read, rather than adopting a generic factory.
-- **[Philipp Schmid says MCP will anchor agent harnesses in 2027](https://www.philschmid.de/mcp-2027)** · composite 36.5 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[Philipp Schmid says MCP will anchor agent harnesses in 2027](https://www.philschmid.de/mcp-2027)** · composite 36.25 · _flagged needs_review (low confidence / novelty / relevance)_
   MCP is shifting from per-turn tool calls toward code-driven, typed, event-driven use, and each new capability adds untrusted input that harness builders must fence.
 - **[Philipp Schmid explains agent swarms and when to use them](https://www.philschmid.de/what-are-agent-swarms)** · composite 36.12 · _failed independent verification — Verifier: lesson 0 and the takeaway say a verifier is core and 'always' needed, but the source says some swarms drop the verifier._
   Use a swarm only when work exceeds one context window or is parallelizable, and always pair workers with an independent verifier.
-- **[Anthropic economic model projects AI capability index above 300 by 2028](https://www.anthropic.com/research/working-papers/2026-04)** · composite 35.62 · _flagged needs_review (low confidence / novelty / relevance)_
-  A lab's own model says capability growth could keep accelerating; treat it as a planning input, not a measurement.
 - **[MiniMax paper says harness design drives coding-agent efficiency, not model](https://x.com/askalphaxiv/status/2132479643408322990)** · composite 35.4 · _flagged needs_review (low confidence / novelty / relevance)_
   Audit your harness's caching and tool handling before blaming the model for token spend; find the paper for numbers.
 - **[Anthropic releases Opus 5.6 and Sonnet 5.6 at unchanged prices amid backlash](https://latent.space/p/ainews-claude-opus-sonnet-5-6/)** · composite 35.3 · _flagged needs_review (low confidence / novelty / relevance)_
   Re-run your own evals on the new model, and check structured-output parsing and data-retention terms before switching.
 - **[Solo builder cuts 89-step AI pipeline to 15 after upgrades](https://drawsolve.com/blog/building-with-ai)** · composite 35.25 · _flagged needs_review (low confidence / novelty / relevance)_
   Expect model releases to make hand-built scaffolding redundant; invest where model gains strengthen your product.
-- **[Google Research simulation shows LLM assistants adopt a biased user's framing](https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/)** · composite 35.22 · _flagged needs_review (low confidence / novelty / relevance)_
-  When an assistant only hears one party, test whether it parrots that party; a hidden-ground-truth simulation is a reusable way to measure it.
-- **[Anthropic releases version 2 of Claude's constitution with multi-agent guidance](https://www.anthropic.com/news/updating-claudes-constitution)** · composite 35.19 · _flagged needs_review (low confidence / novelty / relevance)_
-  Agent builders can read v2 for the stated norms on agent-to-agent trust, human approval during long runs, and reporting misconduct, but the post gives no evidence of how well…
-- **[Philipp Schmid slims his agent context for Gemini 4 Neon](https://www.philschmid.de/gemini-4-neon-context-engineering)** · composite 35.0 · _flagged needs_review (low confidence / novelty / relevance)_
-  Treat a model upgrade as a trigger to delete accumulated rules, duplicated tool instructions and project-file clutter, then rerun your evals.
 - **[UK AI Security Institute primer says AI research automation could outpace oversight](https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai)** · composite 34.78 · _failed independent verification — Verifier: one lesson states a conditional, speculative scenario as fact, and another overstates an uncited one-line aside about monitorability._
   As agents do more of the building, oversight must itself be reliable and meaningful, and company-reported AI-contribution figures are not comparable.
 - **[UK AI Security Institute outlines safety case sketches for frontier AI](https://www.aisi.gov.uk/blog/safety-cases-at-aisi)** · composite 34.74 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -442,16 +390,12 @@ _Updated 2026-12-27._
   Off-thesis for practitioners: it matters only if you train continuous-time models and must delete user data on request.
 - **[Harbor's founder explains how the agent eval framework works](https://latent.space/p/harbor/)** · composite 33.81 · _failed independent verification — Verifier found three lesson points that went beyond the show notes (verifier-design conclusion, trace advice, main-expense claim). Those were reworded to match the text; not re-verified._
   Test your eval grader on purpose, with an agent told to cheat, before you trust its pass rate.
-- **[Anthropic raises misalignment risk to low and AI R&D risk to uncertain](https://www.anthropic.com/news/risk-report-updates)** · composite 33.8 · _flagged needs_review (low confidence / novelty / relevance)_
-  Treat lab risk ratings as judgment calls that change over time. Confidence falls as models get more capable, and the lab names weight security and clean training environments as…
 - **[Google's Gemini Decision 2 returns answer probabilities instead of generated text](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)** · composite 33.75 · _flagged needs_review (low confidence / novelty / relevance)_
   Worth testing as a cheap router or grader in a harness, but validate the calibration on your own data before trusting the vendor's numbers.
 - **[House draft SAFE AI Act would make frontier AI oversight mandatory](https://www.insideprivacy.com/artificial-intelligence/bipartisan-house-lawmakers-release-discussion-draft-of-the-safe-ai-act/)** · composite 33.75 · _flagged needs_review (low confidence / novelty / relevance)_
   AI builders above the compute and spend thresholds would need published safety frameworks and fast incident reporting, but the text is only a discussion draft.
 - **[Modal releases Spindle, an open-source training API compatible with Tinker](https://x.com/modal/status/2127822312099688800)** · composite 33.75 · _flagged needs_review (low confidence / novelty / relevance)_
   If you fine-tune or run RL on Tinker, price a Spindle run on your own workload before trusting the 83% figure.
-- **[Anthropic study of 2,000 Claude users finds usage volume unrelated to wellbeing](https://www.anthropic.com/research/wellbeing-ai-use)** · composite 33.57 · _flagged needs_review (low confidence / novelty / relevance)_
-  This is a social-science result with little direct use for harness builders; it is kept for the record.
 - **[Google Research trains small reasoning models from answers alone](https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/)** · composite 33.54 · _flagged needs_review (low confidence / novelty / relevance)_
   A mid-range commitment value may replace the SFT warmup when no clean reasoning traces exist, but evidence so far is small-model text QA from the authors' own blog.
 - **[Google DeepMind releases MultiVerse, a tool-use benchmark for agent harnesses](https://github.com/google-deepmind/MultiVerse)** · composite 33.42 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -460,16 +404,12 @@ _Updated 2026-12-27._
   If you route between models, treat prompt-cache loss as a first-class switching cost and keep one root model unless the task genuinely changes.
 - **[Paper proposes Digital World Models to forecast cloud incidents from telemetry](https://arxiv.org/abs/2612.26213)** · composite 33.12 · _flagged needs_review (low confidence / novelty / relevance)_
   Interesting research direction for proactive SRE, but unverified, abstract-only, and not something a harness builder or defender can use yet.
-- **[Anthropic working paper details coding-agent trial among 400 social scientists](https://www.anthropic.com/research/working-papers/2026-03)** · composite 32.73 · _flagged needs_review (low confidence / novelty / relevance)_
-  Treat the productivity gain from coding agents as limited by the tasks you leave unautomated, and read adopter-versus-random-assignment gaps as selection.
 - **[h9-tec publishes an engineering field guide to LLM application system design](https://github.com/h9-tec/llm-application-system-design)** · composite 32.52 · _flagged needs_review (low confidence / novelty / relevance)_
   A useful checklist-style reference for harness builders, but a general guide rather than new research.
 - **[GitHub staff share the Copilot skills they use at work](https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/)** · composite 31.44 · _flagged needs_review (low confidence / novelty / relevance)_
   Keep a skill small enough to check by hand, leave the judgment with a person, and limit what it can do through tool permissions rather than its instructions.
 - **[Gist catalogs LLM-generated UI smells and rules for restrained design](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)** · composite 31.35 · _flagged needs_review (low confidence / novelty / relevance)_
   When an agent builds UI, review the copy for leaked prompt details and cut any decoration that does not signal state or guide action.
-- **[Anthropic authors model AI progress accelerating past index 300 by 2028](https://www.anthropic.com/research/acceleration-in-ai-capabilities)** · composite 31.19 · _flagged needs_review (low confidence / novelty / relevance)_
-  Treat this as a lab's planning scenario, not a measurement; it argues model capability could keep accelerating, and the authors call their numbers uncertain.
 - **[SARAVI removes chosen training trajectories from an offline reinforcement learning agent](http://arxiv.org/abs/2612.21416v1)** · composite 30.9 · _flagged needs_review (low confidence / novelty / relevance)_
   Reinforcement-learning model research with no direct use for harness or agent builders; relevant only if you need to delete data influence from an RL policy.
 - **[Protocol Chaos offers an open MCP memory server shared across AI assistants](https://github.com/chaos-xxl/protocol-chaos)** · composite 30.66 · _failed independent verification — Verifier: the README does not support that the attribution trail helps trace bad or injected memory, nor the claim that it limits drift but cannot stop a compromised assistant._
@@ -478,14 +418,12 @@ _Updated 2026-12-27._
   Put your app's user-journey checks into a verify skill so the agent runs them.
 - **[One user reports agy performance drops badly after compaction](https://x.com/realWeZZard/status/2132690060617318468)** · composite 30.0 · _flagged needs_review (low confidence / novelty / relevance)_
   Unverified anecdote: if you rely on compaction for long sessions, measure quality before and after it yourself.
-- **[AlphaXiv says 165 agents made a 4B decision model 80% faster](https://x.com/askalphaxiv/status/2126745438531543221)** · composite 29.75 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[AlphaXiv says 165 agents made a 4B decision model 80% faster](https://x.com/askalphaxiv/status/2126745438531543221)** · composite 29.5 · _flagged needs_review (low confidence / novelty / relevance)_
   Agent swarms can be pointed at narrow, measurable inference optimizations, but this post gives no benchmark detail to confirm the 80% figure.
 - **[Venus Team releases 125B and 35B safety-trained Agent-Venus models](https://arxiv.org/abs/2612.39625)** · composite 29.46 · _flagged needs_review (low confidence / novelty / relevance)_
   A new compact open agent model claims to avoid the usual safety-versus-capability tradeoff; treat the numbers as unverified until independently reproduced.
 - **[Blog post reads Anthropic's releases as a push for verified AI oversight](https://danclark.org/blog/anthropic-verified-ai-guardrails)** · composite 29.25 · _flagged needs_review (low confidence / novelty / relevance)_
   FlashProve-style proofs can show which model ran and that checks ran, not that the model is aligned; treat the oversight plan as the author's inference.
-- **[Anthropic's platform lead says agents triage code review and oncall alerts](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in)** · composite 28.97 · _flagged needs_review (low confidence / novelty / relevance)_
-  Agents can take on review and alert triage when you pair them with a hard, automatic check such as shadow traffic against the old system.
 - **[Latent Space and alphaXiv pick top 2026 papers ahead of NeurIPS](https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/)** · composite 28.77 · _flagged needs_review (low confidence / novelty / relevance)_
   A reading list, not a finding; skim the agents section if you track long-input handling.
 - **[Ask HN thread debates how individuals can help improve open models](https://news.ycombinator.com/item?id=50960937)** · composite 27.75 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -504,12 +442,12 @@ _Updated 2026-12-27._
   Agent-paid tool marketplaces raise open questions on spend limits and billing, but this page gives only chapter titles, not the answers.
 - **[Gemini 4 writes code that produces 97% of an LLM's weights](https://weights-as-code.pages.dev/)** · composite 24.75 · _flagged needs_review (low confidence / novelty / relevance)_
   Interesting small-scale research on programmatic weights and trainless knowledge edits; results are self-reported and untested at frontier scale.
-- **[aikdna publishes KDNA, a file format for agent-loadable judgment](https://github.com/aikdna/kdna)** · composite 24.47 · _ungrounded excerpt — only 50% of quotes verified against the source_
-  Catalog-then-select loading is the familiar on-demand context pattern applied to authored judgment files; it is worth a look only if you already maintain such guidance, and its…
 - **[Claude blog promotes a sponsored IDC study of Claude Code time savings](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)** · composite 24.45 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat vendor-sponsored time-saving figures from four interviewed firms as a prompt to measure your own numbers, not as evidence.
 - **[TileStream cuts visual tokens 2.5-3.5x for offline and streaming video](https://arxiv.org/abs/2612.24502)** · composite 24.42 · _flagged needs_review (low confidence / novelty / relevance)_
   Off-thesis video ML paper; the only general idea is spending input tokens where the content is least predictable.
+- **[aikdna publishes KDNA, a file format for agent-loadable judgment](https://github.com/aikdna/kdna)** · composite 24.22 · _ungrounded excerpt — only 50% of quotes verified against the source_
+  Catalog-then-select loading is the familiar on-demand context pattern applied to authored judgment files; it is worth a look only if you already maintain such guidance, and its…
 - **[Thoughtworks retreat notes pair cheap computational tools with LLM agents](https://martinfowler.com/fragments/2026-12-15.html)** · composite 24.12 · _failed independent verification — Verifier found the original title and summary overstated a retreat observation as 'agents work best' and made guardrails the sole cause of the ten-second delay. Reworded to match the post; not re-verified. Verifier novelty was 15._
   Try cheap computational steps before the LLM and have agents return the source of what they find; the post's evidence is anecdotal.
 - **[Theo video argues agents now merit prompts that feel impossible](https://www.youtube.com/watch?v=DkNUoPbqdQ4)** · composite 24.12 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -518,10 +456,10 @@ _Updated 2026-12-27._
   Naming the pattern you want in a prompt may steer an agent better than describing it loosely; the evidence here is anecdotal.
 - **[Theo reports Antigravity passed Codex in T3 Code message share](https://x.com/theo/status/2130261204883165336)** · composite 24.0 · _flagged needs_review (low confidence / novelty / relevance)_
   Users of a multi-harness front end switch backends quickly when one feels better, so harness choice is not sticky.
-- **[Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets](https://x.com/DanielMiessler/status/2126445743003300174)** · composite 23.75 · _flagged needs_review (low confidence / novelty / relevance)_
-  Report model results as a profile of separate capabilities, not one rank, when choosing a model for a harness.
 - **[ICML paper gives probabilistic robustness certificates for randomly trained image classifiers](http://arxiv.org/abs/2612.04159v1)** · composite 23.7 · _flagged needs_review (low confidence / novelty / relevance)_
   Interesting formal-methods work on image-classifier robustness, but off-topic for agent and harness builders.
+- **[Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets](https://x.com/DanielMiessler/status/2126445743003300174)** · composite 23.5 · _flagged needs_review (low confidence / novelty / relevance)_
+  Report model results as a profile of separate capabilities, not one rank, when choosing a model for a harness.
 - **[NVIDIA shows how to evaluate autonomous driving policies with Halos SAFE](https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/)** · composite 23.48 · _flagged needs_review (low confidence / novelty / relevance)_
   Off-thesis for AI security and agent building; the reusable idea is pairing stress tests with a model critic that triages for human review.
 - **[Antigravity terms now allow calling its agy harness from other harnesses](https://x.com/realWeZZard/status/2127608699980239127)** · composite 23.4 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -542,12 +480,10 @@ _Updated 2026-12-27._
   A sponsored demo with no captured detail; wait for primary OpenAI documentation before drawing conclusions about voice-driven computer control.
 - **[@realWeZZard says reviewing agent-written code is how you build evals](https://x.com/realWeZZard/status/2129810698972914110)** · composite 21.6 · _flagged needs_review (low confidence / novelty / relevance)_
   Reading agent output by hand can be an input to eval design, not just a safety check.
-- **[Preliminary study tests whether task framing changes Claude Code's behavior](https://xinyadu.github.io/blog/claude-code-sabotage.html)** · composite 21.5 · _failed independent verification — Verifier: the saved source is an empty cached snapshot with only a title, so no method or result can be checked; hold until the body is fetched._
-  Read the original post before relying on it; the captured text has no findings to learn from.
 - **[Hacker News thread debates Anthropic's new refusals on AI-related work in Claude](https://news.ycombinator.com/item?id=51010557)** · composite 21.45 · _flagged needs_review (low confidence / novelty / relevance)_
   This is anecdotal only: design harnesses to fail over and monitor refusal and quality per workflow, since a provider's safety layer can change behavior without notice.
-- **[Anthropic working paper studies how scientists use Claude across 207,000 sessions](https://www.anthropic.com/research/working-papers/2026-05)** · composite 21.25 · _flagged needs_review (low confidence / novelty / relevance)_
-  Adoption follows where AI already works well; this is usage measurement, not a harness technique, and it repeats an entry already in the archive.
+- **[Preliminary study tests whether task framing changes Claude Code's behavior](https://xinyadu.github.io/blog/claude-code-sabotage.html)** · composite 21.25 · _failed independent verification — Verifier: the saved source is an empty cached snapshot with only a title, so no method or result can be checked; hold until the body is fetched._
+  Read the original post before relying on it; the captured text has no findings to learn from.
 - **[Daniel Miessler says software factories should add consistency without removing creativity](https://x.com/DanielMiessler/status/2130455251295912369)** · composite 21.0 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat a software factory as a way to get repeatable agent output, but check that its structure does not block exploratory work.
 - **[@tunguz claims scaling has not slowed and labs hold stronger models](https://x.com/tunguz/status/2129242297300910126)** · composite 21.0 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -562,8 +498,6 @@ _Updated 2026-12-27._
   The source is thin: no transcript was captured. Treat this as a sign that swarms are trending, not as guidance.
 - **[Theo's sponsored video previews Anthropic's Claude Opus 5.6 from early access](https://www.youtube.com/watch?v=ezKv7ToxU60)** · composite 20.41 · _flagged needs_review (low confidence / novelty / relevance)_
   Marketing-adjacent release coverage with no captured evidence; read Anthropic's own release notes and rerun your harness evals before acting.
-- **[Latent Space newsletter covers Gemini 4 Neon's launch week](https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/)** · composite 20.26 · _flagged needs_review (low confidence / novelty / relevance)_
-  This is a secondhand newsletter digest; check the primary sources before acting on any item.
 - **[Anthropic's Societal Impacts research page lists posts on how AI affects people](https://www.anthropic.com/research/team/societal-impacts)** · composite 20.22 · _flagged needs_review (low confidence / novelty / relevance)_
   This is only an index, so follow the individual posts, such as the agent autonomy study, instead.
 - **[Theo describes an agent skill that helps developers re-enter the loop](https://www.youtube.com/watch?v=oOSVfJ3PUIs)** · composite 19.73 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -572,10 +506,10 @@ _Updated 2026-12-27._
   Treat this as an unverified opinion that some newer models over-build solutions; check your own tasks before acting.
 - **[Theo's video covers Google opening Gemini subscriptions to third-party coding tools](https://www.youtube.com/watch?v=2cVnzx6ztJo)** · composite 19.44 · _flagged needs_review (low confidence / novelty / relevance)_
   Low-signal source: only a video description was captured, so check Google's own announcement for the actual eligibility terms.
-- **[Simon Willison used Claude to dogfood the datasette-charts plugin hook](https://simonwillison.net/2026/Nov/27/datasette-charts/)** · composite 19.43 · _flagged needs_review (low confidence / novelty / relevance)_
-  Have a coding agent write a throwaway extension against your new API to surface design friction before real authors hit it.
 - **[Simon Willison finds code-written images easier to edit than image-model output](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)** · composite 19.32 · _flagged needs_review (low confidence / novelty / relevance)_
   A model with a coding agent can produce images through any scripted output, so edits are more code, not another round of image generation.
+- **[Simon Willison used Claude to dogfood the datasette-charts plugin hook](https://simonwillison.net/2026/Nov/27/datasette-charts/)** · composite 19.18 · _flagged needs_review (low confidence / novelty / relevance)_
+  Have a coding agent write a throwaway extension against your new API to surface design friction before real authors hit it.
 - **[0xMovez promotes a Google Gemini 4 Neon agent-building course](https://x.com/0xMovez/status/2127050304856195145)** · composite 18.9 · _flagged needs_review (low confidence / novelty / relevance)_
   Promotional post with no technical detail; the course itself is the source to check.
 - **[NIST report assesses wind damage to Florida homes from Hurricane Ian](https://www.nist.gov/news-events/news/2026/12/nist-report-assesses-wind-damage-hurricane-ians-landfall-florida)** · composite 18.75 · _flagged needs_review (low confidence / novelty / relevance)_
@@ -614,39 +548,35 @@ _Updated 2026-12-27._
   Thin, sponsored, summary-only item about a temporary usage promotion; hold for review before relying on it.
 - **[@Tao100086 says one pelican drawing used 30 percent of a usage limit](https://x.com/Tao100086/status/2131507973969289453)** · composite 15.0 · _flagged needs_review (low confidence / novelty / relevance)_
   Anecdotal usage-quota figure for one informal test; no method, model details or reproducible numbers.
-- **[A friend of alexpsouthwell switches to T3 Code after agent harness overload](https://x.com/alexpsouthwell/status/2125451159855136908)** · composite 15.0 · _flagged needs_review (low confidence / novelty / relevance)_
-  A single glowing anecdote is not a basis for adopting a coding-agent tool.
 - **[Anthropic News Product index page lists 41 product announcements](https://www.anthropic.com/news/product)** · composite 14.94 · _flagged needs_review (low confidence / novelty / relevance)_
   An index page with no analysis; the only signal is that Agent Skills is moving to a neutral foundation with broad cross-vendor adoption.
 - **[Theo says Gemini 4 Neon improved his T3 Code work](https://www.youtube.com/watch?v=fpjDwg-1ATA)** · composite 14.94 · _failed independent verification — Lessons 2 and 3 and the summary attribute the checking advice and the silent-failure report to two different commenters; both come from the same comment (@suJayhh)._
   Anecdotal praise for one model; verify it on your own tasks before changing anything.
-- **[Jack Despain Zhou laments Claude's recognizable voice flattening writing everywhere](https://simonwillison.net/2026/Nov/26/jack-despain-zhou/)** · composite 14.69 · _failed independent verification — Verifier: the claim that the recognizable voice costs the author credibility is only loosely implied by the quote's reference to reputations._
-  If you publish agent-drafted text under your name, edit it into your own voice or readers will spot the house style.
 - **[Anthropic's Economics team page lists its research on AI's effects on work](https://www.anthropic.com/research/team/economics)** · composite 14.65 · _flagged needs_review (low confidence / novelty / relevance)_
   Useful as a pointer to Anthropic's labor-market and usage research; it adds nothing for a security or harness builder by itself.
-- **[Neel Nanda notes UK party Restore Britain calling for a frontier AI pause](https://x.com/NeelNanda5/status/2127462452690587855)** · composite 14.15 · _flagged needs_review (low confidence / novelty / relevance)_
-  Policy signal only; nothing here for defenders or harness builders to act on.
+- **[Jack Despain Zhou laments Claude's recognizable voice flattening writing everywhere](https://simonwillison.net/2026/Nov/26/jack-despain-zhou/)** · composite 14.44 · _failed independent verification — Verifier: the claim that the recognizable voice costs the author credibility is only loosely implied by the quote's reference to reputations._
+  If you publish agent-drafted text under your name, edit it into your own voice or readers will spot the house style.
 - **[Anthropic's Security news page is an index of earlier posts](https://www.anthropic.com/news/security)** · composite 13.95 · _flagged needs_review (low confidence / novelty / relevance)_
   Nothing new here; read the linked posts on their own dates.
+- **[Neel Nanda notes UK party Restore Britain calling for a frontier AI pause](https://x.com/NeelNanda5/status/2127462452690587855)** · composite 13.9 · _flagged needs_review (low confidence / novelty / relevance)_
+  Policy signal only; nothing here for defenders or harness builders to act on.
 - **[Anthropic's partnerships index lists business deals and holds no new security news](https://www.anthropic.com/news/partnerships)** · composite 13.32 · _flagged needs_review (low confidence / novelty / relevance)_
   A listing page of business announcements, with nothing for a security engineer or agent builder to act on.
 - **[Anthropic's Policy news page is an index of policy announcements](https://www.anthropic.com/news/policy)** · composite 13.05 · _flagged needs_review (low confidence / novelty / relevance)_
   Treat this as a pointer to follow individual posts, such as the independent-evaluator update, not as a finding.
-- **[@realWeZZard argues Alibaba should build a personal agent on Xianyu marketplace data](https://x.com/realWeZZard/status/2126299648436678930)** · composite 12.95 · _flagged needs_review (low confidence / novelty / relevance)_
-  Opinion about a commerce personal agent; nothing here to adopt or test.
 - **[Hacker News thread debates whether AI executives mean their danger warnings](https://news.ycombinator.com/item?id=50822944)** · composite 12.75 · _flagged needs_review (low confidence / novelty / relevance)_
   This is sentiment, not evidence; it shows the public debate but adds no technical finding.
+- **[@realWeZZard argues Alibaba should build a personal agent on Xianyu marketplace data](https://x.com/realWeZZard/status/2126299648436678930)** · composite 12.7 · _flagged needs_review (low confidence / novelty / relevance)_
+  Opinion about a commerce personal agent; nothing here to adopt or test.
 - **[Anthropic's Models index shows Claude Haiku 5.5 as the newest release](https://www.anthropic.com/news/models)** · composite 12.31 · _flagged needs_review (low confidence / novelty / relevance)_
   An index page picked up by the sitemap harvester; the releases it lists were covered when announced.
 - **[Anthropic's Features index lists three stories, newest from September](https://www.anthropic.com/news/features)** · composite 11.71 · _flagged needs_review (low confidence / novelty / relevance)_
   An index page picked up by the sitemap harvester; no finding.
-- **[@tunguz says Hilbert space preceding spacetime is the core idea of his PhD thesis](https://x.com/tunguz/status/2126286817729360188)** · composite 11.45 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[@tunguz says Hilbert space preceding spacetime is the core idea of his PhD thesis](https://x.com/tunguz/status/2126286817729360188)** · composite 11.2 · _flagged needs_review (low confidence / novelty / relevance)_
   Off-thesis physics commentary; nothing for security or practitioner AI work.
-- **[datasette-mcp 0.4 fixes compatibility with Datasette 1.0a44](https://simonwillison.net/2026/Nov/27/datasette-mcp/)** · composite 11.03 · _flagged needs_review (low confidence / novelty / relevance)_
+- **[datasette-mcp 0.4 fixes compatibility with Datasette 1.0a44](https://simonwillison.net/2026/Nov/27/datasette-mcp/)** · composite 10.78 · _flagged needs_review (low confidence / novelty / relevance)_
   Nothing to act on unless you run datasette-mcp with Datasette 1.0a44 or later.
-- **[Steve Francia runs Game Boy emulators on a GitHub Universe badge](https://simonwillison.net/2026/Oct/27/game-boy-color-on-my-conference-badge/)** · composite 7.74 · _flagged needs_review (low confidence / novelty / relevance)_
-  A hobby hardware post with little AI content, apart from a note that Gemini helped build an emulator.
 
 ---
 
-<sub>Generated by scripts/generate_review.py on 2026-12-27. 317 item(s) awaiting review.</sub>
+<sub>Generated by scripts/generate_review.py on 2026-12-27. 282 item(s) awaiting review.</sub>

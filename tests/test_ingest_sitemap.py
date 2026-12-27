@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from datetime import UTC, datetime
 
 import common as c
@@ -259,6 +260,86 @@ def test_a_future_page_date_falls_back_to_lastmod(monkeypatch):
         RULES,
     )
     assert cand["published"] == "2026-07-01"
+
+
+INDEX_HTML = b"""<a href="2026/new-post/" class="paper"><h3>New post</h3>
+<div class="meta">Published July 9th, 2026</div></a>
+<a href="2026/undated/" class="note"><h3>Undated</h3></a>
+<a href="https://evil.example/x"><div>Published July 9th, 2026</div></a>"""
+ALIGNMENT = {**ANTHROPIC_SOURCE, "name": "Alignment", "url": "https://alignment.anthropic.com/"}
+
+
+def _index_get(url, **kwargs):
+    class _Resp:
+        content = INDEX_HTML
+
+        def raise_for_status(self):
+            if url.endswith("sitemap.xml"):
+                raise ConnectionError("404")
+
+    return _Resp()
+
+
+def test_a_site_with_no_sitemap_is_read_from_its_index_page(monkeypatch):
+    """alignment.anthropic.com was registered in July and gave nothing until December."""
+    monkeypatch.setattr(ism.requests, "get", _index_get)
+    want = [("https://alignment.anthropic.com/2026/new-post/", "2026-07-09")]
+    assert ism.fetch_index(ALIGNMENT["url"]) == want  # dated, and on the page's own host
+    monkeypatch.setattr(ism, "fetch_body", lambda url: "Title: Quiet title\n\nPlain words.")
+    got = ism.collect(RULES, datetime(2026, 7, 8, tzinfo=UTC), sources=[ALIGNMENT])
+    assert [(x["title"], x["published"]) for x in got] == [("Quiet title", "2026-07-09")]
+
+
+def test_collect_skips_listings_and_held_posts_and_stops_at_the_page_cap(monkeypatch):
+    base = "https://www.anthropic.com/news/"
+    pages = [(base + slug, "2026-07-10") for slug in ("security", "a", "b", "c")]
+    fetched = []
+    monkeypatch.setattr(ism, "fetch_sitemap", lambda url: pages)
+    monkeypatch.setattr(ism, "fetch_body", lambda url: fetched.append(url) or READER_BODY)
+    held = {c.normalize_url(base + "a")}
+    since = datetime(2026, 7, 1, tzinfo=UTC)
+    ism.collect(RULES, since, sources=[ANTHROPIC_SOURCE], held=held, max_pages=1)
+    assert len(fetched) == 1  # the cap
+    ism.collect(RULES, since, sources=[ANTHROPIC_SOURCE], held=held, max_pages=9)
+    assert set(fetched) == {base + "b", base + "c"}  # not the category listing, nor the held one
+
+
+def test_the_page_cap_is_per_source_and_moves_on_each_run(monkeypatch):
+    """A rebuild that re-dates many /research pages must not hide the other listings, nor the
+    same source's later pages, for good."""
+    pages = [(f"https://www.anthropic.com/news/n{i}", "2026-07-10") for i in range(5)]
+    index = [("https://alignment.anthropic.com/2026/x/", "2026-07-10")]
+    monkeypatch.setattr(ism, "fetch_sitemap", lambda url: index if "alignment" in url else pages)
+    fetched = []
+    monkeypatch.setattr(ism, "fetch_body", lambda url: fetched.append(url) or READER_BODY)
+    since = datetime(2026, 7, 1, tzinfo=UTC)
+    for run in range(41, 44):  # the clock does not move: GitHub's starts are irregular
+        monkeypatch.setenv("GITHUB_RUN_NUMBER", str(run))
+        ism.collect(RULES, since, sources=[ANTHROPIC_SOURCE, ALIGNMENT], max_pages=2)
+    assert fetched.count(index[0][0]) == 3
+    assert {u for u, _ in pages} <= set(fetched)
+
+
+def test_collect_stops_at_its_time_limit(monkeypatch, capsys):
+    pages = [(f"https://www.anthropic.com/news/n{i}", "2026-07-10") for i in range(3)]
+    monkeypatch.setattr(ism, "fetch_sitemap", lambda url: pages)
+    monkeypatch.setattr(ism, "fetch_body", lambda url: READER_BODY)
+    since = datetime(2026, 7, 1, tzinfo=UTC)
+    assert ism.collect(RULES, since, sources=[ANTHROPIC_SOURCE], deadline_s=-1) == []
+    assert "time limit" in capsys.readouterr().out
+
+
+def test_a_hostile_index_page_is_read_in_linear_time(monkeypatch):
+    class _Resp:
+        content = b'<a href="x">' * 150_000
+
+        def raise_for_status(self):
+            return None
+
+    monkeypatch.setattr(ism.requests, "get", lambda *a, **k: _Resp())
+    started = time.monotonic()
+    assert ism.fetch_index(ALIGNMENT["url"]) == []
+    assert time.monotonic() - started < 10  # quadratic would be minutes
 
 
 def test_collect_skips_sources_with_no_usable_sitemap(monkeypatch, capsys):

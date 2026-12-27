@@ -12,9 +12,17 @@ from pathlib import Path
 
 import common as c
 import harness_watch as hw
+import pytest
 import yaml
 from test_harness_watch import cand
 from test_news_tier import conf
+
+
+@pytest.fixture(autouse=True)
+def no_lab_listings(monkeypatch):
+    """main() also reads the labs' own listings (tests/test_harness_watch.py): keep these
+    tests off the network."""
+    monkeypatch.setattr(hw, "lab_candidates", lambda conf, held: ([], 0))
 
 
 class Resp:

@@ -164,6 +164,106 @@ def test_a_story_the_ledger_holds_gets_no_lab_slot_or_brief(sandbox, table, monk
     assert "lab1" not in [x["id"] for x in batch + news]
 
 
+# --- priority labs (Rohan, 2026-12-26) -------------------------------------------
+PRIORITY = {"first": ["anthropic.com", "openai.com"], "next": ["microsoft.com/en-us/research"],
+            "sections": ["Research"], "terms": ["alignment"]}  # fmt: skip
+
+
+def priority_conf(cap: int = 5, **extra) -> common.Config:
+    return lab_conf(cap, **{"priority_labs": PRIORITY, "batch_lab_max": 4, **extra})
+
+
+def research(i: int, title: str, days_ago: int = 0, **over) -> dict:
+    url = f"https://openai.com/index/p{i}"
+    return lab(i, title, url, days_ago, feed_sections=["Research"], **over)
+
+
+def test_first_tier_research_leads_the_lane_with_no_term_and_no_source_cap(sandbox, table):
+    posts = [
+        lab(1, "Security evals at scale", "https://huggingface.co/blog/a"),
+        lab(2, "Security for agents", "https://www.microsoft.com/en-us/research/blog/b", 1),
+        research(3, "Preserving human understanding", 2),  # no security word
+        research(4, "Animating worlds", 2),  # the same feed: the cap is 1 elsewhere
+        lab(5, "Uber brings ChatGPT Work to all employees", "https://openai.com/d"),
+    ]
+    batch, _ = select_batch.select([*cands(6), *posts], priority_conf(), table)
+    lane = [x["id"] for x in batch if x.get("batch_priority") == "lab"]
+    assert sorted(lane[:2]) == ["lab3", "lab4"]  # first tier, though older
+    assert lane[2:] == ["lab2", "lab1"]  # the next frontier lab, then the other hosts
+
+
+def test_leftover_first_tier_research_always_gets_a_brief(sandbox, table, monkeypatch):
+    posts = [research(i, f"Study number {i}") for i in range(1, 4)]
+    held = select_batch.nw.Signal(markers=frozenset(), matches=(), sources=1, known=True)
+    monkeypatch.setattr(select_batch, "story_signals", lambda pool, *a: [
+        held if x["id"].startswith("lab") else None for x in pool
+    ])  # fmt: skip
+    # One brief a source elsewhere, and only two briefs in all: these two take them.
+    c = priority_conf(1, batch_lab_max=1, max_news_per_run=2, batch_news_per_source=1)
+    batch, news, _ = select_batch.select_tiers([*cands(6), *posts], c, table)
+    got = {x["id"] for x in [*batch, *news] if x["id"].startswith("lab")}
+    assert got == {"lab1", "lab2", "lab3"}  # none lost, though the ledger may know them
+
+
+def test_a_post_the_ledger_already_covers_is_not_dealt_again(sandbox, table, monkeypatch):
+    """OpenAI's safety-cases update was judged `update` and has no pool entry, so it came
+    back every day of the window."""
+    post = research(1, "An update on safety cases")
+    ledger = {"stories": {"s": {"sources": [{"url": post["article_url"]}]}}}
+    c = priority_conf(9, max_news_per_run=5)  # room for everything
+
+    def picked():
+        batch, news, backlog = select_batch.select_tiers([*cands(3), post], c, table)
+        return {x["id"] for x in [*batch, *news]}, [x["id"] for x in backlog]
+
+    assert "lab1" in picked()[0]
+    monkeypatch.setattr(select_batch.sl, "load_ledger", lambda: ledger)
+    got, backlog = picked()
+    assert "lab1" not in got and backlog.count("lab1") == 1  # waits, and is not lost
+
+
+def incident_and_study(study_rank, outlets=(80.0, 70.0)):
+    """Two outlets on an exploited flaw, and OpenAI's study that names the same CVE."""
+    title = "Critical NGINX flaw CVE-2026-99200 exploited"
+    return [
+        lab(2, title, "https://wiz.example/blog/x", source_rank=outlets[0]),
+        lab(3, title, "https://thn.example/x", source_rank=outlets[1]),
+        {**research(1, "Studying exploit reliability for NGINX flaw CVE-2026-99200"),
+         "source_rank": study_rank},
+    ]  # fmt: skip
+
+
+@pytest.mark.parametrize("ranks", [(60.0, (80.0, 70.0)), (64.6, (45.3, 44.5))])
+def test_a_lab_study_and_the_incident_it_names_both_get_in(sandbox, table, ranks):
+    """The second set is the real one: OpenAI, BleepingComputer, The Hacker News."""
+    c = priority_conf(3, batch_story_max=2, batch_story_min_rank=0, max_news_per_run=5)
+    batch, news, _ = select_batch.select_tiers([*cands(3), *incident_and_study(*ranks)], c, table)
+    got = {x["id"]: x for x in [*batch, *news]}
+    assert got["lab2"].get("batch_priority") == "story"  # the outlet leads the incident
+    assert "lab1" in got and "lab3" not in got  # the study is its own item, a copy waits
+
+
+def test_a_judged_lab_study_never_leads_the_incident(sandbox, table, monkeypatch):
+    rows = incident_and_study(95.0)  # better ranked than both outlets
+    ledger = {"stories": {"s": {"sources": [{"url": rows[2]["article_url"]}]}}}
+    monkeypatch.setattr(select_batch.sl, "load_ledger", lambda: ledger)
+    c = priority_conf(3, batch_story_max=2, batch_story_min_rank=0, max_news_per_run=5)
+    batch, news, _ = select_batch.select_tiers([*cands(3), *rows], c, table)
+    got = {x["id"] for x in [*batch, *news]}
+    assert "lab2" in got and "lab1" not in got
+
+
+def test_first_tier_research_survives_an_excluded_term_but_not_a_duplicate(sandbox, monkeypatch):
+    excluded = prefilter.KeywordTable(keywords={}, excluded=("robotics",), catch_alls=())
+    post = research(1, "Robotics and world models")
+    batch, _ = select_batch.select([*cands(2), post], priority_conf(), excluded)
+    assert "lab1" in [x["id"] for x in batch]
+    held = {common.normalize_url(post["article_url"])}
+    monkeypatch.setattr(common, "known_urls", lambda: held)
+    batch, _ = select_batch.select([*cands(2), post], priority_conf(), excluded)
+    assert "lab1" not in [x["id"] for x in batch]
+
+
 # --- the efficiency lane (F9) --------------------------------------------------
 EFF_TERMS = ["prompt caching", "token usage", "subagent", "harness"]
 EFF = {"batch_eff_max": 3, "batch_eff_per_source": 1, "batch_eff_terms": EFF_TERMS}

@@ -168,6 +168,22 @@ def test_main_merges_and_reranks(sandbox):
     assert len(entries) == 1 and "composite" in entries[0]["scores"]
 
 
+def test_main_takes_the_feed_category_from_the_candidate_only(sandbox):
+    """`common.lab_research` trusts `feed_sections`, so the analyzer must not set it."""
+    urls = ["https://openai.com/index/a", "https://a/forged"]
+    rows = [
+        make_entry(topic="ai-research", domain="air.agents", title=t, source_url=u, article_url=u)
+        for t, u in zip(["Animating worlds", "Another vendor's launch"], urls, strict=True)
+    ]
+    rows[1]["feed_sections"] = ["Research"]
+    c.save_json(c.ANALYSIS_OUT, rows)
+    staged = {"id": "x1", "source_url": urls[0], "article_url": urls[0]}
+    c.save_json(c.CANDIDATES_FILE, [{**staged, "feed_sections": ["Publication"]}])
+    assert m.main() == 0
+    got = {e["source_url"]: e.get("feed_sections") for e in c.load_pool("ai-research")["entries"]}
+    assert got == {urls[0]: ["Publication"], urls[1]: None}
+
+
 def test_main_keeps_a_code_owned_merge_record(sandbox):
     good = make_entry(topic="ai-research", domain="air.agents", source_url="https://a/rec")
     c.save_json(c.ANALYSIS_OUT, [good, {"title": "invalid"}])

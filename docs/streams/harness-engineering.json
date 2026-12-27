@@ -989,10 +989,11 @@
         "related_claims": [
           "compact-first-reset-only-if-the-model-needs-it"
         ],
-        "detail": null,
-        "on_site": false
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/cost-efficiency/2026-11-microsoft-finds-8-of-coding-sessions-account-for-44-of-costs.md",
+        "on_site": true
       },
-      "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/"
+      "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-research-focus-edition-98-87946c1829#week"
     },
     {
       "id": "york-university-s-flowplan-cuts-claude-code-toke-ab96ed416c",

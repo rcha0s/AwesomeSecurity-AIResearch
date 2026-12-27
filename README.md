@@ -28,16 +28,16 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
 1. **[Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week)** · _Product Security · Dec 22, 2026 · 4 sources_
-2. **[Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week)** · _Product Security · Dec 21, 2026 · 3 sources_
-3. **[OpenAI draft safety cases for RL training allow no chain-of-thought in graders](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week)** · _AI Security · Dec 22, 2026 · 2 sources_
+2. **[Anthropic embeds METR with employee-like access but controls what is redactable](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=an-update-on-independent-evaluators-d4058e7ed4#week)** · _AI Research · Dec 22, 2026 · 3 sources_
+3. **[Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week)** · _Product Security · Dec 21, 2026 · 3 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
 1. **[OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week)** · _AI Security · Dec 21, 2026 · 2 sources_
-2. **[Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week)** · _Product Security · Dec 22, 2026 · 2 sources_
-3. **[Researcher chains Google Messages attachment bug into zero-click code execution](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-chains-google-messages-attachment-bug-d7baf8f1f2#week)** · _Product Security · Dec 21, 2026 · 2 sources_
+2. **[OpenAI draft safety cases for RL training allow no chain-of-thought in graders](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week)** · _AI Security · Dec 22, 2026 · 2 sources_
+3. **[Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week)** · _Product Security · Dec 22, 2026 · 2 sources_
 
 ## Claim changes
 

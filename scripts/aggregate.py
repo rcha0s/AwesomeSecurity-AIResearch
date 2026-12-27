@@ -20,6 +20,7 @@ import argparse
 import socket
 import sys
 from datetime import datetime
+from functools import lru_cache
 
 import common as c
 import paper_gate as pg
@@ -75,6 +76,29 @@ def guess_fields(blob: str, label: str, rules: dict, topic: str | None = None) -
     }
 
 
+# The router label of a must-not-miss lab post no keyword class matched. The analyzer
+# still assigns the real domain; this only gets the post staged.
+LAB_FALLBACK_LABEL = "Models & Capabilities"
+
+
+@lru_cache(maxsize=1)
+def _conf() -> c.Config:
+    return c.load_config()
+
+
+def lab_label(probe: dict) -> str | None:
+    """The fallback label for Anthropic and OpenAI research, else None. OpenAI's
+    "Measuring human oversight of agent-mediated AI research" (December 2026) matched no
+    keyword class, so it was dropped here and no later step ever saw it."""
+    return LAB_FALLBACK_LABEL if c.lab_research(probe, _conf()) else None
+
+
+def feed_sections(entry: dict) -> list[str]:
+    """The feed's own category names for an item (OpenAI: "Research", "Startup", ...)."""
+    tags = entry.get("tags") or []
+    return [str(t.get("term")) for t in tags if isinstance(t, dict) and t.get("term")][:8]
+
+
 def build_candidate(entry: dict, feed: dict, rules: dict) -> dict | None:
     url = entry.get("link", "")
     if not c.normalize_url(url):
@@ -83,10 +107,20 @@ def build_candidate(entry: dict, feed: dict, rules: dict) -> dict | None:
     title = (entry.get("title") or "").strip()
     excerpt = c.clean_summary(entry.get("summary", ""))
     blob = f"{title} {excerpt}"
+    published = dt.strftime("%Y-%m-%d") if dt else c.date_from_url(url)
+    sections = feed_sections(entry)
     # A `strict` feed (any high-volume feed) only stages items that actually
     # keyword-match a topic — no single-domain fallback.
     feed_domains = [] if feed.get("strict") else feed.get("domains", [])
-    domain = classify_domain(blob, rules, feed_domains)
+    domain = classify_domain(blob, rules, feed_domains) or lab_label(
+        {
+            "article_url": url,
+            "title": title,
+            "excerpt": excerpt,
+            "published": published,
+            "feed_sections": sections,
+        }
+    )
     if domain is None:
         return None
     return {
@@ -99,9 +133,10 @@ def build_candidate(entry: dict, feed: dict, rules: dict) -> dict | None:
         "article_url": url,
         "tweet_url": None,
         "author": None,
-        "published": dt.strftime("%Y-%m-%d") if dt else c.date_from_url(url),
+        "published": published,
         "date": dt.strftime("%Y-%m") if dt else None,
         "excerpt": excerpt,
+        "feed_sections": sections,
         "raw_path": None,
         **guess_fields(blob, domain, rules),
         "source_id": feed.get("source_id"),
