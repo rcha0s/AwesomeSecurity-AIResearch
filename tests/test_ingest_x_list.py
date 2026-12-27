@@ -213,7 +213,7 @@ def test_main_soft_fails_when_the_profile_is_unavailable(monkeypatch, capsys, sa
 
 # --- Read-only enforcement -----------------------------------------------------
 def test_the_verb_allowlist_is_read_only():
-    assert xl.ALLOWED_VERBS == {"open", "read", "links", "scroll", "tab"}
+    assert xl.ALLOWED_VERBS == {"open", "read", "links", "scroll", "tab", "query", "html"}
     forbidden = ["click", "type", "act", "keys", "eval", "navigate", "select", "check", "drag"]
     for verb in forbidden:
         with pytest.raises(ValueError, match="not allowed"):
@@ -231,6 +231,99 @@ def test_scroll_and_tab_are_narrowed_and_pinned_to_our_tab():
     assert cmd[-2:] == ["--tab", "42"]
     assert cmd[cmd.index("--context") + 1] == "interceptor-test"
     assert cmd[cmd.index("--group") + 1] == "x-list"
+
+
+def test_query_and_html_only_read_the_lists_posts():
+    ok = xl.build_command("query", [xl.POST_CSS, "--json"], xl.DEFAULTS, "42")
+    assert ok[1] == "query" and ok[-2:] == ["--tab", "42"]
+    assert xl.build_command("html", ["e12"], xl.DEFAULTS, "42")[1:3] == ["html", "e12"]
+    for verb, args in (
+        ("query", ["button", "--json"]),
+        ("query", [xl.POST_CSS]),
+        ("html", ["button:Post"]),
+        ("html", ["e1", "--main"]),
+        ("html", ["e1\n"]),
+        ("html", []),
+    ):
+        with pytest.raises(ValueError, match="limited to"):
+            xl.build_command(verb, args, xl.DEFAULTS, "42")
+    for verb, args in (("query", [xl.POST_CSS, "--json"]), ("html", ["e1"])):
+        with pytest.raises(ValueError, match="own tab"):
+            xl.build_command(verb, args, xl.DEFAULTS, None)
+
+
+# --- Posts read from their own elements (a background tab's text has none) -------
+def article(sid: str, age: str = "2h", inner: str = "", handle: str = "dev_tooling") -> str:
+    return (
+        '<article role="none"><div><a href="/alpha_papers">Alpha Papers reposted</a></div>'
+        f'<article><div><a tabindex="-1" href="/{handle}/status/{sid}"></a>'
+        f'<a href="/{handle}"><div>Dev Tooling</div></a><a href="/{handle}"><span>@{handle}</span></a>'
+        f'<span><a href="/{handle}/status/{sid}">{age}</a><script>window.x?.run("t", {{"a":1}});'
+        "</script></span><button><span>More</span></button></div>"
+        f'<div lang="en"><span>A coding agent &amp; its harness{inner}</span></div>'
+        f'<a href="/{handle}/status/{sid}/photo/1"></a>'
+        "<div><button><svg><path></path></svg><span>12</span></button></div></article></article>"
+    )
+
+
+def test_a_post_is_read_from_its_own_element():
+    link = f' <a href="{TCO}">example.org/post</a> by <a href="/someone">@someone</a>'
+    post = xl.parse_article(article(HARNESS_ID, inner=link))
+    assert (post.handle, post.age, post.status_id) == ("dev_tooling", "2h", HARNESS_ID)
+    assert post.text == "A coding agent & its harness example.org/post by @someone"
+    assert post.links == [TCO]
+
+
+def test_a_quoted_post_folds_into_the_post_that_quotes_it():
+    quote = f'<div>Quote A @quote_a</div><a href="/quote_a/status/{NOTEBOOK_ID}">Dec 24</a><div>old</div>'
+    post = xl.parse_article(article(HARNESS_ID, inner=quote))
+    assert post.status_id == HARNESS_ID and "[quoting @quote_a]\nold" in post.text
+
+
+def test_an_element_without_a_time_link_is_not_a_post():
+    assert xl.parse_article("<article><a href='https://ads.example/x'>Ad</a></article>") is None
+
+
+def _background_tab(monkeypatch, html: str | None):
+    """Interceptor as it is since 2026-12-22: page text and links, but no post text."""
+
+    def fake(verb, args, cfg, tab=None):
+        xl.build_command(verb, args, cfg, tab)  # every call must pass the real allowlist
+        if verb == "open":
+            return json.dumps({"data": {"tabId": 5, "text": "Home\nAI Researchers\nTimeline"}})
+        if verb == "links":
+            return json.dumps({"data": links()})
+        if verb == "query":
+            found = [{"index": 0, "ref": "e1", "tag": "article"}] if html else []
+            return json.dumps({"success": True, "data": {"count": len(found), "elements": found}})
+        return html if verb == "html" else "Home\nAI Researchers\nTimeline"
+
+    monkeypatch.setattr(xl, "interceptor", fake)
+    monkeypatch.setattr(xl.time, "sleep", lambda s: None)
+    monkeypatch.setattr(xl, "check_version", lambda: None)
+    for name in xl.SKIP_ENV:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("SCAN_RUNNER", "local")
+
+
+def test_a_background_tab_still_yields_its_posts(monkeypatch):
+    _background_tab(monkeypatch, article(HARNESS_ID))
+    found = xl.read_list_posts(xl.DEFAULTS, NOW - timedelta(hours=24), sleep=lambda s: None)
+    assert [(p.handle, p.status_id) for p in found] == [("dev_tooling", HARNESS_ID)]
+
+
+def test_a_read_that_finds_no_post_is_said_out_loud(monkeypatch, capsys, sandbox):
+    record = common.DATA_DIR / "_scan_lane_outcomes.md"
+    _background_tab(monkeypatch, None)
+    assert xl.main(["--collect"]) == 0
+    assert xl.BLIND in capsys.readouterr().out and not record.exists()
+    assert xl.main([]) == 0
+    assert xl.BLIND in capsys.readouterr().out and xl.BLIND in record.read_text()
+
+
+def test_the_blind_note_reaches_the_scan_pr():
+    script = (Path(__file__).parent.parent / "scripts" / "run_scan.sh").read_text()
+    assert script.count("data/_scan_lane_outcomes.md") == 2  # cleared by pre, read by post
 
 
 def test_every_call_in_a_full_run_is_allowed_and_in_the_group(monkeypatch):

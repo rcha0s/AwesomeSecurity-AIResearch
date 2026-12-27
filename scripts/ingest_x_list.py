@@ -13,7 +13,10 @@ A status link's id is a snowflake: it carries the post's exact creation time.
 Posts are dated by that, so a repost carries the original's time, and anything
 older than `x_list.lookback_hours` (24, hard) or without a status id is dropped.
 The list page's text shows no per-post URLs, so the `links` verb supplies them
-and the page text supplies the words.
+and the page text supplies the words. Since 2026-12-22 X leaves the posts out of a
+background tab's page text, so when the text holds none, each post is read from its
+own `<article>` element (`query` for the refs, then `html` per ref). A read that
+opens the page and finds no post says so loudly, and in the scan PR.
 
 Each kept post is on-thesis (the taxonomy keyword hints, no excluded terms, not
 on the news deny-list) and not already held (pools, archive, story ledger). A
@@ -47,8 +50,9 @@ import urllib.request
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime, timedelta
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import aggregate as agg
 import common as c
@@ -61,8 +65,14 @@ SOURCE_NAME = "X list"
 TWITTER_EPOCH_MS = 1288834974657
 # The only Interceptor verbs this module may run. Nothing here writes to X:
 # no click, type, act, keys, eval, navigate. `tab` is further limited to `close`
-# (its own tab) and `scroll` to `down`.
-ALLOWED_VERBS = frozenset({"open", "read", "links", "scroll", "tab"})
+# (its own tab), `scroll` to `down`, `query` to the post selector and `html` to
+# one element ref.
+ALLOWED_VERBS = frozenset({"open", "read", "links", "scroll", "tab", "query", "html"})
+POST_CSS = "article:not(article article)"  # a repost and a quote nest an article
+REF_RE = re.compile(r"e\d+")
+SKIP_TAGS = {"script", "style", "svg", "button"}
+BLOCK_TAGS = {"article", "br", "div", "li", "p"}
+BLIND = "opened the list but read no posts; X may have changed its page"
 SKIP_ENV = ("CI", "GITHUB_ACTIONS")
 DEFAULTS = {
     "list_url": "https://x.com/i/lists/2115494675994071362",
@@ -168,7 +178,11 @@ def build_command(verb: str, args: list[str], cfg: dict, tab: str | None) -> lis
         raise ValueError("scroll is limited to `scroll down`")
     if verb == "tab" and args != ["close"]:
         raise ValueError("tab is limited to `tab close` (own tab)")
-    if verb in ("scroll", "tab", "read", "links") and not tab:
+    if verb == "query" and args != [POST_CSS, "--json"]:
+        raise ValueError("query is limited to the list's posts")
+    if verb == "html" and not (len(args) == 1 and REF_RE.fullmatch(args[0])):
+        raise ValueError("html is limited to one element ref")
+    if verb != "open" and not tab:
         raise ValueError(f"{verb} must name our own tab (--tab)")
     cmd = ["interceptor", verb, *args, "--context", cfg["context"], "--group", cfg["group"]]
     if tab:
@@ -313,6 +327,72 @@ def attach_links(posts: list[Post], links: list[dict]) -> None:
                 break
 
 
+class ArticleParser(HTMLParser):
+    """The visible text of one post element, and each link with where it starts."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.links: list[tuple[str, str, int]] = []  # href, text, index into parts
+        self.skip = 0
+        self.open_link: tuple[str, int] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in SKIP_TAGS:
+            self.skip += 1
+        elif tag in BLOCK_TAGS:
+            self.parts.append("\n")
+        elif tag == "a":
+            self.open_link = (dict(attrs).get("href") or "", len(self.parts))
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in SKIP_TAGS:
+            self.skip = max(0, self.skip - 1)
+        elif tag in BLOCK_TAGS:
+            self.parts.append("\n")
+        elif tag == "a" and self.open_link:
+            href, start = self.open_link
+            text = "".join(self.parts[start:]).strip()
+            self.links.append((href, text, start))
+            self.open_link = None
+
+    def handle_data(self, data: str) -> None:
+        if not self.skip:
+            self.parts.append(data)
+
+
+def parse_article(html: str) -> Post | None:
+    """One post from its element: the first time link names the author and the id,
+    and the words and links after it are the post's. A quoted post's own time link
+    marks where the quote starts."""
+    page = ArticleParser()
+    page.feed(html)
+    links = [(urljoin("https://x.com/", href), text, at) for href, text, at in page.links]
+    stamps = [(m, text, at) for href, text, at in links if text and (m := STATUS_RE.match(href))]
+    if not stamps:
+        return None
+    head, age, start = stamps[0]
+    for m, text, at in stamps[1:]:
+        if m.group(2) != head.group(2) and is_age(text):
+            page.parts[at] = f"\n[quoting @{m.group(1)}]\n"
+    lines = [ln.strip() for ln in "".join(page.parts[start:]).splitlines()]
+    lines = lines[lines.index(age) + 1 :] if age in lines else lines
+    out = [href for href, _, at in links if at > start and external(href)]
+    return Post(head.group(1), age, body_of(lines), head.group(2), list(dict.fromkeys(out)))
+
+
+def read_articles(cfg: dict, tab: str) -> list[Post]:
+    """Each post on the page, read from its own element (works in a background tab)."""
+    out = interceptor("query", [POST_CSS, "--json"], cfg, tab)
+    try:
+        found = json.loads(out[out.index("{") :])["data"]["elements"]
+        refs = [str(e["ref"]) for e in found]
+    except (ValueError, KeyError, TypeError):
+        return []
+    posts = [parse_article(interceptor("html", [r], cfg, tab)) for r in refs if REF_RE.fullmatch(r)]
+    return [p for p in posts if p]
+
+
 def snowflake_time(status_id: str) -> datetime:
     return datetime.fromtimestamp(((int(status_id) >> 22) + TWITTER_EPOCH_MS) / 1000, tz=UTC)
 
@@ -436,7 +516,7 @@ def select(posts: list[Post], cfg: dict, rules: dict, resolve: Callable, dry: bo
 def snapshot(cfg: dict, tab: str, text: str) -> list[Post]:
     posts = parse_posts(text)
     attach_links(posts, read_links(cfg, tab))
-    return posts
+    return posts or read_articles(cfg, tab)
 
 
 def read_text(cfg: dict, tab: str) -> str:
@@ -513,6 +593,14 @@ def upsert_seen(fresh: list[Post], now: datetime) -> list[Post]:
     return posts
 
 
+def note_blind(dry: bool) -> None:
+    """Say that the page opened but held no readable post: in the log always, and
+    in the scan PR's body when this is a scan (four days of silent zeros, 2026-12)."""
+    print(f"X list: WARNING {BLIND}")
+    if not dry:
+        (c.DATA_DIR / "_scan_lane_outcomes.md").write_text(f"- X list: {BLIND}.\n", encoding="utf-8")
+
+
 def report(result: dict) -> None:
     print("X list: " + ", ".join(f"{k}={v}" for k, v in result["counts"].items()))
     for cand in result["candidates"]:
@@ -534,6 +622,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             check_version()
             fresh = read_list_posts(cfg, now - timedelta(hours=float(cfg["lookback_hours"])))
+            if not fresh:
+                note_blind(args.dry_run or args.collect)
         except Skip as why:
             if args.collect or not load_seen():
                 raise
