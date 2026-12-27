@@ -282,9 +282,19 @@ def test_a_quoted_post_folds_into_the_post_that_quotes_it():
 
 def test_a_quoted_posts_link_is_never_the_parents_citation():
     own = f'<a href="{TCO}">example.org/post</a>'
-    quote = f'<a href="/quote_a/status/{NOTEBOOK_ID}">3h</a><a href="https://quoted.example/x">q</a>'
+    quote = (
+        f'<a href="/quote_a/status/{NOTEBOOK_ID}">3h</a><a href="https://quoted.example/x">q</a>'
+    )
     assert xl.parse_article(article(HARNESS_ID, inner=own + quote)).links == [TCO]
     assert xl.parse_article(article(HARNESS_ID, inner=quote)).links == []
+
+
+def test_a_quoted_author_never_stands_in_for_the_parent():
+    """The parent's own link has no text and the quote's has an age: skip the post."""
+    quote = '<article><a href="/quote/status/222">3h</a>quoted words</article>'
+    assert xl.parse_article(f'<article><a href="/own/status/111"></a>{quote}</article>') is None
+    twice = '<a href="/own/status/111"></a><a href="/own/status/111">3h</a>words'
+    assert xl.parse_article(f"<article>{twice}</article>").status_id == "111"
 
 
 def test_xs_quote_card_is_a_quote():
@@ -438,7 +448,16 @@ def test_a_read_cut_short_keeps_what_it_read(monkeypatch):
 
 @pytest.mark.parametrize(
     "html",
-    ["", "<article>", "</a></article>", "<a href", "<article><svg>", "<a>1h</a>", "&#xffffffff;", "<![x"],
+    [
+        "",
+        "<article>",
+        "</a></article>",
+        "<a href",
+        "<article><svg>",
+        "<a>1h</a>",
+        "&#xffffffff;",
+        "<![x",
+    ],
 )
 def test_broken_markup_is_no_post_and_no_crash(html):
     assert xl.parse_article(html) is None

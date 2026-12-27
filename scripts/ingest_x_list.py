@@ -378,8 +378,8 @@ def parse_article(html: str) -> Post | None:
     links = [(urljoin("https://x.com/", href), text, at) for href, text, at in page.links]
     stamps = [(m, text, at) for href, text, at in links if (m := STATUS_RE.match(href))]
     head, age, start = next((s for s in stamps if s[1]), (None, "", 0))
-    if head is None:
-        return None
+    if head is None or any(at <= start and m[2] != head[2] for m, _, at in stamps):
+        return None  # an earlier link to another post: whose words these are is unclear
     end = len(page.parts) + 1
     for m, text, at in reversed(stamps):
         if at > start and m[2] != head[2] and (not text or is_age(text)):
@@ -621,7 +621,9 @@ def note_blind(dry: bool) -> None:
     in the scan PR's body when this is a scan (four days of silent zeros, 2026-12)."""
     print(f"X list: WARNING {BLIND}")
     if not dry:
-        (c.DATA_DIR / "_scan_lane_outcomes.md").write_text(f"- X list: {BLIND}.\n", encoding="utf-8")
+        (c.DATA_DIR / "_scan_lane_outcomes.md").write_text(
+            f"- X list: {BLIND}.\n", encoding="utf-8"
+        )
 
 
 def report(result: dict) -> None:
