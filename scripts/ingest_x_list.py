@@ -370,8 +370,8 @@ class ArticleParser(HTMLParser):
 
 def parse_article(html: str) -> Post | None:
     """One post from its element: the first time link names the author and the id,
-    and the words and links after it are the post's. A quoted post's own time link
-    marks where the quote starts."""
+    and the words after it are the post's. A quoted post's own time link marks where
+    the quote starts and ends the post's links, as in attach_links."""
     page = ArticleParser()
     page.feed(html)
     links = [(urljoin("https://x.com/", href), text, at) for href, text, at in page.links]
@@ -379,24 +379,26 @@ def parse_article(html: str) -> Post | None:
     if not stamps:
         return None
     head, age, start = stamps[0]
-    for m, text, at in stamps[1:]:
-        if m.group(2) != head.group(2) and is_age(text):
-            page.parts[at] = f"\n[quoting @{m.group(1)}]\n"
+    quotes = [(m, at) for m, text, at in stamps[1:] if m[2] != head[2] and is_age(text)]
+    for m, at in quotes:
+        page.parts[at] = f"\n[quoting @{m.group(1)}]\n"
+    end = min((at for _, at in quotes), default=len(page.parts))
     lines = [ln.strip() for ln in "".join(page.parts[start:]).splitlines()]
     lines = lines[lines.index(age) + 1 :] if age in lines else lines
-    out = [href for href, _, at in links if at > start and external(href)]
+    out = [href for href, _, at in links if start < at < end and external(href)]
     return Post(head.group(1), age, body_of(lines), head.group(2), list(dict.fromkeys(out)))
 
 
 def read_articles(cfg: dict, tab: str) -> list[Post]:
     """Each post on the page, read from its own element (works in a background tab).
-    A post that can't be read is left out; it never costs the others."""
+    A post that can't be read is left out; it never costs the others. A lookup that
+    fails raises Skip, so it is reported and never reads as "nothing new"."""
+    out = interceptor("query", [POST_CSS, "--json"], cfg, tab)
     try:
-        out = interceptor("query", [POST_CSS, "--json"], cfg, tab)
         found = json.loads(out[out.index("{") :])["data"]["elements"]
         refs = [str(e["ref"]) for e in found]
-    except (Skip, ValueError, KeyError, TypeError):
-        return []
+    except (ValueError, KeyError, TypeError) as exc:
+        raise Skip(f"unreadable query reply: {type(exc).__name__}") from exc
     posts: list[Post] = []
     for ref in filter(REF_RE.fullmatch, refs):
         try:

@@ -280,6 +280,36 @@ def test_a_quoted_post_folds_into_the_post_that_quotes_it():
     assert post.status_id == HARNESS_ID and "[quoting @quote_a]\nold" in post.text
 
 
+def test_a_quoted_posts_link_is_never_the_parents_citation():
+    own = f'<a href="{TCO}">example.org/post</a>'
+    quote = f'<a href="/quote_a/status/{NOTEBOOK_ID}">3h</a><a href="https://quoted.example/x">q</a>'
+    assert xl.parse_article(article(HARNESS_ID, inner=own + quote)).links == [TCO]
+    assert xl.parse_article(article(HARNESS_ID, inner=quote)).links == []
+
+
+@pytest.mark.parametrize("reply", ["not json", "{}", '{"data": null}', None])
+def test_a_failed_post_lookup_is_reported_and_keeps_the_posts(monkeypatch, capsys, reply):
+    """The first pass reads a post; the second pass's lookup fails."""
+    lookups = iter([json.dumps({"data": {"elements": [{"ref": "e1"}]}}), reply])
+
+    def fake(verb, args, cfg, tab=None):
+        if verb == "open":
+            return json.dumps({"data": {"tabId": 5, "text": "Home"}})
+        if verb == "query":
+            out = next(lookups)
+            if out is None:
+                raise xl.Skip("interceptor query failed: TimeoutExpired")
+            return out
+        if verb == "links":
+            return json.dumps({"data": links()})
+        return article(HARNESS_ID) if verb == "html" else "Home"
+
+    monkeypatch.setattr(xl, "interceptor", fake)
+    found = xl.read_list_posts(xl.DEFAULTS, NOW - timedelta(days=4000), sleep=lambda s: None)
+    assert [p.status_id for p in found] == [HARNESS_ID]
+    assert "read cut short" in capsys.readouterr().out
+
+
 def test_an_element_without_a_time_link_is_not_a_post():
     assert xl.parse_article("<article><a href='https://ads.example/x'>Ad</a></article>") is None
 
@@ -451,6 +481,8 @@ def test_an_empty_render_is_retried_once(monkeypatch):
             return "Tab: 5 | https://x.com/i/lists/1\nHome\nExplore"  # no posts yet
         if verb == "links":
             return json.dumps({"success": True, "data": links()})
+        if verb == "query":  # what Interceptor answers for a page with no posts
+            return json.dumps({"success": True, "data": {"count": 0, "elements": []}})
         if verb == "read":
             state["reads"] += 1
             return page()
