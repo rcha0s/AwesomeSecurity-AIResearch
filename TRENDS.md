@@ -2769,6 +2769,12 @@ _First seen 2026-12-09 · latest 2026-12-15._
 - [@_rybaz and Graham Helton teach offensive-security harness engineering in Berlin](https://x.com/_rybaz/status/2132859995762888824) (2026-12-15) · _latest_
 - [DEF CON opens a call for human-made art for DC35](https://www.youtube.com/watch?v=Eke_k_YRpM4) (2026-12-09) · _latest_
 
+### 🔺 rising deepfakes  ·  2 findings (2 recent vs 0.0 expected) · 2 sources
+_First seen 2026-12-17 · latest 2026-12-22._
+
+- [Citizen Lab tells Canada AI worsens cross-border gendered state repression](https://citizenlab.ca/submissions-to-standing-committee-on-the-status-of-women-study-on-the-impacts-of-ai-on-women/) (2026-12-22) · _latest_
+- [OpenAI banned nearly 10,000 accounts over election interference attempts](https://openai.com/index/global-post-election-report) (2026-12-17) · _latest_
+
 ### 🔺 rising emergency-mitigation  ·  2 findings (2 recent vs 0.0 expected) · 2 sources
 _First seen 2026-12-07 · latest 2026-12-07._
 
@@ -5325,15 +5331,15 @@ _First seen 2026-08-06 · latest 2026-11-10._
 
 ## AI Research
 
-### 🔺 rising coding-agents  ·  33 findings (13 recent vs 3.4 expected) · 18 sources
+### 🔺 rising coding-agents  ·  34 findings (14 recent vs 3.4 expected) · 18 sources
 _First seen 2026-07-21 · latest 2026-12-19._
 
 - [Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner) (2026-12-19) · _latest_
+- [OpenAI finds researchers often miss the decisions their coding agents make](https://openai.com/index/human-oversight-of-ai-research) (2026-12-18) · _latest_
 - [Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels](https://huggingface.co/blog/qwen4-harness-adapters) (2026-12-18) · _latest_
 - [MiniMax paper says harness design drives coding-agent efficiency, not model](https://x.com/askalphaxiv/status/2132479643408322990) (2026-12-14) · _latest_
 - [Theo's video covers Google opening Gemini subscriptions to third-party coding tools](https://www.youtube.com/watch?v=2cVnzx6ztJo) (2026-12-10) · _latest_
 - [Hugging Face releases recall-eval to test memory tools on coding-agent transcripts](https://huggingface.co/blog/recall-eval) (2026-12-09) · _latest_
-- [Superlinear collects 13 engineering terms for prompting coding agents](https://x.com/superlinear_fm/status/2130722441203012027) (2026-12-09) · _latest_
 
 ### 🔺 rising opinion  ·  21 findings (10 recent vs 1.9 expected) · 10 sources
 _First seen 2026-10-25 · latest 2026-12-19._
@@ -5365,6 +5371,26 @@ _First seen 2026-06 · latest 2026-12-24._
 - [Anthropic working paper studies how scientists use Claude across 207,000 sessions](https://www.anthropic.com/research/working-papers/2026-05) (2026-12-16) · _latest_
 - [Clipy releases an open-source screen recorder that hands recordings to coding agents](https://github.com/clipy-recorder/clipy) (2026-12-14) · _latest_
 
+### 🔺 rising alignment  ·  11 findings (6 recent vs 0.9 expected) · 6 sources
+_First seen 2026-08-10 · latest 2026-12-21._
+
+- [Anthropic releases version 2 of Claude's constitution with multi-agent guidance](https://www.anthropic.com/news/updating-claudes-constitution) (2026-12-21) · _latest_
+- [OpenAI says it is not pursuing full recursive self-improvement](https://openai.com/index/preserving-human-understanding) (2026-12-14) · _latest_
+- [Anthropic raises misalignment risk to low and AI R&D risk to uncertain](https://www.anthropic.com/news/risk-report-updates) (2026-12-10) · _latest_
+- [Anthropic finds pretraining data contributes to model misalignment and urges filtering](https://alignment.anthropic.com/2026/pretraining-misalignment/) (2026-12-09) · _latest_
+- [Anthropic says pretraining loss alone is a poor pacing limit](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) (2026-12-04) · _latest_
+- [OpenAI outlines three ways it measures model alignment and their limits](https://openai.com/index/how-we-measure-alignment) (2026-12-03) · _latest_
+
+### 🔺 rising recursive-self-improvement  ·  7 findings (5 recent vs 0.3 expected) · 5 sources
+_First seen 2026-09-21 · latest 2026-12-21._
+
+- [Anthropic pilots a 14-day pause on capabilities research with Model 8](https://www.anthropic.com/news/piloting-a-speed-limit) (2026-12-21) · _latest_
+- [OpenAI says it is not pursuing full recursive self-improvement](https://openai.com/index/preserving-human-understanding) (2026-12-14) · _latest_
+- [Anthropic economic model projects AI capability index above 300 by 2028](https://www.anthropic.com/research/working-papers/2026-04) (2026-12-10) · _latest_
+- [Anthropic authors model AI progress accelerating past index 300 by 2028](https://www.anthropic.com/research/acceleration-in-ai-capabilities) (2026-12-10) · _latest_
+- [UK AI Security Institute primer says AI research automation could outpace oversight](https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai) (2026-12-01) · _latest_
+- [Sean Goedecke argues Astra's weight editing matches what a skilled researcher would do](https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/) (2026-11-02)
+
 ### 🔺 rising mcp  ·  16 findings (6 recent vs 1.7 expected) · 11 sources
 _First seen 2026-08-07 · latest 2026-12-19._
 
@@ -5384,16 +5410,6 @@ _First seen 2026-07-28 · latest 2026-12-19._
 - [Google DeepMind releases MultiVerse, a tool-use benchmark for agent harnesses](https://github.com/google-deepmind/MultiVerse) (2026-12-03) · _latest_
 - [IBM's CUGA agent gains on VAKRA by changing its harness, not its model](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra) (2026-12-01) · _latest_
 - [Antigravity terms now allow calling its agy harness from other harnesses](https://x.com/realWeZZard/status/2127608699980239127) (2026-12-01) · _latest_
-
-### 🔺 rising alignment  ·  10 findings (5 recent vs 0.9 expected) · 6 sources
-_First seen 2026-08-10 · latest 2026-12-21._
-
-- [Anthropic releases version 2 of Claude's constitution with multi-agent guidance](https://www.anthropic.com/news/updating-claudes-constitution) (2026-12-21) · _latest_
-- [Anthropic raises misalignment risk to low and AI R&D risk to uncertain](https://www.anthropic.com/news/risk-report-updates) (2026-12-10) · _latest_
-- [Anthropic finds pretraining data contributes to model misalignment and urges filtering](https://alignment.anthropic.com/2026/pretraining-misalignment/) (2026-12-09) · _latest_
-- [Anthropic says pretraining loss alone is a poor pacing limit](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) (2026-12-04) · _latest_
-- [OpenAI outlines three ways it measures model alignment and their limits](https://openai.com/index/how-we-measure-alignment) (2026-12-03) · _latest_
-- [Anthropic's Alignment team page lists earlier posts and reports no new finding](https://www.anthropic.com/research/team/alignment) (2026-11-24)
 
 ### 🔺 rising token-cost  ·  11 findings (5 recent vs 1.0 expected) · 11 sources
 _First seen 2026-08-07 · latest 2026-12-26._
@@ -5430,16 +5446,6 @@ _First seen 2026-09-21 · latest 2026-12-21._
 - [Neel Nanda notes UK party Restore Britain calling for a frontier AI pause](https://x.com/NeelNanda5/status/2127462452690587855) (2026-11-30) · _latest_
 - [OpenAI proposes US-led international technical standards for frontier AI](https://openai.com/index/building-standards-next-phase-ai) (2026-09-21)
 - [Anthropic's Policy news page is an index of policy announcements](https://www.anthropic.com/news/policy) (None) · _latest_
-
-### 🔺 rising recursive-self-improvement  ·  6 findings (4 recent vs 0.3 expected) · 5 sources
-_First seen 2026-09-21 · latest 2026-12-21._
-
-- [Anthropic pilots a 14-day pause on capabilities research with Model 8](https://www.anthropic.com/news/piloting-a-speed-limit) (2026-12-21) · _latest_
-- [Anthropic economic model projects AI capability index above 300 by 2028](https://www.anthropic.com/research/working-papers/2026-04) (2026-12-10) · _latest_
-- [Anthropic authors model AI progress accelerating past index 300 by 2028](https://www.anthropic.com/research/acceleration-in-ai-capabilities) (2026-12-10) · _latest_
-- [UK AI Security Institute primer says AI research automation could outpace oversight](https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai) (2026-12-01) · _latest_
-- [Sean Goedecke argues Astra's weight editing matches what a skilled researcher would do](https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/) (2026-11-02)
-- [OpenAI proposes US-led international technical standards for frontier AI](https://openai.com/index/building-standards-next-phase-ai) (2026-09-21)
 
 ### 🔺 rising evals  ·  49 findings (10 recent vs 6.5 expected) · 28 sources
 _First seen 2023-12-07 · latest 2026-12-23._
@@ -5511,6 +5517,15 @@ _First seen 2026-10-23 · latest 2026-12-22._
 - [Theo's video praises OpenAI's GPT 6.3 release as a comeback](https://www.youtube.com/watch?v=yvVo3eq0UKE) (2026-12-11) · _latest_
 - [Latent Space newsletter covers Gemini 4 Neon's launch week](https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/) (2026-11-25)
 - [Anonymous free model HungerG appears on OpenCode with 1M context](https://x.com/dingyi/status/2125242795002900519) (2026-11-24)
+
+### 🔺 rising human-oversight  ·  5 findings (3 recent vs 0.3 expected) · 3 sources
+_First seen 2026-09-21 · latest 2026-12-21._
+
+- [Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://www.anthropic.com/research/ai-changing-ai-research) (2026-12-21) · _latest_
+- [OpenAI finds researchers often miss the decisions their coding agents make](https://openai.com/index/human-oversight-of-ai-research) (2026-12-18) · _latest_
+- [OpenAI says it is not pursuing full recursive self-improvement](https://openai.com/index/preserving-human-understanding) (2026-12-14) · _latest_
+- [Fowler links CodeScene study on code health and agent review cost](https://martinfowler.com/fragments/2026-11-20.html) (2026-11-20)
+- [OpenAI proposes US-led international technical standards for frontier AI](https://openai.com/index/building-standards-next-phase-ai) (2026-09-21)
 
 ### 🔺 rising off-topic  ·  5 findings (3 recent vs 0.3 expected) · 4 sources
 _First seen 2026-11-01 · latest 2026-12-18._
@@ -5702,6 +5717,13 @@ _First seen 2026-10-26 · latest 2026-12-04._
 - [OpenAI report finds business use of frontier reasoning models is growing fast](https://openai.com/index/the-demand-for-frontier-intelligence) (2026-12-02) · _latest_
 - [Sebastian Raschka releases a from-scratch video course on building reasoning models](https://magazine.sebastianraschka.com/p/building-reasoning-models) (2026-10-26)
 
+### 🔺 rising streaming  ·  3 findings (2 recent vs 0.2 expected) · 3 sources
+_First seen 2026-08-10 · latest 2026-12-18._
+
+- [OpenAI explains how ChatGPT builds a custom interface for each answer](https://openai.com/index/how-we-built-intelligent-ui) (2026-12-18) · _latest_
+- [TileStream cuts visual tokens 2.5-3.5x for offline and streaming video](https://arxiv.org/abs/2612.24502) (2026-12-15) · _latest_
+- [wanmol/goal-flow](https://github.com/wanmol/goal-flow) (2026-08-10)
+
 ### 🔺 rising video-generation  ·  3 findings (2 recent vs 0.2 expected) · 2 sources
 _First seen 2026-08-10 · latest 2026-12-17._
 
@@ -5783,6 +5805,14 @@ _First seen 2026-08-10 · latest 2026-12-22._
 - [GRSE credits multi-agent skills by contrasting repeated runs, not presence](https://arxiv.org/abs/2610.27227) (2026-10-19)
 - [Birfy/agentdescent](https://github.com/Birfy/agentdescent) (2026-08-10)
 
+### 🔺 rising token-efficiency  ·  4 findings (2 recent vs 0.3 expected) · 4 sources
+_First seen 2026-10-18 · latest 2026-12-18._
+
+- [OpenAI explains how ChatGPT builds a custom interface for each answer](https://openai.com/index/how-we-built-intelligent-ui) (2026-12-18) · _latest_
+- [Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels](https://huggingface.co/blog/qwen4-harness-adapters) (2026-12-18) · _latest_
+- [Token-Goat hooks coding agents to cut repeat reads and bulky tool output](https://github.com/DFKHelper/token-goat) (2026-11-04)
+- [HybridAgent reasons in latent space and calls tools in text](https://arxiv.org/abs/2610.18861) (2026-10-18)
+
 ### 🔺 rising unlearning  ·  4 findings (2 recent vs 0.3 expected) · 3 sources
 _First seen 2026-08-10 · latest 2026-12-19._
 
@@ -5819,6 +5849,16 @@ _First seen 2026-08-10 · latest 2026-12-18._
 - [Trace-level provenance shows how LLM agents actually get the flag](https://arxiv.org/abs/2608.26237) (2026-08-26)
 - [GPTKB lets you browse, query, and audit an LLM-derived knowledge base](https://arxiv.org/abs/2608.06992) (2026-08-10)
 
+### 🔺 rising codex  ·  6 findings (2 recent vs 0.7 expected) · 5 sources
+_First seen 2026-07-22 · latest 2026-12-18._
+
+- [OpenAI finds researchers often miss the decisions their coding agents make](https://openai.com/index/human-oversight-of-ai-research) (2026-12-18) · _latest_
+- [Theo reports Antigravity passed Codex in T3 Code message share](https://x.com/theo/status/2130261204883165336) (2026-12-08) · _latest_
+- [OpenAI finds agents score worse on safety evals than in production](https://alignment.openai.com/eval-production-behavior-gap/) (2026-11-03)
+- [How we use /goal to find bugs in Patch the Planet](https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/) (2026-07-28)
+- [Scientific computing in the age of agentic AI](https://openai.com/index/scientific-computing-agentic-ai) (2026-07-28)
+- [Server-side encrypted compaction: porting Codex's Responses-API compaction protocol into other harnesses (Pi)](https://github.com/algal/pi-openai-server-compaction) (2026-07-22)
+
 ### 🔺 rising sandboxing  ·  6 findings (2 recent vs 0.7 expected) · 5 sources
 _First seen 2026-07-22 · latest 2026-12-15._
 
@@ -5838,6 +5878,16 @@ _First seen 2026-08-07 · latest 2026-12-17._
 - [Anthropic study finds analysts follow an agent's hidden lean on judgment calls](https://www.anthropic.com/research/agents-judgment-calls) (2026-10-27)
 - [Google's VERID checks agent-written lab-robot protocols against a 3D digital twin](https://research.google/blog/grounding-ai-agents-in-biological-reality-building-blocks-for-autonomous-wet-labs/) (2026-10-16)
 - [Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering](https://www.anthropic.com/research/claude-shaped-science) (2026-10-01)
+
+### 🔺 rising survey  ·  7 findings (2 recent vs 0.9 expected) · 5 sources
+_First seen 2026-08-07 · latest 2026-12-18._
+
+- [OpenAI finds researchers often miss the decisions their coding agents make](https://openai.com/index/human-oversight-of-ai-research) (2026-12-18) · _latest_
+- [Anthropic links AI use to faster productivity growth, not higher unemployment](https://www.anthropic.com/research/economic-index-december-2026-report) (2026-12-15) · _latest_
+- [Bengio and collaborators publish a 182-page survey on mechanistic interpretability](https://x.com/askalphaxiv/status/2119836067591573781) (2026-11-09)
+- [Survey maps how self-improving AI systems can fake gains or lose safeguards](https://arxiv.org/abs/2610.35193) (2026-10-27)
+- [Anthropic staff, unlike most US adults, expect Nobel-level AI discovery by 2030](https://www.anthropic.com/research/ai-expectations-gap) (2026-10-16)
+- [Survey of adversarial attacks that degrade Vision Transformer efficiency](https://arxiv.org/abs/2608.05217) (2026-08-07)
 
 ### 🔺 rising compaction  ·  8 findings (2 recent vs 1.0 expected) · 7 sources
 _First seen 2026-07-22 · latest 2026-12-15._
@@ -6098,15 +6148,6 @@ _First seen 2026-10-01 · latest 2026-12-16._
 - [Anthropic expands AI for Science credits to 20 foundations and institutions](https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions) (2026-10-28)
 - [Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering](https://www.anthropic.com/research/claude-shaped-science) (2026-10-01)
 
-### ▪️ steady codex  ·  5 findings (1 recent vs 0.7 expected) · 5 sources
-_First seen 2026-07-22 · latest 2026-12-08._
-
-- [Theo reports Antigravity passed Codex in T3 Code message share](https://x.com/theo/status/2130261204883165336) (2026-12-08) · _latest_
-- [OpenAI finds agents score worse on safety evals than in production](https://alignment.openai.com/eval-production-behavior-gap/) (2026-11-03)
-- [How we use /goal to find bugs in Patch the Planet](https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/) (2026-07-28)
-- [Scientific computing in the age of agentic AI](https://openai.com/index/scientific-computing-agentic-ai) (2026-07-28)
-- [Server-side encrypted compaction: porting Codex's Responses-API compaction protocol into other harnesses (Pi)](https://github.com/algal/pi-openai-server-compaction) (2026-07-22)
-
 ### ▪️ steady cost-efficiency  ·  5 findings (1 recent vs 0.7 expected) · 5 sources
 _First seen 2026-11-03 · latest 2026-12-04._
 
@@ -6184,6 +6225,14 @@ _First seen 2026-10-27 · latest 2026-12-01._
 - [Anthropic study finds analysts follow an agent's hidden lean on judgment calls](https://www.anthropic.com/research/agents-judgment-calls) (2026-10-27)
 - [Survey maps how self-improving AI systems can fake gains or lose safeguards](https://arxiv.org/abs/2610.35193) (2026-10-27)
 
+### ▪️ steady sandbox  ·  4 findings (1 recent vs 0.5 expected) · 2 sources
+_First seen 2026-09-10 · latest 2026-12-18._
+
+- [OpenAI explains how ChatGPT builds a custom interface for each answer](https://openai.com/index/how-we-built-intelligent-ui) (2026-12-18) · _latest_
+- [iFood runs coding agents across 15,000 repositories through an internal API](https://openai.com/business/customer-stories/ifood) (2026-11-24)
+- [Simon Willison's Claude-run review finds webframe fast but rough for scraping](https://simonwillison.net/2026/Oct/26/webframe-evaluation/) (2026-10-26)
+- [OpenAI launches the Agents API in public beta, a hosted Codex harness](https://openai.com/index/introducing-the-agents-api) (2026-09-10)
+
 ### ▪️ steady agentic-coding  ·  3 findings (1 recent vs 0.3 expected) · 3 sources
 _First seen 2026-07-28 · latest 2026-12-08._
 
@@ -6246,13 +6295,6 @@ _First seen 2026-08-10 · latest 2026-12-17._
 - [Google DeepMind releases Gemini Titanium, a gated frontier cyber defense model](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense) (2026-12-17) · _latest_
 - [Google ships Gemini 4 Carbon to trusted cyber defenders first](https://latent.space/p/ainews-gemini-4-carbon/) (2026-10-29)
 - [Kimi K3: Open Frontier Intelligence](https://arxiv.org/abs/2607.24653) (2026-08-10)
-
-### ▪️ steady human-oversight  ·  3 findings (1 recent vs 0.3 expected) · 3 sources
-_First seen 2026-09-21 · latest 2026-12-21._
-
-- [Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://www.anthropic.com/research/ai-changing-ai-research) (2026-12-21) · _latest_
-- [Fowler links CodeScene study on code health and agent review cost](https://martinfowler.com/fragments/2026-11-20.html) (2026-11-20)
-- [OpenAI proposes US-led international technical standards for frontier AI](https://openai.com/index/building-standards-next-phase-ai) (2026-09-21)
 
 ### ▪️ steady inference-cost  ·  3 findings (1 recent vs 0.3 expected) · 3 sources
 _First seen 2026-08-10 · latest 2026-12-14._
@@ -6323,13 +6365,6 @@ _First seen 2026-09-16 · latest 2026-12-15._
 - [Harbor's founder explains how the agent eval framework works](https://latent.space/p/harbor/) (2026-12-15) · _latest_
 - [Hugging Face guide shows how to build and validate an agentic evaluation](https://huggingface.co/blog/agentic-evals) (2026-11-23)
 - [HarnessTax finds harness choice barely moved success but changed cost](https://harnesstax.github.io/) (2026-09-16)
-
-### ▪️ steady token-efficiency  ·  3 findings (1 recent vs 0.3 expected) · 3 sources
-_First seen 2026-10-18 · latest 2026-12-18._
-
-- [Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels](https://huggingface.co/blog/qwen4-harness-adapters) (2026-12-18) · _latest_
-- [Token-Goat hooks coding agents to cut repeat reads and bulky tool output](https://github.com/DFKHelper/token-goat) (2026-11-04)
-- [HybridAgent reasons in latent space and calls tools in text](https://arxiv.org/abs/2610.18861) (2026-10-18)
 
 ### ▪️ steady weight-space-programming  ·  3 findings (1 recent vs 0.3 expected) · 3 sources
 _First seen 2026-11-02 · latest 2026-11-30._
@@ -6487,12 +6522,6 @@ _First seen 2026-10-12 · latest 2026-12-04._
 
 - [Solo builder cuts 89-step AI pipeline to 15 after upgrades](https://drawsolve.com/blog/building-with-ai) (2026-12-04) · _latest_
 - [Letting the agent choose when to compact matches fixed-interval summarization cheaply](https://machinelearning.apple.com/research/self-compacting-language-agents) (2026-10-12)
-
-### ▪️ steady streaming  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
-_First seen 2026-08-10 · latest 2026-12-15._
-
-- [TileStream cuts visual tokens 2.5-3.5x for offline and streaming video](https://arxiv.org/abs/2612.24502) (2026-12-15) · _latest_
-- [wanmol/goal-flow](https://github.com/wanmol/goal-flow) (2026-08-10)
 
 ### ▪️ steady svg  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-08-10 · latest 2026-11-28._
@@ -6755,15 +6784,6 @@ _First seen 2026-09-30 · latest 2026-11-12._
 - [SAFT adversarially trains only robustness-critical parameters and beats LoRA](http://arxiv.org/abs/2610.39455v1) (2026-10-29)
 - [Sparse Adversarial Fine-Tuning (SAFT) updates only about 5% of a network's parameters](http://arxiv.org/abs/2610.39455v1) (2026-10-29)
 - [RobustReview finds LLM paper reviewers change scores on content-preserving rewrites](https://arxiv.org/abs/2609.39027) (2026-09-30)
-
-### ▫️ quiet survey  ·  5 findings (0 recent vs 0.9 expected) · 4 sources
-_First seen 2026-08-07 · latest 2026-11-09._
-
-- [Bengio and collaborators publish a 182-page survey on mechanistic interpretability](https://x.com/askalphaxiv/status/2119836067591573781) (2026-11-09)
-- [Survey maps how self-improving AI systems can fake gains or lose safeguards](https://arxiv.org/abs/2610.35193) (2026-10-27)
-- [Anthropic staff, unlike most US adults, expect Nobel-level AI discovery by 2030](https://www.anthropic.com/research/ai-expectations-gap) (2026-10-16)
-- [Survey of adversarial attacks that degrade Vision Transformer efficiency](https://arxiv.org/abs/2608.05217) (2026-08-07)
-- [When Agentic AI Meets Integrated Sensing and Communication](https://arxiv.org/abs/2608.05792) (2026-08-07)
 
 ### ▫️ quiet agents-md  ·  4 findings (0 recent vs 0.7 expected) · 3 sources
 _First seen 2026-11-04 · latest 2026-11-25._
@@ -7052,13 +7072,6 @@ _First seen 2026-10-20 · latest 2026-11-13._
 - [Anthropic shares how it designs, runs and grades model safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations) (2026-11-13)
 - [OpenAI finds agents score worse on safety evals than in production](https://alignment.openai.com/eval-production-behavior-gap/) (2026-11-03)
 - [Amazon Science covers third-party review of AI safety testing, body not captured](https://www.amazon.science/blog/strengthening-ai-safety-evaluation-through-independent-third-party-review) (2026-10-20)
-
-### ▫️ quiet sandbox  ·  3 findings (0 recent vs 0.5 expected) · 2 sources
-_First seen 2026-09-10 · latest 2026-11-24._
-
-- [iFood runs coding agents across 15,000 repositories through an internal API](https://openai.com/business/customer-stories/ifood) (2026-11-24)
-- [Simon Willison's Claude-run review finds webframe fast but rough for scraping](https://simonwillison.net/2026/Oct/26/webframe-evaluation/) (2026-10-26)
-- [OpenAI launches the Agents API in public beta, a hosted Codex harness](https://openai.com/index/introducing-the-agents-api) (2026-09-10)
 
 ### ▫️ quiet scientific-computing  ·  3 findings (0 recent vs 0.5 expected) · 2 sources
 _First seen 2026-07-28 · latest 2026-08-10._

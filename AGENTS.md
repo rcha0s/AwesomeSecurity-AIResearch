@@ -187,6 +187,11 @@ count. For first-tier research:
 - **Ingest:** staged even when no router keyword matches (`aggregate.lab_label`). A site with
   no sitemap is read from its static index page (`ingest_sitemap.fetch_index`:
   alignment.anthropic.com).
+- **Read:** `common.fetch_readable` gets page text from the r.jina.ai reader and raises when the
+  site refused the reader, so a bot-check page is never saved as an article. OpenAI began
+  refusing it on 2026-12-26, so a host in `limits.direct_read_hosts` is then read directly with
+  our own User-Agent (`common.fetch_direct`). List a host only if its robots.txt allows it;
+  never work around a site that refuses our own request too.
 - **Batch:** back in after any prefilter drop but the same URL, never set aside as a copy of
   another outlet's story (the outlet still leads that story), and dealt first in the lab lane
   with no per-source cap and whatever the deny list says. A leftover always gets a news brief,

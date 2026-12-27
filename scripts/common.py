@@ -1531,11 +1531,51 @@ def raw_file(raw_path: str | None) -> Path | None:
     return path if path.is_relative_to(RAW_DIR.resolve()) else None
 
 
-def fetch_readable(url: str, timeout: int = 30, max_chars: int = 20000) -> str:
-    """Fetch clean reader text for a URL via Jina Reader. Raises on failure."""
-    import requests  # local import keeps offline unit tests import-clean
+# r.jina.ai answers 200 with this header line when the site itself refused it, and the
+# "text" is then a bot-check page ("Just a moment..."), never the article.
+READER_ERROR = re.compile(r"^Warning: Target URL returned error (\d{3})", re.M)
+DIRECT_MIN_CHARS = 500  # less than this is an app shell or an error page, not an article
 
+
+def fetch_readable(url: str, timeout: int = 30, max_chars: int = 20000) -> str:
+    """Clean reader text for a URL via Jina Reader. When the reader is refused, a page on
+    `limits.direct_read_hosts` is read directly instead (`fetch_direct`). Raises on failure,
+    and never returns the site's error page as if it were the article."""
     check_scan_lock(url)
+    try:
+        return _reader_text(url, timeout)[:max_chars]
+    except Exception:  # noqa: BLE001 - any reader failure may have a direct route
+        if not direct_host(url):
+            raise
+    return fetch_direct(url)[:max_chars]
+
+
+def direct_host(url: str) -> bool:
+    """True when `url`'s host is exactly one of `limits.direct_read_hosts` (www. aside). Not
+    its subdomains: each has its own robots.txt, and community.openai.com is a forum."""
+    try:
+        host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+    except ValueError:
+        return False
+    return host in (load_config().limits.get("direct_read_hosts") or [])
+
+
+def fetch_direct(url: str) -> str:
+    """The page's own text, asked for with our own User-Agent, for hosts whose robots.txt
+    allows it. OpenAI began refusing the reader on 2026-12-26 while serving this request.
+    A redirect off those hosts, a non-HTML body or a page with no real text raises. The text
+    states no publish date, so `stale_page` can't judge it: the feed's date stands."""
+    import learn_research as lr  # it imports this module
+
+    status, final, html = lr.fetch_page(url, allow=direct_host)
+    title, text = lr.readable_text(html) if "<html" in html[:2000].lower() else ("", "")
+    if status != 200 or len(text) < DIRECT_MIN_CHARS:
+        raise RuntimeError(f"direct read of {url} failed (status {status}, {len(text)} chars)")
+    return f"Title: {title}\n\nURL Source: {final}\n\nMarkdown Content:\n{text}"
+
+
+def _reader_text(url: str, timeout: int) -> str:
+    import requests  # local import keeps offline unit tests import-clean
 
     resp = requests.get(
         JINA_READER + url,
@@ -1546,4 +1586,7 @@ def fetch_readable(url: str, timeout: int = 30, max_chars: int = 20000) -> str:
     text = resp.text.strip()
     if not text:
         raise RuntimeError(f"empty reader response for {url}")
-    return text[:max_chars]
+    refused = READER_ERROR.search(text.split("Markdown Content:", 1)[0])
+    if refused:
+        raise RuntimeError(f"{url} answered the reader with HTTP {refused.group(1)}")
+    return text

@@ -236,7 +236,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Agent & Harness Security
 
-- **[A no-LLM install guard stopped every risky coding-agent package install](agent-security/2026-12-14-a-no-llm-install-guard-stopped-every-risky-coding-agent-pack.md)** · composite **67.15** · Dec 14, 2026  
+- **[A no-LLM install guard stopped every risky coding-agent package install](agent-security/2026-12-14-a-no-llm-install-guard-stopped-every-risky-coding-agent-pack.md)** · composite **66.9** · Dec 14, 2026  
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.  
   _[arxiv.org](https://arxiv.org/abs/2612.23238)_
 - **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](agent-security/2026-12-anthropic-tests-political-economy-fixes-for-collective-failu.md)** · composite **63.22** · Dec 9, 2026  
