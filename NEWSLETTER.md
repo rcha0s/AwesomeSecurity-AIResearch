@@ -2,7 +2,7 @@
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-31 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+32 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -110,6 +110,8 @@ _Practitioner AI: improving your harness, understanding, and architecture for us
 
 **🔬 Latest research**
 
+- **[Claude Code's creator runs agents in the cloud and lets them self-check](https://x.com/bcherny/status/2135821781680509089)** · _Boris Cherny on X_ · composite 60.35
+  Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.
 - **[NVIDIA turns public agent skills into tested training tasks for agents](https://arxiv.org/abs/2612.31936)** · _arXiv_ · composite 60.14
   Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.
 - **[Osmani: give Claude Code a target and make it prove the result](https://x.com/addyosmani/status/2136723307953262903)** · _Addy Osmani on X_ · composite 57.2
@@ -130,9 +132,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **coding-agents** (🔺 rising) — 35 findings from 19 sources since 2026-07-21.
+- **coding-agents** (🔺 rising) — 36 findings from 20 sources since 2026-07-21.
+- **claude-code** (🔺 rising) — 27 findings from 18 sources since 2026-06.
 - **opinion** (🔺 rising) — 21 findings from 10 sources since 2026-10-25.
-- **claude-code** (🔺 rising) — 26 findings from 17 sources since 2026-06.
 
 [→ Full AI Research database](ai-research/README.md)
 
