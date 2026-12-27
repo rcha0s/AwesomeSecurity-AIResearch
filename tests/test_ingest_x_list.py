@@ -287,6 +287,24 @@ def test_a_quoted_posts_link_is_never_the_parents_citation():
     assert xl.parse_article(article(HARNESS_ID, inner=quote)).links == []
 
 
+def test_xs_quote_card_is_a_quote():
+    """The card as X renders it (captured 2026-12-26): an empty link, then a nested
+    post whose time is plain text."""
+    own = f'<a href="{TCO}">example.org/post</a>'
+    card = (
+        f'</span></div><div role="link"><a aria-hidden="true" href="/quote_a/status/{NOTEBOOK_ID}"'
+        ' tabindex="-1"></a><article><div><span><div dir="auto">Quote A</div></span><span><span'
+        ' dir="ltr">@quote_a</span></span><span><span>2h</span><script>window.x("t")</script>'
+        '</span></div><div lang="en"><span>old news <a href="https://quoted.example/x">q</a>'
+        "</span></div></article></div><div><span>"
+    )
+    post = xl.parse_article(article(HARNESS_ID, inner=own + card))
+    assert (post.handle, post.status_id, post.links) == ("dev_tooling", HARNESS_ID, [TCO])
+    assert "[quoting @quote_a]\nQuote A" in post.text and "old news" in post.text
+    empty_at_the_end = '<a href="/a/status/1">1h</a><a href="/b/status/2"></a>'
+    assert xl.parse_article(empty_at_the_end).status_id == "1"
+
+
 @pytest.mark.parametrize("reply", ["not json", "{}", '{"data": null}', None])
 def test_a_failed_post_lookup_is_reported_and_keeps_the_posts(monkeypatch, capsys, reply):
     """The first pass reads a post; the second pass's lookup fails."""

@@ -370,19 +370,21 @@ class ArticleParser(HTMLParser):
 
 def parse_article(html: str) -> Post | None:
     """One post from its element: the first time link names the author and the id,
-    and the words after it are the post's. A quoted post's own time link marks where
-    the quote starts and ends the post's links, as in attach_links."""
+    and the words after it are the post's. A quoted post starts at a link to another
+    status that has no text (X's card, 2026-12) or an age; the post's links end there,
+    as in attach_links."""
     page = ArticleParser()
     page.feed(html)
     links = [(urljoin("https://x.com/", href), text, at) for href, text, at in page.links]
-    stamps = [(m, text, at) for href, text, at in links if text and (m := STATUS_RE.match(href))]
-    if not stamps:
+    stamps = [(m, text, at) for href, text, at in links if (m := STATUS_RE.match(href))]
+    head, age, start = next((s for s in stamps if s[1]), (None, "", 0))
+    if head is None:
         return None
-    head, age, start = stamps[0]
-    quotes = [(m, at) for m, text, at in stamps[1:] if m[2] != head[2] and is_age(text)]
-    for m, at in quotes:
-        page.parts[at] = f"\n[quoting @{m.group(1)}]\n"
-    end = min((at for _, at in quotes), default=len(page.parts))
+    end = len(page.parts) + 1
+    for m, text, at in reversed(stamps):
+        if at > start and m[2] != head[2] and (not text or is_age(text)):
+            page.parts[at : at + bool(text)] = [f"\n[quoting @{m[1]}]\n"]
+            end = at
     lines = [ln.strip() for ln in "".join(page.parts[start:]).splitlines()]
     lines = lines[lines.index(age) + 1 :] if age in lines else lines
     out = [href for href, _, at in links if start < at < end and external(href)]
