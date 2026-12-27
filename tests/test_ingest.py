@@ -201,6 +201,130 @@ def test_fetch_readable_mocked(monkeypatch):
     assert c.fetch_readable("https://x/y") == "clean article text"
 
 
+REAL_FETCH = c.fetch_readable  # captured before the sandbox fixture stubs it
+REFUSED = (
+    "Title: Just a moment...\n\nURL Source: https://openai.com/index/x\n\n"
+    "Warning: Target URL returned error 403: Forbidden\n\nMarkdown Content:\nEnable JavaScript"
+)
+
+
+def _reader_says(monkeypatch, text):
+    class Resp:
+        def raise_for_status(self):
+            return None
+
+    Resp.text = text
+    import requests
+
+    monkeypatch.setattr(requests, "get", lambda *a, **k: Resp())
+
+
+def _page_is(monkeypatch, html, status=200, final="https://openai.com/index/x/"):
+    import learn_research as lr
+
+    monkeypatch.setattr(lr, "fetch_page", lambda url, allow: (status, final, html))
+
+
+ARTICLE = (
+    "<html><head><title>Animating worlds | OpenAI</title><script>var x=1</script></head><body>"
+    "<nav>Research Safety</nav><p>We train <b>world</b> models, then test them.</p>"
+    + "<p>A second paragraph.</p>" * 40
+    + "</body></html>"
+)
+
+
+def test_a_bot_check_page_is_never_returned_as_the_article(monkeypatch):
+    _reader_says(monkeypatch, REFUSED.replace("openai.com", "blog.example"))
+    with pytest.raises(RuntimeError, match="403"):
+        c.fetch_readable("https://blog.example/index/x")
+    quoting = "Title: Notes\n\nMarkdown Content:\nWarning: Target URL returned error 403: x"
+    _reader_says(monkeypatch, quoting)  # an article about the reader is still an article
+    assert c.fetch_readable("https://blog.example/notes") == quoting
+
+
+def test_openai_is_read_directly_when_the_reader_is_refused(monkeypatch):
+    _reader_says(monkeypatch, REFUSED)
+    _page_is(monkeypatch, ARTICLE)
+    text = c.fetch_readable("https://openai.com/index/x")
+    assert text.startswith("Title: Animating worlds | OpenAI\n")
+    assert "\nWe train world models, then test them.\nA second paragraph.\n" in text
+    assert "var x" not in text and "Research Safety" not in text
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        {"html": ARTICLE, "status": 403},
+        {"html": "<html><p>Enable JavaScript</p></html>"},
+        {"html": "%PDF-1.7 " + "stream " * 200},
+    ],
+)
+def test_a_failed_direct_read_raises(monkeypatch, page):
+    _reader_says(monkeypatch, REFUSED)
+    _page_is(monkeypatch, **page)
+    with pytest.raises(RuntimeError, match="direct read"):
+        c.fetch_readable("https://openai.com/index/x")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://community.openai.com/t/x",  # a user forum with its own robots.txt
+        "https://openai.com.evil.example/x",
+        "https://evil.example/openai.com",
+        "http://[bad",
+    ],
+)
+def test_only_the_listed_host_itself_is_read_directly(url):
+    assert c.direct_host("https://www.openai.com/index/x")
+    assert not c.direct_host(url)
+
+
+def test_a_direct_read_contacts_no_other_host(monkeypatch):
+    """A redirect off the host is refused before it is requested, and so is a URL whose
+    host urlparse and requests read differently."""
+    import learn_research as lr
+    import requests
+
+    asked = []
+
+    class Moved:
+        status_code = 302
+        headers = {"location": "https://evil.example/x"}
+
+    monkeypatch.setattr(lr, "_resolve", lambda host: ["93.184.216.34"])
+    monkeypatch.setattr(requests, "get", lambda url, **k: asked.append(url) or Moved())
+    for url in ("https://openai.com/a", "https://127.0.0.1:8443\\@openai.com/x"):
+        with pytest.raises(RuntimeError, match="direct read"):
+            c.fetch_direct(url)
+    assert asked == ["https://openai.com/a"]
+
+
+def test_the_scan_lock_covers_the_direct_read(sandbox, monkeypatch):
+    monkeypatch.setattr(c, "scan_locked", lambda: True)
+    monkeypatch.setattr(c, "fetch_direct", lambda url: pytest.fail("fetched past the lock"))
+    with pytest.raises(PermissionError):
+        REAL_FETCH("https://openai.com/index/not-staged")
+
+
+def test_footnote_marks_do_not_join_the_text():
+    import learn_research as lr
+
+    page = '<p>30<sup><a href="#2">2</a></sup>. We ran 10<sup>6</sup> tests.</p>'
+    assert lr.readable_text(page)[1] == "30. We ran 10^6 tests."
+    hidden = "<nav>a<sup>menu</sup></nav><p>Seen<sup hidden>not seen</sup>.</p>"
+    assert lr.readable_text(hidden)[1] == "Seen."
+    unclosed = '<p>One<sup><a href="#1">1</a></p><p>Two</p><p>Three</p>'
+    assert lr.readable_text(unclosed)[1] == "One\nTwo\nThree"
+
+
+def test_an_added_page_loses_the_readers_title_label(sandbox, monkeypatch):
+    monkeypatch.setattr(c, "fetch_readable", lambda url: "Title: Real title\n\nbody")
+    monkeypatch.setattr("sys.argv", ["add.py", "https://a.example/x"])
+    assert add.main() == 0
+    assert c.load_candidates()[0]["title"] == "Real title"
+
+
 # --- ingest_conferences: acceptance filter + security gate ------------------
 
 

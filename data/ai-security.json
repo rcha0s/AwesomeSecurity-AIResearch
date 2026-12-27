@@ -74,10 +74,10 @@
       "scores": {
         "novelty": 70,
         "relevance": 88,
-        "newness": 49,
+        "newness": 48,
         "credibility": 50.0,
-        "composite": 67.15,
-        "scored_at": "2026-12-26T17:38:53+00:00"
+        "composite": 66.9,
+        "scored_at": "2026-12-27T01:04:12+00:00"
       },
       "prior_art": "Earlier work shows agents install malicious or hallucinated packages and that LLM approvers are weak; the new part is a measured head-to-head of a deterministic guard against Claude Code auto mode on 630 runs.",
       "verified": true,

@@ -108,8 +108,12 @@ def clean_item(raw: dict, cutoff: str, today: str) -> tuple[dict | None, str]:
 def public_url(url: str, resolve: Callable[[str], list[str]] | None = None) -> bool:
     """True for an https URL whose host is a public address: not an IP literal in a private,
     loopback, link-local or metadata range, and every address the name resolves to is global.
-    A page fetched from a model-chosen URL must not be a way into the user's network."""
+    A page fetched from a model-chosen URL must not be a way into the user's network. A
+    backslash or userinfo is refused: `https://127.0.0.1\\@ok.example/` is ok.example to
+    urlparse and 127.0.0.1 to requests."""
     parts = urllib.parse.urlparse(url)
+    if not lg.SAFE_URL.fullmatch(url) or "@" in parts.netloc:
+        return False
     host = (parts.hostname or "").lower()
     if parts.scheme != "https" or not host or host == "localhost" or host.endswith(".local"):
         return False
@@ -131,8 +135,10 @@ def fetch_page(
     url: str,
     resolve: Callable[[str], list[str]] | None = None,
     clock: Callable[[], float] = time.monotonic,
+    allow: Callable[[str], bool] | None = None,
 ) -> tuple[int, str, str]:
-    """GET `url` following redirects by hand, re-checking every hop is a public https URL.
+    """GET `url` following redirects by hand, re-checking every hop is a public https URL
+    (and one `allow` accepts, when given) before it is contacted.
     Returns (status, final url, text); (0, url, "") when a hop is refused, the fetch fails or
     FETCH_DEADLINE_S passes (a server that trickles one byte at a time cannot hold the merge)."""
     import requests  # local import keeps offline unit tests import-clean
@@ -141,7 +147,8 @@ def fetch_page(
     current = url
     started = clock()
     for _ in range(REDIRECT_HOPS + 1):
-        if not public_url(current, resolve) or clock() - started > FETCH_DEADLINE_S:
+        refused = allow is not None and not allow(current)
+        if refused or not public_url(current, resolve) or clock() - started > FETCH_DEADLINE_S:
             return 0, current, ""
         try:
             resp = requests.get(
@@ -232,6 +239,63 @@ class _Text(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._skip_at is None:
             self.parts.append(data)
+
+
+BLOCK_TAGS = frozenset(
+    "p div li ul ol h1 h2 h3 h4 h5 h6 section article main header blockquote figcaption figure "
+    "table tr td th br hr pre dt dd".split()
+)
+
+
+class _Lines(_Text):
+    """The same content text with a line break at each block element, so a sentence split by
+    inline markup stays whole and two paragraphs never run together. Also the page title.
+    A linked superscript is a footnote mark and is dropped ("windows1"); any other is written
+    with a caret, so 10<sup>6</sup> does not become 106."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.title: list[str] = []
+        self._sup: list[str] | None = None
+        self._footnote = False
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        super().handle_starttag(tag, attrs)
+        if tag == "sup":
+            self._end_sup()
+            self._sup, self._footnote = [], False
+        elif tag in ("a", "button"):
+            self._footnote = True
+        if tag in BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        super().handle_endtag(tag)
+        if not self._count.get("sup"):  # closed, or popped by the end of its paragraph
+            self._end_sup()
+        if tag in BLOCK_TAGS:
+            self.parts.append("\n")
+
+    def _end_sup(self) -> None:
+        if self._sup and not self._footnote:
+            self.parts.append("^" + "".join(self._sup))
+        self._sup = None
+
+    def handle_data(self, data: str) -> None:
+        if self._open and self._open[-1] == "title" and not self._count.get("body"):
+            self.title.append(data)
+        elif self._sup is not None and self._skip_at is None:
+            self._sup.append(data)
+        else:
+            super().handle_data(data)
+
+
+def readable_text(html: str) -> tuple[str, str]:
+    """(title, content text) of a page, verbatim, one line per block (`common.fetch_direct`)."""
+    parser = _Lines()
+    parser.feed(html[:PAGE_MAX])
+    lines = (" ".join(line.split()) for line in "".join(parser.parts).split("\n"))
+    return " ".join("".join(parser.title).split()), "\n".join(x for x in lines if x)
 
 
 def norm(text: str) -> str:

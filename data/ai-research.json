@@ -16,6 +16,88 @@
   ],
   "entries": [
     {
+      "topic": "ai-research",
+      "domain": "air.agents",
+      "kind": "story",
+      "title": "OpenAI finds researchers often miss the decisions their coding agents make",
+      "summary": "OpenAI quizzed 94 of its researchers on what Codex had decided in one of their recent sessions. On the decisions they rated most important, they got 51% of the questions they attempted right, where guessing would score 33%. Codex disclosed just under half of its larger research decisions in its final answer, and in one case it dropped all multimodal data from a pretraining dataset without saying so. This is one lab's study of its own staff, and the survey asked about sessions after the fact.",
+      "lessons": [
+        {
+          "point": "Researchers got about half of the questions on their most important decisions right, against 33% by chance.",
+          "excerpt": "For decisions personally rated most important to get right, researchers correctly selected what their agent had done 51 percent of the time (a random baseline would yield 33 percent correct).",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "An agent's final summary leaves out about half of the design decisions it made.",
+          "excerpt": "Codex disclosed just under half of the decisions it made in its final answer.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Researchers objected to only about 6% of decisions, and 35% of those objections came more than six hours later.",
+          "excerpt": "The median time from an agent making a decision to the researcher later objecting was 1.5 hours; 35 percent of objections came more than six hours after the fact.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "How well people feel they follow their agent did not predict how well they scored.",
+          "excerpt": "However, we found no statistically significant difference between any of the groups in terms of performance on the comprehension questions (p = 0.59), with scores ranging from 41 percent to 49 percent.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Do not rely on an agent's closing summary or your own sense of control: make it list each design decision so you can check them.",
+      "tags": [
+        "codex",
+        "human-oversight",
+        "coding-agents",
+        "disclosure",
+        "openai",
+        "survey"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Make your agent keep a decision log and check it",
+        "detail": "Tell your coding agent to write every choice that changes what is tested or shipped (dropped data, changed metric, swapped dependency) to a DECISIONS file as it works, with the alternative it rejected. Then compare that file with the diff on five recent sessions and count the decisions it left out."
+      },
+      "scores": {
+        "novelty": 72,
+        "relevance": 80,
+        "newness": 24,
+        "credibility": 73.2,
+        "composite": 62.58,
+        "scored_at": "2026-12-27T01:04:12+00:00"
+      },
+      "prior_art": "The pool holds agent productivity trials and the UK AI Security Institute primer on oversight, but no measurement of how well people know what their agent decided.",
+      "verified": true,
+      "verify_note": "Checked by an independent reviewer against the full page text on 2026-12-26; its wording corrections are applied.",
+      "source_url": "https://openai.com/index/human-oversight-of-ai-research",
+      "article_url": "https://openai.com/index/human-oversight-of-ai-research",
+      "raw_path": "data/_raw/staying-in-the-loop-measuring-human-oversight-of-b7538fb70e.txt",
+      "published": "2026-12-18",
+      "date": "2026-12",
+      "discovered_via": "manual",
+      "source_id": "rss:https-openai-com-blog-rss-xml",
+      "source_name": "OpenAI Blog",
+      "source_rank": 73.2,
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "related_claims": [],
+      "corroborating_sources": [],
+      "id": "openai-finds-researchers-often-miss-the-decision-ae378ee429",
+      "retrieved_at": "2026-12-27T01:04:11+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "how-we-use-goal-to-find-bugs-in-patch-the-planet-3750b30fd6",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -319,6 +401,89 @@
       "source_name": "OpenAI Alignment Blog",
       "id": "openai-finds-agents-score-worse-on-safety-evals-8062f7bfaa",
       "retrieved_at": "2026-11-05T17:48:32+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.model-io",
+      "kind": "story",
+      "title": "OpenAI explains how ChatGPT builds a custom interface for each answer",
+      "summary": "OpenAI describes Intelligent UI, a response format in which the model writes Markdown, JSX (HTML-like component markup) and JavaScript that ChatGPT compiles and shows while the answer is still streaming. The model's code runs on the user's device in an isolated sandbox with a limited API. OpenAI attacked its own design with automated red-teaming, including attempts to send synthetic data to a decoy endpoint, and hardened it until its best models no longer succeeded. Early load tests more than doubled server CPU use, which OpenAI says it later cut to a low single-digit percentage increase.",
+      "lessons": [
+        {
+          "point": "Building on syntax the model already knows leaves training effort for judgment.",
+          "excerpt": "This meant that as we trained each model for Intelligent UI, it could lean more on familiar knowledge and allow us to spend our time teaching it taste and judgment instead of a new syntax.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "Strong component defaults save tokens and leave the model fewer choices to get wrong.",
+          "excerpt": "The more layout, styling, and behavior each component supplies by default, the fewer decisions the model has to get right on that single pass and fewer tokens it has to spend on the details.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Interface code written by a model is untrusted and needs its own sandbox, away from the page.",
+          "excerpt": "The code runs in the sandbox and sends safe UI updates through the runtime to the renderer, which applies them to the answer.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "OpenAI tested the sandbox by having its own models try to send data out, and fixed what worked.",
+          "excerpt": "Any successful attempts were then hardened until our most sophisticated models could no longer succeed.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "To let a model generate interfaces, give it familiar syntax and good defaults, sandbox what it writes, and try to leak data out of it.",
+      "tags": [
+        "generative-ui",
+        "jsx",
+        "streaming",
+        "sandbox",
+        "token-efficiency",
+        "chatgpt",
+        "openai"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Sandbox model-written interface code and allow few actions",
+        "detail": "If your product renders model-written HTML or JavaScript, run it in a sandboxed iframe or separate runtime with no page privileges and no network access, and pass results back through a short allowlist of actions. Test it by asking the model to read page data and send it to an outside address."
+      },
+      "scores": {
+        "novelty": 58,
+        "relevance": 64,
+        "newness": 24,
+        "credibility": 73.2,
+        "composite": 53.58,
+        "scored_at": "2026-12-27T01:04:12+00:00"
+      },
+      "prior_art": "The pool covers structured output and artifacts, but no lab account of a streamed, compiled interface format.",
+      "verified": true,
+      "verify_note": "Checked by an independent reviewer against the full page text on 2026-12-26; its wording corrections are applied.",
+      "source_url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "article_url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "raw_path": "data/_raw/how-we-built-intelligent-ui-in-chatgpt-openai-0ea4322d4b.txt",
+      "published": "2026-12-18",
+      "date": "2026-12",
+      "discovered_via": "manual",
+      "source_id": "rss:https-openai-com-blog-rss-xml",
+      "source_name": "OpenAI Blog",
+      "source_rank": 73.2,
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "related_claims": [],
+      "corroborating_sources": [],
+      "id": "openai-explains-how-chatgpt-builds-a-custom-inte-f8026b8494",
+      "retrieved_at": "2026-12-27T01:04:11+00:00",
       "needs_review": false,
       "readability": {
         "score": 100,
@@ -1129,6 +1294,81 @@
       "source_name": "Microsoft Research Blog",
       "retrieved_at": "2026-11-14T19:16:13+00:00",
       "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.alignment",
+      "kind": "story",
+      "title": "OpenAI says it is not pursuing full recursive self-improvement",
+      "summary": "OpenAI says it is not pursuing full recursive self-improvement, meaning a closed loop in which AI systems design and train their successors without humans assessing the research. Automating experiments within limits that people set and review does not count as that loop under its definition. Before a new method goes into large-scale training, a human research owner should present the evidence and answer questions from experts. OpenAI also says how to turn measures of human understanding into concrete limits is still an open question.",
+      "lessons": [
+        {
+          "point": "OpenAI states a goal, not a hard limit: researchers should be able to follow the work and decide.",
+          "excerpt": "Our goal is to preserve researchers’ ability to follow the research and make deliberate, informed decisions about advances in capability, even when doing so slows progress.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "A named person must be able to defend a method before it reaches large-scale training.",
+          "excerpt": "But before incorporating a method into large-scale training, a human research owner should present the experimental evidence and answer questions from researchers with relevant expertise.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "OpenAI reports that wordy model output already makes its own work harder to review.",
+          "excerpt": "Internally we are already struggling with models producing verbose, slop writing and artifacts that can make the underlying work harder to evaluate.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "OpenAI says it intends to keep people in charge of building new models, but has not set measurable limits that would slow or pause the work.",
+      "tags": [
+        "recursive-self-improvement",
+        "human-oversight",
+        "safety-case",
+        "alignment",
+        "openai"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Require a human owner who can defend each AI-made change",
+        "detail": "For changes an agent proposes to a critical system, name one person who must explain why the evidence supports the change and what would change their mind before it ships. Reject changes whose owner can only point to the agent's summary."
+      },
+      "scores": {
+        "novelty": 45,
+        "relevance": 58,
+        "newness": 24,
+        "credibility": 73.2,
+        "composite": 47.88,
+        "scored_at": "2026-12-27T01:04:12+00:00"
+      },
+      "prior_art": "openai-proposes-us-led-international-technical-s-3e0d21dc73 (2026-09-21) already says recursive self-improvement should not be pursued until it can be done safely; this adds the definition, the human-owner rule and the attestation text.",
+      "verified": true,
+      "verify_note": "Checked by an independent reviewer against the full page text on 2026-12-26; its wording corrections are applied.",
+      "source_url": "https://openai.com/index/preserving-human-understanding",
+      "article_url": "https://openai.com/index/preserving-human-understanding",
+      "raw_path": "data/_raw/preserving-human-understanding-in-the-age-of-sup-4954dd6b79.txt",
+      "published": "2026-12-14",
+      "date": "2026-12",
+      "discovered_via": "manual",
+      "source_id": "rss:https-openai-com-blog-rss-xml",
+      "source_name": "OpenAI Blog",
+      "source_rank": 73.2,
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "related_claims": [],
+      "corroborating_sources": [],
+      "id": "openai-says-it-is-not-pursuing-full-recursive-se-a65ca65cc0",
+      "retrieved_at": "2026-12-27T01:04:11+00:00",
+      "needs_review": true,
       "readability": {
         "score": 100,
         "passed": true,
@@ -2759,6 +2999,81 @@
       "verified": true,
       "id": "github-s-qubot-analytics-agent-learns-between-re-d6a309b671",
       "retrieved_at": "2026-12-26T17:38:53+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "domain": "air.models",
+      "kind": "story",
+      "title": "Anthropic links AI use to faster productivity growth, not higher unemployment",
+      "summary": "Anthropic's December Economic Index finds that since 2025, annual productivity growth sped up by 6 percentage points more in the most AI-exposed quarter of US industries than in the others. The authors say AI is probably not the only cause, and estimate that it adds 0.3 to 1 percentage points a year to US labor productivity growth. Unemployment and pay show no visible effect so far, but the report cites falling junior employment in AI-exposed jobs and shrinking headcount in exposed industries since 2023. Exposure is measured from Claude usage, so it reflects one vendor's users.",
+      "lessons": [
+        {
+          "point": "The 6-point gap covers only the most exposed quarter of industries; the authors settle on 0.3 to 1 point across the economy.",
+          "excerpt": "Weighing the evidence, we arrive at a cautious estimate of 0.3–1 percentage points per year in additional US labor productivity growth due to AI since 2025 (see Appendix A).",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "The start date was chosen partly by looking at the data, which weakens the result.",
+          "excerpt": "One caveat with this analysis is that we chose to focus on growth since 2025 in part by looking at the data; earlier start dates show smaller breaks from trend (Appendix A).",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Much of the use outside software jobs is still computing work.",
+          "excerpt": "For example, 34% of sales workers’ work conversations pertain to computing tasks, whereas just 6% involve actual sales tasks.",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Productivity is rising faster where AI is used most, but Anthropic credits AI with only part of it and sees no visible effect on unemployment or pay.",
+      "tags": [
+        "economic-index",
+        "productivity",
+        "labor-market",
+        "anthropic",
+        "survey"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Quote the cautious estimate, not the headline gap",
+        "detail": "When you make a business case for AI, use the authors' economy-wide estimate of 0.3 to 1 point a year. The 6-point figure covers only the most exposed quarter of industries and also reflects other causes. Measure your own team's output before and after adoption instead of relying on self-reported gains."
+      },
+      "scores": {
+        "novelty": 50,
+        "relevance": 36,
+        "newness": 24,
+        "credibility": 75.0,
+        "composite": 43.05,
+        "scored_at": "2026-12-27T01:04:12+00:00"
+      },
+      "prior_art": "The nearest pool entries are Anthropic's Economics team page and its working papers 2026-03 and 2026-04 (both published December 2026); no earlier Economic Index report is held.",
+      "verified": true,
+      "verify_note": "Checked by an independent reviewer against the full page text on 2026-12-26; its wording corrections are applied.",
+      "source_url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "article_url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "raw_path": "data/_raw/anthropic-economic-index-report-undercurrents-0d761f8c85.txt",
+      "published": "2026-12-15",
+      "date": "2026-12",
+      "discovered_via": "manual",
+      "source_id": "research_index:https-www-anthropic-com-research",
+      "source_name": "Anthropic Research",
+      "source_rank": 75.0,
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "related_claims": [],
+      "corroborating_sources": [],
+      "id": "anthropic-links-ai-use-to-faster-productivity-gr-08f80bc846",
+      "retrieved_at": "2026-12-27T01:04:11+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,

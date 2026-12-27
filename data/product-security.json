@@ -9610,6 +9610,82 @@
       "grounding_score": 1.0
     },
     {
+      "topic": "product-security",
+      "domain": "ps.detection-response",
+      "kind": "story",
+      "title": "OpenAI banned nearly 10,000 accounts over election interference attempts",
+      "summary": "OpenAI's report on the 2026 elections says attempts to use its products for election interference or related cyber activity led to nearly 10,000 account bans worldwide, most of them outside the US. Newer tactics included scouting election systems for vulnerabilities and forging voter identity documents. Only one influence operation found before the US election, the Iran-origin \"Bogus Bylines\", appeared to reach a wider audience. The numbers are OpenAI's own, and a ban does not mean the model helped.",
+      "lessons": [
+        {
+          "point": "Bans count attempts, so the total says little about how much harm the model enabled.",
+          "excerpt": "A ban does not imply that bad actors successfully obtained assistance from our platform to compromise ongoing elections, and when appropriate, we notified relevant law enforcement.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Attackers move between AI providers, so one provider's block does not end a campaign.",
+          "excerpt": "It is proving increasingly important as we observe bad actors switching back and forth between AI providers or generating content for distribution on multiple social platforms.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Some users tried to use AI to look for weaknesses in election systems, as well as to mislead voters.",
+          "excerpt": "vulnerability scouting across elections systems and administration protocols",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "OpenAI says a ban does not mean its model helped, and only one operation it found before the election appeared to reach a wider audience.",
+      "tags": [
+        "elections",
+        "influence-operations",
+        "account-bans",
+        "deepfakes",
+        "threat-intelligence",
+        "openai"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Share abuse signals across providers and count attempts apart from harm",
+        "detail": "If you run an AI product, record blocked attempts and successful misuse as separate numbers, and agree with peer platforms how to share account and content signals, because the same actors move between services."
+      },
+      "scores": {
+        "novelty": 40,
+        "relevance": 45,
+        "newness": 24,
+        "credibility": 73.2,
+        "composite": 42.48,
+        "scored_at": "2026-12-27T01:04:12+00:00"
+      },
+      "prior_art": "The pool already holds Anthropic's report that Claude election misuse stayed rare during the 2026 midterms (2026-12-03).",
+      "verified": true,
+      "verify_note": "Checked by an independent reviewer against the full page text on 2026-12-26; its wording corrections are applied.",
+      "source_url": "https://openai.com/index/global-post-election-report",
+      "article_url": "https://openai.com/index/global-post-election-report",
+      "raw_path": "data/_raw/global-post-election-report-60440ad729.txt",
+      "published": "2026-12-17",
+      "date": "2026-12",
+      "discovered_via": "manual",
+      "source_id": "rss:https-openai-com-blog-rss-xml",
+      "source_name": "OpenAI Blog",
+      "source_rank": 73.2,
+      "source_topics": [
+        "ai-research",
+        "ai-security"
+      ],
+      "related_claims": [],
+      "corroborating_sources": [],
+      "id": "openai-banned-nearly-10-000-accounts-over-electi-478bf585ec",
+      "retrieved_at": "2026-12-27T01:04:11+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "id": "a-proof-of-fermat-s-last-theorem-that-fits-the-m-f749a64a84",
       "article_url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",
       "source_url": "https://blog.trailofbits.com/2026/09/09/a-proof-of-fermats-last-theorem-that-fits-the-margin/",

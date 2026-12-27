@@ -63,6 +63,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Citizen Lab links a WeChat zero-click Android exploit to Candiru](https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/)**
 - **[Microsoft confirms attackers exploit IIS2Bleed HTTP.sys flaw to steal ASP.NET keys](https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/)**
 - **[Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories](https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186)**
+- **[OpenAI banned nearly 10,000 accounts over election interference attempts](https://openai.com/index/global-post-election-report)**
 - **[PHP fixes two critical Apache mod_php remote code execution flaws](https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/)**
 - **[Imperva says its protections cover two PHP vulnerabilities](https://www.imperva.com/blog/imperva-protects-against-cve-2026-151070-and-cve-2026-151113-php-vulnerabilities/)**
 - **[Drupal core access-control flaw CVE-2026-154269 is exploited in the wild](https://nvd.nist.gov/vuln/detail/CVE-2026-154269)**

@@ -12,7 +12,7 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 **🔬 Latest research**
 
-- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 67.15
+- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 66.9
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.
 - **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 63.75
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.
@@ -126,7 +126,7 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **coding-agents** (🔺 rising) — 33 findings from 18 sources since 2026-07-21.
+- **coding-agents** (🔺 rising) — 34 findings from 18 sources since 2026-07-21.
 - **opinion** (🔺 rising) — 21 findings from 10 sources since 2026-10-25.
 - **video** (🔺 rising) — 9 findings from 2 sources since 2026-10-28.
 

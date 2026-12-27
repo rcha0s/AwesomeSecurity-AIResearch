@@ -52,7 +52,8 @@ def resolve_text(args: argparse.Namespace) -> tuple[str, bool]:
 
 def build_candidate(args: argparse.Namespace, text: str) -> dict:
     url = args.url or ""
-    title = args.title or (text.splitlines()[0][:120] if text else "Untitled resource")
+    first = text.splitlines()[0].removeprefix("Title:").strip() if text else ""  # reader header
+    title = args.title or first[:120] or "Untitled resource"
     cand_id = c.make_id(title, c.normalize_url(url) or title)
     raw_path = c.write_raw(cand_id, text) if text else None
     topic = None if args.topic == "auto" else args.topic

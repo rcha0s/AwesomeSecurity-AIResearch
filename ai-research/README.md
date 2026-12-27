@@ -11,9 +11,13 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Anthropic pilots a 14-day pause on capabilities research with Model 8](https://www.anthropic.com/news/piloting-a-speed-limit)**
 - **[Anthropic publishes two reports on how it trains and evaluates Claude alignment](https://www.anthropic.com/research/aligning-claude)**
 - **[Anthropic releases version 2 of Claude's constitution with multi-agent guidance](https://www.anthropic.com/news/updating-claudes-constitution)**
+- **[OpenAI finds researchers often miss the decisions their coding agents make](https://openai.com/index/human-oversight-of-ai-research)**
+- **[OpenAI explains how ChatGPT builds a custom interface for each answer](https://openai.com/index/how-we-built-intelligent-ui)**
 - **[Anthropic will block LLM pretraining research in its next Opus model](https://www.anthropic.com/news/expanding-safeguards-ai-research)**
 - **[OpenAI models write and tune inference kernels for new Etched chips](https://openai.com/index/faster-inference-with-etched)**
 - **[Anthropic working paper studies how scientists use Claude across 207,000 sessions](https://www.anthropic.com/research/working-papers/2026-05)**
+- **[Anthropic links AI use to faster productivity growth, not higher unemployment](https://www.anthropic.com/research/economic-index-december-2026-report)**
+- **[OpenAI says it is not pursuing full recursive self-improvement](https://openai.com/index/preserving-human-understanding)**
 - **[Claude Code now starts auto-compact in the background](https://x.com/ClaudeDevs/status/2132513194094846332)**
 - **[Anthropic economic model projects AI capability index above 300 by 2028](https://www.anthropic.com/research/working-papers/2026-04)**
 - **[Anthropic raises misalignment risk to low and AI R&D risk to uncertain](https://www.anthropic.com/news/risk-report-updates)**

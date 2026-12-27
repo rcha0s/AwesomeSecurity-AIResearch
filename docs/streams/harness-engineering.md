@@ -6,7 +6,7 @@ _Generated 2026-12-27 from the claim ledger, the pools and the archive of [Aweso
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 11 vetted findings, 19 worth a look.
+33 live claims, 13 vetted findings, 19 worth a look.
 
 - [Standing resources](#resources): 2 resources
 - [Cost efficiency](#cost-efficiency): 11 claims, 10 findings
@@ -14,10 +14,10 @@ This page is meant to be fetched by an agent harness, like [efficiency.md](https
 - [Speed and latency](#speed-latency): 0 claims, 1 finding
 - [Reliability and recovery](#reliability): 0 claims, 1 finding
 - [Context and memory](#context-memory): 5 claims, 2 findings
-- [Tools and interfaces](#tools-interfaces): 3 claims, 2 findings
+- [Tools and interfaces](#tools-interfaces): 3 claims, 3 findings
 - [Orchestration and multi-agent](#orchestration): 0 claims, 1 finding
 - [Evaluating harnesses](#harness-evals): 2 claims, 6 findings
-- [Harness design](#harness-design): 6 claims, 5 findings
+- [Harness design](#harness-design): 6 claims, 6 findings
 
 <a id="resources"></a>
 
@@ -526,8 +526,11 @@ For structured model OUTPUT, constrained decoding gives the lowest token usage a
 Evidence, newest first:
 - supports: [Token-Oriented Object Notation vs JSON: A Benchmark of Plain and Constrained Decoding Generation](https://arxiv.org/abs/2603.03306) (2026-02-08)
 
-**New research** (1)
+**New research** (2)
 
+- **[OpenAI explains how ChatGPT builds a custom interface for each answer](https://openai.com/index/how-we-built-intelligent-ui)** · 2026-12-18 · OpenAI Blog
+  To let a model generate interfaces, give it familiar syntax and good defaults, sandbox what it writes, and try to leak data out of it.
+  Try: Sandbox model-written interface code and allow few actions. If your product renders model-written HTML or JavaScript, run it in a sandboxed iframe or separate runtime with no page privileges and no network access, and pass results back through a short allowlist of actions. Test it by asking the model to read page data and send it to an outside address.
 - **[GRSE credits multi-agent skills by contrasting repeated runs, not presence](https://arxiv.org/abs/2610.27227)** · 2026-10-19 · Hugging Face Daily Papers
   If your harness edits skills automatically, assign credit by comparing repeated runs (group-relative), not by co-occurrence with success, or harmful skills will survive.
   Try: Group-relative credit check before promoting or retiring a skill. For each candidate skill edit, run the same task batch N times with and without the skill (same seeds and library otherwise). Use the outcome difference as the skill's credit, and require a consistent sign before committing. Include deliberately harmful skills as canaries to confirm the credit signal flags them.
@@ -697,11 +700,14 @@ Evidence, newest first:
 - supports: [When History Lies: Evaluating and Improving Tool Use under Misleading Multi-Turn Histories](https://arxiv.org/abs/2608.06057) (2026-08-06) Misleading multi-turn history flips 32.1% of otherwise-correct tool decisions.
 - supports: [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) (2025-05-09) 15 LLMs drop 39% on average from single- to multi-turn; the reasoning models (o3, DeepSeek-R1) deteriorate the same way.
 
-**New research** (1)
+**New research** (2)
 
 - **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://www.anthropic.com/research/ai-changing-ai-research)** · 2026-12-21 · Anthropic Research
   Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.
   Try: Track which of six ingredients your agents lack. For your own agent workflows, sample a few runs per workflow and mark where a person had to supply initiative, remit, access, context, capability or authority. Use the result to decide which gap (often access or release authority, a policy choice) to close first, and count output as done only when it was finished and used.
+- **[OpenAI finds researchers often miss the decisions their coding agents make](https://openai.com/index/human-oversight-of-ai-research)** · 2026-12-18 · OpenAI Blog
+  Do not rely on an agent's closing summary or your own sense of control: make it list each design decision so you can check them.
+  Try: Make your agent keep a decision log and check it. Tell your coding agent to write every choice that changes what is tested or shipped (dropped data, changed metric, swapped dependency) to a DECISIONS file as it works, with the alternative it rejected. Then compare that file with the diff on five recent sessions and count the decisions it left out.
 
 **Worth a look** (4)
 

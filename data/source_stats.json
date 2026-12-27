@@ -52,7 +52,7 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 43,
+    "ingested": 44,
     "curated": 8
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -156,8 +156,8 @@
     "curated": 2
   },
   "rss:https-openai-com-blog-rss-xml": {
-    "ingested": 32,
-    "curated": 1
+    "ingested": 36,
+    "curated": 3
   },
   "rss:https-portswigger-net-research-rss": {
     "ingested": 11,

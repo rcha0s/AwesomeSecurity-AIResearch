@@ -16858,6 +16858,33 @@
     },
     {
       "topic": "product-security",
+      "tag": "deepfakes",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "Citizen Lab tells Canada AI worsens cross-border gendered state repression",
+          "url": "https://citizenlab.ca/submissions-to-standing-committee-on-the-status-of-women-study-on-the-impacts-of-ai-on-women/",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI banned nearly 10,000 accounts over election interference attempts",
+          "url": "https://openai.com/index/global-post-election-report",
+          "date": "2026-12-17",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "emergency-mitigation",
       "count": 2,
       "recent": 2,
@@ -29989,12 +30016,12 @@
     {
       "topic": "ai-research",
       "tag": "coding-agents",
-      "count": 33,
-      "recent": 13,
+      "count": 34,
+      "recent": 14,
       "baseline": 3.4,
       "state": "rising",
-      "excess": 9.6,
-      "momentum": 9.6,
+      "excess": 10.6,
+      "momentum": 10.6,
       "sources": 18,
       "first_seen": "2026-07-21",
       "last_seen": "2026-12-19",
@@ -30003,6 +30030,12 @@
           "title": "Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens",
           "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
           "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI finds researchers often miss the decisions their coding agents make",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "date": "2026-12-18",
           "fresh": true
         },
         {
@@ -30576,6 +30609,144 @@
     },
     {
       "topic": "ai-research",
+      "tag": "alignment",
+      "count": 11,
+      "recent": 6,
+      "baseline": 0.9,
+      "state": "rising",
+      "excess": 5.1,
+      "momentum": 5.1,
+      "sources": 6,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "Anthropic releases version 2 of Claude's constitution with multi-agent guidance",
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI says it is not pursuing full recursive self-improvement",
+          "url": "https://openai.com/index/preserving-human-understanding",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic raises misalignment risk to low and AI R&D risk to uncertain",
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic finds pretraining data contributes to model misalignment and urges filtering",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic says pretraining loss alone is a poor pacing limit",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI outlines three ways it measures model alignment and their limits",
+          "url": "https://openai.com/index/how-we-measure-alignment",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic's Alignment team page lists earlier posts and reports no new finding",
+          "url": "https://www.anthropic.com/research/team/alignment",
+          "date": "2026-11-24",
+          "fresh": false
+        },
+        {
+          "title": "Study finds child-safety alignment fails more on requests without harm cues",
+          "url": "http://arxiv.org/abs/2611.26965v1",
+          "date": "2026-11-20",
+          "fresh": false
+        },
+        {
+          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
+          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
+          "date": "2026-11-16",
+          "fresh": false
+        },
+        {
+          "title": "Counterfactual Simulation Training for Chain-of-Thought Faithfulness",
+          "url": "https://arxiv.org/abs/2602.20710",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Alignment has a Fantasia Problem",
+          "url": "https://arxiv.org/abs/2604.21827",
+          "date": "2026-08-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "recursive-self-improvement",
+      "count": 7,
+      "recent": 5,
+      "baseline": 0.3,
+      "state": "rising",
+      "excess": 4.7,
+      "momentum": 4.7,
+      "sources": 5,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "Anthropic pilots a 14-day pause on capabilities research with Model 8",
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI says it is not pursuing full recursive self-improvement",
+          "url": "https://openai.com/index/preserving-human-understanding",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic economic model projects AI capability index above 300 by 2028",
+          "url": "https://www.anthropic.com/research/working-papers/2026-04",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic authors model AI progress accelerating past index 300 by 2028",
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "UK AI Security Institute primer says AI research automation could outpace oversight",
+          "url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "Sean Goedecke argues Astra's weight editing matches what a skilled researcher would do",
+          "url": "https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/",
+          "date": "2026-11-02",
+          "fresh": false
+        },
+        {
+          "title": "OpenAI proposes US-led international technical standards for frontier AI",
+          "url": "https://openai.com/index/building-standards-next-phase-ai",
+          "date": "2026-09-21",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "mcp",
       "count": 16,
       "recent": 6,
@@ -30846,81 +31017,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "alignment",
-      "count": 10,
-      "recent": 5,
-      "baseline": 0.9,
-      "state": "rising",
-      "excess": 4.1,
-      "momentum": 4.1,
-      "sources": 6,
-      "first_seen": "2026-08-10",
-      "last_seen": "2026-12-21",
-      "members": [
-        {
-          "title": "Anthropic releases version 2 of Claude's constitution with multi-agent guidance",
-          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic raises misalignment risk to low and AI R&D risk to uncertain",
-          "url": "https://www.anthropic.com/news/risk-report-updates",
-          "date": "2026-12-10",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic finds pretraining data contributes to model misalignment and urges filtering",
-          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic says pretraining loss alone is a poor pacing limit",
-          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI outlines three ways it measures model alignment and their limits",
-          "url": "https://openai.com/index/how-we-measure-alignment",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic's Alignment team page lists earlier posts and reports no new finding",
-          "url": "https://www.anthropic.com/research/team/alignment",
-          "date": "2026-11-24",
-          "fresh": false
-        },
-        {
-          "title": "Study finds child-safety alignment fails more on requests without harm cues",
-          "url": "http://arxiv.org/abs/2611.26965v1",
-          "date": "2026-11-20",
-          "fresh": false
-        },
-        {
-          "title": "OpenAI signs Apollo, METR, Transluce and Goodfire for embedded safety assessments",
-          "url": "https://openai.com/index/our-first-phase-of-embedded-assessments",
-          "date": "2026-11-16",
-          "fresh": false
-        },
-        {
-          "title": "Counterfactual Simulation Training for Chain-of-Thought Faithfulness",
-          "url": "https://arxiv.org/abs/2602.20710",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Alignment has a Fantasia Problem",
-          "url": "https://arxiv.org/abs/2604.21827",
-          "date": "2026-08-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "token-cost",
       "count": 11,
       "recent": 5,
@@ -31126,57 +31222,6 @@
           "url": "https://www.anthropic.com/news/policy",
           "date": null,
           "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "recursive-self-improvement",
-      "count": 6,
-      "recent": 4,
-      "baseline": 0.3,
-      "state": "rising",
-      "excess": 3.7,
-      "momentum": 3.7,
-      "sources": 5,
-      "first_seen": "2026-09-21",
-      "last_seen": "2026-12-21",
-      "members": [
-        {
-          "title": "Anthropic pilots a 14-day pause on capabilities research with Model 8",
-          "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic economic model projects AI capability index above 300 by 2028",
-          "url": "https://www.anthropic.com/research/working-papers/2026-04",
-          "date": "2026-12-10",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic authors model AI progress accelerating past index 300 by 2028",
-          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
-          "date": "2026-12-10",
-          "fresh": true
-        },
-        {
-          "title": "UK AI Security Institute primer says AI research automation could outpace oversight",
-          "url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "Sean Goedecke argues Astra's weight editing matches what a skilled researcher would do",
-          "url": "https://www.seangoedecke.com/llms-are-not-superhuman-at-reading-and-writing-neural-network-weights/",
-          "date": "2026-11-02",
-          "fresh": false
-        },
-        {
-          "title": "OpenAI proposes US-led international technical standards for frontier AI",
-          "url": "https://openai.com/index/building-standards-next-phase-ai",
-          "date": "2026-09-21",
-          "fresh": false
         }
       ]
     },
@@ -31933,6 +31978,51 @@
           "url": "https://www.anthropic.com/news/models",
           "date": null,
           "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "human-oversight",
+      "count": 5,
+      "recent": 3,
+      "baseline": 0.3,
+      "state": "rising",
+      "excess": 2.7,
+      "momentum": 2.7,
+      "sources": 3,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "Anthropic reports its researchers' agent spend grew about 100 times in 2026",
+          "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI finds researchers often miss the decisions their coding agents make",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "date": "2026-12-18",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI says it is not pursuing full recursive self-improvement",
+          "url": "https://openai.com/index/preserving-human-understanding",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Fowler links CodeScene study on code health and agent review cost",
+          "url": "https://martinfowler.com/fragments/2026-11-20.html",
+          "date": "2026-11-20",
+          "fresh": false
+        },
+        {
+          "title": "OpenAI proposes US-led international technical standards for frontier AI",
+          "url": "https://openai.com/index/building-standards-next-phase-ai",
+          "date": "2026-09-21",
+          "fresh": false
         }
       ]
     },
@@ -33009,6 +33099,39 @@
     },
     {
       "topic": "ai-research",
+      "tag": "streaming",
+      "count": 3,
+      "recent": 2,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 1.8,
+      "momentum": 1.8,
+      "sources": 3,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-12-18",
+      "members": [
+        {
+          "title": "OpenAI explains how ChatGPT builds a custom interface for each answer",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "date": "2026-12-18",
+          "fresh": true
+        },
+        {
+          "title": "TileStream cuts visual tokens 2.5-3.5x for offline and streaming video",
+          "url": "https://arxiv.org/abs/2612.24502",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "wanmol/goal-flow",
+          "url": "https://github.com/wanmol/goal-flow",
+          "date": "2026-08-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "video-generation",
       "count": 3,
       "recent": 2,
@@ -33513,6 +33636,45 @@
     },
     {
       "topic": "ai-research",
+      "tag": "token-efficiency",
+      "count": 4,
+      "recent": 2,
+      "baseline": 0.3,
+      "state": "rising",
+      "excess": 1.7,
+      "momentum": 1.7,
+      "sources": 4,
+      "first_seen": "2026-10-18",
+      "last_seen": "2026-12-18",
+      "members": [
+        {
+          "title": "OpenAI explains how ChatGPT builds a custom interface for each answer",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "date": "2026-12-18",
+          "fresh": true
+        },
+        {
+          "title": "Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "date": "2026-12-18",
+          "fresh": true
+        },
+        {
+          "title": "Token-Goat hooks coding agents to cut repeat reads and bulky tool output",
+          "url": "https://github.com/DFKHelper/token-goat",
+          "date": "2026-11-04",
+          "fresh": false
+        },
+        {
+          "title": "HybridAgent reasons in latent space and calls tools in text",
+          "url": "https://arxiv.org/abs/2610.18861",
+          "date": "2026-10-18",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "unlearning",
       "count": 4,
       "recent": 2,
@@ -33693,6 +33855,57 @@
     },
     {
       "topic": "ai-research",
+      "tag": "codex",
+      "count": 6,
+      "recent": 2,
+      "baseline": 0.7,
+      "state": "rising",
+      "excess": 1.3,
+      "momentum": 1.3,
+      "sources": 5,
+      "first_seen": "2026-07-22",
+      "last_seen": "2026-12-18",
+      "members": [
+        {
+          "title": "OpenAI finds researchers often miss the decisions their coding agents make",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "date": "2026-12-18",
+          "fresh": true
+        },
+        {
+          "title": "Theo reports Antigravity passed Codex in T3 Code message share",
+          "url": "https://x.com/theo/status/2130261204883165336",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI finds agents score worse on safety evals than in production",
+          "url": "https://alignment.openai.com/eval-production-behavior-gap/",
+          "date": "2026-11-03",
+          "fresh": false
+        },
+        {
+          "title": "How we use /goal to find bugs in Patch the Planet",
+          "url": "https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
+          "date": "2026-07-28",
+          "fresh": false
+        },
+        {
+          "title": "Scientific computing in the age of agentic AI",
+          "url": "https://openai.com/index/scientific-computing-agentic-ai",
+          "date": "2026-07-28",
+          "fresh": false
+        },
+        {
+          "title": "Server-side encrypted compaction: porting Codex's Responses-API compaction protocol into other harnesses (Pi)",
+          "url": "https://github.com/algal/pi-openai-server-compaction",
+          "date": "2026-07-22",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "sandboxing",
       "count": 6,
       "recent": 2,
@@ -33794,6 +34007,63 @@
         {
           "title": "Adaptive Arena-based Contestable Argumentative Network-of-Experts for Open-Ended Care Plan Coordination",
           "url": "https://arxiv.org/abs/2608.05391",
+          "date": "2026-08-07",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "survey",
+      "count": 7,
+      "recent": 2,
+      "baseline": 0.9,
+      "state": "rising",
+      "excess": 1.1,
+      "momentum": 1.1,
+      "sources": 5,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-18",
+      "members": [
+        {
+          "title": "OpenAI finds researchers often miss the decisions their coding agents make",
+          "url": "https://openai.com/index/human-oversight-of-ai-research",
+          "date": "2026-12-18",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic links AI use to faster productivity growth, not higher unemployment",
+          "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "Bengio and collaborators publish a 182-page survey on mechanistic interpretability",
+          "url": "https://x.com/askalphaxiv/status/2119836067591573781",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Survey maps how self-improving AI systems can fake gains or lose safeguards",
+          "url": "https://arxiv.org/abs/2610.35193",
+          "date": "2026-10-27",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic staff, unlike most US adults, expect Nobel-level AI discovery by 2030",
+          "url": "https://www.anthropic.com/research/ai-expectations-gap",
+          "date": "2026-10-16",
+          "fresh": false
+        },
+        {
+          "title": "Survey of adversarial attacks that degrade Vision Transformer efficiency",
+          "url": "https://arxiv.org/abs/2608.05217",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "When Agentic AI Meets Integrated Sensing and Communication",
+          "url": "https://arxiv.org/abs/2608.05792",
           "date": "2026-08-07",
           "fresh": false
         }
@@ -35685,51 +35955,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "codex",
-      "count": 5,
-      "recent": 1,
-      "baseline": 0.7,
-      "state": "steady",
-      "excess": 0.3,
-      "momentum": 0.0,
-      "sources": 5,
-      "first_seen": "2026-07-22",
-      "last_seen": "2026-12-08",
-      "members": [
-        {
-          "title": "Theo reports Antigravity passed Codex in T3 Code message share",
-          "url": "https://x.com/theo/status/2130261204883165336",
-          "date": "2026-12-08",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI finds agents score worse on safety evals than in production",
-          "url": "https://alignment.openai.com/eval-production-behavior-gap/",
-          "date": "2026-11-03",
-          "fresh": false
-        },
-        {
-          "title": "How we use /goal to find bugs in Patch the Planet",
-          "url": "https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
-          "date": "2026-07-28",
-          "fresh": false
-        },
-        {
-          "title": "Scientific computing in the age of agentic AI",
-          "url": "https://openai.com/index/scientific-computing-agentic-ai",
-          "date": "2026-07-28",
-          "fresh": false
-        },
-        {
-          "title": "Server-side encrypted compaction: porting Codex's Responses-API compaction protocol into other harnesses (Pi)",
-          "url": "https://github.com/algal/pi-openai-server-compaction",
-          "date": "2026-07-22",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "cost-efficiency",
       "count": 5,
       "recent": 1,
@@ -36111,6 +36336,45 @@
     },
     {
       "topic": "ai-research",
+      "tag": "sandbox",
+      "count": 4,
+      "recent": 1,
+      "baseline": 0.5,
+      "state": "steady",
+      "excess": 0.5,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-12-18",
+      "members": [
+        {
+          "title": "OpenAI explains how ChatGPT builds a custom interface for each answer",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "date": "2026-12-18",
+          "fresh": true
+        },
+        {
+          "title": "iFood runs coding agents across 15,000 repositories through an internal API",
+          "url": "https://openai.com/business/customer-stories/ifood",
+          "date": "2026-11-24",
+          "fresh": false
+        },
+        {
+          "title": "Simon Willison's Claude-run review finds webframe fast but rough for scraping",
+          "url": "https://simonwillison.net/2026/Oct/26/webframe-evaluation/",
+          "date": "2026-10-26",
+          "fresh": false
+        },
+        {
+          "title": "OpenAI launches the Agents API in public beta, a hosted Codex harness",
+          "url": "https://openai.com/index/introducing-the-agents-api",
+          "date": "2026-09-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "agentic-coding",
       "count": 3,
       "recent": 1,
@@ -36402,39 +36666,6 @@
           "title": "Kimi K3: Open Frontier Intelligence",
           "url": "https://arxiv.org/abs/2607.24653",
           "date": "2026-08-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "human-oversight",
-      "count": 3,
-      "recent": 1,
-      "baseline": 0.3,
-      "state": "steady",
-      "excess": 0.7,
-      "momentum": 0.0,
-      "sources": 3,
-      "first_seen": "2026-09-21",
-      "last_seen": "2026-12-21",
-      "members": [
-        {
-          "title": "Anthropic reports its researchers' agent spend grew about 100 times in 2026",
-          "url": "https://www.anthropic.com/research/ai-changing-ai-research",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Fowler links CodeScene study on code health and agent review cost",
-          "url": "https://martinfowler.com/fragments/2026-11-20.html",
-          "date": "2026-11-20",
-          "fresh": false
-        },
-        {
-          "title": "OpenAI proposes US-led international technical standards for frontier AI",
-          "url": "https://openai.com/index/building-standards-next-phase-ai",
-          "date": "2026-09-21",
           "fresh": false
         }
       ]
@@ -36765,39 +36996,6 @@
           "title": "HarnessTax finds harness choice barely moved success but changed cost",
           "url": "https://harnesstax.github.io/",
           "date": "2026-09-16",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "token-efficiency",
-      "count": 3,
-      "recent": 1,
-      "baseline": 0.3,
-      "state": "steady",
-      "excess": 0.7,
-      "momentum": 0.0,
-      "sources": 3,
-      "first_seen": "2026-10-18",
-      "last_seen": "2026-12-18",
-      "members": [
-        {
-          "title": "Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels",
-          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-          "date": "2026-12-18",
-          "fresh": true
-        },
-        {
-          "title": "Token-Goat hooks coding agents to cut repeat reads and bulky tool output",
-          "url": "https://github.com/DFKHelper/token-goat",
-          "date": "2026-11-04",
-          "fresh": false
-        },
-        {
-          "title": "HybridAgent reasons in latent space and calls tools in text",
-          "url": "https://arxiv.org/abs/2610.18861",
-          "date": "2026-10-18",
           "fresh": false
         }
       ]
@@ -37506,33 +37704,6 @@
           "title": "Letting the agent choose when to compact matches fixed-interval summarization cheaply",
           "url": "https://machinelearning.apple.com/research/self-compacting-language-agents",
           "date": "2026-10-12",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "streaming",
-      "count": 2,
-      "recent": 1,
-      "baseline": 0.2,
-      "state": "steady",
-      "excess": 0.8,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-08-10",
-      "last_seen": "2026-12-15",
-      "members": [
-        {
-          "title": "TileStream cuts visual tokens 2.5-3.5x for offline and streaming video",
-          "url": "https://arxiv.org/abs/2612.24502",
-          "date": "2026-12-15",
-          "fresh": true
-        },
-        {
-          "title": "wanmol/goal-flow",
-          "url": "https://github.com/wanmol/goal-flow",
-          "date": "2026-08-10",
           "fresh": false
         }
       ]
@@ -39036,51 +39207,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "survey",
-      "count": 5,
-      "recent": 0,
-      "baseline": 0.9,
-      "state": "quiet",
-      "excess": -0.9,
-      "momentum": 0.0,
-      "sources": 4,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-11-09",
-      "members": [
-        {
-          "title": "Bengio and collaborators publish a 182-page survey on mechanistic interpretability",
-          "url": "https://x.com/askalphaxiv/status/2119836067591573781",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Survey maps how self-improving AI systems can fake gains or lose safeguards",
-          "url": "https://arxiv.org/abs/2610.35193",
-          "date": "2026-10-27",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic staff, unlike most US adults, expect Nobel-level AI discovery by 2030",
-          "url": "https://www.anthropic.com/research/ai-expectations-gap",
-          "date": "2026-10-16",
-          "fresh": false
-        },
-        {
-          "title": "Survey of adversarial attacks that degrade Vision Transformer efficiency",
-          "url": "https://arxiv.org/abs/2608.05217",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "When Agentic AI Meets Integrated Sensing and Communication",
-          "url": "https://arxiv.org/abs/2608.05792",
-          "date": "2026-08-07",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "agents-md",
       "count": 4,
       "recent": 0,
@@ -40452,39 +40578,6 @@
           "title": "Amazon Science covers third-party review of AI safety testing, body not captured",
           "url": "https://www.amazon.science/blog/strengthening-ai-safety-evaluation-through-independent-third-party-review",
           "date": "2026-10-20",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "sandbox",
-      "count": 3,
-      "recent": 0,
-      "baseline": 0.5,
-      "state": "quiet",
-      "excess": -0.5,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-11-24",
-      "members": [
-        {
-          "title": "iFood runs coding agents across 15,000 repositories through an internal API",
-          "url": "https://openai.com/business/customer-stories/ifood",
-          "date": "2026-11-24",
-          "fresh": false
-        },
-        {
-          "title": "Simon Willison's Claude-run review finds webframe fast but rough for scraping",
-          "url": "https://simonwillison.net/2026/Oct/26/webframe-evaluation/",
-          "date": "2026-10-26",
-          "fresh": false
-        },
-        {
-          "title": "OpenAI launches the Agents API in public beta, a hosted Codex harness",
-          "url": "https://openai.com/index/introducing-the-agents-api",
-          "date": "2026-09-10",
           "fresh": false
         }
       ]
