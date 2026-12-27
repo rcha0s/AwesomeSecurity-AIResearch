@@ -198,10 +198,35 @@ def test_leftover_first_tier_research_always_gets_a_brief(sandbox, table, monkey
     monkeypatch.setattr(select_batch, "story_signals", lambda pool, *a: [
         held if x["id"].startswith("lab") else None for x in pool
     ])  # fmt: skip
-    c = priority_conf(3, batch_lab_max=1, max_news_per_run=5, batch_news_per_source=5)
-    batch, news, _ = select_batch.select_tiers([*posts, *cands(6)], c, table)
+    # One brief a source elsewhere, and only two briefs in all: these two take them.
+    c = priority_conf(1, batch_lab_max=1, max_news_per_run=2, batch_news_per_source=1)
+    batch, news, _ = select_batch.select_tiers([*cands(6), *posts], c, table)
     got = {x["id"] for x in [*batch, *news] if x["id"].startswith("lab")}
     assert got == {"lab1", "lab2", "lab3"}  # none lost, though the ledger may know them
+
+
+def test_a_post_the_ledger_already_covers_is_not_dealt_again(sandbox, table, monkeypatch):
+    """OpenAI's safety-cases update was judged `update` and has no pool entry, so it came
+    back every day of the window."""
+    post = research(1, "An update on safety cases")
+    ledger = {"stories": {"s": {"sources": [{"url": post["article_url"]}]}}}
+    c = priority_conf(1, max_news_per_run=5)
+    other = [{**x, "source_rank": 90.0} for x in cands(3)]
+    assert select_batch.must_have_lab(post, c, set())
+    monkeypatch.setattr(select_batch.sl, "load_ledger", lambda: ledger)
+    assert not select_batch.must_have_lab(post, c, select_batch.ledger_urls())
+    used = select_batch.Counter()
+    assert select_batch.lab_lane([*other, post], c, 4, used, {id(post)}) == []
+
+
+def test_the_labs_own_post_heads_its_story_over_a_better_ranked_copy(sandbox, table):
+    own = research(1, "OpenAI fixes a critical exploited sandbox escape CVE-2026-1234")
+    copy = lab(2, "OpenAI fixes a critical exploited sandbox escape CVE-2026-1234",
+               "https://wiz.example/blog/x", source_rank=80.0)  # fmt: skip
+    c = priority_conf(3, batch_story_max=2, batch_story_min_rank=0, max_news_per_run=5)
+    batch, news, _ = select_batch.select_tiers([*cands(3), copy, own], c, table)
+    assert "lab1" in {x["id"] for x in [*batch, *news]}
+    assert "lab2" not in {x["id"] for x in [*batch, *news]}  # it is a covering source
 
 
 def test_first_tier_research_survives_an_excluded_term_but_not_a_duplicate(sandbox, monkeypatch):

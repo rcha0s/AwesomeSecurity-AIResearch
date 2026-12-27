@@ -407,9 +407,24 @@ limits:
       - Publication
       - Science
       - Engineering
-    unsorted_terms:       # count only when no feed category says what the post is
-                          # (anthropic.com/news, an uncategorized OpenAI post): "customer
-                          # research" in a marketing post filed under Product does not
+      - Safety
+      - Safety & Alignment
+    business_sections:    # OpenAI categories where unsorted_terms do not count
+      - Product
+      - Startup
+      - Story
+      - OpenAI Academy
+      - Demos
+      - API
+      - Guides
+      - AI Adoption
+      - Webinar
+      - Webinars
+      - Applied AI
+      - ChatGPT
+      - OpenAI on OpenAI
+    unsorted_terms:       # looser words: they count unless the post sits in one of
+                          # business_sections ("customer research" in a marketing post)
       - research
       - evaluation
       - capabilities
@@ -438,8 +453,10 @@ limits:
       - system card
     miss_after_days: 2    # the 3-hourly watch opens an issue for a post still not in the
     miss_window_days: 10  # pipeline this many days after it was published, up to the window
-    miss_max_pages: 20    # most pages that check fetches a run
-  batch_lab_max: 8        # lab lane (select_batch.lab_lane), right after the must-not-miss
+    miss_max_pages: 15    # most pages that check fetches per source a run (it rotates)
+    miss_deadline_s: 240  # ...and the time it may take in all; the job's limit is 15 minutes
+    miss_max_issues: 2    # most "Missed lab post" issues a run, so harness posts keep theirs
+  batch_lab_max: 6        # lab lane (select_batch.lab_lane), right after the must-not-miss
                           # lane: recent posts from the major AI labs (batch_lab_hosts) that
                           # name a security / safety term (batch_lab_terms). Rohan,
                           # 2026-10-24: prioritize OpenAI, Anthropic, Google and the other

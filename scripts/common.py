@@ -932,12 +932,14 @@ def lab_tier(entry: dict, conf: Config) -> str | None:
     return None
 
 
-def lab_research(cand: dict, conf: Config) -> bool:
+def lab_research(cand: dict, conf: Config, loose: bool = True) -> bool:
     """A research post by a first-tier lab, the kind a scan must never miss: it sits
     under a `research_paths` section, its feed files it under one of `sections`, or its
-    title or excerpt names one of `terms`. The looser `unsorted_terms` ("research") count
-    only when no feed category says what the post is: OpenAI's marketing plugin post says
-    "customer research". A product launch or an office opening is not research."""
+    title or excerpt names one of `terms`. The looser `unsorted_terms` ("research",
+    "superintelligence") count too unless the feed files it under `business_sections`:
+    OpenAI's marketing plugin post (Product) says "customer research", while "Preserving
+    human understanding in the age of superintelligence" is filed under Company. With
+    `loose` off they count in the title only: a pool row's text is our own summary."""
     if lab_tier(cand, conf) != "first":
         return False
     labs = conf.limits.get("priority_labs") or {}
@@ -947,8 +949,12 @@ def lab_research(cand: dict, conf: Config) -> bool:
     if sections & set(labs.get("sections") or []):
         return True
     text = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower()
-    loose = [] if sections else labs.get("unsorted_terms") or []
-    return term_hit(text, [*(labs.get("terms") or []), *loose])
+    if term_hit(text, labs.get("terms")):
+        return True
+    if sections & set(labs.get("business_sections") or []):
+        return False
+    title = str(cand.get("title") or "").lower()
+    return term_hit(text if loose else title, labs.get("unsorted_terms"))
 
 
 def _lab_news(entry: dict, conf: Config) -> bool:
@@ -968,9 +974,8 @@ def _lab_news(entry: dict, conf: Config) -> bool:
         return False
     if is_curated(entry, conf) and is_fresh(entry, conf.max_age_days):
         return False
-    # A pool row keeps no feed category, and its text is the takeaway and summary.
     text = f"{entry.get('takeaway') or ''} {entry.get('summary') or ''}"
-    if lab_research({**entry, "excerpt": text}, conf):
+    if lab_research({**entry, "excerpt": text}, conf, loose=False):
         return True
     floor = float((conf.limits.get("priority_labs") or {}).get("next_min_relevance", 0))
     relevance = float((entry.get("scores") or {}).get("relevance") or 0)
@@ -1287,6 +1292,7 @@ def add_candidates(new: list[dict], max_age: int | None = None) -> list[dict]:
         e.get("title", "") for e in all_pool_entries()
     ]
     added: list[dict] = []
+    conf = load_config()
     for cand in new:
         nurl = normalize_url(cand.get("source_url", ""))
         if not nurl or nurl in seen_urls:
@@ -1295,7 +1301,11 @@ def add_candidates(new: list[dict], max_age: int | None = None) -> list[dict]:
         # A backfill stages only what it can date inside its window.
         if not is_fresh(cand, max_age, now=now) or not in_backfill_window(cand):
             continue
-        if any(title_similar(cand.get("title", ""), t) for t in seen_titles):
+        # "GPT-6.3 system card" reads like "GPT-6.2 system card": for Anthropic and OpenAI
+        # research only the same URL is a duplicate.
+        if not lab_research(cand, conf) and any(
+            title_similar(cand.get("title", ""), t) for t in seen_titles
+        ):
             continue
         existing.append(cand)
         added.append(cand)

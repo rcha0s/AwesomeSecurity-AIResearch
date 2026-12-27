@@ -399,7 +399,27 @@ def lab_rescue(dropped: list[dict], conf: c.Config) -> list[dict]:
         return []
     urls = c.known_urls()
     titles = [e.get("title", "") for e in c.all_pool_entries()]
-    return [x for x in picks if not pf.duplicate_of_pool(x, urls, titles)]
+    # For Anthropic and OpenAI research a look-alike title is not a duplicate; a URL is.
+    return [
+        x for x in picks
+        if not pf.duplicate_of_pool(x, urls, [] if c.lab_research(x, conf) else titles)
+    ]  # fmt: skip
+
+
+def ledger_urls() -> set[str]:
+    """Every article URL the story ledger covers: a post the scan already judged, even one
+    folded into another story with no pool entry of its own."""
+    return {
+        c.normalize_url(str(src.get("url") or ""))
+        for story in (sl.load_ledger().get("stories") or {}).values()
+        for src in story.get("sources") or []
+    }
+
+
+def must_have_lab(cand: dict, conf: c.Config, judged: set[str]) -> bool:
+    """Anthropic or OpenAI research no scan has judged yet (`judged`: `ledger_urls`)."""
+    url = c.normalize_url(str(cand.get("article_url") or cand.get("source_url") or ""))
+    return url not in judged and c.lab_research(cand, conf)
 
 
 def lab_lane(
@@ -412,9 +432,12 @@ def lab_lane(
 
     Order (Rohan, 2026-12-26): Anthropic and OpenAI research first, with no per-source
     cap, no deny list and no "the ledger may know this story" skip (the scan's judge
-    decides that); then the other frontier labs; then the rest of `batch_lab_hosts`."""
+    decides that, once: a URL the ledger already covers is not dealt again); then the other frontier labs; then the rest of `batch_lab_hosts`.
+    """
     days = int(setting(conf, "batch_story_days"))
-    first = [x for x in ranked if c.lab_research(x, conf) and recent(x, days)][: max(0, limit)]
+    judged = ledger_urls()
+    first = [x for x in ranked if must_have_lab(x, conf, judged) and recent(x, days)]
+    first = first[: max(0, limit)]
     taken = {id(x) for x in first}
     eligible = [
         x for x in ranked
@@ -628,8 +651,13 @@ def story_lane(
     order = sorted(range(len(found)), key=lambda i: not why_hot[i])  # stable
     for i in order:
         group = found[i]
-        by_trust = sorted(
-            group, key=lambda k: (-(pool[k].get("source_rank") or 0), pos[id(pool[k])])
+        by_trust = sorted(  # the lab's own post stands for its story, not a write-up of it
+            group,
+            key=lambda k: (
+                not c.lab_research(pool[k], conf),
+                -(pool[k].get("source_rank") or 0),
+                pos[id(pool[k])],
+            ),
         )
         open_heads = [k for k in by_trust if used[source_key(pool[k])] < per_source]
         lead = group_signal(sigs, group)
@@ -834,12 +862,13 @@ NEWS_ORDER = ("story", "priority", "standard", "marker", "lab", "efficiency")  #
 
 
 def news_reason(
-    cand: dict, sig: nw.Signal | None, group: tuple | None, conf: c.Config
+    cand: dict, sig: nw.Signal | None, group: tuple | None, conf: c.Config, must: bool = False
 ) -> str | None:
-    """Why a candidate the deep batch left over is relevant news, else None."""
+    """Why a candidate the deep batch left over is relevant news, else None. `must`: it is
+    a first-tier lab's research post no scan has judged (`must_have_lab`)."""
     if not recent(cand, int(setting(conf, "batch_story_days"))):
         return None
-    if lab_on(conf) and c.lab_research(cand, conf):
+    if must:
         return "lab"  # Anthropic and OpenAI research always gets at least a brief
     if c.news_denylist_hit(cand):
         return None
@@ -875,11 +904,16 @@ def news_tier(left: list[dict], sig_of: dict, groups: dict, conf: c.Config) -> l
     limit = max(0, int(setting(conf, "max_news_per_run")))
     if not limit:
         return []
-    found = [(news_reason(x, sig_of.get(id(x)), groups.get(id(x)), conf), x) for x in left]
+    judged = ledger_urls() if lab_on(conf) else set()
+    must = {id(x) for x in left if lab_on(conf) and must_have_lab(x, conf, judged)}
+    found = [
+        (news_reason(x, sig_of.get(id(x)), groups.get(id(x)), conf, id(x) in must), x)
+        for x in left
+    ]  # fmt: skip
     order = {r: i for i, r in enumerate(NEWS_ORDER)}
     picks = sorted(  # stable; Anthropic and OpenAI research ahead of every reason
         ((r, x) for r, x in found if r),
-        key=lambda rx: (not c.lab_research(rx[1], conf), order[rx[0]]),
+        key=lambda rx: (id(rx[1]) not in must, order[rx[0]]),
     )
     per_source = max(1, int(setting(conf, "batch_news_per_source")))
     used: Counter = Counter()
@@ -887,7 +921,7 @@ def news_tier(left: list[dict], sig_of: dict, groups: dict, conf: c.Config) -> l
     for reason, cand in picks:
         if len(out) >= limit:
             break
-        if used[source_key(cand)] >= per_source:
+        if used[source_key(cand)] >= per_source and id(cand) not in must:
             continue
         used[source_key(cand)] += 1
         out.append(news_entry(cand, reason, sig_of.get(id(cand)), groups.get(id(cand)), conf))

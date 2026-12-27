@@ -51,7 +51,6 @@ import ingest_sitemap as ism
 import requests
 import select_batch as sb
 import sources_registry as sr
-import story_ledger as sl
 
 HN_URL = "https://hn.algolia.com/api/v1/search_by_date"
 ORG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,38}$")  # a GitHub login: it becomes a path
@@ -64,6 +63,7 @@ KEY_RE = re.compile(
 DEFAULT_DAYS = 3
 DEFAULT_MAX = 5
 DEFAULT_DAILY_MAX = 10
+DEFAULT_MISSED_MAX = 2
 
 
 def watch_sources(conf: c.Config) -> list[dict]:
@@ -120,6 +120,12 @@ def key_for(url: str) -> str:
     return hashlib.sha256(ident(url).encode()).hexdigest()[:16]
 
 
+def missed_key(url: str) -> str:
+    """Its own key: the "Harness:" issue a post got on day 0 ("the next scan ingests it")
+    must not silence the "Missed lab post" issue when the scan then did not."""
+    return hashlib.sha256(f"missed:{ident(url)}".encode()).hexdigest()[:16]
+
+
 def swamps(cand: dict) -> bool:
     """A GitHub repo or a Hacker News item: their volume would swamp the watch. Not
     github.blog, which newsworthy.publisher also files under GitHub."""
@@ -157,7 +163,7 @@ def detect(cands: list[dict], conf: c.Config, known: set[str]) -> list[dict]:
         seen.add(nurl)
         out.append(
             {
-                "key": key_for(url),
+                "key": missed_key(url) if lab else key_for(url),
                 "title": inert(cand.get("title")),
                 "url": url,
                 "source": inert(cand.get("source_name")),
@@ -326,8 +332,14 @@ def lab_candidates(conf: c.Config, held: set[str]) -> tuple[list[dict], int]:
             if c.in_ingest_window(c.entry_datetime(entry), cutoff, None):
                 found.append(agg.build_candidate(entry, feed, rules) or {})
     index = [s for s in sources if s["type"] == "research_index"]
-    pages = int(labs.get("miss_max_pages", 20))
-    found += ism.collect(rules, cutoff, sources=index, held=held, max_pages=pages)
+    found += ism.collect(
+        rules,
+        cutoff,
+        sources=index,
+        held=held,
+        max_pages=int(labs.get("miss_max_pages", 15)),
+        deadline_s=float(labs.get("miss_deadline_s", 240)),
+    )
     missed = [
         {**x, "radar": "lab"} for x in found
         if c.lab_research(x, conf) and str(x.get("published") or "")[:10] <= due
@@ -339,10 +351,7 @@ def lab_candidates(conf: c.Config, held: set[str]) -> tuple[list[dict], int]:
 def held_urls() -> set[str]:
     """What the pipeline already holds: the pools, the archive, every story-ledger source
     and the covering sources of every entry (a post the scan folded into a story as a copy)."""
-    urls = set(c.known_urls())
-    for story in (sl.load_ledger().get("stories") or {}).values():
-        for src in story.get("sources") or []:
-            urls.add(c.normalize_url(str(src.get("url") or "")))
+    urls = set(c.known_urls()) | sb.ledger_urls()
     for entry in c.load_json(c.ARCHIVE_FILE, default=[]) or []:
         if isinstance(entry, dict):
             urls |= {
@@ -405,9 +414,16 @@ def known_keys(repo: str) -> tuple[set[str], int]:
     return keys, sum(1 for row in rows if str(row.get("c") or "") >= cutoff)
 
 
-def alert(items: list[dict], repo: str, limit: int, daily: int = DEFAULT_DAILY_MAX) -> int:
+def alert(
+    items: list[dict],
+    repo: str,
+    limit: int,
+    daily: int = DEFAULT_DAILY_MAX,
+    missed_max: int = DEFAULT_MISSED_MAX,
+) -> int:
     """Open one `harness-radar` issue per new item: at most `limit` a run and `daily` in any
-    24 hours (an unexpected flood must not become 40 notifications); returns how many."""
+    24 hours (an unexpected flood must not become 40 notifications); returns how many. At
+    most `missed_max` a run are missed lab posts, so a backlog of them leaves room."""
     if not items:
         return 0
     try:
@@ -417,11 +433,11 @@ def alert(items: list[dict], repo: str, limit: int, daily: int = DEFAULT_DAILY_M
         if "already_exists" not in str(exc):
             raise
     seen, last_day = known_keys(repo)
-    opened = failed = 0
+    opened = failed = missed = 0
     for item in items:
         if opened >= limit or last_day + opened >= daily:
             break
-        if item["key"] in seen:
+        if item["key"] in seen or (item.get("missed") and missed >= missed_max):
             continue
         try:
             hw._gh(f"repos/{repo}/issues", "--method", "POST", "--input", "-",
@@ -432,6 +448,7 @@ def alert(items: list[dict], repo: str, limit: int, daily: int = DEFAULT_DAILY_M
             continue
         seen.add(item["key"])
         opened += 1
+        missed += bool(item.get("missed"))
     if failed:
         raise RuntimeError(f"{failed} issue(s) could not be opened ({opened} were)")
     return opened
@@ -462,7 +479,11 @@ def main(argv: list[str] | None = None) -> int:
     hn, hn_ok = hn_candidates(conf, days)
     repos, repo_ok = repo_candidates(conf)
     held = held_urls()
-    missed, listings = lab_candidates(conf, held)
+    try:
+        missed, listings = lab_candidates(conf, held)
+    except Exception as exc:  # noqa: BLE001 - this check must never stop the harness watch
+        print(f"::warning::harness watch: the missed-lab-post check failed: {type(exc).__name__}")
+        missed, listings = [], 0
     # First, so the feed watch's copy of the same post can't take its place in `detect`.
     cands = missed + cands + hn + repos
     print(f"harness watch: {len(hn)} Hacker News and {len(repos)} new-repo candidate(s)")
@@ -485,7 +506,10 @@ def main(argv: list[str] | None = None) -> int:
         if not re.match(r"^[\w.-]+/[\w.-]+$", repo):
             print("harness watch: --alert needs --repo owner/name or GITHUB_REPOSITORY")
             return 2
-        print(f"harness watch: opened {alert(items, repo, limit, daily)} issue(s)")
+        labs = conf.limits.get("priority_labs") or {}
+        missed_max = int(labs.get("miss_max_issues", DEFAULT_MISSED_MAX))
+        opened = alert(items, repo, limit, daily, missed_max)
+        print(f"harness watch: opened {opened} issue(s)")
     return 0
 
 

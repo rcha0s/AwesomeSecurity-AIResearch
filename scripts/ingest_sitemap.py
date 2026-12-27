@@ -40,8 +40,10 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
 import aggregate as agg
@@ -84,7 +86,30 @@ def fetch_sitemap(url: str) -> list[tuple[str, str]]:
     return out
 
 
-INDEX_LINK = re.compile(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
+class _Links(HTMLParser):
+    """[(href, link text)] of a page, in linear time (a regex over `<a ...>...</a>` is
+    quadratic on a page of unclosed tags)."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.items: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        if tag == "a":
+            self._href, self._text = str(dict(attrs).get("href") or ""), []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._href:
+            self.items.append((self._href, " ".join(self._text)))
+            self._href = None
+
+    def handle_data(self, data: str) -> None:
+        if self._href:
+            self._text.append(data)
+
+
 INDEX_DATE = re.compile(r"Published\s+([A-Z][a-z]+\s+\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})")
 INDEX_MAX_CHARS = 2_000_000
 
@@ -97,17 +122,30 @@ def fetch_index(url: str) -> list[tuple[str, str]]:
     try:
         resp = requests.get(url, timeout=20, headers={"User-Agent": c.HTTP_USER_AGENT})
         resp.raise_for_status()
-        page = resp.content.decode("utf-8", "replace")[:INDEX_MAX_CHARS]
+        links = _Links()
+        links.feed(resp.content.decode("utf-8", "replace")[:INDEX_MAX_CHARS])
+        out: list[tuple[str, str]] = []
+        for href, text in links.items:
+            stated = INDEX_DATE.search(text)
+            dt = parse_full_date(f"{stated.group(1)}, {stated.group(2)}") if stated else None
+            loc = urljoin(url, href)
+            if dt and urlparse(loc)[:2] == urlparse(url)[:2]:
+                out.append((loc, dt.strftime("%Y-%m-%d")))
     except Exception:  # noqa: BLE001 - discovery is best-effort
         return []
-    out: list[tuple[str, str]] = []
-    for href, inner in INDEX_LINK.findall(page):
-        stated = INDEX_DATE.search(re.sub(r"<[^>]+>", " ", inner))
-        dt = parse_full_date(f"{stated.group(1)}, {stated.group(2)}") if stated else None
-        loc = urljoin(url, href)
-        if dt and urlparse(loc)[:2] == urlparse(url)[:2]:
-            out.append((loc, dt.strftime("%Y-%m-%d")))
     return out
+
+
+WATCH_EVERY_S = 3 * 3600  # how often the watch runs (.github/workflows/harness-watch.yml)
+
+
+def turn_of(items: list, size: int | None) -> list:
+    """`items`, or this run's share of `size` when there are more: a window that moves on
+    each watch run, so a rebuild that re-dates fifty old pages can't hide a new one for good."""
+    if size is None or len(items) <= size:
+        return items
+    start = int(c.utcnow().timestamp() // WATCH_EVERY_S) * size % len(items)
+    return (items[start:] + items[:start])[:size]
 
 
 def title_from_slug(url: str) -> str:
@@ -223,6 +261,7 @@ def collect(
     sources: list[dict] | None = None,
     held: set[str] | None = None,
     max_pages: int | None = None,
+    deadline_s: float | None = None,
 ) -> list[dict]:
     """Fetch every registered research_index source's sitemap (or, without one, its
     static index page) and build fresh candidates for the URLs under that source's own
@@ -233,12 +272,13 @@ def collect(
     and keeps those whose own publish date falls inside it.
 
     The 3-hourly watch passes its own `sources`, the URLs already `held` (not fetched
-    again) and a `max_pages` cap, newest lastmod first."""
+    again), a `max_pages` cap per source (each run takes the next share, `turn_of`) and a
+    `deadline_s` after which no further page is fetched."""
     sources = sr.sources_of_type("research_index") if sources is None else sources
     skip_paths = (c.load_config().limits.get("priority_labs") or {}).get("skip")
     sitemap_cache: dict[str, list[tuple[str, str]]] = {}
     candidates: list[dict] = []
-    fetched = 0
+    started = time.monotonic()
     for source in sources:
         base = source.get("url") or source.get("handle") or ""
         if not base:
@@ -252,21 +292,24 @@ def collect(
                 found = len(sitemap_cache[sm_url])
                 print(f"   ! no usable sitemap; {found} dated post(s) on its index page")
         prefix = path_prefix_of(base)
-        pages = sitemap_cache[sm_url]
-        if max_pages is not None:
-            pages = sorted(pages, key=lambda p: p[1], reverse=True)
-        for loc, lastmod in pages:
+        due: list[tuple[str, str]] = []
+        for loc, lastmod in sitemap_cache[sm_url]:
             if not urlparse(loc).path.startswith(prefix) or c.url_under(loc, skip_paths):
                 continue
             dt = c.entry_datetime({"published": lastmod}) if lastmod else None
             if dt is not None and dt < cutoff:
                 continue
-            if held and c.normalize_url(loc) in held:
-                continue
-            if max_pages is not None and fetched >= max_pages:
-                print(f"   ! page cap ({max_pages}) reached; the rest wait for the next run")
+            if not (held and c.normalize_url(loc) in held):
+                due.append((loc, lastmod))
+        share = turn_of(due, max_pages)
+        if len(share) < len(due):
+            print(
+                f"   ! {len(due)} pages to read; this run takes {len(share)}, later runs the rest"
+            )
+        for loc, lastmod in share:
+            if deadline_s is not None and time.monotonic() - started > deadline_s:
+                print("::warning::sitemap read stopped at its time limit; some pages not checked")
                 return candidates
-            fetched += 1
             cand = url_to_candidate(loc, lastmod, source, rules)
             if cand and (is_stale(cand, cutoff) or is_after(cand, until)):
                 continue

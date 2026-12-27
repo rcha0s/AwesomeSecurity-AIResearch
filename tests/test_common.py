@@ -484,6 +484,19 @@ def test_a_first_tier_business_post_needs_relevance_like_any_other():
     assert c.is_news_curated(_lab_entry(**deal, **relevant), conf, {})
 
 
+def test_a_look_alike_title_does_not_drop_first_tier_research(sandbox):
+    """ "GPT-6.3 system card" is 0.95 similar to "GPT-6.2 system card"."""
+
+    def cand(n, host):
+        url = f"https://{host}/index/card-{n}"
+        return {"id": f"{host}{n}", "title": f"GPT-6.{n} system card", "source_url": url,
+                "article_url": url, "published": c.utcnow().strftime("%Y-%m-%d")}  # fmt: skip
+
+    lab = c.add_candidates([cand(2, "openai.com"), cand(3, "openai.com"), cand(3, "openai.com")])
+    assert [x["id"] for x in lab] == ["openai.com2", "openai.com3"]  # the same URL still is one
+    assert c.add_candidates([cand(4, "blog.example")]) == []
+
+
 def test_index_team_and_undated_lab_pages_are_never_news():
     conf = c.load_config()
     for url in (
@@ -524,6 +537,15 @@ def test_lab_research_reads_the_feeds_category_before_loose_words():
     # A marketing post that says "customer research" is filed under Product...
     ad = "Turn customer research into campaign briefs"
     assert not c.lab_research(post("Market beyond your means", "Product", excerpt=ad), conf)
+    # The two posts that were staged for days and never picked, in their real categories.
+    human = "Preserving human understanding in the age of superintelligence"
+    assert c.lab_research(post(human, "Company"), conf)
+    leaps = "Access to the next major leaps in AI capabilities"
+    assert c.lab_research(post("Introducing OpenAI Voyager", "Release", excerpt=leaps), conf)
+    # A pool row's text is our own summary, so loose words count in its title only.
+    credits = "Credits for science funders and research institutions"
+    assert not c.lab_research(post("Expanding credits", excerpt=credits), conf, loose=False)
+    assert c.lab_research(post("Blocking pretraining research"), conf, loose=False)
     # ...while a security term counts in any category, and "research" when there is none.
     assert c.lab_research(post("Fixing a sandbox vulnerability", "Product"), conf)
     assert c.lab_research(post("Pausing pretraining research"), conf)

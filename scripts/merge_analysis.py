@@ -543,6 +543,17 @@ def stamp_curator(analyzed: list[dict], candidates: list[dict]) -> int:
     return len(done)
 
 
+def stamp_sections(analyzed: list[dict], candidates: list[dict]) -> None:
+    """Copy the feed's own category names (OpenAI: "Research") from the candidate onto its
+    analyzed entry; `common.lab_research` reads them. The analyzer's own value is dropped."""
+    by_key = {k: x for x in candidates if x.get("feed_sections") for k in _match_keys(x)}
+    for entry in (e for e in analyzed if isinstance(e, dict)):
+        entry.pop("feed_sections", None)
+        cand = next((by_key[k] for k in sorted(_match_keys(entry)) if k in by_key), None)
+        if cand:
+            entry["feed_sections"] = cand["feed_sections"]
+
+
 def main() -> int:
     conf = c.load_config()
     outcomes = apply_story_verdicts()
@@ -557,6 +568,7 @@ def main() -> int:
         analyzed = analyzed.get("entries", [])
 
     stamp_curator(analyzed, c.load_candidates())
+    stamp_sections(analyzed, c.load_candidates())
     placements: list = []
     merged, errors, merged_urls, newly_added = merge(analyzed, conf, placements)
     ledger_placements(placements, outcomes)
