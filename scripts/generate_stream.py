@@ -10,7 +10,9 @@ For every stream it writes, under docs/streams/:
              served by GitHub Pages at <site>/streams/<id>.json, so a harness or a
              feed reader can poll it. Each item carries a `_stream` extension with
              its sub-category, domain, takeaway, action and related claims; the
-             top level carries `_stream.claims`, the standing answers.
+             top level carries `_stream.claims`, the standing answers, and
+             `_stream.resources`, the standing resources (data/resources.json: a
+             leaderboard, a tool; curated by hand, never aged out).
 
 What enters: findings from every pool and the archive whose domain a
 sub-category takes (streams.classify), dated inside the stream's
@@ -218,7 +220,14 @@ def claim_item(claim: dict) -> dict:
     }
 
 
-def render_feed(stream: st.Stream, rows: list[dict], claims: list[dict], curated_ids: set[str], now: str) -> str:
+def render_feed(
+    stream: st.Stream,
+    rows: list[dict],
+    claims: list[dict],
+    curated_ids: set[str],
+    now: str,
+    resources: list[dict] | None = None,
+) -> str:
     feed = {
         "version": "https://jsonfeed.org/version/1.1",
         "title": f"{stream.name} - Awesome Security & AI Research",
@@ -234,6 +243,8 @@ def render_feed(stream: st.Stream, rows: list[dict], claims: list[dict], curated
             "watch_min_relevance": stream.watch_min_relevance,
             "counts": {s.id: sum(1 for r in rows if r["_sub"] == s.id) for s in stream.subcategories},
             "claims": [claim_item(x) for x in claims],
+            # Standing resources never age out: not windowed, not counted with the findings.
+            "resources": list(resources or []),
         },
         "items": [feed_item(r, stream, curated_ids) for r in rows[: stream.feed_max]],
     }
@@ -260,7 +271,53 @@ def _claim_sort_key(claim: dict) -> tuple:
     return (briefing.claim_updated(claim), str(claim.get("id") or ""))
 
 
-def render_md(stream: st.Stream, rows: list[dict], claims: list[dict], curated_ids: set[str], now: str) -> str:
+def resource_block(res: dict) -> list[str]:
+    """One standing resource as Markdown: what it is, how it measures, its caveats, its sources."""
+    meta = [res["kind"], f"by {ef._md(res['maintainer'])}", f"added {res['added']}", f"checked {res['checked']}"]
+    sources = ", ".join(ef._link(s["title"], s["url"]) for s in res["sources"])
+    return [
+        f"### {ef._link(res['title'], res['url'])}",
+        "",
+        f"`{ef._md(res['id'])}` · " + " · ".join(meta),
+        "",
+        ef._md(res["summary"]),
+        "",
+        f"**How it measures:** {ef._md(res['method'])}",
+        "",
+        f"**Caveats:** {ef._md(res['caveats'])}",
+        "",
+        f"Sources: {sources}",
+        "",
+    ]
+
+
+def render_resources(resources: list[dict]) -> list[str]:
+    """The Standing resources section, or nothing when there are none."""
+    if not resources:
+        return []
+    out = [
+        "",
+        '<a id="resources"></a>',
+        "",
+        "## Standing resources",
+        "",
+        "_Curated references that stay here: they never age out and are not part of the "
+        "finding window. Each was read on its checked date; check the source before relying on it._",
+        "",
+    ]
+    for res in resources:
+        out += resource_block(res)
+    return out
+
+
+def render_md(
+    stream: st.Stream,
+    rows: list[dict],
+    claims: list[dict],
+    curated_ids: set[str],
+    now: str,
+    resources: list[dict] | None = None,
+) -> str:
     """The stream as one Markdown page a harness can fetch, in the same claim and
     finding blocks as docs/efficiency.md (efficiency_feed.py): each claim with
     **Do this**, **Conditions** and evidence newest first, each finding with a
@@ -295,9 +352,12 @@ def render_md(stream: st.Stream, rows: list[dict], claims: list[dict], curated_i
         f"{_count(len(claims), 'live claim')}, {_count(vetted, 'vetted finding')}, {watch} worth a look.",
         "",
     ]
+    if resources:
+        out.append(f"- [Standing resources](#resources): {_count(len(resources), 'resource')}")
     for sub in stream.subcategories:
         n_claims, n_rows = len(claims_by_sub[sub.id]), len(by_sub[sub.id])
         out.append(f"- [{ef._md(sub.name)}](#{sub.id}): {_count(n_claims, 'claim')}, {_count(n_rows, 'finding')}")
+    out += render_resources(resources or [])
     for sub in stream.subcategories:
         out += ["", f'<a id="{sub.id}"></a>', "", f"## {ef._md(sub.name)}", "", f"_{ef._md(sub.scope)}_", ""]
         for claim in claims_by_sub[sub.id]:
@@ -334,8 +394,9 @@ def build(conf: c.Config | None = None, now=None) -> dict[str, str]:
     for stream in all_streams.values():
         rows = collect(stream, conf, now, pools, archive, index)
         claims = stream_claims(stream, ledger)
-        out[f"docs/streams/{stream.id}.md"] = render_md(stream, rows, claims, curated_ids, stamp)
-        out[f"docs/streams/{stream.id}.json"] = render_feed(stream, rows, claims, curated_ids, stamp)
+        resources = st.resource_rows(stream.id)
+        out[f"docs/streams/{stream.id}.md"] = render_md(stream, rows, claims, curated_ids, stamp, resources)
+        out[f"docs/streams/{stream.id}.json"] = render_feed(stream, rows, claims, curated_ids, stamp, resources)
     return out
 
 

@@ -24,6 +24,7 @@ data/claims.json          # CLAIM LEDGER — durable standing answers + superses
 data/news_stories.json    # STORY LEDGER — one row per story + every covering source; never pruned
 data/taxonomy.yaml        # THE vocabulary: 3 topics x fixed domain IDs (ais.* ps.* air.*)
 data/streams.yaml         # research streams across the taxonomy (Harness Engineering); scripts/streams.py loads it
+data/resources.json       # standing resources (leaderboards, tools): curated, never aged out; reviewed PRs only (scripts/streams.py)
 data/taxonomy_migration.json # one-time label -> ID table (every pre-migration label)
 data/taxonomy_proposals.json # verified new-domain proposals (taxonomy_proposals.py)
 data/archive.json         # aged-out findings (preserved, not shown)
@@ -171,6 +172,39 @@ curl (10 second limit, failure ignored, URL never logged). No URL is stored in t
 launchd passes no environment, so when the variable is unset the wrapper reads it from
 `~/.config/awesomesec/env`: the first `DIGEST_NOTIFY_URL=value` line (optional matching
 quotes, `http(s)://` values only), parsed as text and never sourced; no other key is read.
+
+## Priority labs (config.yaml `limits.priority_labs`)
+
+Rohan, 2026-12-26: "prioritize anthropic and openai research articles. never miss them" and
+"frontier labs are the next in priority". `first` is Anthropic and OpenAI; `next` is the
+other frontier labs. `common.lab_tier` and `common.lab_research` are the one rule, judged on
+the article's own URL, and every step uses them. A first-tier post is research when it sits
+under `research_paths`, its feed files it under `sections` (OpenAI's own categories), or its
+title or excerpt names one of `terms`; the looser `unsorted_terms` ("research") count unless the
+feed files it under `business_sections` (Product, Startup, ...). Customer stories, team and category pages (`skip`) and undated pages never
+count. For first-tier research:
+
+- **Ingest:** staged even when no router keyword matches (`aggregate.lab_label`). A site with
+  no sitemap is read from its static index page (`ingest_sitemap.fetch_index`:
+  alignment.anthropic.com).
+- **Read:** `common.fetch_readable` gets page text from the r.jina.ai reader and raises when the
+  site refused the reader, so a bot-check page is never saved as an article. OpenAI began
+  refusing it on 2026-12-26, so a host in `limits.direct_read_hosts` is then read directly with
+  our own User-Agent (`common.fetch_direct`). List a host only if its robots.txt allows it;
+  never work around a site that refuses our own request too.
+- **Batch:** back in after any prefilter drop but the same URL, never set aside as a copy of
+  another outlet's story (the outlet still leads that story), and dealt first in the lab lane
+  with no per-source cap and whatever the deny list says. A leftover always gets a news brief,
+  ahead of every other brief. Once the story ledger covers its URL (a scan judged it), it
+  waits in the backlog (`select_batch.lab_split`). The next tier is dealt after it.
+- **Shown:** in the news lane whatever its feed's `track` or scores, once its quotes ground
+  and it is not refuted. The next tier, and a first-tier post that is not research, needs
+  relevance `next_min_relevance`. A fresh vetted finding stays a finding.
+- **Checked:** `harness_watch.py` reads the first-tier labs' own listings every 3 hours and
+  opens a "Missed lab post" issue for research published `miss_after_days` to
+  `miss_window_days` ago that the pools, archive and story ledger do not hold. Close it by
+  adding the post (/add-resource). What it cannot see: a post on neither lab's registered
+  listings.
 
 ## What to learn (config.yaml `learning:`)
 
@@ -597,6 +631,23 @@ directly.
 To add a sub-category, edit `data/streams.yaml` (an unknown domain ID fails the
 load), run `python scripts/generate_stream.py` and `pytest tests/test_streams.py`.
 
+**Standing resources (`data/resources.json`).** A curated list of references that never age
+out (a leaderboard, a tool, a dataset, a dictionary), unlike a finding (31 days in the pools,
+120 in a stream). Each row has `id`, `title`, `url` (https), `kind`, `stream`, `summary`,
+`method` (how it measures), `caveats`, `maintainer`, `added`, `checked` (the date its facts were
+read) and `sources` (the primary pages the facts come from); `streams.validate_resources` holds
+the rules (`python scripts/streams.py check`, run in CI). It shows as "Standing resources" at the
+top of the site's Harness section, at the top of `docs/streams/<id>.md` and in the JSON Feed as
+`_stream.resources`. **Only a reviewed PR may write it**: it is in `merge_guard.DENIED_FILES`
+(a scan PR that touches it, even to delete it, never auto-merges), `Edit(data/resources.json)`
+is denied in the scan and weekly-research sessions (`scan_containment.sh`), and
+`eval_integrity.resources_problems` refuses a page whose `resources` differ from the file, so a
+scan PR cannot smuggle a row in through `docs/index.html`. **Not checked by the gate:** the
+`docs/streams/<id>.md` and `<id>.json` copies (a scan PR may rewrite them, as it already can
+for the rest of those files); a follow-up check of `_stream.resources` against
+`streams.resource_rows(id)` is the fix. Add a row only after reading the resource's own pages,
+and put the caveats in it.
+
 ### Harness watch (between scans, no model, no spend)
 
 `scripts/harness_watch.py` runs from `.github/workflows/harness-watch.yml` every 3 hours and
@@ -614,11 +665,13 @@ repo link is built from the validated org login and name. The fourth is new Hugg
 Spaces from the keyless Hub API (`https://huggingface.co/api/spaces`, newest first, one search per
 `harness_watch_space_terms` phrase and one listing per org; the blog feed is the only Hugging Face
 feed, and `harness-hub/harness-leaderboard` was found by hand). A Space is kept when it was created
-in the last `harness_watch_space_days` days, is not private, gated or disabled, and its id or short
-description names a term with `harness_watch_space_min_likes` likes, or it is by a
+in the last `harness_watch_space_days` days, is not private, gated or disabled, and its id, card title
+or short description names a term with `harness_watch_space_min_likes` likes, or it is by a
 `harness_watch_space_orgs` org (any new Space) or a `harness_watch_space_lab_orgs` org (it must
 name a term; no likes needed); its link is built from the validated `author/name` id, never a
-response URL field, and it is tagged `radar` like the others. Caps: `harness_watch_max` a run,
+response URL field, and it is tagged `radar` like the others. Scans do not read Spaces, so its
+issue says to add a good one by hand (`/add-resource` or `data/resources.json`); a standing
+resource counts as held and never alerts. Caps: `harness_watch_max` a run,
 `harness_watch_daily_max` in 24 hours. To add a source, put its feed's registry id in the
 list (a new medium-tier feed sinks below the rank floor otherwise), or an org login.
 Tests fake `gh` from what it prints (raw `@json` lines, not quoted ones: 2026-12-08 hotfix).
@@ -677,7 +730,9 @@ that write failed the next tick ran a paid catch-up that force-pushed over the o
   Meta, Microsoft, ...) that name one of `batch_lab_terms` (security and safety
   words), tagged `batch_priority: lab`. Lab posts carry no severity marker, so they
   used to sink below the cut. A relevant lab post the prefilter dropped only as a
-  catch-all without a marker is let back in; excluded-term and duplicate drops stand. Then an efficiency lane of up to
+  catch-all without a marker is let back in; excluded-term and duplicate drops stand.
+  Anthropic and OpenAI research leads this lane under its own rules (see Priority labs), then
+  the other frontier labs. Then an efficiency lane of up to
   `batch_eff_max` slots (at most `batch_eff_per_source` per feed) takes recent candidates whose
   title or excerpt name one of `batch_eff_terms` (token usage, prompt caching, subagents,
   parallel agents, harness, coding agent, claude code, agent sdk, ...; 6 slots, 2 per feed since
@@ -979,7 +1034,8 @@ on a `claude/scan-*` branch.
   `config.yaml`, `requirements*.txt`, `*.toml`, `*.cfg`, `ISA.md`, `AGENTS.md`,
   `CLAUDE.md`, any dotfile, the source registry (`data/sources.json`,
   `data/source_proposals.json`: what scans fetch changes only through reviewed
-  add-source PRs), the pipeline tuning under `data/` (`cluster_keywords.yaml`,
+  add-source PRs), the curated standing resources list (`data/resources.json`),
+  the pipeline tuning under `data/` (`cluster_keywords.yaml`,
   `interests.yaml`, `source_blocklist.json`, any `.yaml`), staging files
   (`data/_*`, `candidates.json`, `analysis_out.json`, `editorial_out.json`),
   symlinks, submodules, executables and type changes. So does a PR from a fork,

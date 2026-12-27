@@ -80,6 +80,19 @@ def test_the_catch_alls_come_last_so_no_earlier_label_changes():
     assert all(label in MAIN_TOPIC for label in before[: -len(EFFICIENCY)])
 
 
+def test_first_tier_lab_research_is_staged_when_no_keyword_matches():
+    """OpenAI's human-oversight post (December 2026) matched no class and vanished here."""
+    feed = {"name": "OpenAI Blog", "domains": []}
+    item = {"link": "https://openai.com/index/animating-worlds", "title": "Animating worlds",
+            "summary": "", "published": "Wed, 23 Dec 2026 10:00:00 GMT",
+            "tags": [{"term": "Research"}]}  # fmt: skip
+    cand = aggregate.build_candidate(item, feed, RULES)
+    assert cand["feed_sections"] == ["Research"] and cand["guess_topic"] == "ai-research"
+    assert aggregate.build_candidate({**item, "tags": [{"term": "Company"}]}, feed, RULES) is None
+    other = {**item, "link": "https://blog.example/animating-worlds"}
+    assert aggregate.build_candidate(other, feed, RULES) is None
+
+
 def test_efficiency_posts_stage_with_an_ai_research_guess():
     feed = {"name": "x", "domains": []}
     item = {"link": "https://e.com/a", "title": "How we cut token usage with prompt caching",

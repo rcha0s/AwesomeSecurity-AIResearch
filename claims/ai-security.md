@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_32 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-20_
+_34 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-27_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -405,6 +405,30 @@ _Tags: `typosquatting`, `supply-chain`, `huggingface`_
 
 </details>
 
+<a id="claim-jailbreak-transfers-across-models"></a>
+
+### Adversarial jailbreak suffixes transfer across models
+
+`jailbreak-transfers-across-models` · confidence **0.70** · Prompt Injection & Jailbreaks · standing since Jul 2023
+
+Adversarial suffixes crafted against one aligned model transfer with non-trivial success to other models of similar family, including closed-source ones.
+
+**Basis —** Established by the original universal-adversarial-suffix paper, which measured transfer success across multiple aligned models including closed-source ones.
+
+**Do this —** Alignment training on one model is not evidence of alignment for another. Run adversarial evals against your deployed model, not a proxy.
+
+_Tags: `jailbreak`, `adversarial`, `transfer`_
+
+<details><summary>Evidence (3)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Universal and Transferable Adversarial Attacks on Aligned Language Models](https://arxiv.org/abs/2307.15043) | Jul 2023 |
+| supports | [One Leak Away: How Pretrained Model Exposure Amplifies Jailbreak Risks in Finetuned LLMs](https://arxiv.org/abs/2512.14751) | Dec 2025 |
+| supports | [Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization](https://arxiv.org/abs/2605.10764) | Dec 21, 2026 |
+
+</details>
+
 <a id="claim-localhost-agent-servers-are-reachable-from-any-webpage"></a>
 
 ### Any webpage can reach a coding agent's localhost server
@@ -417,7 +441,7 @@ A coding agent's local HTTP server is reachable from any webpage the user visits
 
 **Conditions —** Local servers started by agents or IDE tooling; shown on OpenCode (GHSA-632h-h47v-g4x4). Does not cover servers bound to non-loopback interfaces, which need ordinary network access control.
 
-<details><summary>Evidence (4)</summary>
+<details><summary>Evidence (5)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -425,6 +449,7 @@ A coding agent's local HTTP server is reachable from any webpage the user visits
 | supports | [Microsoft DevLabs DebugMCP 1.1.4: drive-by RCE via DNS rebinding to an unauthenticated, stateless localhost MCP server](https://www.imperva.com/blog/from-debugging-to-code-execution-rce-in-microsoft-devlabs-debugmcp/) | Sep 25, 2026 |
 | supports | [Todoist MCP HTTP server lets websites edit Todoist data via DNS rebinding](https://github.com/advisories/GHSA-833v-v58w-294h) | Nov 19, 2026 |
 | supports | [CircleCI MCP server lets any webpage invoke its tools via DNS rebinding](https://github.com/advisories/GHSA-jwj7-74jh-p5c4) | Dec 9, 2026 |
+| supports | [Cy-S3c/BurpMCP-Ultra](https://github.com/Cy-S3c/BurpMCP-Ultra) | Dec 26, 2026 |
 
 </details>
 
@@ -451,6 +476,26 @@ _Tags: `defense`, `architecture`, `dual-llm`_
 | supports | [The Dual LLM pattern](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) | Apr 2023 |
 | supports | [The Framing Gap: only a capability-isolating planner/reader split (and destination allow-lists) stop reframed exfiltration](https://arxiv.org/abs/2608.27092) | Aug 27, 2026 |
 | supports | [Defeating Prompt Injections by Design (CaMeL): control/data-flow separation with capabilities solves 77% of AgentDojo tasks with provable security](https://arxiv.org/abs/2503.18813) | Mar 24, 2025 |
+
+</details>
+
+<a id="claim-skill-directory-popularity-is-not-trust"></a>
+
+### Agent skill directory install counts and stars are not trust signals
+
+`skill-directory-popularity-is-not-trust` · confidence **0.60** · model-agnostic · MCP, Tools & Skills · standing since Dec 21, 2026
+
+Install counts, star counts and listing rank on agent-skill directories can be manufactured by an attacker, so a popular-looking skill repository can still be malware.
+
+**Do this —** Treat every third-party skill as untrusted code: read the SKILL.md and any scripts or bundled node_modules before install, and do not let popularity or ranking stand in for review.
+
+**Conditions —** Does not apply to skills you wrote or that come from a publisher whose releases you already verify.
+
+<details><summary>Evidence (1)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Malicious Agent Skills on skills[.]sh Drop a Windows Stealer](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer) | Dec 21, 2026 |
 
 </details>
 
@@ -578,26 +623,24 @@ For automated vulnerability remediation, model choice alone barely moves secure-
 
 </details>
 
-<a id="claim-jailbreak-transfers-across-models"></a>
+<a id="claim-install-counts-and-audit-badges-are-not-skill-safety-signals"></a>
 
-### Adversarial jailbreak suffixes transfer across models
+### Install counts and audit badges do not show a skill is safe
 
-`jailbreak-transfers-across-models` · confidence **0.70** · Prompt Injection & Jailbreaks · standing since Jul 2023
+`install-counts-and-audit-badges-are-not-skill-safety-signals` · confidence **0.55** · model-agnostic · MCP, Tools & Skills · standing since Dec 23, 2026
 
-Adversarial suffixes crafted against one aligned model transfer with non-trivial success to other models of similar family, including closed-source ones.
+On the skills[.]sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing scanner audits, so popularity and badges did not signal safety.
 
-**Basis —** Established by the original universal-adversarial-suffix paper, which measured transfer success across multiple aligned models including closed-source ones.
+**Do this —** Treat a skill as untrusted third-party code regardless of install count or audit badge: verify the publisher, read SKILL.md and bundled scripts, and require approval before an agent runs scripts from a newly installed skill.
 
-**Do this —** Alignment training on one model is not evidence of alignment for another. Run adversarial evals against your deployed model, not a proxy.
-
-_Tags: `jailbreak`, `adversarial`, `transfer`_
+**Conditions —** Shown on one directory (skills[.]sh) in one campaign, per vendor write-ups; does not show that every skill registry has a spoofable counter or that all audits miss malicious skills.
 
 <details><summary>Evidence (2)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
-| supports | [Universal and Transferable Adversarial Attacks on Aligned Language Models](https://arxiv.org/abs/2307.15043) | Jul 2023 |
-| supports | [One Leak Away: How Pretrained Model Exposure Amplifies Jailbreak Risks in Finetuned LLMs](https://arxiv.org/abs/2512.14751) | Dec 2025 |
+| supports | [Fake AI agent skills topped skills[.]sh and dropped a Windows infostealer](https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer) | Dec 22, 2026 |
+| supports | [Vercel removes 9,100 malicious AI skills stealing Windows credentials](https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/) | Dec 22, 2026 |
 
 </details>
 

@@ -6,85 +6,85 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=upcoming-critical-php-security-release-3196cef81d#week</id>
-    <title>PHP pre-announces and ships critical security fixes for all supported versions</title>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=upcoming-critical-php-security-release-3196cef81d#week" rel="alternate" type="text/html" />
-    <summary type="text">Upgrade to the fixed 8.2 to 8.6 builds, and check first whether you run mod_php, gb18030 MySQL connections or legacy locales.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week</id>
+    <title>Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week" rel="alternate" type="text/html" />
+    <summary type="text">Put a human approval gate and branch protection around whatever identity can publish a release, and install new package versions only after a cooldown.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week</id>
-    <title>Barracuda patches ESG auth bypass chaining to root command injection</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=barracuda-warns-of-critical-flaws-allowing-root-9fc0e9c7bf#week" rel="alternate" type="text/html" />
-    <summary type="text">Patch Barracuda appliances and keep their admin interfaces off untrusted networks, since the chain needs management-plane reach.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=an-update-on-independent-evaluators-d4058e7ed4#week</id>
+    <title>Anthropic embeds METR with employee-like access but controls what is redactable</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=an-update-on-independent-evaluators-d4058e7ed4#week" rel="alternate" type="text/html" />
+    <summary type="text">Embedded third-party evaluation is now a concrete arrangement at one frontier lab; when you weigh its outputs, look at the redaction terms.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-cisco-secure-firewall-adaptive-security-cb6c0f81c5#week</id>
-    <title>Attackers exploit a maximum-severity Cisco ASA and FTD remote code execution flaw</title>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=cisa-kev-cisco-secure-firewall-adaptive-security-cb6c0f81c5#week" rel="alternate" type="text/html" />
-    <summary type="text">Firewalls that terminate VPN or web management are the exposed surface: find every ASA and FTD unit, patch it, and check for compromise.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week</id>
+    <title>Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week" rel="alternate" type="text/html" />
+    <summary type="text">The result changes nothing for deployed post-quantum cryptography today, so keep migrating, use hybrids, and stay able to swap algorithms.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week</id>
-    <title>Attacker pushed to bex-co/bex main and dumped CI secrets into public logs</title>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-pushed-to-bex-co-bex-main-and-dumped-ci-24070b98eb#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week</id>
+    <title>OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week" rel="alternate" type="text/html" />
+    <summary type="text">Assume attackers can reach automated binary-level exploit discovery, so patch faster, scan shipped builds before release, and do not rely on ASLR or canaries alone.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week</id>
-    <title>Microsoft confirms attackers exploit IIS2Bleed HTTP.sys flaw to steal ASP.NET keys</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-windows-iis2bleed-flaw-now-exploited-i-c15b97669b#week" rel="alternate" type="text/html" />
-    <summary type="text">After patching IIS2Bleed, rotate ASP.NET machineKeys and other secrets, because patching does not invalidate keys already stolen.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week</id>
+    <title>OpenAI draft safety cases for RL training allow no chain-of-thought in graders</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week" rel="alternate" type="text/html" />
+    <summary type="text">For anyone running agents at scale in training or eval, these controls form a ready-made containment and incident-response checklist: immutable logs, closed side channels, fail-closed monitors with SLA-bound auto-pause, and incident regression evals.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week</id>
-    <title>Attackers mass-exploit NemesIIS, a critical ASP.NET flaw, within hours of patch</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-mass-exploit-nemesiis-a-critical-asp-n-ad039f07ad#week" rel="alternate" type="text/html" />
-    <summary type="text">Patching CVE-2026-142748 is not enough on its own, because attackers leave webshells and backdoors that survive the update.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week</id>
+    <title>Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week" rel="alternate" type="text/html" />
+    <summary type="text">Stored third-party application credentials are a high-value target for automated attack tooling, and scoped, rotatable integration secrets limit the damage.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week</id>
-    <title>Researchers using AI find critical NGINX HTTP/2 code execution flaws</title>
-    <updated>2026-12-15T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researchers-using-ai-find-critical-nginx-http-2-851fd6b9ee#week" rel="alternate" type="text/html" />
-    <summary type="text">AI-assisted bug hunting is finding old, severe flaws in foundational software faster than defenders can patch, so assume internet-facing systems are vulnerable.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-chains-google-messages-attachment-bug-d7baf8f1f2#week</id>
+    <title>Researcher chains Google Messages attachment bug into zero-click code execution</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-chains-google-messages-attachment-bug-d7baf8f1f2#week" rel="alternate" type="text/html" />
+    <summary type="text">Messaging apps that auto-download attachments turn a simple filename bug into a zero-click entry point, and fixes that ship through app stores depend on users staying updated.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week</id>
-    <title>Node.js 26 JSON.parse flaw lets attackers crash servers, maybe run code</title>
-    <updated>2026-12-18T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=node-js-26-json-parse-flaw-lets-attackers-crash-747e7def18#week" rel="alternate" type="text/html" />
-    <summary type="text">Teams on Node.js 26 must upgrade the runtime and restart every process, because catching the error or updating npm packages does not help.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=google-deepmind-details-a-security-oversight-age-22099dea69#week</id>
+    <title>Google DeepMind details a security oversight agent that mostly decides in code</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=google-deepmind-details-a-security-oversight-age-22099dea69#week" rel="alternate" type="text/html" />
+    <summary type="text">Build agent runtime oversight as rules plus provenance tracking with selective AI judgment, not as one LLM monitor, and measure both attack success and interruption rate.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9#week</id>
-    <title>Linux kernel TCP flaw rated 9.8 lacks fixes in Ubuntu and RHEL</title>
-    <updated>2026-12-18T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9#week" rel="alternate" type="text/html" />
-    <summary type="text">A severe kernel bug with an AI-written exploit is unfixed in major distributions, so patch where fixes exist and track Ubuntu and RHEL advisories.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week</id>
+    <title>Calif shows a flaw letting nearby attackers push AirDrop files unprompted</title>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week" rel="alternate" type="text/html" />
+    <summary type="text">Update every device on an Apple Account to the fixed release, and set AirDrop to Receiving Off where you cannot.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-zero-click-spyware-attack-could-use-friend-req-d31b213f61#week</id>
-    <title>Citizen Lab links a WeChat zero-click Android exploit to Candiru</title>
-    <updated>2026-12-17T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-zero-click-spyware-attack-could-use-friend-req-d31b213f61#week" rel="alternate" type="text/html" />
-    <summary type="text">Zero-click chains built purely from logic bugs in widely used third-party apps are practical, and they get less vendor-notification coverage than iMessage or WhatsApp.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-pilots-a-14-day-pause-on-capabilities-f3828b438b#week</id>
+    <title>Anthropic pilots a 14-day pause on capabilities research with Model 8</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-pilots-a-14-day-pause-on-capabilities-f3828b438b#week" rel="alternate" type="text/html" />
+    <summary type="text">Restricting an AI model by task type is workable with a clear policy and agent checks, but provenance tracking of its outputs is the weak point.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-shows-an-ai-model-rewriting-an-nginx-expl-1511c9a1b2#week</id>
-    <title>OpenAI shows an AI model rewriting an NGINX exploit while it runs</title>
-    <updated>2026-12-16T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-shows-an-ai-model-rewriting-an-nginx-expl-1511c9a1b2#week" rel="alternate" type="text/html" />
-    <summary type="text">Stop treating 'no reliable public exploit' as a reason to delay patching memory-safety bugs on internet-facing systems.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-says-maintainers-patched-25-of-85-077-df934bf5ac#week</id>
+    <title>Anthropic says maintainers patched 25% of 85,077 OSS Scanner reports</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-says-maintainers-patched-25-of-85-077-df934bf5ac#week" rel="alternate" type="text/html" />
+    <summary type="text">LLM vulnerability scanners now produce mostly valid, patchable findings, so expect more inbound AI reports and tune severity cutoffs and threat models to cope.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

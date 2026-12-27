@@ -861,6 +861,26 @@ def test_the_harness_section_lists_stream_findings_the_novelty_gate_held(sandbox
     assert "function harnessHTML" in gh.render(payload, NOW)
 
 
+def test_the_payload_carries_the_standing_resources_and_a_page_without_them_draws_none(sandbox):
+    """data/resources.json is curated and never ages out: its rows ride in the payload whole,
+    in the order streams.resource_rows gives, and with no file the key is an empty list."""
+    assert payload_of(sandbox)["resources"] == []
+    row = {
+        "id": "a-board", "title": "A Board", "url": "https://example.com/board", "kind": "leaderboard",
+        "stream": "harness-engineering", "summary": "What it is.", "method": "How it measures.",
+        "caveats": "What it leaves out.", "maintainer": "Someone", "added": "2020-01-01",
+        "checked": "2020-01-02", "sources": [{"title": "README", "url": "https://example.com/r"}],
+    }  # fmt: skip
+    (sandbox / "data" / "resources.json").write_text(json.dumps({"resources": [row]}))
+    payload = payload_of(sandbox)
+    assert payload["resources"] == [row]  # years old, still shown
+    assert "function resourcesHTML" in gh.render(payload, NOW)
+    other = {**row, "stream": "some-other-stream"}
+    (sandbox / "data" / "resources.json").write_text(json.dumps({"resources": [other]}))
+    with pytest.raises(ValueError, match="stream"):  # a typo in the stream id fails the render
+        payload_of(sandbox)
+
+
 def test_a_month_only_harness_date_counts_from_the_end_of_its_month(sandbox):
     payload = payload_of(sandbox, [_harness_entry("monthly", "2026-07", date="2026-07")])
     assert [r["id"] for r in payload["harness"]] == ["monthly"]

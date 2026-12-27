@@ -2,21 +2,53 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-12-20 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-12-27 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 12 vetted findings, 17 worth a look.
+33 live claims, 13 vetted findings, 19 worth a look.
 
-- [Cost efficiency](#cost-efficiency): 11 claims, 9 findings
+- [Standing resources](#resources): 2 resources
+- [Cost efficiency](#cost-efficiency): 11 claims, 10 findings
 - [Work efficiency](#work-efficiency): 6 claims, 2 findings
 - [Speed and latency](#speed-latency): 0 claims, 1 finding
 - [Reliability and recovery](#reliability): 0 claims, 1 finding
-- [Context and memory](#context-memory): 5 claims, 1 finding
-- [Tools and interfaces](#tools-interfaces): 3 claims, 2 findings
+- [Context and memory](#context-memory): 5 claims, 2 findings
+- [Tools and interfaces](#tools-interfaces): 3 claims, 3 findings
 - [Orchestration and multi-agent](#orchestration): 0 claims, 1 finding
-- [Evaluating harnesses](#harness-evals): 2 claims, 7 findings
-- [Harness design](#harness-design): 6 claims, 5 findings
+- [Evaluating harnesses](#harness-evals): 2 claims, 6 findings
+- [Harness design](#harness-design): 6 claims, 6 findings
+
+<a id="resources"></a>
+
+## Standing resources
+
+_Curated references that stay here: they never age out and are not part of the finding window. Each was read on its checked date; check the source before relying on it._
+
+### [Harness Leaderboard: which coding-agent harness for your open model](https://huggingface.co/spaces/harness-hub/harness-leaderboard)
+
+`hf-harness-leaderboard` · leaderboard · by Joel Niklaus (per the README), under the harness-hub org · added 2026-12-23 · checked 2026-12-23
+
+Ranks 25 coding-agent harnesses (Claude Code, Codex, Pi, OpenCode, Hermes Agent and others) by how well each runs the same open model at the same reasoning effort. It answers which harness to run a given open model in.
+
+**How it measures:** Each run pins the model and its weights, the harness version and one reasoning effort, set through every harness's own option. Every harness gets three attempts per task on Terminal-Bench 2.1 and DeepSWE v1.1, run through Harbor on Hugging Face infrastructure; the headline score is the macro-average resolve rate with a 95% confidence interval. Harnesses it cannot tell apart share a rank, and a trial counts as a fail when the agent got access to the task's answer. Trial files, including trajectories, are published in a public bucket.
+
+**Caveats:** The README frames it for open models and lists only the models named so far (GLM-5.3-Flash, DeepSeek-V4.1-Flash, Flint, Inkling 2 Mini, Qwen4 35B-A3B, Mistral 5 Nano Preview and the deprecated Ripple-65B-Preview). Each model is run at the effort levels stated for it (for example Flint at default and Inkling 2 Mini at max), so cells differ from model to model. Ripple-65B-Preview is deprecated: its results stay on the board but do not count in All models. Some DeepSeek-V4.1-Flash trials ran on servers a volunteer lent the board. DeepSWE mixes online and offline trials (it has run offline since 2026-10-23). The confirmed cheating count is a minimum, because some trajectories can be checked only in part. Runs are launched privately by the owner. In the v0.1.19 audit (19 December 2026), 636 of 114,658 scored trials had no nonempty public trajectory at the published path, and 566 of the 636 are trials of the deprecated Ripple model; the page shows a newer version (v0.1.22 in the README's thumbnail link). Every change to what the board shows gets a new version, so check its changelog before citing a rank.
+
+Sources: [Harness Leaderboard README (Hugging Face Space)](https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md), [Harness Leaderboard (Hugging Face Space)](https://huggingface.co/spaces/harness-hub/harness-leaderboard)
+
+### [Harness Lens: what each coding-agent harness does](https://huggingface.co/spaces/harness-hub/harness-lens)
+
+`hf-harness-lens` · dictionary · by Not stated in its README; hosted under the harness-hub org · added 2026-12-23 · checked 2026-12-23
+
+A dictionary that compares coding-agent harnesses on system prompts, tools, edit formats, context compaction, subagents, permissions, project instructions, extensibility and model providers. It answers what a harness does, where the Harness Leaderboard answers how well it scores.
+
+**How it measures:** Every claim links to exact source lines at a pinned commit, and a checker verifies those links. Views include a matrix, one page per harness, a side-by-side compare, verbatim prompts and a compaction calculator.
+
+**Caveats:** The Harness Leaderboard README says it covers every leaderboard harness except fx, but the Lens README counted 17 harnesses when it was written, so check coverage for the harness you care about. It describes what a harness is configured to do, not how well it performs.
+
+Sources: [Harness Lens README (Hugging Face Space)](https://huggingface.co/spaces/harness-hub/harness-lens/blob/main/README.md), [Harness Leaderboard README, on its companion Harness Lens](https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md)
+
 
 <a id="cost-efficiency"></a>
 
@@ -215,8 +247,11 @@ Evidence, newest first:
   Replace or supplement token-threshold compaction with a model-invoked compaction tool plus an explicit rubric for when to fire and when to hold off.
   Try: Add a model-invoked compact tool with a fire/suppress rubric. Expose a compact\_context tool that summarizes the trajectory so far and replaces it. In the system prompt, add the rubric: call it when a sub-task has just resolved or the solution is converging; do not call it mid-derivation or while stuck. Keep the token-threshold compaction as a hard fallback. A/B test against fixed-interval compaction on held-out tasks for accuracy and per-task cost.
 
-**Worth a look** (4)
+**Worth a look** (5)
 
+- **[ytimesy finds coding agents pass edit tasks with only a bash tool](https://ytimesy.com/blog/bash-only)** · 2026-12-26 · @hkpatel via Hacker News
+  Before you give a harness read, write and edit tools, test whether bash alone passes your tasks for fewer tokens.
+  Try: Trial a bash-only tool list. Rerun your own editing tasks with read, write and edit removed and the bash tool described as also reading and changing files. Compare pass rate and input tokens before and after.
 - **[Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner)** · 2026-12-19 · @preethamrangu via Hacker News
   Exposing a repo as a queryable graph over MCP is a plausible way to cut agent exploration tokens. Treat Google's 50% as a vendor upper bound and measure it on your own repos.
   Try: A/B a code-graph MCP tool against grep and file reads on your own repo. Pick 10 representative tasks in your largest repo. Run each with and without a code-graph MCP tool (SpannerCG or a local SCIP-based equivalent), and record input tokens, tool calls and task success. Adopt it only if success holds and tokens drop on your repos. SpannerCG needs a Spanner instance, so check that cost and data-residency fit first.
@@ -433,8 +468,11 @@ Few-shot prompting accuracy is highly sensitive to example ordering, whitespace,
 Evidence, newest first:
 - supports: [Calibrate Before Use](https://arxiv.org/abs/2102.09690) (2021-02)
 
-**Worth a look** (1)
+**Worth a look** (2)
 
+- **[GitHub's Qubot analytics agent learns between requests with two automated loops](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/)** · 2026-12-22 · GitHub Security Lab
+  Mine your agent's own session logs and users' proven work for reusable context, and filter hard so noise does not crowd the context.
+  Try: Add an offline log-mining loop. Schedule a job that groups repeated errors and user corrections in agent session logs and opens one pull request per recurring pattern against the agent's skills or docs.
 - **[OpenAI launches the Agents API in public beta, a hosted Codex harness](https://openai.com/index/introducing-the-agents-api)** · 2026-09-10 · OpenAI Blog
   A managed harness removes orchestration work but shifts trust to the vendor's harness and to whichever sandbox and tools you attach.
   Try: Decide sandbox placement and tool trust before adopting a hosted agent harness. When evaluating a hosted agent API, list which sandbox option (vendor-managed, your virtual private cloud (VPC) or a partner) holds your files and secrets, which MCP servers and custom functions the agent can call, and how compaction summaries are logged. Pilot on a low-risk task during the public beta.
@@ -488,8 +526,11 @@ For structured model OUTPUT, constrained decoding gives the lowest token usage a
 Evidence, newest first:
 - supports: [Token-Oriented Object Notation vs JSON: A Benchmark of Plain and Constrained Decoding Generation](https://arxiv.org/abs/2603.03306) (2026-02-08)
 
-**New research** (1)
+**New research** (2)
 
+- **[OpenAI explains how ChatGPT builds a custom interface for each answer](https://openai.com/index/how-we-built-intelligent-ui)** · 2026-12-18 · OpenAI Blog
+  To let a model generate interfaces, give it familiar syntax and good defaults, sandbox what it writes, and try to leak data out of it.
+  Try: Sandbox model-written interface code and allow few actions. If your product renders model-written HTML or JavaScript, run it in a sandboxed iframe or separate runtime with no page privileges and no network access, and pass results back through a short allowlist of actions. Test it by asking the model to read page data and send it to an outside address.
 - **[GRSE credits multi-agent skills by contrasting repeated runs, not presence](https://arxiv.org/abs/2610.27227)** · 2026-10-19 · Hugging Face Daily Papers
   If your harness edits skills automatically, assign credit by comparing repeated runs (group-relative), not by co-occurrence with success, or harmful skills will survive.
   Try: Group-relative credit check before promoting or retiring a skill. For each candidate skill edit, run the same task batch N times with and without the skill (same seeds and library otherwise). Use the outcome difference as the skill's credit, and require a consistent sign before committing. Include deliberately harmful skills as canaries to confirm the credit signal flags them.
@@ -548,7 +589,7 @@ Evidence, newest first:
 - supports: [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) (2025-07-10) Randomized trial: experienced developers using AI tools on real tasks in mature repos were 19% slower, despite believing AI made them faster - high benchmark-style capability does not predict production task performance.
 - supports: [SWE-bench](https://arxiv.org/abs/2310.06770) (2023-10)
 
-**New research** (3)
+**New research** (2)
 
 - **[OpenAI finds agents score worse on safety evals than in production](https://alignment.openai.com/eval-production-behavior-gap/)** · 2026-11-03 · OpenAI Alignment Blog
   Agent safety eval scores can swing on the model's guess about what is being tested, so builders should compare eval results against matched production traces and design evals whose objective is hard to infer.
@@ -556,9 +597,6 @@ Evidence, newest first:
 - **[Harness-Delta Attribution: Dissecting Gains From Harness Evolution](https://arxiv.org/abs/2610.22466)** · 2026-10-19 · arXiv cs.AI (Artificial Intelligence)
   Before you adopt an auto-evolved harness, subtract overfitting and extra compute from its gain; the real improvement is usually under half of what was reported.
   Try: Attribution-aware acceptance test for harness changes. When a prompt or skill optimizer or a self-improving loop proposes a harness change, score it on a held-out task set the optimizer never saw. Compare at matched token and inference budgets so extra compute isn't counted as improvement. Accept the change only on the held-out delta, not the search-set or validation delta.
-- **[RedEvoAgent: Automatic Red-Teaming Agent with Experience-Driven Skill Evolution](https://arxiv.org/abs/2608.27439)** · 2026-08-27 · arXiv cs.CR
-  Effective automated red-teaming of agent harnesses should evolve reusable, attributable attack skills rather than replay fixed attacks or full trajectories.
-  Try: Red-team the harness, not just the model. Adopt an evolving-skill red-team loop that profiles which jailbreak tools actually decide success (tool attribution), distills wins into concise reusable skills, and gates updates behind a validation ratchet; evaluate transfer across multiple target harnesses and attacker models to estimate real-world risk.
 
 **Worth a look** (4)
 
@@ -581,6 +619,21 @@ Evidence, newest first:
 ## Harness design
 
 _Everything else about building the agent loop itself - architecture, prompts, control flow, autonomy and approval design._
+
+### Lean tool sets and reasoning-first prompts work best
+
+`few-distinct-tools-beat-many` · current · confidence 0.70 · updated 2026-12-26 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=few-distinct-tools-beat-many#claims)
+
+Coding-agent harnesses work better with few distinct tools and a lean system prompt of reasoning rather than rules.
+
+**Do this:** Keep the tool count small and the tools clearly distinct; write the system prompt as reasoning rather than rule lists; grow your eval suite out of real incidents; gate dangerous actions with a context-aware permission classifier rather than a static allowlist.
+
+**Conditions:** Described from first-party practice on one coding agent, not a controlled comparison — treat as a strong prior, not a measured result.
+
+Evidence, newest first:
+- supports: [Bash is the only tool a coding agent needs](https://ytimesy.com/blog/bash-only) (2026-12-26) Ten small editing tasks on four models passed 240 of 240 runs with only bash, using 20 to 38% fewer input tokens per model on average.
+- supports: [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://harnesstax.github.io/) (2026-09-16) Cross-vendor comparison over 21 model-harness pairs: the four-tool Pi harness matched Claude Code and Codex CLI on success while harness choice changed cost up to 5x. Small sample (30 tasks, 3 repetitions).
+- supports: [How the Claude Code team designs its harness](https://simonwillison.net/2026/Jul/21/cat-and-thariq/) (2026-07-21)
 
 ### An agent's stated lean steers expert judgment calls
 
@@ -608,20 +661,6 @@ Reviewing an LLM's proposed change as a diff catches more defects than reviewing
 Evidence, newest first:
 - supports: [From Code Review to Code Critique (ARCTIC): ranking the diff regions that most need human scrutiny beat a baseline AI reviewer 2.4x](https://arxiv.org/abs/2607.29516) (2026-07-31) Indirect: supports focusing reviewer attention within the diff, but compares no full-file review.
 - contests: [Diff-only review misses cross-file breakage that full-repository context catches (vendor analysis)](https://www.cubic.dev/blog/why-ai-code-assistants-break-your-build-the-full-repository-context-problem)
-
-### Lean tool sets and reasoning-first prompts work best
-
-`few-distinct-tools-beat-many` · current · confidence 0.70 · updated 2026-09-16 · [on the site](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=few-distinct-tools-beat-many#claims)
-
-Coding-agent harnesses work better with few distinct tools and a lean system prompt of reasoning rather than rules.
-
-**Do this:** Keep the tool count small and the tools clearly distinct; write the system prompt as reasoning rather than rule lists; grow your eval suite out of real incidents; gate dangerous actions with a context-aware permission classifier rather than a static allowlist.
-
-**Conditions:** Described from first-party practice on one coding agent, not a controlled comparison — treat as a strong prior, not a measured result.
-
-Evidence, newest first:
-- supports: [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://harnesstax.github.io/) (2026-09-16) Cross-vendor comparison over 21 model-harness pairs: the four-tool Pi harness matched Claude Code and Codex CLI on success while harness choice changed cost up to 5x. Small sample (30 tasks, 3 repetitions).
-- supports: [How the Claude Code team designs its harness](https://simonwillison.net/2026/Jul/21/cat-and-thariq/) (2026-07-21)
 
 ### Too many tools degrade agent tool-selection accuracy
 
@@ -661,11 +700,14 @@ Evidence, newest first:
 - supports: [When History Lies: Evaluating and Improving Tool Use under Misleading Multi-Turn Histories](https://arxiv.org/abs/2608.06057) (2026-08-06) Misleading multi-turn history flips 32.1% of otherwise-correct tool decisions.
 - supports: [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) (2025-05-09) 15 LLMs drop 39% on average from single- to multi-turn; the reasoning models (o3, DeepSeek-R1) deteriorate the same way.
 
-**New research** (1)
+**New research** (2)
 
-- **[When Context Gets Root: Instruction Privilege Escalation in LLM Harnesses](https://arxiv.org/abs/2608.27299)** · 2026-08-27 · arXiv cs.CR
-  How a harness assembles context is a privilege boundary; if it can promote untrusted data, model-side instruction hierarchy provides little protection.
-  Try: Preserve provenance labels through harness context assembly. Audit how your agent harness concatenates system prompts, tool outputs, files, memory, and scheduled tasks; ensure untrusted content keeps its low-privilege label end-to-end and cannot be relocated into higher-trust sections, and test with attacker-controlled tool/file content aiming for RCE and exfiltration objectives.
+- **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://www.anthropic.com/research/ai-changing-ai-research)** · 2026-12-21 · Anthropic Research
+  Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.
+  Try: Track which of six ingredients your agents lack. For your own agent workflows, sample a few runs per workflow and mark where a person had to supply initiative, remit, access, context, capability or authority. Use the result to decide which gap (often access or release authority, a policy choice) to close first, and count output as done only when it was finished and used.
+- **[OpenAI finds researchers often miss the decisions their coding agents make](https://openai.com/index/human-oversight-of-ai-research)** · 2026-12-18 · OpenAI Blog
+  Do not rely on an agent's closing summary or your own sense of control: make it list each design decision so you can check them.
+  Try: Make your agent keep a decision log and check it. Tell your coding agent to write every choice that changes what is tested or shipped (dropped data, changed metric, swapped dependency) to a DECISIONS file as it works, with the alternative it rejected. Then compare that file with the diff on five recent sessions and count the decisions it left out.
 
 **Worth a look** (4)
 

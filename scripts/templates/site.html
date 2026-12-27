@@ -1699,13 +1699,46 @@
         '<a class="link" href="' + hrefOf(h.url) + '">' + esc(src({ source_name: h.source_name, url: h.url })) + ' &#8599;</a>' +
       '</div></article>';
   }
+  // Standing resources (data/resources.json): curated references that never age out, drawn at
+  // the top of the Harness section. Every value is hostile (the page's payload is checked
+  // against the file at merge time, but the template does not rely on it): text through
+  // txt(), links through hrefOf(), the kind as text only, never a class name.
+  function resourceSourcesHTML(r) {
+    var links = arr(r.sources).filter(function (s) { return s && s.url; }).map(function (s) {
+      return '<a class="link" href="' + hrefOf(s.url) + '">' + txt(s.title || host(s.url) || "source") + ' &#8599;</a>';
+    });
+    return links.length ? '<div class="meta"><span>Sources</span>' + links.join("") + '</div>' : '';
+  }
+  function resourceCardHTML(r) {
+    return '<article class="art"><h3><a href="' + hrefOf(r.url) + '">' + txt(r.title) + '</a></h3>' +
+      (r.summary ? '<p class="take">' + txt(r.summary) + '</p>' : '') +
+      (r.method ? '<p class="take"><strong>How it measures:</strong> ' + txt(r.method) + '</p>' : '') +
+      (r.caveats ? '<p class="take"><strong>Caveats:</strong> ' + txt(r.caveats) + '</p>' : '') +
+      '<div class="meta">' + (r.kind ? '<span>' + txt(r.kind) + '</span>' : '') +
+        (r.maintainer ? '<span>By ' + txt(r.maintainer) + '</span>' : '') +
+        (r.checked ? '<span>Checked ' + esc(fmtDate(r.checked)) + '</span>' : '') +
+        '<a class="link" href="' + hrefOf(r.url) + '">' + esc(host(r.url) || "source") + ' &#8599;</a>' +
+      '</div>' + resourceSourcesHTML(r) + '</article>';
+  }
+  function resourcesHTML() {
+    var rows = arr(DATA.resources).filter(function (r) { return r && r.url; });
+    if (!rows.length) return "";
+    return '<h3 class="kick hits-h">Standing resources</h3>' +
+      '<p class="sec-lede">References that stay here: leaderboards, tools and dictionaries for choosing and tuning a ' +
+      'harness. They never age out; each one says how it measures and what it leaves out.</p>' +
+      '<div class="artlist">' + rows.map(resourceCardHTML).join("") + '</div>';
+  }
   function harnessHTML(max) {
     var rows = arr(DATA.harness).filter(function (h) { return h && h.url; }).slice(0, max);
-    if (!rows.length) return "";
+    var resources = resourcesHTML();
+    if (!rows.length && !resources) return "";
     return secHead("Harness engineering", "building and tuning your own harness, last 30 days") +
-      '<p class="sec-lede">New research on agent and coding harnesses from the labs and practitioners: loops, tools, ' +
-      'context, evals, cost. Newest first. Anything below the novelty bar is marked.</p>' +
-      '<div class="artlist">' + rows.map(harnessCardHTML).join("") + '</div>';
+      resources +
+      (rows.length ?
+        (resources ? '<h3 class="kick hits-h">New research, last 30 days</h3>' : '') +
+        '<p class="sec-lede">New research on agent and coding harnesses from the labs and practitioners: loops, tools, ' +
+        'context, evals, cost. Newest first. Anything below the novelty bar is marked.</p>' +
+        '<div class="artlist">' + rows.map(harnessCardHTML).join("") + '</div>' : '');
   }
 
   // ================= CLAIM LINEAGE =================

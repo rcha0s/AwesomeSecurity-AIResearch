@@ -108,6 +108,8 @@ def test_private_and_non_https_hosts_are_refused(url):
 
 def test_a_name_that_resolves_to_a_private_address_is_refused_and_a_public_one_is_not():
     assert lr.public_url("https://evil.example/a", resolve=lambda h: ["10.1.2.3"]) is False
+    for url in ("https://127.0.0.1\\@good.example/a", "https://user@good.example/a"):
+        assert lr.public_url(url, resolve=lambda h: ["93.184.216.34"]) is False
     assert (
         lr.public_url("https://evil.example/a", resolve=lambda h: ["93.184.216.34", "10.1.2.3"])
         is False

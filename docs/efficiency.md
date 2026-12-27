@@ -1,6 +1,6 @@
 # Agent efficiency: what to change in your harness
 
-_Generated 2026-12-20 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
+_Generated 2026-12-27 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Contested claims have evidence on both sides; weigh them before acting. New research lists the last month of findings that have not necessarily changed a claim yet.
 
@@ -281,9 +281,9 @@ Evidence, newest first:
 - **[OpenAI models write and tune inference kernels for new Etched chips](https://openai.com/index/faster-inference-with-etched)** · 2026-12-18 · OpenAI Blog
   Agents that test and check outputs against a reference can tune low-level code for new hardware, but these numbers are vendor-reported.
   Try: Gate agent-written kernels on a reference match and a hardware ceiling. When using an agent to optimize kernels, give it the hardware documentation, a measured benchmark loop, a correctness gate against the reference output (the post reports cosine similarity above 0.999 and KL divergence of 0.015 or less) and a roofline estimate as the target. Repeat timing runs before accepting a gain.
-- **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · 2026-11-25 · Anthropic Research
-  When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
-  Try: Build shadow comparison with fingerprints and a sandbox inner loop. Run old and new code on the same inputs, compare every stage, and record only the shape of each difference (stage, position, size). Group diffs by fingerprint, dispatch one agent per new fingerprint, give it a sandbox with fast local checks that do not call the model, and require human PR review before any fix reaches the production comparison.
-- **[Hugging Face agent tunes Inkling 2 Mini, raising decode speed 40%](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb)** · 2026-11-25 · Hugging Face Blog
-  Agent-run optimisation works when the loop enforces controls, logging and correctness gates; reuse that protocol, not these exact flags.
-  Try: Adopt the control-candidate-control hill-climbing loop for agent-run tuning. When letting an agent tune a serving stack, require one variable per run, two control runs around each candidate, a run ledger that records failures, an unmeasured warmup, and gates (long-context retrieval, concurrency, greedy equivalence) before deploying with a pinned image digest and model revision. The skill is published as sybil-solutions/inference-optimisation-skill.
+- **[Anthropic trial of Claude Code raised projects started but not papers](https://www.anthropic.com/research/social-science-rct)** · 2026-12-07 · Anthropic Research
+  Giving people a coding agent speeds up coding steps, but output only rises if the whole workflow, including data access and writing, is rebuilt around the agent.
+  Try: Measure agent rollouts on completed outputs, not tasks started. When evaluating a coding-agent rollout, track finished deliverables (papers, merged work, shipped features) and name the real bottleneck up front. Compare randomly assigned users against a control, since self-selected early adopters will look better than the average user.
+- **[Anthropic working paper details coding-agent trial among 400 social scientists](https://www.anthropic.com/research/working-papers/2026-03)** · 2026-12-07 · Anthropic Research
+  Treat the productivity gain from coding agents as limited by the tasks you leave unautomated, and read adopter-versus-random-assignment gaps as selection.
+  Try: Read the paper for design details before citing the headline. Use the working paper (preregistered outcomes, grader validation) when you need methods detail; the summary post carries the same findings. Cite the causal estimate from the randomized arm, not the early-adopter comparison.

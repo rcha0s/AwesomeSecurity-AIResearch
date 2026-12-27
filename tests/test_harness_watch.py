@@ -7,7 +7,9 @@ instead of waiting for the daily scan."""
 from __future__ import annotations
 
 import json
+from datetime import timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import common as c
 import harness_watch as hw
@@ -18,6 +20,7 @@ from test_news_tier import conf
 
 TERMS = ["harness engineering", "claude code"]
 LIMITS = {"batch_eff_terms": TERMS}
+LAB_CANDIDATES = hw.lab_candidates  # the real one: the fixture below replaces it for main()
 
 
 @pytest.fixture(autouse=True)
@@ -27,6 +30,7 @@ def no_radars(monkeypatch):
     monkeypatch.setattr(hw, "hn_candidates", lambda conf, days: ([], 0))
     monkeypatch.setattr(hw, "repo_candidates", lambda conf: ([], 0))
     monkeypatch.setattr(hw, "space_candidates", lambda conf: ([], 0))
+    monkeypatch.setattr(hw, "lab_candidates", lambda conf, held: ([], 0))
 
 
 def cand(title, url, rank=70.0, published="2026-12-07", **over):
@@ -195,6 +199,101 @@ def test_a_zero_cap_switches_the_watch_off(monkeypatch):
 
     monkeypatch.setattr(hw.hw, "fetch", boom)
     assert hw.main([]) == 0
+
+
+# --- missed lab posts (Rohan, 2026-12-26: "never miss them") ------------------------
+def _lab_feed(monkeypatch, *days_ago):
+    """One OpenAI feed listing a Research post per age; no sitemap sources."""
+    source = {"id": "rss:o", "name": "OpenAI Blog", "type": "rss", "rank": 60.0,
+              "handle": "https://openai.com/blog/rss.xml"}  # fmt: skip
+    monkeypatch.setattr(sr, "load_sources", lambda *a, **k: [source])
+    entries = [
+        {"link": f"https://openai.com/index/p{d}", "title": f"Post {d}", "summary": "",
+         "published": (c.utcnow() - timedelta(days=d)).strftime("%a, %d %b %Y %H:%M:%S GMT"),
+         "tags": [{"term": "Research"}]}
+        for d in days_ago
+    ]  # fmt: skip
+    monkeypatch.setattr(hw.agg, "parse_feed", lambda url: SimpleNamespace(entries=entries))
+
+
+def test_a_lab_post_still_not_held_after_two_days_is_missed(monkeypatch):
+    _lab_feed(monkeypatch, 0, 4, 40)  # today's waits for the scan; the oldest is out of reach
+    missed, listings = LAB_CANDIDATES(c.load_config(), set())
+    assert listings == 1 and [x["title"] for x in missed] == ["Post 4"]
+    items = hw.detect(missed, conf(3, 0, **LIMITS), set())  # its title names no harness term
+    assert [x["missed"] for x in items] == [True]
+    assert "has not picked up" in hw.issue_body(items[0])
+    held = {c.normalize_url("https://openai.com/index/p4")}
+    assert LAB_CANDIDATES(c.load_config(), held)[0] == []
+
+
+def test_a_missed_lab_post_goes_ahead_of_a_harness_post():
+    old = cand("Quiet title", "https://openai.com/index/q", published="2026-12-01", radar="lab")
+    new = cand("Claude Code tips", "https://a.example/4")
+    items = hw.detect([new, old], conf(3, 0, **LIMITS), set())
+    assert [x["url"] for x in items] == ["https://openai.com/index/q", "https://a.example/4"]
+
+
+def test_a_post_the_story_ledger_holds_is_not_missed(monkeypatch):
+    url = "https://openai.com/index/held"
+    ledger = {"stories": {"s": {"sources": [{"url": url}]}}}
+    monkeypatch.setattr(hw.sb.sl, "load_ledger", lambda: ledger)
+    assert c.normalize_url(url) in hw.held_urls()
+
+
+def test_both_first_tier_labs_have_their_listings_active():
+    urls = {str(s.get("url") or s.get("handle")) for s in hw.lab_sources(c.load_config())}
+    for want in (
+        "www.anthropic.com/news",
+        "www.anthropic.com/research",
+        "alignment.anthropic.com",
+        "openai.com/",
+    ):
+        assert any(want in u for u in urls), want
+
+
+def _main_with_a_missed_post(monkeypatch, lab):
+    monkeypatch.setattr(hw, "watch_sources", lambda conf: [{"id": "x"}])
+    feed = cand("Claude Code tips", "https://a.example/4")
+    monkeypatch.setattr(hw.hw, "fetch", lambda sources, days: ([feed], 1))
+    monkeypatch.setattr(hw, "held_urls", lambda: set())
+    monkeypatch.setattr(hw, "lab_candidates", lab)
+    return hw.main([])
+
+
+def test_main_reports_a_missed_lab_post(monkeypatch, capsys):
+    post = cand("Quiet title", "https://openai.com/index/q", radar="lab")
+    assert _main_with_a_missed_post(monkeypatch, lambda conf, held: ([post], 4)) == 0
+    assert "HARNESS: Quiet title" in capsys.readouterr().out
+
+
+def test_a_broken_lab_check_never_stops_the_harness_watch(monkeypatch, capsys):
+    def broken(conf, held):
+        raise ValueError("bad page")
+
+    assert _main_with_a_missed_post(monkeypatch, broken) == 0
+    out = capsys.readouterr().out
+    assert "::warning::" in out and "HARNESS: Claude Code tips" in out
+
+
+def test_missed_posts_have_their_own_key_and_their_own_cap(monkeypatch):
+    url = "https://openai.com/index/claude-code-study"
+    day0 = hw.detect([cand("Claude Code study", url)], conf(3, 0, **LIMITS), set())
+    late = hw.detect([cand("Claude Code study", url, radar="lab")], conf(3, 0, **LIMITS), set())
+    assert day0[0]["key"] != late[0]["key"]  # the day-0 issue does not silence the second
+    posted = []
+
+    def gh(path, *args, body=None):
+        if path.endswith("/issues"):
+            posted.append(body["title"])
+
+    monkeypatch.setattr(hw.hw, "_gh", gh)
+    monkeypatch.setattr(hw, "known_keys", lambda repo: (set(), 0))
+    rows = [cand(f"Study {i}", f"https://openai.com/index/{i}", radar="lab") for i in range(4)]
+    items = hw.detect([*rows, cand("Claude Code tips", "https://a.example/4")],
+                      conf(3, 0, **LIMITS), set())  # fmt: skip
+    assert hw.alert(items, "o/r", limit=5, daily=10, missed_max=2) == 3
+    assert [t.split(":")[0] for t in posted] == ["Missed lab post"] * 2 + ["Harness"]
 
 
 def test_every_configured_watch_source_is_an_active_registered_feed():

@@ -12,9 +12,17 @@ from pathlib import Path
 
 import common as c
 import harness_watch as hw
+import pytest
 import yaml
 from test_harness_watch import cand
 from test_news_tier import conf
+
+
+@pytest.fixture(autouse=True)
+def no_lab_listings(monkeypatch):
+    """main() also reads the labs' own listings (tests/test_harness_watch.py): keep these
+    tests off the network."""
+    monkeypatch.setattr(hw, "lab_candidates", lambda conf, held: ([], 0))
 
 
 class Resp:
@@ -376,6 +384,60 @@ def test_a_new_harness_space_is_found_and_asked_for_the_documented_way(monkeypat
     assert first["source_name"] == "Hugging Face Space, 12 likes"
     item = hw.detect(got, space_conf(), set())  # a radar item needs no batch_eff_terms phrase
     assert [x["url"] for x in item] == [x["source_url"] for x in got]
+
+
+def test_a_real_hub_row_is_read_by_its_card_title(monkeypatch):
+    """Rows as the live API returned them on 2026-12-26 (file lists cut; dates and likes set):
+    no short_description, no gated or disabled key, and the useful words are in the title."""
+    rows = [
+        {
+            "_id": "6b2d378bd9826b02a56bcac6",
+            "id": "AlElG/harness-recovery-explorer",
+            "author": "AlElG",
+            "cardData": {
+                "title": "Retry or switch across 25 harnesses",
+                "sdk": "static",
+                "app_file": "index.html",
+                "license": "apache-2.0",
+                "datasets": ["AlElG/harness-recovery-analysis"],
+            },
+            "lastModified": today() + "T15:17:32.000Z",
+            "likes": 5,
+            "private": False,
+            "sha": "e33cfe6da21c12bc8467b26fbc9cffe00eccddff",
+            "subdomain": "alelg-harness-recovery-explorer",
+            "sdk": "static",
+            "tags": ["static", "region:us"],
+            "createdAt": today() + "T15:17:31.000Z",
+            "siblings": [{"rfilename": "README.md"}, {"rfilename": "index.html"}],
+        }
+    ]
+    rows.append({**rows[0], "id": "AlElG/explorer"})  # the title alone names the term
+    rows.append({**rows[0], "id": "AlElG/harness-new", "likes": 0})  # not liked yet
+    rows.append({**rows[0], "id": "AlElG/harness-list-title", "cardData": {"title": ["x"]}})
+    serve_spaces(monkeypatch, rows)
+    got, _ = hw.space_candidates(space_conf())
+    assert [x["title"] for x in got] == [
+        "AlElG/harness-recovery-explorer: Retry or switch across 25 harnesses",
+        "AlElG/explorer: Retry or switch across 25 harnesses",
+        "AlElG/harness-list-title",
+    ]
+
+
+def test_a_space_alert_does_not_promise_a_scan_will_read_it(monkeypatch):
+    serve_spaces(monkeypatch, [space_row()])
+    got, _ = hw.space_candidates(space_conf())
+    body = hw.issue_body(hw.detect(got, space_conf(), set())[0])
+    assert "Scans do not read Spaces" in body and "daily scan ingests" not in body
+
+
+def test_a_standing_resource_is_already_held():
+    """The Harness Leaderboard is on the site for good, so the watch never alerts on it."""
+    link = "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
+    row = {"title": "x", "source_url": link, "source_name": "x", "radar": "space"}
+    held = hw.held_urls()
+    assert hw.detect([row], space_conf(), held) == []
+    assert hw.detect([row], space_conf(), held - {c.normalize_url(link)})
 
 
 def test_a_space_that_is_old_quiet_hidden_or_off_topic_is_dropped(monkeypatch):

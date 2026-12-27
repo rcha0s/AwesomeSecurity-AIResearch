@@ -36,7 +36,9 @@ ALLOWED_ROOT_FILES = frozenset({"README.md", "NEWSLETTER.md", "TRENDS.md", "REVI
 # Pipeline tuning that lives under data/ but steers the code, and the source
 # registry (what future scans fetch): never via a scan PR. Sources change only
 # through reviewed add-source PRs; scans write hit-rate stats to the separate,
-# allowed data/source_stats.json instead.
+# allowed data/source_stats.json instead. data/resources.json (the standing
+# resources list, streams.py) is curated by hand: a scan PR that touches it, even
+# to delete it, is refused and waits for a human.
 DENIED_FILES = frozenset(
     {
         "data/cluster_keywords.yaml",
@@ -44,6 +46,7 @@ DENIED_FILES = frozenset(
         "data/source_blocklist.json",
         "data/sources.json",
         "data/source_proposals.json",
+        "data/resources.json",
     }
 )
 # Transient staging (gitignored): its appearance in a PR is itself an anomaly.

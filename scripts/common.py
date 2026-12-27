@@ -889,6 +889,99 @@ def _focus_news(entry: dict, conf: Config, tier: str) -> bool:
     return focus_mod.matches(entry, conf.focus)
 
 
+# --- Priority labs (config.yaml `limits.priority_labs`) -----------------------
+# Rohan, 2026-12-26: "prioritize anthropic and openai research articles. never miss
+# them" and "frontier labs are the next in priority". One rule, used by ingest, the
+# batch cut, the news lane and the 3-hourly watch, so they can't disagree.
+def url_under(url: str | None, prefixes) -> bool:
+    """True when `url`'s host is one of `prefixes`' hosts (no www., no trailing dot)
+    or a subdomain of it, and its path is the prefix's path or under it. Whole host
+    labels and path segments only; a URL that won't parse matches nothing."""
+    try:
+        parts = urlparse(url or "")
+        host = (parts.hostname or "").lower().rstrip(".").removeprefix("www.")
+    except ValueError:
+        return False
+    path = parts.path.lower().strip("/")
+    for prefix in prefixes or []:
+        want_host, _, want_path = str(prefix).lower().strip("/").partition("/")
+        if host != want_host and not host.endswith("." + want_host):
+            continue
+        if not want_path or path == want_path or path.startswith(want_path + "/"):
+            return True
+    return False
+
+
+def term_hit(text: str, terms) -> bool:
+    """One of `terms` as a whole word or phrase in lowercased `text`, a plural s
+    allowed: "security" but not "securities", "evals" but not "retrievals"."""
+    return any(re.search(rf"\b{re.escape(str(t).lower())}s?\b", text) for t in terms or [])
+
+
+def lab_tier(entry: dict, conf: Config) -> str | None:
+    """Tier "first" (Anthropic, OpenAI), "next" (other frontier labs) or None, from the
+    article's own URL. Customer stories, team and index pages (`skip`) are no post, and
+    neither is a page without a publish date (Anthropic's news category pages)."""
+    labs = conf.limits.get("priority_labs") or {}
+    url = entry.get("article_url") or entry.get("source_url")
+    if not labs or not entry.get("published") or url_under(url, labs.get("skip")):
+        return None
+    for tier in ("first", "next"):
+        if url_under(url, labs.get(tier)):
+            return tier
+    return None
+
+
+def lab_research(cand: dict, conf: Config, loose: bool = True) -> bool:
+    """A research post by a first-tier lab, the kind a scan must never miss: it sits
+    under a `research_paths` section, its feed files it under one of `sections`, or its
+    title or excerpt names one of `terms`. The looser `unsorted_terms` ("research",
+    "superintelligence") count too unless the feed files it under `business_sections`:
+    OpenAI's marketing plugin post (Product) says "customer research", while "Preserving
+    human understanding in the age of superintelligence" is filed under Company. With
+    `loose` off they count in the title only: a pool row's text is our own summary."""
+    if lab_tier(cand, conf) != "first":
+        return False
+    labs = conf.limits.get("priority_labs") or {}
+    if url_under(cand.get("article_url") or cand.get("source_url"), labs.get("research_paths")):
+        return True
+    sections = set(cand.get("feed_sections") or [])
+    if sections & set(labs.get("sections") or []):
+        return True
+    text = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower()
+    if term_hit(text, labs.get("terms")):
+        return True
+    if sections & set(labs.get("business_sections") or []):
+        return False
+    title = str(cand.get("title") or "").lower()
+    return term_hit(text if loose else title, labs.get("unsorted_terms"))
+
+
+def _lab_news(entry: dict, conf: Config) -> bool:
+    """A priority lab's own post is news whatever its feed's `track` or its novelty and
+    relevance scores. 2026-12-26: Anthropic's risk-report update (Dec 10) was analyzed
+    and grounded, then hidden, because its registry row had no `track`; OpenAI's was
+    `news`, so the same kind of post showed. Integrity still applies: quotes grounded,
+    not refuted. The next tier, and a first-tier post that is not research (Anthropic's
+    discount deal with a government agency), needs `next_min_relevance` and a clean deny list.
+    A fresh vetted finding stays in the findings lists (one story, one lane)."""
+    from verify_citations import publishable_grounding
+
+    tier = lab_tier(entry, conf)
+    if tier is None or not publishable_grounding(entry):
+        return False
+    if entry.get("verified") is False and entry.get("verify_reason") != "scoring":
+        return False
+    if is_curated(entry, conf) and is_fresh(entry, conf.max_age_days):
+        return False
+    text = f"{entry.get('takeaway') or ''} {entry.get('summary') or ''}"
+    if lab_research({**entry, "excerpt": text}, conf, loose=False):
+        return True
+    floor = float((conf.limits.get("priority_labs") or {}).get("next_min_relevance", 0))
+    relevance = float((entry.get("scores") or {}).get("relevance") or 0)
+    return relevance >= floor and not news_denylist_hit(entry)
+
+
 def is_news_curated(
     entry: dict,
     conf: Config,
@@ -908,6 +1001,8 @@ def is_news_curated(
         return False
     if window is not None and not is_fresh(entry, window, now=now):
         return False
+    if _lab_news(entry, conf):
+        return True
     if news_denylist_hit(entry):
         return False
     if is_news_brief(entry):
@@ -1197,6 +1292,7 @@ def add_candidates(new: list[dict], max_age: int | None = None) -> list[dict]:
         e.get("title", "") for e in all_pool_entries()
     ]
     added: list[dict] = []
+    conf = load_config()
     for cand in new:
         nurl = normalize_url(cand.get("source_url", ""))
         if not nurl or nurl in seen_urls:
@@ -1205,7 +1301,11 @@ def add_candidates(new: list[dict], max_age: int | None = None) -> list[dict]:
         # A backfill stages only what it can date inside its window.
         if not is_fresh(cand, max_age, now=now) or not in_backfill_window(cand):
             continue
-        if any(title_similar(cand.get("title", ""), t) for t in seen_titles):
+        # "GPT-6.3 system card" reads like "GPT-6.2 system card": for Anthropic and OpenAI
+        # research only the same URL is a duplicate.
+        if not lab_research(cand, conf) and any(
+            title_similar(cand.get("title", ""), t) for t in seen_titles
+        ):
             continue
         existing.append(cand)
         added.append(cand)
@@ -1431,11 +1531,51 @@ def raw_file(raw_path: str | None) -> Path | None:
     return path if path.is_relative_to(RAW_DIR.resolve()) else None
 
 
-def fetch_readable(url: str, timeout: int = 30, max_chars: int = 20000) -> str:
-    """Fetch clean reader text for a URL via Jina Reader. Raises on failure."""
-    import requests  # local import keeps offline unit tests import-clean
+# r.jina.ai answers 200 with this header line when the site itself refused it, and the
+# "text" is then a bot-check page ("Just a moment..."), never the article.
+READER_ERROR = re.compile(r"^Warning: Target URL returned error (\d{3})", re.M)
+DIRECT_MIN_CHARS = 500  # less than this is an app shell or an error page, not an article
 
+
+def fetch_readable(url: str, timeout: int = 30, max_chars: int = 20000) -> str:
+    """Clean reader text for a URL via Jina Reader. When the reader is refused, a page on
+    `limits.direct_read_hosts` is read directly instead (`fetch_direct`). Raises on failure,
+    and never returns the site's error page as if it were the article."""
     check_scan_lock(url)
+    try:
+        return _reader_text(url, timeout)[:max_chars]
+    except Exception:  # noqa: BLE001 - any reader failure may have a direct route
+        if not direct_host(url):
+            raise
+    return fetch_direct(url)[:max_chars]
+
+
+def direct_host(url: str) -> bool:
+    """True when `url`'s host is exactly one of `limits.direct_read_hosts` (www. aside). Not
+    its subdomains: each has its own robots.txt, and community.openai.com is a forum."""
+    try:
+        host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+    except ValueError:
+        return False
+    return host in (load_config().limits.get("direct_read_hosts") or [])
+
+
+def fetch_direct(url: str) -> str:
+    """The page's own text, asked for with our own User-Agent, for hosts whose robots.txt
+    allows it. OpenAI began refusing the reader on 2026-12-26 while serving this request.
+    A redirect off those hosts, a non-HTML body or a page with no real text raises. The text
+    states no publish date, so `stale_page` can't judge it: the feed's date stands."""
+    import learn_research as lr  # it imports this module
+
+    status, final, html = lr.fetch_page(url, allow=direct_host)
+    title, text = lr.readable_text(html) if "<html" in html[:2000].lower() else ("", "")
+    if status != 200 or len(text) < DIRECT_MIN_CHARS:
+        raise RuntimeError(f"direct read of {url} failed (status {status}, {len(text)} chars)")
+    return f"Title: {title}\n\nURL Source: {final}\n\nMarkdown Content:\n{text}"
+
+
+def _reader_text(url: str, timeout: int) -> str:
+    import requests  # local import keeps offline unit tests import-clean
 
     resp = requests.get(
         JINA_READER + url,
@@ -1446,4 +1586,7 @@ def fetch_readable(url: str, timeout: int = 30, max_chars: int = 20000) -> str:
     text = resp.text.strip()
     if not text:
         raise RuntimeError(f"empty reader response for {url}")
-    return text[:max_chars]
+    refused = READER_ERROR.search(text.split("Markdown Content:", 1)[0])
+    if refused:
+        raise RuntimeError(f"{url} answered the reader with HTTP {refused.group(1)}")
+    return text

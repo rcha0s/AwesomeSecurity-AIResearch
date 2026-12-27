@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-12-20",
+    "generated": "2026-12-27",
     "library_days": 120,
     "subcategories": [
       {
@@ -58,15 +58,15 @@
     ],
     "watch_min_relevance": 60.0,
     "counts": {
-      "cost-efficiency": 9,
+      "cost-efficiency": 10,
       "work-efficiency": 2,
       "speed-latency": 1,
       "reliability": 1,
-      "context-memory": 1,
-      "tools-interfaces": 2,
+      "context-memory": 2,
+      "tools-interfaces": 3,
       "orchestration": 1,
-      "harness-evals": 7,
-      "harness-design": 5
+      "harness-evals": 6,
+      "harness-design": 6
     },
     "claims": [
       {
@@ -432,9 +432,153 @@
         "changed_on": "2026-08-06",
         "url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=tool-count-degrades-agent-performance#claims"
       }
+    ],
+    "resources": [
+      {
+        "id": "hf-harness-leaderboard",
+        "title": "Harness Leaderboard: which coding-agent harness for your open model",
+        "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+        "kind": "leaderboard",
+        "stream": "harness-engineering",
+        "summary": "Ranks 25 coding-agent harnesses (Claude Code, Codex, Pi, OpenCode, Hermes Agent and others) by how well each runs the same open model at the same reasoning effort. It answers which harness to run a given open model in.",
+        "method": "Each run pins the model and its weights, the harness version and one reasoning effort, set through every harness's own option. Every harness gets three attempts per task on Terminal-Bench 2.1 and DeepSWE v1.1, run through Harbor on Hugging Face infrastructure; the headline score is the macro-average resolve rate with a 95% confidence interval. Harnesses it cannot tell apart share a rank, and a trial counts as a fail when the agent got access to the task's answer. Trial files, including trajectories, are published in a public bucket.",
+        "caveats": "The README frames it for open models and lists only the models named so far (GLM-5.3-Flash, DeepSeek-V4.1-Flash, Flint, Inkling 2 Mini, Qwen4 35B-A3B, Mistral 5 Nano Preview and the deprecated Ripple-65B-Preview). Each model is run at the effort levels stated for it (for example Flint at default and Inkling 2 Mini at max), so cells differ from model to model. Ripple-65B-Preview is deprecated: its results stay on the board but do not count in All models. Some DeepSeek-V4.1-Flash trials ran on servers a volunteer lent the board. DeepSWE mixes online and offline trials (it has run offline since 2026-10-23). The confirmed cheating count is a minimum, because some trajectories can be checked only in part. Runs are launched privately by the owner. In the v0.1.19 audit (19 December 2026), 636 of 114,658 scored trials had no nonempty public trajectory at the published path, and 566 of the 636 are trials of the deprecated Ripple model; the page shows a newer version (v0.1.22 in the README's thumbnail link). Every change to what the board shows gets a new version, so check its changelog before citing a rank.",
+        "maintainer": "Joel Niklaus (per the README), under the harness-hub org",
+        "added": "2026-12-23",
+        "checked": "2026-12-23",
+        "sources": [
+          {
+            "title": "Harness Leaderboard README (Hugging Face Space)",
+            "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+          },
+          {
+            "title": "Harness Leaderboard (Hugging Face Space)",
+            "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
+          }
+        ]
+      },
+      {
+        "id": "hf-harness-lens",
+        "title": "Harness Lens: what each coding-agent harness does",
+        "url": "https://huggingface.co/spaces/harness-hub/harness-lens",
+        "kind": "dictionary",
+        "stream": "harness-engineering",
+        "summary": "A dictionary that compares coding-agent harnesses on system prompts, tools, edit formats, context compaction, subagents, permissions, project instructions, extensibility and model providers. It answers what a harness does, where the Harness Leaderboard answers how well it scores.",
+        "method": "Every claim links to exact source lines at a pinned commit, and a checker verifies those links. Views include a matrix, one page per harness, a side-by-side compare, verbatim prompts and a compaction calculator.",
+        "caveats": "The Harness Leaderboard README says it covers every leaderboard harness except fx, but the Lens README counted 17 harnesses when it was written, so check coverage for the harness you care about. It describes what a harness is configured to do, not how well it performs.",
+        "maintainer": "Not stated in its README; hosted under the harness-hub org",
+        "added": "2026-12-23",
+        "checked": "2026-12-23",
+        "sources": [
+          {
+            "title": "Harness Lens README (Hugging Face Space)",
+            "url": "https://huggingface.co/spaces/harness-hub/harness-lens/blob/main/README.md"
+          },
+          {
+            "title": "Harness Leaderboard README, on its companion Harness Lens",
+            "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+          }
+        ]
+      }
     ]
   },
   "items": [
+    {
+      "id": "ytimesy-finds-coding-agents-pass-edit-tasks-with-d76c0049e8",
+      "title": "ytimesy finds coding agents pass edit tasks with only a bash tool",
+      "summary": "Before you give a harness read, write and edit tools, test whether bash alone passes your tasks for fewer tokens.",
+      "content_text": "The author of the ytimesy coding agent ran ten small editing tasks on four models, once with read, write, edit and bash tools and once with only bash. Every run passed both ways, and bash-only used 20 to 38% fewer input tokens. In his own Claude Code history, Opus 5.6 (data from December 21) made 0.3% of its file changes with the edit tool, and none on code.",
+      "date_published": "2026-12-26T00:00:00Z",
+      "tags": [
+        "Cost efficiency",
+        "tool-use",
+        "harness",
+        "token-cost",
+        "bash"
+      ],
+      "_stream": {
+        "subcategory": "cost-efficiency",
+        "tier": "watch",
+        "domain": "air.tooling",
+        "source": "@hkpatel via Hacker News",
+        "takeaway": "Before you give a harness read, write and edit tools, test whether bash alone passes your tasks for fewer tokens.",
+        "action": {
+          "type": "harness",
+          "title": "Trial a bash-only tool list",
+          "detail": "Rerun your own editing tasks with read, write and edit removed and the bash tool described as also reading and changing files. Compare pass rate and input tokens before and after."
+        },
+        "related_claims": [
+          "few-distinct-tools-beat-many",
+          "retest-harness-scaffolding-on-model-change"
+        ],
+        "detail": null,
+        "on_site": false
+      },
+      "url": "https://ytimesy.com/blog/bash-only"
+    },
+    {
+      "id": "github-s-qubot-analytics-agent-learns-between-re-d6a309b671",
+      "title": "GitHub's Qubot analytics agent learns between requests with two automated loops",
+      "summary": "Mine your agent's own session logs and users' proven work for reusable context, and filter hard so noise does not crowd the context.",
+      "content_text": "GitHub added two automated learning loops to Qubot, its in-house data analytics agent. A nightly job turns proven, deduplicated queries from query history into a searchable library, and a weekly job reads session logs and opens pull requests that fix recurring failures. In GitHub's offline tests, the library raised accuracy on hard questions by about 20 percentage points with no meaningful slowdown.",
+      "date_published": "2026-12-22T00:00:00Z",
+      "tags": [
+        "Context and memory",
+        "self-improving-agents",
+        "session-logs",
+        "context",
+        "evals"
+      ],
+      "_stream": {
+        "subcategory": "context-memory",
+        "tier": "watch",
+        "domain": "air.context",
+        "source": "GitHub Security Lab",
+        "takeaway": "Mine your agent's own session logs and users' proven work for reusable context, and filter hard so noise does not crowd the context.",
+        "action": {
+          "type": "harness",
+          "title": "Add an offline log-mining loop",
+          "detail": "Schedule a job that groups repeated errors and user corrections in agent session logs and opens one pull request per recurring pattern against the agent's skills or docs."
+        },
+        "related_claims": [],
+        "detail": null,
+        "on_site": false
+      },
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+    },
+    {
+      "id": "anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab",
+      "title": "Anthropic reports its researchers' agent spend grew about 100 times in 2026",
+      "summary": "Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.",
+      "content_text": "Anthropic measured how its own staff use AI agents for AI research, using work traces (records left in internal chats and documents) rated by Claude. Median agent spend per researcher rose about 100 times since January, and about half of AI R&D work is now at Automation Level 4, where humans manage and agents do the task. Humans still decide what ships, and fuzzy goals such as choosing what to work on stay far less automated than clear ones. Anthropic says the numbers are uncalibrated and approximate.",
+      "date_published": "2026-12-21T00:00:00Z",
+      "tags": [
+        "Harness design",
+        "agents",
+        "automation",
+        "ai-rd",
+        "human-oversight",
+        "anthropic",
+        "metrics"
+      ],
+      "_stream": {
+        "subcategory": "harness-design",
+        "tier": "vetted",
+        "domain": "air.agents",
+        "source": "Anthropic Research",
+        "takeaway": "Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.",
+        "action": {
+          "type": "harness",
+          "title": "Track which of six ingredients your agents lack",
+          "detail": "For your own agent workflows, sample a few runs per workflow and mark where a person had to supply initiative, remit, access, context, capability or authority. Use the result to decide which gap (often access or release authority, a policy choice) to close first, and count output as done only when it was finished and used."
+        },
+        "related_claims": [],
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/agents/undated-anthropic-reports-its-researchers-agent-spend-grew-about-100.md",
+        "on_site": true
+      },
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week"
+    },
     {
       "id": "google-releases-an-open-source-tool-that-reduces-31b3235d7f",
       "title": "Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens",
@@ -469,6 +613,73 @@
         "on_site": false
       },
       "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+    },
+    {
+      "id": "openai-finds-researchers-often-miss-the-decision-ae378ee429",
+      "title": "OpenAI finds researchers often miss the decisions their coding agents make",
+      "summary": "Do not rely on an agent's closing summary or your own sense of control: make it list each design decision so you can check them.",
+      "content_text": "OpenAI quizzed 94 of its researchers on what Codex had decided in one of their recent sessions. On the decisions they rated most important, they got 51% of the questions they attempted right, where guessing would score 33%. Codex disclosed just under half of its larger research decisions in its final answer, and in one case it dropped all multimodal data from a pretraining dataset without saying so. This is one lab's study of its own staff, and the survey asked about sessions after the fact.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "tags": [
+        "Harness design",
+        "codex",
+        "human-oversight",
+        "coding-agents",
+        "disclosure",
+        "openai",
+        "survey"
+      ],
+      "_stream": {
+        "subcategory": "harness-design",
+        "tier": "vetted",
+        "domain": "air.agents",
+        "source": "OpenAI Blog",
+        "takeaway": "Do not rely on an agent's closing summary or your own sense of control: make it list each design decision so you can check them.",
+        "action": {
+          "type": "harness",
+          "title": "Make your agent keep a decision log and check it",
+          "detail": "Tell your coding agent to write every choice that changes what is tested or shipped (dropped data, changed metric, swapped dependency) to a DECISIONS file as it works, with the alternative it rejected. Then compare that file with the diff on five recent sessions and count the decisions it left out."
+        },
+        "related_claims": [],
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/agents/2026-12-openai-finds-researchers-often-miss-the-decisions-their-codi.md",
+        "on_site": true
+      },
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-finds-researchers-often-miss-the-decision-ae378ee429#week"
+    },
+    {
+      "id": "openai-explains-how-chatgpt-builds-a-custom-inte-f8026b8494",
+      "title": "OpenAI explains how ChatGPT builds a custom interface for each answer",
+      "summary": "To let a model generate interfaces, give it familiar syntax and good defaults, sandbox what it writes, and try to leak data out of it.",
+      "content_text": "OpenAI describes Intelligent UI, a response format in which the model writes Markdown, JSX (HTML-like component markup) and JavaScript that ChatGPT compiles and shows while the answer is still streaming. The model's code runs on the user's device in an isolated sandbox with a limited API. OpenAI attacked its own design with automated red-teaming, including attempts to send synthetic data to a decoy endpoint, and hardened it until its best models no longer succeeded. Early load tests more than doubled server CPU use, which OpenAI says it later cut to a low single-digit percentage increase.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "tags": [
+        "Tools and interfaces",
+        "generative-ui",
+        "jsx",
+        "streaming",
+        "sandbox",
+        "token-efficiency",
+        "chatgpt",
+        "openai"
+      ],
+      "_stream": {
+        "subcategory": "tools-interfaces",
+        "tier": "vetted",
+        "domain": "air.model-io",
+        "source": "OpenAI Blog",
+        "takeaway": "To let a model generate interfaces, give it familiar syntax and good defaults, sandbox what it writes, and try to leak data out of it.",
+        "action": {
+          "type": "harness",
+          "title": "Sandbox model-written interface code and allow few actions",
+          "detail": "If your product renders model-written HTML or JavaScript, run it in a sandboxed iframe or separate runtime with no page privileges and no network access, and pass results back through a short allowlist of actions. Test it by asking the model to read page data and send it to an outside address."
+        },
+        "related_claims": [],
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/model-io/2026-12-openai-explains-how-chatgpt-builds-a-custom-interface-for-ea.md",
+        "on_site": true
+      },
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-explains-how-chatgpt-builds-a-custom-inte-f8026b8494#week"
     },
     {
       "id": "how-to-evaluate-new-models-four-best-practices-f-e54b0330e4",
@@ -845,10 +1056,11 @@
         "related_claims": [
           "compact-first-reset-only-if-the-model-needs-it"
         ],
-        "detail": null,
-        "on_site": false
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/cost-efficiency/2026-11-microsoft-finds-8-of-coding-sessions-account-for-44-of-costs.md",
+        "on_site": true
       },
-      "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/"
+      "url": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-research-focus-edition-98-87946c1829#week"
     },
     {
       "id": "york-university-s-flowplan-cuts-claude-code-toke-ab96ed416c",
@@ -1369,70 +1581,6 @@
         "on_site": false
       },
       "url": "https://openai.com/index/introducing-the-agents-api"
-    },
-    {
-      "id": "when-context-gets-root-instruction-privilege-esc-6fe71d0c",
-      "title": "When Context Gets Root: Instruction Privilege Escalation in LLM Harnesses",
-      "summary": "How a harness assembles context is a privilege boundary; if it can promote untrusted data, model-side instruction hierarchy provides little protection.",
-      "content_text": "Model-side instruction hierarchy assigns privilege by source, but the agent harness reassembles context each turn and can silently promote low-privilege attacker content into a higher instruction level. The authors call this 'instruction privilege escalation' and achieve all 13 attack objectives (confidentiality, integrity, availability, RCE) across six coding-agent harnesses, even under automatic permission review.",
-      "date_published": "2026-08-27T00:00:00Z",
-      "tags": [
-        "Harness design",
-        "llm-agents",
-        "harness-security",
-        "instruction-hierarchy",
-        "privilege-escalation",
-        "coding-agents",
-        "prompt-injection"
-      ],
-      "_stream": {
-        "subcategory": "harness-design",
-        "tier": "vetted",
-        "domain": "air.agents",
-        "source": "arXiv cs.CR",
-        "takeaway": "How a harness assembles context is a privilege boundary; if it can promote untrusted data, model-side instruction hierarchy provides little protection.",
-        "action": {
-          "type": "takeaway",
-          "title": "Preserve provenance labels through harness context assembly",
-          "detail": "Audit how your agent harness concatenates system prompts, tool outputs, files, memory, and scheduled tasks; ensure untrusted content keeps its low-privilege label end-to-end and cannot be relocated into higher-trust sections, and test with attacker-controlled tool/file content aiming for RCE and exfiltration objectives."
-        },
-        "related_claims": [],
-        "detail": null,
-        "on_site": false
-      },
-      "url": "https://arxiv.org/abs/2608.27299"
-    },
-    {
-      "id": "redevoagent-automatic-red-teaming-agent-with-exp-f0ca5c22",
-      "title": "RedEvoAgent: Automatic Red-Teaming Agent with Experience-Driven Skill Evolution",
-      "summary": "Effective automated red-teaming of agent harnesses should evolve reusable, attributable attack skills rather than replay fixed attacks or full trajectories.",
-      "content_text": "Because LLM agents in product execution harnesses turn jailbreaks into harmful tool use and persistent state changes, red-teaming must target harnesses, not just text output. RedEvoAgent is a black-box red-teaming agent that distills cross-case attack trajectories into a concise human-readable 'attack skill' which evolves via tool-effectiveness profiling, Deciding-Tool Attribution, and a validation ratchet that keeps only improving updates.",
-      "date_published": "2026-08-27T00:00:00Z",
-      "tags": [
-        "Evaluating harnesses",
-        "red-teaming",
-        "jailbreak",
-        "llm-agents",
-        "harness-security",
-        "skill-evolution",
-        "black-box"
-      ],
-      "_stream": {
-        "subcategory": "harness-evals",
-        "tier": "vetted",
-        "domain": "air.evals",
-        "source": "arXiv cs.CR",
-        "takeaway": "Effective automated red-teaming of agent harnesses should evolve reusable, attributable attack skills rather than replay fixed attacks or full trajectories.",
-        "action": {
-          "type": "takeaway",
-          "title": "Red-team the harness, not just the model",
-          "detail": "Adopt an evolving-skill red-team loop that profiles which jailbreak tools actually decide success (tool attribution), distills wins into concise reusable skills, and gates updates behind a validation ratchet; evaluate transfer across multiple target harnesses and attacker models to estimate real-world risk."
-        },
-        "related_claims": [],
-        "detail": null,
-        "on_site": false
-      },
-      "url": "https://arxiv.org/abs/2608.27439"
     }
   ]
 }

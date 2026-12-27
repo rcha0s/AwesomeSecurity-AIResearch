@@ -253,6 +253,14 @@
           "published": "2026-09-16",
           "note": "Cross-vendor comparison over 21 model-harness pairs: the four-tool Pi harness matched Claude Code and Codex CLI on success while harness choice changed cost up to 5x. Small sample (30 tasks, 3 repetitions).",
           "source_name": "HarnessTax"
+        },
+        {
+          "stance": "supports",
+          "url": "https://ytimesy.com/blog/bash-only",
+          "title": "Bash is the only tool a coding agent needs",
+          "published": "2026-12-26",
+          "note": "Ten small editing tasks on four models passed 240 of 240 runs with only bash, using 20 to 38% fewer input tokens per model on average.",
+          "source_name": "ytimesy"
         }
       ],
       "tags": [
@@ -262,7 +270,7 @@
         "evals"
       ],
       "first_seen": "2026-07-21",
-      "last_reviewed": "2026-10-24",
+      "last_reviewed": "2026-12-26",
       "phase": "deployment",
       "title": "Lean tool sets and reasoning-first prompts work best",
       "basis": "A first-party design account from the Claude Code team describing their own harness choices — a practitioner report, not a controlled comparison.",
@@ -757,6 +765,14 @@
           "published": "2026-11-30",
           "note": "Per SafeDep's summary of Databricks data, 46% of malicious npm packages have no install script, so --ignore-scripts alone does not stop them; vendor post promoting its own tools.",
           "source_name": "SafeDep"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+          "title": "Backdoored AdalFlow versions on PyPI steal credentials when imported",
+          "published": "2026-12-25",
+          "note": "adalflow 1.1.5 to 1.1.13 start the payload on import and persist through a .pth file after uninstall.",
+          "source_name": "StepSecurity"
         }
       ],
       "supersedes": [
@@ -768,7 +784,7 @@
         "provenance"
       ],
       "first_seen": "2026-07-15",
-      "last_reviewed": "2026-12-02",
+      "last_reviewed": "2026-12-25",
       "phase": "attack",
       "title": "Import-time npm payloads defeat --ignore-scripts and provenance",
       "basis": "A forensic breakdown of a real supply-chain compromise (the AsyncAPI npm package) showing the payload fired at import time and shipped with a valid provenance attestation.",
@@ -975,10 +991,18 @@
           "title": "One Leak Away: How Pretrained Model Exposure Amplifies Jailbreak Risks in Finetuned LLMs",
           "source_name": "arXiv",
           "published": "2025-12"
+        },
+        {
+          "stance": "supports",
+          "url": "https://arxiv.org/abs/2605.10764",
+          "title": "Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization",
+          "published": "2026-12-21",
+          "note": "UJEM-KL, an untargeted entropy-maximizing image attack, improves transfer across three vision-language models; the paper revisits earlier reports of little transfer.",
+          "source_name": "arXiv (TMLR)"
         }
       ],
       "first_seen": "2023-07",
-      "last_reviewed": "2026-10-22",
+      "last_reviewed": "2026-12-26",
       "guidance": "Alignment training on one model is not evidence of alignment for another. Run adversarial evals against your deployed model, not a proxy.",
       "tags": [
         "jailbreak",
@@ -2773,10 +2797,18 @@
           "published": "2026-12-09",
           "note": "The CircleCI MCP server skipped Host and Origin checks, so any webpage could call its tools, including pipeline runs, with the stored token.",
           "source_name": "GitHub Advisory Database"
+        },
+        {
+          "stance": "supports",
+          "url": "https://github.com/Cy-S3c/BurpMCP-Ultra",
+          "title": "Cy-S3c/BurpMCP-Ultra",
+          "published": "2026-12-26",
+          "note": "The README says binding to 127.0.0.1 is not a trust boundary and adds Host-header and Origin checks plus a token against DNS rebinding and cross-origin requests.",
+          "source_name": "GitHub (Cy-S3c)"
         }
       ],
       "first_seen": "2026-10-25",
-      "last_reviewed": "2026-12-10",
+      "last_reviewed": "2026-12-26",
       "added_on": "2026-10-25",
       "changed_on": "2026-10-25",
       "guidance": "Require authentication on local agent servers, reject requests without a JSON Content-Type, check the Origin header, and allowlist any input that reaches a shell or package manager.",
@@ -3957,6 +3989,62 @@
       "title": "Honeytoken refusal strings can halt agents leaving their scope",
       "guidance": "Plant long random honeytokens (at least eight characters) in directories, secrets keys and hostnames agents should never reach, wire them to an inference hook that aborts the completion, and keep sandboxing in place.",
       "scope": "Does not apply where there is no place to plant a token, or to agents that know their target path or run scripts without probing; the 93% is a vendor replay on a synthetic eval, not live containment.",
+      "applies_to": "agnostic"
+    },
+    {
+      "id": "skill-directory-popularity-is-not-trust",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "statement": "Install counts, star counts and listing rank on agent-skill directories can be manufactured by an attacker, so a popular-looking skill repository can still be malware.",
+      "status": "current",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "stance": "supports",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "title": "Malicious Agent Skills on skills[.]sh Drop a Windows Stealer",
+          "published": "2026-12-21"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_reviewed": "2026-12-21",
+      "added_on": "2026-12-21",
+      "changed_on": "2026-12-21",
+      "title": "Agent skill directory install counts and stars are not trust signals",
+      "guidance": "Treat every third-party skill as untrusted code: read the SKILL.md and any scripts or bundled node_modules before install, and do not let popularity or ranking stand in for review.",
+      "scope": "Does not apply to skills you wrote or that come from a publisher whose releases you already verify.",
+      "applies_to": "agnostic"
+    },
+    {
+      "id": "install-counts-and-audit-badges-are-not-skill-safety-signals",
+      "topic": "ai-security",
+      "domain": "ais.mcp-tools",
+      "statement": "On the skills[.]sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing scanner audits, so popularity and badges did not signal safety.",
+      "status": "current",
+      "confidence": 0.55,
+      "evidence": [
+        {
+          "stance": "supports",
+          "url": "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer",
+          "title": "Fake AI agent skills topped skills[.]sh and dropped a Windows infostealer",
+          "published": "2026-12-22"
+        },
+        {
+          "stance": "supports",
+          "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+          "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+          "published": "2026-12-22",
+          "note": "Vercel removed the skills and warned that unscanned skills can still be unsafe.",
+          "source_name": "BleepingComputer"
+        }
+      ],
+      "first_seen": "2026-12-23",
+      "last_reviewed": "2026-12-23",
+      "added_on": "2026-12-23",
+      "changed_on": "2026-12-23",
+      "title": "Install counts and audit badges do not show a skill is safe",
+      "guidance": "Treat a skill as untrusted third-party code regardless of install count or audit badge: verify the publisher, read SKILL.md and bundled scripts, and require approval before an agent runs scripts from a newly installed skill.",
+      "scope": "Shown on one directory (skills[.]sh) in one campaign, per vendor write-ups; does not show that every skill registry has a spoofable counter or that all audits miss malicious skills.",
       "applies_to": "agnostic"
     }
   ]
