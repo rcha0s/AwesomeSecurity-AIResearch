@@ -2,7 +2,7 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_2 vetted findings · updated 2026-12-26 · ranked by composite · findings from the latest 31 days · [141 held for review](../REVIEW.md)._
+_1 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [142 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -44,7 +44,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[OpenAI finds agents score worse on safety evals than in production](https://alignment.openai.com/eval-production-behavior-gap/)**
 - **[Ai2: LLM novelty judges flip verdicts when prompt wording changes slightly](https://huggingface.co/blog/allenai/novelty-bench)**
 - **[OpenAI and Oracle expand their partnership to bring Oracle apps into ChatGPT](https://openai.com/index/oracle-apps-in-chatgpt)**
-- **[Steve Francia runs Game Boy emulators on a GitHub Universe badge](https://simonwillison.net/2026/Oct/27/game-boy-color-on-my-conference-badge/)**
 - **[Kimi K2.6 on vLLM returned valid tool-calls 92% of the time](https://www.ubicloud.com/blog/fixing-tool-call-accuracy-in-vllm)**
   _Why now: Concrete production numbers (92% to 100%, back to 91% after a vLLM default change) that any team self-hosting open-weight models for agents can act on immediately. · high-relevance · timely_
 - **[Letting the agent choose when to compact matches fixed-interval summarization cheaply](https://machinelearning.apple.com/research/self-compacting-language-agents)**
@@ -64,14 +63,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Work Efficiency | 1 |
 | Agents & Harnesses | 1 |
-
-## Work Efficiency
-
-- **[Anthropic verified its Python-to-Rust API migration against production traffic](work-efficiency/2026-11-anthropic-verified-its-python-to-rust-api-migration-against.md)** · composite **50.44** · Nov 25, 2026  
-  When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.  
-  _[Anthropic Research](https://www.anthropic.com/research/migrating-api-to-rust)_
 
 ## Agents & Harnesses
 
