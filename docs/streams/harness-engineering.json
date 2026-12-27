@@ -59,11 +59,11 @@
     "watch_min_relevance": 60.0,
     "counts": {
       "cost-efficiency": 10,
-      "work-efficiency": 2,
+      "work-efficiency": 3,
       "speed-latency": 1,
       "reliability": 1,
       "context-memory": 2,
-      "tools-interfaces": 3,
+      "tools-interfaces": 4,
       "orchestration": 1,
       "harness-evals": 6,
       "harness-design": 6
@@ -517,6 +517,38 @@
       "url": "https://ytimesy.com/blog/bash-only"
     },
     {
+      "id": "osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63",
+      "title": "Osmani: give Claude Code a target and make it prove the result",
+      "summary": "Hand over an outcome with a number, then have a second agent try to break the answer before you read it.",
+      "content_text": "Addy Osmani of the Claude Code team lists 12 ways to hand Claude bigger jobs. The core advice is to state the outcome and a number to hit, teach Claude to run the app itself, and have a second, fresh subagent try to disprove the first one's findings. In his demo, a slow export went from about 3.2 seconds to about 40 milliseconds with the same output. The examples are small demo projects run by the vendor's own staff, not a controlled test.",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "Work efficiency",
+        "claude-code",
+        "coding-agents",
+        "verification",
+        "subagents",
+        "software-factory"
+      ],
+      "_stream": {
+        "subcategory": "work-efficiency",
+        "tier": "vetted",
+        "domain": "air.work-efficiency",
+        "source": "Addy Osmani on X",
+        "takeaway": "Hand over an outcome with a number, then have a second agent try to break the answer before you read it.",
+        "action": {
+          "type": "harness",
+          "title": "Add a prove-it-wrong step to your review loop",
+          "detail": "Pick one critical service, since two agents cost more than one. Have one subagent list its bugs, then have a fresh subagent try to disprove each by running the code. Keep only findings that come with the command that shows them, and count how many the second agent removed."
+        },
+        "related_claims": [],
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/work-efficiency/2026-12-osmani-give-claude-code-a-target-and-make-it-prove-the-resul.md",
+        "on_site": true
+      },
+      "url": "https://x.com/addyosmani/status/2136723307953262903",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week"
+    },
+    {
       "id": "github-s-qubot-analytics-agent-learns-between-re-d6a309b671",
       "title": "GitHub's Qubot analytics agent learns between requests with two automated loops",
       "summary": "Mine your agent's own session logs and users' proven work for reusable context, and filter hard so noise does not crowd the context.",
@@ -578,6 +610,39 @@
       },
       "url": "https://www.anthropic.com/research/ai-changing-ai-research",
       "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week"
+    },
+    {
+      "id": "nvidia-turns-public-agent-skills-into-tested-tra-9625c2dc3b",
+      "title": "NVIDIA turns public agent skills into tested training tasks for agents",
+      "summary": "Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.",
+      "content_text": "Skill2Env reads a public agent skill, builds a sandboxed task from it, and writes the tests before the solution. A task is kept only if the reference solution gets full marks and an agent that does nothing gets zero. Training Qwen3.8-27B on a sample of these tasks raised its Terminal-Bench 2.1 pass rate by 9.0 points under one recipe and 4.7 under another. The authors report the gains themselves, one of the two benchmarks is their own, and generating the paper's tasks cost over $90k in API usage.",
+      "date_published": "2026-12-19T00:00:00Z",
+      "tags": [
+        "Tools and interfaces",
+        "skill2env",
+        "agent-skills",
+        "reinforcement-learning",
+        "evals",
+        "nvidia",
+        "harbor"
+      ],
+      "_stream": {
+        "subcategory": "tools-interfaces",
+        "tier": "vetted",
+        "domain": "air.agents",
+        "source": "arXiv",
+        "takeaway": "Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.",
+        "action": {
+          "type": "tool",
+          "title": "Generate a few test tasks from one of your own skills",
+          "detail": "On a Linux host with Docker and a Codex login, clone NVlabs/Skill2Env and run its generate command on one non-private skill folder with --max-tasks-per-skill 2. Run your agent on the resulting tasks several times with and without the skill. Treat the result as a first look, since two tasks are too few to prove the skill helps."
+        },
+        "related_claims": [],
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/agents/2026-12-nvidia-turns-public-agent-skills-into-tested-training-tasks.md",
+        "on_site": true
+      },
+      "url": "https://arxiv.org/abs/2612.31936",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nvidia-turns-public-agent-skills-into-tested-tra-9625c2dc3b#week"
     },
     {
       "id": "google-releases-an-open-source-tool-that-reduces-31b3235d7f",
