@@ -652,7 +652,7 @@ and put the caveats in it.
 
 `scripts/harness_watch.py` runs from `.github/workflows/harness-watch.yml` every 3 hours and
 opens one `harness-radar` issue per new harness-engineering item (key = hash of the URL, so a
-post never opens two). Three sources, all in `config.yaml limits.harness_watch_*`: the
+post never opens two). Four sources, all in `config.yaml limits.harness_watch_*`: the
 registered feeds in `harness_watch_sources` (a hand-picked allowlist, no source-rank floor:
 rank decays with hit rate and would mute them); Hacker News stories of the last 3 days with
 `harness_watch_hn_min_points` points whose own title names every word of a
@@ -661,7 +661,18 @@ rank decays with hit rate and would mute them); Hacker News stories of the last 
 `harness_watch_repo_min_stars` stars, not forks, naming a `harness_watch_repo_terms` word
 (`openai/mcpfs` came this way: no feed carried it). The HN and repo candidates are tagged
 `radar` by the module's own fetchers only (`main` strips the key from feed copies), and a
-repo link is built from the validated org login and name. Caps: `harness_watch_max` a run,
+repo link is built from the validated org login and name. The fourth is new Hugging Face
+Spaces from the keyless Hub API (`https://huggingface.co/api/spaces`, newest first, one search per
+`harness_watch_space_terms` phrase and one listing per org; the blog feed is the only Hugging Face
+feed, and `harness-hub/harness-leaderboard` was found by hand). A Space is kept when it was created
+in the last `harness_watch_space_days` days, is not private, gated or disabled, and its id, card title
+or short description names a term with `harness_watch_space_min_likes` likes, or it is by a
+`harness_watch_space_orgs` org (any new Space) or a `harness_watch_space_lab_orgs` org (it must
+name a term; no likes needed); its link is built from the validated `author/name` id, never a
+response URL field, and it is tagged `radar` like the others. Scans do not read Spaces, so its
+issue says to add a good one by hand (`/add-resource` or `data/resources.json`); a standing
+resource counts as held and never alerts. At most `harness_watch_space_max` (1) a run, since five
+likes are cheap to get and the daily cap is shared. Caps: `harness_watch_max` a run,
 `harness_watch_daily_max` in 24 hours. To add a source, put its feed's registry id in the
 list (a new medium-tier feed sinks below the rank floor otherwise), or an org login.
 Tests fake `gh` from what it prints (raw `@json` lines, not quoted ones: 2026-12-08 hotfix).

@@ -11,11 +11,15 @@ keeps items of the last `harness_watch_days` days that name a `batch_eff_terms` 
 drops what the pools, the archive or an entry's covering sources already hold
 (`held_urls`). The feeds are a hand-picked allowlist, so no source-rank floor applies.
 
+Besides the feeds, three lanes that are not feeds (Hacker News stories, new repos of lab GitHub
+organizations, new Hugging Face Spaces from the keyless Hub API) are tagged `radar` by this
+module's own fetchers only, never read from a feed.
+
 With --alert, each new post opens one GitHub issue labelled `harness-radar` (at most
 `harness_watch_max` a run and `harness_watch_daily_max` in 24 hours), so Rohan is notified within hours. One issue per post: its body
 carries a key built from the post's URL, and a URL already in any harness-radar issue (open
-or closed) never opens a second. The next daily scan ingests and analyzes the post; nothing
-is written to the pools or the site here.
+or closed) never opens a second. The next daily scan ingests and analyzes the post (not a
+Space: scans read none); nothing is written to the pools or the site here.
 
 It also checks that no Anthropic or OpenAI research post was missed (Rohan, 2026-12-26:
 "never miss them"): `lab_candidates` reads those labs' own listings and any research post
@@ -51,11 +55,17 @@ import ingest_sitemap as ism
 import requests
 import select_batch as sb
 import sources_registry as sr
+import streams
 
 HN_URL = "https://hn.algolia.com/api/v1/search_by_date"
+SPACES_URL = "https://huggingface.co/api/spaces"  # the keyless Hub API
+SPACE_PART = r"[A-Za-z0-9][A-Za-z0-9._-]{0,95}"  # one half of a Hub id: it becomes a path
+SPACE_ID_RE = re.compile(f"{SPACE_PART}/{SPACE_PART}")
+DAY_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 ORG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,38}$")  # a GitHub login: it becomes a path
 REPO_RE = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
-RADARS = ("hn", "org", "lab")  # set only by this module's own fetchers, never read from a feed
+# Set only by this module's own fetchers, never read from a feed.
+RADARS = ("hn", "org", "space", "lab")
 LABEL = "harness-radar"
 KEY_RE = re.compile(
     r"^<!-- harness-key: ([a-f0-9]{16}) -->$", re.M
@@ -64,6 +74,7 @@ DEFAULT_DAYS = 3
 DEFAULT_MAX = 5
 DEFAULT_DAILY_MAX = 10
 DEFAULT_MISSED_MAX = 2
+DEFAULT_SPACE_MAX = 1  # Space alerts a run
 
 
 def watch_sources(conf: c.Config) -> list[dict]:
@@ -77,14 +88,15 @@ def watch_sources(conf: c.Config) -> list[dict]:
     return [by_id[i] for i in wanted if i in by_id]
 
 
-HIDDEN_RE = re.compile("[\x7f-\x9f​-‏‪-‮⁠-⁩﻿]")
+HIDDEN_RE = re.compile("[\x7f-\x9f\ud800-\udfff​-‏‪-‮⁠-⁩﻿]")
 
 
 def inert(text: object) -> str:
     """`hot_watch.plain`, plus what Opus found it leaves: an HTML entity such as `&commat;x`
     renders as a live @mention (verified through GitHub's markdown API), a bare URL or `www.`
     becomes a link, `GH-1` a cross-reference, and bidi, zero-width and C1 characters spoof the
-    text. `&` goes (an entity needs it) and the link and reference forms are broken up."""
+    text; a lone surrogate (JSON allows one) would crash the print. `&` goes (an entity needs it) and the link and reference forms are broken up.
+    """
     # Hidden characters go first: `plain` itself writes a zero-width space after every `@`.
     out = hw.plain(HIDDEN_RE.sub("", str(text or ""))).replace("&", "")
     out = re.sub(r"(?i)www\.", "www .", out.replace("://", ": //"))
@@ -170,6 +182,7 @@ def detect(cands: list[dict], conf: c.Config, known: set[str]) -> list[dict]:
                 "published": str(cand.get("published") or "")[:10],
                 "radar": radar and not lab,
                 "missed": lab,
+                "space": cand.get("radar") == "space",
             }
         )
     # Newest first, but a feed item ahead of a Hacker News or repo item, so the radar lanes
@@ -300,6 +313,101 @@ def repo_candidates(conf: c.Config) -> tuple[list[dict], int]:
     return out, answered
 
 
+def _space_term_in(text: str, term: str) -> bool:
+    """`term` as whole words in a Space's id, title or description: its words in order, separated by
+    space, hyphen or underscore, an optional plural `s`/`es`, then no letter or digit. Stricter
+    than `_term_in` (a word prefix): "harnessing" is not "harness", a common demo-name word
+    that would keep every "Harnessing the power of ..." Space with a few likes."""
+    words = term.lower().split()
+    pattern = r"[\s_-]+".join(map(re.escape, words)) + r"(?:es|s)?(?![a-z0-9])"
+    return bool(words and re.search(r"(?<![a-z0-9])" + pattern, text))
+
+
+def _space_row(row: object, cutoff: str, floor: int, terms: list[str], orgs: tuple) -> dict | None:
+    """One Hub API row as a candidate, or None. The id is validated (`author/name`, no `..`)
+    and the link is built from it, never from a URL field of the response; a private, gated
+    or disabled Space and one created before `cutoff` are dropped. It stays when a `terms`
+    phrase is in its id, card title or short description and it has `floor` likes, or when its
+    organization is in `orgs[0]` (any new Space) or in `orgs[1]` (a term needed, no likes)."""
+    if not isinstance(row, dict):
+        return None
+    sid = row.get("id")
+    if not isinstance(sid, str) or not SPACE_ID_RE.fullmatch(sid) or ".." in sid:
+        return None
+    created = str(row.get("createdAt") or "")[:10]
+    if row.get("private") or row.get("disabled") or row.get("gated"):
+        return None
+    if not DAY_RE.fullmatch(created) or created < cutoff:
+        return None
+    likes = row.get("likes") if type(row.get("likes")) is int else 0
+    card = row.get("cardData") if isinstance(row.get("cardData"), dict) else {}
+    # Most Spaces carry a card title and no short description (seen live 2026-12-26).
+    title, desc = (
+        card.get(k) if isinstance(card.get(k), str) else "" for k in ("title", "short_description")
+    )
+    text = f"{sid} {title} {desc}".lower().replace("_", " ")
+    named = any(_space_term_in(text, t) for t in terms)
+    org = sid.split("/", 1)[0].lower()
+    if not (org in orgs[0] or (named and (org in orgs[1] or likes >= floor))):
+        return None
+    link = f"https://huggingface.co/spaces/{sid}"
+    return {
+        "title": f"{sid}: {desc or title}" if desc or title else sid,
+        "source_url": link,
+        "article_url": link,
+        "source_name": f"Hugging Face Space, {likes} likes",
+        "published": created,
+        "radar": "space",
+    }
+
+
+def _orgs(conf: c.Config, key: str) -> set[str]:
+    """Hub organization names from config, lowercased; one that is no valid name is dropped."""
+    return {o.lower() for o in _strs(conf, key) if SPACE_ID_RE.fullmatch(f"{o}/x")}
+
+
+def space_candidates(conf: c.Config) -> tuple[list[dict], int]:
+    """(new Hugging Face Spaces that look like harness work, as candidate-shaped dicts; how
+    many Hub searches answered). The only Hugging Face feed is its blog, so a Space such as
+    harness-hub/harness-leaderboard reached us by hand. One search per
+    `harness_watch_space_terms` term and one listing per organization in
+    `harness_watch_space_orgs` (any new Space) and `harness_watch_space_lab_orgs` (a term is
+    needed), newest first, `harness_watch_space_limit` rows each; `_space_row` applies the
+    window (`harness_watch_space_days`) and the like floor (`harness_watch_space_min_likes`).
+    Best effort: a failed search is skipped."""
+    days = int(conf.limits.get("harness_watch_space_days", 10))
+    cutoff = (c.utcnow() - timedelta(days=days)).strftime("%Y-%m-%d")
+    floor = int(conf.limits.get("harness_watch_space_min_likes", 5))
+    size = max(1, min(int(conf.limits.get("harness_watch_space_limit", 50)), 100))
+    terms = _strs(conf, "harness_watch_space_terms")
+    orgs = (_orgs(conf, "harness_watch_space_orgs"), _orgs(conf, "harness_watch_space_lab_orgs"))
+    asks = [{"search": t} for t in terms] + [{"author": o} for o in sorted(orgs[0] | orgs[1])]
+    out: list[dict] = []
+    seen: set[str] = set()
+    answered = 0
+    for ask in asks:
+        params = {**ask, "sort": "createdAt", "direction": -1, "limit": size, "full": "true"}
+        try:
+            resp = requests.get(
+                SPACES_URL, params=params, timeout=30, headers={"User-Agent": c.HTTP_USER_AGENT}
+            )
+            resp.raise_for_status()
+            rows = resp.json()
+            if not isinstance(rows, list):  # a changed API must read as a dead lane
+                raise TypeError("not a list")
+        except Exception as exc:  # noqa: BLE001 - best effort, never fatal
+            what = next(iter(ask.values()))
+            print(f"harness watch: Hub Spaces {what!r} failed: {type(exc).__name__}")
+            continue
+        answered += 1
+        for row in rows[:size]:
+            item = _space_row(row, cutoff, floor, terms, orgs)
+            if item and item["source_url"] not in seen:
+                seen.add(item["source_url"])
+                out.append(item)
+    return out, answered
+
+
 def lab_sources(conf: c.Config) -> list[dict]:
     """The active feeds and sitemap sources on a first-tier lab's own site."""
     first = (conf.limits.get("priority_labs") or {}).get("first")
@@ -349,9 +457,14 @@ def lab_candidates(conf: c.Config, held: set[str]) -> tuple[list[dict], int]:
 
 
 def held_urls() -> set[str]:
-    """What the pipeline already holds: the pools, the archive, every story-ledger source
-    and the covering sources of every entry (a post the scan folded into a story as a copy)."""
+    """What the pipeline already holds: the pools, the archive, every story-ledger source,
+    the standing resources, and the covering sources of every entry (a post the scan folded
+    into a story as a copy)."""
     urls = set(c.known_urls()) | sb.ledger_urls()
+    try:
+        urls |= {c.normalize_url(r["url"]) for r in streams.load_resources()}
+    except ValueError as exc:  # the render and the gate refuse a bad file; the watch goes on
+        print(f"::warning::harness watch: standing resources unreadable: {type(exc).__name__}")
     for entry in c.load_json(c.ARCHIVE_FILE, default=[]) or []:
         if isinstance(entry, dict):
             urls |= {
@@ -365,24 +478,31 @@ def held_urls() -> set[str]:
     return urls
 
 
+def _next_step(item: dict) -> str:
+    if item.get("missed"):
+        return "Add it with /add-resource; scans stop looking for it a week after it was published."
+    if item.get("space"):
+        return (
+            "Scans do not read Spaces. If it is worth keeping, add it with /add-resource, or as a"
+            " standing resource (data/resources.json)."
+        )
+    return "The next daily scan ingests it. To read it first, open the link."
+
+
 def issue_body(item: dict) -> str:
     return "\n".join(
         [
             (
                 "An Anthropic or OpenAI research post the daily scan has not picked up."
                 if item.get("missed")
-                else "A new harness-engineering item from a watched source, not yet in the pipeline."
+                else "A new harness-engineering item the watch found, not yet in the pipeline."
             ),
             "",
             f"- {item['title']}",
             f"- Source: {item['source']}" + (f", {item['published']}" if item["published"] else ""),
             f"- Link: <{item['url']}>",  # an autolink: nothing inside is read as markdown
             "",
-            (
-                "Add it with /add-resource; scans stop looking for it a week after it was published."
-                if item.get("missed")
-                else "The next daily scan ingests it. To read it first, open the link."
-            ),
+            _next_step(item),
             "",
             f"<!-- harness-key: {item['key']} -->",
         ]
@@ -420,10 +540,12 @@ def alert(
     limit: int,
     daily: int = DEFAULT_DAILY_MAX,
     missed_max: int = DEFAULT_MISSED_MAX,
+    space_max: int = DEFAULT_SPACE_MAX,
 ) -> int:
     """Open one `harness-radar` issue per new item: at most `limit` a run and `daily` in any
     24 hours (an unexpected flood must not become 40 notifications); returns how many. At
-    most `missed_max` a run are missed lab posts, so a backlog of them leaves room."""
+    most `missed_max` a run are missed lab posts, so a backlog of them leaves room, and at
+    most `space_max` are Spaces: five likes are cheap to get, a place in the daily cap is not."""
     if not items:
         return 0
     try:
@@ -433,11 +555,13 @@ def alert(
         if "already_exists" not in str(exc):
             raise
     seen, last_day = known_keys(repo)
-    opened = failed = missed = 0
+    opened = failed = missed = spaces = 0
     for item in items:
         if opened >= limit or last_day + opened >= daily:
             break
         if item["key"] in seen or (item.get("missed") and missed >= missed_max):
+            continue
+        if item.get("space") and spaces >= space_max:
             continue
         try:
             hw._gh(f"repos/{repo}/issues", "--method", "POST", "--input", "-",
@@ -449,6 +573,7 @@ def alert(
         seen.add(item["key"])
         opened += 1
         missed += bool(item.get("missed"))
+        spaces += bool(item.get("space"))
     if failed:
         raise RuntimeError(f"{failed} issue(s) could not be opened ({opened} were)")
     return opened
@@ -478,6 +603,7 @@ def main(argv: list[str] | None = None) -> int:
         cand.pop("radar", None)  # only this module's own fetchers below may set it
     hn, hn_ok = hn_candidates(conf, days)
     repos, repo_ok = repo_candidates(conf)
+    spaces, space_ok = space_candidates(conf)
     held = held_urls()
     try:
         missed, listings = lab_candidates(conf, held)
@@ -485,8 +611,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"::warning::harness watch: the missed-lab-post check failed: {type(exc).__name__}")
         missed, listings = [], 0
     # First, so the feed watch's copy of the same post can't take its place in `detect`.
-    cands = missed + cands + hn + repos
-    print(f"harness watch: {len(hn)} Hacker News and {len(repos)} new-repo candidate(s)")
+    cands = missed + cands + hn + repos + spaces
+    print(
+        f"harness watch: {len(hn)} Hacker News, {len(repos)} new-repo and"
+        f" {len(spaces)} new-Space candidate(s) ({space_ok} Hub searches answered)"
+    )
     print(f"harness watch: {len(missed)} missed lab post(s) in {listings} lab listing(s)")
     if not answered:  # the feeds alone decide this: a live radar lane must not hide a dead one
         print(f"harness watch: none of the {len(sources)} watched sources answered; failing")
@@ -494,6 +623,15 @@ def main(argv: list[str] | None = None) -> int:
     for lane, asked, ok in (
         ("Hacker News", _strs(conf, "harness_watch_hn_terms"), hn_ok),
         ("GitHub organizations", _strs(conf, "harness_watch_orgs"), repo_ok),
+        (
+            "Hugging Face Spaces",
+            _strs(conf, "harness_watch_space_terms")
+            + sorted(
+                _orgs(conf, "harness_watch_space_orgs")
+                | _orgs(conf, "harness_watch_space_lab_orgs")
+            ),
+            space_ok,
+        ),
     ):
         if asked and not ok:
             print(f"::warning::harness watch: the {lane} lane answered nothing this run")
@@ -508,7 +646,8 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         labs = conf.limits.get("priority_labs") or {}
         missed_max = int(labs.get("miss_max_issues", DEFAULT_MISSED_MAX))
-        opened = alert(items, repo, limit, daily, missed_max)
+        space_max = int(conf.limits.get("harness_watch_space_max", DEFAULT_SPACE_MAX))
+        opened = alert(items, repo, limit, daily, missed_max, space_max)
         print(f"harness watch: opened {opened} issue(s)")
     return 0
 

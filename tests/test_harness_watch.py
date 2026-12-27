@@ -29,6 +29,7 @@ def no_radars(monkeypatch):
     (tests/test_harness_radar.py) off the network. main() now asks both."""
     monkeypatch.setattr(hw, "hn_candidates", lambda conf, days: ([], 0))
     monkeypatch.setattr(hw, "repo_candidates", lambda conf: ([], 0))
+    monkeypatch.setattr(hw, "space_candidates", lambda conf: ([], 0))
     monkeypatch.setattr(hw, "lab_candidates", lambda conf, held: ([], 0))
 
 
