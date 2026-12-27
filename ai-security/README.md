@@ -2,7 +2,7 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_18 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [73 held for review](../REVIEW.md)._
+_18 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [75 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -239,7 +239,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](agent-security/2026-12-metr-anthropic-s-monitors-missed-most-staged-attempts-to-lau.md)** · composite **69.2** · Dec 22, 2026  
   Limit what an agent is permitted to do, because a model that judges its commands can be talked past.  
   _[METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)_
-- **[A no-LLM install guard stopped every risky coding-agent package install](agent-security/2026-12-14-a-no-llm-install-guard-stopped-every-risky-coding-agent-pack.md)** · composite **66.9** · Dec 14, 2026  
+- **[A no-LLM install guard stopped every risky coding-agent package install](agent-security/2026-12-14-a-no-llm-install-guard-stopped-every-risky-coding-agent-pack.md)** · composite **66.65** · Dec 14, 2026  
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.  
   _[arxiv.org](https://arxiv.org/abs/2612.23238)_
 - **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](agent-security/2026-12-anthropic-tests-political-economy-fixes-for-collective-failu.md)** · composite **62.97** · Dec 9, 2026  
@@ -272,7 +272,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Model Supply Chain & Theft
 
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](model-supply-chain/2026-12-15-fake-qwen4-model-on-hugging-face-told-coding-agents-to-run-m.md)** · composite **63.75** · Dec 15, 2026  
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](model-supply-chain/2026-12-15-fake-qwen4-model-on-hugging-face-told-coding-agents-to-run-m.md)** · composite **63.25** · Dec 15, 2026  
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.  
   _[research.jfrog.com](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)_
 - **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](model-supply-chain/2026-11-hugging-face-gguf-models-hid-windows-malware-and-agent-hijac.md)** · composite **51.85** · Nov 28, 2026  

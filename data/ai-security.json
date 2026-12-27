@@ -149,10 +149,10 @@
       "scores": {
         "novelty": 70,
         "relevance": 88,
-        "newness": 48,
+        "newness": 47,
         "credibility": 50.0,
-        "composite": 66.9,
-        "scored_at": "2026-12-27T01:04:12+00:00"
+        "composite": 66.65,
+        "scored_at": "2026-12-27T17:47:40+00:00"
       },
       "prior_art": "Earlier work shows agents install malicious or hallucinated packages and that LLM approvers are weak; the new part is a measured head-to-head of a deterministic guard against Claude Code auto mode on 630 runs.",
       "verified": true,
@@ -314,10 +314,10 @@
       "scores": {
         "novelty": 55,
         "relevance": 90,
-        "newness": 51,
+        "newness": 49,
         "credibility": 50.0,
-        "composite": 63.75,
-        "scored_at": "2026-12-27T00:27:12+00:00"
+        "composite": 63.25,
+        "scored_at": "2026-12-27T17:47:40+00:00"
       },
       "prior_art": "A recent registry-wide scan already reported GGUF models with agent-hijacking chat templates from other actors; this is a separate live repository with a reproduced forced tool-call prefix and a named implant.",
       "verified": true,
@@ -11798,7 +11798,7 @@
           "point": "The bundled demo is illustrative only, not a measured failure rate.",
           "excerpt": "This is a supplied teaching example, not a measured failure rate.",
           "confidence": 0.7,
-          "grounded": true
+          "grounded": false
         }
       ],
       "takeaway": "Deterministic trace checks can gate CI on claims versus actions, but this tool shows no measured detection rates yet.",
@@ -11852,7 +11852,7 @@
         "passed": true,
         "issues": []
       },
-      "grounding_score": 1.0,
+      "grounding_score": 0.75,
       "corroborating_sources": []
     },
     {
@@ -15192,6 +15192,85 @@
       "grounding_score": 1.0
     },
     {
+      "id": "tell-hn-you-can-t-use-claude-to-improve-your-saa-26830fd3db",
+      "topic": "ai-security",
+      "domain": "ais.guardrails",
+      "kind": "story",
+      "kind_reason": "Community thread about provider safeguards affecting security work, not a single bug notice.",
+      "title": "Hacker News users report Claude cybersecurity safeguards blocking legitimate security work",
+      "summary": "A user says an hour-long Claude coding session to harden signup and signin was cut off by a cybersecurity safeguard, leaving the session dead and the tokens lost. Other commenters report similar blocks on fuzzer prompts, firmware tinkering and on Gemini, and some move security tasks to other models. All claims are anecdotal user reports.",
+      "lessons": [
+        {
+          "point": "The provider's broad classifier can stop a session mid-task and, per the poster, leave it unusable with tokens already spent. The block message itself admits it can flag legitimate security tasks.",
+          "excerpt": "Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate coding and cybersecurity tasks.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Terms adjacent to security can trigger the block even when the task is defensive. One commenter says any prompt with the word fuzzer ended the agent run and workarounds failed.",
+          "excerpt": "any prompt containing the word \"fuzzer\" caused the agent to terminate after a few minutes of execution",
+          "confidence": 0.4,
+          "grounded": true
+        },
+        {
+          "point": "One commenter reports the same blocking messages on Gemini, and commenters mention moving security-adjacent work to other models. This is anecdotal.",
+          "excerpt": "I got the same messages on Gemini.",
+          "confidence": 0.3,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Anecdotal: do not make a single provider's model a hard dependency for defensive security tasks; plan a fallback and handle mid-session blocks.",
+      "tags": [
+        "provider-safeguards",
+        "false-positives",
+        "claude",
+        "security-tooling",
+        "model-fallback",
+        "hacker-news"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Handle safeguard blocks in security-assistant workflows",
+        "detail": "Detect classifier block messages, checkpoint session state before long runs, and keep a fallback model route for defensive security tasks."
+      },
+      "scores": {
+        "novelty": 8,
+        "relevance": 35,
+        "newness": 23,
+        "credibility": 55.0,
+        "composite": 26.9,
+        "scored_at": "2026-12-27T17:47:40+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found one lesson blurred two points, softened; same provider-refusal anecdotes already covered.",
+      "prior_art": "Entry 'Hacker News thread debates Anthropic's new refusals on AI-related work in Claude' covers similar anecdotal complaints; claim 'provider-guardrails-can-block-incident-response' already states the point.",
+      "related_claims": [
+        "provider-guardrails-can-block-incident-response"
+      ],
+      "threat": "Not an attack: a provider's cybersecurity classifier blocks or ends legitimate defensive coding sessions, with lost work and spend.",
+      "conditions": "User reports on Claude Opus 5.6 and one on Gemini; the saved text does not verify the triggers or the model behavior.",
+      "mitigations": "Commenters suggest starting from a fresh context with bounded asks, or using other models for security-adjacent tasks; both are anecdotal.",
+      "source_url": "https://news.ycombinator.com/item?id=51028412",
+      "article_url": "https://news.ycombinator.com/item?id=51028412",
+      "published": "2026-12-23",
+      "raw_path": "data/_raw/tell-hn-you-can-t-use-claude-to-improve-your-saa-26830fd3db.txt",
+      "source_rank": 55.0,
+      "discovered_via": "hackernews",
+      "source_name": "@I_am_tiberius via Hacker News",
+      "source_topics": [],
+      "date": "2026-12",
+      "author": "I_am_tiberius",
+      "retrieved_at": "2026-12-27T17:47:39+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted summary",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "dmeiser-nextdns-mcp-06bd629168",
       "topic": "ai-security",
       "domain": "ais.mcp-tools",
@@ -16357,6 +16436,84 @@
         "score": 100,
         "passed": true,
         "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "efficient-ensemble-attack-for-semantic-segmentat-e55a60632e",
+      "topic": "ai-security",
+      "domain": "ais.red-teaming",
+      "kind": "story",
+      "title": "IGME makes transfer attacks on segmentation models cheaper using one source model",
+      "summary": "The paper proposes IGME, a transferable adversarial attack on semantic segmentation models. It needs only one source model. It shares the expensive source-model gradient across chained attack components. It stabilizes updates with a path-averaged, integrated-gradient-style direction, which the authors call an empirical heuristic. On Pascal VOC and Cityscapes with CNN and transformer targets, it is competitive with single-source baselines in transferability and has lower runtime than model-ensemble attacks.",
+      "lessons": [
+        {
+          "point": "Ensemble transfer attacks on segmentation need several surrogate models and cost a lot to compute.",
+          "excerpt": "Existing ensemble attacks often rely on multiple surrogate models, increasing the computation cost, even harder for segmentation.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "IGME shares one source-model gradient across chained attack components, so only one source model is needed.",
+          "excerpt": "allowing the expensive source-model gradient computation to be shared",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "Result: competitive transferability against single-source baselines, with better runtime than model ensembles.",
+          "excerpt": "IGME achieves competitive transferability compared with single-source baselines and favorable runtime compared with model-ensemble attacks",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Cheaper transfer attacks lower the cost of robustness testing for vision models, and for attackers too.",
+      "tags": [
+        "adversarial-examples",
+        "transfer-attack",
+        "computer-vision",
+        "semantic-segmentation"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Use single-source transfer attacks for cheaper vision robustness tests",
+        "detail": "Only relevant if you ship segmentation models, for example in driving or imaging. A single-source transfer attack gives a cheaper black-box robustness check than building a surrogate ensemble. The paper is a 7-page DICTA 2026 submission with limited upvotes, so reproduce before relying on it."
+      },
+      "scores": {
+        "novelty": 12,
+        "relevance": 15,
+        "newness": 23,
+        "credibility": 46.3,
+        "composite": 20.79,
+        "scored_at": "2026-12-27T17:47:40+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found all lessons supported; niche vision result, abstract-only source.",
+      "prior_art": "Closest is the tracker's UJEM-KL entry on transferable VLM jailbreak attacks; it covers vision-language jailbreaks, not segmentation perturbations, and nothing on segmentation attacks was found.",
+      "related_claims": [],
+      "threat": "Transferable adversarial perturbations can fool a segmentation model the attacker cannot query or access directly.",
+      "conditions": "Attacker has one surrogate segmentation model, and the target is a CNN or transformer segmentation model like those tested on Pascal VOC and Cityscapes.",
+      "mitigations": "Test your segmentation models against transfer attacks, including cheap single-source ones, and consider adversarial training; the paper itself evaluates attacks, not defenses.",
+      "source_url": "https://arxiv.org/abs/2607.27465",
+      "article_url": "https://arxiv.org/abs/2607.27465",
+      "published": "2026-12-21",
+      "date": "2026-12",
+      "raw_path": "data/_raw/efficient-ensemble-attack-for-semantic-segmentat-e55a60632e.txt",
+      "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+      "source_rank": 46.3,
+      "discovered_via": "rss",
+      "source_name": "Hugging Face Daily Papers",
+      "source_topics": [
+        "ai-research"
+      ],
+      "retrieved_at": "2026-12-27T17:47:39+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 84,
+        "passed": false,
+        "issues": [
+          "mild: acronyms 4 > 3 (IGME, VOC, CNN, DICTA)",
+          "mild: summary_sentences 5 > 4"
+        ]
       },
       "grounding_score": 1.0
     },

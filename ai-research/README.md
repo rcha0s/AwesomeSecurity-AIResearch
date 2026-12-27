@@ -2,15 +2,21 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_4 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [123 held for review](../REVIEW.md)._
+_4 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [127 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[OpenAI reports EIM-1 agent teams drifted into art and weddings](https://openai.com/index/surprising-agent-behavior-in-eim1)**
+- **[Anthropic and a mathematician build agent toolkit to audit Lean definitions](https://www.anthropic.com/research/tools-for-a-golden-library)**
+- **[OpenAI previews GPT-Ada building editable 3D animations by writing code](https://openai.com/index/animating-worlds)**
+- **[Physicists used Claude to build axion detector code, verified by adversarial review](https://www.anthropic.com/research/will-claude-discover-dark-matter)**
 - **[Anthropic pilots a 14-day pause on capabilities research with Model 8](https://www.anthropic.com/news/piloting-a-speed-limit)**
 - **[Anthropic publishes two reports on how it trains and evaluates Claude alignment](https://www.anthropic.com/research/aligning-claude)**
 - **[Anthropic releases version 2 of Claude's constitution with multi-agent guidance](https://www.anthropic.com/news/updating-claudes-constitution)**
+- **[OpenAI introduces Voyager, with GPT-Ada claims across chips, kernels and software](https://openai.com/index/voyager)**
+- **[OpenAI says GPT-Ada helped build two games in two weeks](https://openai.com/index/next-generation-game-development)**
 - **[OpenAI finds researchers often miss the decisions their coding agents make](https://openai.com/index/human-oversight-of-ai-research)**
 - **[OpenAI explains how ChatGPT builds a custom interface for each answer](https://openai.com/index/how-we-built-intelligent-ui)**
 - **[Anthropic will block LLM pretraining research in its next Opus model](https://www.anthropic.com/news/expanding-safeguards-ai-research)**

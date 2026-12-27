@@ -189,6 +189,55 @@
         "gap-89de75c249c9",
         "gap-b74c716ae10d"
       ]
+    },
+    "2026-W52": {
+      "generated": "2026-12-27",
+      "ids": [
+        "openai-releases-gpt-6-2-cyber-a-binary-analysis-e34a2e4fcd",
+        "masif-extends-information-flow-control-to-multi-e819013bf5",
+        "will-claude-discover-dark-matter-no-but-it-can-h-640fd6f67a",
+        "claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f",
+        "osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63",
+        "towards-safety-cases-for-frontier-ai-training-255b39d392",
+        "google-deepmind-details-a-security-oversight-age-22099dea69",
+        "anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab",
+        "anthropic-publishes-two-reports-on-how-it-trains-4d6e359054",
+        "tools-for-building-a-golden-library-for-all-of-m-6732d11f3a",
+        "leaderboardcoup-fake-skills-on-skills-sh-drop-a-13b24d1b39",
+        "safedep-finds-120-malicious-agent-skills-droppin-ec7c7875f6",
+        "res-b2b0f38674dc",
+        "res-fee3242a9d6a",
+        "res-1f83abc20c73",
+        "res-f05471cdef2f",
+        "res-c56c5ab286a0",
+        "res-90f67c43ebf0",
+        "res-a95813f13ff1",
+        "res-37c92dde0360",
+        "res-bbb329ca47bf",
+        "res-fb7e6ea631fb",
+        "res-1434ef974efa",
+        "res-2ed7806fbc35",
+        "res-e514b3f58524",
+        "res-9ec1b0b832ad",
+        "res-b9679d3b3e18",
+        "res-71af7da6ab7c",
+        "res-ee399c7fd21d",
+        "gap-ed71a8a4f38b",
+        "gap-642e1f0eb1ec",
+        "gap-ffe2f050d3d1",
+        "gap-bf1dd63fbf0a",
+        "gap-6d2f1467ad0f",
+        "gap-c61199643eed",
+        "gap-6e2189de4b3e",
+        "gap-244b9197c2f1",
+        "gap-e792d996fe6e",
+        "gap-accfebce9b94",
+        "gap-10349dc6fa68",
+        "gap-fb0c39ff94d3",
+        "gap-92411dbc4fb8",
+        "gap-ed76c0b96ecd",
+        "gap-e4aa886ebdd6"
+      ]
     }
   },
   "marks": {},
@@ -1337,6 +1386,270 @@
       "first_week": "2026-W51",
       "title": "Google Workspace Now Has 101 MCP Tools for AI Agents, 8 New",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUEphTXNaMzl4UExRRzdXVVdJalBXVHlnTUtGRlEyV0ZKWThRU1k1cEZOWGRWU2FSX18tYUlWelRFVF94dHh2amJVXzEyZjQ5b1pvV21ZWm9RSmM0WmhjUS1fSndPRDhycVR1QzBpb3FDQmJlLVBzTWFBREYwRDREWDVqU0ZfVV9MZkhxR3I0RQ?oc=5",
+      "tier": "gap"
+    },
+    "openai-releases-gpt-6-2-cyber-a-binary-analysis-e34a2e4fcd": {
+      "first_week": "2026-W52",
+      "title": "OpenAI releases GPT-6.2 Cyber, a binary-analysis model limited to Daybreak Red customers",
+      "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
+      "tier": "understand"
+    },
+    "masif-extends-information-flow-control-to-multi-e819013bf5": {
+      "first_week": "2026-W52",
+      "title": "MASIF extends information-flow control to multi-agent LLM systems against prompt infection",
+      "url": "http://arxiv.org/abs/2612.37946v1",
+      "tier": "try"
+    },
+    "will-claude-discover-dark-matter-no-but-it-can-h-640fd6f67a": {
+      "first_week": "2026-W52",
+      "title": "Physicists used Claude to build axion detector code, verified by adversarial review",
+      "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "tier": "try"
+    },
+    "claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f": {
+      "first_week": "2026-W52",
+      "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
+      "url": "https://x.com/bcherny/status/2135821781680509089",
+      "tier": "understand"
+    },
+    "osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63": {
+      "first_week": "2026-W52",
+      "title": "Osmani: give Claude Code a target and make it prove the result",
+      "url": "https://x.com/addyosmani/status/2136723307953262903",
+      "tier": "understand"
+    },
+    "towards-safety-cases-for-frontier-ai-training-255b39d392": {
+      "first_week": "2026-W52",
+      "title": "OpenAI draft safety cases for RL training allow no chain-of-thought in graders",
+      "url": "https://openai.com/index/towards-safety-cases-for-frontier-ai-training",
+      "tier": "understand"
+    },
+    "google-deepmind-details-a-security-oversight-age-22099dea69": {
+      "first_week": "2026-W52",
+      "title": "Google DeepMind details a security oversight agent that mostly decides in code",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "tier": "try"
+    },
+    "anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab": {
+      "first_week": "2026-W52",
+      "title": "Anthropic reports its researchers' agent spend grew about 100 times in 2026",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "tier": "try"
+    },
+    "anthropic-publishes-two-reports-on-how-it-trains-4d6e359054": {
+      "first_week": "2026-W52",
+      "title": "Anthropic publishes two reports on how it trains and evaluates Claude alignment",
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "tier": "try"
+    },
+    "tools-for-building-a-golden-library-for-all-of-m-6732d11f3a": {
+      "first_week": "2026-W52",
+      "title": "Anthropic and a mathematician build agent toolkit to audit Lean definitions",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "tier": "try"
+    },
+    "leaderboardcoup-fake-skills-on-skills-sh-drop-a-13b24d1b39": {
+      "first_week": "2026-W52",
+      "title": "StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer",
+      "url": "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer",
+      "tier": "understand"
+    },
+    "safedep-finds-120-malicious-agent-skills-droppin-ec7c7875f6": {
+      "first_week": "2026-W52",
+      "title": "SafeDep finds 120 malicious agent skills dropping a Windows stealer",
+      "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+      "tier": "understand"
+    },
+    "res-b2b0f38674dc": {
+      "first_week": "2026-W52",
+      "title": "LeaderboardCoup: about 8,000 to 10,000 fake agent skills pushed a Windows infostealer through",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "tier": "research"
+    },
+    "res-fee3242a9d6a": {
+      "first_week": "2026-W52",
+      "title": "Rapid7 reads ARTEX operator files: an automated pipeline that harvests credentials from connected systems",
+      "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access",
+      "tier": "research"
+    },
+    "res-1f83abc20c73": {
+      "first_week": "2026-W52",
+      "title": "exposed attacker servers show AI agents running most of an attack loop on defense suppliers",
+      "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers",
+      "tier": "research"
+    },
+    "res-f05471cdef2f": {
+      "first_week": "2026-W52",
+      "title": "JFrog: 40+ Hugging Face repos used to test attacks on a LoRA model ingestion backend",
+      "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/",
+      "tier": "research"
+    },
+    "res-c56c5ab286a0": {
+      "first_week": "2026-W52",
+      "title": "PaperCut warns of AI-built multi-step attacks on NG/MF print servers; fixes due December 28",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "tier": "research"
+    },
+    "res-90f67c43ebf0": {
+      "first_week": "2026-W52",
+      "title": "PromptLayer goes offline after a security incident and tells customers to revoke every stored AI provider key",
+      "url": "https://runtimewire.com/article/promptlayer-security-incident-api-outage-key-rotation",
+      "tier": "research"
+    },
+    "res-a95813f13ff1": {
+      "first_week": "2026-W52",
+      "title": "BabelTox: translate-then-check MCP tool-poisoning defenses can be evaded",
+      "url": "https://arxiv.org/abs/2612.39352",
+      "tier": "research"
+    },
+    "res-37c92dde0360": {
+      "first_week": "2026-W52",
+      "title": "Resource Cloaking: planted content trips safeguards and stops agentic code audits",
+      "url": "https://arxiv.org/abs/2612.39062",
+      "tier": "research"
+    },
+    "res-bbb329ca47bf": {
+      "first_week": "2026-W52",
+      "title": "Record-anchored claims fool LLM judges in agent-to-agent commerce",
+      "url": "https://arxiv.org/abs/2612.39883",
+      "tier": "research"
+    },
+    "res-fb7e6ea631fb": {
+      "first_week": "2026-W52",
+      "title": "Typed-effect metamorphic testing measures prompt-injection robustness of code agents",
+      "url": "https://arxiv.org/abs/2612.40396",
+      "tier": "research"
+    },
+    "res-1434ef974efa": {
+      "first_week": "2026-W52",
+      "title": "Cross-Carrier Composition Attacks: skills, memory and MCP tools that are safe alone but not together",
+      "url": "https://arxiv.org/abs/2612.41397",
+      "tier": "research"
+    },
+    "res-2ed7806fbc35": {
+      "first_week": "2026-W52",
+      "title": "Ephemeral code written and deleted by coding agents can leak secrets past guardrails",
+      "url": "https://arxiv.org/abs/2612.41217",
+      "tier": "research"
+    },
+    "res-e514b3f58524": {
+      "first_week": "2026-W52",
+      "title": "Ask2Attack steers LLM tool choice by rewriting tool descriptions",
+      "url": "https://arxiv.org/abs/2612.40575",
+      "tier": "research"
+    },
+    "res-9ec1b0b832ad": {
+      "first_week": "2026-W52",
+      "title": "Memory Is Not Permission: guarding tool calls driven by agent long-term memory",
+      "url": "https://arxiv.org/abs/2612.40629",
+      "tier": "research"
+    },
+    "res-b9679d3b3e18": {
+      "first_week": "2026-W52",
+      "title": "PentestCode agent used to swap downloads on ROM and game-mod sites for malware",
+      "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+      "tier": "research"
+    },
+    "res-71af7da6ab7c": {
+      "first_week": "2026-W52",
+      "title": "Google study: coding agents that passed their own tests failed hidden checks in about three-quarters of runs",
+      "url": "https://securitybrief.com.au/story/google-study-finds-ai-coding-agents-miss-hidden-bugs",
+      "tier": "research"
+    },
+    "res-ee399c7fd21d": {
+      "first_week": "2026-W52",
+      "title": "ENISA draft advisory on defending against AI-powered threats: 11 risks, 13 controls, open for comment",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-ai-powered-threats-advisory-consulta/",
+      "tier": "research"
+    },
+    "gap-ed71a8a4f38b": {
+      "first_week": "2026-W52",
+      "title": "Backdoor in upstream anacron since Dec 2025",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "tier": "gap"
+    },
+    "gap-642e1f0eb1ec": {
+      "first_week": "2026-W52",
+      "title": "On a more cheerful note for the end of the year, a new paper describes AlphaProof Code, a framework where people and AI…",
+      "url": "https://arxiv.org/abs/2612.26424",
+      "tier": "gap"
+    },
+    "gap-ffe2f050d3d1": {
+      "first_week": "2026-W52",
+      "title": "And now, the rest of the week’s news.",
+      "url": "https://github.com/BerriAI/litellm/security/advisories",
+      "tier": "gap"
+    },
+    "gap-bf1dd63fbf0a": {
+      "first_week": "2026-W52",
+      "title": "Broken Promises: Agent Abuse in the ERC-8004 Ecosystem",
+      "url": "https://arxiv.org/abs/2612.34920",
+      "tier": "gap"
+    },
+    "gap-6d2f1467ad0f": {
+      "first_week": "2026-W52",
+      "title": "MCP Prompt Injection Proxy: 12 Steps, 80 Min",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA0ZnRTYkFzSUFXdEJYZkdzVnBUUmc0di1sY3FEUmhYaW5DRnVUTzlreXRrN0J3eHhCRlhSSzFvRXRBdVpGd1ZiTFNqSEFoNzdOY19KTmVOa1pRYkRJSEVxdmhhZVo5S0pXNjhqUnJRZkUxR194Z0tqZm9B?oc=5",
+      "tier": "gap"
+    },
+    "gap-c61199643eed": {
+      "first_week": "2026-W52",
+      "title": "Found a backdoor on my NixOS laptop",
+      "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+      "tier": "gap"
+    },
+    "gap-6e2189de4b3e": {
+      "first_week": "2026-W52",
+      "title": "Two weeks ago we covered TURNTAG, the low-sophistication industrial malware that industrial security firm Dragos tied t…",
+      "url": "https://www.theregister.com/security/2026/12/19/never-before-seen-cyberweapon-used-in-us-water-system-attacks/5317848",
+      "tier": "gap"
+    },
+    "gap-244b9197c2f1": {
+      "first_week": "2026-W52",
+      "title": "This year has been a lot.",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "tier": "gap"
+    },
+    "gap-e792d996fe6e": {
+      "first_week": "2026-W52",
+      "title": "AI Agent Marketplace Opens, but ‘Tool Poisoning’ Suspected in 5.5% of Sampled Public MCP Servers",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBXazBVMUhTNjU2QzNoZzBWbXBqOWNkaDRNSjdXNERlUnFpMUo3YkxwOVZycG1JYW81N1lqc2xiZ3duZ2dFQ1ViaTRzSQ?oc=5",
+      "tier": "gap"
+    },
+    "gap-accfebce9b94": {
+      "first_week": "2026-W52",
+      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+      "url": "https://news.ycombinator.com/item?id=51020354",
+      "tier": "gap"
+    },
+    "gap-10349dc6fa68": {
+      "first_week": "2026-W52",
+      "title": "Following an NSA warning about AI-driven threats to cryptography, and a few weeks after Google and Mozilla said their b…",
+      "url": "https://www.reuters.com/technology/microsoft-speeds-up-post-quantum-encryption-overhaul-after-nsa-warning-ai-2026-12-18/",
+      "tier": "gap"
+    },
+    "gap-fb0c39ff94d3": {
+      "first_week": "2026-W52",
+      "title": "QSPrompt: Quotient-Spectral Soft Prompt for Jailbreak Defense in Vision-Language Models",
+      "url": "https://arxiv.org/abs/2612.40649",
+      "tier": "gap"
+    },
+    "gap-92411dbc4fb8": {
+      "first_week": "2026-W52",
+      "title": "PS5 Jailbreak Catches Up to Sony's Latest Security Update With AI Assistance",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9ndW9WNzduT0UxMG1PWHhrWU9EQk9hcUQ3QVFmLW9QRDNjSGk3RHl3dldKNmVCSm96Y3JtVXFVOFhOdFlObUpqeGxNSzBlRmoyS0k5Q2JKTGZHWlQ4Rmt3Y2hZYW5iTm9DVHh5TmU2d19FWEtESElFMQ?oc=5",
+      "tier": "gap"
+    },
+    "gap-ed76c0b96ecd": {
+      "first_week": "2026-W52",
+      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+      "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "tier": "gap"
+    },
+    "gap-e4aa886ebdd6": {
+      "first_week": "2026-W52",
+      "title": "Entropy Signatures of Adversarial Suffixes for Indirect Prompt Injection in Tool-Using LLM Agents",
+      "url": "https://arxiv.org/abs/2612.36512",
       "tier": "gap"
     }
   }

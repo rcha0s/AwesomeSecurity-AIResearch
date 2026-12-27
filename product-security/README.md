@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [86 held for review](../REVIEW.md)._
+_10 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [88 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -25,6 +25,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[MongoDB Ops Manager flaw lets unauthenticated attackers reset Global Owner passwords](https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html)**
 - **[Anthropic says maintainers patched 25% of 85,077 OSS Scanner reports](https://www.anthropic.com/research/oss-scanner-dec-2026)**
 - **[Apple fixes iOS flaw possibly exploited, but not the public sandbox escape](https://www.theregister.com/security/2026/12/22/apple-wraps-up-another-iphone-zero-day-just-in-time-for-christmas/5318126)**
+- **[Apple patches exploited iOS MobileBackup flaw and a long-lived BoringSSL certificate bug](https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html)**
 - **[Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials](https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108)**
 - **[Datasette export-database plugin 0.3a3 fixes malicious-filename code execution bug found by Claude](https://simonwillison.net/2026/Dec/22/datasette-export-database/)**
 - **[Hijacked sre-ci-robot account ships credential stealer in pymilvus 3.0.6](https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/)**
