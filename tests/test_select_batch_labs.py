@@ -164,6 +164,57 @@ def test_a_story_the_ledger_holds_gets_no_lab_slot_or_brief(sandbox, table, monk
     assert "lab1" not in [x["id"] for x in batch + news]
 
 
+# --- priority labs (Rohan, 2026-12-26) -------------------------------------------
+PRIORITY = {"first": ["anthropic.com", "openai.com"], "next": ["microsoft.com/en-us/research"],
+            "sections": ["Research"], "terms": ["alignment"]}  # fmt: skip
+
+
+def priority_conf(cap: int = 5, **extra) -> common.Config:
+    return lab_conf(cap, **{"priority_labs": PRIORITY, "batch_lab_max": 4, **extra})
+
+
+def research(i: int, title: str, days_ago: int = 0, **over) -> dict:
+    url = f"https://openai.com/index/p{i}"
+    return lab(i, title, url, days_ago, feed_sections=["Research"], **over)
+
+
+def test_first_tier_research_leads_the_lane_with_no_term_and_no_source_cap(sandbox, table):
+    posts = [
+        lab(1, "Security evals at scale", "https://huggingface.co/blog/a"),
+        lab(2, "Security for agents", "https://www.microsoft.com/en-us/research/blog/b", 1),
+        research(3, "Preserving human understanding", 2),  # no security word
+        research(4, "Animating worlds", 2),  # the same feed: the cap is 1 elsewhere
+        lab(5, "Uber brings ChatGPT Work to all employees", "https://openai.com/d"),
+    ]
+    batch, _ = select_batch.select([*cands(6), *posts], priority_conf(), table)
+    lane = [x["id"] for x in batch if x.get("batch_priority") == "lab"]
+    assert sorted(lane[:2]) == ["lab3", "lab4"]  # first tier, though older
+    assert lane[2:] == ["lab2", "lab1"]  # the next frontier lab, then the other hosts
+
+
+def test_leftover_first_tier_research_always_gets_a_brief(sandbox, table, monkeypatch):
+    posts = [research(i, f"Study number {i}") for i in range(1, 4)]
+    held = select_batch.nw.Signal(markers=frozenset(), matches=(), sources=1, known=True)
+    monkeypatch.setattr(select_batch, "story_signals", lambda pool, *a: [
+        held if x["id"].startswith("lab") else None for x in pool
+    ])  # fmt: skip
+    c = priority_conf(3, batch_lab_max=1, max_news_per_run=5, batch_news_per_source=5)
+    batch, news, _ = select_batch.select_tiers([*posts, *cands(6)], c, table)
+    got = {x["id"] for x in [*batch, *news] if x["id"].startswith("lab")}
+    assert got == {"lab1", "lab2", "lab3"}  # none lost, though the ledger may know them
+
+
+def test_first_tier_research_survives_an_excluded_term_but_not_a_duplicate(sandbox, monkeypatch):
+    excluded = prefilter.KeywordTable(keywords={}, excluded=("robotics",), catch_alls=())
+    post = research(1, "Robotics and world models")
+    batch, _ = select_batch.select([*cands(2), post], priority_conf(), excluded)
+    assert "lab1" in [x["id"] for x in batch]
+    held = {common.normalize_url(post["article_url"])}
+    monkeypatch.setattr(common, "known_urls", lambda: held)
+    batch, _ = select_batch.select([*cands(2), post], priority_conf(), excluded)
+    assert "lab1" not in [x["id"] for x in batch]
+
+
 # --- the efficiency lane (F9) --------------------------------------------------
 EFF_TERMS = ["prompt caching", "token usage", "subagent", "harness"]
 EFF = {"batch_eff_max": 3, "batch_eff_per_source": 1, "batch_eff_terms": EFF_TERMS}

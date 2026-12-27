@@ -889,6 +889,94 @@ def _focus_news(entry: dict, conf: Config, tier: str) -> bool:
     return focus_mod.matches(entry, conf.focus)
 
 
+# --- Priority labs (config.yaml `limits.priority_labs`) -----------------------
+# Rohan, 2026-12-26: "prioritize anthropic and openai research articles. never miss
+# them" and "frontier labs are the next in priority". One rule, used by ingest, the
+# batch cut, the news lane and the 3-hourly watch, so they can't disagree.
+def url_under(url: str | None, prefixes) -> bool:
+    """True when `url`'s host is one of `prefixes`' hosts (no www., no trailing dot)
+    or a subdomain of it, and its path is the prefix's path or under it. Whole host
+    labels and path segments only; a URL that won't parse matches nothing."""
+    try:
+        parts = urlparse(url or "")
+        host = (parts.hostname or "").lower().rstrip(".").removeprefix("www.")
+    except ValueError:
+        return False
+    path = parts.path.lower().strip("/")
+    for prefix in prefixes or []:
+        want_host, _, want_path = str(prefix).lower().strip("/").partition("/")
+        if host != want_host and not host.endswith("." + want_host):
+            continue
+        if not want_path or path == want_path or path.startswith(want_path + "/"):
+            return True
+    return False
+
+
+def term_hit(text: str, terms) -> bool:
+    """One of `terms` as a whole word or phrase in lowercased `text`, a plural s
+    allowed: "security" but not "securities", "evals" but not "retrievals"."""
+    return any(re.search(rf"\b{re.escape(str(t).lower())}s?\b", text) for t in terms or [])
+
+
+def lab_tier(entry: dict, conf: Config) -> str | None:
+    """Tier "first" (Anthropic, OpenAI), "next" (other frontier labs) or None, from the
+    article's own URL. Customer stories, team and index pages (`skip`) are no post, and
+    neither is a page without a publish date (Anthropic's news category pages)."""
+    labs = conf.limits.get("priority_labs") or {}
+    url = entry.get("article_url") or entry.get("source_url")
+    if not labs or not entry.get("published") or url_under(url, labs.get("skip")):
+        return None
+    for tier in ("first", "next"):
+        if url_under(url, labs.get(tier)):
+            return tier
+    return None
+
+
+def lab_research(cand: dict, conf: Config) -> bool:
+    """A research post by a first-tier lab, the kind a scan must never miss: it sits
+    under a `research_paths` section, its feed files it under one of `sections`, or its
+    title or excerpt names one of `terms`. The looser `unsorted_terms` ("research") count
+    only when no feed category says what the post is: OpenAI's marketing plugin post says
+    "customer research". A product launch or an office opening is not research."""
+    if lab_tier(cand, conf) != "first":
+        return False
+    labs = conf.limits.get("priority_labs") or {}
+    if url_under(cand.get("article_url") or cand.get("source_url"), labs.get("research_paths")):
+        return True
+    sections = set(cand.get("feed_sections") or [])
+    if sections & set(labs.get("sections") or []):
+        return True
+    text = f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower()
+    loose = [] if sections else labs.get("unsorted_terms") or []
+    return term_hit(text, [*(labs.get("terms") or []), *loose])
+
+
+def _lab_news(entry: dict, conf: Config) -> bool:
+    """A priority lab's own post is news whatever its feed's `track` or its novelty and
+    relevance scores. 2026-12-26: Anthropic's risk-report update (Dec 10) was analyzed
+    and grounded, then hidden, because its registry row had no `track`; OpenAI's was
+    `news`, so the same kind of post showed. Integrity still applies: quotes grounded,
+    not refuted. The next tier, and a first-tier post that is not research (Anthropic's
+    discount deal with a government agency), needs `next_min_relevance` and a clean deny list.
+    A fresh vetted finding stays in the findings lists (one story, one lane)."""
+    from verify_citations import publishable_grounding
+
+    tier = lab_tier(entry, conf)
+    if tier is None or not publishable_grounding(entry):
+        return False
+    if entry.get("verified") is False and entry.get("verify_reason") != "scoring":
+        return False
+    if is_curated(entry, conf) and is_fresh(entry, conf.max_age_days):
+        return False
+    # A pool row keeps no feed category, and its text is the takeaway and summary.
+    text = f"{entry.get('takeaway') or ''} {entry.get('summary') or ''}"
+    if lab_research({**entry, "excerpt": text}, conf):
+        return True
+    floor = float((conf.limits.get("priority_labs") or {}).get("next_min_relevance", 0))
+    relevance = float((entry.get("scores") or {}).get("relevance") or 0)
+    return relevance >= floor and not news_denylist_hit(entry)
+
+
 def is_news_curated(
     entry: dict,
     conf: Config,
@@ -908,6 +996,8 @@ def is_news_curated(
         return False
     if window is not None and not is_fresh(entry, window, now=now):
         return False
+    if _lab_news(entry, conf):
+        return True
     if news_denylist_hit(entry):
         return False
     if is_news_brief(entry):

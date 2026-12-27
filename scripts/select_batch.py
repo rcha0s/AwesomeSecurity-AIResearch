@@ -106,13 +106,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from collections import Counter
 from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
-from urllib.parse import urlparse
 
 import briefing
 import common as c
@@ -322,35 +320,24 @@ def lab_source(cand: dict, conf: c.Config, key: str = "batch_lab_hosts") -> bool
     entry's path or under it. "openai.com" covers alignment.openai.com but not
     notopenai.com; "microsoft.com/en-us/research" covers /en-us/research/blog/x
     but not /en-us/researchx. A URL that won't parse is not a lab post."""
-    try:
-        url = urlparse(cand.get("article_url") or cand.get("source_url") or "")
-        host = (url.hostname or "").lower().rstrip(".").removeprefix("www.")
-    except ValueError:
-        return False
-    path = url.path.lower().strip("/")
-    for entry in conf.limits.get(key) or []:
-        want_host, _, want_path = str(entry).lower().strip("/").partition("/")
-        if host != want_host and not host.endswith("." + want_host):
-            continue
-        if not want_path or path == want_path or path.startswith(want_path + "/"):
-            return True
-    return False
+    return c.url_under(cand.get("article_url") or cand.get("source_url"), conf.limits.get(key))
 
 
 def lab_terms_hit(text: str, conf: c.Config, key: str = "batch_lab_terms") -> bool:
     """One of the `key` terms (`batch_lab_terms`, or `batch_eff_terms`) as a whole
     word or phrase (a plural s allowed): "security" but not "securities",
     "evals" but not "retrievals"."""
-    for term in conf.limits.get(key) or []:
-        if re.search(rf"\b{re.escape(str(term).lower())}s?\b", text):
-            return True
-    return False
+    return c.term_hit(text, conf.limits.get(key))
 
 
 def lab_relevant(cand: dict, conf: c.Config) -> bool:
     """A lab post on-thesis for this tracker: a `batch_lab_terms` word in its
     title or excerpt. Labs also post customer stories and launches ("Uber brings
-    ChatGPT Work to all employees"), which this skips."""
+    ChatGPT Work to all employees"), which this skips. Research by Anthropic or OpenAI
+    needs no word: "Preserving human understanding" was staged for days in December 2026
+    and never picked."""
+    if c.lab_research(cand, conf):
+        return True
     if not lab_source(cand, conf):
         return False
     return lab_terms_hit(f"{cand.get('title') or ''} {cand.get('excerpt') or ''}".lower(), conf)
@@ -396,13 +383,15 @@ def lab_rescue(dropped: list[dict], conf: c.Config) -> list[dict]:
     """Relevant lab and standards posts the prefilter dropped only for a catch-all
     class with no marker (Cloudflare + OpenAI on vulnerability discovery,
     2026-10-21; OWASP's Agent Control Standard, guess_label ais.agent-security).
-    Excluded-term and duplicate drops stand. The prefilter checks catch-alls
+    Excluded-term and duplicate drops stand, except that Anthropic and OpenAI research
+    is rescued from every drop but a duplicate. The prefilter checks catch-alls and terms
     before duplicates, so a rescued post is re-checked against the pools here."""
     if not (lab_on(conf) or std_on(conf) or int(setting(conf, "batch_eff_max")) > 0):
         return []
     picks = [
         x for x in dropped
-        if str((x.get("prefilter") or {}).get("reason") or "").startswith("catch-all")
+        if (lab_on(conf) and c.lab_research(x, conf))
+        or str((x.get("prefilter") or {}).get("reason") or "").startswith("catch-all")
         and ((lab_on(conf) and lab_relevant(x, conf)) or (std_on(conf) and std_relevant(x, conf))
              or (lab_source(x, conf) and eff_relevant(x, conf)))
     ]  # fmt: skip
@@ -419,15 +408,28 @@ def lab_lane(
     """Up to `limit` recent posts from the major AI labs (rank order: newest,
     most credible first), at most `batch_lab_per_source` per source. They carry
     no severity marker, so without a lane they sank below the cut: OpenAI's
-    "Securing our frontier model training environment" (2026-10-23) did."""
+    "Securing our frontier model training environment" (2026-10-23) did.
+
+    Order (Rohan, 2026-12-26): Anthropic and OpenAI research first, with no per-source
+    cap, no deny list and no "the ledger may know this story" skip (the scan's judge
+    decides that); then the other frontier labs; then the rest of `batch_lab_hosts`."""
     days = int(setting(conf, "batch_story_days"))
+    first = [x for x in ranked if c.lab_research(x, conf) and recent(x, days)][: max(0, limit)]
+    taken = {id(x) for x in first}
     eligible = [
         x for x in ranked
-        if id(x) not in known and lab_relevant(x, conf) and recent(x, days)
-        and not c.news_denylist_hit(x)
+        if id(x) not in known and id(x) not in taken and lab_relevant(x, conf)
+        and recent(x, days) and not c.news_denylist_hit(x)
     ]  # fmt: skip
     per_source = max(1, int(setting(conf, "batch_lab_per_source")))
-    return deal(eligible, limit, per_source, used=used, fill=False)
+    used = Counter(used) + Counter(source_key(x) for x in first)
+    out = list(first)
+    for tier in (True, False):  # the frontier labs, then every other lab host
+        group = [x for x in eligible if (c.lab_tier(x, conf) is not None) is tier]
+        picks = deal(group, limit - len(out), per_source, used=used, fill=False)
+        used += Counter(source_key(x) for x in picks)
+        out += picks
+    return out
 
 
 def std_relevant(cand: dict, conf: c.Config) -> bool:
@@ -835,7 +837,11 @@ def news_reason(
     cand: dict, sig: nw.Signal | None, group: tuple | None, conf: c.Config
 ) -> str | None:
     """Why a candidate the deep batch left over is relevant news, else None."""
-    if not recent(cand, int(setting(conf, "batch_story_days"))) or c.news_denylist_hit(cand):
+    if not recent(cand, int(setting(conf, "batch_story_days"))):
+        return None
+    if lab_on(conf) and c.lab_research(cand, conf):
+        return "lab"  # Anthropic and OpenAI research always gets at least a brief
+    if c.news_denylist_hit(cand):
         return None
     if group is not None and group[1]:
         return "story"
@@ -871,7 +877,10 @@ def news_tier(left: list[dict], sig_of: dict, groups: dict, conf: c.Config) -> l
         return []
     found = [(news_reason(x, sig_of.get(id(x)), groups.get(id(x)), conf), x) for x in left]
     order = {r: i for i, r in enumerate(NEWS_ORDER)}
-    picks = sorted(((r, x) for r, x in found if r), key=lambda rx: order[rx[0]])  # stable
+    picks = sorted(  # stable; Anthropic and OpenAI research ahead of every reason
+        ((r, x) for r, x in found if r),
+        key=lambda rx: (not c.lab_research(rx[1], conf), order[rx[0]]),
+    )
     per_source = max(1, int(setting(conf, "batch_news_per_source")))
     used: Counter = Counter()
     out: list[dict] = []

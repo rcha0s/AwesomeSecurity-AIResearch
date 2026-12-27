@@ -22,10 +22,12 @@ window is dropped (site rebuilds re-date old posts).
 The fetched body is persisted immediately (raw_path), so fetch_article.py's
 later pass has nothing left to do for these candidates.
 
-A source with no working sitemap (missing, non-XML, or an SPA serving its
-app shell for any path — red.anthropic.com does this) is skipped, not
-treated as a hard error: that leaves its research_index registration as an
-honest, documented gap rather than a silent false success. A page whose
+A source with no working sitemap (missing, non-XML, or an app shell for any
+path) falls back to its own index page: links that carry a "Published <date>"
+line (alignment.anthropic.com). With neither it is skipped, not treated as a
+hard error, and the log says 0 dated posts. red.anthropic.com is such a case and
+loses nothing: since late 2026 it redirects to anthropic.com/research/team/
+frontier-red-team, whose posts the anthropic.com sitemap lists. A page whose
 fetch fails twice is dropped, not staged on its lastmod: without the page
 there is no date of its own, and lastmod is often a rebuild's.
 
@@ -40,7 +42,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import aggregate as agg
 import common as c
@@ -79,6 +81,32 @@ def fetch_sitemap(url: str) -> list[tuple[str, str]]:
         lastmod = (url_el.findtext(f"{SITEMAP_NS}lastmod") or "").strip()
         if loc:
             out.append((loc, lastmod))
+    return out
+
+
+INDEX_LINK = re.compile(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
+INDEX_DATE = re.compile(r"Published\s+([A-Z][a-z]+\s+\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})")
+INDEX_MAX_CHARS = 2_000_000
+
+
+def fetch_index(url: str) -> list[tuple[str, str]]:
+    """[(post URL, publish date), ...] from a static index page, for a site with no
+    sitemap. alignment.anthropic.com lists each post as one link whose text ends in
+    "Published December 9th, 2026"; it was registered in July 2026 and gave nothing until
+    December. Only links on the page's own host with such a date count. [] on any failure."""
+    try:
+        resp = requests.get(url, timeout=20, headers={"User-Agent": c.HTTP_USER_AGENT})
+        resp.raise_for_status()
+        page = resp.content.decode("utf-8", "replace")[:INDEX_MAX_CHARS]
+    except Exception:  # noqa: BLE001 - discovery is best-effort
+        return []
+    out: list[tuple[str, str]] = []
+    for href, inner in INDEX_LINK.findall(page):
+        stated = INDEX_DATE.search(re.sub(r"<[^>]+>", " ", inner))
+        dt = parse_full_date(f"{stated.group(1)}, {stated.group(2)}") if stated else None
+        loc = urljoin(url, href)
+        if dt and urlparse(loc)[:2] == urlparse(url)[:2]:
+            out.append((loc, dt.strftime("%Y-%m-%d")))
     return out
 
 
@@ -140,7 +168,11 @@ def url_to_candidate(loc: str, lastmod: str, source: dict, rules: dict) -> dict 
     excerpt = c.clean_summary(body, 320)
     blob = f"{title} {body[:3000]}".lower()
 
-    domain = agg.classify_domain(blob, rules, source.get("domains") or [])
+    published = dt.strftime("%Y-%m-%d") if dt else c.date_from_url(loc)
+
+    domain = agg.classify_domain(blob, rules, source.get("domains") or []) or agg.lab_label(
+        {"article_url": loc, "title": title, "excerpt": excerpt, "published": published}
+    )
     if domain is None:
         return None
 
@@ -156,7 +188,7 @@ def url_to_candidate(loc: str, lastmod: str, source: dict, rules: dict) -> dict 
         "article_url": loc,
         "tweet_url": None,
         "author": None,
-        "published": dt.strftime("%Y-%m-%d") if dt else c.date_from_url(loc),
+        "published": published,
         "date": dt.strftime("%Y-%m") if dt else None,
         "excerpt": excerpt,
         "raw_path": raw_path,
@@ -184,16 +216,29 @@ def is_after(cand: dict, until: datetime | None) -> bool:
     return dt is not None and dt.date() > until.date()
 
 
-def collect(rules: dict, cutoff: datetime, until: datetime | None = None) -> list[dict]:
-    """Fetch every registered research_index source's sitemap and build
-    fresh candidates for the URLs under that source's own path prefix.
+def collect(
+    rules: dict,
+    cutoff: datetime,
+    until: datetime | None = None,
+    sources: list[dict] | None = None,
+    held: set[str] | None = None,
+    max_pages: int | None = None,
+) -> list[dict]:
+    """Fetch every registered research_index source's sitemap (or, without one, its
+    static index page) and build fresh candidates for the URLs under that source's own
+    path prefix. Team and index pages (`priority_labs.skip`) are never fetched.
 
     A backfill (`until` set) fetches every page whose lastmod is on or after
     its window's start, since a later rebuild can move lastmod past the window,
-    and keeps those whose own publish date falls inside it."""
-    sources = sr.sources_of_type("research_index")
+    and keeps those whose own publish date falls inside it.
+
+    The 3-hourly watch passes its own `sources`, the URLs already `held` (not fetched
+    again) and a `max_pages` cap, newest lastmod first."""
+    sources = sr.sources_of_type("research_index") if sources is None else sources
+    skip_paths = (c.load_config().limits.get("priority_labs") or {}).get("skip")
     sitemap_cache: dict[str, list[tuple[str, str]]] = {}
     candidates: list[dict] = []
+    fetched = 0
     for source in sources:
         base = source.get("url") or source.get("handle") or ""
         if not base:
@@ -203,14 +248,25 @@ def collect(rules: dict, cutoff: datetime, until: datetime | None = None) -> lis
             print(f"-> {source['name']}: {sm_url}")
             sitemap_cache[sm_url] = fetch_sitemap(sm_url)
             if not sitemap_cache[sm_url]:
-                print("   ! no usable sitemap (missing, non-XML, or SPA shell)")
+                sitemap_cache[sm_url] = fetch_index(base)
+                found = len(sitemap_cache[sm_url])
+                print(f"   ! no usable sitemap; {found} dated post(s) on its index page")
         prefix = path_prefix_of(base)
-        for loc, lastmod in sitemap_cache[sm_url]:
-            if not urlparse(loc).path.startswith(prefix):
+        pages = sitemap_cache[sm_url]
+        if max_pages is not None:
+            pages = sorted(pages, key=lambda p: p[1], reverse=True)
+        for loc, lastmod in pages:
+            if not urlparse(loc).path.startswith(prefix) or c.url_under(loc, skip_paths):
                 continue
             dt = c.entry_datetime({"published": lastmod}) if lastmod else None
             if dt is not None and dt < cutoff:
                 continue
+            if held and c.normalize_url(loc) in held:
+                continue
+            if max_pages is not None and fetched >= max_pages:
+                print(f"   ! page cap ({max_pages}) reached; the rest wait for the next run")
+                return candidates
+            fetched += 1
             cand = url_to_candidate(loc, lastmod, source, rules)
             if cand and (is_stale(cand, cutoff) or is_after(cand, until)):
                 continue

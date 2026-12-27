@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -17,6 +17,13 @@
     <summary type="text">Put a human approval gate and branch protection around whatever identity can publish a release, and install new package versions only after a cooldown.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=an-update-on-independent-evaluators-d4058e7ed4#week</id>
+    <title>Anthropic embeds METR with employee-like access but controls what is redactable</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=an-update-on-independent-evaluators-d4058e7ed4#week" rel="alternate" type="text/html" />
+    <summary type="text">Embedded third-party evaluation is now a concrete arrangement at one frontier lab; when you weigh its outputs, look at the redaction terms.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week</id>
     <title>Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math</title>
     <updated>2026-12-21T00:00:00Z</updated>
@@ -24,18 +31,18 @@
     <summary type="text">The result changes nothing for deployed post-quantum cryptography today, so keep migrating, use hybrids, and stay able to swap algorithms.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week</id>
-    <title>OpenAI draft safety cases for RL training allow no chain-of-thought in graders</title>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week" rel="alternate" type="text/html" />
-    <summary type="text">For anyone running agents at scale in training or eval, these controls form a ready-made containment and incident-response checklist: immutable logs, closed side channels, fail-closed monitors with SLA-bound auto-pause, and incident regression evals.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week</id>
     <title>OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers</title>
     <updated>2026-12-21T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week" rel="alternate" type="text/html" />
     <summary type="text">Assume attackers can reach automated binary-level exploit discovery, so patch faster, scan shipped builds before release, and do not rely on ASLR or canaries alone.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week</id>
+    <title>OpenAI draft safety cases for RL training allow no chain-of-thought in graders</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week" rel="alternate" type="text/html" />
+    <summary type="text">For anyone running agents at scale in training or eval, these controls form a ready-made containment and incident-response checklist: immutable logs, closed side channels, fail-closed monitors with SLA-bound auto-pause, and incident regression evals.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week</id>
@@ -52,6 +59,13 @@
     <summary type="text">Messaging apps that auto-download attachments turn a simple filename bug into a zero-click entry point, and fixes that ship through app stores depend on users staying updated.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=google-deepmind-details-a-security-oversight-age-22099dea69#week</id>
+    <title>Google DeepMind details a security oversight agent that mostly decides in code</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=google-deepmind-details-a-security-oversight-age-22099dea69#week" rel="alternate" type="text/html" />
+    <summary type="text">Build agent runtime oversight as rules plus provenance tracking with selective AI judgment, not as one LLM monitor, and measure both attack success and interruption rate.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week</id>
     <title>Calif shows a flaw letting nearby attackers push AirDrop files unprompted</title>
     <updated>2026-12-25T00:00:00Z</updated>
@@ -59,32 +73,18 @@
     <summary type="text">Update every device on an Apple Account to the fixed release, and set AirDrop to Receiving Off where you cannot.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=auroraex-investment-scam-installs-android-rootin-9e02f5efae#week</id>
-    <title>AuroraEx investment scam installs Android rooting and iOS wallet-stealing malware</title>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-pilots-a-14-day-pause-on-capabilities-f3828b438b#week</id>
+    <title>Anthropic pilots a 14-day pause on capabilities research with Model 8</title>
     <updated>2026-12-21T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=auroraex-investment-scam-installs-android-rootin-9e02f5efae#week" rel="alternate" type="text/html" />
-    <summary type="text">Keep Android and iOS patched and block sideloaded investment apps, because scam apps now carry rooting code for known flaws.</summary>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-pilots-a-14-day-pause-on-capabilities-f3828b438b#week" rel="alternate" type="text/html" />
+    <summary type="text">Restricting an AI model by task type is workable with a clear policy and agent checks, but provenance tracking of its outputs is the weak point.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fake-fixes-in-openai-codex-claude-code-github-is-ac3231524d#week</id>
-    <title>Fake GitHub issue fixes push malware to Codex and Claude Code users</title>
-    <updated>2026-12-19T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fake-fixes-in-openai-codex-claude-code-github-is-ac3231524d#week" rel="alternate" type="text/html" />
-    <summary type="text">Never run a command pasted in an issue comment, even a fast and well-matched reply, and tell your team the same.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-links-cyberstrikeai-infrastructure-to-e69fd76946#week</id>
-    <title>Microsoft links CyberStrikeAI infrastructure to a fast-moving internet service provider intrusion</title>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-links-cyberstrikeai-infrastructure-to-e69fd76946#week" rel="alternate" type="text/html" />
-    <summary type="text">AI offensive frameworks add speed, not new techniques, so close the basics (exposed apps, recoverable credentials, open outbound traffic) and detect on behavior.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=mitel-details-eight-exploited-micollab-flaws-as-e131911755#week</id>
-    <title>Mitel names eight exploited MiCollab and MiVB SVI flaws</title>
-    <updated>2026-12-20T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=mitel-details-eight-exploited-micollab-flaws-as-e131911755#week" rel="alternate" type="text/html" />
-    <summary type="text">Patch MiCollab and MiVB SVI now, pull the conferencing component off untrusted networks, and hunt for prior compromise.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-says-maintainers-patched-25-of-85-077-df934bf5ac#week</id>
+    <title>Anthropic says maintainers patched 25% of 85,077 OSS Scanner reports</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-says-maintainers-patched-25-of-85-077-df934bf5ac#week" rel="alternate" type="text/html" />
+    <summary type="text">LLM vulnerability scanners now produce mostly valid, patchable findings, so expect more inbound AI reports and tune severity cutoffs and threat models to cope.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>

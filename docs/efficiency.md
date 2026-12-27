@@ -1,6 +1,6 @@
 # Agent efficiency: what to change in your harness
 
-_Generated 2026-12-26 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
+_Generated 2026-12-27 from the claim ledger and the vetted findings of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/). Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Contested claims have evidence on both sides; weigh them before acting. New research lists the last month of findings that have not necessarily changed a claim yet.
 
@@ -276,8 +276,14 @@ Evidence, newest first:
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions."
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file."
 
-## New research, last 30 days (1)
+## New research, last 30 days (3)
 
 - **[OpenAI models write and tune inference kernels for new Etched chips](https://openai.com/index/faster-inference-with-etched)** · 2026-12-18 · OpenAI Blog
   Agents that test and check outputs against a reference can tune low-level code for new hardware, but these numbers are vendor-reported.
   Try: Gate agent-written kernels on a reference match and a hardware ceiling. When using an agent to optimize kernels, give it the hardware documentation, a measured benchmark loop, a correctness gate against the reference output (the post reports cosine similarity above 0.999 and KL divergence of 0.015 or less) and a roofline estimate as the target. Repeat timing runs before accepting a gain.
+- **[Anthropic trial of Claude Code raised projects started but not papers](https://www.anthropic.com/research/social-science-rct)** · 2026-12-07 · Anthropic Research
+  Giving people a coding agent speeds up coding steps, but output only rises if the whole workflow, including data access and writing, is rebuilt around the agent.
+  Try: Measure agent rollouts on completed outputs, not tasks started. When evaluating a coding-agent rollout, track finished deliverables (papers, merged work, shipped features) and name the real bottleneck up front. Compare randomly assigned users against a control, since self-selected early adopters will look better than the average user.
+- **[Anthropic working paper details coding-agent trial among 400 social scientists](https://www.anthropic.com/research/working-papers/2026-03)** · 2026-12-07 · Anthropic Research
+  Treat the productivity gain from coding agents as limited by the tasks you leave unautomated, and read adopter-versus-random-assignment gaps as selection.
+  Try: Read the paper for design details before citing the headline. Use the working paper (preregistered outcomes, grader validation) when you need methods detail; the summary post carries the same findings. Cite the causal estimate from the randomized arm, not the early-adopter comparison.
