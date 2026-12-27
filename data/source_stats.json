@@ -24,7 +24,7 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 49,
+    "ingested": 50,
     "curated": 6
   },
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
@@ -52,7 +52,7 @@
     "curated": 0
   },
   "research_index:https-www-anthropic-com-research": {
-    "ingested": 44,
+    "ingested": 46,
     "curated": 8
   },
   "rss:http-export-arxiv-org-rss-cs-cr": {
@@ -116,7 +116,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 45,
+    "ingested": 46,
     "curated": 2
   },
   "rss:https-genai-owasp-org-feed": {
@@ -156,7 +156,7 @@
     "curated": 3
   },
   "rss:https-openai-com-blog-rss-xml": {
-    "ingested": 36,
+    "ingested": 40,
     "curated": 3
   },
   "rss:https-portswigger-net-research-rss": {
@@ -184,7 +184,7 @@
     "curated": 0
   },
   "rss:https-simonwillison-net-atom-everything": {
-    "ingested": 34,
+    "ingested": 35,
     "curated": 6
   },
   "rss:https-snyk-io-blog-feed": {
@@ -280,7 +280,7 @@
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
-    "ingested": 13,
+    "ingested": 14,
     "curated": 1
   },
   "rss:https-www-theregister-com-security-headlines-ato": {

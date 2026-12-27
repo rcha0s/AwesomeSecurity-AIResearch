@@ -14,9 +14,9 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 - **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)** · _METR_ · composite 69.2
   Limit what an agent is permitted to do, because a model that judges its commands can be talked past.
-- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 66.9
+- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 66.65
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 63.75
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 63.25
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.
 - **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://www.anthropic.com/research/multi-agent-governance)** · _Anthropic Research_ · composite 62.97
   Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.
@@ -98,7 +98,7 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 - **exploited-in-the-wild** (🔺 rising) — 68 findings from 7 sources since 2026-09-23.
 - **rce** (🔺 rising) — 42 findings from 22 sources since 2026-06-29.
-- **ios** (🔺 rising) — 16 findings from 9 sources since 2026-09-29.
+- **ios** (🔺 rising) — 17 findings from 9 sources since 2026-09-29.
 
 [→ Full Product Security database](product-security/README.md)
 
@@ -132,7 +132,7 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **coding-agents** (🔺 rising) — 36 findings from 20 sources since 2026-07-21.
+- **coding-agents** (🔺 rising) — 38 findings from 20 sources since 2026-07-21.
 - **claude-code** (🔺 rising) — 27 findings from 18 sources since 2026-06.
 - **opinion** (🔺 rising) — 21 findings from 10 sources since 2026-10-25.
 

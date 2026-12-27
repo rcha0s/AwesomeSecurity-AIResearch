@@ -7352,6 +7352,88 @@
       "grounding_score": 1.0
     },
     {
+      "id": "open-mercato-ci-incident-a-compromised-maintaine-b89b6eb857",
+      "topic": "product-security",
+      "domain": "ps.supply-chain",
+      "kind": "story",
+      "kind_reason": "Multi-repo CI and npm supply chain incident with lessons beyond one vendor.",
+      "title": "Compromised Open Mercato maintainer account printed 32 CI secrets into public logs",
+      "summary": "On 26 December 2026 a maintainer account with write access opened short-lived pull requests in six Open Mercato repositories. The changed GitHub Actions workflows ran with stored secrets before review and printed them to public job logs as base64 and hex, which log masking did not catch. The leaked set included npm publish tokens, a release GitHub App private key and code-signing material; all 17 AWS login attempts through GitHub OIDC were denied.",
+      "lessons": [
+        {
+          "point": "Pull requests from branches inside the repository get secrets and run changed workflows before anyone reviews. Write access was enough for those workflows to read the secrets they named; environment-scoped secrets were skipped.",
+          "excerpt": "In these repositories, such pull requests ran their changed workflows with the named secrets, before review or merge.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Log masking only hides the exact secret value. Re-encoding the value (base64, hex) defeats it, and `permissions: contents: read` does not limit access to stored secrets.",
+          "excerpt": "masking is not guaranteed for transformed values",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "npm provenance shows where a package was built, not that anyone reviewed it. A preview-publish job on in-repo pull requests lets an attacker with write access ship code with a valid attestation.",
+          "excerpt": "Provenance proves where and how a package was built. It does not prove that anyone reviewed the code.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Treat write access as secret access: scope secrets to protected environments and rotate everything a rogue pull request could have read, including GitHub App keys.",
+      "tags": [
+        "github-actions",
+        "ci-secrets",
+        "npm",
+        "account-compromise",
+        "log-masking",
+        "provenance",
+        "github-oidc"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Audit workflows that run on in-repo pull requests with secrets",
+        "detail": "List repository-level secrets, move release and publish tokens to environments with required reviewers, and stop publishing preview packages from unreviewed pull request branches. Alert on new workflows that read many secrets and are deleted within minutes. Rotate the release GitHub App key, because revoking the user's sessions does not revoke it."
+      },
+      "scores": {
+        "novelty": 35,
+        "relevance": 72,
+        "newness": 23,
+        "credibility": 46.9,
+        "composite": 44.88,
+        "scored_at": "2026-12-27T17:47:41+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found one overstatement (read every secret), corrected; the provenance lesson is prior art.",
+      "prior_art": "Existing product-security entry 'Attacker pushed to bex-co/bex main and dumped CI secrets into public logs' and the Aikido HashiCorp bot-account entry already cover encoding secrets to defeat log masking; the provenance-on-unreviewed-preview and GitHub App key persistence details are new.",
+      "related_claims": [
+        "long-lived-cloud-credentials-are-obsolete"
+      ],
+      "threat": "An attacker with a maintainer's write access opened pull requests from in-repo branches whose workflows printed encoded CI secrets to public logs, then closed the pull requests and deleted the branches while the logs stayed.",
+      "conditions": "Workflows triggered by pull_request from in-repo branches receive repository secrets before review; the attacker also appeared to know secret names, and the public logs stayed downloadable by any signed-in GitHub user.",
+      "mitigations": "Pause automatic updates and pin reviewed versions of @open-mercato/*, cezar-cli, cezar-run and loredesk; rotate npm, signing, release GitHub App and SSH keys; require checks on every branch and use behavior-based detection for new secret-reading workflows.",
+      "source_url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+      "article_url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+      "published": "2026-12-27",
+      "raw_path": "data/_raw/open-mercato-ci-incident-a-compromised-maintaine-b89b6eb857.txt",
+      "source_id": "rss:https-www-stepsecurity-io-blog-rss-xml",
+      "source_rank": 46.9,
+      "discovered_via": "rss",
+      "source_name": "StepSecurity",
+      "source_topics": [
+        "product-security"
+      ],
+      "date": "2026-12",
+      "retrieved_at": "2026-12-27T17:47:39+00:00",
+      "needs_review": true,
+      "readability_rewrite": "reverted summary",
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "topic": "product-security",
       "domain": "ps.supply-chain",
       "kind": "story",
@@ -21511,6 +21593,86 @@
       ]
     },
     {
+      "id": "apple-patches-iphone-zero-day-vulnerability-susp-489b396720",
+      "topic": "product-security",
+      "domain": "ps.mobile",
+      "kind": "advisory",
+      "kind_reason": "Single-vendor patch release for Apple platforms with limited reach beyond updating.",
+      "title": "Apple patches exploited iOS MobileBackup flaw and a long-lived BoringSSL certificate bug",
+      "summary": "Apple fixed CVE-2026-145459 (CVSS 7.0) in MobileBackup, where a crafted SQLite database could lead to code execution. Apple says it may have been used against specific targeted individuals, and the report came from OpenAI and Citizen Lab researchers. The same release fixes a BoringSSL certificate validation bug (CVE-2026-114015, CVSS 8.1) that lets a network attacker intercept traffic, which one researcher estimates has shipped since 2018.",
+      "lessons": [
+        {
+          "point": "The exploited bug is a parser flaw: a crafted SQLite database processed during backup can run code. Apple's fix restricts which folders are processed.",
+          "excerpt": "could allow arbitrary code execution when processing a maliciously crafted SQLite database",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Apple reports limited, targeted exploitation of the MobileBackup flaw. Citizen Lab credit points to mercenary spyware, but the article marks this as inference, not confirmed.",
+          "excerpt": "Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "The BoringSSL bug accepts an invalid certificate when the leaf certificate fails to parse. A researcher puts its impact on par with Goto Fail, with a longer exposure window.",
+          "excerpt": "if certificate index 0 (the leaf) fails to parse, the loop continues and an invalid certificate is accepted anyway",
+          "confidence": 0.7,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Push iOS 27.3.1 and matching patches to managed devices, and prioritize high-risk users who may be spyware targets.",
+      "tags": [
+        "ios",
+        "zero-day",
+        "spyware",
+        "tls",
+        "certificate-validation",
+        "patch-management",
+        "cisa-kev"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Deploy iOS 27.3.1 and equivalent Apple updates",
+        "detail": "Update iOS and iPadOS 27.3.1, macOS 27.3.1 and the older supported branches listed in the article. Treat the BoringSSL fix as a traffic-interception risk on untrusted networks until devices are patched."
+      },
+      "scores": {
+        "novelty": 18,
+        "relevance": 42,
+        "newness": 23,
+        "credibility": 44.5,
+        "composite": 30.42,
+        "scored_at": "2026-12-27T17:47:41+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier found every lesson supported; both CVEs already have earlier entries.",
+      "prior_art": "Archive entries 'CISA KEV: Apple CoreGraphics out-of-bounds write exploited in targeted attacks' and 'Citizen Lab: Candiru spyware reached Al Jazeera devices through targeted ads' cover similar Apple exploited-in-targeted-attacks patches.",
+      "related_claims": [],
+      "threat": "A crafted SQLite database processed by MobileBackup gives code execution on iOS, reportedly used in a targeted attack; a separate BoringSSL certificate bug allows traffic interception by a network attacker.",
+      "conditions": "iOS versions before 27.3 for the exploited flaw; devices on older Apple releases for the TLS bug until patched.",
+      "mitigations": "Install iOS and iPadOS 27.3.1 or the listed backported releases; CISA lists CVE-2026-145459 in its Known Exploited Vulnerabilities catalog with a 25 December 2026 federal deadline.",
+      "source_url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "article_url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "published": "2026-12-22",
+      "raw_path": "data/_raw/apple-patches-iphone-zero-day-vulnerability-susp-489b396720.txt",
+      "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+      "source_rank": 44.5,
+      "discovered_via": "rss",
+      "source_name": "The Hacker News",
+      "source_topics": [
+        "product-security",
+        "ai-security"
+      ],
+      "date": "2026-12",
+      "retrieved_at": "2026-12-27T17:47:39+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
       "candidate_id": "cisa-kev-linux-kernel-bpf-reuseport-race-conditi-490da95237",
       "verified": false,
       "verify_note": "Raw file is an empty NVD shell; race condition, use-after-free and privilege escalation claims in summary and takeaway are not in the saved source.",
@@ -27513,6 +27675,70 @@
       ],
       "source_name": "DEF CON Conference",
       "retrieved_at": "2026-12-14T17:46:26+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "id": "realwezzard-i-received-my-iphone-duo-two-weeks-b-50ca83f326",
+      "topic": "product-security",
+      "domain": "ps.mobile",
+      "kind": "story",
+      "kind_reason": "Off-thesis consumer app praise; no security content.",
+      "title": "A user praises the Yosei iPhone app, with no security content",
+      "summary": "An X user says the Yosei app is one of the best they have used and that it now works well on regular iPhone models. The post quotes the developer's App Store launch announcement and discount code. It has no security, AI, or engineering content.",
+      "lessons": [
+        {
+          "point": "The post is a consumer app endorsement with no security finding.",
+          "excerpt": "I'd like to say this is one of the best app that I've used before.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Off-thesis consumer chatter; nothing to act on.",
+      "tags": [
+        "off-thesis",
+        "consumer-app",
+        "mobile"
+      ],
+      "actionable": {
+        "type": "other",
+        "title": "No action",
+        "detail": "Product praise and a launch discount. Nothing for a defender or appsec engineer."
+      },
+      "scores": {
+        "novelty": 0,
+        "relevance": 1,
+        "newness": 23,
+        "credibility": 60.0,
+        "composite": 15.05,
+        "scored_at": "2026-12-27T17:47:41+00:00"
+      },
+      "verified": true,
+      "verify_note": "Verifier confirmed the extraction; consumer app praise with no security content.",
+      "prior_art": "None found; no related entry in the tracker.",
+      "related_claims": [],
+      "source_url": "https://x.com/realWeZZard/status/2137109808218284045",
+      "article_url": null,
+      "tweet_url": "https://x.com/realWeZZard/status/2137109808218284045",
+      "author": "@realWeZZard",
+      "published": "2026-12-27",
+      "date": "2026-12",
+      "raw_path": "data/_raw/realwezzard-i-received-my-iphone-duo-two-weeks-b-50ca83f326.txt",
+      "source_id": "x:list",
+      "source_rank": 60.0,
+      "discovered_via": "x-list",
+      "source_name": "X list",
+      "source_topics": [
+        "ai-security",
+        "product-security",
+        "ai-research"
+      ],
+      "retrieved_at": "2026-12-27T17:47:39+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,

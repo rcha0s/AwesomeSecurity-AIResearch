@@ -7097,6 +7097,39 @@
     },
     {
       "topic": "ai-security",
+      "tag": "false-positives",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-08-27",
+      "last_seen": "2026-12-23",
+      "members": [
+        {
+          "title": "Hacker News users report Claude cybersecurity safeguards blocking legitimate security work",
+          "url": "https://news.ycombinator.com/item?id=51028412",
+          "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "GradSafe-style gradient jailbreak detection drops sharply on real multi-turn chats",
+          "url": "http://arxiv.org/abs/2609.36849v1",
+          "date": "2026-09-29",
+          "fresh": false
+        },
+        {
+          "title": "Scary object names make agent guardrails over-refuse legitimate actions",
+          "url": "https://arxiv.org/abs/2608.27009",
+          "date": "2026-08-27",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "financial-services",
       "count": 3,
       "recent": 1,
@@ -7493,6 +7526,39 @@
     },
     {
       "topic": "ai-security",
+      "tag": "transfer-attack",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2025-12-14",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "IGME makes transfer attacks on segmentation models cheaper using one source model",
+          "url": "https://arxiv.org/abs/2607.27465",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Diffusion LLMs as Targets and Adversaries: Mechanistic Safety Exploits",
+          "url": "https://arxiv.org/abs/2608.07430",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Pretrained model exposure amplifies jailbreak risks in finetuned LLMs",
+          "url": "https://arxiv.org/abs/2512.14751",
+          "date": "2025-12-14",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "agent-evals",
       "count": 2,
       "recent": 1,
@@ -7838,6 +7904,33 @@
           "title": "Agno agent framework ran Python eval on a function call's field type",
           "url": "https://github.com/advisories/GHSA-m4w4-3r8h-jw98",
           "date": "2026-10-27",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "computer-vision",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "IGME makes transfer attacks on segmentation models cheaper using one source model",
+          "url": "https://arxiv.org/abs/2607.27465",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Corrupting Attention: Evasion-Based Adversarial Attacks on Encoder Attention in Detection Transformers",
+          "url": "https://arxiv.org/abs/2608.06674",
+          "date": "2026-08-10",
           "fresh": false
         }
       ]
@@ -11708,33 +11801,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "false-positives",
-      "count": 2,
-      "recent": 0,
-      "baseline": 0.3,
-      "state": "quiet",
-      "excess": -0.3,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-08-27",
-      "last_seen": "2026-09-29",
-      "members": [
-        {
-          "title": "GradSafe-style gradient jailbreak detection drops sharply on real multi-turn chats",
-          "url": "http://arxiv.org/abs/2609.36849v1",
-          "date": "2026-09-29",
-          "fresh": false
-        },
-        {
-          "title": "Scary object names make agent guardrails over-refuse legitimate actions",
-          "url": "https://arxiv.org/abs/2608.27009",
-          "date": "2026-08-27",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "federated-learning",
       "count": 2,
       "recent": 0,
@@ -12869,33 +12935,6 @@
     },
     {
       "topic": "ai-security",
-      "tag": "transfer-attack",
-      "count": 2,
-      "recent": 0,
-      "baseline": 0.2,
-      "state": "quiet",
-      "excess": -0.2,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2025-12-14",
-      "last_seen": "2026-08-10",
-      "members": [
-        {
-          "title": "Diffusion LLMs as Targets and Adversaries: Mechanistic Safety Exploits",
-          "url": "https://arxiv.org/abs/2608.07430",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Pretrained model exposure amplifies jailbreak risks in finetuned LLMs",
-          "url": "https://arxiv.org/abs/2512.14751",
-          "date": "2025-12-14",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
       "tag": "watermarking",
       "count": 2,
       "recent": 0,
@@ -13670,12 +13709,12 @@
     {
       "topic": "product-security",
       "tag": "ios",
-      "count": 16,
-      "recent": 9,
+      "count": 17,
+      "recent": 10,
       "baseline": 1.2,
       "state": "rising",
-      "excess": 7.8,
-      "momentum": 7.8,
+      "excess": 8.8,
+      "momentum": 8.8,
       "sources": 9,
       "first_seen": "2026-09-29",
       "last_seen": "2026-12-25",
@@ -13689,6 +13728,12 @@
         {
           "title": "Apple fixes iOS flaw possibly exploited, but not the public sandbox escape",
           "url": "https://www.theregister.com/security/2026/12/22/apple-wraps-up-another-iphone-zero-day-just-in-time-for-christmas/5318126",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Apple patches exploited iOS MobileBackup flaw and a long-lived BoringSSL certificate bug",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
           "date": "2026-12-22",
           "fresh": true
         },
@@ -13781,12 +13826,12 @@
     {
       "topic": "product-security",
       "tag": "zero-day",
-      "count": 20,
-      "recent": 9,
+      "count": 21,
+      "recent": 10,
       "baseline": 1.9,
       "state": "rising",
-      "excess": 7.1,
-      "momentum": 7.1,
+      "excess": 8.1,
+      "momentum": 8.1,
       "sources": 9,
       "first_seen": "2026-08-17",
       "last_seen": "2026-12-23",
@@ -13800,6 +13845,12 @@
         {
           "title": "Apple fixes iOS flaw possibly exploited, but not the public sandbox escape",
           "url": "https://www.theregister.com/security/2026/12/22/apple-wraps-up-another-iphone-zero-day-just-in-time-for-christmas/5318126",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Apple patches exploited iOS MobileBackup flaw and a long-lived BoringSSL certificate bug",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
           "date": "2026-12-22",
           "fresh": true
         },
@@ -14173,6 +14224,153 @@
           "title": "A working taxonomy of open-source AI code-security harnesses",
           "url": "https://semgrep.dev/blog/2026/comparing-open-source-ai-code-security-harnesses",
           "date": "2026-07-20",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "github-actions",
+      "count": 22,
+      "recent": 8,
+      "baseline": 2.4,
+      "state": "rising",
+      "excess": 5.6,
+      "momentum": 5.6,
+      "sources": 11,
+      "first_seen": "2026-07-16",
+      "last_seen": "2026-12-27",
+      "members": [
+        {
+          "title": "Compromised Open Mercato maintainer account printed 32 CI secrets into public logs",
+          "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+          "date": "2026-12-27",
+          "fresh": true
+        },
+        {
+          "title": "Compromised Adoptium bot accounts leak Temurin metadata signing key via CI logs",
+          "url": "https://safedep.io/blog/adoptium-ci-secrets",
+          "date": "2026-12-24",
+          "fresh": true
+        },
+        {
+          "title": "Socket links malicious pyxcp PyPI releases to wide GitHub malware distribution campaign",
+          "url": "https://socket.dev/blog/pyxcp-compromise",
+          "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories",
+          "url": "https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186",
+          "date": "2026-12-17",
+          "fresh": true
+        },
+        {
+          "title": "Attacker pushed to bex-co/bex main and dumped CI secrets into public logs",
+          "url": "https://www.stepsecurity.io/blog/bex-co-bex-compromise",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "Attacker backdoors bex CI scripts to leak secrets in public logs",
+          "url": "https://socket.dev/blog/bex-compromise",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts",
+          "url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "SecurityWeek roundup covers exploited Veeam bugs and AI-assisted Linux intrusions",
+          "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "SafeDep's PMG skips Docker build installs on CI runners by default",
+          "url": "https://safedep.io/blog/block-malicious-packages-docker-builds",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions",
+          "url": "https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "Sponsored Hacker News webinar promo on GitHub Actions SHA pinning gaps",
+          "url": "https://thehackernews.com/2026/11/hackers-found-way-around-github-sha.html",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "SafeDep tracks wfx stealer pushed into 8,093+ repos, likely via stolen tokens",
+          "url": "https://safedep.io/blog/github-actions-wfx-credential-stealer",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Chainguard details wfx stealer that backdoors cloud roles and can forge checks",
+          "url": "https://www.chainguard.dev/unchained/wfx-loot-stolen-github-tokens-pushed-a-ci-secret-stealer-into-60-000-repositories-november-2026",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "StepSecurity finds wfx stealer now exfiltrates CI secrets only to Telegram",
+          "url": "https://www.stepsecurity.io/blog/wfx-phantom-the-github-actions-secret-stealer",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Attackers used Ethersphere's own release pipeline to ship backdoored bee-js and Swarm Desktop",
+          "url": "https://socket.dev/blog/bee-js-compromise",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Wiz: Gheist used stolen GitHub tokens to dump secrets through Actions logs",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/gheist-stolen-github-tokens-cloud-secrets",
+          "date": "2026-10-26",
+          "fresh": false
+        },
+        {
+          "title": "@subql/common@5.8.3 npm package carried a backdoor that runs on install",
+          "url": "https://www.stepsecurity.io/blog/subql-ecosystem-compromised",
+          "date": "2026-10-05",
+          "fresh": false
+        },
+        {
+          "title": "Mini Shai-Hulud still spreads four months on via hijacked actions-cool/issues-helper tags",
+          "url": "https://safedep.io/mini-shai-hulud-reinfection-github-repositories",
+          "date": "2026-09-24",
+          "fresh": false
+        },
+        {
+          "title": "MemTensor packages shipped the 'sckit' Go worm after stolen publish tokens",
+          "url": "https://safedep.io/memtensor-sckit-worm-npm-pypi",
+          "date": "2026-09-23",
+          "fresh": false
+        },
+        {
+          "title": "Org-wide GitHub Actions SHA-pinning enforcement has non-obvious failure modes",
+          "url": "https://semgrep.dev/blog/2026/sha-pinning-for-github-actions-org-wide",
+          "date": "2026-08-12",
+          "fresh": false
+        },
+        {
+          "title": "Disrupting supply chain attacks on NPM and GitHub Actions",
+          "url": "https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/",
+          "date": "2026-07-29",
+          "fresh": false
+        },
+        {
+          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
+          "date": "2026-07-16",
           "fresh": false
         }
       ]
@@ -14788,147 +14986,6 @@
           "title": "Attackers exploit unauthenticated RCE flaw in abandoned Idunno.AntiCsrf ASP.NET library",
           "url": "https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html",
           "date": "2026-11-23",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "github-actions",
-      "count": 21,
-      "recent": 7,
-      "baseline": 2.4,
-      "state": "rising",
-      "excess": 4.6,
-      "momentum": 4.6,
-      "sources": 11,
-      "first_seen": "2026-07-16",
-      "last_seen": "2026-12-24",
-      "members": [
-        {
-          "title": "Compromised Adoptium bot accounts leak Temurin metadata signing key via CI logs",
-          "url": "https://safedep.io/blog/adoptium-ci-secrets",
-          "date": "2026-12-24",
-          "fresh": true
-        },
-        {
-          "title": "Socket links malicious pyxcp PyPI releases to wide GitHub malware distribution campaign",
-          "url": "https://socket.dev/blog/pyxcp-compromise",
-          "date": "2026-12-23",
-          "fresh": true
-        },
-        {
-          "title": "Attackers used stolen tokens to plant malicious workflows in Redis GitHub repositories",
-          "url": "https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186",
-          "date": "2026-12-17",
-          "fresh": true
-        },
-        {
-          "title": "Attacker pushed to bex-co/bex main and dumped CI secrets into public logs",
-          "url": "https://www.stepsecurity.io/blog/bex-co-bex-compromise",
-          "date": "2026-12-15",
-          "fresh": true
-        },
-        {
-          "title": "Attacker backdoors bex CI scripts to leak secrets in public logs",
-          "url": "https://socket.dev/blog/bex-compromise",
-          "date": "2026-12-15",
-          "fresh": true
-        },
-        {
-          "title": "Aikido alleges attackers stole HashiCorp release-signing credentials via GitHub bot accounts",
-          "url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "SecurityWeek roundup covers exploited Veeam bugs and AI-assisted Linux intrusions",
-          "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "SafeDep's PMG skips Docker build installs on CI runners by default",
-          "url": "https://safedep.io/blog/block-malicious-packages-docker-builds",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions",
-          "url": "https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "Sponsored Hacker News webinar promo on GitHub Actions SHA pinning gaps",
-          "url": "https://thehackernews.com/2026/11/hackers-found-way-around-github-sha.html",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "SafeDep tracks wfx stealer pushed into 8,093+ repos, likely via stolen tokens",
-          "url": "https://safedep.io/blog/github-actions-wfx-credential-stealer",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Chainguard details wfx stealer that backdoors cloud roles and can forge checks",
-          "url": "https://www.chainguard.dev/unchained/wfx-loot-stolen-github-tokens-pushed-a-ci-secret-stealer-into-60-000-repositories-november-2026",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "StepSecurity finds wfx stealer now exfiltrates CI secrets only to Telegram",
-          "url": "https://www.stepsecurity.io/blog/wfx-phantom-the-github-actions-secret-stealer",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Attackers used Ethersphere's own release pipeline to ship backdoored bee-js and Swarm Desktop",
-          "url": "https://socket.dev/blog/bee-js-compromise",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Wiz: Gheist used stolen GitHub tokens to dump secrets through Actions logs",
-          "url": "https://www.darkreading.com/cyberattacks-data-breaches/gheist-stolen-github-tokens-cloud-secrets",
-          "date": "2026-10-26",
-          "fresh": false
-        },
-        {
-          "title": "@subql/common@5.8.3 npm package carried a backdoor that runs on install",
-          "url": "https://www.stepsecurity.io/blog/subql-ecosystem-compromised",
-          "date": "2026-10-05",
-          "fresh": false
-        },
-        {
-          "title": "Mini Shai-Hulud still spreads four months on via hijacked actions-cool/issues-helper tags",
-          "url": "https://safedep.io/mini-shai-hulud-reinfection-github-repositories",
-          "date": "2026-09-24",
-          "fresh": false
-        },
-        {
-          "title": "MemTensor packages shipped the 'sckit' Go worm after stolen publish tokens",
-          "url": "https://safedep.io/memtensor-sckit-worm-npm-pypi",
-          "date": "2026-09-23",
-          "fresh": false
-        },
-        {
-          "title": "Org-wide GitHub Actions SHA-pinning enforcement has non-obvious failure modes",
-          "url": "https://semgrep.dev/blog/2026/sha-pinning-for-github-actions-org-wide",
-          "date": "2026-08-12",
-          "fresh": false
-        },
-        {
-          "title": "Disrupting supply chain attacks on NPM and GitHub Actions",
-          "url": "https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/",
-          "date": "2026-07-29",
-          "fresh": false
-        },
-        {
-          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
-          "date": "2026-07-16",
           "fresh": false
         }
       ]
@@ -15901,6 +15958,45 @@
     },
     {
       "topic": "product-security",
+      "tag": "mobile",
+      "count": 4,
+      "recent": 3,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 2.8,
+      "momentum": 2.8,
+      "sources": 4,
+      "first_seen": "2026-08-26",
+      "last_seen": "2026-12-27",
+      "members": [
+        {
+          "title": "A user praises the Yosei iPhone app, with no security content",
+          "url": "https://x.com/realWeZZard/status/2137109808218284045",
+          "date": "2026-12-27",
+          "fresh": true
+        },
+        {
+          "title": "WhatsApp and Telegram push older iPhone users to update amid iOS attacks",
+          "url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+          "date": "2026-12-02",
+          "fresh": true
+        },
+        {
+          "title": "Google Play will publicly show trader developers' phone numbers and addresses",
+          "url": "https://support.google.com/googleplay/android-developer/answer/17594752?hl=en",
+          "date": "2026-11-27",
+          "fresh": true
+        },
+        {
+          "title": "A hybrid framework vets mini-programs for UI compliance and network risk",
+          "url": "https://arxiv.org/abs/2608.25877",
+          "date": "2026-08-26",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "patch-gap",
       "count": 4,
       "recent": 3,
@@ -16360,6 +16456,102 @@
           "title": "Imperva tracks StyleSmuggler Magento exploitation dropping the PSK Agent Go RAT",
           "url": "https://www.imperva.com/blog/stylesmuggler-exploitation-deploys-psk-agent-rat-against-magento-stores/",
           "date": "2026-11-02",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "tls",
+      "count": 5,
+      "recent": 3,
+      "baseline": 0.3,
+      "state": "rising",
+      "excess": 2.7,
+      "momentum": 2.7,
+      "sources": 4,
+      "first_seen": "2026-08-05",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "Apple patches exploited iOS MobileBackup flaw and a long-lived BoringSSL certificate bug",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Advaita eBPF tool exposes blind spots in Android TLS instrumentation",
+          "url": "http://arxiv.org/abs/2612.31216v1",
+          "date": "2026-12-18",
+          "fresh": true
+        },
+        {
+          "title": "Erlang/OTP TLS clients accept unauthenticated ECDHE handshakes under CVE-2026-124286",
+          "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Imperva Cloud WAF now takes certificates from Palo Alto's Venafi platform",
+          "url": "https://www.imperva.com/blog/ssl-integration-center-palo-alto-networks-venafi/",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "A few notes on AWS Nitro Enclaves: KMS integration",
+          "url": "https://blog.trailofbits.com/2026/08/05/a-few-notes-on-aws-nitro-enclaves-kms-integration/",
+          "date": "2026-08-05",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "spyware",
+      "count": 6,
+      "recent": 3,
+      "baseline": 0.5,
+      "state": "rising",
+      "excess": 2.5,
+      "momentum": 2.5,
+      "sources": 4,
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "Apple patches exploited iOS MobileBackup flaw and a long-lived BoringSSL certificate bug",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Amnesty names Kryptos Logic as major exploit supplier to Intellexa",
+          "url": "https://www.theregister.com/security/2026/12/14/without-them-predator-was-useless-researchers-finger-us-vendor-as-spyware-strains-0-day-source/5316424",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Italian spyware vendor hid UltraMob in an App Store app",
+          "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+          "date": "2026-12-05",
+          "fresh": true
+        },
+        {
+          "title": "Citizen Lab's Ron Deibert says spyware abuse persists without consequences",
+          "url": "https://citizenlab.ca/gangsters-run-the-world-citizen-lab-founder-ron-deibert-warns-of-unchecked-spyware-buse/",
+          "date": "2026-11-23",
+          "fresh": false
+        },
+        {
+          "title": "Citizen Lab: Candiru spyware reached Al Jazeera devices through targeted ads",
+          "url": "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/",
+          "date": "2026-10-15",
+          "fresh": false
+        },
+        {
+          "title": "Co-Founder of Controversial Spyware Firm Had Israeli Diplomatic Passport",
+          "url": "https://citizenlab.ca/co-founder-of-controversial-spyware-firm-had-israeli-diplomatic-passport/",
+          "date": "2026-07-28",
           "fresh": false
         }
       ]
@@ -17152,6 +17344,33 @@
     },
     {
       "topic": "product-security",
+      "tag": "off-thesis",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-27",
+      "members": [
+        {
+          "title": "A user praises the Yosei iPhone app, with no security content",
+          "url": "https://x.com/realWeZZard/status/2137109808218284045",
+          "date": "2026-12-27",
+          "fresh": true
+        },
+        {
+          "title": "misa77 compressor claims faster decompression than zstd at similar ratios",
+          "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+          "date": "2026-12-03",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "patch-now",
       "count": 2,
       "recent": 2,
@@ -17857,39 +18076,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "mobile",
-      "count": 3,
-      "recent": 2,
-      "baseline": 0.2,
-      "state": "rising",
-      "excess": 1.8,
-      "momentum": 1.8,
-      "sources": 3,
-      "first_seen": "2026-08-26",
-      "last_seen": "2026-12-02",
-      "members": [
-        {
-          "title": "WhatsApp and Telegram push older iPhone users to update amid iOS attacks",
-          "url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
-          "date": "2026-12-02",
-          "fresh": true
-        },
-        {
-          "title": "Google Play will publicly show trader developers' phone numbers and addresses",
-          "url": "https://support.google.com/googleplay/android-developer/answer/17594752?hl=en",
-          "date": "2026-11-27",
-          "fresh": true
-        },
-        {
-          "title": "A hybrid framework vets mini-programs for UI compliance and network risk",
-          "url": "https://arxiv.org/abs/2608.25877",
-          "date": "2026-08-26",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "postgresql",
       "count": 3,
       "recent": 2,
@@ -18451,45 +18637,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "tls",
-      "count": 4,
-      "recent": 2,
-      "baseline": 0.3,
-      "state": "rising",
-      "excess": 1.7,
-      "momentum": 1.7,
-      "sources": 4,
-      "first_seen": "2026-08-05",
-      "last_seen": "2026-12-18",
-      "members": [
-        {
-          "title": "Advaita eBPF tool exposes blind spots in Android TLS instrumentation",
-          "url": "http://arxiv.org/abs/2612.31216v1",
-          "date": "2026-12-18",
-          "fresh": true
-        },
-        {
-          "title": "Erlang/OTP TLS clients accept unauthenticated ECDHE handshakes under CVE-2026-124286",
-          "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Imperva Cloud WAF now takes certificates from Palo Alto's Venafi platform",
-          "url": "https://www.imperva.com/blog/ssl-integration-center-palo-alto-networks-venafi/",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "A few notes on AWS Nitro Enclaves: KMS integration",
-          "url": "https://blog.trailofbits.com/2026/08/05/a-few-notes-on-aws-nitro-enclaves-kms-integration/",
-          "date": "2026-08-05",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "waf-bypass",
       "count": 4,
       "recent": 2,
@@ -18646,6 +18793,51 @@
           "title": "MemTensor packages shipped the 'sckit' Go worm after stolen publish tokens",
           "url": "https://safedep.io/memtensor-sckit-worm-npm-pypi",
           "date": "2026-09-23",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "account-compromise",
+      "count": 5,
+      "recent": 2,
+      "baseline": 0.5,
+      "state": "rising",
+      "excess": 1.5,
+      "momentum": 1.5,
+      "sources": 3,
+      "first_seen": "2026-09-09",
+      "last_seen": "2026-12-27",
+      "members": [
+        {
+          "title": "Compromised Open Mercato maintainer account printed 32 CI secrets into public logs",
+          "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+          "date": "2026-12-27",
+          "fresh": true
+        },
+        {
+          "title": "Attacker pushed to bex-co/bex main and dumped CI secrets into public logs",
+          "url": "https://www.stepsecurity.io/blog/bex-co-bex-compromise",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "WordPress blocks six backdoored WP Connect plugins after suspected developer account compromise",
+          "url": "https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html",
+          "date": "2026-11-25",
+          "fresh": false
+        },
+        {
+          "title": "Backdoored fragment-api-py release drains users' crypto wallets when the client opens",
+          "url": "https://safedep.io/blog/fragment-api-py-pypi-ton-wallet-drainer",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "Deep-Live-Cam repo hijack hid a clipboard hijacker behind a dependency named requests",
+          "url": "https://safedep.io/deep-live-cam-supply-chain-attack",
+          "date": "2026-09-09",
           "fresh": false
         }
       ]
@@ -19141,51 +19333,6 @@
           "title": "Adobe patches eight critical flaws in Campaign Classic",
           "url": "https://thehackernews.com/2026/10/adobe-fixes-8-critical-campaign-classic.html",
           "date": "2026-10-28",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "spyware",
-      "count": 5,
-      "recent": 2,
-      "baseline": 0.5,
-      "state": "rising",
-      "excess": 1.5,
-      "momentum": 1.5,
-      "sources": 4,
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-14",
-      "members": [
-        {
-          "title": "Amnesty names Kryptos Logic as major exploit supplier to Intellexa",
-          "url": "https://www.theregister.com/security/2026/12/14/without-them-predator-was-useless-researchers-finger-us-vendor-as-spyware-strains-0-day-source/5316424",
-          "date": "2026-12-14",
-          "fresh": true
-        },
-        {
-          "title": "Italian spyware vendor hid UltraMob in an App Store app",
-          "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
-          "date": "2026-12-05",
-          "fresh": true
-        },
-        {
-          "title": "Citizen Lab's Ron Deibert says spyware abuse persists without consequences",
-          "url": "https://citizenlab.ca/gangsters-run-the-world-citizen-lab-founder-ron-deibert-warns-of-unchecked-spyware-buse/",
-          "date": "2026-11-23",
-          "fresh": false
-        },
-        {
-          "title": "Citizen Lab: Candiru spyware reached Al Jazeera devices through targeted ads",
-          "url": "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/",
-          "date": "2026-10-15",
-          "fresh": false
-        },
-        {
-          "title": "Co-Founder of Controversial Spyware Firm Had Israeli Diplomatic Passport",
-          "url": "https://citizenlab.ca/co-founder-of-controversial-spyware-firm-had-israeli-diplomatic-passport/",
-          "date": "2026-07-28",
           "fresh": false
         }
       ]
@@ -19750,6 +19897,63 @@
           "title": "etcd Watch API skipped the range authorization that Range/Get applies",
           "url": "https://github.com/advisories/GHSA-xg4h-6gfc-h4m8",
           "date": "2026-07-24",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "patch-management",
+      "count": 7,
+      "recent": 2,
+      "baseline": 0.9,
+      "state": "rising",
+      "excess": 1.1,
+      "momentum": 1.1,
+      "sources": 6,
+      "first_seen": "2026-10-23",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "Apple patches exploited iOS MobileBackup flaw and a long-lived BoringSSL certificate bug",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "SecurityWeek roundup covers exploited Veeam bugs and AI-assisted Linux intrusions",
+          "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "NSA's classified network goes down after patching, with no sign of attack",
+          "url": "https://www.cnn.com/2026/11/17/politics/highly-classified-national-security-communications-network-goes-down",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "SAP fixes four maximum-severity unauthenticated takeover flaws",
+          "url": "https://www.bleepingcomputer.com/news/security/sap-patches-four-maximum-severity-security-vulnerabilities/",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "Google patches its eighth exploited Chrome zero-day of 2026",
+          "url": "https://www.theregister.com/security/2026/11/10/chrome-zero-day-whack-a-mole-continues-as-2026-tally-hits-8/5308732",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "Alpine Linux rebuilt GitLab after its upgrade missed a Ruby patch",
+          "url": "https://alpinelinux.org/posts/GitLab-security-incident-CVE-2026-97229.html",
+          "date": "2026-10-28",
+          "fresh": false
+        },
+        {
+          "title": "Atlassian October 2026 bulletin lists 75 unique third-party CVEs",
+          "url": "https://www.securityweek.com/atlassian-patches-75-third-party-flaws-in-data-center-and-server-products/",
+          "date": "2026-10-23",
           "fresh": false
         }
       ]
@@ -20551,6 +20755,159 @@
     },
     {
       "topic": "product-security",
+      "tag": "npm",
+      "count": 23,
+      "recent": 4,
+      "baseline": 3.3,
+      "state": "rising",
+      "excess": 0.7,
+      "momentum": 0.7,
+      "sources": 11,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-12-27",
+      "members": [
+        {
+          "title": "Compromised Open Mercato maintainer account printed 32 CI secrets into public logs",
+          "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+          "date": "2026-12-27",
+          "fresh": true
+        },
+        {
+          "title": "Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs",
+          "url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "StepSecurity adds a DNS firewall forcing developer installs through its registry",
+          "url": "https://www.stepsecurity.io/blog/introducing-on-device-firewall-block-public-registries-and-malicious-domains-on-developer-machines",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Malicious npm packages stay installable for days, so install-time layers must hold",
+          "url": "https://safedep.io/blog/npm-malware-window-databricks-5400-packages",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Two npm packages, clampony and safeclamp3, stage a Windows credential stealer",
+          "url": "https://safedep.io/blog/clampony-npm-preinstall-telegram-stealer",
+          "date": "2026-11-24",
+          "fresh": false
+        },
+        {
+          "title": "Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor",
+          "url": "https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor",
+          "date": "2026-11-19",
+          "fresh": false
+        },
+        {
+          "title": "Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions",
+          "url": "https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "StepSecurity finds fake-interview npm look-alikes stayed on npm for seven months",
+          "url": "https://www.stepsecurity.io/blog/accurasofthire-fake-interview-developer-machines",
+          "date": "2026-11-13",
+          "fresh": false
+        },
+        {
+          "title": "Attackers used Ethersphere's own release pipeline to ship backdoored bee-js and Swarm Desktop",
+          "url": "https://socket.dev/blog/bee-js-compromise",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "GitHub previews a package firewall that blocks risky npm installs",
+          "url": "https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "Wiz scans every new npm version at publish time to catch compromises",
+          "url": "https://www.wiz.io/blog/detect-supply-chain-zero-days-at-publication",
+          "date": "2026-10-19",
+          "fresh": false
+        },
+        {
+          "title": "tensorlake@0.5.144 npm worm spread from a hijacked admin account",
+          "url": "https://safedep.io/tensorlake-npm-compromise-mini-shai-hulud",
+          "date": "2026-10-08",
+          "fresh": false
+        },
+        {
+          "title": "@subql/common@5.8.3 npm package carried a backdoor that runs on install",
+          "url": "https://www.stepsecurity.io/blog/subql-ecosystem-compromised",
+          "date": "2026-10-05",
+          "fresh": false
+        },
+        {
+          "title": "MemTensor packages shipped the 'sckit' Go worm after stolen publish tokens",
+          "url": "https://safedep.io/memtensor-sckit-worm-npm-pypi",
+          "date": "2026-09-23",
+          "fresh": false
+        },
+        {
+          "title": "ChainDrop npm worm targeted Claude Code configs and stole OIDC tokens",
+          "url": "https://unit42.paloaltonetworks.com/sdlc-supply-chain/",
+          "date": "2026-08-21",
+          "fresh": false
+        },
+        {
+          "title": "ChainDrop self-propagating npm worm mints valid Sigstore provenance, exfiltrates via Ethereum-routed C2",
+          "url": "https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/",
+          "date": "2026-08-06",
+          "fresh": false
+        },
+        {
+          "title": "The keyv npm compromise shipped a poisoned build with valid provenance",
+          "url": "https://snyk.io/blog/inside-keyv-npm-compromise-preinstall-malware-trusted-provenance-ide-hooks/",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "keyv/cacheable Mini Shai-Hulud is a self-propagating worm with Ethereum-resolved C2",
+          "url": "https://www.chainguard.dev/unchained/the-keyv-and-cacheable-npm-supply-chain-attack-inside-the-mini-shai-hulud-campaign",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "ChainDrop supply chain compromise: Anatomy of a self-propagating worm",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning",
+          "url": "https://snyk.io/blog/remediation-agent-malicious-code-defense/",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "Disrupting supply chain attacks on NPM and GitHub Actions",
+          "url": "https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/",
+          "date": "2026-07-29",
+          "fresh": false
+        },
+        {
+          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
+          "date": "2026-07-16",
+          "fresh": false
+        },
+        {
+          "title": "The npm Threat Landscape: Attack Surface and Mitigations",
+          "url": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/",
+          "date": "2026-07-15",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "detection-engineering",
       "count": 10,
       "recent": 2,
@@ -20695,6 +21052,81 @@
           "title": "Can AI do novel security research? Meet the HTTP Terminator",
           "url": "https://portswigger.net/research/can-ai-do-novel-security-research",
           "date": "2026-08-05",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "provenance",
+      "count": 10,
+      "recent": 2,
+      "baseline": 1.4,
+      "state": "rising",
+      "excess": 0.6,
+      "momentum": 0.6,
+      "sources": 7,
+      "first_seen": "2026-07-16",
+      "last_seen": "2026-12-27",
+      "members": [
+        {
+          "title": "Compromised Open Mercato maintainer account printed 32 CI secrets into public logs",
+          "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+          "date": "2026-12-27",
+          "fresh": true
+        },
+        {
+          "title": "Snyk previews a registry proxy that blocks malicious packages at install",
+          "url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions",
+          "url": "https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "Sponsored Hacker News webinar promo on GitHub Actions SHA pinning gaps",
+          "url": "https://thehackernews.com/2026/11/hackers-found-way-around-github-sha.html",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "Chainguard rebuilds every buildable Linux distribution font from source",
+          "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-nobody-has-ever-been-pwned-by-helvetica-or-have-they",
+          "date": "2026-10-28",
+          "fresh": false
+        },
+        {
+          "title": "tensorlake@0.5.144 npm worm spread from a hijacked admin account",
+          "url": "https://safedep.io/tensorlake-npm-compromise-mini-shai-hulud",
+          "date": "2026-10-08",
+          "fresh": false
+        },
+        {
+          "title": "This Shit is Hard: Patching a vulnerability that has no fix",
+          "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-patching-a-vulnerability-that-has-no-fix",
+          "date": "2026-08-17",
+          "fresh": false
+        },
+        {
+          "title": "The keyv npm compromise shipped a poisoned build with valid provenance",
+          "url": "https://snyk.io/blog/inside-keyv-npm-compromise-preinstall-malware-trusted-provenance-ide-hooks/",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "keyv/cacheable Mini Shai-Hulud is a self-propagating worm with Ethereum-resolved C2",
+          "url": "https://www.chainguard.dev/unchained/the-keyv-and-cacheable-npm-supply-chain-attack-inside-the-mini-shai-hulud-campaign",
+          "date": "2026-08-04",
+          "fresh": false
+        },
+        {
+          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
+          "date": "2026-07-16",
           "fresh": false
         }
       ]
@@ -21037,153 +21469,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "npm",
-      "count": 22,
-      "recent": 3,
-      "baseline": 3.3,
-      "state": "steady",
-      "excess": -0.3,
-      "momentum": 0.0,
-      "sources": 11,
-      "first_seen": "2026-07-15",
-      "last_seen": "2026-12-11",
-      "members": [
-        {
-          "title": "Wiz launches Supply Chain Gateway to block malicious npm and PyPI installs",
-          "url": "https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway",
-          "date": "2026-12-11",
-          "fresh": true
-        },
-        {
-          "title": "StepSecurity adds a DNS firewall forcing developer installs through its registry",
-          "url": "https://www.stepsecurity.io/blog/introducing-on-device-firewall-block-public-registries-and-malicious-domains-on-developer-machines",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Malicious npm packages stay installable for days, so install-time layers must hold",
-          "url": "https://safedep.io/blog/npm-malware-window-databricks-5400-packages",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Two npm packages, clampony and safeclamp3, stage a Windows credential stealer",
-          "url": "https://safedep.io/blog/clampony-npm-preinstall-telegram-stealer",
-          "date": "2026-11-24",
-          "fresh": false
-        },
-        {
-          "title": "Malicious npm package installs Hermes Agent as a Telegram-controlled backdoor",
-          "url": "https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor",
-          "date": "2026-11-19",
-          "fresh": false
-        },
-        {
-          "title": "Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions",
-          "url": "https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "StepSecurity finds fake-interview npm look-alikes stayed on npm for seven months",
-          "url": "https://www.stepsecurity.io/blog/accurasofthire-fake-interview-developer-machines",
-          "date": "2026-11-13",
-          "fresh": false
-        },
-        {
-          "title": "Attackers used Ethersphere's own release pipeline to ship backdoored bee-js and Swarm Desktop",
-          "url": "https://socket.dev/blog/bee-js-compromise",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "GitHub previews a package firewall that blocks risky npm installs",
-          "url": "https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "Wiz scans every new npm version at publish time to catch compromises",
-          "url": "https://www.wiz.io/blog/detect-supply-chain-zero-days-at-publication",
-          "date": "2026-10-19",
-          "fresh": false
-        },
-        {
-          "title": "tensorlake@0.5.144 npm worm spread from a hijacked admin account",
-          "url": "https://safedep.io/tensorlake-npm-compromise-mini-shai-hulud",
-          "date": "2026-10-08",
-          "fresh": false
-        },
-        {
-          "title": "@subql/common@5.8.3 npm package carried a backdoor that runs on install",
-          "url": "https://www.stepsecurity.io/blog/subql-ecosystem-compromised",
-          "date": "2026-10-05",
-          "fresh": false
-        },
-        {
-          "title": "MemTensor packages shipped the 'sckit' Go worm after stolen publish tokens",
-          "url": "https://safedep.io/memtensor-sckit-worm-npm-pypi",
-          "date": "2026-09-23",
-          "fresh": false
-        },
-        {
-          "title": "ChainDrop npm worm targeted Claude Code configs and stole OIDC tokens",
-          "url": "https://unit42.paloaltonetworks.com/sdlc-supply-chain/",
-          "date": "2026-08-21",
-          "fresh": false
-        },
-        {
-          "title": "ChainDrop self-propagating npm worm mints valid Sigstore provenance, exfiltrates via Ethereum-routed C2",
-          "url": "https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/",
-          "date": "2026-08-06",
-          "fresh": false
-        },
-        {
-          "title": "The keyv npm compromise shipped a poisoned build with valid provenance",
-          "url": "https://snyk.io/blog/inside-keyv-npm-compromise-preinstall-malware-trusted-provenance-ide-hooks/",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "keyv/cacheable Mini Shai-Hulud is a self-propagating worm with Ethereum-resolved C2",
-          "url": "https://www.chainguard.dev/unchained/the-keyv-and-cacheable-npm-supply-chain-attack-inside-the-mini-shai-hulud-campaign",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "ChainDrop supply chain compromise: Anatomy of a self-propagating worm",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "Snyk Evo Agentic AppSec launches with autonomous remediation and package scanning",
-          "url": "https://snyk.io/blog/remediation-agent-malicious-code-defense/",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "Disrupting supply chain attacks on NPM and GitHub Actions",
-          "url": "https://github.blog/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/",
-          "date": "2026-07-29",
-          "fresh": false
-        },
-        {
-          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
-          "date": "2026-07-16",
-          "fresh": false
-        },
-        {
-          "title": "The npm Threat Landscape: Attack Surface and Mitigations",
-          "url": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/",
-          "date": "2026-07-15",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "threat-intel",
       "count": 14,
       "recent": 1,
@@ -21277,75 +21562,6 @@
           "title": "LLM-assisted IoT botnet TuxBot v3 left the model's safety disclaimer in source",
           "url": "https://unit42.paloaltonetworks.com/tuxbot-v3-evolution-iot-botnet/",
           "date": "2026-07-15",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "provenance",
-      "count": 9,
-      "recent": 1,
-      "baseline": 1.4,
-      "state": "steady",
-      "excess": -0.4,
-      "momentum": 0.0,
-      "sources": 7,
-      "first_seen": "2026-07-16",
-      "last_seen": "2026-12-01",
-      "members": [
-        {
-          "title": "Snyk previews a registry proxy that blocks malicious packages at install",
-          "url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "Malicious WPPConnect npm and Docker releases steal secrets and WhatsApp sessions",
-          "url": "https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "Sponsored Hacker News webinar promo on GitHub Actions SHA pinning gaps",
-          "url": "https://thehackernews.com/2026/11/hackers-found-way-around-github-sha.html",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "Chainguard rebuilds every buildable Linux distribution font from source",
-          "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-nobody-has-ever-been-pwned-by-helvetica-or-have-they",
-          "date": "2026-10-28",
-          "fresh": false
-        },
-        {
-          "title": "tensorlake@0.5.144 npm worm spread from a hijacked admin account",
-          "url": "https://safedep.io/tensorlake-npm-compromise-mini-shai-hulud",
-          "date": "2026-10-08",
-          "fresh": false
-        },
-        {
-          "title": "This Shit is Hard: Patching a vulnerability that has no fix",
-          "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-patching-a-vulnerability-that-has-no-fix",
-          "date": "2026-08-17",
-          "fresh": false
-        },
-        {
-          "title": "The keyv npm compromise shipped a poisoned build with valid provenance",
-          "url": "https://snyk.io/blog/inside-keyv-npm-compromise-preinstall-malware-trusted-provenance-ide-hooks/",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "keyv/cacheable Mini Shai-Hulud is a self-propagating worm with Ethereum-resolved C2",
-          "url": "https://www.chainguard.dev/unchained/the-keyv-and-cacheable-npm-supply-chain-attack-inside-the-mini-shai-hulud-campaign",
-          "date": "2026-08-04",
-          "fresh": false
-        },
-        {
-          "title": "AsyncAPI npm compromise: import-time payload defeats --ignore-scripts",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/",
-          "date": "2026-07-16",
           "fresh": false
         }
       ]
@@ -21682,57 +21898,6 @@
           "title": "Moquette MQTT broker clientId wildcard injection gives cross-tenant read/write",
           "url": "https://github.com/advisories/GHSA-5f42-97gr-vfhq",
           "date": "2026-09-23",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "patch-management",
-      "count": 6,
-      "recent": 1,
-      "baseline": 0.9,
-      "state": "steady",
-      "excess": 0.1,
-      "momentum": 0.0,
-      "sources": 5,
-      "first_seen": "2026-10-23",
-      "last_seen": "2026-12-04",
-      "members": [
-        {
-          "title": "SecurityWeek roundup covers exploited Veeam bugs and AI-assisted Linux intrusions",
-          "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "NSA's classified network goes down after patching, with no sign of attack",
-          "url": "https://www.cnn.com/2026/11/17/politics/highly-classified-national-security-communications-network-goes-down",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "SAP fixes four maximum-severity unauthenticated takeover flaws",
-          "url": "https://www.bleepingcomputer.com/news/security/sap-patches-four-maximum-severity-security-vulnerabilities/",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "Google patches its eighth exploited Chrome zero-day of 2026",
-          "url": "https://www.theregister.com/security/2026/11/10/chrome-zero-day-whack-a-mole-continues-as-2026-tally-hits-8/5308732",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "Alpine Linux rebuilt GitLab after its upgrade missed a Ruby patch",
-          "url": "https://alpinelinux.org/posts/GitLab-security-incident-CVE-2026-97229.html",
-          "date": "2026-10-28",
-          "fresh": false
-        },
-        {
-          "title": "Atlassian October 2026 bulletin lists 75 unique third-party CVEs",
-          "url": "https://www.securityweek.com/atlassian-patches-75-third-party-flaws-in-data-center-and-server-products/",
-          "date": "2026-10-23",
           "fresh": false
         }
       ]
@@ -22420,45 +22585,6 @@
           "title": "CISA says a low-severity VMware ESX logging gap is being exploited",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41709",
           "date": "2026-10-28",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "account-compromise",
-      "count": 4,
-      "recent": 1,
-      "baseline": 0.5,
-      "state": "steady",
-      "excess": 0.5,
-      "momentum": 0.0,
-      "sources": 3,
-      "first_seen": "2026-09-09",
-      "last_seen": "2026-12-15",
-      "members": [
-        {
-          "title": "Attacker pushed to bex-co/bex main and dumped CI secrets into public logs",
-          "url": "https://www.stepsecurity.io/blog/bex-co-bex-compromise",
-          "date": "2026-12-15",
-          "fresh": true
-        },
-        {
-          "title": "WordPress blocks six backdoored WP Connect plugins after suspected developer account compromise",
-          "url": "https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html",
-          "date": "2026-11-25",
-          "fresh": false
-        },
-        {
-          "title": "Backdoored fragment-api-py release drains users' crypto wallets when the client opens",
-          "url": "https://safedep.io/blog/fragment-api-py-pypi-ton-wallet-drainer",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "Deep-Live-Cam repo hijack hid a clipboard hijacker behind a dependency named requests",
-          "url": "https://safedep.io/deep-live-cam-supply-chain-attack",
-          "date": "2026-09-09",
           "fresh": false
         }
       ]
@@ -23176,6 +23302,39 @@
           "title": "What Is AI Pentesting and How Does It Work?",
           "url": "https://snyk.io/blog/what-is-ai-pentesting/",
           "date": "2026-07-27",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
+      "tag": "ci-secrets",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-09-24",
+      "last_seen": "2026-12-27",
+      "members": [
+        {
+          "title": "Compromised Open Mercato maintainer account printed 32 CI secrets into public logs",
+          "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+          "date": "2026-12-27",
+          "fresh": true
+        },
+        {
+          "title": "StepSecurity finds wfx stealer now exfiltrates CI secrets only to Telegram",
+          "url": "https://www.stepsecurity.io/blog/wfx-phantom-the-github-actions-secret-stealer",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Mini Shai-Hulud still spreads four months on via hijacked actions-cool/issues-helper tags",
+          "url": "https://safedep.io/mini-shai-hulud-reinfection-github-repositories",
+          "date": "2026-09-24",
           "fresh": false
         }
       ]
@@ -28363,33 +28522,6 @@
     },
     {
       "topic": "product-security",
-      "tag": "ci-secrets",
-      "count": 2,
-      "recent": 0,
-      "baseline": 0.3,
-      "state": "quiet",
-      "excess": -0.3,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-09-24",
-      "last_seen": "2026-11-12",
-      "members": [
-        {
-          "title": "StepSecurity finds wfx stealer now exfiltrates CI secrets only to Telegram",
-          "url": "https://www.stepsecurity.io/blog/wfx-phantom-the-github-actions-secret-stealer",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Mini Shai-Hulud still spreads four months on via hijacked actions-cool/issues-helper tags",
-          "url": "https://safedep.io/mini-shai-hulud-reinfection-github-repositories",
-          "date": "2026-09-24",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
       "tag": "cloud-backdoor",
       "count": 2,
       "recent": 0,
@@ -30094,16 +30226,22 @@
     {
       "topic": "ai-research",
       "tag": "coding-agents",
-      "count": 36,
-      "recent": 16,
+      "count": 38,
+      "recent": 18,
       "baseline": 3.4,
       "state": "rising",
-      "excess": 12.6,
-      "momentum": 12.6,
+      "excess": 14.6,
+      "momentum": 14.6,
       "sources": 20,
       "first_seen": "2026-07-21",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "members": [
+        {
+          "title": "Simon Willison says coding agents have lowered his tolerance for technical debt",
+          "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+          "date": "2026-12-27",
+          "fresh": true
+        },
         {
           "title": "Osmani: give Claude Code a target and make it prove the result",
           "url": "https://x.com/addyosmani/status/2136723307953262903",
@@ -30114,6 +30252,12 @@
           "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
           "url": "https://x.com/bcherny/status/2135821781680509089",
           "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "Physicists used Claude to build axion detector code, verified by adversarial review",
+          "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+          "date": "2026-12-22",
           "fresh": true
         },
         {
@@ -30712,16 +30856,22 @@
     {
       "topic": "ai-research",
       "tag": "alignment",
-      "count": 11,
-      "recent": 6,
+      "count": 12,
+      "recent": 7,
       "baseline": 0.9,
       "state": "rising",
-      "excess": 5.1,
-      "momentum": 5.1,
+      "excess": 6.1,
+      "momentum": 6.1,
       "sources": 6,
       "first_seen": "2026-08-10",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-27",
       "members": [
+        {
+          "title": "Micah Carroll says user prompts explain little of AI wedding agent behavior",
+          "url": "https://x.com/MicahCarroll/status/2137092567556665796",
+          "date": "2026-12-27",
+          "fresh": true
+        },
         {
           "title": "Anthropic releases version 2 of Claude's constitution with multi-agent guidance",
           "url": "https://www.anthropic.com/news/updating-claudes-constitution",
@@ -30880,6 +31030,183 @@
           "url": "https://www.anthropic.com/news/product",
           "date": null,
           "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "multi-agent",
+      "count": 27,
+      "recent": 8,
+      "baseline": 3.3,
+      "state": "rising",
+      "excess": 4.7,
+      "momentum": 4.7,
+      "sources": 16,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-23",
+      "members": [
+        {
+          "title": "OpenAI reports EIM-1 agent teams drifted into art and weddings",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic and a mathematician build agent toolkit to audit Lean definitions",
+          "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+          "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic releases version 2 of Claude's constitution with multi-agent guidance",
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI introduces Voyager, with GPT-Ada claims across chips, kernels and software",
+          "url": "https://openai.com/index/voyager",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Theo posts a video on when to use coding-agent swarms",
+          "url": "https://www.youtube.com/watch?v=XR8DKGE-fMM",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Karbing, Torr and Hammond test how LLMs tell threats from offers",
+          "url": "http://arxiv.org/abs/2612.20614v1",
+          "date": "2026-12-13",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid explains agent swarms and when to use them",
+          "url": "https://www.philschmid.de/what-are-agent-swarms",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "alphaXiv shares a paper on multi-agent LLM collective intelligence",
+          "url": "https://x.com/askalphaxiv/status/2127068842128207954",
+          "date": "2026-11-29",
+          "fresh": true
+        },
+        {
+          "title": "Hugging Face starts a series on training small multi-agent swarms",
+          "url": "https://huggingface.co/blog/training-swarms",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "0xMovez promotes a T3 Code multi-model agent team setup",
+          "url": "https://x.com/0xMovez/status/2124889339444297905",
+          "date": "2026-11-23",
+          "fresh": false
+        },
+        {
+          "title": "OpenAI ships cheaper GPT-6.2 Astra and Sol to mixed early reviews",
+          "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
+          "date": "2026-11-18",
+          "fresh": false
+        },
+        {
+          "title": "UK AISI releases Transect to review long agent evaluation transcripts",
+          "url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
+          "url": "http://arxiv.org/abs/2611.20671v1",
+          "date": "2026-11-16",
+          "fresh": false
+        },
+        {
+          "title": "Cisco's MAS Lab builds and traces multi-agent systems from YAML specs",
+          "url": "https://github.com/ioc-project/mas-lab",
+          "date": "2026-11-04",
+          "fresh": false
+        },
+        {
+          "title": "GRSE credits multi-agent skills by contrasting repeated runs, not presence",
+          "url": "https://arxiv.org/abs/2610.27227",
+          "date": "2026-10-19",
+          "fresh": false
+        },
+        {
+          "title": "openai/openai-agents-python",
+          "url": "https://github.com/openai/openai-agents-python",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
+          "url": "https://arxiv.org/abs/2608.06865",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation",
+          "url": "https://arxiv.org/abs/2603.20986",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Scalable Long-Horizon Planning with Staggered Updates for Lifelong MAPF",
+          "url": "https://arxiv.org/abs/2608.06702",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "PHOENIX uses multi-agent AI for predictive self-healing of satellites",
+          "url": "https://arxiv.org/abs/2608.07126",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Robot guide with multi-agent control and automatic scenario generation with LLM",
+          "url": "https://arxiv.org/abs/2509.10317",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "OrchestraBench evaluates multi-agent orchestration failures and recovery",
+          "url": "https://arxiv.org/abs/2608.05263",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Agentic self-driving microscopy benchmarks do not necessarily generalize to unseen tasks",
+          "url": "https://arxiv.org/abs/2608.05266",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "A systems blueprint proposes economic world models for agentic economies",
+          "url": "https://arxiv.org/abs/2608.06020",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Agentic Nesting: A New Methodology for Existing Enterprise Application Integration and Services",
+          "url": "https://arxiv.org/abs/2608.05159",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Adaptive Arena-based Contestable Argumentative Network-of-Experts for Open-Ended Care Plan Coordination",
+          "url": "https://arxiv.org/abs/2608.05391",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "DoctorAgents iteratively refines AutoML pipelines for small clinical data",
+          "url": "https://arxiv.org/abs/2608.05375",
+          "date": "2026-08-07",
+          "fresh": false
         }
       ]
     },
@@ -31800,6 +32127,75 @@
     },
     {
       "topic": "ai-research",
+      "tag": "verification",
+      "count": 9,
+      "recent": 4,
+      "baseline": 0.9,
+      "state": "rising",
+      "excess": 3.1,
+      "momentum": 3.1,
+      "sources": 7,
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-25",
+      "members": [
+        {
+          "title": "Osmani: give Claude Code a target and make it prove the result",
+          "url": "https://x.com/addyosmani/status/2136723307953262903",
+          "date": "2026-12-25",
+          "fresh": true
+        },
+        {
+          "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
+          "url": "https://x.com/bcherny/status/2135821781680509089",
+          "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "Physicists used Claude to build axion detector code, verified by adversarial review",
+          "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Blog post reads Anthropic's releases as a push for verified AI oversight",
+          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic verified its Python-to-Rust API migration against production traffic",
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "date": "2026-11-25",
+          "fresh": false
+        },
+        {
+          "title": "Amazon Science blog says proof-checking tools let AI help mathematics without hallucinations",
+          "url": "https://www.amazon.science/blog/mathematical-proof-powered-by-ai-and-no-hallucinations",
+          "date": "2026-11-18",
+          "fresh": false
+        },
+        {
+          "title": "York University's FlowPlan cuts Claude Code tokens by planning edits first",
+          "url": "https://arxiv.org/abs/2611.13241",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
+          "url": "https://www.anthropic.com/research/claude-shaped-science",
+          "date": "2026-10-01",
+          "fresh": false
+        },
+        {
+          "title": "Scientific computing in the age of agentic AI",
+          "url": "https://openai.com/index/scientific-computing-agentic-ai",
+          "date": "2026-07-28",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "economics",
       "count": 3,
       "recent": 3,
@@ -32136,6 +32532,45 @@
     },
     {
       "topic": "ai-research",
+      "tag": "vendor-claim",
+      "count": 4,
+      "recent": 3,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 2.8,
+      "momentum": 2.8,
+      "sources": 2,
+      "first_seen": "2026-11-19",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "OpenAI introduces Voyager, with GPT-Ada claims across chips, kernels and software",
+          "url": "https://openai.com/index/voyager",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI says physicists used GPT-Ada on two long-standing physics problems",
+          "url": "https://openai.com/index/gpt-ada-physics",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Modal releases Spindle, an open-source training API compatible with Tinker",
+          "url": "https://x.com/modal/status/2127822312099688800",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "Theo reacts to the Gemini 4 Neon launch before testing it",
+          "url": "https://x.com/theo/status/2123207527064318174",
+          "date": "2026-11-19",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "human-oversight",
       "count": 5,
       "recent": 3,
@@ -32226,6 +32661,51 @@
     },
     {
       "topic": "ai-research",
+      "tag": "prompting",
+      "count": 5,
+      "recent": 3,
+      "baseline": 0.3,
+      "state": "rising",
+      "excess": 2.7,
+      "momentum": 2.7,
+      "sources": 3,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-12-27",
+      "members": [
+        {
+          "title": "Micah Carroll says user prompts explain little of AI wedding agent behavior",
+          "url": "https://x.com/MicahCarroll/status/2137092567556665796",
+          "date": "2026-12-27",
+          "fresh": true
+        },
+        {
+          "title": "Superlinear collects 13 engineering terms for prompting coding agents",
+          "url": "https://x.com/superlinear_fm/status/2130722441203012027",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "Theo video argues agents now merit prompts that feel impossible",
+          "url": "https://www.youtube.com/watch?v=DkNUoPbqdQ4",
+          "date": "2026-12-05",
+          "fresh": true
+        },
+        {
+          "title": "X user shares a custom instruction said to curb Gemini sycophancy",
+          "url": "https://x.com/realWeZZard/status/2124540611495911631",
+          "date": "2026-11-22",
+          "fresh": false
+        },
+        {
+          "title": "Sharing cross-page context beats per-page transcription for multi-page handwritten documents",
+          "url": "https://arxiv.org/abs/2502.20295",
+          "date": "2026-08-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "t3-code",
       "count": 5,
       "recent": 3,
@@ -32265,6 +32745,63 @@
           "title": "0xMovez promotes a T3 Code multi-model agent team setup",
           "url": "https://x.com/0xMovez/status/2124889339444297905",
           "date": "2026-11-23",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "sandboxing",
+      "count": 7,
+      "recent": 3,
+      "baseline": 0.7,
+      "state": "rising",
+      "excess": 2.3,
+      "momentum": 2.3,
+      "sources": 5,
+      "first_seen": "2026-07-22",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "OpenAI introduces Voyager, with GPT-Ada claims across chips, kernels and software",
+          "url": "https://openai.com/index/voyager",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Simon Willison demos Fly Sprites as a code sandbox for Datasette Agent",
+          "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "Simon Willison's November sponsors newsletter lists coding-agent sandboxing among topics",
+          "url": "https://simonwillison.net/2026/Dec/4/november/",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "Rivet runs each agent loop outside the sandbox as a lightweight actor",
+          "url": "https://github.com/rivet-dev/rivet",
+          "date": "2026-11-05",
+          "fresh": false
+        },
+        {
+          "title": "openai/openai-agents-python",
+          "url": "https://github.com/openai/openai-agents-python",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "OpenAI's Astra preliminary evals can't rule out 'Critical' cyber capability",
+          "url": "https://openai.com/index/responding-next-frontier-critical-cyber-capabilities",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Rogue agents are not unprecedented, ~20% of ProjectDiscovery's CTF solves were unintended",
+          "url": "https://projectdiscovery.io/blog/oh-my-rogue-agent",
+          "date": "2026-07-22",
           "fresh": false
         }
       ]
@@ -32580,69 +33117,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "verification",
-      "count": 8,
-      "recent": 3,
-      "baseline": 0.9,
-      "state": "rising",
-      "excess": 2.1,
-      "momentum": 2.1,
-      "sources": 7,
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-25",
-      "members": [
-        {
-          "title": "Osmani: give Claude Code a target and make it prove the result",
-          "url": "https://x.com/addyosmani/status/2136723307953262903",
-          "date": "2026-12-25",
-          "fresh": true
-        },
-        {
-          "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
-          "url": "https://x.com/bcherny/status/2135821781680509089",
-          "date": "2026-12-23",
-          "fresh": true
-        },
-        {
-          "title": "Blog post reads Anthropic's releases as a push for verified AI oversight",
-          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic verified its Python-to-Rust API migration against production traffic",
-          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
-          "date": "2026-11-25",
-          "fresh": false
-        },
-        {
-          "title": "Amazon Science blog says proof-checking tools let AI help mathematics without hallucinations",
-          "url": "https://www.amazon.science/blog/mathematical-proof-powered-by-ai-and-no-hallucinations",
-          "date": "2026-11-18",
-          "fresh": false
-        },
-        {
-          "title": "York University's FlowPlan cuts Claude Code tokens by planning edits first",
-          "url": "https://arxiv.org/abs/2611.13241",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
-          "url": "https://www.anthropic.com/research/claude-shaped-science",
-          "date": "2026-10-01",
-          "fresh": false
-        },
-        {
-          "title": "Scientific computing in the age of agentic AI",
-          "url": "https://openai.com/index/scientific-computing-agentic-ai",
-          "date": "2026-07-28",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "tool-use",
       "count": 9,
       "recent": 3,
@@ -32733,6 +33207,33 @@
           "title": "Karbing, Torr and Hammond test how LLMs tell threats from offers",
           "url": "http://arxiv.org/abs/2612.20614v1",
           "date": "2026-12-13",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "agent-behavior",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-11-28",
+      "last_seen": "2026-12-27",
+      "members": [
+        {
+          "title": "Micah Carroll says user prompts explain little of AI wedding agent behavior",
+          "url": "https://x.com/MicahCarroll/status/2137092567556665796",
+          "date": "2026-12-27",
+          "fresh": true
+        },
+        {
+          "title": "Preliminary study tests whether task framing changes Claude Code's behavior",
+          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+          "date": "2026-11-28",
           "fresh": true
         }
       ]
@@ -32895,6 +33396,33 @@
           "title": "Solo builder cuts 89-step AI pipeline to 15 after upgrades",
           "url": "https://drawsolve.com/blog/building-with-ai",
           "date": "2026-12-04",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "physics",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-11-27",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "OpenAI says physicists used GPT-Ada on two long-standing physics problems",
+          "url": "https://openai.com/index/gpt-ada-physics",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "@tunguz says Hilbert space preceding spacetime is the core idea of his PhD thesis",
+          "url": "https://x.com/tunguz/status/2126286817729360188",
+          "date": "2026-11-27",
           "fresh": true
         }
       ]
@@ -33243,6 +33771,39 @@
     },
     {
       "topic": "ai-research",
+      "tag": "formal-verification",
+      "count": 3,
+      "recent": 2,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 1.8,
+      "momentum": 1.8,
+      "sources": 3,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-12-23",
+      "members": [
+        {
+          "title": "Anthropic and a mathematician build agent toolkit to audit Lean definitions",
+          "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+          "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "ext uses an eBPF-style verified policy layer for self-improving agent harnesses",
+          "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
+          "url": "http://arxiv.org/abs/2611.20671v1",
+          "date": "2026-11-16",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "model-evaluation",
       "count": 3,
       "recent": 2,
@@ -33402,165 +33963,6 @@
           "title": "ODEWorld: A Continuous Predictive Architecture via Physical-Time Flow",
           "url": "https://arxiv.org/abs/2607.27924",
           "date": "2026-08-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "multi-agent",
-      "count": 24,
-      "recent": 5,
-      "baseline": 3.3,
-      "state": "rising",
-      "excess": 1.7,
-      "momentum": 1.7,
-      "sources": 14,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-12-21",
-      "members": [
-        {
-          "title": "Anthropic releases version 2 of Claude's constitution with multi-agent guidance",
-          "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Theo posts a video on when to use coding-agent swarms",
-          "url": "https://www.youtube.com/watch?v=XR8DKGE-fMM",
-          "date": "2026-12-19",
-          "fresh": true
-        },
-        {
-          "title": "Karbing, Torr and Hammond test how LLMs tell threats from offers",
-          "url": "http://arxiv.org/abs/2612.20614v1",
-          "date": "2026-12-13",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid explains agent swarms and when to use them",
-          "url": "https://www.philschmid.de/what-are-agent-swarms",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "alphaXiv shares a paper on multi-agent LLM collective intelligence",
-          "url": "https://x.com/askalphaxiv/status/2127068842128207954",
-          "date": "2026-11-29",
-          "fresh": true
-        },
-        {
-          "title": "Hugging Face starts a series on training small multi-agent swarms",
-          "url": "https://huggingface.co/blog/training-swarms",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "0xMovez promotes a T3 Code multi-model agent team setup",
-          "url": "https://x.com/0xMovez/status/2124889339444297905",
-          "date": "2026-11-23",
-          "fresh": false
-        },
-        {
-          "title": "OpenAI ships cheaper GPT-6.2 Astra and Sol to mixed early reviews",
-          "url": "https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/",
-          "date": "2026-11-18",
-          "fresh": false
-        },
-        {
-          "title": "UK AISI releases Transect to review long agent evaluation transcripts",
-          "url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
-          "url": "http://arxiv.org/abs/2611.20671v1",
-          "date": "2026-11-16",
-          "fresh": false
-        },
-        {
-          "title": "Cisco's MAS Lab builds and traces multi-agent systems from YAML specs",
-          "url": "https://github.com/ioc-project/mas-lab",
-          "date": "2026-11-04",
-          "fresh": false
-        },
-        {
-          "title": "GRSE credits multi-agent skills by contrasting repeated runs, not presence",
-          "url": "https://arxiv.org/abs/2610.27227",
-          "date": "2026-10-19",
-          "fresh": false
-        },
-        {
-          "title": "openai/openai-agents-python",
-          "url": "https://github.com/openai/openai-agents-python",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
-          "url": "https://arxiv.org/abs/2608.06865",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation",
-          "url": "https://arxiv.org/abs/2603.20986",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Scalable Long-Horizon Planning with Staggered Updates for Lifelong MAPF",
-          "url": "https://arxiv.org/abs/2608.06702",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "PHOENIX uses multi-agent AI for predictive self-healing of satellites",
-          "url": "https://arxiv.org/abs/2608.07126",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Robot guide with multi-agent control and automatic scenario generation with LLM",
-          "url": "https://arxiv.org/abs/2509.10317",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "OrchestraBench evaluates multi-agent orchestration failures and recovery",
-          "url": "https://arxiv.org/abs/2608.05263",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Agentic self-driving microscopy benchmarks do not necessarily generalize to unseen tasks",
-          "url": "https://arxiv.org/abs/2608.05266",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "A systems blueprint proposes economic world models for agentic economies",
-          "url": "https://arxiv.org/abs/2608.06020",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Agentic Nesting: A New Methodology for Existing Enterprise Application Integration and Services",
-          "url": "https://arxiv.org/abs/2608.05159",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Adaptive Arena-based Contestable Argumentative Network-of-Experts for Open-Ended Care Plan Coordination",
-          "url": "https://arxiv.org/abs/2608.05391",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "DoctorAgents iteratively refines AutoML pipelines for small clinical data",
-          "url": "https://arxiv.org/abs/2608.05375",
-          "date": "2026-08-07",
           "fresh": false
         }
       ]
@@ -33756,45 +34158,6 @@
           "title": "Titus Winters says AI raised code output and outages, not features shipped",
           "url": "https://newsletter.pragmaticengineer.com/p/software-engineering-at-google-and",
           "date": "2026-10-29",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "prompting",
-      "count": 4,
-      "recent": 2,
-      "baseline": 0.3,
-      "state": "rising",
-      "excess": 1.7,
-      "momentum": 1.7,
-      "sources": 3,
-      "first_seen": "2026-08-10",
-      "last_seen": "2026-12-09",
-      "members": [
-        {
-          "title": "Superlinear collects 13 engineering terms for prompting coding agents",
-          "url": "https://x.com/superlinear_fm/status/2130722441203012027",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "Theo video argues agents now merit prompts that feel impossible",
-          "url": "https://www.youtube.com/watch?v=DkNUoPbqdQ4",
-          "date": "2026-12-05",
-          "fresh": true
-        },
-        {
-          "title": "X user shares a custom instruction said to curb Gemini sycophancy",
-          "url": "https://x.com/realWeZZard/status/2124540611495911631",
-          "date": "2026-11-22",
-          "fresh": false
-        },
-        {
-          "title": "Sharing cross-page context beats per-page transcription for multi-page handwritten documents",
-          "url": "https://arxiv.org/abs/2502.20295",
-          "date": "2026-08-10",
           "fresh": false
         }
       ]
@@ -34230,57 +34593,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "sandboxing",
-      "count": 6,
-      "recent": 2,
-      "baseline": 0.7,
-      "state": "rising",
-      "excess": 1.3,
-      "momentum": 1.3,
-      "sources": 5,
-      "first_seen": "2026-07-22",
-      "last_seen": "2026-12-15",
-      "members": [
-        {
-          "title": "Simon Willison demos Fly Sprites as a code sandbox for Datasette Agent",
-          "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
-          "date": "2026-12-15",
-          "fresh": true
-        },
-        {
-          "title": "Simon Willison's November sponsors newsletter lists coding-agent sandboxing among topics",
-          "url": "https://simonwillison.net/2026/Dec/4/november/",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "Rivet runs each agent loop outside the sandbox as a lightweight actor",
-          "url": "https://github.com/rivet-dev/rivet",
-          "date": "2026-11-05",
-          "fresh": false
-        },
-        {
-          "title": "openai/openai-agents-python",
-          "url": "https://github.com/openai/openai-agents-python",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "OpenAI's Astra preliminary evals can't rule out 'Critical' cyber capability",
-          "url": "https://openai.com/index/responding-next-frontier-critical-cyber-capabilities",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Rogue agents are not unprecedented, ~20% of ProjectDiscovery's CTF solves were unintended",
-          "url": "https://projectdiscovery.io/blog/oh-my-rogue-agent",
-          "date": "2026-07-22",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "human-in-the-loop",
       "count": 7,
       "recent": 2,
@@ -34584,6 +34896,75 @@
           "title": "Activity Frames: Deterministic Screen-Activity Compilation for Agent Memory and Replay",
           "url": "https://arxiv.org/abs/2608.05784",
           "date": "2026-08-07",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "code-review",
+      "count": 9,
+      "recent": 2,
+      "baseline": 1.2,
+      "state": "rising",
+      "excess": 0.8,
+      "momentum": 0.8,
+      "sources": 7,
+      "first_seen": "2026-10-16",
+      "last_seen": "2026-12-26",
+      "members": [
+        {
+          "title": "Hacker News thread debates whether developers can stop reading AI-written code",
+          "url": "https://news.ycombinator.com/item?id=51063238",
+          "date": "2026-12-26",
+          "fresh": true
+        },
+        {
+          "title": "@realWeZZard says reviewing agent-written code is how you build evals",
+          "url": "https://x.com/realWeZZard/status/2129810698972914110",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic's platform lead says agents triage code review and oncall alerts",
+          "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
+          "date": "2026-11-25",
+          "fresh": false
+        },
+        {
+          "title": "Pragmatic Engineer excerpts reader essays on how AI changed engineering",
+          "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge",
+          "date": "2026-11-24",
+          "fresh": false
+        },
+        {
+          "title": "Claude Code team explains how it verifies agent-written code at scale",
+          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "A former Meta engineer argues AI coding makes codebases fragile",
+          "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "Simon Willison folds agent-written PR descriptions under a human summary",
+          "url": "https://simonwillison.net/2026/Nov/9/details-summary/",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Hacker News developers describe fatigue from AI-era coding and agent review",
+          "url": "https://news.ycombinator.com/item?id=50301479",
+          "date": "2026-10-30",
+          "fresh": false
+        },
+        {
+          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
+          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
+          "date": "2026-10-16",
           "fresh": false
         }
       ]
@@ -35442,69 +35823,6 @@
           "title": "Robot guide with multi-agent control and automatic scenario generation with LLM",
           "url": "https://arxiv.org/abs/2509.10317",
           "date": "2026-08-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "code-review",
-      "count": 8,
-      "recent": 1,
-      "baseline": 1.2,
-      "state": "steady",
-      "excess": -0.2,
-      "momentum": 0.0,
-      "sources": 6,
-      "first_seen": "2026-10-16",
-      "last_seen": "2026-12-07",
-      "members": [
-        {
-          "title": "@realWeZZard says reviewing agent-written code is how you build evals",
-          "url": "https://x.com/realWeZZard/status/2129810698972914110",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic's platform lead says agents triage code review and oncall alerts",
-          "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
-          "date": "2026-11-25",
-          "fresh": false
-        },
-        {
-          "title": "Pragmatic Engineer excerpts reader essays on how AI changed engineering",
-          "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge",
-          "date": "2026-11-24",
-          "fresh": false
-        },
-        {
-          "title": "Claude Code team explains how it verifies agent-written code at scale",
-          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "A former Meta engineer argues AI coding makes codebases fragile",
-          "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "Simon Willison folds agent-written PR descriptions under a human summary",
-          "url": "https://simonwillison.net/2026/Nov/9/details-summary/",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Hacker News developers describe fatigue from AI-era coding and agent review",
-          "url": "https://news.ycombinator.com/item?id=50301479",
-          "date": "2026-10-30",
-          "fresh": false
-        },
-        {
-          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
-          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
-          "date": "2026-10-16",
           "fresh": false
         }
       ]
@@ -36618,6 +36936,84 @@
     },
     {
       "topic": "ai-research",
+      "tag": "scientific-computing",
+      "count": 4,
+      "recent": 1,
+      "baseline": 0.5,
+      "state": "steady",
+      "excess": 0.5,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "Physicists used Claude to build axion detector code, verified by adversarial review",
+          "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Sketch-based regularization enables in situ training of neural compressors for scientific simulations",
+          "url": "https://arxiv.org/abs/2511.02659",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation",
+          "url": "https://arxiv.org/abs/2603.20986",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Scientific computing in the age of agentic AI",
+          "url": "https://openai.com/index/scientific-computing-agentic-ai",
+          "date": "2026-07-28",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "testing",
+      "count": 4,
+      "recent": 1,
+      "baseline": 0.5,
+      "state": "steady",
+      "excess": 0.5,
+      "momentum": 0.0,
+      "sources": 4,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-12-26",
+      "members": [
+        {
+          "title": "Hacker News thread debates whether developers can stop reading AI-written code",
+          "url": "https://news.ycombinator.com/item?id=51063238",
+          "date": "2026-12-26",
+          "fresh": true
+        },
+        {
+          "title": "Claude Code team explains how it verifies agent-written code at scale",
+          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "A former Meta engineer argues AI coding makes codebases fragile",
+          "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "Titus Winters says AI raised code output and outages, not features shipped",
+          "url": "https://newsletter.pragmaticengineer.com/p/software-engineering-at-google-and",
+          "date": "2026-10-29",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "agentic-coding",
       "count": 3,
       "recent": 1,
@@ -37245,6 +37641,39 @@
     },
     {
       "topic": "ai-research",
+      "tag": "vibe-coding",
+      "count": 3,
+      "recent": 1,
+      "baseline": 0.3,
+      "state": "steady",
+      "excess": 0.7,
+      "momentum": 0.0,
+      "sources": 3,
+      "first_seen": "2026-10-16",
+      "last_seen": "2026-12-26",
+      "members": [
+        {
+          "title": "Hacker News thread debates whether developers can stop reading AI-written code",
+          "url": "https://news.ycombinator.com/item?id=51063238",
+          "date": "2026-12-26",
+          "fresh": true
+        },
+        {
+          "title": "Pragmatic Engineer excerpts reader essays on how AI changed engineering",
+          "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge",
+          "date": "2026-11-24",
+          "fresh": false
+        },
+        {
+          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
+          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
+          "date": "2026-10-16",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "weight-space-programming",
       "count": 3,
       "recent": 1,
@@ -37305,6 +37734,33 @@
     },
     {
       "topic": "ai-research",
+      "tag": "ai-generated-code",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-12-26",
+      "members": [
+        {
+          "title": "Hacker News thread debates whether developers can stop reading AI-written code",
+          "url": "https://news.ycombinator.com/item?id=51063238",
+          "date": "2026-12-26",
+          "fresh": true
+        },
+        {
+          "title": "A former Meta engineer argues AI coding makes codebases fragile",
+          "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/",
+          "date": "2026-11-10",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "alignment-evals",
       "count": 2,
       "recent": 1,
@@ -37354,6 +37810,33 @@
           "url": "https://github.com/ratel-ai/ratel",
           "date": "2026-11-08",
           "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "code-mode",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-11-26",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "OpenAI introduces Voyager, with GPT-Ada claims across chips, kernels and software",
+          "url": "https://openai.com/index/voyager",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
+          "url": "https://www.philschmid.de/mcp-2027",
+          "date": "2026-11-26",
+          "fresh": true
         }
       ]
     },
@@ -37542,33 +38025,6 @@
           "title": "Can AI agents conduct open-ended AI research? Evidence from two case studies",
           "url": "https://arxiv.org/abs/2607.27191",
           "date": "2026-08-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "formal-verification",
-      "count": 2,
-      "recent": 1,
-      "baseline": 0.2,
-      "state": "steady",
-      "excess": 0.8,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-11-16",
-      "last_seen": "2026-12-03",
-      "members": [
-        {
-          "title": "ext uses an eBPF-style verified policy layer for self-improving agent harnesses",
-          "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "MASTA multi-agent system turns protocol descriptions into Tamarin formal models",
-          "url": "http://arxiv.org/abs/2611.20671v1",
-          "date": "2026-11-16",
           "fresh": false
         }
       ]
@@ -37947,6 +38403,33 @@
           "title": "Letting the agent choose when to compact matches fixed-interval summarization cheaply",
           "url": "https://machinelearning.apple.com/research/self-compacting-language-agents",
           "date": "2026-10-12",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "specs",
+      "count": 2,
+      "recent": 1,
+      "baseline": 0.2,
+      "state": "steady",
+      "excess": 0.8,
+      "momentum": 0.0,
+      "sources": 2,
+      "first_seen": "2026-11-04",
+      "last_seen": "2026-12-26",
+      "members": [
+        {
+          "title": "Hacker News thread debates whether developers can stop reading AI-written code",
+          "url": "https://news.ycombinator.com/item?id=51063238",
+          "date": "2026-12-26",
+          "fresh": true
+        },
+        {
+          "title": "Cisco's MAS Lab builds and traces multi-agent systems from YAML specs",
+          "url": "https://github.com/ioc-project/mas-lab",
+          "date": "2026-11-04",
           "fresh": false
         }
       ]
@@ -40788,39 +41271,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "scientific-computing",
-      "count": 3,
-      "recent": 0,
-      "baseline": 0.5,
-      "state": "quiet",
-      "excess": -0.5,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-08-10",
-      "members": [
-        {
-          "title": "Sketch-based regularization enables in situ training of neural compressors for scientific simulations",
-          "url": "https://arxiv.org/abs/2511.02659",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "AutoMOOSE: An Agentic AI for Autonomous Phase-Field Simulation",
-          "url": "https://arxiv.org/abs/2603.20986",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Scientific computing in the age of agentic AI",
-          "url": "https://openai.com/index/scientific-computing-agentic-ai",
-          "date": "2026-07-28",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "skills",
       "count": 3,
       "recent": 0,
@@ -40881,39 +41331,6 @@
           "title": "Coupling Planning with Episodic Memory in LLM Agents for Software Issue Resolution",
           "url": "https://arxiv.org/abs/2608.06811",
           "date": "2026-08-10",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "testing",
-      "count": 3,
-      "recent": 0,
-      "baseline": 0.5,
-      "state": "quiet",
-      "excess": -0.5,
-      "momentum": 0.0,
-      "sources": 3,
-      "first_seen": "2026-10-29",
-      "last_seen": "2026-11-17",
-      "members": [
-        {
-          "title": "Claude Code team explains how it verifies agent-written code at scale",
-          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "A former Meta engineer argues AI coding makes codebases fragile",
-          "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "Titus Winters says AI raised code output and outages, not features shipped",
-          "url": "https://newsletter.pragmaticengineer.com/p/software-engineering-at-google-and",
-          "date": "2026-10-29",
           "fresh": false
         }
       ]
@@ -42849,33 +43266,6 @@
           "title": "OpenAI says its Astra for Law configuration tops legal benchmarks",
           "url": "https://openai.com/index/astra-law-6-2",
           "date": "2026-11-17",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "vibe-coding",
-      "count": 2,
-      "recent": 0,
-      "baseline": 0.3,
-      "state": "quiet",
-      "excess": -0.3,
-      "momentum": 0.0,
-      "sources": 2,
-      "first_seen": "2026-10-16",
-      "last_seen": "2026-11-24",
-      "members": [
-        {
-          "title": "Pragmatic Engineer excerpts reader essays on how AI changed engineering",
-          "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-essay-challenge",
-          "date": "2026-11-24",
-          "fresh": false
-        },
-        {
-          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
-          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
-          "date": "2026-10-16",
           "fresh": false
         }
       ]
