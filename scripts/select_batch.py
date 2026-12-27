@@ -657,8 +657,8 @@ def story_lane(
     source. `groups` maps id(head) -> (leader's signal, lane-worthy, the other
     copies) for every story left without a lane slot (the news tier reads it).
     `must` (first-tier lab research no scan has judged) never waits as a copy: a lab's
-    study naming an incident's CVE is its own item, and the outlet still leads the
-    incident. `repeat` (such a post already judged) leads only when nothing else can."""
+    study naming an incident's CVE is its own item, and an outlet leads the incident
+    even when the lab outranks it. `repeat` (such a post already judged) comes last."""
     limit = min(size, int(setting(conf, "batch_story_max")))
     hot_max = max(0, int(setting(conf, "batch_hot_max")))
     lane: list[dict] = []
@@ -678,6 +678,7 @@ def story_lane(
             group,
             key=lambda k: (
                 id(pool[k]) in repeat,
+                id(pool[k]) in must,
                 -(pool[k].get("source_rank") or 0),
                 pos[id(pool[k])],
             ),
