@@ -210,23 +210,45 @@ def test_a_post_the_ledger_already_covers_is_not_dealt_again(sandbox, table, mon
     back every day of the window."""
     post = research(1, "An update on safety cases")
     ledger = {"stories": {"s": {"sources": [{"url": post["article_url"]}]}}}
-    c = priority_conf(1, max_news_per_run=5)
-    other = [{**x, "source_rank": 90.0} for x in cands(3)]
-    assert select_batch.must_have_lab(post, c, set())
+    c = priority_conf(9, max_news_per_run=5)  # room for everything
+
+    def picked():
+        batch, news, backlog = select_batch.select_tiers([*cands(3), post], c, table)
+        return {x["id"] for x in [*batch, *news]}, [x["id"] for x in backlog]
+
+    assert "lab1" in picked()[0]
     monkeypatch.setattr(select_batch.sl, "load_ledger", lambda: ledger)
-    assert not select_batch.must_have_lab(post, c, select_batch.ledger_urls())
-    used = select_batch.Counter()
-    assert select_batch.lab_lane([*other, post], c, 4, used, {id(post)}) == []
+    got, backlog = picked()
+    assert "lab1" not in got and backlog.count("lab1") == 1  # waits, and is not lost
 
 
-def test_the_labs_own_post_heads_its_story_over_a_better_ranked_copy(sandbox, table):
-    own = research(1, "OpenAI fixes a critical exploited sandbox escape CVE-2026-1234")
-    copy = lab(2, "OpenAI fixes a critical exploited sandbox escape CVE-2026-1234",
-               "https://wiz.example/blog/x", source_rank=80.0)  # fmt: skip
+def incident_and_study(study_rank):
+    """Two outlets on an exploited flaw, and OpenAI's study that names the same CVE."""
+    title = "Critical NGINX flaw CVE-2026-99200 exploited"
+    return [
+        lab(2, title, "https://wiz.example/blog/x", source_rank=80.0),
+        lab(3, title, "https://thn.example/x", source_rank=70.0),
+        {**research(1, "Studying exploit reliability for NGINX flaw CVE-2026-99200"),
+         "source_rank": study_rank},
+    ]  # fmt: skip
+
+
+def test_a_lab_study_and_the_incident_it_names_both_get_in(sandbox, table):
     c = priority_conf(3, batch_story_max=2, batch_story_min_rank=0, max_news_per_run=5)
-    batch, news, _ = select_batch.select_tiers([*cands(3), copy, own], c, table)
-    assert "lab1" in {x["id"] for x in [*batch, *news]}
-    assert "lab2" not in {x["id"] for x in [*batch, *news]}  # it is a covering source
+    batch, news, _ = select_batch.select_tiers([*cands(3), *incident_and_study(60.0)], c, table)
+    got = {x["id"]: x for x in [*batch, *news]}
+    assert got["lab2"].get("batch_priority") == "story"  # the outlet leads the incident
+    assert "lab1" in got and "lab3" not in got  # the study is its own item, a copy waits
+
+
+def test_a_judged_lab_study_never_leads_the_incident(sandbox, table, monkeypatch):
+    rows = incident_and_study(95.0)  # better ranked than both outlets
+    ledger = {"stories": {"s": {"sources": [{"url": rows[2]["article_url"]}]}}}
+    monkeypatch.setattr(select_batch.sl, "load_ledger", lambda: ledger)
+    c = priority_conf(3, batch_story_max=2, batch_story_min_rank=0, max_news_per_run=5)
+    batch, news, _ = select_batch.select_tiers([*cands(3), *rows], c, table)
+    got = {x["id"] for x in [*batch, *news]}
+    assert "lab2" in got and "lab1" not in got
 
 
 def test_first_tier_research_survives_an_excluded_term_but_not_a_duplicate(sandbox, monkeypatch):

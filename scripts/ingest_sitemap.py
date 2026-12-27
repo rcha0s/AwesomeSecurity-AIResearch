@@ -38,6 +38,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 import time
@@ -141,10 +142,14 @@ WATCH_EVERY_S = 3 * 3600  # how often the watch runs (.github/workflows/harness-
 
 def turn_of(items: list, size: int | None) -> list:
     """`items`, or this run's share of `size` when there are more: a window that moves on
-    each watch run, so a rebuild that re-dates fifty old pages can't hide a new one for good."""
+    each watch run, so a rebuild that re-dates fifty old pages can't hide a new one for good.
+    It moves by the workflow's run number: GitHub starts the watch 5 to 9 hours apart, mostly
+    at the same times of day, so a window moved by the clock kept missing the same pages."""
     if size is None or len(items) <= size:
         return items
-    start = int(c.utcnow().timestamp() // WATCH_EVERY_S) * size % len(items)
+    run = os.environ.get("GITHUB_RUN_NUMBER") or ""
+    turn = int(run) if run.isdecimal() else int(c.utcnow().timestamp() // WATCH_EVERY_S)
+    start = turn * size % len(items)
     return (items[start:] + items[:start])[:size]
 
 

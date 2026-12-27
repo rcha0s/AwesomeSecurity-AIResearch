@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 
 import common as c
 import ingest_sitemap as ism
@@ -313,9 +313,8 @@ def test_the_page_cap_is_per_source_and_moves_on_each_run(monkeypatch):
     fetched = []
     monkeypatch.setattr(ism, "fetch_body", lambda url: fetched.append(url) or READER_BODY)
     since = datetime(2026, 7, 1, tzinfo=UTC)
-    now = c.utcnow()
-    for run in range(3):
-        monkeypatch.setattr(c, "utcnow", lambda run=run: now + timedelta(hours=3 * run))
+    for run in range(41, 44):  # the clock does not move: GitHub's starts are irregular
+        monkeypatch.setenv("GITHUB_RUN_NUMBER", str(run))
         ism.collect(RULES, since, sources=[ANTHROPIC_SOURCE, ALIGNMENT], max_pages=2)
     assert fetched.count(index[0][0]) == 3
     assert {u for u, _ in pages} <= set(fetched)

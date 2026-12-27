@@ -187,11 +187,11 @@ count. For first-tier research:
 - **Ingest:** staged even when no router keyword matches (`aggregate.lab_label`). A site with
   no sitemap is read from its static index page (`ingest_sitemap.fetch_index`:
   alignment.anthropic.com).
-- **Batch:** back in after any prefilter drop but the same URL, heads its own story over a
-  better-ranked write-up, dealt first in the lab lane
-  with no per-source cap and whatever the deny list says, until the story ledger covers its
-  URL (a scan judged it); a leftover always gets a
-  news brief, ahead of every other brief. The next tier is dealt after it.
+- **Batch:** back in after any prefilter drop but the same URL, never set aside as a copy of
+  another outlet's story (the outlet still leads that story), and dealt first in the lab lane
+  with no per-source cap and whatever the deny list says. A leftover always gets a news brief,
+  ahead of every other brief. Once the story ledger covers its URL (a scan judged it), it
+  waits in the backlog (`select_batch.lab_split`). The next tier is dealt after it.
 - **Shown:** in the news lane whatever its feed's `track` or scores, once its quotes ground
   and it is not refuted. The next tier, and a first-tier post that is not research, needs
   relevance `next_min_relevance`. A fresh vetted finding stays a finding.

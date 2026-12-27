@@ -422,6 +422,18 @@ def must_have_lab(cand: dict, conf: c.Config, judged: set[str]) -> bool:
     return url not in judged and c.lab_research(cand, conf)
 
 
+def lab_split(pool: list[dict], conf: c.Config) -> tuple[frozenset[int], frozenset[int]]:
+    """id() of the pool's Anthropic and OpenAI research: (not judged yet, already judged).
+    A judged one waits in the backlog: with no pool entry of its own it was staged, and
+    dealt, again every day of the window."""
+    if not lab_on(conf):
+        return frozenset(), frozenset()
+    judged = ledger_urls()
+    posts = [x for x in pool if c.lab_research(x, conf)]
+    must = frozenset(id(x) for x in posts if must_have_lab(x, conf, judged))
+    return must, frozenset(id(x) for x in posts) - must
+
+
 def lab_lane(
     ranked: list[dict], conf: c.Config, limit: int, used: Counter, known: set[int]
 ) -> list[dict]:
@@ -432,7 +444,8 @@ def lab_lane(
 
     Order (Rohan, 2026-12-26): Anthropic and OpenAI research first, with no per-source
     cap, no deny list and no "the ledger may know this story" skip (the scan's judge
-    decides that, once: a URL the ledger already covers is not dealt again); then the other frontier labs; then the rest of `batch_lab_hosts`.
+    decides that, once: a URL the ledger already covers is not dealt again); then the
+    other frontier labs; then the rest of `batch_lab_hosts`.
     """
     days = int(setting(conf, "batch_story_days"))
     judged = ledger_urls()
@@ -628,14 +641,24 @@ def lane_worthy(cand: dict, sig: nw.Signal, conf: c.Config) -> bool:
 
 
 def story_lane(
-    pool: list[dict], sigs: list, conf: c.Config, pos: dict, per_source: int, size: int
+    pool: list[dict],
+    sigs: list,
+    conf: c.Config,
+    pos: dict,
+    per_source: int,
+    size: int,
+    must: frozenset[int] = frozenset(),
+    repeat: frozenset[int] = frozenset(),
 ) -> tuple[list[dict], dict[int, dict], dict[int, tuple]]:
     """(lane, siblings, groups). Every multi-source story keeps ONE copy in
     play, its most credible; the others wait (siblings: id(copy) -> that head),
     since the judge would only call them `same`. Up to `batch_story_max`
     lane-worthy stories take a lane slot, at most `per_source` heads from one
     source. `groups` maps id(head) -> (leader's signal, lane-worthy, the other
-    copies) for every story left without a lane slot (the news tier reads it)."""
+    copies) for every story left without a lane slot (the news tier reads it).
+    `must` (first-tier lab research no scan has judged) never waits as a copy: a lab's
+    study naming an incident's CVE is its own item, and the outlet still leads the
+    incident. `repeat` (such a post already judged) leads only when nothing else can."""
     limit = min(size, int(setting(conf, "batch_story_max")))
     hot_max = max(0, int(setting(conf, "batch_hot_max")))
     lane: list[dict] = []
@@ -651,10 +674,10 @@ def story_lane(
     order = sorted(range(len(found)), key=lambda i: not why_hot[i])  # stable
     for i in order:
         group = found[i]
-        by_trust = sorted(  # the lab's own post stands for its story, not a write-up of it
+        by_trust = sorted(
             group,
             key=lambda k: (
-                not c.lab_research(pool[k], conf),
+                id(pool[k]) in repeat,
                 -(pool[k].get("source_rank") or 0),
                 pos[id(pool[k])],
             ),
@@ -675,7 +698,9 @@ def story_lane(
         else:
             head = by_trust[0]
             groups[id(pool[head])] = (lead, worthy, [pool[k] for k in group if k != head])
-        siblings |= {id(pool[k]): pool[head] for k in group if k != head}
+        siblings |= {
+            id(pool[k]): pool[head] for k in group if k != head and id(pool[k]) not in must
+        }
     return lane, siblings, groups
 
 
@@ -782,9 +807,10 @@ def select_tiers(
     pos = {id(x): i for i, x in enumerate(ranked)}
     size = batch_size(conf)
     per_source = max(1, int(setting(conf, "batch_per_source")))
-    stories, siblings, groups = story_lane(pool, sigs, conf, pos, per_source, size)
+    must, repeat = lab_split(pool, conf)
+    stories, siblings, groups = story_lane(pool, sigs, conf, pos, per_source, size, must, repeat)
     heads = {s.pop("_head") for s in stories}
-    out = heads | set(siblings)
+    out = heads | set(siblings) | repeat
     open_ = [x for x in ranked if id(x) not in out]
     lane_max = min(size - len(stories), max(0, int(setting(conf, "batch_priority_max"))))
     gone = [x for x in open_ if ghsa_dropped(x, conf, groups)]
@@ -835,7 +861,8 @@ def select_tiers(
     sig_of = {id(x): sig for x, sig in zip(pool, sigs, strict=True)}
     news = news_tier(left, sig_of, groups, conf)
     news_ids = {n.pop("_cand") for n in news}
-    rest = [x for x in left if id(x) not in news_ids] + [x for x in ranked if id(x) in siblings]
+    rest = [x for x in left if id(x) not in news_ids]
+    rest += [x for x in ranked if id(x) in siblings or id(x) in repeat - heads]
     batch = (
         stories
         + [{**x, "batch_priority": lane_tag(x, eff_ids, std_ids, conf)} for x in lane]
