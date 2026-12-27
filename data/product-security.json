@@ -349,7 +349,7 @@
         "newness": 4,
         "credibility": 75.0,
         "composite": 60.85,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier supported all four lessons; caveats: 948 is counted from distinct patches (1,169 working exploits), and the one-hour give-up timeout is the source's suggestion, not a measured result. Closest prior: OpenAI's 24-LPE Patch the Planet run.",
@@ -446,7 +446,7 @@
         "newness": 1,
         "credibility": 74.3,
         "composite": 59.39,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Closest pool entries: 'Claude found 493 attack-surface issues across 25 open-source projects' (finds issues but builds no exploit chains), 'GitHub Security Lab found 24 Android vulnerabilities with its AI agent', and the Mythos 5 AISI incident (a cyber-capability incident, not vulnerability research). New here: end-to-end exploit chains against Chrome, Safari, Android, Windows and Linux.",
@@ -1361,7 +1361,7 @@
         "newness": 4,
         "credibility": 46.1,
         "composite": 53.52,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "No PostgreSQL entry is on file. The closest general prior art is earlier database memory-safety and authenticated-RCE bugs.",
@@ -1467,7 +1467,7 @@
         "newness": 1,
         "credibility": 55.0,
         "composite": 53.5,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "seL4 and CompCert (human-written verification at 10x code effort), binary-level verifiers like Alive2, LLM proof assistants (Baldur, AlphaProof), and AI bug finding (Big Sleep, AIxCC). None showed LLM-written, machine-checked binary-level proofs at this scale.",
       "verified": true,
@@ -2719,7 +2719,7 @@
         "newness": 4,
         "credibility": 58.2,
         "composite": 50.23,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier supported all four lessons; caveats: the report's key points say 1,800+ exposed instances (1,608 live in the body), and only three of the 300+ stolen certificates passed validation.",
@@ -4316,7 +4316,7 @@
         "newness": 4,
         "credibility": 65.8,
         "composite": 48.37,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Closest is the tracked Apache HTTP/2 race condition story (s-8afdaf363852, 2026-11-11), another unauthenticated RCE in a major web server's HTTP/2 code, and the PHP2Shell run of entries for the same week's critical web-stack RCE pattern. The new part here is the public PoC plus the container-to-root chain; the NGINX2Root incident itself is already in hot_incidents.json, so this SecurityWeek report mostly adds PoC and exposure detail.",
       "threat": "An unauthenticated remote attacker can run commands with the privileges of the nginx worker process and fully compromise the server; Xint chained CVE-2026-123007 with a Linux kernel bug to escape a Docker container and gain root on the host. Public PoC code from Rapid7 and Censys is available.",
@@ -4432,7 +4432,7 @@
         "newness": 4,
         "credibility": 71.3,
         "composite": 48.29,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "The LiteLLM 1.107.0 compromise entry in data/ai-security.json (.pth plus sitecustomize.py stealer at interpreter start, Wiz); this adds the Azure managed-identity/ADO/OIDC targeting, the wheel-only no-tag release-shape signal and the repacked second version.",
       "related_claims": [
@@ -4531,7 +4531,7 @@
         "newness": 4,
         "credibility": 60.0,
         "composite": 48.1,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier supported all three lessons, which match Damien Miller's post closely; 'PAM-using' means PAM actually used at runtime.",
@@ -4735,7 +4735,7 @@
         "newness": 4,
         "credibility": 66.1,
         "composite": 47.81,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "New unpatched PHP RCE (CVE-2026-115560) is separate from PHP2Shell, which covered the session bug first; also PHP2Shell hits every PHP since 5.4, no patch for 8.1 or older. The new part is the PHP-FPM request smuggling bug and the incomplete PHP2Shell fixes.",
       "threat": "Unauthenticated code execution as the PHP worker through PHP-FPM request smuggling (CVE-2026-129289), plus use-after-free and session deserialization bugs that can lead to code execution. The reports do not say any of this is exploited yet.",
@@ -5345,7 +5345,7 @@
         "newness": 4,
         "credibility": 57.0,
         "composite": 47.05,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found stolen tokens and completed cloud backdoors were stated as fact and 8,093 as a total; the text now says likely stolen tokens, payload tries to leave backdoors, 8,093 is a lower bound, and lesson 3 notes OIDC token access depends on workflow permissions.",
@@ -5833,7 +5833,7 @@
         "newness": 4,
         "credibility": 73.8,
         "composite": 46.57,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier confirmed the claims; the summary's slow-query log statement was qualified as depending on logging settings.",
@@ -6128,7 +6128,7 @@
         "newness": 4,
         "credibility": 50.3,
         "composite": 46.05,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Earlier Azure credential-theft flaws (an August 2026 API credential bug); this adds a named vendor flaw tied to energy-sector incidents, with the link still unconfirmed.",
       "related_claims": [
@@ -6513,7 +6513,7 @@
         "newness": 4,
         "credibility": 48.1,
         "composite": 45.72,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Existing product-security entries on import-time payloads, Socket's GitHub Actions hardening/cooldown guidance and release-age delay entries; the valid-SLSA-provenance-on-unreviewed-commit plus tag-rewrite-after-disclosure detail is the new part (minor nit: the lesson says 'attackers with maintainer access' while the source says it did not establish how the account was accessed).",
       "related_claims": [
@@ -7112,7 +7112,7 @@
         "newness": 4,
         "credibility": 65.0,
         "composite": 45.25,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier found every lesson supported by the source.",
@@ -8368,7 +8368,7 @@
         "newness": 4,
         "credibility": 53.8,
         "composite": 43.57,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier confirmed counts, IPs and persistence; forged required checks is a built-in capability StepSecurity saw switched off, now worded that way. Novelty taken as the verifier's 30.",
@@ -8788,7 +8788,7 @@
         "newness": 4,
         "credibility": 51.3,
         "composite": 43.2,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "AWS confused-deputy and ExternalId guidance; research on SaaS vendor cross-account roles left after offboarding.",
       "related_claims": [
@@ -9061,7 +9061,7 @@
         "newness": 4,
         "credibility": 69.1,
         "composite": 42.86,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "'Google Project Zero shortens its disclosure deadline to 30 days by 2028' (product-security.json) made the same argument that AI-speed bug finding and patch-to-exploit time break 90-day windows; 'OpenAI proposes a coordinated disclosure framework after AI-found PHP flaws' covers process. Anthropic's new part is the concrete 30/45-day dates, the 15-day escalation and the 30-day post-patch wait.",
       "conditions": "Applies to vulnerabilities Anthropic reports to vendors and maintainers on or after January 1, 2027, and not to AI-found findings that no human has reviewed, such as those from OSS Scanner.",
@@ -9311,7 +9311,7 @@
         "newness": 4,
         "credibility": 58.1,
         "composite": 42.72,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier supported all four lessons and every version in the action; corrected: only the first iOS chain used CVE-2024-27834.",
@@ -9575,7 +9575,7 @@
         "newness": 4,
         "credibility": 46.7,
         "composite": 42.51,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier found every lesson supported by the source.",
@@ -10179,7 +10179,7 @@
         "newness": 4,
         "credibility": 50.6,
         "composite": 41.59,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Virtual patching and Tetragon eBPF enforcement exist; the agent-authored, signed shield workflow is new but backed only by the vendors' own demo.",
       "related_claims": [],
@@ -10250,7 +10250,7 @@
         "newness": 4,
         "credibility": 46.1,
         "composite": 41.52,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Already on file: \"Check Point ships hotfixes for a zero-day exploited for root access\" covers the DynamicCLI flaw and the ESXi wipe. This story adds the TSGA implant details, the PhiliKit link, the two attack waves, the uncertain attribution and the CISA KEV listing.",
@@ -10417,7 +10417,7 @@
         "newness": 4,
         "credibility": 69.6,
         "composite": 41.44,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found lesson 2 overstated that no IOCs exist to block and the summary implied Dirty Frag escalation was common; the lesson now notes relay restriction and published hashes, paths and hosts, and the summary says a few observed incidents.",
@@ -11510,7 +11510,7 @@
         "newness": 4,
         "credibility": 48.3,
         "composite": 39.74,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found the blank-key flaw was presented as the confirmed cause though the source calls it a possible weakness and initial access is unconfirmed; title, summary and lesson 1 were hedged and the invented RMM+ expansion removed.",
@@ -11694,7 +11694,7 @@
         "newness": 4,
         "credibility": 49.6,
         "composite": 39.64,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier confirmed every number and the package-to-dwell-time pairing; the wallet was already public via OpenSourceMalware. Novelty taken as the verifier's 30.",
@@ -12310,7 +12310,7 @@
         "newness": 4,
         "credibility": 83.6,
         "composite": 39.04,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Existing entry 'Drupal patches critical installer flaw allowing unauthenticated site takeover' (CVE-2026-132165, advisory). This KEV item is a different CVE id (CVE-2026-136716) and adds the exploited-in-the-wild signal, but the raw text carries no technical detail.",
       "threat": "An unauthenticated remote attacker reaches the Drupal installer and takes over the site.",
@@ -12512,7 +12512,7 @@
         "newness": 4,
         "credibility": 46.3,
         "composite": 38.54,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Host-keyed malware such as Gauss; Veeam backup credential theft (CVE-2023-27532).",
       "related_claims": [],
@@ -12601,7 +12601,7 @@
         "newness": 4,
         "credibility": 45.9,
         "composite": 38.48,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "No GeoServer entry exists in the knowledge base; the article itself links earlier GeoServer zero-day exploitation in August 2026 and a 2025 US agency breach.",
       "threat": "Attackers chain the two flaws with other bugs in the five-bug chain to reach unauthenticated RCE with the GeoServer process's privileges, and are already probing for vulnerable servers.",
@@ -13477,7 +13477,7 @@
         "newness": 4,
         "credibility": 47.5,
         "composite": 38.12,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "archive.json 'A One-Week Dependency Cooldown Produces Outsized Supply-Chain Protection for Minimal Developer Friction' and ai-security.json 'Route agent installs through a cooldown gate'; this adds the Databricks window measurements and a layered mapping.",
@@ -14649,7 +14649,7 @@
         "newness": 4,
         "credibility": 69.3,
         "composite": 36.89,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier confirmed the lessons; removed two inferences it flagged (exploitation severity from the due date, a fixed version the source does not name).",
@@ -15174,7 +15174,7 @@
         "newness": 4,
         "credibility": 45.4,
         "composite": 36.31,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Earlier compromises of vendor cloud management planes for edge devices; no closer ledger match.",
@@ -15342,7 +15342,7 @@
         "newness": 4,
         "credibility": 64.0,
         "composite": 36.1,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "No Axis entry exists in the pools. Closest is the deserialization-of-untrusted-data class, such as this scan's Apache Roller item; the Axis mechanism (class named in a fault element) is a known gadget-style pattern.",
       "threat": "An unauthenticated remote attacker sends a crafted SOAP fault that makes Axis load and instantiate an attacker-specified class, giving code execution.",
@@ -15600,7 +15600,7 @@
         "newness": 4,
         "credibility": 45.9,
         "composite": 35.78,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Employee-account and CI/CD breaches at vendors are well covered in the knowledge base (for example GitHub and package-registry compromise entries); the only 1Password entry on file is Trail of Bits' critique of its AI patching benchmark, which is unrelated.",
       "threat": "A compromised employee GitHub account was used to deploy malicious code to backend services, exfiltrate customer records (names, email addresses, account identifiers, public keys, authentication parameters, activity times, non-secret metadata) and read private source code and CI/CD.",
@@ -15878,7 +15878,7 @@
         "newness": 4,
         "credibility": 50.9,
         "composite": 35.63,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Apache Roller unauthenticated deserialization flaw is under active exploitation; earlier ViewState and ObjectStateFormatter bugs in .NET.",
@@ -16615,7 +16615,7 @@
         "newness": 4,
         "credibility": 47.9,
         "composite": 35.19,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Already on file: Google's report that eight eMudhra intermediate keys had weak entropy and Chrome blocked them. This story adds a working interception of a consumer device that never got the distrust.",
@@ -16844,7 +16844,7 @@
         "newness": 4,
         "credibility": 47.0,
         "composite": 35.05,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Earlier iOS app-sandbox escapes.",
       "related_claims": [],
@@ -17198,7 +17198,7 @@
         "newness": 4,
         "credibility": 45.0,
         "composite": 34.75,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "The October InfraTrust report entry ('InfraTrust report says network appliances wait on vendors for PHP2Shell fixes') already made the bundled-PHP vendor-lag point; this month adds counts (33 of 38) and the priority-patch list.",
       "threat": "Attackers exploit flaws in third-party components bundled into appliances (PHP, Node.js, OpenSSH); PHP2Shell was chained with other flaws to gain root on Palo Alto Networks and Check Point devices, and Check Point reported destructive attacks deploying data-wiping malware on VMware ESXi hosts.",
@@ -17291,7 +17291,7 @@
         "newness": 4,
         "credibility": 45.0,
         "composite": 34.75,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Nearest existing entries are 'Check Point: fake ChatGPT and Claude apps sideload malware via signed installers' and 'Attackers trojanized official Q-Dir and DesktopOK installers to deliver a Python RAT'; this is a variation using the Microsoft Store as the channel, not a new technique class.",
       "threat": "A Store-distributed Electron app acts as a backdoor that runs attacker PowerShell and JavaScript and installs a RAT with remote shell, file delivery and shellcode, DLL, EXE and PowerShell execution.",
@@ -17826,7 +17826,7 @@
         "newness": 4,
         "credibility": 47.0,
         "composite": 34.15,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier supported every lesson; the workaround lesson now attributes the network-restriction advice to Incus. Novelty taken as the verifier's lower 22.",
@@ -17909,7 +17909,7 @@
         "newness": 4,
         "credibility": 47.0,
         "composite": 34.15,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "10KBLAZE Gateway trust abuse; RECON CVE-2020-6287; ICMAD CVE-2022-22536.",
       "related_claims": [],
@@ -18002,7 +18002,7 @@
         "newness": 4,
         "credibility": 50.9,
         "composite": 34.13,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "N-able takes hosted N-central offline after researcher publishes 33 zero-day exploits; SSRF in a connection-test feature is a well-known pattern.",
@@ -18447,7 +18447,7 @@
         "newness": 4,
         "credibility": 60.0,
         "composite": 34.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "PHP2Shell patching-scramble items in product-security.json and ai-security.json cover the vulnerability and remediation wave, but none report a patch-induced outage at NSA; the story is single-source anonymous reporting with a generic lesson.",
       "related_claims": [],
@@ -18712,7 +18712,7 @@
         "newness": 4,
         "credibility": 47.9,
         "composite": 33.69,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Vendor feature walkthrough of PMG's container redirect and an OCI runtime wrapper (same pattern as NVIDIA Container Toolkit). Related archive claim: package-installers-run-arbitrary-code-by-default; SafeDep's wfx stealer entry in product-security.json. Core claim (proxy-based package checks miss containers) is a variation, not new.",
       "related_claims": [
@@ -18963,7 +18963,7 @@
         "newness": 4,
         "credibility": 45.8,
         "composite": 33.37,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found every claim supported; novelty 58 vs 30, kept the lower.",
@@ -19825,7 +19825,7 @@
         "newness": 4,
         "credibility": 60.0,
         "composite": 32.5,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Existing entries on device-code phishing evasion and on Hugging Face abuse (cryptomining campaign, model-hub incidents) cover related abuse, but none cover AI site builders used to generate phishing pages.",
       "threat": "Phishing pages impersonating 28 brands built with Hugging Face's DeepSite and hosted on Hugging Face Spaces, with stolen data sent to Telegram bots (25 pages), Discord webhooks (11) and form services (6).",
@@ -20183,7 +20183,7 @@
         "newness": 4,
         "credibility": 47.2,
         "composite": 32.08,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "data/product-security.json already has 'Broadcom patches critical vCenter authentication bypass and lists no workaround' and Apache HTTP/2 race condition entries; this article adds the SDDC Manager flaw, the VMware http2 workaround status and the new KVM nested-virtualization guest-to-host bug.",
       "related_claims": [],
@@ -20344,7 +20344,7 @@
         "newness": 4,
         "credibility": 46.7,
         "composite": 32.01,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "data/product-security.json already has SonicWall end-of-life GMS and the SonicOS SSLVPN MFA-bypass KEV entry; the Mandiant -7 day time-to-exploit stat is quoted from M-Trends, not new here. Note lessons 2 and 3 are the article quoting third-party reports, and the inferences ('reducing exposure matters more than patch speed', 'deserve own lifecycle tracking') are the extractor's, not the source's.",
       "related_claims": [
@@ -20834,7 +20834,7 @@
         "newness": 4,
         "credibility": 51.9,
         "composite": 31.29,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "No Roller entry exists in the pools. Closest is this scan's Apache Axis item and the older Java deserialization advisories; unauthenticated deserialization before authentication is a well-known bug class.",
       "threat": "An unauthenticated remote attacker sends a crafted XML-RPC request that is deserialized before authentication and runs arbitrary code.",
@@ -21589,7 +21589,7 @@
         "newness": 4,
         "credibility": 65.9,
         "composite": 30.09,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "product-security.json Daybreak customer entries (Cloudflare WAF rules, Check Point signatures, Sophos MDR) cover the vendor-case-study format; government adoption and the ENISA/CERT-EU 95% maintainer-confirmation figure are new but second-hand vendor summary.",
       "related_claims": [],
@@ -21657,7 +21657,7 @@
         "newness": 4,
         "credibility": 63.1,
         "composite": 29.96,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Core claim: a vendor advisory for an auth-bypass plus command-injection chain to root on security appliances. This is a routine patch advisory, similar to existing product-security entries on Ivanti Connect Secure chains to root, F5 BIG-IP and Cisco ASA flaws. Prior Barracuda ESG zero-days (CVE-2023-2868, CVE-2023-7102) are well documented; this item is not reported exploited.",
@@ -21775,7 +21775,7 @@
         "newness": 4,
         "credibility": 47.5,
         "composite": 29.73,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Lessons hold after dropping an unsupported 'often on by default' clause; advice is generic network hardening, so novelty taken from the verifier.",
@@ -22025,7 +22025,7 @@
         "newness": 4,
         "credibility": 69.0,
         "composite": 29.35,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "No REDCap entry exists in the pools. Closest are this week's other unauthenticated code execution advisories (Apache Roller, Apache Axis); none cover survey routing.",
       "threat": "An unauthenticated attacker reaches an unintended controller route from a public survey context and abuses import file-path handling to run code on the REDCap server.",
@@ -22380,7 +22380,7 @@
         "newness": 4,
         "credibility": 47.5,
         "composite": 29.12,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "No Danfoss or strcpy entry in the repo; closest is the EDK2 network-boot flaw entry in product-security.json (pre-Secure Boot code execution) and the article's own linked Saltwater/Firestarter persistent-implant and recent European supermarket/blood-bank attack coverage.",
       "related_claims": [],
@@ -22567,7 +22567,7 @@
         "newness": 4,
         "credibility": 46.7,
         "composite": 29.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier found every lesson supported by the source.",
@@ -22833,7 +22833,7 @@
         "newness": 4,
         "credibility": 63.6,
         "composite": 28.54,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Existing entry 'WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE' already covers CVE-2026-129243 and the chain; this KEV listing only adds the CISA exploited confirmation.",
       "threat": "An unauthenticated remote attacker bypasses service-level role checks and invokes operations protected only by those checks.",
@@ -23235,7 +23235,7 @@
         "newness": 4,
         "credibility": 63.6,
         "composite": 27.64,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Existing archive entries such as 'CISA KEV: Zammad local privilege escalation to root exploited in the wild' cover the same pattern of a single KEV product advisory; no prior TYPO3 entry found.",
@@ -23414,7 +23414,7 @@
         "newness": 4,
         "credibility": 66.2,
         "composite": 27.43,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found lesson 2 claimed prompts cannot steer the policy layer and lesson 4 called vendor figures customer-reported; both were reworded to match the source.",
@@ -23498,7 +23498,7 @@
         "newness": 4,
         "credibility": 45.6,
         "composite": 27.34,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Third WHMCS security round this year; a standard SQL injection advisory.",
       "related_claims": [],
@@ -23817,7 +23817,7 @@
         "newness": 4,
         "credibility": 46.1,
         "composite": 26.82,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Many existing entries cover ARTEX, including 'Microsoft details ARTEX agent architecture and how defenders can spot it' and 'Microsoft says Storm-0940 used the ARTEX pentest framework against 2,250+ tenants'. This Register piece mostly restates Microsoft's Nov 25 blog and adds the named state groups.",
       "related_claims": [
@@ -24129,7 +24129,7 @@
         "newness": 4,
         "credibility": 53.2,
         "composite": 26.38,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Closest are existing entries on AI pentest frameworks (ARTEX, Cairn) and 'Scope AI security-agent access like any third-party pentester'; this repo is a smaller Spring-specific scanner with an MCP wrapper.",
       "related_claims": [],
@@ -24212,7 +24212,7 @@
         "newness": 4,
         "credibility": 45.3,
         "composite": 25.79,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Typical BLE authentication and replay flaws in embedded devices; one vendor and region.",
       "related_claims": [],
@@ -24274,7 +24274,7 @@
         "newness": 4,
         "credibility": 53.8,
         "composite": 25.57,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Routine Chrome in-the-wild zero-day advisories (8 in 2025).",
       "related_claims": [],
@@ -24361,7 +24361,7 @@
         "newness": 4,
         "credibility": 67.5,
         "composite": 25.52,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Salesforce's claim that AI finds vulnerabilities faster than engineers can fix them (product-security.json) states the same remediation-bottleneck thesis. Code-to-cloud mapping and auto-fix PRs are established features across CNAPP and ASPM vendors; the injected-security-context remediation claim in the ledger covers fix quality, which this post does not measure.",
@@ -24605,7 +24605,7 @@
         "newness": 4,
         "credibility": 45.8,
         "composite": 25.27,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found every claim supported; novelty 30 vs 28, kept the lower; relevance 20 vs 35, took 30.",
@@ -24760,7 +24760,7 @@
         "newness": 4,
         "credibility": 55.0,
         "composite": 24.85,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "No close match in data/*.json for Play Console policy; nearest mobile items are Check Point's fake AI apps sideloading malware (data/product-security.json). This is a compliance and privacy policy page, not a security finding.",
       "verified": false,
@@ -25779,7 +25779,7 @@
         "newness": 4,
         "credibility": 47.2,
         "composite": 23.08,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Socket's guide to hardening GitHub Actions in data/product-security.json (workflow lockfile or SHA pinning, movable tags) and prior Trivy/tj-actions impostor-commit coverage; the source is a sponsored webinar promo with no new technical claim.",
       "related_claims": [],
@@ -25957,7 +25957,7 @@
         "newness": 4,
         "credibility": 65.8,
         "composite": 22.87,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Existing entries on Wiz Blue Agent triage and a sponsored post on runtime context for vulnerability noise cover the same runtime-context marketing theme.",
       "related_claims": [],
@@ -26408,7 +26408,7 @@
         "newness": 4,
         "credibility": 48.1,
         "composite": 22.31,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier supported every detail; added the omitted CVSS 9.8 WatchGuard kernel bug (CVE-2026-98432) to the summary.",
@@ -26569,7 +26569,7 @@
         "newness": 4,
         "credibility": 45.6,
         "composite": 21.94,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "No close match for myColorado in data/*.json. Closest are generic breach reports in data/product-security.json such as 'Baker Tilly notifies clients of data breach at unnamed third-party provider'. Root cause is undisclosed, so there is no claim-level delta.",
       "verified": true,
@@ -26805,7 +26805,7 @@
         "newness": 4,
         "credibility": 46.7,
         "composite": 20.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found every claim supported; novelty 30 vs 20, kept the lower; relevance 18 vs 25, took 20.",
@@ -26881,7 +26881,7 @@
         "newness": 4,
         "credibility": 45.3,
         "composite": 19.79,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Reachability analysis and runtime SBOM ideas are long established; sponsored content with no method given.",
       "related_claims": [],
@@ -26942,7 +26942,7 @@
         "newness": 4,
         "credibility": 68.8,
         "composite": 19.12,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Imperva SSL Integration Center launch with DigiCert TLM and Keyfactor (August 2026); the CA/Browser Forum 47-day schedule (Ballot SC-081) is already well known. Nearest pool item: the eMudhra weak-key intermediate CA entry.",
       "related_claims": [],
@@ -27006,7 +27006,7 @@
         "newness": 4,
         "credibility": 53.6,
         "composite": 18.04,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Existing entries already cover this: SOCRadar's report that INC and The Gentlemen ransomware affiliates ran intrusions through AI agents, and the UK National Cyber Security Centre warning on AI-powered ransomware.",
@@ -27126,7 +27126,7 @@
         "newness": 4,
         "credibility": 55.0,
         "composite": 17.65,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "No directly comparable entry found; closest are generic breach-news entries in data/product-security.json (e.g. 'Baker Tilly notifies clients of data breach at unnamed third-party provider'). Source text is a 403 page, so no claim-level comparison is possible.",
       "verified": true,
@@ -27269,7 +27269,7 @@
         "newness": 4,
         "credibility": 66.7,
         "composite": 16.11,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Accurate extraction of a press announcement with no technique or finding.",
@@ -27493,7 +27493,7 @@
         "newness": 4,
         "credibility": 49.6,
         "composite": 12.94,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Willison's own October 2024 sqlite-rsync post (noted in the article update); archive.json has unrelated SQLite entries (compressed text history, Nuxt Content SQLite DoS) but none on remote snapshot copy.",
       "verified": true,
@@ -27922,7 +27922,7 @@
         "relevance": 0,
         "credibility": 63.8,
         "composite": 10.57,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -27981,7 +27981,7 @@
         "relevance": 0,
         "credibility": 63.8,
         "composite": 10.57,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -28040,7 +28040,7 @@
         "relevance": 0,
         "credibility": 63.8,
         "composite": 10.57,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -28099,7 +28099,7 @@
         "relevance": 0,
         "credibility": 63.8,
         "composite": 10.57,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -31092,7 +31092,7 @@
         "relevance": 0,
         "credibility": 50.2,
         "composite": 8.53,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "story_corroboration": [
         {
@@ -31745,7 +31745,7 @@
         "relevance": 0,
         "credibility": 47.5,
         "composite": 8.12,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -31798,7 +31798,7 @@
         "relevance": 0,
         "credibility": 47.2,
         "composite": 8.08,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -31851,7 +31851,7 @@
         "relevance": 0,
         "credibility": 47.2,
         "composite": 8.08,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -31904,7 +31904,7 @@
         "relevance": 0,
         "credibility": 47.2,
         "composite": 8.08,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -35689,7 +35689,7 @@
         "relevance": 0,
         "credibility": 40.0,
         "composite": 7.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {

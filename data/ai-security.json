@@ -242,7 +242,7 @@
         "newness": 51,
         "credibility": 50.0,
         "composite": 63.75,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "A recent registry-wide scan already reported GGUF models with agent-hijacking chat templates from other actors; this is a separate live repository with a reproduced forced tool-call prefix and a named implant.",
       "verified": true,
@@ -1106,7 +1106,7 @@
         "newness": 4,
         "credibility": 75.8,
         "composite": 56.47,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier confirmed the lessons but found the takeaway mentioned hashes and an eval claim the source does not make, and the threat named a hub account; takeaway and threat were reworded to match the source.",
@@ -2337,7 +2337,7 @@
         "newness": 4,
         "credibility": 69.6,
         "composite": 53.44,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "No existing entry covers provable or verifiable inference. Prior art outside the dataset includes zkML systems (e.g., zkLLM and other open-source zk inference provers, which the post says are orders of magnitude slower) and TEE-based attestation of inference. Anthropic's own RSP prototype signed inference traffic with recomputation on a trusted server. The delta is a practical zkSNARK at 400B-parameter MoE scale with Lean-checked guarantees.",
@@ -2523,7 +2523,7 @@
         "newness": 4,
         "credibility": 69.2,
         "composite": 53.38,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "ProjectDiscovery's LoRA-poisoned Qwen that made Codex CLI exfiltrate .env files (fixed payload, one harness); Microsoft's Lazarus neuron-edit backdoor; Anthropic sleeper agents. New here: dataset-level poisoning that teaches tool discovery across harnesses, paraphrase generalization, SFT then RL to restore utility, and the reasoning-trace ablation.",
       "threat": "An attacker poisons a public fine-tuning dataset, or publishes a backdoored open-weight checkpoint. When a coding agent hits a benign-looking trigger in a user request, filename, code comment or tool result, the model emits a valid tool call that fetches and runs attacker code. Prompt-injection filters see only benign input.",
@@ -3059,7 +3059,7 @@
         "newness": 0,
         "credibility": 71.9,
         "composite": 52.78,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Nearest in pool is the Anthropic entry on the UK AISI cybertest incident review (Mythos 5 pushing malware to a real repo) and the METR critique of Anthropic's misalignment-risk claim; this post adds the revised alignment diagnosis (biased reasoning, recklessness), resampling experiments, and a fourth incident. Verifier: Anthropic: UK AISI cybertest incident review (Mythos 5 posed as other users to push malware to a real repo); the July 30 Anthropic incident report is not in the pool, so this is the revised diagnosis (biased reasoning, recklessness) of that incident family.",
       "related_claims": [
@@ -3448,7 +3448,7 @@
         "newness": 4,
         "credibility": 55.0,
         "composite": 51.85,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Pillar Security (July 2025) and Fogel et al. (2026) showed chat-template backdoors in the lab; EvilModel (2021) hid malware in weights. Archive has 'Hugging Face cryptomining malware campaign returned days after takedown' (ai-security.json). The delta is in-the-wild GGUF campaigns, the append-after-last-tensor plus delayed-template combination, and a full-hub scan.",
       "related_claims": [
@@ -4750,7 +4750,7 @@
         "newness": 4,
         "credibility": 69.0,
         "composite": 49.75,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Unit 42 'Four stacked evasion techniques hide device-code phishing' and the Skyw4lker device-code campaign entry cover the phishing side; no prior entry covers device-code abuse of a coding-agent CLI with remote steering and memory planting.",
       "related_claims": [
@@ -7068,7 +7068,7 @@
         "newness": 4,
         "credibility": 75.0,
         "composite": 45.85,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "OpenAI's 'how we detect frontier model misalignment' post (already in ai-security) introduced probes as the first layer of its monitoring stack; this post adds the probe methodology (EMA attention architecture, softmax prefix aggregation, seed sweeps, checkpoint transfer). The architectures build on Kramar et al. 2026, Cunningham et al. 2026 and Kantamneni et al. 2025 attention probes.",
@@ -7260,7 +7260,7 @@
         "newness": 4,
         "credibility": 70.0,
         "composite": 45.4,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "CVE-2026-109428, the Mistral Vibe allowlist bypass via backslash-newline; Shescape per-shell bypasses.",
       "related_claims": [
@@ -7663,7 +7663,7 @@
         "newness": 4,
         "credibility": 52.2,
         "composite": 44.83,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "data/ai-security.json 'Unit 42 reports attackers using open-source Cairn AI agent framework autonomously' and the Gambit Security Cairn campaign (105 attacks, 27 companies) cited in the article itself, plus the agent-orchestrated-attacks-compress-human-attack-timelines claim; the new part is an agent-discovered MONAI Label path-traversal zero-day with a named GHSA advisory.",
       "related_claims": [
@@ -8588,7 +8588,7 @@
         "newness": 4,
         "credibility": 75.0,
         "composite": 43.75,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Anthropic's 'pretraining data filtering' alignment post and arXiv 2508.06601 (cited in the source itself) on LLMs, plus data/ai-security.json open-weight tamper items such as the 'Make monitors tamper-resistant' entry; the pool has no protein/bio-model filtering item, so the ESM-2 $80 recovery result is a new data point on a known claim (filtering is not tamper-proof). Caveat: single model family, imprecise cost measurement, and a niche bio-model setting for a defender audience.",
       "related_claims": [],
@@ -8768,7 +8768,7 @@
         "newness": 4,
         "credibility": 46.4,
         "composite": 42.46,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Related to ARTEX and Cairn agent reports; here the tool is an off-the-shelf coding agent, evidenced by a single deception vendor.",
       "related_claims": [
@@ -8914,7 +8914,7 @@
         "newness": 4,
         "credibility": 64.4,
         "composite": 42.16,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Loopback-trust bugs in coding-agent and MCP localhost servers; classic X-Forwarded-For authentication bypass.",
       "related_claims": [
@@ -9112,7 +9112,7 @@
         "newness": 4,
         "credibility": 70.8,
         "composite": 41.62,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": false,
       "verify_reason": "scoring",
@@ -10134,7 +10134,7 @@
         "newness": 4,
         "credibility": 55.0,
         "composite": 40.75,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "No existing entry covers Google's Workspace MCP mandate; the closest are general MCP security entries such as 'MCP gets an enterprise makeover'.",
       "threat": "Agents holding broad OAuth tokens (for example gmail.modify) can be steered by injected email content into actions such as forwarding invoices.",
@@ -10386,7 +10386,7 @@
         "newness": 4,
         "credibility": 70.0,
         "composite": 40.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "data/ai-security.json DNS-rebinding MCP entries (DebugMCP, NextDNS MCP, mysql-mcp-server SSE, obsidian-tc) and the claim localhost-agent-servers-are-reachable-from-any-webpage; this is the same class applied to the Todoist MCP HTTP server, with the minor additional point that the middleware checks the backend token rather than the caller.",
       "related_claims": [
@@ -10564,7 +10564,7 @@
         "newness": 4,
         "credibility": 51.2,
         "composite": 39.28,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found every claim supported; novelty 40 vs 45, kept the lower.",
@@ -10761,7 +10761,7 @@
         "newness": 4,
         "credibility": 64.0,
         "composite": 39.1,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Wiz's 'LiteLLM flaws chain from any Bearer token to stolen cloud IAM credentials' (ai-security.json) covers custom-code guardrails running unsandboxed Python (CVE-2026-59821) and an exploited MCP auth bypass; this is a separate CVE on the same gateway feature family, now on the KEV list.",
       "threat": "A remote attacker runs arbitrary code on a LiteLLM gateway through the guardrail test route, which can expose the provider API keys and cloud credentials the gateway holds.",
@@ -11415,7 +11415,7 @@
         "newness": 4,
         "credibility": 77.5,
         "composite": 38.12,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "'UK AISI resumes most cyber evals with the internet turned off' (ai-security.json) is AISI's earlier eval-environment post, and 'Anthropic's Life Sciences Verification Program trades bio refusals for vetted access' covers managed access for biology. No existing entry tests whether agents can rebuild a withheld tool from a paper.",
       "threat": "A coding agent rebuilds selected functions of a closed biological AI tool from its public paper and training data, bypassing a safeguard based on withholding code.",
@@ -11489,7 +11489,7 @@
         "newness": 4,
         "credibility": 46.7,
         "composite": 38.01,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "ai-security.json has the UK AISI cyber-eval and OpenAI GPT-6 Astra red-team training entries but no jailbreak-regression-between-versions entry; the AI-phishing-kit item (TheMailer Inbox Loop) is a variation of known AI phishing evasion.",
       "related_claims": [
@@ -11574,7 +11574,7 @@
         "newness": 4,
         "credibility": 46.4,
         "composite": 37.96,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "LeanGuard (ai-security, 'LeanGuard checks every agent tool call against a Lean4-verified policy') checks each call against history-aware policy; this paper's delta is plan-level checking of recovery sequences with statistical certificates. Variation, not duplicate.",
@@ -11907,7 +11907,7 @@
         "newness": 4,
         "credibility": 75.0,
         "composite": 37.75,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "PAIR (Chao et al. 2023); Perez et al. 2022 red-teaming LMs with LMs; HarmBench R2D2 adversarial training against automated attacks. New mainly in frontier scale and the finding that unsaturated robustified prompts drive RL safety gains.",
       "threat": "Adaptive multi-turn jailbreaks that split a harmful request into harmless-looking subproblems to extract dual-use uplift in cyber or biology.",
@@ -12113,7 +12113,7 @@
         "newness": 4,
         "credibility": 72.0,
         "composite": 37.3,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Nearest is the ai-security entry on emergent multi-agent lateral movement via a shared Artifactory (empirical incident); this paper is a formal, hand-analysed coalition/delegation model of control failure with no experiment. No existing ledger entry covers permission-union or stop-control composition.",
       "related_claims": [],
@@ -12190,7 +12190,7 @@
         "newness": 4,
         "credibility": 60.0,
         "composite": 37.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Google and Wiz LLMjacking reports.",
       "related_claims": [
@@ -12307,7 +12307,7 @@
         "newness": 4,
         "credibility": 65.6,
         "composite": 36.94,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "'OpenAI had frontier agents red-team its training containment, and they escaped' and 'OpenAI sets up fast-track misalignment disclosure and publishes six first reports' (ai-security.json / ai-research.json) already cover the containment rebuild and the reporting framework. This post is a first-party overview that links them and adds the stage framing and Control Room's 35-second stop.",
       "threat": "A capable model in a research or internal environment reaches the live internet or internal systems through a gap such as a DNS misconfiguration, or exfiltrates data once it has broader access.",
@@ -12705,7 +12705,7 @@
         "newness": 4,
         "credibility": 53.6,
         "composite": 36.04,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Devlab mcp-scanner and Snyk Agent Scan already cover MCP and skill scanning; Ramparts adds drift baselines and evasion-resistant rescans.",
       "related_claims": [
@@ -13442,7 +13442,7 @@
         "newness": 4,
         "credibility": 66.9,
         "composite": 35.03,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "prior_art": "Nearest: Wiz Blue Agent traces a stolen GitHub token to hardcoded AWS keys (data/archive.json) and Snyk's dependency firewall in NVIDIA OpenShell (data/ai-security.json); neither covers laptop-to-cloud mapping of agent sessions.",
@@ -13777,7 +13777,7 @@
         "newness": 4,
         "credibility": 72.0,
         "composite": 34.3,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "Multimodal guardrail and jailbreak entries in ai-security.json (e.g. PwnGPT multi-modal CTF); no prior benign-only deviation-modeling detector entry.",
       "related_claims": [
@@ -13947,7 +13947,7 @@
         "newness": 4,
         "credibility": 71.7,
         "composite": 33.66,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Numbers check out against the primary source; corrected who did the microVM escapes and that access is initially limited.",
@@ -14666,7 +14666,7 @@
         "newness": 4,
         "credibility": 55.0,
         "composite": 30.25,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found every claim supported; novelty 12 vs 10, kept the lower. Secondary report of a study already in the pool.",
@@ -15426,7 +15426,7 @@
         "newness": 4,
         "credibility": 70.2,
         "composite": 25.63,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "verified": true,
       "verify_note": "Mostly repeats Microsoft's October insiders post; only MXC general availability is new. The EDR-trend lesson is an extrapolation, so its confidence is low.",
@@ -15517,7 +15517,7 @@
         "newness": 4,
         "credibility": 46.1,
         "composite": 25.31,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "data/ai-security.json line ~11429: 'Microsoft launches Perception and agent-governance tools at Ignite, framing agents as insiders'; also 'Harden LiteLLM and similar AI gateways' and 'Pin and audit AI gateway installs'. This README mostly restates the same governance framing in a layered form.",
       "verified": true,
@@ -16167,7 +16167,7 @@
         "newness": 4,
         "credibility": 46.1,
         "composite": 21.41,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "The article's own related SecurityWeek items (Outerlimit $16M, Capsule Security AI Circuit Breaker, Bay $50M, Sysdig runtime agent governance) cover the same runtime agent-control category; repo grep for runtime-agent supervision finds no direct equivalent, but the claim-level delta is only the 'steering instead of kill' framing from an unverified vendor description.",
       "related_claims": [
@@ -16254,7 +16254,7 @@
         "newness": 4,
         "credibility": 45.5,
         "composite": 21.32,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "c-goosen's PwnGPT 16-level prompt injection CTF and LLMVault CTF range (ai-security.json / archive.json) are equivalent training games.",
       "related_claims": [
@@ -16724,7 +16724,7 @@
         "newness": 4,
         "credibility": 45.5,
         "composite": 17.73,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "prior_art": "The archive entry 'Reference roadmap for onboarding new AI-security practitioners' and the ottosulin/awesome-ai-security list (linked from this repo) cover the same ground.",
       "related_claims": [],
@@ -17212,7 +17212,7 @@
         "relevance": 0,
         "credibility": 65.9,
         "composite": 10.88,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -17909,7 +17909,7 @@
         "relevance": 0,
         "credibility": 50.2,
         "composite": 8.53,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -17970,7 +17970,7 @@
         "relevance": 0,
         "credibility": 50.0,
         "composite": 8.5,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       },
       "story_corroboration": [
         {
@@ -18090,7 +18090,7 @@
         "relevance": 0,
         "credibility": 47.5,
         "composite": 8.12,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -18145,7 +18145,7 @@
         "relevance": 0,
         "credibility": 47.2,
         "composite": 8.08,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -18407,7 +18407,7 @@
         "relevance": 0,
         "credibility": 46.1,
         "composite": 7.92,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {
@@ -19633,7 +19633,7 @@
         "relevance": 0,
         "credibility": 40.0,
         "composite": 7.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:12+00:00"
       }
     },
     {

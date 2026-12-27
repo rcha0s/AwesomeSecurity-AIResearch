@@ -1,0 +1,50 @@
+{
+  "resources": [
+    {
+      "id": "hf-harness-leaderboard",
+      "title": "Harness Leaderboard: which coding-agent harness for your open model",
+      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+      "kind": "leaderboard",
+      "stream": "harness-engineering",
+      "summary": "Ranks 25 coding-agent harnesses (Claude Code, Codex, Pi, OpenCode, Hermes Agent and others) by how well each runs the same open model at the same reasoning effort. It answers which harness to run a given open model in.",
+      "method": "Each run pins the model and its weights, the harness version and one reasoning effort, set through every harness's own option. Every harness gets three attempts per task on Terminal-Bench 2.1 and DeepSWE v1.1, run through Harbor on Hugging Face infrastructure; the headline score is the macro-average resolve rate with a 95% confidence interval. Harnesses it cannot tell apart share a rank, and a trial counts as a fail when the agent got access to the task's answer. Trial files, including trajectories, are published in a public bucket.",
+      "caveats": "The README frames it for open models and lists only the models named so far (GLM-5.3-Flash, DeepSeek-V4.1-Flash, Flint, Inkling 2 Mini, Qwen4 35B-A3B, Mistral 5 Nano Preview and the deprecated Ripple-65B-Preview). Each model is run at the effort levels stated for it (for example Flint at default and Inkling 2 Mini at max), so cells differ from model to model. Ripple-65B-Preview is deprecated: its results stay on the board but do not count in All models. Some DeepSeek-V4.1-Flash trials ran on servers a volunteer lent the board. DeepSWE mixes online and offline trials (it has run offline since 2026-10-23). The confirmed cheating count is a minimum, because some trajectories can be checked only in part. Runs are launched privately by the owner. In the v0.1.19 audit (19 December 2026), 636 of 114,658 scored trials had no nonempty public trajectory at the published path, and 566 of the 636 are trials of the deprecated Ripple model; the page shows a newer version (v0.1.22 in the README's thumbnail link). Every change to what the board shows gets a new version, so check its changelog before citing a rank.",
+      "maintainer": "Joel Niklaus (per the README), under the harness-hub org",
+      "added": "2026-12-23",
+      "checked": "2026-12-23",
+      "sources": [
+        {
+          "title": "Harness Leaderboard README (Hugging Face Space)",
+          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+        },
+        {
+          "title": "Harness Leaderboard (Hugging Face Space)",
+          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "hf-harness-lens",
+      "title": "Harness Lens: what each coding-agent harness does",
+      "url": "https://huggingface.co/spaces/harness-hub/harness-lens",
+      "kind": "dictionary",
+      "stream": "harness-engineering",
+      "summary": "A dictionary that compares coding-agent harnesses on system prompts, tools, edit formats, context compaction, subagents, permissions, project instructions, extensibility and model providers. It answers what a harness does, where the Harness Leaderboard answers how well it scores.",
+      "method": "Every claim links to exact source lines at a pinned commit, and a checker verifies those links. Views include a matrix, one page per harness, a side-by-side compare, verbatim prompts and a compaction calculator.",
+      "caveats": "The Harness Leaderboard README says it covers every leaderboard harness except fx, but the Lens README counted 17 harnesses when it was written, so check coverage for the harness you care about. It describes what a harness is configured to do, not how well it performs.",
+      "maintainer": "Not stated in its README; hosted under the harness-hub org",
+      "added": "2026-12-23",
+      "checked": "2026-12-23",
+      "sources": [
+        {
+          "title": "Harness Lens README (Hugging Face Space)",
+          "url": "https://huggingface.co/spaces/harness-hub/harness-lens/blob/main/README.md"
+        },
+        {
+          "title": "Harness Leaderboard README, on its companion Harness Lens",
+          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md"
+        }
+      ]
+    }
+  ]
+}

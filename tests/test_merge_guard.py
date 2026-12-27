@@ -93,6 +93,7 @@ REFUSED = [
     "data/cluster_keywords.yaml",
     "data/sources.json",
     "data/source_proposals.json",
+    "data/resources.json",  # the curated standing resources list: only a reviewed PR may change it
     "data/interests.yaml",
     "data/source_blocklist.json",
     "data/candidates.json",
@@ -188,6 +189,18 @@ def test_display_neutralises_markup_and_control_chars():
 
 
 # ---------------------------------------------------------------- renames and deletions
+
+
+@pytest.mark.parametrize("status", ["A", "M", "D"])
+def test_a_scan_pr_cannot_add_change_or_delete_the_resources_file(status):
+    new = "000000" if status == "D" else "100644"
+    api_status = {"A": "added", "M": "modified", "D": "removed"}[status]
+    path = "data/resources.json"
+    v = mg.evaluate(
+        make_pr(), [api(path, api_status), api("docs/index.html")],
+        [mod(path, status, new=new), mod("docs/index.html")], REPO, SHA,
+    )  # fmt: skip
+    assert not v.ok and any(path in r for r in v.reasons)
 
 
 def test_rename_out_of_scripts_is_refused():

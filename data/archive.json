@@ -42971,6 +42971,81 @@
     "grounding_score": 1.0
   },
   {
+    "candidate_id": "ai-for-science-expands-to-foundations-and-resear-ea6046e123",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "related_claims": [],
+    "title": "Anthropic expands AI for Science credits to 20 foundations and institutions",
+    "summary": "Anthropic is giving free Claude credits through 20 science funders, research institutions and projects, including the Sloan and Simons foundations, the US National Science Foundation, the Space Telescope Science Institute and the Broad Institute's gnomAD. The post also mentions the Model Hardware Standard, a specification for agents to operate lab instruments that is in research preview, and the Allen Institute's agent teams for data analysis. It is a program announcement with no technical detail or results.",
+    "lessons": [
+      {
+        "point": "The expansion is mainly a free Claude credits program, given through partner organizations and to six named research projects, rather than new tooling.",
+        "excerpt": "which gives free Claude credits to researchers working on high-impact scientific projects",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Anthropic and a research partner built the Model Hardware Standard, a shared specification for AI agents to operate lab instruments, currently in research preview; the post gives no technical detail.",
+        "excerpt": "a shared specification that lets AI agents safely operate lab instruments",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The Allen Institute is said to use teams of AI agents to cut data analysis from months to hours, a claim the post does not support with any measurement.",
+        "excerpt": "The institute is building teams of AI agents to analyze that data, turning months of manual analysis into hours.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A funding and partnership announcement with nothing to change in a harness, apart from noting the Model Hardware Standard for agents that drive physical instruments.",
+    "tags": [
+      "anthropic",
+      "ai-for-science",
+      "program-announcement",
+      "lab-automation"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Watch the Model Hardware Standard if agents control lab equipment",
+      "detail": "Nothing to adopt from this post itself. If you build agents that drive physical instruments, follow the Model Hardware Standard research preview for its permission and safety model once details are published."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 10,
+      "newness": 4,
+      "credibility": 67.5,
+      "composite": 18.62,
+      "scored_at": "2026-11-26T17:46:17+00:00"
+    },
+    "verified": true,
+    "verify_note": "Verifier upheld lessons; some credits also go directly to six named projects, not only through partners.",
+    "prior_art": "Earlier pool entries on Anthropic science and partnership announcements (Claude-driven drug development partnerships, the partnerships index) and the original May 2025 AI for Science program launch; this is an expansion of the same program.",
+    "article_url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-10",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/ai-for-science-expands-to-foundations-and-resear-ea6046e123.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-news",
+    "source_rank": 67.5,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic News",
+    "source_url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+    "id": "anthropic-expands-ai-for-science-credits-to-20-f-1d085f3ad9",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
     "candidate_id": "how-to-give-claude-unlimited-usage-105fdb2030",
     "topic": "ai-research",
     "domain": "air.agents",

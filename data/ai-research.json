@@ -297,7 +297,7 @@
         "newness": 4,
         "credibility": 73.2,
         "composite": 53.98,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier confirmed every number; caveat: the objective-framing intervention ran on one model (GPT-6.1 Sol), not all six.",
@@ -560,7 +560,7 @@
         "newness": 4,
         "credibility": 67.9,
         "composite": 50.19,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "GitHub Scientist-style production shadowing (cited by the source) and Bun's Zig-to-Rust port; no equivalent in data/ for production-traffic shadow verification with fingerprinted diffs driving agent fix loops.",
       "related_claims": [
@@ -1106,7 +1106,7 @@
         "newness": 4,
         "credibility": 73.2,
         "composite": 47.98,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "prior_art": "The pool already covers when to trigger compaction (a model-invoked compaction tool with a fire/hold rubric), encrypted Codex compaction and compaction as an injection path. This adds large-scale cost data and a background, non-blocking compaction method.",
@@ -1440,7 +1440,7 @@
         "newness": 4,
         "credibility": 70.8,
         "composite": 47.02,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": false,
       "verify_reason": "scoring",
@@ -1614,7 +1614,7 @@
         "newness": 1,
         "credibility": 75.0,
         "composite": 46.6,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Verifier supported all claims; the ranking inversion is shown in simulation, and the accepted-hacks result is cited from OpenAI's earlier obfuscation paper, not new here. Verifier novelty 62; kept 62.",
@@ -2184,7 +2184,7 @@
         "newness": 4,
         "credibility": 69.4,
         "composite": 45.01,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": false,
       "verify_reason": "scoring",
@@ -2603,7 +2603,7 @@
         "newness": 1,
         "credibility": 70.2,
         "composite": 43.78,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Verifier upheld lessons 1, 2 and 4; lesson 3 overstated the source and was reworded to what it reports (novelty 40 vs 70, lower kept).",
@@ -2775,7 +2775,7 @@
         "newness": 1,
         "credibility": 75.0,
         "composite": 43.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "prior_art": "Earlier METR reviews of Anthropic Risk Reports and pre-deployment evaluator access (UK/US AISI); first described resident-examiner style embedding at a frontier lab.",
@@ -3285,7 +3285,7 @@
         "newness": 4,
         "credibility": 69.3,
         "composite": 41.39,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "prior_art": "Eugene Yan's audit of eval graders (do-nothing agent, adversarial agent, pass^k), existing claims on separate graders and harness effects.",
@@ -3672,7 +3672,7 @@
         "newness": 4,
         "credibility": 80.0,
         "composite": 40.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "Anthropic Tool Search and Cursor's deferred MCP tool loading, already captured in data/claims.json (loading tool definitions only when needed) and an ai-research.json tool-search entry.",
       "related_claims": [
@@ -3764,7 +3764,7 @@
         "newness": 1,
         "credibility": 70.8,
         "composite": 39.37,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "OpenAI 'Scientific computing in the age of agentic AI' (ai-research corpus); Anthropic's earlier 'vibe physics' and nine-loop N=4 posts. This post is mostly a first-person case study and is less about methodology. Verifier's closest: OpenAI 'Scientific computing in the age of agentic AI'; Anthropic 'vibe physics'.",
       "verified": true,
@@ -4009,7 +4009,7 @@
         "newness": 1,
         "credibility": 75.0,
         "composite": 38.5,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Verifier: lessons are what the post states; the 39% gain, $100,000 savings and identical regeneration are Microsoft's unsupported self-reports, and no Copilot results are given.",
@@ -4094,7 +4094,7 @@
         "newness": 4,
         "credibility": 68.8,
         "composite": 38.32,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "Anthropic's multi-agent research system / vulnerability-finding multiagent post (cited in the source itself) and existing multi-agent entries in ai-security.json; the post's contribution is a small-model RL tutorial with a matched-budget framing, mostly an educational restatement.",
       "related_claims": [
@@ -4567,7 +4567,7 @@
         "newness": 4,
         "credibility": 55.0,
         "composite": 36.25,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "The ai-research entry 'Anthropic describes presenting MCP servers as code APIs to save tokens' already covers the Code Mode idea; Skills, Events and Apps extensions are the new part.",
       "related_claims": [
@@ -5386,7 +5386,7 @@
         "newness": 1,
         "credibility": 75.0,
         "composite": 34.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "prior_art": "This is the March 2025 paper itself (arXiv 2503.10965), widely known since; resurfaced only by a sitemap lastmod change.",
@@ -5494,7 +5494,7 @@
         "newness": 4,
         "credibility": 70.0,
         "composite": 34.0,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": false,
       "verify_reason": "scoring",
@@ -6453,7 +6453,7 @@
         "newness": 4,
         "credibility": 65.3,
         "composite": 33.3,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "prior_art": "OpenAI proposes US-led international technical standards for frontier AI; perplexity as the shared metric is the new element.",
@@ -6995,7 +6995,7 @@
         "newness": 1,
         "credibility": 72.5,
         "composite": 32.12,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "Pool entry 'Anthropic embeds METR with employee-like access, but keeps control of what counts as redactable' covers the same embedded-evaluator model; the new detail is a commercial, lab-funded partner and the $1B commitment. Verifier: Existing external pre-deployment testing by UK AISI/US CAISI and METR, plus Anthropic's 'We Must Pace the Frontier' commitment and Advanced AI Framework. What is new is the insider-access, lab-funded commercial evaluator at $1B scale.",
       "verified": true,
@@ -7527,7 +7527,7 @@
         "newness": 4,
         "credibility": 72.5,
         "composite": 30.48,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found every claim supported; novelty 22 vs 35, kept the lower; relevance 22 vs 50, took the midpoint-ish 40.",
@@ -7754,7 +7754,7 @@
         "newness": 4,
         "credibility": 60.0,
         "composite": 29.5,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "Nearest is measure-speedups-with-repeated-trials (claim ledger) and constrained-decoding-for-structured-output; restricting scoring to valid answers is a variation. No existing entry on agent swarms doing inference optimization found.",
       "related_claims": [
@@ -7989,7 +7989,7 @@
         "newness": 4,
         "credibility": 65.9,
         "composite": 28.88,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "ai-research.json 'Anthropic funds Accenture's Faculty as an embedded evaluator with employee-level access' (same concept, same 'no standards yet' point); OpenAI's version adds named assessors and concrete protocols (on-site, attestation, redaction).",
       "related_claims": [],
@@ -8117,7 +8117,7 @@
         "newness": 4,
         "credibility": 69.9,
         "composite": 27.98,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier found every lesson supported by the source.",
@@ -8279,7 +8279,7 @@
         "newness": 4,
         "credibility": 67.2,
         "composite": 27.58,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "Generic responsible-AI and agent-audit-trail guidance; nearest ledger claim is score-evals-on-groundedness-not-headline-f1. No measured results in the post, only interview themes and benchmark proposals.",
       "related_claims": [
@@ -8726,7 +8726,7 @@
         "newness": 4,
         "credibility": 65.2,
         "composite": 25.78,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "No GPT-6 protein-design entry in the pool; nearest is ai-security.json 'UK AISI: undoing protein-model training-data filtering costs about $80' (adjacent bio-model topic, not the same claim). Earlier protein-design work such as RFdiffusion is the external baseline.",
       "verified": true,
@@ -9023,7 +9023,7 @@
         "newness": 4,
         "credibility": 68.1,
         "composite": 24.71,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Numbers and attributions check out; the long-run finding is for DeepSeek V4.1 Flash only.",
@@ -9267,7 +9267,7 @@
         "newness": 4,
         "credibility": 66.2,
         "composite": 24.43,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Lessons are supported by the source; the guardrails-first point was softened and the human-labeled judge set is marked as the tracker's suggestion.",
@@ -9430,7 +9430,7 @@
         "newness": 4,
         "credibility": 65.5,
         "composite": 24.32,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Verifier found every claim supported (vendor-reported numbers); novelty 15 vs 15.",
@@ -9513,7 +9513,7 @@
         "newness": 4,
         "credibility": 64.8,
         "composite": 24.22,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "On-demand loading is already covered by the 'load-tool-definitions-on-demand' claim and skills tooling entries; KDNA applies the same idea to authored judgment files.",
       "related_claims": [],
@@ -9942,7 +9942,7 @@
         "newness": 4,
         "credibility": 60.0,
         "composite": 23.5,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "Existing score-evals-on-groundedness-not-headline-f1 and benchmark-category-labels-can-mask-conflated-capabilities already argue against single headline numbers; this post adds an RPG-style framing but no evidence.",
       "related_claims": [
@@ -10433,7 +10433,7 @@
         "newness": 0,
         "credibility": 72.5,
         "composite": 22.88,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "The same paper (Tamkin et al., Dec 2023); BBQ, CrowS-Pairs and counterfactual fairness evals.",
       "verified": true,
@@ -10561,7 +10561,7 @@
         "newness": 1,
         "credibility": 69.3,
         "composite": 22.64,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "prior_art": "No close entries on drug development or life-sciences agent case studies; off-thesis for this tracker.",
@@ -10986,7 +10986,7 @@
         "newness": 4,
         "credibility": 55.0,
         "composite": 21.25,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "Nearest existing entry: Anthropic Fellows finding that Claude agent teams rarely catch a teammate told to sabotage (ai-security.json). Cannot judge delta because the body of this post was not captured.",
       "related_claims": [],
@@ -11129,7 +11129,7 @@
         "newness": 4,
         "credibility": 70.8,
         "composite": 21.22,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Independent verifier supported the claims; corrected the license (CC BY-NC for the other models) and narrowed the speed claim to the CPU streaming benchmark.",
@@ -11803,7 +11803,7 @@
         "newness": 4,
         "credibility": 68.8,
         "composite": 20.32,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "The ai-research entry 'Check GPU clocks before trusting local inference benchmarks' covers the same caution about local benchmark validity; no existing entry covers this dashboard.",
       "related_claims": [
@@ -12305,7 +12305,7 @@
         "newness": 4,
         "credibility": 49.2,
         "composite": 19.18,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "No equivalent entry on datasette-charts. Closest in spirit is the claim 'verify-end-to-end-as-a-user', though this is a thin anecdote and not a method write-up.",
       "related_claims": [],
@@ -12856,81 +12856,6 @@
       "grounding_score": 1.0
     },
     {
-      "candidate_id": "ai-for-science-expands-to-foundations-and-resear-ea6046e123",
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "related_claims": [],
-      "title": "Anthropic expands AI for Science credits to 20 foundations and institutions",
-      "summary": "Anthropic is giving free Claude credits through 20 science funders, research institutions and projects, including the Sloan and Simons foundations, the US National Science Foundation, the Space Telescope Science Institute and the Broad Institute's gnomAD. The post also mentions the Model Hardware Standard, a specification for agents to operate lab instruments that is in research preview, and the Allen Institute's agent teams for data analysis. It is a program announcement with no technical detail or results.",
-      "lessons": [
-        {
-          "point": "The expansion is mainly a free Claude credits program, given through partner organizations and to six named research projects, rather than new tooling.",
-          "excerpt": "which gives free Claude credits to researchers working on high-impact scientific projects",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Anthropic and a research partner built the Model Hardware Standard, a shared specification for AI agents to operate lab instruments, currently in research preview; the post gives no technical detail.",
-          "excerpt": "a shared specification that lets AI agents safely operate lab instruments",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The Allen Institute is said to use teams of AI agents to cut data analysis from months to hours, a claim the post does not support with any measurement.",
-          "excerpt": "The institute is building teams of AI agents to analyze that data, turning months of manual analysis into hours.",
-          "confidence": 0.4,
-          "grounded": true
-        }
-      ],
-      "takeaway": "A funding and partnership announcement with nothing to change in a harness, apart from noting the Model Hardware Standard for agents that drive physical instruments.",
-      "tags": [
-        "anthropic",
-        "ai-for-science",
-        "program-announcement",
-        "lab-automation"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Watch the Model Hardware Standard if agents control lab equipment",
-        "detail": "Nothing to adopt from this post itself. If you build agents that drive physical instruments, follow the Model Hardware Standard research preview for its permission and safety model once details are published."
-      },
-      "scores": {
-        "novelty": 15,
-        "relevance": 10,
-        "newness": 1,
-        "credibility": 67.5,
-        "composite": 17.88,
-        "scored_at": "2026-12-27T00:15:11+00:00"
-      },
-      "verified": true,
-      "verify_note": "Verifier upheld lessons; some credits also go directly to six named projects, not only through partners.",
-      "prior_art": "Earlier pool entries on Anthropic science and partnership announcements (Claude-driven drug development partnerships, the partnerships index) and the original May 2025 AI for Science program launch; this is an expansion of the same program.",
-      "article_url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-10",
-      "published": "2026-10-28",
-      "raw_path": "data/_raw/ai-for-science-expands-to-foundations-and-resear-ea6046e123.txt",
-      "discovered_via": "sitemap",
-      "source_id": "research_index:https-www-anthropic-com-news",
-      "source_rank": 67.5,
-      "source_topics": [
-        "ai-research",
-        "ai-security"
-      ],
-      "source_name": "Anthropic News",
-      "source_url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
-      "id": "anthropic-expands-ai-for-science-credits-to-20-f-1d085f3ad9",
-      "retrieved_at": "2026-10-29T16:50:31+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "hebbia-sees-improvements-in-financial-research-w-b38b6098c8",
       "topic": "ai-research",
       "domain": "air.models",
@@ -13460,7 +13385,7 @@
         "newness": 1,
         "credibility": 70.0,
         "composite": 16.15,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "verified": true,
       "verify_note": "Verifier: every figure matches the source; nearly irrelevant to builders. Verifier novelty 40; kept 10.",
@@ -14106,7 +14031,7 @@
         "newness": 4,
         "credibility": 49.6,
         "composite": 14.44,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "No close entry in the data files on AI prose homogenization; closest are general model-output-quality posts, none on stylistic de-individualization.",
       "verified": false,
@@ -14224,7 +14149,7 @@
         "newness": 4,
         "credibility": 60.0,
         "composite": 13.9,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "None in the ledger; no entry on AI-policy or political calls for a pause.",
       "related_claims": [],
@@ -14514,7 +14439,7 @@
         "newness": 4,
         "credibility": 60.0,
         "composite": 12.7,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "No close entry found in data/ai-research.json, ai-security.json, product-security.json or archive.json; the post is an opinion with no claim-level content to compare.",
       "verified": true,
@@ -14758,7 +14683,7 @@
         "newness": 4,
         "credibility": 60.0,
         "composite": 11.2,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "No related entry found in the data files; off-thesis physics opinion.",
       "verified": true,
@@ -14876,7 +14801,7 @@
         "newness": 4,
         "credibility": 49.2,
         "composite": 10.78,
-        "scored_at": "2026-12-27T00:15:11+00:00"
+        "scored_at": "2026-12-27T00:27:13+00:00"
       },
       "prior_art": "No existing entry for datasette-mcp; the release note makes no new claim.",
       "related_claims": [],
