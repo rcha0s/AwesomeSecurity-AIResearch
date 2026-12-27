@@ -276,8 +276,14 @@ Evidence, newest first:
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions."
 - supports: [Anthropic Engineering: effective harnesses for long running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26) "In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file."
 
-## New research, last 30 days (3)
+## New research, last 30 days (5)
 
+- **[Osmani: give Claude Code a target and make it prove the result](https://x.com/addyosmani/status/2136723307953262903)** · 2026-12-25 · Addy Osmani on X
+  Hand over an outcome with a number, then have a second agent try to break the answer before you read it.
+  Try: Add a prove-it-wrong step to your review loop. Pick one critical service, since two agents cost more than one. Have one subagent list its bugs, then have a fresh subagent try to disprove each by running the code. Keep only findings that come with the command that shows them, and count how many the second agent removed.
+- **[Claude Code's creator runs agents in the cloud and lets them self-check](https://x.com/bcherny/status/2135821781680509089)** · 2026-12-23 · Boris Cherny on X
+  Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.
+  Try: Add a verify skill and a security note to one repo. Pick one repo. Add a skill named verify that starts the app and checks one real user path. Add docs/SECURITY.md with what you protect and what you accept. Then give the agent one real bug and see whether it runs the check without being told.
 - **[OpenAI models write and tune inference kernels for new Etched chips](https://openai.com/index/faster-inference-with-etched)** · 2026-12-18 · OpenAI Blog
   Agents that test and check outputs against a reference can tune low-level code for new hardware, but these numbers are vendor-reported.
   Try: Gate agent-written kernels on a reference match and a hardware ceiling. When using an agent to optimize kernels, give it the hardware documentation, a measured benchmark loop, a correctness gate against the reference output (the post reports cosine similarity above 0.999 and KL divergence of 0.015 or less) and a roofline estimate as the target. Repeat timing runs before accepting a gain.

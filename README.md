@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--27-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-26-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--27-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-31-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -22,6 +22,7 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 
 1. **[A no-LLM install guard stopped every risky coding-agent package install](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-no-llm-install-guard-stopped-every-risky-codin-25a744435f#week)** · _AI Security · Dec 14, 2026_
 2. **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week)** · _AI Research · Dec 21, 2026_
+3. **[Study finds no detectable gain from expert personas in AI code review](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=study-finds-no-detectable-gain-from-expert-perso-3fd546728d#week)** · _Product Security · Dec 19, 2026_
 
 ## Biggest this week
 
@@ -35,8 +36,8 @@ _Most covered in the last 7 days; single-outlet patch notices are left out._
 
 _The last 7 days, most covered first._
 
-1. **[OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week)** · _AI Security · Dec 21, 2026 · 2 sources_
-2. **[OpenAI draft safety cases for RL training allow no chain-of-thought in graders](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week)** · _AI Security · Dec 22, 2026 · 2 sources_
+1. **[OpenAI draft safety cases for RL training allow no chain-of-thought in graders](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week)** · _AI Security · Dec 22, 2026 · 2 sources_
+2. **[OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week)** · _AI Security · Dec 21, 2026 · 2 sources_
 3. **[Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week)** · _Product Security · Dec 22, 2026 · 2 sources_
 
 ## Claim changes

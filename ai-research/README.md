@@ -2,7 +2,7 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_1 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [123 held for review](../REVIEW.md)._
+_4 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [123 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -97,10 +97,23 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Agents & Harnesses | 1 |
+| Work Efficiency | 2 |
+| Agents & Harnesses | 2 |
+
+## Work Efficiency
+
+- **[Claude Code's creator runs agents in the cloud and lets them self-check](work-efficiency/2026-12-claude-code-s-creator-runs-agents-in-the-cloud-and-lets-them.md)** · composite **60.35** · Dec 23, 2026  
+  Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.  
+  _[Boris Cherny on X](https://x.com/bcherny/status/2135821781680509089)_
+- **[Osmani: give Claude Code a target and make it prove the result](work-efficiency/2026-12-osmani-give-claude-code-a-target-and-make-it-prove-the-resul.md)** · composite **57.2** · Dec 25, 2026  
+  Hand over an outcome with a number, then have a second agent try to break the answer before you read it.  
+  _[Addy Osmani on X](https://x.com/addyosmani/status/2136723307953262903)_
 
 ## Agents & Harnesses
 
+- **[NVIDIA turns public agent skills into tested training tasks for agents](agents/2026-12-nvidia-turns-public-agent-skills-into-tested-training-tasks.md)** · composite **60.14** · Dec 19, 2026  
+  Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.  
+  _[arXiv](https://arxiv.org/abs/2612.31936)_
 - **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](agents/undated-anthropic-reports-its-researchers-agent-spend-grew-about-100.md)** · composite **45.22** · Dec 21, 2026  
   Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.  
   _[Anthropic Research](https://www.anthropic.com/research/ai-changing-ai-research)_
