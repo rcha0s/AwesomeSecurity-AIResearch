@@ -30094,13 +30094,13 @@
     {
       "topic": "ai-research",
       "tag": "coding-agents",
-      "count": 35,
-      "recent": 15,
+      "count": 36,
+      "recent": 16,
       "baseline": 3.4,
       "state": "rising",
-      "excess": 11.6,
-      "momentum": 11.6,
-      "sources": 19,
+      "excess": 12.6,
+      "momentum": 12.6,
+      "sources": 20,
       "first_seen": "2026-07-21",
       "last_seen": "2026-12-25",
       "members": [
@@ -30108,6 +30108,12 @@
           "title": "Osmani: give Claude Code a target and make it prove the result",
           "url": "https://x.com/addyosmani/status/2136723307953262903",
           "date": "2026-12-25",
+          "fresh": true
+        },
+        {
+          "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
+          "url": "https://x.com/bcherny/status/2135821781680509089",
+          "date": "2026-12-23",
           "fresh": true
         },
         {
@@ -30318,155 +30324,14 @@
     },
     {
       "topic": "ai-research",
-      "tag": "opinion",
-      "count": 21,
-      "recent": 10,
-      "baseline": 1.9,
-      "state": "rising",
-      "excess": 8.1,
-      "momentum": 8.1,
-      "sources": 10,
-      "first_seen": "2026-10-25",
-      "last_seen": "2026-12-19",
-      "members": [
-        {
-          "title": "Nathan Lambert criticizes Anthropic's planned blocks on LLM pretraining research",
-          "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
-          "date": "2026-12-19",
-          "fresh": true
-        },
-        {
-          "title": "Neel Nanda says a future, worse AI incident could trigger backlash regulation",
-          "url": "https://x.com/NeelNanda5/status/2134317755100803489",
-          "date": "2026-12-19",
-          "fresh": true
-        },
-        {
-          "title": "Theo says Astra 6.3 reshuffled his December 2026 model tier list",
-          "url": "https://www.youtube.com/watch?v=B8VvqTBBnYE",
-          "date": "2026-12-16",
-          "fresh": true
-        },
-        {
-          "title": "Daniel Miessler says software factories should add consistency without removing creativity",
-          "url": "https://x.com/DanielMiessler/status/2130455251295912369",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "Hacker News thread debates whether AI executives mean their danger warnings",
-          "url": "https://news.ycombinator.com/item?id=50822944",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "Theo says GPT 6.2 models over-engineer coding tasks severely",
-          "url": "https://www.youtube.com/watch?v=z2m8RI1upl4",
-          "date": "2026-12-08",
-          "fresh": true
-        },
-        {
-          "title": "@realWeZZard says reviewing agent-written code is how you build evals",
-          "url": "https://x.com/realWeZZard/status/2129810698972914110",
-          "date": "2026-12-07",
-          "fresh": true
-        },
-        {
-          "title": "@tunguz argues a 10% model gain is large at the frontier",
-          "url": "https://x.com/tunguz/status/2129687612701253817",
-          "date": "2026-12-06",
-          "fresh": true
-        },
-        {
-          "title": "Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets",
-          "url": "https://x.com/DanielMiessler/status/2126445743003300174",
-          "date": "2026-11-27",
-          "fresh": true
-        },
-        {
-          "title": "@realWeZZard argues Alibaba should build a personal agent on Xianyu marketplace data",
-          "url": "https://x.com/realWeZZard/status/2126299648436678930",
-          "date": "2026-11-27",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
-          "url": "https://www.philschmid.de/mcp-2027",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "Jack Despain Zhou laments Claude's recognizable voice flattening writing everywhere",
-          "url": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "Drew Breunig argues models fill every prompt gap with the average output",
-          "url": "https://www.dbreunig.com/2026/11/24/using-ai-without-losing-your-humanity.html",
-          "date": "2026-11-24",
-          "fresh": false
-        },
-        {
-          "title": "Simon Willison names three coding-agent inflection points since November 2025",
-          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-          "date": "2026-11-24",
-          "fresh": false
-        },
-        {
-          "title": "Google posts a Kent Walker and Walter Isaacson talk on creativity",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson/",
-          "date": "2026-11-19",
-          "fresh": false
-        },
-        {
-          "title": "A former Meta engineer argues AI coding makes codebases fragile",
-          "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/",
-          "date": "2026-11-10",
-          "fresh": false
-        },
-        {
-          "title": "Addy Osmani argues that working with coding agents is a management job",
-          "url": "https://x.com/addyosmani/status/2119332146485891501",
-          "date": "2026-11-08",
-          "fresh": false
-        },
-        {
-          "title": "Theo endorses a quick guide on which coding-agent harness to use",
-          "url": "https://x.com/theo/status/2119329490568691717",
-          "date": "2026-11-08",
-          "fresh": false
-        },
-        {
-          "title": "@_rybaz argues agent solutions alone do not make a good business",
-          "url": "https://x.com/_rybaz/status/2117660118682923408",
-          "date": "2026-11-03",
-          "fresh": false
-        },
-        {
-          "title": "Daniel Miessler frames AI work as hill-climbing against ideal-state evals",
-          "url": "https://danielmiessler.com/blog/general-hill-climbing",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "Daniel Miessler argues harnesses should describe what you want, not steps",
-          "url": "https://danielmiessler.com/blog/models-how-harnesses-what",
-          "date": "2026-10-25",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "claude-code",
-      "count": 26,
-      "recent": 10,
+      "count": 27,
+      "recent": 11,
       "baseline": 2.8,
       "state": "rising",
-      "excess": 7.2,
-      "momentum": 7.2,
-      "sources": 17,
+      "excess": 8.2,
+      "momentum": 8.2,
+      "sources": 18,
       "first_seen": "2026-06",
       "last_seen": "2026-12-25",
       "members": [
@@ -30480,6 +30345,12 @@
           "title": "Theo's video shares ways to spend Claude's temporary 2x usage window",
           "url": "https://www.youtube.com/watch?v=vndWIXZtD1A",
           "date": "2026-12-24",
+          "fresh": true
+        },
+        {
+          "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
+          "url": "https://x.com/bcherny/status/2135821781680509089",
+          "date": "2026-12-23",
           "fresh": true
         },
         {
@@ -30624,6 +30495,147 @@
           "title": "Omnigent is an open-source meta-harness over Claude Code, Codex, Cursor",
           "url": "https://github.com/omnigent-ai/omnigent",
           "date": "2026-06",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "opinion",
+      "count": 21,
+      "recent": 10,
+      "baseline": 1.9,
+      "state": "rising",
+      "excess": 8.1,
+      "momentum": 8.1,
+      "sources": 10,
+      "first_seen": "2026-10-25",
+      "last_seen": "2026-12-19",
+      "members": [
+        {
+          "title": "Nathan Lambert criticizes Anthropic's planned blocks on LLM pretraining research",
+          "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Neel Nanda says a future, worse AI incident could trigger backlash regulation",
+          "url": "https://x.com/NeelNanda5/status/2134317755100803489",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Theo says Astra 6.3 reshuffled his December 2026 model tier list",
+          "url": "https://www.youtube.com/watch?v=B8VvqTBBnYE",
+          "date": "2026-12-16",
+          "fresh": true
+        },
+        {
+          "title": "Daniel Miessler says software factories should add consistency without removing creativity",
+          "url": "https://x.com/DanielMiessler/status/2130455251295912369",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "Hacker News thread debates whether AI executives mean their danger warnings",
+          "url": "https://news.ycombinator.com/item?id=50822944",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "Theo says GPT 6.2 models over-engineer coding tasks severely",
+          "url": "https://www.youtube.com/watch?v=z2m8RI1upl4",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "@realWeZZard says reviewing agent-written code is how you build evals",
+          "url": "https://x.com/realWeZZard/status/2129810698972914110",
+          "date": "2026-12-07",
+          "fresh": true
+        },
+        {
+          "title": "@tunguz argues a 10% model gain is large at the frontier",
+          "url": "https://x.com/tunguz/status/2129687612701253817",
+          "date": "2026-12-06",
+          "fresh": true
+        },
+        {
+          "title": "Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets",
+          "url": "https://x.com/DanielMiessler/status/2126445743003300174",
+          "date": "2026-11-27",
+          "fresh": true
+        },
+        {
+          "title": "@realWeZZard argues Alibaba should build a personal agent on Xianyu marketplace data",
+          "url": "https://x.com/realWeZZard/status/2126299648436678930",
+          "date": "2026-11-27",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
+          "url": "https://www.philschmid.de/mcp-2027",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Jack Despain Zhou laments Claude's recognizable voice flattening writing everywhere",
+          "url": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Drew Breunig argues models fill every prompt gap with the average output",
+          "url": "https://www.dbreunig.com/2026/11/24/using-ai-without-losing-your-humanity.html",
+          "date": "2026-11-24",
+          "fresh": false
+        },
+        {
+          "title": "Simon Willison names three coding-agent inflection points since November 2025",
+          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+          "date": "2026-11-24",
+          "fresh": false
+        },
+        {
+          "title": "Google posts a Kent Walker and Walter Isaacson talk on creativity",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson/",
+          "date": "2026-11-19",
+          "fresh": false
+        },
+        {
+          "title": "A former Meta engineer argues AI coding makes codebases fragile",
+          "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/",
+          "date": "2026-11-10",
+          "fresh": false
+        },
+        {
+          "title": "Addy Osmani argues that working with coding agents is a management job",
+          "url": "https://x.com/addyosmani/status/2119332146485891501",
+          "date": "2026-11-08",
+          "fresh": false
+        },
+        {
+          "title": "Theo endorses a quick guide on which coding-agent harness to use",
+          "url": "https://x.com/theo/status/2119329490568691717",
+          "date": "2026-11-08",
+          "fresh": false
+        },
+        {
+          "title": "@_rybaz argues agent solutions alone do not make a good business",
+          "url": "https://x.com/_rybaz/status/2117660118682923408",
+          "date": "2026-11-03",
+          "fresh": false
+        },
+        {
+          "title": "Daniel Miessler frames AI work as hill-climbing against ideal-state evals",
+          "url": "https://danielmiessler.com/blog/general-hill-climbing",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "Daniel Miessler argues harnesses should describe what you want, not steps",
+          "url": "https://danielmiessler.com/blog/models-how-harnesses-what",
+          "date": "2026-10-25",
           "fresh": false
         }
       ]
@@ -30775,6 +30787,99 @@
           "url": "https://arxiv.org/abs/2604.21827",
           "date": "2026-08-10",
           "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "agent-skills",
+      "count": 13,
+      "recent": 6,
+      "baseline": 1.0,
+      "state": "rising",
+      "excess": 5.0,
+      "momentum": 5.0,
+      "sources": 11,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-23",
+      "members": [
+        {
+          "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
+          "url": "https://x.com/bcherny/status/2135821781680509089",
+          "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "GitHub staff share the Copilot skills they use at work",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "scree5909 publishes a 12-skill agent kit for REST API design",
+          "url": "https://github.com/scree5909/openapi-rest-design-kit",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "NVIDIA turns public agent skills into tested training tasks for agents",
+          "url": "https://arxiv.org/abs/2612.31936",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Theo describes an agent skill that helps developers re-enter the loop",
+          "url": "https://www.youtube.com/watch?v=oOSVfJ3PUIs",
+          "date": "2026-12-17",
+          "fresh": true
+        },
+        {
+          "title": "Poteto praises Ibelick's extract-taste skill for recreating visual design",
+          "url": "https://x.com/poteto/status/2129499522242146793",
+          "date": "2026-12-06",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
+          "url": "https://www.philschmid.de/mcp-2027",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "aikdna publishes KDNA, a file format for agent-loadable judgment",
+          "url": "https://github.com/aikdna/kdna",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Poteto's pstack v0.15.46 shortens skills and adds Gemini reviewer",
+          "url": "https://x.com/poteto/status/2123824683862855898",
+          "date": "2026-11-20",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic donates the Agent Skills standard to the Agentic AI Foundation",
+          "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
+          "date": "2026-10-22",
+          "fresh": false
+        },
+        {
+          "title": "Trail of Bits says 1Password's AI patching benchmark is misleading",
+          "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
+          "date": "2026-09-15",
+          "fresh": false
+        },
+        {
+          "title": "SkillHEX: Improving Agent Skills via Hypothesis-Driven Autonomous Exploration and Exploitation",
+          "url": "https://arxiv.org/abs/2608.05628",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic News Product index page lists 41 product announcements",
+          "url": "https://www.anthropic.com/news/product",
+          "date": null,
+          "fresh": true
         }
       ]
     },
@@ -31422,93 +31527,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "agent-skills",
-      "count": 12,
-      "recent": 5,
-      "baseline": 1.0,
-      "state": "rising",
-      "excess": 4.0,
-      "momentum": 4.0,
-      "sources": 10,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-12-21",
-      "members": [
-        {
-          "title": "GitHub staff share the Copilot skills they use at work",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "scree5909 publishes a 12-skill agent kit for REST API design",
-          "url": "https://github.com/scree5909/openapi-rest-design-kit",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "NVIDIA turns public agent skills into tested training tasks for agents",
-          "url": "https://arxiv.org/abs/2612.31936",
-          "date": "2026-12-19",
-          "fresh": true
-        },
-        {
-          "title": "Theo describes an agent skill that helps developers re-enter the loop",
-          "url": "https://www.youtube.com/watch?v=oOSVfJ3PUIs",
-          "date": "2026-12-17",
-          "fresh": true
-        },
-        {
-          "title": "Poteto praises Ibelick's extract-taste skill for recreating visual design",
-          "url": "https://x.com/poteto/status/2129499522242146793",
-          "date": "2026-12-06",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
-          "url": "https://www.philschmid.de/mcp-2027",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "aikdna publishes KDNA, a file format for agent-loadable judgment",
-          "url": "https://github.com/aikdna/kdna",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "Poteto's pstack v0.15.46 shortens skills and adds Gemini reviewer",
-          "url": "https://x.com/poteto/status/2123824683862855898",
-          "date": "2026-11-20",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic donates the Agent Skills standard to the Agentic AI Foundation",
-          "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
-          "date": "2026-10-22",
-          "fresh": false
-        },
-        {
-          "title": "Trail of Bits says 1Password's AI patching benchmark is misleading",
-          "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
-          "date": "2026-09-15",
-          "fresh": false
-        },
-        {
-          "title": "SkillHEX: Improving Agent Skills via Hypothesis-Driven Autonomous Exploration and Exploitation",
-          "url": "https://arxiv.org/abs/2608.05628",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic News Product index page lists 41 product announcements",
-          "url": "https://www.anthropic.com/news/product",
-          "date": null,
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "token-cost",
       "count": 11,
       "recent": 5,
@@ -31842,6 +31860,39 @@
           "title": "Simon Willison finds code-written images easier to edit than image-model output",
           "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
           "date": "2026-11-28",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "harness-engineering",
+      "count": 3,
+      "recent": 3,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 3.0,
+      "momentum": 3.0,
+      "sources": 3,
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-23",
+      "members": [
+        {
+          "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
+          "url": "https://x.com/bcherny/status/2135821781680509089",
+          "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "Chris Ford says problem-specific harnesses beat generic agent software factories",
+          "url": "https://martinfowler.com/fragments/2026-12-05.html",
+          "date": "2026-12-05",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid explains agent swarms and when to use them",
+          "url": "https://www.philschmid.de/what-are-agent-swarms",
+          "date": "2026-12-01",
           "fresh": true
         }
       ]
@@ -32529,6 +32580,69 @@
     },
     {
       "topic": "ai-research",
+      "tag": "verification",
+      "count": 8,
+      "recent": 3,
+      "baseline": 0.9,
+      "state": "rising",
+      "excess": 2.1,
+      "momentum": 2.1,
+      "sources": 7,
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-25",
+      "members": [
+        {
+          "title": "Osmani: give Claude Code a target and make it prove the result",
+          "url": "https://x.com/addyosmani/status/2136723307953262903",
+          "date": "2026-12-25",
+          "fresh": true
+        },
+        {
+          "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
+          "url": "https://x.com/bcherny/status/2135821781680509089",
+          "date": "2026-12-23",
+          "fresh": true
+        },
+        {
+          "title": "Blog post reads Anthropic's releases as a push for verified AI oversight",
+          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic verified its Python-to-Rust API migration against production traffic",
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "date": "2026-11-25",
+          "fresh": false
+        },
+        {
+          "title": "Amazon Science blog says proof-checking tools let AI help mathematics without hallucinations",
+          "url": "https://www.amazon.science/blog/mathematical-proof-powered-by-ai-and-no-hallucinations",
+          "date": "2026-11-18",
+          "fresh": false
+        },
+        {
+          "title": "York University's FlowPlan cuts Claude Code tokens by planning edits first",
+          "url": "https://arxiv.org/abs/2611.13241",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
+          "url": "https://www.anthropic.com/research/claude-shaped-science",
+          "date": "2026-10-01",
+          "fresh": false
+        },
+        {
+          "title": "Scientific computing in the age of agentic AI",
+          "url": "https://openai.com/index/scientific-computing-agentic-ai",
+          "date": "2026-07-28",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "tool-use",
       "count": 9,
       "recent": 3,
@@ -32727,33 +32841,6 @@
           "title": "Harbor's founder explains how the agent eval framework works",
           "url": "https://latent.space/p/harbor/",
           "date": "2026-12-15",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "harness-engineering",
-      "count": 2,
-      "recent": 2,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 2.0,
-      "momentum": 2.0,
-      "sources": 2,
-      "first_seen": "2026-12-01",
-      "last_seen": "2026-12-05",
-      "members": [
-        {
-          "title": "Chris Ford says problem-specific harnesses beat generic agent software factories",
-          "url": "https://martinfowler.com/fragments/2026-12-05.html",
-          "date": "2026-12-05",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid explains agent swarms and when to use them",
-          "url": "https://www.philschmid.de/what-are-agent-swarms",
-          "date": "2026-12-01",
           "fresh": true
         }
       ]
@@ -34302,63 +34389,6 @@
           "title": "When Agentic AI Meets Integrated Sensing and Communication",
           "url": "https://arxiv.org/abs/2608.05792",
           "date": "2026-08-07",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "verification",
-      "count": 7,
-      "recent": 2,
-      "baseline": 0.9,
-      "state": "rising",
-      "excess": 1.1,
-      "momentum": 1.1,
-      "sources": 6,
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-25",
-      "members": [
-        {
-          "title": "Osmani: give Claude Code a target and make it prove the result",
-          "url": "https://x.com/addyosmani/status/2136723307953262903",
-          "date": "2026-12-25",
-          "fresh": true
-        },
-        {
-          "title": "Blog post reads Anthropic's releases as a push for verified AI oversight",
-          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic verified its Python-to-Rust API migration against production traffic",
-          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
-          "date": "2026-11-25",
-          "fresh": false
-        },
-        {
-          "title": "Amazon Science blog says proof-checking tools let AI help mathematics without hallucinations",
-          "url": "https://www.amazon.science/blog/mathematical-proof-powered-by-ai-and-no-hallucinations",
-          "date": "2026-11-18",
-          "fresh": false
-        },
-        {
-          "title": "York University's FlowPlan cuts Claude Code tokens by planning edits first",
-          "url": "https://arxiv.org/abs/2611.13241",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
-          "url": "https://www.anthropic.com/research/claude-shaped-science",
-          "date": "2026-10-01",
-          "fresh": false
-        },
-        {
-          "title": "Scientific computing in the age of agentic AI",
-          "url": "https://openai.com/index/scientific-computing-agentic-ai",
-          "date": "2026-07-28",
           "fresh": false
         }
       ]

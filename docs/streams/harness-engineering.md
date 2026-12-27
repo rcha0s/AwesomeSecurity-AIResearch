@@ -6,11 +6,11 @@ _Generated 2026-12-27 from the claim ledger, the pools and the archive of [Aweso
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 15 vetted findings, 19 worth a look.
+33 live claims, 16 vetted findings, 19 worth a look.
 
 - [Standing resources](#resources): 2 resources
 - [Cost efficiency](#cost-efficiency): 11 claims, 10 findings
-- [Work efficiency](#work-efficiency): 6 claims, 3 findings
+- [Work efficiency](#work-efficiency): 6 claims, 4 findings
 - [Speed and latency](#speed-latency): 0 claims, 1 finding
 - [Reliability and recovery](#reliability): 0 claims, 1 finding
 - [Context and memory](#context-memory): 5 claims, 2 findings
@@ -365,11 +365,14 @@ Evidence, newest first:
 - supports: [METR: 2025 07 10 early 2025 ai experienced os dev study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) (2025-07-10) "Surprisingly, we find that when developers use AI tools, they take 19% longer than without—AI makes them slower."
 - supports: [METR: 2025 07 10 early 2025 ai experienced os dev study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) (2025-07-10) "developers expected AI to speed them up by 24%, and even after experiencing the slowdown, they still believed AI had sped them up by 20%."
 
-**New research** (3)
+**New research** (4)
 
 - **[Osmani: give Claude Code a target and make it prove the result](https://x.com/addyosmani/status/2136723307953262903)** · 2026-12-25 · Addy Osmani on X
   Hand over an outcome with a number, then have a second agent try to break the answer before you read it.
   Try: Add a prove-it-wrong step to your review loop. Pick one critical service, since two agents cost more than one. Have one subagent list its bugs, then have a fresh subagent try to disprove each by running the code. Keep only findings that come with the command that shows them, and count how many the second agent removed.
+- **[Claude Code's creator runs agents in the cloud and lets them self-check](https://x.com/bcherny/status/2135821781680509089)** · 2026-12-23 · Boris Cherny on X
+  Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.
+  Try: Add a verify skill and a security note to one repo. Pick one repo. Add a skill named verify that starts the app and checks one real user path. Add docs/SECURITY.md with what you protect and what you accept. Then give the agent one real bug and see whether it runs the check without being told.
 - **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · 2026-11-25 · Anthropic Research
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
   Try: Build shadow comparison with fingerprints and a sandbox inner loop. Run old and new code on the same inputs, compare every stage, and record only the shape of each difference (stage, position, size). Group diffs by fingerprint, dispatch one agent per new fingerprint, give it a sandbox with fast local checks that do not call the model, and require human PR review before any fix reaches the production comparison.

@@ -59,7 +59,7 @@
     "watch_min_relevance": 60.0,
     "counts": {
       "cost-efficiency": 10,
-      "work-efficiency": 3,
+      "work-efficiency": 4,
       "speed-latency": 1,
       "reliability": 1,
       "context-memory": 2,
@@ -547,6 +547,38 @@
       },
       "url": "https://x.com/addyosmani/status/2136723307953262903",
       "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week"
+    },
+    {
+      "id": "claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f",
+      "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
+      "summary": "Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.",
+      "content_text": "Boris Cherny, who created Claude Code, lists 12 habits. Nearly all the work runs in cloud sessions, with auto mode on, where a second Claude decides whether each tool call is allowed. A skill named verify lets Claude test its own work, and weekly routines handle upkeep such as flaky tests. Cherny has also started experimenting with product, design and security notes in the repo. These are the creator's own habits with their own product, with no measured results.",
+      "date_published": "2026-12-23T00:00:00Z",
+      "tags": [
+        "Work efficiency",
+        "claude-code",
+        "coding-agents",
+        "verification",
+        "agent-skills",
+        "harness-engineering"
+      ],
+      "_stream": {
+        "subcategory": "work-efficiency",
+        "tier": "vetted",
+        "domain": "air.work-efficiency",
+        "source": "Boris Cherny on X",
+        "takeaway": "Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.",
+        "action": {
+          "type": "harness",
+          "title": "Add a verify skill and a security note to one repo",
+          "detail": "Pick one repo. Add a skill named verify that starts the app and checks one real user path. Add docs/SECURITY.md with what you protect and what you accept. Then give the agent one real bug and see whether it runs the check without being told."
+        },
+        "related_claims": [],
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/work-efficiency/2026-12-claude-code-s-creator-runs-agents-in-the-cloud-and-lets-them.md",
+        "on_site": true
+      },
+      "url": "https://x.com/bcherny/status/2135821781680509089",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f#week"
     },
     {
       "id": "github-s-qubot-analytics-agent-learns-between-re-d6a309b671",

@@ -98,6 +98,88 @@
       "grounding_score": 1.0
     },
     {
+      "published": "2026-12-23",
+      "topic": "ai-research",
+      "domain": "air.work-efficiency",
+      "kind": "story",
+      "title": "Claude Code's creator runs agents in the cloud and lets them self-check",
+      "summary": "Boris Cherny, who created Claude Code, lists 12 habits. Nearly all the work runs in cloud sessions, with auto mode on, where a second Claude decides whether each tool call is allowed. A skill named verify lets Claude test its own work, and weekly routines handle upkeep such as flaky tests. Cherny has also started experimenting with product, design and security notes in the repo. These are the creator's own habits with their own product, with no measured results.",
+      "lessons": [
+        {
+          "point": "Write a verify skill that tells the agent how to test the work end to end.",
+          "excerpt": "The best way to do this is to create a skill called \"verify\" with instructions.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Keep a written threat model in the repo so the agent does not assume the worst and act too cautiously.",
+          "excerpt": "Threat models are especially useful, since without them, Claude can assume the worst and be overly conservative.",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "State the goal, the data to use and how often to repeat it, and leave the steps out.",
+          "excerpt": "Good prompt: \"fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.\"",
+          "confidence": 0.75,
+          "grounded": true
+        },
+        {
+          "point": "Give speed work a number to hit and ask the agent to keep testing until it gets there.",
+          "excerpt": "make it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that",
+          "confidence": 0.75,
+          "grounded": true
+        }
+      ],
+      "takeaway": "Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.",
+      "tags": [
+        "claude-code",
+        "coding-agents",
+        "verification",
+        "agent-skills",
+        "harness-engineering"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Add a verify skill and a security note to one repo",
+        "detail": "Pick one repo. Add a skill named verify that starts the app and checks one real user path. Add docs/SECURITY.md with what you protect and what you accept. Then give the agent one real bug and see whether it runs the check without being told."
+      },
+      "scores": {
+        "novelty": 58,
+        "relevance": 84,
+        "newness": 23,
+        "credibility": 80.0,
+        "composite": 60.35,
+        "scored_at": "2026-12-27T03:35:48+00:00"
+      },
+      "prior_art": "The pool holds Addy Osmani's guide on targets and disproving subagents; this adds in-repo product, design and threat notes, weekly upkeep routines and cloud-only sessions.",
+      "verified": true,
+      "verify_note": "Checked by an independent reviewer against the thread's text on 2026-12-26; its corrections are applied.",
+      "source_url": "https://x.com/bcherny/status/2135821781680509089",
+      "article_url": "https://x.com/bcherny/status/2135821781680509089",
+      "raw_path": "data/_raw/boris-cherny-on-x-dec-23-2026-how-i-use-claude-c-67fe9b86d8.txt",
+      "date": "2026-12",
+      "discovered_via": "manual",
+      "source_id": "x:bcherny",
+      "source_name": "Boris Cherny on X",
+      "source_rank": 80,
+      "source_topics": [
+        "ai-research"
+      ],
+      "related_claims": [],
+      "corroborating_sources": [],
+      "id": "claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f",
+      "retrieved_at": "2026-12-27T03:35:48+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: summary_sentences 5 > 4"
+        ]
+      },
+      "grounding_score": 1.0
+    },
+    {
       "published": "2026-12-19",
       "topic": "ai-research",
       "domain": "air.agents",
