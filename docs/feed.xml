@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -66,13 +66,6 @@
     <summary type="text">Keep Android and iOS patched and block sideloaded investment apps, because scam apps now carry rooting code for known flaws.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fake-fixes-in-openai-codex-claude-code-github-is-ac3231524d#week</id>
-    <title>Fake GitHub issue fixes push malware to Codex and Claude Code users</title>
-    <updated>2026-12-19T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=fake-fixes-in-openai-codex-claude-code-github-is-ac3231524d#week" rel="alternate" type="text/html" />
-    <summary type="text">Never run a command pasted in an issue comment, even a fast and well-matched reply, and tell your team the same.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=microsoft-links-cyberstrikeai-infrastructure-to-e69fd76946#week</id>
     <title>Microsoft links CyberStrikeAI infrastructure to a fast-moving internet service provider intrusion</title>
     <updated>2026-12-21T00:00:00Z</updated>
@@ -85,6 +78,13 @@
     <updated>2026-12-20T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=mitel-details-eight-exploited-micollab-flaws-as-e131911755#week" rel="alternate" type="text/html" />
     <summary type="text">Patch MiCollab and MiVB SVI now, pull the conferencing component off untrusted networks, and hunt for prior compromise.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hmrc-confirms-2023-breach-of-8-5-million-records-36c50a962d#week</id>
+    <title>HMRC confirms 2023 breach of 8.5 million records through unpatched WebLogic flaw</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hmrc-confirms-2023-breach-of-8-5-million-records-36c50a962d#week" rel="alternate" type="text/html" />
+    <summary type="text">A known flaw left unpatched for a planned migration let an attacker steal data unseen; if patching must wait, isolate, scan and monitor the system.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>
