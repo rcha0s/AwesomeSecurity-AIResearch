@@ -6,15 +6,15 @@ _Generated 2026-12-27 from the claim ledger, the pools and the archive of [Aweso
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 13 vetted findings, 19 worth a look.
+33 live claims, 15 vetted findings, 19 worth a look.
 
 - [Standing resources](#resources): 2 resources
 - [Cost efficiency](#cost-efficiency): 11 claims, 10 findings
-- [Work efficiency](#work-efficiency): 6 claims, 2 findings
+- [Work efficiency](#work-efficiency): 6 claims, 3 findings
 - [Speed and latency](#speed-latency): 0 claims, 1 finding
 - [Reliability and recovery](#reliability): 0 claims, 1 finding
 - [Context and memory](#context-memory): 5 claims, 2 findings
-- [Tools and interfaces](#tools-interfaces): 3 claims, 3 findings
+- [Tools and interfaces](#tools-interfaces): 3 claims, 4 findings
 - [Orchestration and multi-agent](#orchestration): 0 claims, 1 finding
 - [Evaluating harnesses](#harness-evals): 2 claims, 6 findings
 - [Harness design](#harness-design): 6 claims, 6 findings
@@ -365,8 +365,11 @@ Evidence, newest first:
 - supports: [METR: 2025 07 10 early 2025 ai experienced os dev study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) (2025-07-10) "Surprisingly, we find that when developers use AI tools, they take 19% longer than without—AI makes them slower."
 - supports: [METR: 2025 07 10 early 2025 ai experienced os dev study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) (2025-07-10) "developers expected AI to speed them up by 24%, and even after experiencing the slowdown, they still believed AI had sped them up by 20%."
 
-**New research** (2)
+**New research** (3)
 
+- **[Osmani: give Claude Code a target and make it prove the result](https://x.com/addyosmani/status/2136723307953262903)** · 2026-12-25 · Addy Osmani on X
+  Hand over an outcome with a number, then have a second agent try to break the answer before you read it.
+  Try: Add a prove-it-wrong step to your review loop. Pick one critical service, since two agents cost more than one. Have one subagent list its bugs, then have a fresh subagent try to disprove each by running the code. Keep only findings that come with the command that shows them, and count how many the second agent removed.
 - **[Anthropic verified its Python-to-Rust API migration against production traffic](https://www.anthropic.com/research/migrating-api-to-rust)** · 2026-11-25 · Anthropic Research
   When agents can generate changes faster than you can check them, invest in a production-shaped verifier plus a human gate between the agent sandbox and deployment.
   Try: Build shadow comparison with fingerprints and a sandbox inner loop. Run old and new code on the same inputs, compare every stage, and record only the shape of each difference (stage, position, size). Group diffs by fingerprint, dispatch one agent per new fingerprint, give it a sandbox with fast local checks that do not call the model, and require human PR review before any fix reaches the production comparison.
@@ -526,8 +529,11 @@ For structured model OUTPUT, constrained decoding gives the lowest token usage a
 Evidence, newest first:
 - supports: [Token-Oriented Object Notation vs JSON: A Benchmark of Plain and Constrained Decoding Generation](https://arxiv.org/abs/2603.03306) (2026-02-08)
 
-**New research** (2)
+**New research** (3)
 
+- **[NVIDIA turns public agent skills into tested training tasks for agents](https://arxiv.org/abs/2612.31936)** · 2026-12-19 · arXiv
+  Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.
+  Try: Generate a few test tasks from one of your own skills. On a Linux host with Docker and a Codex login, clone NVlabs/Skill2Env and run its generate command on one non-private skill folder with --max-tasks-per-skill 2. Run your agent on the resulting tasks several times with and without the skill. Treat the result as a first look, since two tasks are too few to prove the skill helps.
 - **[OpenAI explains how ChatGPT builds a custom interface for each answer](https://openai.com/index/how-we-built-intelligent-ui)** · 2026-12-18 · OpenAI Blog
   To let a model generate interfaces, give it familiar syntax and good defaults, sandbox what it writes, and try to leak data out of it.
   Try: Sandbox model-written interface code and allow few actions. If your product renders model-written HTML or JavaScript, run it in a sandboxed iframe or separate runtime with no page privileges and no network access, and pass results back through a short allowlist of actions. Test it by asking the model to read page data and send it to an outside address.

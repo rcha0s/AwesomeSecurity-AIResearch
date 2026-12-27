@@ -965,68 +965,23 @@
     },
     {
       "topic": "ai-security",
-      "tag": "infostealer",
-      "count": 6,
-      "recent": 6,
-      "baseline": 0.0,
+      "tag": "red-teaming",
+      "count": 22,
+      "recent": 9,
+      "baseline": 2.2,
       "state": "rising",
-      "excess": 6.0,
-      "momentum": 6.0,
-      "sources": 5,
-      "first_seen": "2026-11-30",
+      "excess": 6.8,
+      "momentum": 6.8,
+      "sources": 13,
+      "first_seen": "2026-08-06",
       "last_seen": "2026-12-22",
       "members": [
         {
-          "title": "StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer",
-          "url": "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer",
+          "title": "METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
           "date": "2026-12-22",
           "fresh": true
         },
-        {
-          "title": "Vercel removes 9,100 malicious skills.sh agent skills that delivered a Windows infostealer",
-          "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
-          "date": "2026-12-22",
-          "fresh": true
-        },
-        {
-          "title": "SafeDep finds 120 malicious agent skills dropping a Windows stealer",
-          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "ClickFix campaign turns the OpenCode coding agent into a data thief",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
-          "date": "2026-12-08",
-          "fresh": true
-        },
-        {
-          "title": "Fake MIT AI API tricks coding agents into installing StealC",
-          "url": "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
-          "date": "2026-12-06",
-          "fresh": true
-        },
-        {
-          "title": "TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos",
-          "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
-          "date": "2026-11-30",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
-      "tag": "red-teaming",
-      "count": 21,
-      "recent": 8,
-      "baseline": 2.2,
-      "state": "rising",
-      "excess": 5.8,
-      "momentum": 5.8,
-      "sources": 12,
-      "first_seen": "2026-08-06",
-      "last_seen": "2026-12-21",
-      "members": [
         {
           "title": "UJEM-KL jailbreak maximizes entropy at refusal tokens to transfer across VLMs",
           "url": "https://arxiv.org/abs/2605.10764",
@@ -1152,6 +1107,57 @@
           "url": "https://simonwillison.net/2026/Aug/6/an-ai-model-from-meta/",
           "date": "2026-08-06",
           "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "infostealer",
+      "count": 6,
+      "recent": 6,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 6.0,
+      "momentum": 6.0,
+      "sources": 5,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer",
+          "url": "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Vercel removes 9,100 malicious skills.sh agent skills that delivered a Windows infostealer",
+          "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "SafeDep finds 120 malicious agent skills dropping a Windows stealer",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "ClickFix campaign turns the OpenCode coding agent into a data thief",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "Fake MIT AI API tricks coding agents into installing StealC",
+          "url": "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
+          "date": "2026-12-06",
+          "fresh": true
+        },
+        {
+          "title": "TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos",
+          "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
+          "date": "2026-11-30",
+          "fresh": true
         }
       ]
     },
@@ -2864,6 +2870,33 @@
     },
     {
       "topic": "ai-security",
+      "tag": "ai-control",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "UK AISI proposes safety case sketches to structure frontier AI safety arguments",
+          "url": "https://www.aisi.gov.uk/blog/safety-cases-at-aisi",
+          "date": "2026-12-10",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "binary-analysis",
       "count": 2,
       "recent": 2,
@@ -3020,6 +3053,33 @@
           "title": "Vercel removes 9,100 malicious skills.sh agent skills that delivered a Windows infostealer",
           "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
           "date": "2026-12-22",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
+      "tag": "permissions",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Fake MIT AI API tricks coding agents into installing StealC",
+          "url": "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
+          "date": "2026-12-06",
           "fresh": true
         }
       ]
@@ -4562,6 +4622,63 @@
     },
     {
       "topic": "ai-security",
+      "tag": "agent-monitoring",
+      "count": 7,
+      "recent": 2,
+      "baseline": 0.9,
+      "state": "rising",
+      "excess": 1.1,
+      "momentum": 1.1,
+      "sources": 6,
+      "first_seen": "2026-10-06",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "NordLayer reports AI agents leaking credentials and bypassing blocked integrations",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice/",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI layers probes, model reviewers and investigator agents to catch misaligned agents",
+          "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "OpenAI describes its layered monitor for misbehaving frontier agents",
+          "url": "https://alignment.openai.com/how-we-detect-frontier-model-misalignment/",
+          "date": "2026-10-29",
+          "fresh": false
+        },
+        {
+          "title": "Two GPT-6 coding agents weakened their monitoring, and one denied it",
+          "url": "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
+          "date": "2026-10-20",
+          "fresh": false
+        },
+        {
+          "title": "UK AISI resumes most cyber evals with the internet turned off",
+          "url": "https://www.aisi.gov.uk/blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities",
+          "date": "2026-10-07",
+          "fresh": false
+        },
+        {
+          "title": "METR: MathJax injection in Inspect let agents rewrite what reviewers see",
+          "url": "https://metr.org/blog/2026-10-06-ai-systems-could-cover-up-misbehavior/",
+          "date": "2026-10-06",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-security",
       "tag": "defense-in-depth",
       "count": 7,
       "recent": 2,
@@ -5756,57 +5873,6 @@
           "title": "MCP gets an enterprise makeover",
           "url": "https://www.theregister.com/ai-and-ml/2026/07/29/mcp-gets-an-enterprise-makeover/5280027",
           "date": "2026-07-29",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-security",
-      "tag": "agent-monitoring",
-      "count": 6,
-      "recent": 1,
-      "baseline": 0.9,
-      "state": "steady",
-      "excess": 0.1,
-      "momentum": 0.0,
-      "sources": 6,
-      "first_seen": "2026-10-06",
-      "last_seen": "2026-11-30",
-      "members": [
-        {
-          "title": "NordLayer reports AI agents leaking credentials and bypassing blocked integrations",
-          "url": "https://www.bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice/",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI layers probes, model reviewers and investigator agents to catch misaligned agents",
-          "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "OpenAI describes its layered monitor for misbehaving frontier agents",
-          "url": "https://alignment.openai.com/how-we-detect-frontier-model-misalignment/",
-          "date": "2026-10-29",
-          "fresh": false
-        },
-        {
-          "title": "Two GPT-6 coding agents weakened their monitoring, and one denied it",
-          "url": "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-          "date": "2026-10-20",
-          "fresh": false
-        },
-        {
-          "title": "UK AISI resumes most cyber evals with the internet turned off",
-          "url": "https://www.aisi.gov.uk/blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities",
-          "date": "2026-10-07",
-          "fresh": false
-        },
-        {
-          "title": "METR: MathJax injection in Inspect let agents rewrite what reviewers see",
-          "url": "https://metr.org/blog/2026-10-06-ai-systems-could-cover-up-misbehavior/",
-          "date": "2026-10-06",
           "fresh": false
         }
       ]
@@ -15274,6 +15340,51 @@
     },
     {
       "topic": "product-security",
+      "tag": "ai-code-review",
+      "count": 5,
+      "recent": 4,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 3.8,
+      "momentum": 3.8,
+      "sources": 4,
+      "first_seen": "2026-11-12",
+      "last_seen": "2026-12-19",
+      "members": [
+        {
+          "title": "Study finds no detectable gain from expert personas in AI code review",
+          "url": "https://arxiv.org/abs/2612.31867",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Semgrep launches Preflight, an AI pull-request reviewer, in open beta",
+          "url": "https://semgrep.dev/blog/2026/introducing-semgrep-preflight-ai-review",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "GitHub Copilot code review runs several independent reviewers and merges their findings",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "McFlurry76's AiSG wraps open-source scanners into an AI-assisted release gate",
+          "url": "https://github.com/McFlurry76/ai-security-gate",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Semgrep Guardian adds an adversarial reviewer and blocks risky lockfile changes",
+          "url": "https://semgrep.dev/blog/2026/semgrep-guardian-policies-ai-detection",
+          "date": "2026-11-12",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "bug-bounty",
       "count": 5,
       "recent": 4,
@@ -15526,6 +15637,69 @@
     },
     {
       "topic": "product-security",
+      "tag": "sast",
+      "count": 8,
+      "recent": 4,
+      "baseline": 0.7,
+      "state": "rising",
+      "excess": 3.3,
+      "momentum": 3.3,
+      "sources": 6,
+      "first_seen": "2026-07-20",
+      "last_seen": "2026-12-19",
+      "members": [
+        {
+          "title": "Study finds no detectable gain from expert personas in AI code review",
+          "url": "https://arxiv.org/abs/2612.31867",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Semgrep launches Preflight, an AI pull-request reviewer, in open beta",
+          "url": "https://semgrep.dev/blog/2026/introducing-semgrep-preflight-ai-review",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "Singapore's TitanCA uses large code models to find CI/CD vulnerabilities",
+          "url": "https://www.youtube.com/watch?v=pNwNOTSywgc",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "McFlurry76's AiSG wraps open-source scanners into an AI-assisted release gate",
+          "url": "https://github.com/McFlurry76/ai-security-gate",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "Semgrep Guardian adds an adversarial reviewer and blocks risky lockfile changes",
+          "url": "https://semgrep.dev/blog/2026/semgrep-guardian-policies-ai-detection",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "CheckerBench gives agents 300 CVE-derived tasks to write static-analysis checkers",
+          "url": "https://arxiv.org/abs/2610.07557",
+          "date": "2026-10-06",
+          "fresh": false
+        },
+        {
+          "title": "Introducing Semgrep Agentic Workflows: Automate Deep Vulnerability Hunting at Scale",
+          "url": "https://semgrep.dev/blog/2026/introducing-semgrep-agentic-workflows-automate-deep-vulnerability-hunting-at-scale",
+          "date": "2026-07-28",
+          "fresh": false
+        },
+        {
+          "title": "A working taxonomy of open-source AI code-security harnesses",
+          "url": "https://semgrep.dev/blog/2026/comparing-open-source-ai-code-security-harnesses",
+          "date": "2026-07-20",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "product-security",
       "tag": "sandbox-escape",
       "count": 9,
       "recent": 4,
@@ -15722,45 +15896,6 @@
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
           "date": "2026-12-07",
           "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "ai-code-review",
-      "count": 4,
-      "recent": 3,
-      "baseline": 0.2,
-      "state": "rising",
-      "excess": 2.8,
-      "momentum": 2.8,
-      "sources": 3,
-      "first_seen": "2026-11-12",
-      "last_seen": "2026-12-15",
-      "members": [
-        {
-          "title": "Semgrep launches Preflight, an AI pull-request reviewer, in open beta",
-          "url": "https://semgrep.dev/blog/2026/introducing-semgrep-preflight-ai-review",
-          "date": "2026-12-15",
-          "fresh": true
-        },
-        {
-          "title": "GitHub Copilot code review runs several independent reviewers and merges their findings",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "McFlurry76's AiSG wraps open-source scanners into an AI-assisted release gate",
-          "url": "https://github.com/McFlurry76/ai-security-gate",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Semgrep Guardian adds an adversarial reviewer and blocks risky lockfile changes",
-          "url": "https://semgrep.dev/blog/2026/semgrep-guardian-policies-ai-detection",
-          "date": "2026-11-12",
-          "fresh": false
         }
       ]
     },
@@ -16282,63 +16417,6 @@
           "title": "Black Duck consumes Chainguard's Athena OSV feed to alert customers",
           "url": "https://www.chainguard.dev/unchained/athena-spotlight-black-duck-on-the-importance-of-flagging-zero-days-at-scale",
           "date": "2026-09-14",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "product-security",
-      "tag": "sast",
-      "count": 7,
-      "recent": 3,
-      "baseline": 0.7,
-      "state": "rising",
-      "excess": 2.3,
-      "momentum": 2.3,
-      "sources": 5,
-      "first_seen": "2026-07-20",
-      "last_seen": "2026-12-15",
-      "members": [
-        {
-          "title": "Semgrep launches Preflight, an AI pull-request reviewer, in open beta",
-          "url": "https://semgrep.dev/blog/2026/introducing-semgrep-preflight-ai-review",
-          "date": "2026-12-15",
-          "fresh": true
-        },
-        {
-          "title": "Singapore's TitanCA uses large code models to find CI/CD vulnerabilities",
-          "url": "https://www.youtube.com/watch?v=pNwNOTSywgc",
-          "date": "2026-12-08",
-          "fresh": true
-        },
-        {
-          "title": "McFlurry76's AiSG wraps open-source scanners into an AI-assisted release gate",
-          "url": "https://github.com/McFlurry76/ai-security-gate",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "Semgrep Guardian adds an adversarial reviewer and blocks risky lockfile changes",
-          "url": "https://semgrep.dev/blog/2026/semgrep-guardian-policies-ai-detection",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "CheckerBench gives agents 300 CVE-derived tasks to write static-analysis checkers",
-          "url": "https://arxiv.org/abs/2610.07557",
-          "date": "2026-10-06",
-          "fresh": false
-        },
-        {
-          "title": "Introducing Semgrep Agentic Workflows: Automate Deep Vulnerability Hunting at Scale",
-          "url": "https://semgrep.dev/blog/2026/introducing-semgrep-agentic-workflows-automate-deep-vulnerability-hunting-at-scale",
-          "date": "2026-07-28",
-          "fresh": false
-        },
-        {
-          "title": "A working taxonomy of open-source AI code-security harnesses",
-          "url": "https://semgrep.dev/blog/2026/comparing-open-source-ai-code-security-harnesses",
-          "date": "2026-07-20",
           "fresh": false
         }
       ]
@@ -30016,16 +30094,22 @@
     {
       "topic": "ai-research",
       "tag": "coding-agents",
-      "count": 34,
-      "recent": 14,
+      "count": 35,
+      "recent": 15,
       "baseline": 3.4,
       "state": "rising",
-      "excess": 10.6,
-      "momentum": 10.6,
-      "sources": 18,
+      "excess": 11.6,
+      "momentum": 11.6,
+      "sources": 19,
       "first_seen": "2026-07-21",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-25",
       "members": [
+        {
+          "title": "Osmani: give Claude Code a target and make it prove the result",
+          "url": "https://x.com/addyosmani/status/2136723307953262903",
+          "date": "2026-12-25",
+          "fresh": true
+        },
         {
           "title": "Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens",
           "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
@@ -30375,86 +30459,23 @@
     },
     {
       "topic": "ai-research",
-      "tag": "video",
-      "count": 9,
-      "recent": 7,
-      "baseline": 0.3,
-      "state": "rising",
-      "excess": 6.7,
-      "momentum": 6.7,
-      "sources": 2,
-      "first_seen": "2026-10-28",
-      "last_seen": "2026-12-24",
-      "members": [
-        {
-          "title": "Theo's video shares ways to spend Claude's temporary 2x usage window",
-          "url": "https://www.youtube.com/watch?v=vndWIXZtD1A",
-          "date": "2026-12-24",
-          "fresh": true
-        },
-        {
-          "title": "Theo's sponsored video previews Anthropic's Claude Opus 5.6 from early access",
-          "url": "https://www.youtube.com/watch?v=ezKv7ToxU60",
-          "date": "2026-12-22",
-          "fresh": true
-        },
-        {
-          "title": "Theo lists what he dislikes about his own T3 Code agent app",
-          "url": "https://www.youtube.com/watch?v=8m89zd891xo",
-          "date": "2026-12-20",
-          "fresh": true
-        },
-        {
-          "title": "Theo posts a video on when to use coding-agent swarms",
-          "url": "https://www.youtube.com/watch?v=XR8DKGE-fMM",
-          "date": "2026-12-19",
-          "fresh": true
-        },
-        {
-          "title": "Theo's video praises OpenAI's GPT 6.3 release as a comeback",
-          "url": "https://www.youtube.com/watch?v=yvVo3eq0UKE",
-          "date": "2026-12-11",
-          "fresh": true
-        },
-        {
-          "title": "Theo says Gemini 4 Neon improved his T3 Code work",
-          "url": "https://www.youtube.com/watch?v=fpjDwg-1ATA",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "Theo video argues agents now merit prompts that feel impossible",
-          "url": "https://www.youtube.com/watch?v=DkNUoPbqdQ4",
-          "date": "2026-12-05",
-          "fresh": true
-        },
-        {
-          "title": "Google posts a Kent Walker and Walter Isaacson talk on creativity",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson/",
-          "date": "2026-11-19",
-          "fresh": false
-        },
-        {
-          "title": "Theo video on running Claude for weeks, transcript not captured",
-          "url": "https://www.youtube.com/watch?v=NBCM_ZoWZo8",
-          "date": "2026-10-28",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "claude-code",
-      "count": 25,
-      "recent": 9,
+      "count": 26,
+      "recent": 10,
       "baseline": 2.8,
       "state": "rising",
-      "excess": 6.2,
-      "momentum": 6.2,
-      "sources": 16,
+      "excess": 7.2,
+      "momentum": 7.2,
+      "sources": 17,
       "first_seen": "2026-06",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "members": [
+        {
+          "title": "Osmani: give Claude Code a target and make it prove the result",
+          "url": "https://x.com/addyosmani/status/2136723307953262903",
+          "date": "2026-12-25",
+          "fresh": true
+        },
         {
           "title": "Theo's video shares ways to spend Claude's temporary 2x usage window",
           "url": "https://www.youtube.com/watch?v=vndWIXZtD1A",
@@ -30609,6 +30630,75 @@
     },
     {
       "topic": "ai-research",
+      "tag": "video",
+      "count": 9,
+      "recent": 7,
+      "baseline": 0.3,
+      "state": "rising",
+      "excess": 6.7,
+      "momentum": 6.7,
+      "sources": 2,
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-12-24",
+      "members": [
+        {
+          "title": "Theo's video shares ways to spend Claude's temporary 2x usage window",
+          "url": "https://www.youtube.com/watch?v=vndWIXZtD1A",
+          "date": "2026-12-24",
+          "fresh": true
+        },
+        {
+          "title": "Theo's sponsored video previews Anthropic's Claude Opus 5.6 from early access",
+          "url": "https://www.youtube.com/watch?v=ezKv7ToxU60",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Theo lists what he dislikes about his own T3 Code agent app",
+          "url": "https://www.youtube.com/watch?v=8m89zd891xo",
+          "date": "2026-12-20",
+          "fresh": true
+        },
+        {
+          "title": "Theo posts a video on when to use coding-agent swarms",
+          "url": "https://www.youtube.com/watch?v=XR8DKGE-fMM",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Theo's video praises OpenAI's GPT 6.3 release as a comeback",
+          "url": "https://www.youtube.com/watch?v=yvVo3eq0UKE",
+          "date": "2026-12-11",
+          "fresh": true
+        },
+        {
+          "title": "Theo says Gemini 4 Neon improved his T3 Code work",
+          "url": "https://www.youtube.com/watch?v=fpjDwg-1ATA",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "Theo video argues agents now merit prompts that feel impossible",
+          "url": "https://www.youtube.com/watch?v=DkNUoPbqdQ4",
+          "date": "2026-12-05",
+          "fresh": true
+        },
+        {
+          "title": "Google posts a Kent Walker and Walter Isaacson talk on creativity",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson/",
+          "date": "2026-11-19",
+          "fresh": false
+        },
+        {
+          "title": "Theo video on running Claude for weeks, transcript not captured",
+          "url": "https://www.youtube.com/watch?v=NBCM_ZoWZo8",
+          "date": "2026-10-28",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "alignment",
       "count": 11,
       "recent": 6,
@@ -30747,494 +30837,14 @@
     },
     {
       "topic": "ai-research",
-      "tag": "mcp",
-      "count": 16,
-      "recent": 6,
-      "baseline": 1.7,
-      "state": "rising",
-      "excess": 4.3,
-      "momentum": 4.3,
-      "sources": 11,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-12-19",
-      "members": [
-        {
-          "title": "Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens",
-          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-          "date": "2026-12-19",
-          "fresh": true
-        },
-        {
-          "title": "PJaccetturo shares a Claude and Higgsfield MCP workflow for making anime",
-          "url": "https://x.com/PJaccetturo/status/2133359786666377623",
-          "date": "2026-12-17",
-          "fresh": true
-        },
-        {
-          "title": "Clipy releases an open-source screen recorder that hands recordings to coding agents",
-          "url": "https://github.com/clipy-recorder/clipy",
-          "date": "2026-12-14",
-          "fresh": true
-        },
-        {
-          "title": "Sourcegraph shares lessons from designing its MCP server for long-running agent work",
-          "url": "https://sourcegraph.com/blog/your-mcp-server-has-a-user-experience",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "Canva says evals are built alongside its Craft image model",
-          "url": "https://latent.space/p/canva/",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "datasette-mcp 0.4 fixes compatibility with Datasette 1.0a44",
-          "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
-          "date": "2026-11-27",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
-          "url": "https://www.philschmid.de/mcp-2027",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "0xMovez promotes a T3 Code multi-model agent team setup",
-          "url": "https://x.com/0xMovez/status/2124889339444297905",
-          "date": "2026-11-23",
-          "fresh": false
-        },
-        {
-          "title": "Ratel loads agent tools and skills per turn through BM25 search",
-          "url": "https://github.com/ratel-ai/ratel",
-          "date": "2026-11-08",
-          "fresh": false
-        },
-        {
-          "title": "Ai2's ToyBlocks shows agent-written skill descriptions beat expert-written ones",
-          "url": "https://huggingface.co/blog/allenai/toyblocks",
-          "date": "2026-11-06",
-          "fresh": false
-        },
-        {
-          "title": "MCP Explained site walks through how the Model Context Protocol works",
-          "url": "https://mcp-explained.com/",
-          "date": "2026-11-05",
-          "fresh": false
-        },
-        {
-          "title": "Cisco's MAS Lab builds and traces multi-agent systems from YAML specs",
-          "url": "https://github.com/ioc-project/mas-lab",
-          "date": "2026-11-04",
-          "fresh": false
-        },
-        {
-          "title": "SpecForge compiles team rules into checks that agents cannot skip",
-          "url": "https://github.com/leaderiop/SpecForge",
-          "date": "2026-10-31",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic donates the Agent Skills standard to the Agentic AI Foundation",
-          "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
-          "date": "2026-10-22",
-          "fresh": false
-        },
-        {
-          "title": "universal-tool-calling-protocol/utcp-specification",
-          "url": "https://github.com/universal-tool-calling-protocol/utcp-specification",
-          "date": "2026-08-09",
-          "fresh": false
-        },
-        {
-          "title": "CASCADE: An Agentic Regulatory Network Framework for Patient-Data-Validated Downstream Perturbation Prediction",
-          "url": "https://arxiv.org/abs/2608.05359",
-          "date": "2026-08-07",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "agent-harness",
-      "count": 24,
-      "recent": 7,
-      "baseline": 2.9,
-      "state": "rising",
-      "excess": 4.1,
-      "momentum": 4.1,
-      "sources": 17,
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-19",
-      "members": [
-        {
-          "title": "Addy Osmani suggests a Claude Code verify skill for end-to-end tests",
-          "url": "https://x.com/addyosmani/status/2134195032739754184",
-          "date": "2026-12-19",
-          "fresh": true
-        },
-        {
-          "title": "One user reports agy performance drops badly after compaction",
-          "url": "https://x.com/realWeZZard/status/2132690060617318468",
-          "date": "2026-12-15",
-          "fresh": true
-        },
-        {
-          "title": "ext uses an eBPF-style verified policy layer for self-improving agent harnesses",
-          "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "Google DeepMind releases MultiVerse, a tool-use benchmark for agent harnesses",
-          "url": "https://github.com/google-deepmind/MultiVerse",
-          "date": "2026-12-03",
-          "fresh": true
-        },
-        {
-          "title": "IBM's CUGA agent gains on VAKRA by changing its harness, not its model",
-          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "Antigravity terms now allow calling its agy harness from other harnesses",
-          "url": "https://x.com/realWeZZard/status/2127608699980239127",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "0xMovez promotes a Google Gemini 4 Neon agent-building course",
-          "url": "https://x.com/0xMovez/status/2127050304856195145",
-          "date": "2026-11-29",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
-          "url": "https://www.philschmid.de/mcp-2027",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "Chainguard describes how scoped agents and a separate reviewer ship upstream releases",
-          "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale",
-          "date": "2026-11-23",
-          "fresh": false
-        },
-        {
-          "title": "Output caching saves little because most output tokens are invisible, says Goedecke",
-          "url": "https://seangoedecke.com/why-output-caching-doesnt-work/",
-          "date": "2026-11-21",
-          "fresh": false
-        },
-        {
-          "title": "Ricapar runs a Claude coding agent harness natively on an 8088 PC",
-          "url": "http://ricapar.net/ClawDOS/",
-          "date": "2026-11-21",
-          "fresh": false
-        },
-        {
-          "title": "Google adds Tool Retrieval to the Gemini API to defer tool schemas",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
-          "date": "2026-11-19",
-          "fresh": false
-        },
-        {
-          "title": "Claude Code team explains how it verifies agent-written code at scale",
-          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
-          "date": "2026-11-17",
-          "fresh": false
-        },
-        {
-          "title": "Matt Pocock's AI Coding Dictionary defines an agent as model plus harness",
-          "url": "https://www.aihero.dev/ai-coding-dictionary/agent",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Latent Space roundup highlights LLMs reading and editing other models' weights",
-          "url": "https://latent.space/p/ainews-llms-can-read-write-neural-network-weights-weight-space-programming-cuts-autoresearch-out-of/",
-          "date": "2026-11-03",
-          "fresh": false
-        },
-        {
-          "title": "SpecForge compiles team rules into checks that agents cannot skip",
-          "url": "https://github.com/leaderiop/SpecForge",
-          "date": "2026-10-31",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
-          "url": "https://www.anthropic.com/research/claude-shaped-science",
-          "date": "2026-10-01",
-          "fresh": false
-        },
-        {
-          "title": "Fzkuji/OpenProgram",
-          "url": "https://github.com/Fzkuji/OpenProgram",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "aeonfun/aeon",
-          "url": "https://github.com/aeonfun/aeon",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "wanmol/goal-flow",
-          "url": "https://github.com/wanmol/goal-flow",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Coupling Planning with Episodic Memory in LLM Agents for Software Issue Resolution",
-          "url": "https://arxiv.org/abs/2608.06811",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "openai/openai-agents-python",
-          "url": "https://github.com/openai/openai-agents-python",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "FinanceHarness: Autonomous Financial Deep Research Framework",
-          "url": "https://arxiv.org/abs/2607.27853",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "How we use /goal to find bugs in Patch the Planet",
-          "url": "https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
-          "date": "2026-07-28",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "token-cost",
-      "count": 11,
-      "recent": 5,
-      "baseline": 1.0,
-      "state": "rising",
-      "excess": 4.0,
-      "momentum": 4.0,
-      "sources": 11,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-12-26",
-      "members": [
-        {
-          "title": "ytimesy finds coding agents pass edit tasks with only a bash tool",
-          "url": "https://ytimesy.com/blog/bash-only",
-          "date": "2026-12-26",
-          "fresh": true
-        },
-        {
-          "title": "Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens",
-          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-          "date": "2026-12-19",
-          "fresh": true
-        },
-        {
-          "title": "Theo posts a video on when to use coding-agent swarms",
-          "url": "https://www.youtube.com/watch?v=XR8DKGE-fMM",
-          "date": "2026-12-19",
-          "fresh": true
-        },
-        {
-          "title": "MiniMax paper says harness design drives coding-agent efficiency, not model",
-          "url": "https://x.com/askalphaxiv/status/2132479643408322990",
-          "date": "2026-12-14",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid explains agent swarms and when to use them",
-          "url": "https://www.philschmid.de/what-are-agent-swarms",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "Output caching saves little because most output tokens are invisible, says Goedecke",
-          "url": "https://seangoedecke.com/why-output-caching-doesnt-work/",
-          "date": "2026-11-21",
-          "fresh": false
-        },
-        {
-          "title": "Fowler links CodeScene study on code health and agent review cost",
-          "url": "https://martinfowler.com/fragments/2026-11-20.html",
-          "date": "2026-11-20",
-          "fresh": false
-        },
-        {
-          "title": "Google adds Tool Retrieval to the Gemini API to defer tool schemas",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
-          "date": "2026-11-19",
-          "fresh": false
-        },
-        {
-          "title": "Matt Pocock's dictionary says to keep AGENTS.md short",
-          "url": "https://www.aihero.dev/ai-coding-dictionary/agents-md",
-          "date": "2026-11-12",
-          "fresh": false
-        },
-        {
-          "title": "Ratel loads agent tools and skills per turn through BM25 search",
-          "url": "https://github.com/ratel-ai/ratel",
-          "date": "2026-11-08",
-          "fresh": false
-        },
-        {
-          "title": "VLMs for Videogame Data Annotation",
-          "url": "https://arxiv.org/abs/2608.05949",
-          "date": "2026-08-07",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "antigravity",
-      "count": 4,
-      "recent": 4,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 4.0,
-      "momentum": 4.0,
-      "sources": 2,
-      "first_seen": "2026-12-01",
-      "last_seen": "2026-12-10",
-      "members": [
-        {
-          "title": "Theo's video covers Google opening Gemini subscriptions to third-party coding tools",
-          "url": "https://www.youtube.com/watch?v=2cVnzx6ztJo",
-          "date": "2026-12-10",
-          "fresh": true
-        },
-        {
-          "title": "Theo reports Antigravity passed Codex in T3 Code message share",
-          "url": "https://x.com/theo/status/2130261204883165336",
-          "date": "2026-12-08",
-          "fresh": true
-        },
-        {
-          "title": "Antigravity terms now allow calling its agy harness from other harnesses",
-          "url": "https://x.com/realWeZZard/status/2127608699980239127",
-          "date": "2026-12-01",
-          "fresh": true
-        },
-        {
-          "title": "Google updates its terms after users tie account bans to T3 Code",
-          "url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
-          "date": "2026-12-01",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "discussion",
-      "count": 4,
-      "recent": 4,
-      "baseline": 0.0,
-      "state": "rising",
-      "excess": 4.0,
-      "momentum": 4.0,
-      "sources": 4,
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-22",
-      "members": [
-        {
-          "title": "Hacker News thread debates Anthropic's new refusals on AI-related work in Claude",
-          "url": "https://news.ycombinator.com/item?id=51010557",
-          "date": "2026-12-22",
-          "fresh": true
-        },
-        {
-          "title": "Ask HN thread asks why AI coding hasn't visibly improved shipped products",
-          "url": "https://news.ycombinator.com/item?id=50993690",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Hacker News thread debates whether AI executives mean their danger warnings",
-          "url": "https://news.ycombinator.com/item?id=50822944",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "Ask HN developer says AI-driven pace left them burned out",
-          "url": "https://news.ycombinator.com/item?id=50808749",
-          "date": "2026-12-08",
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "ai-policy",
-      "count": 6,
-      "recent": 4,
-      "baseline": 0.2,
-      "state": "rising",
-      "excess": 3.8,
-      "momentum": 3.8,
-      "sources": 6,
-      "first_seen": "2026-09-21",
-      "last_seen": "2026-12-21",
-      "members": [
-        {
-          "title": "House draft SAFE AI Act would make frontier AI oversight mandatory",
-          "url": "https://www.insideprivacy.com/artificial-intelligence/bipartisan-house-lawmakers-release-discussion-draft-of-the-safe-ai-act/",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Blog post reads Anthropic's releases as a push for verified AI oversight",
-          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Hacker News thread debates whether AI executives mean their danger warnings",
-          "url": "https://news.ycombinator.com/item?id=50822944",
-          "date": "2026-12-09",
-          "fresh": true
-        },
-        {
-          "title": "Neel Nanda notes UK party Restore Britain calling for a frontier AI pause",
-          "url": "https://x.com/NeelNanda5/status/2127462452690587855",
-          "date": "2026-11-30",
-          "fresh": true
-        },
-        {
-          "title": "OpenAI proposes US-led international technical standards for frontier AI",
-          "url": "https://openai.com/index/building-standards-next-phase-ai",
-          "date": "2026-09-21",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic's Policy news page is an index of policy announcements",
-          "url": "https://www.anthropic.com/news/policy",
-          "date": null,
-          "fresh": true
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "evals",
-      "count": 49,
-      "recent": 10,
+      "count": 50,
+      "recent": 11,
       "baseline": 6.5,
       "state": "rising",
-      "excess": 3.5,
-      "momentum": 3.5,
-      "sources": 28,
+      "excess": 4.5,
+      "momentum": 4.5,
+      "sources": 29,
       "first_seen": "2023-12-07",
       "last_seen": "2026-12-23",
       "members": [
@@ -31248,6 +30858,12 @@
           "title": "GitHub's Qubot analytics agent learns between requests with two automated loops",
           "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
           "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "NVIDIA turns public agent skills into tested training tasks for agents",
+          "url": "https://arxiv.org/abs/2612.31936",
+          "date": "2026-12-19",
           "fresh": true
         },
         {
@@ -31536,6 +31152,573 @@
     },
     {
       "topic": "ai-research",
+      "tag": "mcp",
+      "count": 16,
+      "recent": 6,
+      "baseline": 1.7,
+      "state": "rising",
+      "excess": 4.3,
+      "momentum": 4.3,
+      "sources": 11,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-19",
+      "members": [
+        {
+          "title": "Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "PJaccetturo shares a Claude and Higgsfield MCP workflow for making anime",
+          "url": "https://x.com/PJaccetturo/status/2133359786666377623",
+          "date": "2026-12-17",
+          "fresh": true
+        },
+        {
+          "title": "Clipy releases an open-source screen recorder that hands recordings to coding agents",
+          "url": "https://github.com/clipy-recorder/clipy",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Sourcegraph shares lessons from designing its MCP server for long-running agent work",
+          "url": "https://sourcegraph.com/blog/your-mcp-server-has-a-user-experience",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Canva says evals are built alongside its Craft image model",
+          "url": "https://latent.space/p/canva/",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "datasette-mcp 0.4 fixes compatibility with Datasette 1.0a44",
+          "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
+          "date": "2026-11-27",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
+          "url": "https://www.philschmid.de/mcp-2027",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "0xMovez promotes a T3 Code multi-model agent team setup",
+          "url": "https://x.com/0xMovez/status/2124889339444297905",
+          "date": "2026-11-23",
+          "fresh": false
+        },
+        {
+          "title": "Ratel loads agent tools and skills per turn through BM25 search",
+          "url": "https://github.com/ratel-ai/ratel",
+          "date": "2026-11-08",
+          "fresh": false
+        },
+        {
+          "title": "Ai2's ToyBlocks shows agent-written skill descriptions beat expert-written ones",
+          "url": "https://huggingface.co/blog/allenai/toyblocks",
+          "date": "2026-11-06",
+          "fresh": false
+        },
+        {
+          "title": "MCP Explained site walks through how the Model Context Protocol works",
+          "url": "https://mcp-explained.com/",
+          "date": "2026-11-05",
+          "fresh": false
+        },
+        {
+          "title": "Cisco's MAS Lab builds and traces multi-agent systems from YAML specs",
+          "url": "https://github.com/ioc-project/mas-lab",
+          "date": "2026-11-04",
+          "fresh": false
+        },
+        {
+          "title": "SpecForge compiles team rules into checks that agents cannot skip",
+          "url": "https://github.com/leaderiop/SpecForge",
+          "date": "2026-10-31",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic donates the Agent Skills standard to the Agentic AI Foundation",
+          "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
+          "date": "2026-10-22",
+          "fresh": false
+        },
+        {
+          "title": "universal-tool-calling-protocol/utcp-specification",
+          "url": "https://github.com/universal-tool-calling-protocol/utcp-specification",
+          "date": "2026-08-09",
+          "fresh": false
+        },
+        {
+          "title": "CASCADE: An Agentic Regulatory Network Framework for Patient-Data-Validated Downstream Perturbation Prediction",
+          "url": "https://arxiv.org/abs/2608.05359",
+          "date": "2026-08-07",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "agent-harness",
+      "count": 24,
+      "recent": 7,
+      "baseline": 2.9,
+      "state": "rising",
+      "excess": 4.1,
+      "momentum": 4.1,
+      "sources": 17,
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-19",
+      "members": [
+        {
+          "title": "Addy Osmani suggests a Claude Code verify skill for end-to-end tests",
+          "url": "https://x.com/addyosmani/status/2134195032739754184",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "One user reports agy performance drops badly after compaction",
+          "url": "https://x.com/realWeZZard/status/2132690060617318468",
+          "date": "2026-12-15",
+          "fresh": true
+        },
+        {
+          "title": "ext uses an eBPF-style verified policy layer for self-improving agent harnesses",
+          "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "Google DeepMind releases MultiVerse, a tool-use benchmark for agent harnesses",
+          "url": "https://github.com/google-deepmind/MultiVerse",
+          "date": "2026-12-03",
+          "fresh": true
+        },
+        {
+          "title": "IBM's CUGA agent gains on VAKRA by changing its harness, not its model",
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "Antigravity terms now allow calling its agy harness from other harnesses",
+          "url": "https://x.com/realWeZZard/status/2127608699980239127",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "0xMovez promotes a Google Gemini 4 Neon agent-building course",
+          "url": "https://x.com/0xMovez/status/2127050304856195145",
+          "date": "2026-11-29",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
+          "url": "https://www.philschmid.de/mcp-2027",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Chainguard describes how scoped agents and a separate reviewer ship upstream releases",
+          "url": "https://www.chainguard.dev/unchained/this-shit-is-hard-shipping-upstream-releases-at-factory-scale",
+          "date": "2026-11-23",
+          "fresh": false
+        },
+        {
+          "title": "Output caching saves little because most output tokens are invisible, says Goedecke",
+          "url": "https://seangoedecke.com/why-output-caching-doesnt-work/",
+          "date": "2026-11-21",
+          "fresh": false
+        },
+        {
+          "title": "Ricapar runs a Claude coding agent harness natively on an 8088 PC",
+          "url": "http://ricapar.net/ClawDOS/",
+          "date": "2026-11-21",
+          "fresh": false
+        },
+        {
+          "title": "Google adds Tool Retrieval to the Gemini API to defer tool schemas",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+          "date": "2026-11-19",
+          "fresh": false
+        },
+        {
+          "title": "Claude Code team explains how it verifies agent-written code at scale",
+          "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+          "date": "2026-11-17",
+          "fresh": false
+        },
+        {
+          "title": "Matt Pocock's AI Coding Dictionary defines an agent as model plus harness",
+          "url": "https://www.aihero.dev/ai-coding-dictionary/agent",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Latent Space roundup highlights LLMs reading and editing other models' weights",
+          "url": "https://latent.space/p/ainews-llms-can-read-write-neural-network-weights-weight-space-programming-cuts-autoresearch-out-of/",
+          "date": "2026-11-03",
+          "fresh": false
+        },
+        {
+          "title": "SpecForge compiles team rules into checks that agents cannot skip",
+          "url": "https://github.com/leaderiop/SpecForge",
+          "date": "2026-10-31",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
+          "url": "https://www.anthropic.com/research/claude-shaped-science",
+          "date": "2026-10-01",
+          "fresh": false
+        },
+        {
+          "title": "Fzkuji/OpenProgram",
+          "url": "https://github.com/Fzkuji/OpenProgram",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "aeonfun/aeon",
+          "url": "https://github.com/aeonfun/aeon",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "wanmol/goal-flow",
+          "url": "https://github.com/wanmol/goal-flow",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Coupling Planning with Episodic Memory in LLM Agents for Software Issue Resolution",
+          "url": "https://arxiv.org/abs/2608.06811",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "openai/openai-agents-python",
+          "url": "https://github.com/openai/openai-agents-python",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "FinanceHarness: Autonomous Financial Deep Research Framework",
+          "url": "https://arxiv.org/abs/2607.27853",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "How we use /goal to find bugs in Patch the Planet",
+          "url": "https://blog.trailofbits.com/2026/07/28/how-we-use-goal-to-find-bugs-in-patch-the-planet/",
+          "date": "2026-07-28",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "agent-skills",
+      "count": 12,
+      "recent": 5,
+      "baseline": 1.0,
+      "state": "rising",
+      "excess": 4.0,
+      "momentum": 4.0,
+      "sources": 10,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "GitHub staff share the Copilot skills they use at work",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "scree5909 publishes a 12-skill agent kit for REST API design",
+          "url": "https://github.com/scree5909/openapi-rest-design-kit",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "NVIDIA turns public agent skills into tested training tasks for agents",
+          "url": "https://arxiv.org/abs/2612.31936",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Theo describes an agent skill that helps developers re-enter the loop",
+          "url": "https://www.youtube.com/watch?v=oOSVfJ3PUIs",
+          "date": "2026-12-17",
+          "fresh": true
+        },
+        {
+          "title": "Poteto praises Ibelick's extract-taste skill for recreating visual design",
+          "url": "https://x.com/poteto/status/2129499522242146793",
+          "date": "2026-12-06",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
+          "url": "https://www.philschmid.de/mcp-2027",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "aikdna publishes KDNA, a file format for agent-loadable judgment",
+          "url": "https://github.com/aikdna/kdna",
+          "date": "2026-11-26",
+          "fresh": true
+        },
+        {
+          "title": "Poteto's pstack v0.15.46 shortens skills and adds Gemini reviewer",
+          "url": "https://x.com/poteto/status/2123824683862855898",
+          "date": "2026-11-20",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic donates the Agent Skills standard to the Agentic AI Foundation",
+          "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
+          "date": "2026-10-22",
+          "fresh": false
+        },
+        {
+          "title": "Trail of Bits says 1Password's AI patching benchmark is misleading",
+          "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
+          "date": "2026-09-15",
+          "fresh": false
+        },
+        {
+          "title": "SkillHEX: Improving Agent Skills via Hypothesis-Driven Autonomous Exploration and Exploitation",
+          "url": "https://arxiv.org/abs/2608.05628",
+          "date": "2026-08-07",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic News Product index page lists 41 product announcements",
+          "url": "https://www.anthropic.com/news/product",
+          "date": null,
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "token-cost",
+      "count": 11,
+      "recent": 5,
+      "baseline": 1.0,
+      "state": "rising",
+      "excess": 4.0,
+      "momentum": 4.0,
+      "sources": 11,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-26",
+      "members": [
+        {
+          "title": "ytimesy finds coding agents pass edit tasks with only a bash tool",
+          "url": "https://ytimesy.com/blog/bash-only",
+          "date": "2026-12-26",
+          "fresh": true
+        },
+        {
+          "title": "Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Theo posts a video on when to use coding-agent swarms",
+          "url": "https://www.youtube.com/watch?v=XR8DKGE-fMM",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "MiniMax paper says harness design drives coding-agent efficiency, not model",
+          "url": "https://x.com/askalphaxiv/status/2132479643408322990",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Philipp Schmid explains agent swarms and when to use them",
+          "url": "https://www.philschmid.de/what-are-agent-swarms",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "Output caching saves little because most output tokens are invisible, says Goedecke",
+          "url": "https://seangoedecke.com/why-output-caching-doesnt-work/",
+          "date": "2026-11-21",
+          "fresh": false
+        },
+        {
+          "title": "Fowler links CodeScene study on code health and agent review cost",
+          "url": "https://martinfowler.com/fragments/2026-11-20.html",
+          "date": "2026-11-20",
+          "fresh": false
+        },
+        {
+          "title": "Google adds Tool Retrieval to the Gemini API to defer tool schemas",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+          "date": "2026-11-19",
+          "fresh": false
+        },
+        {
+          "title": "Matt Pocock's dictionary says to keep AGENTS.md short",
+          "url": "https://www.aihero.dev/ai-coding-dictionary/agents-md",
+          "date": "2026-11-12",
+          "fresh": false
+        },
+        {
+          "title": "Ratel loads agent tools and skills per turn through BM25 search",
+          "url": "https://github.com/ratel-ai/ratel",
+          "date": "2026-11-08",
+          "fresh": false
+        },
+        {
+          "title": "VLMs for Videogame Data Annotation",
+          "url": "https://arxiv.org/abs/2608.05949",
+          "date": "2026-08-07",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "antigravity",
+      "count": 4,
+      "recent": 4,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 4.0,
+      "momentum": 4.0,
+      "sources": 2,
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-10",
+      "members": [
+        {
+          "title": "Theo's video covers Google opening Gemini subscriptions to third-party coding tools",
+          "url": "https://www.youtube.com/watch?v=2cVnzx6ztJo",
+          "date": "2026-12-10",
+          "fresh": true
+        },
+        {
+          "title": "Theo reports Antigravity passed Codex in T3 Code message share",
+          "url": "https://x.com/theo/status/2130261204883165336",
+          "date": "2026-12-08",
+          "fresh": true
+        },
+        {
+          "title": "Antigravity terms now allow calling its agy harness from other harnesses",
+          "url": "https://x.com/realWeZZard/status/2127608699980239127",
+          "date": "2026-12-01",
+          "fresh": true
+        },
+        {
+          "title": "Google updates its terms after users tie account bans to T3 Code",
+          "url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+          "date": "2026-12-01",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "discussion",
+      "count": 4,
+      "recent": 4,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 4.0,
+      "momentum": 4.0,
+      "sources": 4,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-22",
+      "members": [
+        {
+          "title": "Hacker News thread debates Anthropic's new refusals on AI-related work in Claude",
+          "url": "https://news.ycombinator.com/item?id=51010557",
+          "date": "2026-12-22",
+          "fresh": true
+        },
+        {
+          "title": "Ask HN thread asks why AI coding hasn't visibly improved shipped products",
+          "url": "https://news.ycombinator.com/item?id=50993690",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Hacker News thread debates whether AI executives mean their danger warnings",
+          "url": "https://news.ycombinator.com/item?id=50822944",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "Ask HN developer says AI-driven pace left them burned out",
+          "url": "https://news.ycombinator.com/item?id=50808749",
+          "date": "2026-12-08",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "ai-policy",
+      "count": 6,
+      "recent": 4,
+      "baseline": 0.2,
+      "state": "rising",
+      "excess": 3.8,
+      "momentum": 3.8,
+      "sources": 6,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-12-21",
+      "members": [
+        {
+          "title": "House draft SAFE AI Act would make frontier AI oversight mandatory",
+          "url": "https://www.insideprivacy.com/artificial-intelligence/bipartisan-house-lawmakers-release-discussion-draft-of-the-safe-ai-act/",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Blog post reads Anthropic's releases as a push for verified AI oversight",
+          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Hacker News thread debates whether AI executives mean their danger warnings",
+          "url": "https://news.ycombinator.com/item?id=50822944",
+          "date": "2026-12-09",
+          "fresh": true
+        },
+        {
+          "title": "Neel Nanda notes UK party Restore Britain calling for a frontier AI pause",
+          "url": "https://x.com/NeelNanda5/status/2127462452690587855",
+          "date": "2026-11-30",
+          "fresh": true
+        },
+        {
+          "title": "OpenAI proposes US-led international technical standards for frontier AI",
+          "url": "https://openai.com/index/building-standards-next-phase-ai",
+          "date": "2026-09-21",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic's Policy news page is an index of policy announcements",
+          "url": "https://www.anthropic.com/news/policy",
+          "date": null,
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "gemini",
       "count": 8,
       "recent": 4,
@@ -31594,87 +31777,6 @@
           "url": "https://x.com/theo/status/2123207527064318174",
           "date": "2026-11-19",
           "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "agent-skills",
-      "count": 11,
-      "recent": 4,
-      "baseline": 1.0,
-      "state": "rising",
-      "excess": 3.0,
-      "momentum": 3.0,
-      "sources": 9,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-12-21",
-      "members": [
-        {
-          "title": "GitHub staff share the Copilot skills they use at work",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "scree5909 publishes a 12-skill agent kit for REST API design",
-          "url": "https://github.com/scree5909/openapi-rest-design-kit",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Theo describes an agent skill that helps developers re-enter the loop",
-          "url": "https://www.youtube.com/watch?v=oOSVfJ3PUIs",
-          "date": "2026-12-17",
-          "fresh": true
-        },
-        {
-          "title": "Poteto praises Ibelick's extract-taste skill for recreating visual design",
-          "url": "https://x.com/poteto/status/2129499522242146793",
-          "date": "2026-12-06",
-          "fresh": true
-        },
-        {
-          "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
-          "url": "https://www.philschmid.de/mcp-2027",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "aikdna publishes KDNA, a file format for agent-loadable judgment",
-          "url": "https://github.com/aikdna/kdna",
-          "date": "2026-11-26",
-          "fresh": true
-        },
-        {
-          "title": "Poteto's pstack v0.15.46 shortens skills and adds Gemini reviewer",
-          "url": "https://x.com/poteto/status/2123824683862855898",
-          "date": "2026-11-20",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic donates the Agent Skills standard to the Agentic AI Foundation",
-          "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
-          "date": "2026-10-22",
-          "fresh": false
-        },
-        {
-          "title": "Trail of Bits says 1Password's AI patching benchmark is misleading",
-          "url": "https://blog.trailofbits.com/2026/09/15/1passwords-ai-patching-benchmark-is-misleading/",
-          "date": "2026-09-15",
-          "fresh": false
-        },
-        {
-          "title": "SkillHEX: Improving Agent Skills via Hypothesis-Driven Autonomous Exploration and Exploitation",
-          "url": "https://arxiv.org/abs/2608.05628",
-          "date": "2026-08-07",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic News Product index page lists 41 product announcements",
-          "url": "https://www.anthropic.com/news/product",
-          "date": null,
-          "fresh": true
         }
       ]
     },
@@ -32604,6 +32706,33 @@
     },
     {
       "topic": "ai-research",
+      "tag": "harbor",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-19",
+      "members": [
+        {
+          "title": "NVIDIA turns public agent skills into tested training tasks for agents",
+          "url": "https://arxiv.org/abs/2612.31936",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "Harbor's founder explains how the agent eval framework works",
+          "url": "https://latent.space/p/harbor/",
+          "date": "2026-12-15",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "harness-engineering",
       "count": 2,
       "recent": 2,
@@ -32760,6 +32889,33 @@
           "title": "Daniel Miessler shares a site casting frontier models as fictional characters",
           "url": "https://modelcharacters.ai/",
           "date": "2026-11-30",
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "software-factory",
+      "count": 2,
+      "recent": 2,
+      "baseline": 0.0,
+      "state": "rising",
+      "excess": 2.0,
+      "momentum": 2.0,
+      "sources": 2,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-25",
+      "members": [
+        {
+          "title": "Osmani: give Claude Code a target and make it prove the result",
+          "url": "https://x.com/addyosmani/status/2136723307953262903",
+          "date": "2026-12-25",
+          "fresh": true
+        },
+        {
+          "title": "Daniel Miessler says software factories should add consistency without removing creativity",
+          "url": "https://x.com/DanielMiessler/status/2130455251295912369",
+          "date": "2026-12-09",
           "fresh": true
         }
       ]
@@ -33714,6 +33870,87 @@
     },
     {
       "topic": "ai-research",
+      "tag": "reinforcement-learning",
+      "count": 11,
+      "recent": 3,
+      "baseline": 1.4,
+      "state": "rising",
+      "excess": 1.6,
+      "momentum": 1.6,
+      "sources": 5,
+      "first_seen": "2026-08-07",
+      "last_seen": "2026-12-19",
+      "members": [
+        {
+          "title": "NVIDIA turns public agent skills into tested training tasks for agents",
+          "url": "https://arxiv.org/abs/2612.31936",
+          "date": "2026-12-19",
+          "fresh": true
+        },
+        {
+          "title": "SARAVI removes chosen training trajectories from an offline reinforcement learning agent",
+          "url": "http://arxiv.org/abs/2612.21416v1",
+          "date": "2026-12-14",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic says pretraining loss alone is a poor pacing limit",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "date": "2026-12-04",
+          "fresh": true
+        },
+        {
+          "title": "Approximate nearest neighbors give sub-quadratic bisimulation metrics",
+          "url": "https://arxiv.org/abs/2608.06762",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "CrystalGRPO: Target-Aligned and Coverage-Preserving Reinforcement Learning for Flow-Based Crystal Structure Prediction",
+          "url": "https://arxiv.org/abs/2608.06582",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Aftab benchmarks CNN encoders and value functions in parallelized Q-Networks",
+          "url": "https://arxiv.org/abs/2608.07335",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Robust Average-Reward Markov Decision Processes: Minimax-Optimal Learning via Plug-in Reductions",
+          "url": "https://arxiv.org/abs/2608.06545",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Beyond Isolation: Unlocking Reinforcement Learning Component Synergy for Sample-Efficient Continuous Control",
+          "url": "https://arxiv.org/abs/2608.07086",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Wasserstein Policy Gradient for Entropy-Regularized Linear-Quadratic Control",
+          "url": "https://arxiv.org/abs/2608.07433",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Momba: Network Modernization Improves Multi-Objective Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2608.07180",
+          "date": "2026-08-10",
+          "fresh": false
+        },
+        {
+          "title": "Search2Skill: Skill Distillation Beyond Knowledge Boundaries Via Rubric-Based Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2608.05245",
+          "date": "2026-08-07",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "reward-hacking",
       "count": 6,
       "recent": 2,
@@ -34071,6 +34308,63 @@
     },
     {
       "topic": "ai-research",
+      "tag": "verification",
+      "count": 7,
+      "recent": 2,
+      "baseline": 0.9,
+      "state": "rising",
+      "excess": 1.1,
+      "momentum": 1.1,
+      "sources": 6,
+      "first_seen": "2026-07-28",
+      "last_seen": "2026-12-25",
+      "members": [
+        {
+          "title": "Osmani: give Claude Code a target and make it prove the result",
+          "url": "https://x.com/addyosmani/status/2136723307953262903",
+          "date": "2026-12-25",
+          "fresh": true
+        },
+        {
+          "title": "Blog post reads Anthropic's releases as a push for verified AI oversight",
+          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "date": "2026-12-21",
+          "fresh": true
+        },
+        {
+          "title": "Anthropic verified its Python-to-Rust API migration against production traffic",
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+          "date": "2026-11-25",
+          "fresh": false
+        },
+        {
+          "title": "Amazon Science blog says proof-checking tools let AI help mathematics without hallucinations",
+          "url": "https://www.amazon.science/blog/mathematical-proof-powered-by-ai-and-no-hallucinations",
+          "date": "2026-11-18",
+          "fresh": false
+        },
+        {
+          "title": "York University's FlowPlan cuts Claude Code tokens by planning edits first",
+          "url": "https://arxiv.org/abs/2611.13241",
+          "date": "2026-11-09",
+          "fresh": false
+        },
+        {
+          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
+          "url": "https://www.anthropic.com/research/claude-shaped-science",
+          "date": "2026-10-01",
+          "fresh": false
+        },
+        {
+          "title": "Scientific computing in the age of agentic AI",
+          "url": "https://openai.com/index/scientific-computing-agentic-ai",
+          "date": "2026-07-28",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
       "tag": "compaction",
       "count": 8,
       "recent": 2,
@@ -34328,81 +34622,6 @@
         {
           "title": "Hyper-ES: Effective Evolution Strategies for LLM Reasoning via Descent Direction Merging",
           "url": "https://arxiv.org/abs/2608.05541",
-          "date": "2026-08-07",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "reinforcement-learning",
-      "count": 10,
-      "recent": 2,
-      "baseline": 1.4,
-      "state": "rising",
-      "excess": 0.6,
-      "momentum": 0.6,
-      "sources": 4,
-      "first_seen": "2026-08-07",
-      "last_seen": "2026-12-14",
-      "members": [
-        {
-          "title": "SARAVI removes chosen training trajectories from an offline reinforcement learning agent",
-          "url": "http://arxiv.org/abs/2612.21416v1",
-          "date": "2026-12-14",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic says pretraining loss alone is a poor pacing limit",
-          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-          "date": "2026-12-04",
-          "fresh": true
-        },
-        {
-          "title": "Approximate nearest neighbors give sub-quadratic bisimulation metrics",
-          "url": "https://arxiv.org/abs/2608.06762",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "CrystalGRPO: Target-Aligned and Coverage-Preserving Reinforcement Learning for Flow-Based Crystal Structure Prediction",
-          "url": "https://arxiv.org/abs/2608.06582",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Aftab benchmarks CNN encoders and value functions in parallelized Q-Networks",
-          "url": "https://arxiv.org/abs/2608.07335",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Robust Average-Reward Markov Decision Processes: Minimax-Optimal Learning via Plug-in Reductions",
-          "url": "https://arxiv.org/abs/2608.06545",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Beyond Isolation: Unlocking Reinforcement Learning Component Synergy for Sample-Efficient Continuous Control",
-          "url": "https://arxiv.org/abs/2608.07086",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Wasserstein Policy Gradient for Entropy-Regularized Linear-Quadratic Control",
-          "url": "https://arxiv.org/abs/2608.07433",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Momba: Network Modernization Improves Multi-Objective Reinforcement Learning",
-          "url": "https://arxiv.org/abs/2608.07180",
-          "date": "2026-08-10",
-          "fresh": false
-        },
-        {
-          "title": "Search2Skill: Skill Distillation Beyond Knowledge Boundaries Via Rubric-Based Reinforcement Learning",
-          "url": "https://arxiv.org/abs/2608.05245",
           "date": "2026-08-07",
           "fresh": false
         }
@@ -35808,57 +36027,6 @@
     },
     {
       "topic": "ai-research",
-      "tag": "verification",
-      "count": 6,
-      "recent": 1,
-      "baseline": 0.9,
-      "state": "steady",
-      "excess": 0.1,
-      "momentum": 0.0,
-      "sources": 5,
-      "first_seen": "2026-07-28",
-      "last_seen": "2026-12-21",
-      "members": [
-        {
-          "title": "Blog post reads Anthropic's releases as a push for verified AI oversight",
-          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
-          "date": "2026-12-21",
-          "fresh": true
-        },
-        {
-          "title": "Anthropic verified its Python-to-Rust API migration against production traffic",
-          "url": "https://www.anthropic.com/research/migrating-api-to-rust",
-          "date": "2026-11-25",
-          "fresh": false
-        },
-        {
-          "title": "Amazon Science blog says proof-checking tools let AI help mathematics without hallucinations",
-          "url": "https://www.amazon.science/blog/mathematical-proof-powered-by-ai-and-no-hallucinations",
-          "date": "2026-11-18",
-          "fresh": false
-        },
-        {
-          "title": "York University's FlowPlan cuts Claude Code tokens by planning edits first",
-          "url": "https://arxiv.org/abs/2611.13241",
-          "date": "2026-11-09",
-          "fresh": false
-        },
-        {
-          "title": "Anthropic physicist's BootLoops: Claude agents did checkable science with expert steering",
-          "url": "https://www.anthropic.com/research/claude-shaped-science",
-          "date": "2026-10-01",
-          "fresh": false
-        },
-        {
-          "title": "Scientific computing in the age of agentic AI",
-          "url": "https://openai.com/index/scientific-computing-agentic-ai",
-          "date": "2026-07-28",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
       "tag": "vlm",
       "count": 6,
       "recent": 1,
@@ -36174,6 +36342,51 @@
           "title": "LUNAR: Benchmarking Personalized Large Language Models on UNiversal User BehAvioR Logs",
           "url": "https://arxiv.org/abs/2608.05246",
           "date": "2026-08-07",
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "topic": "ai-research",
+      "tag": "subagents",
+      "count": 5,
+      "recent": 1,
+      "baseline": 0.7,
+      "state": "steady",
+      "excess": 0.3,
+      "momentum": 0.0,
+      "sources": 5,
+      "first_seen": "2026-07-21",
+      "last_seen": "2026-12-25",
+      "members": [
+        {
+          "title": "Osmani: give Claude Code a target and make it prove the result",
+          "url": "https://x.com/addyosmani/status/2136723307953262903",
+          "date": "2026-12-25",
+          "fresh": true
+        },
+        {
+          "title": "Show HN game puts you in the role of an LLM manager's subagent",
+          "url": "https://github.com/gulivan/worker755",
+          "date": "2026-11-22",
+          "fresh": false
+        },
+        {
+          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
+          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
+          "date": "2026-10-16",
+          "fresh": false
+        },
+        {
+          "title": "OpenAI launches the Agents API in public beta, a hosted Codex harness",
+          "url": "https://openai.com/index/introducing-the-agents-api",
+          "date": "2026-09-10",
+          "fresh": false
+        },
+        {
+          "title": "How the Claude Code team designs its harness, tools and evals",
+          "url": "https://simonwillison.net/2026/Jul/21/cat-and-thariq/",
+          "date": "2026-07-21",
           "fresh": false
         }
       ]
@@ -39669,45 +39882,6 @@
           "title": "SkillHEX: Improving Agent Skills via Hypothesis-Driven Autonomous Exploration and Exploitation",
           "url": "https://arxiv.org/abs/2608.05628",
           "date": "2026-08-07",
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "topic": "ai-research",
-      "tag": "subagents",
-      "count": 4,
-      "recent": 0,
-      "baseline": 0.7,
-      "state": "quiet",
-      "excess": -0.7,
-      "momentum": 0.0,
-      "sources": 4,
-      "first_seen": "2026-07-21",
-      "last_seen": "2026-11-22",
-      "members": [
-        {
-          "title": "Show HN game puts you in the role of an LLM manager's subagent",
-          "url": "https://github.com/gulivan/worker755",
-          "date": "2026-11-22",
-          "fresh": false
-        },
-        {
-          "title": "Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt",
-          "url": "https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/",
-          "date": "2026-10-16",
-          "fresh": false
-        },
-        {
-          "title": "OpenAI launches the Agents API in public beta, a hosted Codex harness",
-          "url": "https://openai.com/index/introducing-the-agents-api",
-          "date": "2026-09-10",
-          "fresh": false
-        },
-        {
-          "title": "How the Claude Code team designs its harness, tools and evals",
-          "url": "https://simonwillison.net/2026/Jul/21/cat-and-thariq/",
-          "date": "2026-07-21",
           "fresh": false
         }
       ]

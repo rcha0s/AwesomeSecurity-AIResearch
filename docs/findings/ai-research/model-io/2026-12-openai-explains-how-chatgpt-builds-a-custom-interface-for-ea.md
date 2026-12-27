@@ -19,7 +19,7 @@ OpenAI describes Intelligent UI, a response format in which the model writes Mar
 
 **Topic:** AI Research  ·  **Domain:** Model I/O & Cost  
 **Source:** [OpenAI Blog](https://openai.com/index/how-we-built-intelligent-ui)  ·  **Retrieved:** 2026-12-27  
-**Scores:** Newness 24 · Novelty 58 · Relevance 64 · Credibility 73 · **Composite 54** _(each 0-100)_  
+**Scores:** Newness 23 · Novelty 58 · Relevance 64 · Credibility 73 · **Composite 53** _(each 0-100)_  
 **Tags:** `generative-ui`, `jsx`, `streaming`, `sandbox`, `token-efficiency`, `chatgpt`, `openai`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: The pool covers structured output and artifacts, but no lab account of a streamed, compiled interface format.
 
