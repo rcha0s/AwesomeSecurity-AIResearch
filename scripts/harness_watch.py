@@ -18,8 +18,8 @@ module's own fetchers only, never read from a feed.
 With --alert, each new post opens one GitHub issue labelled `harness-radar` (at most
 `harness_watch_max` a run and `harness_watch_daily_max` in 24 hours), so Rohan is notified within hours. One issue per post: its body
 carries a key built from the post's URL, and a URL already in any harness-radar issue (open
-or closed) never opens a second. The next daily scan ingests and analyzes the post; nothing
-is written to the pools or the site here.
+or closed) never opens a second. The next daily scan ingests and analyzes the post (not a
+Space: scans read none); nothing is written to the pools or the site here.
 
 It also checks that no Anthropic or OpenAI research post was missed (Rohan, 2026-12-26:
 "never miss them"): `lab_candidates` reads those labs' own listings and any research post
@@ -74,6 +74,7 @@ DEFAULT_DAYS = 3
 DEFAULT_MAX = 5
 DEFAULT_DAILY_MAX = 10
 DEFAULT_MISSED_MAX = 2
+DEFAULT_SPACE_MAX = 1  # Space alerts a run
 
 
 def watch_sources(conf: c.Config) -> list[dict]:
@@ -87,14 +88,15 @@ def watch_sources(conf: c.Config) -> list[dict]:
     return [by_id[i] for i in wanted if i in by_id]
 
 
-HIDDEN_RE = re.compile("[\x7f-\x9f​-‏‪-‮⁠-⁩﻿]")
+HIDDEN_RE = re.compile("[\x7f-\x9f\ud800-\udfff​-‏‪-‮⁠-⁩﻿]")
 
 
 def inert(text: object) -> str:
     """`hot_watch.plain`, plus what Opus found it leaves: an HTML entity such as `&commat;x`
     renders as a live @mention (verified through GitHub's markdown API), a bare URL or `www.`
     becomes a link, `GH-1` a cross-reference, and bidi, zero-width and C1 characters spoof the
-    text. `&` goes (an entity needs it) and the link and reference forms are broken up."""
+    text; a lone surrogate (JSON allows one) would crash the print. `&` goes (an entity needs it) and the link and reference forms are broken up.
+    """
     # Hidden characters go first: `plain` itself writes a zero-width space after every `@`.
     out = hw.plain(HIDDEN_RE.sub("", str(text or ""))).replace("&", "")
     out = re.sub(r"(?i)www\.", "www .", out.replace("://", ": //"))
@@ -312,7 +314,7 @@ def repo_candidates(conf: c.Config) -> tuple[list[dict], int]:
 
 
 def _space_term_in(text: str, term: str) -> bool:
-    """`term` as whole words in a Space's id or description: its words in order, separated by
+    """`term` as whole words in a Space's id, title or description: its words in order, separated by
     space, hyphen or underscore, an optional plural `s`/`es`, then no letter or digit. Stricter
     than `_term_in` (a word prefix): "harnessing" is not "harness", a common demo-name word
     that would keep every "Harnessing the power of ..." Space with a few likes."""
@@ -391,12 +393,14 @@ def space_candidates(conf: c.Config) -> tuple[list[dict], int]:
             )
             resp.raise_for_status()
             rows = resp.json()
+            if not isinstance(rows, list):  # a changed API must read as a dead lane
+                raise TypeError("not a list")
         except Exception as exc:  # noqa: BLE001 - best effort, never fatal
             what = next(iter(ask.values()))
             print(f"harness watch: Hub Spaces {what!r} failed: {type(exc).__name__}")
             continue
         answered += 1
-        for row in rows[:size] if isinstance(rows, list) else []:
+        for row in rows[:size]:
             item = _space_row(row, cutoff, floor, terms, orgs)
             if item and item["source_url"] not in seen:
                 seen.add(item["source_url"])
@@ -457,7 +461,10 @@ def held_urls() -> set[str]:
     the standing resources, and the covering sources of every entry (a post the scan folded
     into a story as a copy)."""
     urls = set(c.known_urls()) | sb.ledger_urls()
-    urls |= {c.normalize_url(r["url"]) for r in streams.load_resources()}
+    try:
+        urls |= {c.normalize_url(r["url"]) for r in streams.load_resources()}
+    except ValueError as exc:  # the render and the gate refuse a bad file; the watch goes on
+        print(f"::warning::harness watch: standing resources unreadable: {type(exc).__name__}")
     for entry in c.load_json(c.ARCHIVE_FILE, default=[]) or []:
         if isinstance(entry, dict):
             urls |= {
@@ -488,7 +495,7 @@ def issue_body(item: dict) -> str:
             (
                 "An Anthropic or OpenAI research post the daily scan has not picked up."
                 if item.get("missed")
-                else "A new harness-engineering item from a watched source, not yet in the pipeline."
+                else "A new harness-engineering item the watch found, not yet in the pipeline."
             ),
             "",
             f"- {item['title']}",
@@ -533,10 +540,12 @@ def alert(
     limit: int,
     daily: int = DEFAULT_DAILY_MAX,
     missed_max: int = DEFAULT_MISSED_MAX,
+    space_max: int = DEFAULT_SPACE_MAX,
 ) -> int:
     """Open one `harness-radar` issue per new item: at most `limit` a run and `daily` in any
     24 hours (an unexpected flood must not become 40 notifications); returns how many. At
-    most `missed_max` a run are missed lab posts, so a backlog of them leaves room."""
+    most `missed_max` a run are missed lab posts, so a backlog of them leaves room, and at
+    most `space_max` are Spaces: five likes are cheap to get, a place in the daily cap is not."""
     if not items:
         return 0
     try:
@@ -546,11 +555,13 @@ def alert(
         if "already_exists" not in str(exc):
             raise
     seen, last_day = known_keys(repo)
-    opened = failed = missed = 0
+    opened = failed = missed = spaces = 0
     for item in items:
         if opened >= limit or last_day + opened >= daily:
             break
         if item["key"] in seen or (item.get("missed") and missed >= missed_max):
+            continue
+        if item.get("space") and spaces >= space_max:
             continue
         try:
             hw._gh(f"repos/{repo}/issues", "--method", "POST", "--input", "-",
@@ -562,6 +573,7 @@ def alert(
         seen.add(item["key"])
         opened += 1
         missed += bool(item.get("missed"))
+        spaces += bool(item.get("space"))
     if failed:
         raise RuntimeError(f"{failed} issue(s) could not be opened ({opened} were)")
     return opened
@@ -602,7 +614,7 @@ def main(argv: list[str] | None = None) -> int:
     cands = missed + cands + hn + repos + spaces
     print(
         f"harness watch: {len(hn)} Hacker News, {len(repos)} new-repo and"
-        f" {len(spaces)} new-Space candidate(s)"
+        f" {len(spaces)} new-Space candidate(s) ({space_ok} Hub searches answered)"
     )
     print(f"harness watch: {len(missed)} missed lab post(s) in {listings} lab listing(s)")
     if not answered:  # the feeds alone decide this: a live radar lane must not hide a dead one
@@ -634,7 +646,8 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         labs = conf.limits.get("priority_labs") or {}
         missed_max = int(labs.get("miss_max_issues", DEFAULT_MISSED_MAX))
-        opened = alert(items, repo, limit, daily, missed_max)
+        space_max = int(conf.limits.get("harness_watch_space_max", DEFAULT_SPACE_MAX))
+        opened = alert(items, repo, limit, daily, missed_max, space_max)
         print(f"harness watch: opened {opened} issue(s)")
     return 0
 

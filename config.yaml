@@ -657,8 +657,9 @@ limits:
   # name a term; no likes needed). The link is built from the validated author/name id.
   harness_watch_space_days: 10
   harness_watch_space_min_likes: 5
+  harness_watch_space_max: 1         # Space alerts a run: likes are cheap, the daily cap is shared
   harness_watch_space_limit: 50      # rows asked of the Hub per search (at most 100)
-  harness_watch_space_terms:         # whole-word phrases, matched in the id or description
+  harness_watch_space_terms:         # whole-word phrases, matched in the id, title or description
     - harness
     - agent harness
     - coding agent

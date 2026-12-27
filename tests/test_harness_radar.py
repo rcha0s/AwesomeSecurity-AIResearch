@@ -431,6 +431,30 @@ def test_a_space_alert_does_not_promise_a_scan_will_read_it(monkeypatch):
     assert "Scans do not read Spaces" in body and "daily scan ingests" not in body
 
 
+def test_a_space_reaches_the_alert_after_lab_and_feed_items(monkeypatch, capsys):
+    """Through main(): the lane is wired in, ranks last, and an odd title cannot stop the watch."""
+    space = space_row("acme/harness-kit", cardData={"title": "Broken \ud83d title"})
+    serve_spaces(monkeypatch, [space])
+    spaces = hw.space_candidates(space_conf())
+    feed = cand("Harness engineering notes", "https://example.com/feed", published="2026-01-01")
+    lab = {**cand("Lab post", "https://openai.com/index/x"), "radar": "lab"}
+    lab["published"] = "2026-01-01"
+    monkeypatch.setattr(hw, "lab_candidates", lambda conf, held: ([lab], 1))
+    assert run_main(monkeypatch, ([feed], 1), ([], 1), ([], 1), spaces) == 0
+    lines = [x for x in capsys.readouterr().out.splitlines() if x.startswith("HARNESS:")]
+    assert [x.split(" ")[1] for x in lines] == ["Lab", "Harness", "acme/harness-kit:"]
+    "\n".join(lines).encode("utf-8")
+
+
+def test_a_bad_resources_file_does_not_stop_the_watch(monkeypatch, capsys):
+    def broken():
+        raise ValueError("resources.json: unreadable")
+
+    monkeypatch.setattr(hw.streams, "load_resources", broken)
+    assert isinstance(hw.held_urls(), set)
+    assert "::warning::" in capsys.readouterr().out
+
+
 def test_a_standing_resource_is_already_held():
     """The Harness Leaderboard is on the site for good, so the watch never alerts on it."""
     link = "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
@@ -530,7 +554,9 @@ def test_forty_qualifying_spaces_open_at_most_the_run_cap(monkeypatch):
     limit, daily = int(real.limits["harness_watch_max"]), int(
         real.limits["harness_watch_daily_max"]
     )
-    assert hw.alert(items, "o/r", limit, daily) == limit == len(posted) <= 10
+    space_max = int(real.limits["harness_watch_space_max"])
+    assert hw.alert(items, "o/r", limit, daily, space_max=space_max) == space_max == len(posted)
+    assert space_max < limit  # room is left for a lab or feed post
 
 
 def test_the_daily_ceiling_also_stops_a_space_flood(monkeypatch):
@@ -549,7 +575,7 @@ def test_the_daily_ceiling_also_stops_a_space_flood(monkeypatch):
         return ""
 
     monkeypatch.setattr(hw.hw, "_gh", fake_gh)
-    assert hw.alert(items, "o/r", limit=5, daily=10) == 2 == len(posted)
+    assert hw.alert(items, "o/r", limit=5, daily=10, space_max=5) == 2 == len(posted)
 
 
 def test_the_per_search_row_limit_is_applied_even_if_the_hub_sends_more(monkeypatch):
@@ -577,7 +603,7 @@ def test_a_failed_space_search_is_skipped_not_fatal(monkeypatch):
 
     monkeypatch.setattr(hw.requests, "get", fake_get)
     got, answered = hw.space_candidates(space_conf())
-    assert answered == 4 and len(got) == 1  # two of six failed; a non-list answer counts, adds none
+    assert answered == 3 and len(got) == 1  # two of six failed and one was not a list
 
     monkeypatch.setattr(hw.requests, "get", lambda url, params=None, **kw: Boom([]))
     assert hw.space_candidates(space_conf()) == ([], 0)

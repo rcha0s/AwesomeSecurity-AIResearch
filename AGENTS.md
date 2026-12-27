@@ -671,7 +671,8 @@ or short description names a term with `harness_watch_space_min_likes` likes, or
 name a term; no likes needed); its link is built from the validated `author/name` id, never a
 response URL field, and it is tagged `radar` like the others. Scans do not read Spaces, so its
 issue says to add a good one by hand (`/add-resource` or `data/resources.json`); a standing
-resource counts as held and never alerts. Caps: `harness_watch_max` a run,
+resource counts as held and never alerts. At most `harness_watch_space_max` (1) a run, since five
+likes are cheap to get and the daily cap is shared. Caps: `harness_watch_max` a run,
 `harness_watch_daily_max` in 24 hours. To add a source, put its feed's registry id in the
 list (a new medium-tier feed sinks below the rank floor otherwise), or an org login.
 Tests fake `gh` from what it prints (raw `@json` lines, not quoted ones: 2026-12-08 hotfix).
