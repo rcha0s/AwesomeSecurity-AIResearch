@@ -342,9 +342,50 @@ def test_one_unreadable_post_never_costs_the_others(monkeypatch):
         return article(HARNESS_ID, inner=bad_link if args == ["e2"] else "")
 
     monkeypatch.setattr(xl, "interceptor", fake)
-    found = xl.read_articles(xl.DEFAULTS, "5", xl.time.monotonic() + 60)
+    found = xl.read_articles(xl.DEFAULTS, "5")
     assert HARNESS_ID in [p.status_id for p in found]
-    assert xl.read_articles(xl.DEFAULTS, "5", xl.time.monotonic() - 1) == []  # out of time
+
+
+def test_a_hung_browser_cannot_outlast_the_read_budget(monkeypatch, capsys):
+    """Every call but the open hangs until its own timeout; the clock only moves with them."""
+    clock = {"now": 1000.0}
+    closed: list[float] = []
+
+    def fake_run(argv, timeout, **kw):
+        if argv[1] == "open":
+            out = json.dumps({"data": {"tabId": 5, "text": page()}})
+            return subprocess.CompletedProcess(argv, 0, stdout=out, stderr="")
+        clock["now"] += timeout
+        if argv[1] == "tab":
+            closed.append(timeout)
+        raise subprocess.TimeoutExpired(argv, timeout)
+
+    monkeypatch.setattr(xl.shutil, "which", lambda name: "/bin/interceptor")
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(xl.time, "monotonic", lambda: clock["now"])
+    assert xl.read_list_posts(xl.DEFAULTS, NOW - timedelta(hours=24), sleep=lambda s: None) == []
+    assert "read cut short" in capsys.readouterr().out
+    assert clock["now"] - 1000.0 <= xl.READ_BUDGET_S + xl.CLOSE_TIMEOUT_S and len(closed) == 1
+
+    cfg = {**xl.DEFAULTS, "deadline": clock["now"] + 7}
+    with pytest.raises(xl.Skip, match="TimeoutExpired"):
+        xl.interceptor("links", [], cfg, "5")  # gets the 7 s that are left, not 90
+    with pytest.raises(xl.Skip, match="budget is spent"):
+        xl.interceptor("links", [], cfg, "5")
+
+
+def test_a_read_cut_short_keeps_what_it_read(monkeypatch):
+    def fake(verb, args, cfg, tab=None):
+        if verb == "open":
+            return json.dumps({"data": {"tabId": 5, "text": page()}})
+        if verb == "scroll":
+            raise xl.Skip("the 180 s read budget is spent")
+        return json.dumps({"data": links()}) if verb == "links" else "ok"
+
+    monkeypatch.setattr(xl, "interceptor", fake)
+    # a lookback longer than the page, so the read has to scroll
+    found = xl.read_list_posts(xl.DEFAULTS, NOW - timedelta(days=4000), sleep=lambda s: None)
+    assert len(found) == 9
 
 
 @pytest.mark.parametrize(

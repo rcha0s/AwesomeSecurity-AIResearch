@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -72,8 +73,10 @@ POST_CSS = "article:not(article article)"  # a repost and a quote nest an articl
 REF_RE = re.compile(r"e\d+")
 SKIP_TAGS = {"script", "style", "svg", "button"}
 BLOCK_TAGS = {"article", "br", "div", "li", "p"}
-READ_BUDGET_S = 180.0  # no new post is read after this long, so a slow browser can't hold a scan
-BLIND = "opened the list but read no posts; X may have changed its page"
+CALL_TIMEOUT_S = 90.0
+READ_BUDGET_S = 180.0  # all the calls of one read together, so a hung browser can't hold a scan
+CLOSE_TIMEOUT_S = 20.0  # closing our own tab is always tried, budget spent or not
+BLIND = "opened the list but read no posts; X may have changed its page, or the browser hung"
 SKIP_ENV = ("CI", "GITHUB_ACTIONS")
 DEFAULTS = {
     "list_url": "https://x.com/i/lists/2115494675994071362",
@@ -197,9 +200,13 @@ def interceptor(verb: str, args: list[str], cfg: dict, tab: str | None = None) -
     binary = shutil.which("interceptor")
     if binary is None:
         raise Skip("interceptor is not installed")
+    left = float(cfg.get("deadline", math.inf)) - time.monotonic()
+    timeout = CLOSE_TIMEOUT_S if verb == "tab" else min(CALL_TIMEOUT_S, left)
+    if timeout <= 0:
+        raise Skip(f"the {READ_BUDGET_S:.0f} s read budget is spent")
     try:
         res = subprocess.run(
-            [binary, *cmd[1:]], capture_output=True, text=True, timeout=90, check=False
+            [binary, *cmd[1:]], capture_output=True, text=True, timeout=timeout, check=False
         )
     except (subprocess.TimeoutExpired, OSError) as exc:
         raise Skip(f"interceptor {verb} failed: {type(exc).__name__}") from exc
@@ -381,7 +388,7 @@ def parse_article(html: str) -> Post | None:
     return Post(head.group(1), age, body_of(lines), head.group(2), list(dict.fromkeys(out)))
 
 
-def read_articles(cfg: dict, tab: str, deadline: float) -> list[Post]:
+def read_articles(cfg: dict, tab: str) -> list[Post]:
     """Each post on the page, read from its own element (works in a background tab).
     A post that can't be read is left out; it never costs the others."""
     try:
@@ -392,8 +399,6 @@ def read_articles(cfg: dict, tab: str, deadline: float) -> list[Post]:
         return []
     posts: list[Post] = []
     for ref in filter(REF_RE.fullmatch, refs):
-        if time.monotonic() > deadline:
-            break
         try:
             post = parse_article(interceptor("html", [ref], cfg, tab))
         except (Skip, ValueError):  # unreadable, or a link no URL parser accepts
@@ -523,10 +528,10 @@ def select(posts: list[Post], cfg: dict, rules: dict, resolve: Callable, dry: bo
 
 
 # --- Collection ------------------------------------------------------------
-def snapshot(cfg: dict, tab: str, text: str, deadline: float) -> list[Post]:
+def snapshot(cfg: dict, tab: str, text: str) -> list[Post]:
     posts = parse_posts(text)
     attach_links(posts, read_links(cfg, tab))
-    return posts or read_articles(cfg, tab, deadline)
+    return posts or read_articles(cfg, tab)
 
 
 def read_text(cfg: dict, tab: str) -> str:
@@ -541,16 +546,17 @@ def read_list_posts(
     staging, dedup) consumes only this, so an API reader can replace this
     function. This one reads the list: scroll within our own tab until a post older than the
     lookback shows (or max_scrolls), and return every distinct dated post. X
-    keeps only the visible posts in the page, so each pass is merged by id."""
+    keeps only the visible posts in the page, so each pass is merged by id.
+    A call that fails or runs out of budget ends the read; what was read is kept."""
+    cfg = {**cfg, "deadline": time.monotonic() + READ_BUDGET_S}
     tab, text = open_list(cfg)
     cutoff = since
-    deadline = time.monotonic() + READ_BUDGET_S
     seen: dict[str, Post] = {}
     try:
-        posts = snapshot(cfg, tab, text, deadline)
+        posts = snapshot(cfg, tab, text)
         if not posts:  # an empty render: let the timeline load, read once more
             sleep(float(cfg["scroll_wait_s"]) + 2)
-            posts = snapshot(cfg, tab, read_text(cfg, tab), deadline)
+            posts = snapshot(cfg, tab, read_text(cfg, tab))
         for _ in range(int(cfg["max_scrolls"]) + 1):
             before = len(seen)
             for p in posts:
@@ -560,11 +566,11 @@ def read_list_posts(
             # (the list's end, or a background tab that does not load more).
             if any(snowflake_time(i) < cutoff for i in seen) or (before and len(seen) == before):
                 break
-            if time.monotonic() > deadline:
-                break
             interceptor("scroll", ["down"], cfg, tab)
             sleep(float(cfg["scroll_wait_s"]))
-            posts = snapshot(cfg, tab, read_text(cfg, tab), deadline)
+            posts = snapshot(cfg, tab, read_text(cfg, tab))
+    except Skip as why:
+        print(f"X list: read cut short ({why}); keeping {len(seen)} post(s)")
     finally:
         try:
             interceptor("tab", ["close"], cfg, tab)
