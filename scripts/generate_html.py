@@ -40,6 +40,7 @@ import efficiency_feed
 import hot_incidents as hot
 import newsworthy as nw
 import story_ledger as sl
+import streams
 import taxonomy
 import verify_citations as vc
 
@@ -474,6 +475,7 @@ def build_payload(ledger: dict, conf: c.Config, now: str) -> dict:
         "archive": archived,
         "learn": learn_rows(archive, conf, snapshot_days, ctx),
         "harness": harness_rows(conf, now, archive, ctx),
+        "resources": resource_rows(),
         "hot_incidents": hot_rows,
         "hot_bar": hot.BAR_NOTE,
         "arguments": arguments.shown(
@@ -720,7 +722,6 @@ def learn_rows(archive: list, conf: c.Config, snapshot_days: int, ctx) -> list[d
     return [{**{k: row[k] for k in LEARN_KEYS}, "why": why[row["id"]]} for row in picks]
 
 
-HARNESS_STREAM = "harness-engineering"
 HARNESS_DAYS = 30
 HARNESS_MAX = 15
 
@@ -745,7 +746,7 @@ def harness_rows(conf: c.Config, now: str, archive: list, ctx) -> list[dict]:
     import generate_stream as gs
     import streams as st
 
-    stream = st.load(known_domains=set(taxonomy.get().domains)).get(HARNESS_STREAM)
+    stream = st.load(known_domains=set(taxonomy.get().domains)).get(streams.HARNESS_STREAM)
     if stream is None:
         return []
     try:
@@ -773,6 +774,15 @@ def harness_rows(conf: c.Config, now: str, archive: list, ctx) -> list[dict]:
             }
         )
     return out[:HARNESS_MAX]
+
+
+def resource_rows() -> list[dict]:
+    """The standing resources for the Harness section (data/resources.json, validated and
+    ordered by streams.resource_rows). Not windowed: they never age out. The merge gate
+    recomputes this and compares it with the payload (eval_integrity.resources_problems)."""
+    import streams as st
+
+    return st.resource_rows(streams.HARNESS_STREAM)
 
 
 def front_page(

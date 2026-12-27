@@ -39,3 +39,7 @@ jobs:
 
       - name: Golden set is well-formed
         run: python scripts/eval_golden.py check
+
+      # data/resources.json (standing resources): valid, https only, `checked` not in the future.
+      - name: Standing resources are valid
+        run: python scripts/streams.py check

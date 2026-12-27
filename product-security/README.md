@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-12-26 · ranked by composite · findings from the latest 31 days · [97 held for review](../REVIEW.md)._
+_9 vetted findings · updated 2026-12-27 · ranked by composite · findings from the latest 31 days · [97 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -550,7 +550,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Application Security | 4 |
+| Application Security | 3 |
 | Detection, Response & Threat Intel | 2 |
 | Software Supply Chain | 1 |
 | Vulnerability Research & Red Teaming | 1 |
@@ -565,9 +565,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](appsec/2026-12-bla-open-source-tool-hardens-shipped-code-against-ai-reverse.md)** · composite **58.5** · Dec 10, 2026  
   Hardening against AI reverse-engineering agents raises effort a few times over at best; keep real secrets off the client.  
   _[tl;dr sec (curator link)](https://github.com/qybaihe/bla)_
-- **[OpenSec reports 12-year-old pre-auth remote root bug in Linux NFS server](appsec/2026-11-opensec-reports-12-year-old-pre-auth-remote-root-bug-in-linu.md)** · composite **49.85** · Nov 25, 2026  
-  Patch and reboot every Linux NFS server on the fixed kernel branches (or confirm your distribution backport), and until then limit tcp/2049 to the storage network or turn off NFSv4.1 and 4.2.  
-  _[@dm via Hacker News](https://opensec.in/blog/nfs2root-cve-2026-99362)_
 - **[Chainguard shows AI models chain low-severity findings into high-severity attack paths](appsec/undated-chainguard-shows-ai-models-chain-low-severity-findings-into.md)** · composite **46.93** · Nov 30, 2026  
   Shorten SLAs for low and medium findings and run an LLM chain-finding pass over your backlog before an attacker does.  
   _[Chainguard Unchained](https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore)_

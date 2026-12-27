@@ -212,7 +212,7 @@ def harness_problems(payload: dict, by_id: dict) -> list[str]:
     import streams as st
 
     conf = c.load_config()
-    stream = st.load(known_domains=set(tx.get().domains)).get("harness-engineering")
+    stream = st.load(known_domains=set(tx.get().domains)).get(st.HARNESS_STREAM)
     out: list[str] = []
     for row in rows:
         rid = row.get("id") if isinstance(row, dict) else None
@@ -238,6 +238,26 @@ def harness_problems(payload: dict, by_id: dict) -> list[str]:
             found.append(f"harness tier {row.get('tier')!r} is not the one the stream gives it")
         out += [f"[site] {rid}: {p}" for p in found]
     return out
+
+
+def resources_problems(payload: dict) -> list[str]:
+    """The Standing resources block: the page's `resources` must be exactly what
+    data/resources.json gives (streams.resource_rows), and that file must be valid.
+    The page is compared with its own payload, so without this a scan PR could embed
+    any resource (a link and a 'how it measures' of its own) without touching the file
+    that merge_guard keeps out of scan PRs. A missing key counts as no resources, so a
+    page that drops a row fails too. The "checked is not in the future" rule is not
+    judged here (the suite's clock is frozen); `streams.py check` runs it in CI."""
+    import streams as st
+
+    try:
+        want = st.resource_rows(st.HARNESS_STREAM)
+    except ValueError as exc:
+        return [f"[site] standing resources: {exc}"]
+    shown = payload.get("resources")
+    if (shown if shown is not None else []) != want:
+        return ["[site] the page's standing resources are not data/resources.json's"]
+    return []
 
 
 def data_warnings(pools: list[tuple[str, dict]], archive: list[dict]) -> list[str]:
@@ -273,6 +293,7 @@ def run(page: str | None = None) -> dict:
     every = {**{e.get("id"): e for e in archive}, **by_id}
     problems += learn_problems(payload, every, tax)
     problems += harness_problems(payload, every)
+    problems += resources_problems(payload)
     warnings = data_warnings(pools, archive)
     return {
         "passed": not problems,

@@ -24,6 +24,7 @@ data/claims.json          # CLAIM LEDGER — durable standing answers + superses
 data/news_stories.json    # STORY LEDGER — one row per story + every covering source; never pruned
 data/taxonomy.yaml        # THE vocabulary: 3 topics x fixed domain IDs (ais.* ps.* air.*)
 data/streams.yaml         # research streams across the taxonomy (Harness Engineering); scripts/streams.py loads it
+data/resources.json       # standing resources (leaderboards, tools): curated, never aged out; reviewed PRs only (scripts/streams.py)
 data/taxonomy_migration.json # one-time label -> ID table (every pre-migration label)
 data/taxonomy_proposals.json # verified new-domain proposals (taxonomy_proposals.py)
 data/archive.json         # aged-out findings (preserved, not shown)
@@ -597,6 +598,23 @@ directly.
 To add a sub-category, edit `data/streams.yaml` (an unknown domain ID fails the
 load), run `python scripts/generate_stream.py` and `pytest tests/test_streams.py`.
 
+**Standing resources (`data/resources.json`).** A curated list of references that never age
+out (a leaderboard, a tool, a dataset, a dictionary), unlike a finding (31 days in the pools,
+120 in a stream). Each row has `id`, `title`, `url` (https), `kind`, `stream`, `summary`,
+`method` (how it measures), `caveats`, `maintainer`, `added`, `checked` (the date its facts were
+read) and `sources` (the primary pages the facts come from); `streams.validate_resources` holds
+the rules (`python scripts/streams.py check`, run in CI). It shows as "Standing resources" at the
+top of the site's Harness section, at the top of `docs/streams/<id>.md` and in the JSON Feed as
+`_stream.resources`. **Only a reviewed PR may write it**: it is in `merge_guard.DENIED_FILES`
+(a scan PR that touches it, even to delete it, never auto-merges), `Edit(data/resources.json)`
+is denied in the scan and weekly-research sessions (`scan_containment.sh`), and
+`eval_integrity.resources_problems` refuses a page whose `resources` differ from the file, so a
+scan PR cannot smuggle a row in through `docs/index.html`. **Not checked by the gate:** the
+`docs/streams/<id>.md` and `<id>.json` copies (a scan PR may rewrite them, as it already can
+for the rest of those files); a follow-up check of `_stream.resources` against
+`streams.resource_rows(id)` is the fix. Add a row only after reading the resource's own pages,
+and put the caveats in it.
+
 ### Harness watch (between scans, no model, no spend)
 
 `scripts/harness_watch.py` runs from `.github/workflows/harness-watch.yml` every 3 hours and
@@ -971,7 +989,8 @@ on a `claude/scan-*` branch.
   `config.yaml`, `requirements*.txt`, `*.toml`, `*.cfg`, `ISA.md`, `AGENTS.md`,
   `CLAUDE.md`, any dotfile, the source registry (`data/sources.json`,
   `data/source_proposals.json`: what scans fetch changes only through reviewed
-  add-source PRs), the pipeline tuning under `data/` (`cluster_keywords.yaml`,
+  add-source PRs), the curated standing resources list (`data/resources.json`),
+  the pipeline tuning under `data/` (`cluster_keywords.yaml`,
   `interests.yaml`, `source_blocklist.json`, any `.yaml`), staging files
   (`data/_*`, `candidates.json`, `analysis_out.json`, `editorial_out.json`),
   symlinks, submodules, executables and type changes. So does a PR from a fork,

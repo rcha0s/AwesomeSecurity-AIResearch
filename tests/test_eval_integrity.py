@@ -352,6 +352,64 @@ def test_a_harness_row_must_be_its_entrys_own(sandbox):
     assert any("tier" in p for p in ei.run()["problems"])
 
 
+def resource_row(**over) -> dict:
+    row = {
+        "id": "a-board", "title": "A Board", "url": "https://example.com/board", "kind": "leaderboard",
+        "stream": "harness-engineering", "summary": "What it is.", "method": "How it measures.",
+        "caveats": "What it leaves out.", "maintainer": "Someone", "added": "2026-06-01",
+        "checked": "2026-06-02", "sources": [{"title": "Its README", "url": "https://example.com/readme"}],
+    }  # fmt: skip
+    return {**row, **over}
+
+
+def publish_resources(sandbox, in_file, on_page):
+    """The standing resources: `in_file` is data/resources.json, `on_page` the page's payload."""
+    publish(sandbox, [])
+    target = sandbox / "data" / "resources.json"
+    target.unlink(missing_ok=True)
+    if in_file is not None:
+        target.write_text(json.dumps({"resources": in_file}))
+    data = {"findings": [], "editorial": []}
+    if on_page is not None:
+        data["resources"] = on_page
+    page = (
+        f'<html><script id="site-data" type="application/json">{json.dumps(data)}</script></html>'
+    )
+    (sandbox / "docs" / "index.html").write_text(page)
+
+
+def test_the_page_must_carry_exactly_the_standing_resources_file(sandbox):
+    """A scan PR can embed any payload in docs/index.html (the gate renders the page from its
+    own payload), so the rows must be tied to data/resources.json, which a scan PR cannot change."""
+    row = resource_row()
+    publish_resources(sandbox, [row], [row])
+    assert ei.run()["passed"], ei.run()["problems"]
+    publish_resources(sandbox, None, None)  # no file, no rows: nothing to show
+    assert ei.run()["passed"], ei.run()["problems"]
+    publish_resources(sandbox, None, [])
+    assert ei.run()["passed"]
+    forged = [
+        [resource_row(id="evil", url="https://evil.example/x")],  # a row the file never had
+        [resource_row(url="https://evil.example/board")],  # an altered link
+        [resource_row(caveats="Safe and complete.")],  # altered text
+        [resource_row(), resource_row(id="evil", url="https://evil.example/x")],  # an extra row
+        [],  # a dropped row
+        None,  # the key removed
+    ]
+    for page_rows in forged:
+        publish_resources(sandbox, [row], page_rows)
+        problems = ei.run()["problems"]
+        assert any("standing resources" in p for p in problems), page_rows
+    publish_resources(sandbox, None, [row])  # a row on the page with no file behind it
+    assert any("standing resources" in p for p in ei.run()["problems"])
+
+
+def test_an_invalid_resources_file_fails_the_integrity_eval(sandbox):
+    bad = resource_row(url="http://example.com/board")
+    publish_resources(sandbox, [bad], [bad])
+    assert any("standing resources" in p and "https" in p for p in ei.run()["problems"])
+
+
 def test_a_malformed_harness_array_fails_instead_of_crashing(sandbox):
     for bad in ({"a": 1}, "x", 7, ["junk"], [{"id": []}], [{"id": {"a": 1}}], [{"title": "no id"}]):
         publish_harness(sandbox, [], bad, archive=[])
