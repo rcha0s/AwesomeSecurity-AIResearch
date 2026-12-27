@@ -415,7 +415,7 @@ phase_post() {
   # promotions and removals), never the model's word for them.
   local record
   for record in data/_story_outcomes.md data/_editorial_outcomes.md data/_readability_outcomes.md \
-    data/_cross_review_outcomes.md data/_scan_lane_outcomes.md; do
+    data/_scan_lane_outcomes.md data/_cross_review_outcomes.md; do
     if [[ -f "$record" ]]; then body+=$'\n\n'"$("$PY" scripts/scrub.py "$record" "")"; fi
   done
   # The readability rewrite is fact-checked against the pre-rewrite draft.

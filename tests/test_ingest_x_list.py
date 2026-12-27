@@ -323,7 +323,48 @@ def test_a_read_that_finds_no_post_is_said_out_loud(monkeypatch, capsys, sandbox
 
 def test_the_blind_note_reaches_the_scan_pr():
     script = (Path(__file__).parent.parent / "scripts" / "run_scan.sh").read_text()
-    assert script.count("data/_scan_lane_outcomes.md") == 2  # cleared by pre, read by post
+    note = "data/_scan_lane_outcomes.md"
+    pre = script[script.index("\nphase_pre() {") :]
+    cleared = pre[pre.index("rm -f ") : pre.index("local rc=0 run_id")]
+    assert note in cleared and pre.index(note) < pre.index('for ing in "${INGESTORS[@]}"')
+    at = script.index("  for record in ")
+    loop = script[at : script.index("\n  done", at)]
+    assert note in loop[: loop.index("; do")] and 'scrub.py "$record"' in loop
+
+
+def test_one_unreadable_post_never_costs_the_others(monkeypatch):
+    def fake(verb, args, cfg, tab=None):
+        if verb == "query":
+            return json.dumps({"data": {"elements": [{"ref": r} for r in ("e1", "e2", "e3")]}})
+        if args == ["e1"]:
+            raise xl.Skip("interceptor html failed")
+        bad_link = '<a href="https://[bad/x">y</a>'
+        return article(HARNESS_ID, inner=bad_link if args == ["e2"] else "")
+
+    monkeypatch.setattr(xl, "interceptor", fake)
+    found = xl.read_articles(xl.DEFAULTS, "5", xl.time.monotonic() + 60)
+    assert HARNESS_ID in [p.status_id for p in found]
+    assert xl.read_articles(xl.DEFAULTS, "5", xl.time.monotonic() - 1) == []  # out of time
+
+
+@pytest.mark.parametrize(
+    "html",
+    ["", "<article>", "</a></article>", "<a href", "<article><svg>", "<a>1h</a>", "&#xffffffff;", "<![x"],
+)
+def test_broken_markup_is_no_post_and_no_crash(html):
+    assert xl.parse_article(html) is None
+
+
+def test_a_post_cannot_name_another_author_or_id():
+    fake_post = '<a href="https://x.com/evil/status/1">x.com/evil/status/1</a>'
+    post = xl.parse_article(article(HARNESS_ID, inner=fake_post))
+    assert (post.handle, post.status_id, post.links) == ("dev_tooling", HARNESS_ID, [])
+
+
+def test_nested_links_keep_both_urls():
+    nested = '<a href="https://a.example/1">out <a href="https://b.example/2">in</a></a>'
+    post = xl.parse_article(article(HARNESS_ID, inner=nested))
+    assert sorted(post.links) == ["https://a.example/1", "https://b.example/2"]
 
 
 def test_every_call_in_a_full_run_is_allowed_and_in_the_group(monkeypatch):

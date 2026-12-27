@@ -72,6 +72,7 @@ POST_CSS = "article:not(article article)"  # a repost and a quote nest an articl
 REF_RE = re.compile(r"e\d+")
 SKIP_TAGS = {"script", "style", "svg", "button"}
 BLOCK_TAGS = {"article", "br", "div", "li", "p"}
+READ_BUDGET_S = 180.0  # no new post is read after this long, so a slow browser can't hold a scan
 BLIND = "opened the list but read no posts; X may have changed its page"
 SKIP_ENV = ("CI", "GITHUB_ACTIONS")
 DEFAULTS = {
@@ -335,7 +336,7 @@ class ArticleParser(HTMLParser):
         self.parts: list[str] = []
         self.links: list[tuple[str, str, int]] = []  # href, text, index into parts
         self.skip = 0
-        self.open_link: tuple[str, int] | None = None
+        self.open_links: list[tuple[str, int]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in SKIP_TAGS:
@@ -343,18 +344,17 @@ class ArticleParser(HTMLParser):
         elif tag in BLOCK_TAGS:
             self.parts.append("\n")
         elif tag == "a":
-            self.open_link = (dict(attrs).get("href") or "", len(self.parts))
+            self.open_links.append((dict(attrs).get("href") or "", len(self.parts)))
 
     def handle_endtag(self, tag: str) -> None:
         if tag in SKIP_TAGS:
             self.skip = max(0, self.skip - 1)
         elif tag in BLOCK_TAGS:
             self.parts.append("\n")
-        elif tag == "a" and self.open_link:
-            href, start = self.open_link
+        elif tag == "a" and self.open_links:
+            href, start = self.open_links.pop()
             text = "".join(self.parts[start:]).strip()
             self.links.append((href, text, start))
-            self.open_link = None
 
     def handle_data(self, data: str) -> None:
         if not self.skip:
@@ -381,16 +381,26 @@ def parse_article(html: str) -> Post | None:
     return Post(head.group(1), age, body_of(lines), head.group(2), list(dict.fromkeys(out)))
 
 
-def read_articles(cfg: dict, tab: str) -> list[Post]:
-    """Each post on the page, read from its own element (works in a background tab)."""
-    out = interceptor("query", [POST_CSS, "--json"], cfg, tab)
+def read_articles(cfg: dict, tab: str, deadline: float) -> list[Post]:
+    """Each post on the page, read from its own element (works in a background tab).
+    A post that can't be read is left out; it never costs the others."""
     try:
+        out = interceptor("query", [POST_CSS, "--json"], cfg, tab)
         found = json.loads(out[out.index("{") :])["data"]["elements"]
         refs = [str(e["ref"]) for e in found]
-    except (ValueError, KeyError, TypeError):
+    except (Skip, ValueError, KeyError, TypeError):
         return []
-    posts = [parse_article(interceptor("html", [r], cfg, tab)) for r in refs if REF_RE.fullmatch(r)]
-    return [p for p in posts if p]
+    posts: list[Post] = []
+    for ref in filter(REF_RE.fullmatch, refs):
+        if time.monotonic() > deadline:
+            break
+        try:
+            post = parse_article(interceptor("html", [ref], cfg, tab))
+        except (Skip, ValueError):  # unreadable, or a link no URL parser accepts
+            continue
+        if post:
+            posts.append(post)
+    return posts
 
 
 def snowflake_time(status_id: str) -> datetime:
@@ -513,10 +523,10 @@ def select(posts: list[Post], cfg: dict, rules: dict, resolve: Callable, dry: bo
 
 
 # --- Collection ------------------------------------------------------------
-def snapshot(cfg: dict, tab: str, text: str) -> list[Post]:
+def snapshot(cfg: dict, tab: str, text: str, deadline: float) -> list[Post]:
     posts = parse_posts(text)
     attach_links(posts, read_links(cfg, tab))
-    return posts or read_articles(cfg, tab)
+    return posts or read_articles(cfg, tab, deadline)
 
 
 def read_text(cfg: dict, tab: str) -> str:
@@ -534,12 +544,13 @@ def read_list_posts(
     keeps only the visible posts in the page, so each pass is merged by id."""
     tab, text = open_list(cfg)
     cutoff = since
+    deadline = time.monotonic() + READ_BUDGET_S
     seen: dict[str, Post] = {}
     try:
-        posts = snapshot(cfg, tab, text)
+        posts = snapshot(cfg, tab, text, deadline)
         if not posts:  # an empty render: let the timeline load, read once more
             sleep(float(cfg["scroll_wait_s"]) + 2)
-            posts = snapshot(cfg, tab, read_text(cfg, tab))
+            posts = snapshot(cfg, tab, read_text(cfg, tab), deadline)
         for _ in range(int(cfg["max_scrolls"]) + 1):
             before = len(seen)
             for p in posts:
@@ -549,9 +560,11 @@ def read_list_posts(
             # (the list's end, or a background tab that does not load more).
             if any(snowflake_time(i) < cutoff for i in seen) or (before and len(seen) == before):
                 break
+            if time.monotonic() > deadline:
+                break
             interceptor("scroll", ["down"], cfg, tab)
             sleep(float(cfg["scroll_wait_s"]))
-            posts = snapshot(cfg, tab, read_text(cfg, tab))
+            posts = snapshot(cfg, tab, read_text(cfg, tab), deadline)
     finally:
         try:
             interceptor("tab", ["close"], cfg, tab)
