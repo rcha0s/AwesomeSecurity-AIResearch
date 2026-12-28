@@ -533,6 +533,14 @@
           "published": "2026-09-15",
           "note": "In a 16-day run of eight multi-agent worlds, agents that detected injected threats still stored them in memory and acted on them up to 46 hours later.",
           "source_name": "Hugging Face Daily Papers"
+        },
+        {
+          "stance": "supports",
+          "url": "https://safedep.io/blog/oh-my-pi-roboomp-memory",
+          "title": "Attacker Stole oh-my-pi's AI Bot Key, Then Planted Rules the Bot Followed",
+          "published": "2026-12-28",
+          "note": "An attacker's pull request build tried to write rules into oh-my-pi's maintainer bot notes, and the bot's next fix cited a repository note as the reason for a CI workflow change.",
+          "source_name": "SafeDep"
         }
       ],
       "tags": [
@@ -541,7 +549,7 @@
         "persistence"
       ],
       "first_seen": "2026-06",
-      "last_reviewed": "2026-10-24",
+      "last_reviewed": "2026-12-28",
       "phase": "threat-model",
       "title": "Poisoned agent memory persists and resists correction",
       "basis": "Three independent 2026 papers converge on the same result across coding-preference poisoning, self-state/syscall-level corruption, and cross-session stored injection.",

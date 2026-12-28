@@ -19,7 +19,7 @@ OpenAI quizzed 94 of its researchers on what Codex had decided in one of their r
 
 **Topic:** AI Research  ·  **Domain:** Agents & Harnesses  
 **Source:** [OpenAI Blog](https://openai.com/index/human-oversight-of-ai-research)  ·  **Retrieved:** 2026-12-27  
-**Scores:** Newness 23 · Novelty 72 · Relevance 80 · Credibility 73 · **Composite 62** _(each 0-100)_  
+**Scores:** Newness 21 · Novelty 72 · Relevance 80 · Credibility 73 · **Composite 62** _(each 0-100)_  
 **Tags:** `codex`, `human-oversight`, `coding-agents`, `disclosure`, `openai`, `survey`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: The pool holds agent productivity trials and the UK AI Security Institute primer on oversight, but no measurement of how well people know what their agent decided.
 
