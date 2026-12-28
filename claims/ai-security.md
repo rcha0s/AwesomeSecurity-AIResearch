@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_34 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-27_
+_34 current · 1 contested · 0 superseded · 2 refuted · updated 2026-12-28_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -206,7 +206,7 @@ Poisoned preferences and instructions persist in agent long-term memory across s
 
 _Tags: `memory-poisoning`, `agents`, `persistence`_
 
-<details><summary>Evidence (4)</summary>
+<details><summary>Evidence (5)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -214,6 +214,7 @@ _Tags: `memory-poisoning`, `agents`, `persistence`_
 | supports | [Self-state attacks: corrupting an agent's own memory and config uses legitimate syscalls](https://arxiv.org/abs/2607.17986) | Jul 20, 2026 |
 | supports | [What If Prompt Injection Never Left? Cross-Session Stored Prompt Injection in Agentic Systems](https://arxiv.org/abs/2606.04425) | Jun 2026 |
 | supports | [Emergence World: Adversarial Stress-Testing of Long-Horizon Multi-Agent Systems](https://arxiv.org/abs/2609.17320) | Sep 15, 2026 |
+| supports | [Attacker Stole oh-my-pi's AI Bot Key, Then Planted Rules the Bot Followed](https://safedep.io/blog/oh-my-pi-roboomp-memory) | Dec 28, 2026 |
 
 </details>
 

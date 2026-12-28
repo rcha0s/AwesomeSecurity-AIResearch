@@ -1,8 +1,8 @@
-# 📰 Security & AI Research — Daily Snapshot (2026-12-27)
+# 📰 Security & AI Research — Daily Snapshot (2026-12-28)
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-32 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+33 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -12,17 +12,17 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 **🔬 Latest research**
 
-- **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)** · _METR_ · composite 69.2
+- **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)** · _METR_ · composite 68.7
   Limit what an agent is permitted to do, because a model that judges its commands can be talked past.
-- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 66.65
+- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 65.9
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 63.25
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 62.75
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.
-- **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://www.anthropic.com/research/multi-agent-governance)** · _Anthropic Research_ · composite 62.97
+- **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://www.anthropic.com/research/multi-agent-governance)** · _Anthropic Research_ · composite 62.47
   Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.
-- **[Charset tricks let payloads slip past LLM skill and knowledge scanners](http://arxiv.org/abs/2612.10582v1)** · _USENIX Security (via arXiv)_ · composite 61.55
+- **[Charset tricks let payloads slip past LLM skill and knowledge scanners](http://arxiv.org/abs/2612.10582v1)** · _USENIX Security (via arXiv)_ · composite 61.05
   Make scanners normalize content to the same encoding the downstream consumer uses, or they will approve content they never actually read.
-- **[GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)** · _@gwehrli via Hacker News_ · composite 59.6
+- **[GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)** · _@gwehrli via Hacker News_ · composite 59.1
   Treat pages from your own forge as untrusted input to coding agents, and watch for vendor-added hidden instructions.
 
 **📈 Trending & In the News**
@@ -47,9 +47,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
+- **coding-agents** (🔺 rising) — 37 findings from 24 sources since 2026-08-06.
 - **supply-chain** (🔺 rising) — 25 findings from 20 sources since 2026-06-23.
 - **agent-skills** (🔺 rising) — 19 findings from 14 sources since 2026-07-16.
-- **mcp** (🔺 rising) — 57 findings from 27 sources since 2026-02.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -61,17 +61,17 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 **🔬 Latest research**
 
-- **[Study finds no detectable gain from expert personas in AI code review](https://arxiv.org/abs/2612.31867)** · _arXiv_ · composite 62.54
+- **[Study finds no detectable gain from expert personas in AI code review](https://arxiv.org/abs/2612.31867)** · _arXiv_ · composite 62.04
   Score an AI reviewer on whether it names the real flaw, because prompts that raise more alerts raise false alarms too.
-- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://portswigger.net/research/racing-past-https-first)** · _PortSwigger Research_ · composite 61.85
+- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://portswigger.net/research/racing-past-https-first)** · _PortSwigger Research_ · composite 61.35
   Browser downgrade protections can be raced; defenders should not treat HTTPS-First as a hard guarantee against HTTP-only origins.
-- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise)** · _StepSecurity_ · composite 60.7
+- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise)** · _StepSecurity_ · composite 60.2
   Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.
-- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](https://github.com/qybaihe/bla)** · _tl;dr sec (curator link)_ · composite 58.25
+- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](https://github.com/qybaihe/bla)** · _tl;dr sec (curator link)_ · composite 57.75
   Hardening against AI reverse-engineering agents raises effort a few times over at best; keep real secrets off the client.
-- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://www.anthropic.com/research/finding-logic-bugs)** · _Anthropic Research_ · composite 57.92
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://www.anthropic.com/research/finding-logic-bugs)** · _Anthropic Research_ · composite 57.42
   Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.
-- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)** · _Microsoft Security Blog_ · composite 55.76
+- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)** · _Microsoft Security Blog_ · composite 55.26
   Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.
 
 **📈 Trending & In the News**
@@ -97,7 +97,7 @@ _Not new ideas, but what the field is watching right now — held back by the no
 **📈 Emerging trends**
 
 - **exploited-in-the-wild** (🔺 rising) — 68 findings from 7 sources since 2026-09-23.
-- **rce** (🔺 rising) — 42 findings from 22 sources since 2026-06-29.
+- **rce** (🔺 rising) — 43 findings from 22 sources since 2026-06-29.
 - **ios** (🔺 rising) — 17 findings from 9 sources since 2026-09-29.
 
 [→ Full Product Security database](product-security/README.md)
@@ -110,11 +110,11 @@ _Practitioner AI: improving your harness, understanding, and architecture for us
 
 **🔬 Latest research**
 
-- **[Claude Code's creator runs agents in the cloud and lets them self-check](https://x.com/bcherny/status/2135821781680509089)** · _Boris Cherny on X_ · composite 60.35
+- **[Claude Code's creator runs agents in the cloud and lets them self-check](https://x.com/bcherny/status/2135821781680509089)** · _Boris Cherny on X_ · composite 59.85
   Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.
-- **[NVIDIA turns public agent skills into tested training tasks for agents](https://arxiv.org/abs/2612.31936)** · _arXiv_ · composite 60.14
+- **[NVIDIA turns public agent skills into tested training tasks for agents](https://arxiv.org/abs/2612.31936)** · _arXiv_ · composite 59.64
   Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.
-- **[Osmani: give Claude Code a target and make it prove the result](https://x.com/addyosmani/status/2136723307953262903)** · _Addy Osmani on X_ · composite 57.2
+- **[Osmani: give Claude Code a target and make it prove the result](https://x.com/addyosmani/status/2136723307953262903)** · _Addy Osmani on X_ · composite 56.7
   Hand over an outcome with a number, then have a second agent try to break the answer before you read it.
 - **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://www.anthropic.com/research/ai-changing-ai-research)** · _Anthropic Research_ · composite 45.22
   Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.
@@ -132,9 +132,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **coding-agents** (🔺 rising) — 38 findings from 20 sources since 2026-07-21.
+- **coding-agents** (🔺 rising) — 39 findings from 20 sources since 2026-07-21.
 - **claude-code** (🔺 rising) — 27 findings from 18 sources since 2026-06.
-- **opinion** (🔺 rising) — 21 findings from 10 sources since 2026-10-25.
+- **video** (🔺 rising) — 9 findings from 2 sources since 2026-10-28.
 
 [→ Full AI Research database](ai-research/README.md)
 
@@ -142,4 +142,4 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 _Every finding links its original source. Curated by the AwesomeSecurity-AIResearch analyzer; low-confidence or unverified items are held for review and not shown here._
 
-<sub>Generated by scripts/generate_newsletter.py on 2026-12-27.</sub>
+<sub>Generated by scripts/generate_newsletter.py on 2026-12-28.</sub>

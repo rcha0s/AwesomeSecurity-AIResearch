@@ -64923,5 +64923,1210 @@
       "composite": 7.74,
       "scored_at": "2026-10-28T16:52:05+00:00"
     }
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "title": "Google will require AI agents to use Workspace MCP servers",
+    "kind": "story",
+    "kind_reason": "Platform policy move affecting every agent built on Workspace, not one product bug.",
+    "source_url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
+    "summary": "On 24 November Google made its eight Workspace MCP servers generally available and added an API terms clause: from 1 February 2027, tools that are or are driven by an AI agent must reach Gmail, Drive, Calendar and the rest of Workspace through those servers. The Gmail server cannot send, reply, forward or edit drafts, because those tools are partner-only, and the terms add a 30-day retention cap on embeddings and memory indexes built from Workspace data. Google justifies the gateway as a place for policy checks, approvals and audit that a bare OAuth token cannot provide.",
+    "lessons": [
+      {
+        "point": "The rule is dated and broad, so any agent or AI-driven tool on Workspace data has to move to Google's MCP servers.",
+        "excerpt": "From 1 February 2027, any tool that \"is or is driven by an AI Agent\" must reach Gmail, Drive, Calendar and the rest of Workspace through those servers.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The public Gmail server is functionally limited: the send, reply, forward and draft-edit tools are held back for partners.",
+        "excerpt": "It can't send a message, reply, forward, or change a draft after creating it.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Google's stated security case is that agents acting at machine speed need controls in the request path.",
+        "excerpt": "Policy checks, data boundaries, and human confirmation have to live in the request path.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The terms limit what agents with memory may keep: Workspace-derived embeddings and indexes can be capped at 30 days.",
+        "excerpt": "Google can cap retention of what it calls \"Google Technical Information\" at 30 days.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Defenders get a central, auditable gateway for Workspace agents, but must plan for partner-only gaps, a 30-day cap on agent memory built from Workspace data, and admin approvals that users cannot revoke.",
+    "tags": [
+      "mcp",
+      "google-workspace",
+      "agent-gateway",
+      "api-terms",
+      "agent-memory",
+      "policy"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Set Workspace agent approval policy before users connect agents",
+      "detail": "Workspace admins: before 1 February 2027, review Admin console > Security > API Controls and block or approve each category of agent action, set approval policies and check agent activity in audit logs. Saved approvals expire after 90 days and users cannot view or revoke them, so set policy first. Agent builders: create an OAuth client marked as an AI-powered agent, list needed operations missing from the public tool list, and check how long you store embeddings or user profiles derived from Workspace data."
+    },
+    "scores": {
+      "novelty": 45,
+      "relevance": 60,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 40.75,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "No existing entry covers Google's Workspace MCP mandate; the closest are general MCP security entries such as 'MCP gets an enterprise makeover'.",
+    "threat": "Agents holding broad OAuth tokens (for example gmail.modify) can be steered by injected email content into actions such as forwarding invoices.",
+    "conditions": "Applies to agent-driven tools that call Workspace REST APIs directly; Google says non-AI deterministic apps on their own OAuth client are not affected.",
+    "mitigations": "Route agents through the MCP gateway so admins can block action categories, require approval and audit activity; mark agent OAuth clients as agentic; set approval policy centrally before users connect agents.",
+    "related_claims": [
+      "prompt-injection-is-containment-not-prevention"
+    ],
+    "article_url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
+    "tweet_url": null,
+    "author": "ritzaco",
+    "published": "2026-11-26",
+    "date": "2026-11",
+    "raw_path": "data/_raw/google-will-make-ai-agents-use-its-mcp-servers-t-43fdf354ae.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@ritzaco via Hacker News",
+    "id": "google-will-make-ai-agents-use-its-mcp-servers-t-43fdf354ae",
+    "verified": true,
+    "verify_note": "Verifier trimmed the containment-view gloss and the 'most useful write actions' characterisation.",
+    "retrieved_at": "2026-11-26T17:46:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.prompt-injection",
+    "title": "ppradyoth releases a free prompt injection capture-the-flag game",
+    "kind": "story",
+    "kind_reason": "Open-source training tool, not a vendor notice.",
+    "source_url": "https://github.com/ppradyoth/prompt-injection-ctf",
+    "summary": "ppradyoth's prompt-injection-ctf is a free capture-the-flag (CTF) training game with 16 LLM security missions mapped to the OWASP LLM Top 10 and a 30-mission Agentic Security Lab, each with a defender view showing the control that stops the attack. The README cites a separate project that reran 11 of the CTF's system prompts across 9 GPT snapshots: attack success fell from 54/54 to 6/54 but never reached zero. It is a training aid, not new research, and the README says its scripted agentic practice does not measure model susceptibility.",
+    "lessons": [
+      {
+        "point": "A third-party regression run built on the CTF's prompts reports that newer models resist more attacks but are still not immune. This is reported in the README, not checked here.",
+        "excerpt": "Attack success fell from 54/54 on GPT-3.5 Turbo to 6/54 on GPT-5.6 Sol, and never reached zero.",
+        "confidence": 0.55,
+        "grounded": true
+      },
+      {
+        "point": "Per the README, ranked agentic attacker runs grade on committed tool effects rather than model claims.",
+        "excerpt": "Model claims never earn credit; committed tool effects determine the result.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The authors state that scripted practice mode is not a measure of model vulnerability to natural-language injection.",
+        "excerpt": "It is unranked and does not measure a model's susceptibility to natural-language injection.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Difficulty and solve rates for the agentic lab require separate live calibration against real models.",
+        "excerpt": "Real-provider difficulty and natural-language solve rates require separate live calibration; mocked-provider checks do not establish those rates.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Useful as team training material for injection and agent-abuse patterns, but it adds no new attack or defense, and its model-resistance numbers come from a separate, unreviewed project.",
+    "tags": [
+      "prompt-injection",
+      "ctf",
+      "training",
+      "owasp-llm-top-10",
+      "agentic-security",
+      "defender-mode"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Use the CTF as a hands-on exercise for new team members",
+      "detail": "Have engineers play the 16 LLM missions and the defender-mode view to see concrete guardrail code per attack. Treat the 54/54 to 6/54 figure as a pointer to the linked shmulc8 prompt-injection-model-evolution repo, and rerun it against your own model before citing it."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 30,
+      "newness": 4,
+      "credibility": 45.5,
+      "composite": 21.32,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "c-goosen's PwnGPT 16-level prompt injection CTF and LLMVault CTF range (ai-security.json / archive.json) are equivalent training games.",
+    "related_claims": [
+      "prompt-injection-is-a-permanent-attack-surface"
+    ],
+    "article_url": "https://github.com/ppradyoth/prompt-injection-ctf",
+    "tweet_url": null,
+    "author": "ppradyoth",
+    "published": "2026-11-26",
+    "date": "2026-11",
+    "raw_path": "data/_raw/ppradyoth-prompt-injection-ctf-3b79e36cc1.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 45.5,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "ppradyoth/prompt-injection-ctf",
+    "id": "ppradyoth-prompt-injection-ctf-3b79e36cc1",
+    "verified": true,
+    "verify_note": "Verifier trimmed the 'defenders use for approvals' gloss and the 'uncalibrated' inference; novelty lowered to the verifier's value.",
+    "retrieved_at": "2026-11-26T17:46:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "anmolksachan-ai-ml-free-resources-for-security-a-c0ea160d38",
+    "topic": "ai-security",
+    "domain": "ais.red-teaming",
+    "title": "anmolksachan's repo collects free AI/ML pentesting and prompt injection resources",
+    "kind": "story",
+    "kind_reason": "Resource-list repo, not a vendor advisory.",
+    "source_url": "https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
+    "summary": "The repository (840 stars) is a '2026 Edition' beginner-to-practitioner roadmap with 20 sections, from prerequisites and ML basics to prompt injection, agentic AI and MCP, RAG security, hands-on labs, standards (OWASP, MITRE ATLAS, NIST), tools, books, CTFs and papers. It tags entries as Foundational, Historical, Archived, Legacy or Unverified. It is a link collection with short annotations and offers no new research of its own.",
+    "lessons": [
+      {
+        "point": "The roadmap says to learn web and API security first, because many AI bounty findings are old bug classes reached through an AI feature (an unsourced claim in the list).",
+        "excerpt": "a large share of paid AI bug bounty findings are classic AuthZ, IDOR, SSRF, and cache-deception bugs reached",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "It frames prompt injection as structural: the token stream has no privilege boundary between system, user and retrieved text.",
+        "excerpt": "there is no privilege boundary between system, user, and retrieved text inside the token stream",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "It tracks the OWASP MCP Top 10 but notes it is currently in beta (v0.1, Incubator phase).",
+        "excerpt": "categories and rankings may still change before final release",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Some entries are community-submitted and not checked by the maintainers, so links need vetting before use.",
+        "excerpt": "community-submitted, not independently validated by maintainers",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A reasonable onboarding syllabus for new AI-security staff, but it is a curated link list: verify the entries marked Unverified and do not treat it as evidence for any claim.",
+    "tags": [
+      "ai-security-roadmap",
+      "resource-list",
+      "prompt-injection",
+      "owasp-llm-top-10",
+      "mcp-security",
+      "learning"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Use as a training syllabus and vet before relying on it",
+      "detail": "Point new AI red-team hires at Phase 3 (prompt injection and LLM attacks) and Phase 4 (agentic AI, MCP and agent ecosystem) first. Skip or check entries tagged Unverified, treat the OWASP MCP Top 10 as beta, and confirm any statistic (for example the multi-turn jailbreak success rates) in its original source before quoting it."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 25,
+      "newness": 4,
+      "credibility": 45.5,
+      "composite": 17.73,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "The archive entry 'Reference roadmap for onboarding new AI-security practitioners' and the ottosulin/awesome-ai-security list (linked from this repo) cover the same ground.",
+    "related_claims": [],
+    "article_url": "https://github.com/anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
+    "tweet_url": null,
+    "author": "anmolksachan",
+    "date": "2026-11",
+    "published": "2026-11-26",
+    "raw_path": "data/_raw/anmolksachan-ai-ml-free-resources-for-security-a-c0ea160d38.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:prompt-injection-llm",
+    "source_rank": 45.5,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "anmolksachan/AI-ML-Free-Resources-for-Security-and-Prompt-Injection",
+    "verified": true,
+    "verify_note": "Verifier trimmed the inferred 'do not hard-code' advice from the OWASP MCP Top 10 lesson.",
+    "retrieved_at": "2026-11-26T17:46:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "Cisco open sources Project Quarry to detect misbehaving AI agents",
+    "source_url": "https://www.theregister.com/security/2026/10/28/cisco-open-sources-tool-for-detecting-ai-agents-on-hacking-sprees/5305867",
+    "takeaway": "Agent monitoring that judges whole sessions, not single tool calls, can catch data theft built from steps that each look legitimate.",
+    "summary": "Cisco released Project Quarry, an open source engine with Snort- and YARA-style rules that evaluates whole agent sessions, including MCP use, with plugins for Claude Code and Codex. Cisco says rules do not replace human oversight or chain-of-thought monitors.",
+    "lessons": [
+      {
+        "point": "Risk often comes from a sequence of actions that each look in scope, so detection must look at the full session.",
+        "excerpt": "One tool call may seem in-scope until you realize that that next step is taking that information and sending it to an attacker-controlled inbox or server.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.theregister.com/security/2026/10/28/cisco-open-sources-tool-for-detecting-ai-agents-on-hacking-sprees/5305867",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/cisco-open-sources-tool-for-detecting-ai-agents-c72f31e7a3.txt",
+    "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+    "source_rank": 48.8,
+    "discovered_via": "rss",
+    "source_name": "The Register — Security",
+    "id": "cisco-open-sources-project-quarry-to-detect-misb-12ad2c39af",
+    "retrieved_at": "2026-11-01T17:43:06+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-11-01"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 48.8,
+      "composite": 7.32,
+      "scored_at": "2026-11-01T17:43:06+00:00"
+    }
+  },
+  {
+    "id": "block-malicious-packages-in-docker-builds-on-ci-16502ad231",
+    "verified": true,
+    "verify_note": "Verifier: all lessons supported verbatim; vendor-lab evidence against a pre-release build, with the default gap limited to Docker-in-runner setups.",
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "kind": "story",
+    "kind_reason": "Vendor post on one product, but the gap (container installs bypass runner-level package checks) generalizes.",
+    "title": "SafeDep's PMG skips Docker build installs on CI runners by default",
+    "summary": "On self-hosted CI runners where the Docker daemon runs inside the runner container, PMG (SafeDep's package manager guard) only checked installs in the job step. Installs inside docker build, docker run and job containers got no check, so a malicious test package installed and the build passed. An opt-in PMG_CONTAINER_TRUST=1 switch wraps runc to give each container the PMG certificate authority, and then the same builds failed with a 403.",
+    "takeaway": "Host-level package checks do not cover containers on the same runner; test your runner with a known-bad package inside a Docker build.",
+    "lessons": [
+      {
+        "point": "Without the switch, a malicious package installed inside a Docker build and the build still passed.",
+        "excerpt": "A malicious package then installs, and the build passes.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The gap exists because containers run in a different cgroup and network namespace than the one the check is attached to.",
+        "excerpt": "The Docker daemon starts each container in another cgroup and another network namespace, so container traffic does not pass through PMG.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "A known-benign but flagged test package gives a simple pass/fail check for whether your runner blocks container installs.",
+        "excerpt": "If the step passes, the containers on that runner get no PMG check.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Coverage is still incomplete: host-network containers are not checked.",
+        "excerpt": "A malicious package installs in a `--network host` container.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "pmg",
+      "safedep",
+      "docker",
+      "ci-cd",
+      "self-hosted-runners",
+      "github-actions",
+      "malicious-package",
+      "runc-wrapper"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Test container installs on your CI runners with a known-bad package",
+      "detail": "Add a workflow step that runs docker build, docker run and a job container installing a flagged test package such as safedep-test-pkg. If any step passes, container installs are unchecked. For PMG on summerwind ARC runners, use v0.37.0 or later, set PMG_CONTAINER_TRUST=1 on one pilot pool, and note the limits: host-network containers get no check, and Java, wget with GnuTLS and Bun 1.2 ignore the CA variables."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 55,
+      "newness": 4,
+      "credibility": 47.9,
+      "composite": 33.69,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "Vendor feature walkthrough of PMG's container redirect and an OCI runtime wrapper (same pattern as NVIDIA Container Toolkit). Related archive claim: package-installers-run-arbitrary-code-by-default; SafeDep's wfx stealer entry in product-security.json. Core claim (proxy-based package checks miss containers) is a variation, not new.",
+    "related_claims": [
+      "package-installers-run-arbitrary-code-by-default"
+    ],
+    "threat": "A malicious npm or pip package installed inside a docker build, docker run or job container on a self-hosted runner bypasses the runner-level package check, and the CI job passes.",
+    "conditions": "Self-hosted runner with the Docker daemon in the runner container (for example summerwind ARC), PMG running with kernel (eBPF) enforcement on the runner cgroup, and PMG_CONTAINER_TRUST not set.",
+    "mitigations": "Enable PMG_CONTAINER_TRUST=1 (runc wrapper pmg-runc adds the PMG CA to every container), verify with a flagged test package, and cover the limits separately: host-network containers, -v /dev:/dev containers, dind sidecars and clients that ignore CA variables.",
+    "article_url": "https://safedep.io/blog/block-malicious-packages-docker-builds",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-26",
+    "raw_path": "data/_raw/block-malicious-packages-in-docker-builds-on-ci-16502ad231.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-safedep-io-rss-xml",
+    "source_rank": 47.9,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "SafeDep",
+    "source_url": "https://safedep.io/blog/block-malicious-packages-docker-builds",
+    "retrieved_at": "2026-11-28T20:38:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "dinosn-hackers-used-hugging-face-s-ai-site-build-44f628b0ce",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "Aikido found 29 AI-built phishing pages among 42 on Hugging Face Spaces",
+    "kind": "story",
+    "source_url": "https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/",
+    "summary": "Hackread reports Aikido research on a phishing campaign hosted on Hugging Face Spaces: 42 pages impersonating 28 brands, 29 of them generated with Hugging Face's DeepSite AI website builder from written prompts. Prompts told the builder to copy login pages, send stolen data to Telegram and hide the pages from search crawlers and command-line clients. Hugging Face was notified and all 42 pages were paused or inaccessible by October 29.",
+    "lessons": [
+      {
+        "point": "Prompt-driven site generation lets operators build phishing pages without writing code; commit histories show them instructing the AI.",
+        "excerpt": "This builder generates and publishes websites from written prompts, and this feature allowed attackers to build phishing pages without writing code.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Operators prompted the AI to add anti-analysis cloaking against crawlers and automated fetchers.",
+        "excerpt": "some operators told the AI to hide pages from Google and Bing crawlers, headless browsers, curl, and wget, so that automated tools cannot inspect them",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Some pages were published long before discovery, though publication dates do not show continuous activity.",
+        "excerpt": "Another important discovery was that 23 of these pages had been published more than a year earlier with the oldest dating back to April 26, 2025.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Aikido advises log-based detection over blocking the shared hosting domain, since legitimate apps use it.",
+        "excerpt": "so a better protection strategy would be checking DNS, proxy, and email logs for suspicious links.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Free AI site builders on trusted hosting domains make credential-phishing pages cheap, cloaked and hard to block by domain, so detection has to rely on link and log analysis.",
+    "tags": [
+      "phishing",
+      "hugging-face",
+      "ai-site-builder",
+      "credential-theft",
+      "cloaking",
+      "aikido"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Hunt hf.space links in DNS, proxy and email logs",
+      "detail": "Query DNS, proxy and mail gateway logs for hf.space hostnames that were not previously seen, and review those that serve login forms, especially pages impersonating Microsoft or other single sign-on brands. Do not block the whole hf.space domain, because legitimate apps use it; instead flag newly seen Spaces reached from email links and report confirmed phishing pages to Hugging Face."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 45,
+      "newness": 4,
+      "credibility": 60.0,
+      "composite": 32.5,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "Existing entries on device-code phishing evasion and on Hugging Face abuse (cryptomining campaign, model-hub incidents) cover related abuse, but none cover AI site builders used to generate phishing pages.",
+    "threat": "Phishing pages impersonating 28 brands built with Hugging Face's DeepSite and hosted on Hugging Face Spaces, with stolen data sent to Telegram bots (25 pages), Discord webhooks (11) and form services (6).",
+    "conditions": "Victims must reach a Spaces-hosted page through a lure; some pages cloak themselves from crawlers and command-line clients and reject the first password to get it typed twice. Aikido could not say how many people visited the pages or entered details.",
+    "mitigations": "Check DNS, proxy and email logs for suspicious hf.space links rather than blocking the domain, and report abusive Spaces to Hugging Face, which paused or removed all 42 reported pages.",
+    "related_claims": [],
+    "article_url": "https://hackread.com/hackers-hugging-face-ai-site-builder-fake-microsoft-login-pages/",
+    "tweet_url": "https://x.com/Dinosn/status/2125898795074674930",
+    "author": "@Dinosn",
+    "date": "2026-11",
+    "published": "2026-11-26",
+    "raw_path": "data/_raw/dinosn-hackers-used-hugging-face-s-ai-site-build-44f628b0ce.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "verified": true,
+    "verify_note": "Verifier found every lesson supported.",
+    "retrieved_at": "2026-11-26T17:46:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "sspsec-scan-spring-go-8c09b2fd74",
+    "topic": "product-security",
+    "domain": "ps.offensive",
+    "title": "Scan-Spring-GO adds an MCP server to a Spring vulnerability scanner",
+    "kind": "story",
+    "kind_reason": "Open-source tool repo, not a vendor advisory.",
+    "source_url": "https://github.com/sspsec/Scan-Spring-GO",
+    "summary": "Scan-Spring-GO (301 stars) is a Go scanner and exploitation tool for Spring Boot and Spring Framework with 17 vulnerability modules and a 210+ endpoint wordlist for Actuator, Swagger and Druid leaks. Its MCP server exposes fingerprinting, detection and exploitation to AI clients such as Claude Desktop and Cursor, gated by a target allowlist (--scope), opt-in exploitation (--enable-exploit) and audit logging. The modules cover mostly older CVEs (back to 2016) plus CVE-2025-41243 and CVE-2025-41242, and the README says v2.x was refactored with AI under human review.",
+    "lessons": [
+      {
+        "point": "The MCP mode limits what an AI client can touch with a hard target allowlist.",
+        "excerpt": "Target allowlist (domains/IPs); out-of-scope requests are rejected immediately.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Every tool call is logged, giving an audit trail of what the AI client did against which target.",
+        "excerpt": "Every tool call writes an audit log entry to `stderr` (timestamp, tool, target, arguments).",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The author says the MCP server and much of the v2.x code were written by AI with human review.",
+        "excerpt": "the MCP server were implemented by AI (ZCode), with human specification, review, and real-world environment testing.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Some exploit modules change the target's runtime state and may not fully restore it, which matters when an agent drives them.",
+        "excerpt": "Some exploits modify target runtime state (e.g., property changes in CVE-2025-41243 or log valves in CVE-2022-22965).",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A useful design reference for giving an AI client exploit tools safely (scope, opt-in exploit, audit log), but the scanner itself mostly packages known Spring CVEs.",
+    "tags": [
+      "spring-boot",
+      "vulnerability-scanner",
+      "mcp-server",
+      "ai-assisted-pentest",
+      "go",
+      "tool"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Copy the scope, opt-in and audit gates when exposing offensive tools over MCP",
+      "detail": "When wrapping a scanner or exploit tool as an MCP server, enforce a target allowlist in the server (reject out-of-scope hosts before any request), leave the exploit tool unregistered unless an explicit startup flag is set, and write a per-call log of timestamp, tool, target and arguments. Check any exploit module for state changes on the target (this README names CVE-2025-41243 and CVE-2022-22965) and plan a restart or cleanup after use."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 38,
+      "newness": 4,
+      "credibility": 53.2,
+      "composite": 26.38,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "Closest are existing entries on AI pentest frameworks (ARTEX, Cairn) and 'Scope AI security-agent access like any third-party pentester'; this repo is a smaller Spring-specific scanner with an MCP wrapper.",
+    "related_claims": [],
+    "article_url": "https://github.com/sspsec/Scan-Spring-GO",
+    "tweet_url": null,
+    "author": "sspsec",
+    "date": "2026-11",
+    "published": "2026-11-26",
+    "raw_path": "data/_raw/sspsec-scan-spring-go-8c09b2fd74.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:mcp-server-security-scanner",
+    "source_rank": 53.2,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "sspsec/Scan-Spring-GO",
+    "verified": true,
+    "verify_note": "Verifier trimmed the editorial gloss on the AI-written-code lesson.",
+    "retrieved_at": "2026-11-26T17:46:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 47 > 45 (When wrapping a scanner or exploit tool as an MCP server, enforce a target allowlist in the server (reject out-of-scope )"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "introducing-wiz-adr-strengthening-cloud-and-ai-d-3c6f6137c3",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "Wiz launches Application Detection and Response to add call stacks to alerts",
+    "kind": "story",
+    "source_url": "https://www.wiz.io/blog/introducing-wiz-adr",
+    "summary": "Wiz announced Application Detection and Response (ADR), built into its Runtime Sensor, which pairs application call stacks with OS and process telemetry and tags patterns such as Request Handler or Unsafe Deserialization. The post gives two worked examples: a FastAPI service spawning a root process traced to PyYAML's unsafe constructor, and a Go service whose credential-file search is traced to its own scanner code. This is a vendor product announcement; it offers no independent measurements or new attack technique.",
+    "lessons": [
+      {
+        "point": "The product reconstructs the application call stack in the alerting process and across parent-to-child spawns, so analysts see which function started a child process.",
+        "excerpt": "Wiz ADR reconstructs the application call stack both inside the process that triggered the alert and across parent-to-child spawns",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Wiz argues some modern threats run inside legitimate application processes with no CVE, which OS-level rules alone miss.",
+        "excerpt": "modern threats like compromised dependencies and prompt-injected AI agents execute entirely inside legitimate application processes without a CVE at all.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "The post claims low-signal OS events, such as a service spawning id, go unnoticed without application context; this is a vendor assertion with two illustrative cases only.",
+        "excerpt": "early post-exploitation reconnaissance routinely slips by unnoticed",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Application call stacks on runtime alerts are a useful triage signal, but this post is a product launch with illustrative examples, not evidence of detection quality.",
+    "tags": [
+      "wiz",
+      "runtime-detection",
+      "adr",
+      "call-stack",
+      "alert-triage"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Ask for call-stack context when evaluating runtime detection",
+      "detail": "When assessing runtime sensors, test whether an alert for an unexpected child process (for example a web service spawning /usr/bin/id as root) shows the application function and call path that triggered it, including across process spawns, and whether it flags unsafe deserialization or dynamic code execution. Run it against a known-benign internal tool and a known-vulnerable test service to compare false positives and true positives before relying on vendor claims."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 28,
+      "newness": 4,
+      "credibility": 65.8,
+      "composite": 22.87,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "Existing entries on Wiz Blue Agent triage and a sponsored post on runtime context for vulnerability noise cover the same runtime-context marketing theme.",
+    "related_claims": [],
+    "article_url": "https://www.wiz.io/blog/introducing-wiz-adr",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-26",
+    "raw_path": "data/_raw/introducing-wiz-adr-strengthening-cloud-and-ai-d-3c6f6137c3.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-wiz-io-feed-rss-xml",
+    "source_rank": 65.8,
+    "source_topics": [
+      "ai-security",
+      "product-security"
+    ],
+    "source_name": "Wiz Research",
+    "verified": true,
+    "verify_note": "Verifier found every lesson supported.",
+    "retrieved_at": "2026-11-26T17:46:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 46 > 45 (When assessing runtime sensors, test whether an alert for an unexpected child process (for example a web service spawnin)"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "sqlite3-rsync-database-remote-copy-tool-for-sqli-7ad0494c48",
+    "topic": "product-security",
+    "domain": "ps.cloud-infra",
+    "kind": "story",
+    "kind_reason": "Explainer of a general database tool feature, not a vendor bug or patch notice.",
+    "related_claims": [],
+    "title": "SQLite's sqlite3_rsync copies database snapshots over SSH without needing double disk space",
+    "summary": "sqlite3_rsync is a SQLite tool that copies a snapshot of a database to another machine over an SSH connection, or syncs an existing replica, by exchanging page hashes like regular rsync. Unlike the backup API or VACUUM INTO, it does not need free disk space for a full local duplicate, which helps on small instances. Willison notes he had already written about it in October 2024.",
+    "lessons": [
+      {
+        "point": "The backup API and VACUUM INTO both need enough free disk to hold a full duplicate of the database, which fails on nearly full small instances.",
+        "excerpt": "In both cases you need enough disk space to create a duplicate copy of your database",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "sqlite3_rsync streams a snapshot straight to another machine over SSH, so no local copy is required.",
+        "excerpt": "can copy a snapshot of your database over an SSH connection to another machine",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Sync works by the replica sending page hashes and the origin returning only differing pages, with a few percent worst-case bandwidth overhead.",
+        "excerpt": "the replica sends cryptographic hashes for pages or groups of pages over to the origin side",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Use sqlite3_rsync for backups of SQLite databases on disk-constrained hosts instead of VACUUM INTO.",
+    "tags": [
+      "sqlite",
+      "backup",
+      "ssh",
+      "operations"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Back up SQLite over SSH with sqlite3_rsync",
+      "detail": "On small instances where the database fills more than half the disk, replace backup-API or VACUUM INTO snapshots with sqlite3_rsync to a remote host over SSH. It also re-syncs an existing replica by sending only changed pages."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 10,
+      "newness": 4,
+      "credibility": 49.6,
+      "composite": 12.94,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "Willison's own October 2024 sqlite-rsync post (noted in the article update); archive.json has unrelated SQLite entries (compressed text history, Nuxt Content SQLite DoS) but none on remote snapshot copy.",
+    "verified": true,
+    "article_url": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
+    "source_url": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
+    "published": "2026-11-26",
+    "date": "2026-11",
+    "raw_path": "data/_raw/sqlite3-rsync-database-remote-copy-tool-for-sqli-7ad0494c48.txt",
+    "source_id": "rss:https-simonwillison-net-atom-everything",
+    "source_rank": 49.6,
+    "discovered_via": "rss",
+    "source_name": "Simon Willison's Weblog",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: title_words 13 > 12"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "oracle-celebrates-end-of-cybersecurity-awareness-94fc9555c9",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Attackers probe patched Oracle EBS bug as PeopleSoft zero-day proves to be three flaws",
+    "source_url": "https://www.theregister.com/security/2026/10/28/oracle-celebrates-end-of-cybersecurity-awareness-month-with-quadruple-trouble/5306121",
+    "takeaway": "Patching Oracle EBS and PeopleSoft is not enough on its own, because exploitation is under way and web shells installed earlier survive the fix.",
+    "summary": "Defused Cyber decoys saw exploit attempts on October 27 against CVE-2026-101767, a critical unauthenticated SQL injection in Oracle EBS that chains to RCE and was patched in October. Separately, ZDI says the PeopleSoft zero-day ShinyHunters exploited (CVE-2026-35273) is actually three chained bugs, so already-compromised systems may need web-shell hunting.",
+    "lessons": [
+      {
+        "point": "Exploit probing began after the October patch, so unpatched EBS instances are exposed.",
+        "excerpt": "Attackers are probing a critical Oracle E-Business Suite vulnerability that can lead to remote code execution (RCE), despite Oracle issuing a patch earlier this month.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.theregister.com/security/2026/10/28/oracle-celebrates-end-of-cybersecurity-awareness-month-with-quadruple-trouble/5306121",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/oracle-celebrates-end-of-cybersecurity-awareness-94fc9555c9.txt",
+    "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+    "source_rank": 48.8,
+    "discovered_via": "rss",
+    "source_name": "The Register — Security",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "exploited"
+      ],
+      "sources": 2,
+      "at": "2026-11-03"
+    },
+    "corroborating_sources": [
+      {
+        "name": "Dark Reading",
+        "url": "https://www.darkreading.com/cyber-risk/rethinking-cybersecurity-awareness-ai-era",
+        "published": "2026-10-29"
+      }
+    ],
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: title_words 14 > 12"
+      ]
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 53.8,
+      "composite": 8.07,
+      "scored_at": "2026-11-03T17:55:42+00:00"
+    }
+  },
+  {
+    "id": "massive-leak-exposes-41-000-homeland-security-wo-834f3973dc",
+    "topic": "product-security",
+    "domain": "ps.identity",
+    "title": "Leak exposes records of more than 41,000 DHS employees and contractors",
+    "source_url": "https://www.wired.com/story/massive-leak-exposes-41000-homeland-security-workers-including-undercover-ice-agents/",
+    "takeaway": "Identity directory data, including permission group names, reveals organizational structure and sensitive programs if it leaks.",
+    "summary": "Distributed Denial of Secrets published an archive of records on more than 41,000 Department of Homeland Security (DHS) employees and contractors, which it says came from DHS's Okta login system. Okta says it has no evidence its systems were compromised, and DHS says it is working to address a potential breach.",
+    "lessons": [
+      {
+        "point": "The leak goes beyond contact details to sensitive program references.",
+        "excerpt": "The records include email addresses, phone numbers, and office addresses, but also references to internal systems and sensitive information on undercover and surveillance programs.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.wired.com/story/massive-leak-exposes-41000-homeland-security-workers-including-undercover-ice-agents/",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/massive-leak-exposes-41-000-homeland-security-wo-834f3973dc.txt",
+    "source_id": "rss:https-www-wired-com-feed-category-security-lates",
+    "source_rank": 53.6,
+    "discovered_via": "rss",
+    "source_name": "Wired Security",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-10-30"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 53.6,
+      "composite": 8.04,
+      "scored_at": "2026-10-30T16:55:17+00:00"
+    }
+  },
+  {
+    "id": "american-organizations-under-attack-skyw4lker-de-dbce5dee37",
+    "topic": "product-security",
+    "domain": "ps.identity",
+    "title": "Skyw4lker device code phishing campaign targets US manufacturing, tech and healthcare firms",
+    "source_url": "https://thehackernews.com/2026/10/american-organizations-under-attack.html",
+    "takeaway": "Device code phishing uses real Microsoft sign-in flows, so identity logs alone can look normal and teams must link the lure to the login.",
+    "summary": "ANY.RUN, a sandbox vendor, describes Skyw4lker, a phishing campaign aimed mostly at US manufacturing, technology and healthcare firms. Victims get a password-protected contract document and are led through a real Microsoft 365 sign-in that the attacker started; the piece is partner-contributed and promotes ANY.RUN products.",
+    "lessons": [
+      {
+        "point": "The attacker starts a genuine sign-in and tricks the victim into finishing it, so no fake login page is needed.",
+        "excerpt": "Rather than collecting credentials through a fake login page, an attacker can initiate a legitimate device authorization flow and convince the victim to complete it.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://thehackernews.com/2026/10/american-organizations-under-attack.html",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/american-organizations-under-attack-skyw4lker-de-dbce5dee37.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 50.8,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "retrieved_at": "2026-10-28T16:52:05+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "exploited"
+      ],
+      "sources": 1,
+      "at": "2026-10-28"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 50.8,
+      "composite": 7.62,
+      "scored_at": "2026-10-28T16:52:05+00:00"
+    }
+  },
+  {
+    "id": "volt-typhoon-hides-zero-day-attacks-using-silent-32981ab551",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "Volt Typhoon hides zero-day attacks behind rotating relays of hacked devices",
+    "source_url": "https://www.bleepingcomputer.com/news/security/volt-typhoon-hides-zero-day-attacks-using-silent-train-framework/",
+    "takeaway": "Expect China-linked attacks on edge and management systems to come from short-lived relay devices, which makes blocking by source address unreliable.",
+    "summary": "Black Lotus Labs, Lumen's research team, says the China-backed group Volt Typhoon runs Silent Train, a relay network of compromised routers and other devices that it tears down after each operation, and used at least four zero-day flaws against edge and management products. Patch these platforms and watch for odd SSH use on edge devices.",
+    "lessons": [
+      {
+        "point": "Silent Train hides where attacks come from by passing traffic through hacked devices.",
+        "excerpt": "Silent Train is practically a relay infrastructure formed of compromised devices that Volt Typhoon uses to hide the origin of its attacks.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.bleepingcomputer.com/news/security/volt-typhoon-hides-zero-day-attacks-using-silent-train-framework/",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/volt-typhoon-hides-zero-day-attacks-using-silent-32981ab551.txt",
+    "source_id": "rss:https-www-bleepingcomputer-com-feed",
+    "source_rank": 49.6,
+    "discovered_via": "rss",
+    "source_name": "BleepingComputer",
+    "retrieved_at": "2026-10-28T16:52:05+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "compromise",
+        "exploited"
+      ],
+      "sources": 1,
+      "at": "2026-10-28"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 49.6,
+      "composite": 7.44,
+      "scored_at": "2026-10-28T16:52:05+00:00"
+    }
+  },
+  {
+    "candidate_id": "sony-isp-subsidiary-data-breach-exposes-2-5-mill-0a4ff240a3",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Sony Network Communications breach exposes 2.5 million customer records",
+    "source_url": "https://www.bleepingcomputer.com/news/security/sony-isp-subsidiary-data-breach-exposes-25-million-customer-records/",
+    "takeaway": "A member database breach at a Japanese internet provider adds to a run of Japanese incidents and raises phishing risk for its customers.",
+    "summary": "Sony Network Communications, a Japanese internet service provider, confirmed that 2,585,481 customer records were exposed, including names, phone numbers, emails, dates of birth and passwords tied to 54,401 email addresses, but no payment details. Affected users should change passwords and watch for phishing, as NTT Docomo has already warned.",
+    "lessons": [
+      {
+        "point": "The attack went unnoticed for several days before the servers were shut down.",
+        "excerpt": "The breach occurred on October 19 and was detected four days later",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.bleepingcomputer.com/news/security/sony-isp-subsidiary-data-breach-exposes-25-million-customer-records/",
+    "published": "2026-10-28",
+    "raw_path": "data/_raw/sony-isp-subsidiary-data-breach-exposes-2-5-mill-0a4ff240a3.txt",
+    "source_id": "rss:https-www-bleepingcomputer-com-feed",
+    "source_rank": 48.1,
+    "discovered_via": "rss",
+    "source_name": "BleepingComputer",
+    "id": "sony-network-communications-breach-exposes-2-5-m-36ae8def6c",
+    "retrieved_at": "2026-10-29T16:51:21+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-10-29"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 48.1,
+      "composite": 7.21,
+      "scored_at": "2026-10-29T16:51:22+00:00"
+    }
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "title": "Philipp Schmid says MCP will anchor agent harnesses in 2027",
+    "kind": "story",
+    "kind_reason": "Practitioner opinion post on MCP direction, not a vendor notice.",
+    "source_url": "https://www.philschmid.de/mcp-2027",
+    "summary": "Philipp Schmid argues that MCP (Model Context Protocol) has recovered from its early backlash over context bloat. He points to usage figures from Linear, Notion, Atlassian and Neon, and to newer pieces: Code Mode, typed output schemas, skills served over MCP, event subscriptions and interactive apps. He lists observability, discovery and prompt-injection surface as open gaps, and suggests harnesses should expose their own MCP server for multi-agent coordination.",
+    "lessons": [
+      {
+        "point": "Code Mode answers the context-bloat complaint: the harness exposes MCP tools as functions in a sandbox instead of loading every schema and calling one tool per turn.",
+        "excerpt": "Instead of putting 50 tool schemas into the prompt and calling 1 tool per turn, the harness gives the model a sandbox and exposes MCP tools as callable functions.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The author claims MCP clients keep user credentials out of the agent, unlike CLIs or raw curl that need keys on disk or in environment variables. This is a design argument, not a measured result.",
+        "excerpt": "An MCP client handles per-user OAuth 2.1 login flows and scoped tool permissions outside the sandbox, so connecting a remote SaaS product works without handing raw credentials to the agent.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Skills served over MCP carry SHA-256 digests, so clients pull updated skill files automatically instead of relying on manual syncs.",
+        "excerpt": "When a vendor updates a skill on the server, the digest changes and clients pull the new version automatically instead of relying on manual file syncs.",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "The author concedes the new features widen the prompt-injection surface, which is the security cost of event webhooks, code sandboxes and embedded UI.",
+        "excerpt": "Untrusted webhook payloads, Code Mode sandboxes, and embedded UI iframes all widen the prompt-injection surface.",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "MCP is shifting from per-turn tool calls toward code-driven, typed, event-driven use, and each new capability adds untrusted input that harness builders must fence.",
+    "tags": [
+      "mcp",
+      "code-mode",
+      "agent-harness",
+      "agent-skills",
+      "mcp-events",
+      "opinion"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Expose MCP tools as typed stubs in a sandbox and treat event payloads as untrusted",
+      "detail": "When evaluating MCP servers for your harness, prefer ones that declare outputSchema next to inputSchema so the client can generate typed stubs and let the model chain calls in one script, returning only the joined result to context. If you adopt MCP Events webhooks, verify the signed callback and handle the injected event as untrusted input before it wakes an agent."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 60,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 36.25,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "The ai-research entry 'Anthropic describes presenting MCP servers as code APIs to save tokens' already covers the Code Mode idea; Skills, Events and Apps extensions are the new part.",
+    "related_claims": [
+      "load-tool-definitions-on-demand",
+      "keep-bulk-tool-output-out-of-context"
+    ],
+    "article_url": "https://www.philschmid.de/mcp-2027",
+    "tweet_url": null,
+    "author": null,
+    "published": "2026-11-26",
+    "date": "2026-11",
+    "raw_path": "data/_raw/why-i-m-bullish-on-mcp-for-2027-aabf492e4b.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-www-philschmid-de-rss",
+    "source_rank": 55.0,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Philipp Schmid",
+    "id": "why-i-m-bullish-on-mcp-for-2027-aabf492e4b",
+    "verified": true,
+    "verify_note": "Verifier found every lesson supported.",
+    "retrieved_at": "2026-11-26T17:46:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.context",
+    "title": "aikdna publishes KDNA, a file format for agent-loadable judgment",
+    "kind": "story",
+    "kind_reason": "New open-source format and tooling release, not a patch notice.",
+    "source_url": "https://github.com/aikdna/kdna",
+    "summary": "aikdna's KDNA is a versioned .kdna file format that packages a person's or team's domain judgments, which agents read selectively (a catalog first, then only the chosen judgments) instead of loading a whole style guide. The README reports its own 192-run benchmark with two models: selective reading cut loaded context by roughly 84 to 85 percent with accuracy close to full-text prompts, at the cost of an extra round trip and false blocks when the authored relation graph had a missing edge. The data is vendor-reported and the format is early (27 stars).",
+    "lessons": [
+      {
+        "point": "The authors report a failure case: selective reading matches full-context quality only when graph relations are carefully authored.",
+        "excerpt": "On Group 3 good-PR counterexamples, `GPT-6-Luna` produced false blocks when the authored graph was missing a `conflicts_with` edge between `#19` and `#01`",
+        "confidence": 0.8,
+        "grounded": false
+      },
+      {
+        "point": "One design principle separates reading content from granting action rights, so loading a .kdna file does not by itself authorise tool use.",
+        "excerpt": "Reading a `.kdna` file delivers structured judgment text; system permissions (editing files, calling APIs, executing actions) always remain with the user and Host.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Validation checks only structure and integrity, not whether the judgments are correct for your situation.",
+        "excerpt": "`kdna validate` verifies file integrity and format structure; whether a judgment fits your real-world situation is always decided by people with evidence and context.",
+        "confidence": 0.8,
+        "grounded": false
+      },
+      {
+        "point": "The benchmark is small and self-run: two models, four prompt arms and 12 cases per domain.",
+        "excerpt": "`2` models × `4` arms × `12` leak-free cases per domain, `192` total runs",
+        "confidence": 0.8,
+        "grounded": false
+      }
+    ],
+    "takeaway": "Catalog-then-select loading is the familiar on-demand context pattern applied to authored judgment files; it is worth a look only if you already maintain such guidance, and its savings numbers are unverified vendor data.",
+    "tags": [
+      "context-engineering",
+      "selective-loading",
+      "agent-skills",
+      "file-format",
+      "mcp-adapter"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Test catalog-then-select loading on your own review guidelines before adopting a format",
+      "detail": "If you keep long review or style guides in prompts, try a catalog-first load of only the relevant sections on a few of your own cases and compare against the full text, including good-case counterexamples that check for false blocks. Do not adopt .kdna for its published savings figures alone."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 25,
+      "newness": 4,
+      "credibility": 64.8,
+      "composite": 24.22,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "On-demand loading is already covered by the 'load-tool-definitions-on-demand' claim and skills tooling entries; KDNA applies the same idea to authored judgment files.",
+    "related_claims": [],
+    "article_url": "https://github.com/aikdna/kdna",
+    "tweet_url": null,
+    "author": "aikdna",
+    "published": "2026-11-26",
+    "date": "2026-11",
+    "raw_path": "data/_raw/aikdna-kdna-67eed928f9.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:mcp-protocol-or-mcp-specification",
+    "source_rank": 64.8,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "aikdna/kdna",
+    "id": "aikdna-kdna-67eed928f9",
+    "verified": true,
+    "verify_note": "Verifier trimmed the 'indicative at best' gloss and tightened the graph-relations wording.",
+    "retrieved_at": "2026-11-26T17:46:16+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: sentence_words 48 > 45 (The README reports its own 192-run benchmark with two models: selective reading cut loaded context by roughly 84 to 85 p)"
+      ]
+    },
+    "grounding_score": 0.5
+  },
+  {
+    "id": "quoting-jack-despain-zhou-20a8ca6554",
+    "topic": "ai-research",
+    "domain": "air.model-io",
+    "kind": "story",
+    "kind_reason": "Opinion quote about AI-written prose, no advisory content.",
+    "related_claims": [],
+    "title": "Jack Despain Zhou laments Claude's recognizable voice flattening writing everywhere",
+    "summary": "Simon Willison quotes Jack Despain Zhou's essay arguing that AI has caused a great de-individualization: he now hears and sees Claude's voice in videos, conference talks and professional emails. The point is that model-generated prose carries a recognizable house style that erodes trust in people's reputations. It is a short opinion quote with no data or method.",
+    "lessons": [
+      {
+        "point": "Unedited model output has a recognizable voice, and readers notice it, which can cost the author credibility.",
+        "excerpt": "Among the many already existing effects of AI has been a great de-individualization.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If you publish agent-drafted text under your name, edit it into your own voice or readers will spot the house style.",
+    "tags": [
+      "writing",
+      "ai-slop",
+      "model-style",
+      "opinion"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Edit agent drafts before publishing under your name",
+      "detail": "Treat model-drafted emails, posts and talk text as a first draft. Rewrite in your own voice, because audiences increasingly recognize the model's style and discount the author's credentials."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 12,
+      "newness": 4,
+      "credibility": 49.6,
+      "composite": 14.44,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "No close entry in the data files on AI prose homogenization; closest are general model-output-quality posts, none on stylistic de-individualization.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: the claim that the recognizable voice costs the author credibility is only loosely implied by the quote's reference to reputations.",
+    "article_url": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
+    "source_url": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
+    "published": "2026-11-26",
+    "date": "2026-11",
+    "raw_path": "data/_raw/quoting-jack-despain-zhou-20a8ca6554.txt",
+    "source_id": "rss:https-simonwillison-net-atom-everything",
+    "source_rank": 49.6,
+    "discovered_via": "rss",
+    "source_name": "Simon Willison's Weblog",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]

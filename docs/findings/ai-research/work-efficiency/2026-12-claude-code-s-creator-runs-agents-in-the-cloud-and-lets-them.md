@@ -19,7 +19,7 @@ Boris Cherny, who created Claude Code, lists 12 habits. Nearly all the work runs
 
 **Topic:** AI Research  ·  **Domain:** Work Efficiency  
 **Source:** [Boris Cherny on X](https://x.com/bcherny/status/2135821781680509089)  ·  **Retrieved:** 2026-12-27  
-**Scores:** Newness 23 · Novelty 58 · Relevance 84 · Credibility 80 · **Composite 60** _(each 0-100)_  
+**Scores:** Newness 21 · Novelty 58 · Relevance 84 · Credibility 80 · **Composite 60** _(each 0-100)_  
 **Tags:** `claude-code`, `coding-agents`, `verification`, `agent-skills`, `harness-engineering`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: The pool holds Addy Osmani's guide on targets and disproving subagents; this adds in-repo product, design and threat notes, weekly upkeep routines and cloud-only sessions.
 

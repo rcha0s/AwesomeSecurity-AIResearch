@@ -40,7 +40,7 @@
     "curated": 0
   },
   "newsletter:https-www-latent-space-feed": {
-    "ingested": 15,
+    "ingested": 16,
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
@@ -116,7 +116,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 46,
+    "ingested": 47,
     "curated": 2
   },
   "rss:https-genai-owasp-org-feed": {
@@ -124,7 +124,7 @@
     "ingested": 2
   },
   "rss:https-github-blog-tag-github-security-lab-feed": {
-    "ingested": 5,
+    "ingested": 6,
     "curated": 0
   },
   "rss:https-googleprojectzero-blogspot-com-feeds-posts": {
@@ -172,8 +172,8 @@
     "curated": 0
   },
   "rss:https-safedep-io-rss-xml": {
-    "ingested": 16,
-    "curated": 1
+    "ingested": 17,
+    "curated": 2
   },
   "rss:https-securitylabs-datadoghq-com-rss-feed-xml": {
     "ingested": 8,
@@ -228,7 +228,7 @@
     "curated": 2
   },
   "rss:https-www-darkreading-com-rss-xml": {
-    "ingested": 4,
+    "ingested": 5,
     "curated": 0
   },
   "rss:https-www-dbreunig-com-feed-xml": {
