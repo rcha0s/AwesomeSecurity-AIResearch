@@ -2,7 +2,7 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-12-28 · ranked by composite · findings from the latest 31 days · [86 held for review](../REVIEW.md)._
+_10 vetted findings · updated 2026-12-29 · ranked by composite · findings from the latest 31 days · [81 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -447,9 +447,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Wiz lists the fingerprints that mark an intrusion as agent-driven](https://www.wiz.io/blog/the-rise-of-agentic-attacks)**
 - **[GitHub previews a package firewall that blocks risky npm installs](https://thehackernews.com/2026/10/github-launches-npm-firewall-to-block.html)**
 - **[KeyDrift malware steals Cisco SD-WAN encryption keys from hacked controllers](https://thehackernews.com/2026/10/hackers-exploited-cisco-sd-wan-flaw-to.html)**
-- **[GitLab remote code execution bug added to CISA KEV catalog](https://nvd.nist.gov/vuln/detail/CVE-2026-97229)**
-- **[Linux kernel TCP flaw rated 9.8 lacks fixes in Ubuntu and RHEL](https://thehackernews.com/2026/10/linux-kernel-tcp-flaw-with-98-cvss.html)**
-- **[Fake ChatGPT and Claude desktop apps on GitHub deliver crypto miners](https://thehackernews.com/2026/10/fake-chatgpt-and-claude-apps-abuse.html)**
 - **[Oracle PeopleSoft zero-day used by ShinyHunters was three chained flaws](https://thehackernews.com/2026/10/shinyhunters-exploited-oracle.html)**
   _Why now: ShinyHunters has exploited this PeopleSoft chain since May. It teaches two things that transfer: a default loopback allowlist turns server-side request forgery into unauthenticated RCE, and path-matching WAF rules fall to a single… · active-exploitation · cve · newsworthy · high-relevance_
 - **[InfraTrust report says network appliances wait on vendors for PHP2Shell fixes](https://www.bleepingcomputer.com/news/security/infratrust-report-warns-of-exploited-flaws-in-critical-network-infrastructure/)**

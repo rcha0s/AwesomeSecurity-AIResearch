@@ -1,6 +1,6 @@
 # Hot incidents
 
-_Generated 2026-12-28 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
+_Generated 2026-12-29 from data/hot_incidents.json by scripts/generate_html.py. Generated - do not hand-edit._
 
 Only incidents that are critical, covered by 3+ independent outlets, and clear two of: exploited in the wild (CISA KEV counts), 4+ outlets, very common software. Routine advisories and patch roundups never qualify.
 
@@ -33,6 +33,20 @@ CVE-2026-142383 · disclosed 2026-12-09 · updated 2026-12-17 · why hot: exploi
 - **Impact:** Full administrator control of the web application firewall. The configuration can hold password hashes, credentials for other services and TLS private keys for protected sites (BleepingComputer). Attackers can use them to move into internal applications. Lava has not tied the attacks to any named group.
 - **Fix or mitigation:** Upgrade to a fixed version. Patching does not remove admin accounts that attackers already planted (Lava, per The Hacker News, BleepingComputer and SecurityWeek). After upgrading, review the device for unknown admin accounts and restrict the management interface. If you find a compromise, assume the configuration was stolen. Rotate stored credentials and reissue certificates whose keys were on the device. Lava published indicators of compromise.
 - **Sources:** [The Hacker News](https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html) · [The Register](https://www.theregister.com/security/2026/12/16/critical-fortinet-authentication-bypass-flaw-under-attack/5317115) · [BleepingComputer](https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/) · [SecurityWeek](https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/) · [NVD (CISA KEV listing)](https://nvd.nist.gov/vuln/detail/CVE-2026-142383)
+
+## VMware vCenter CVE-2026-123903: Critical VMware vCenter login bypass is exploited to plant administrators and steal single sign-on signing keys
+
+CVE-2026-123903 · disclosed 2026-11-24 · updated 2026-12-17 · why hot: exploited in the wild, widely covered
+
+- **Severity:** Critical. CVSS 9.8, as reported by SecurityWeek, The Hacker News and The Register. No login is needed.
+- **Status:** Exploited in the wild. CISA added it to the KEV catalog on 2026-12-15 with a federal deadline of 2026-12-18. A public proof of concept appeared when the flaw was disclosed. Lupovis logged the first attempts on its sensors on 2026-11-27, and Hive Pro reported on 2026-12-10 a break-in that began on 2026-11-29. Status as of 2026-12-17.
+- **Affected:** VMware vCenter Server before 9.1.2, 9.0.2.0300 and 8.0 U3m. Hive Pro says to treat the end-of-support versions 7.0, 6.7 and 6.5 as vulnerable. This is a different flaw from CVE-2026-123890, an earlier bug in the same directory service that was also exploited.
+- **Root cause:** Improper authentication in the VMware Directory Service (vmdir), the directory behind vCenter single sign-on. When a login attempt fails, the server rejects it but does not clear the claimed identity from the connection. Later requests on that connection are treated as coming from an administrator.
+- **Conditions to exploit:** Network access to the directory service on an unpatched vCenter Server. No credentials or user action are needed. The break-in Hive Pro documented was against an internet-facing appliance in Japan.
+- **How it is exploited:** The attacker claims to be the single sign-on administrator, lets the login fail, and keeps using the same connection with administrator rights. In the case Hive Pro reported, what it calls an AI-assisted attacker adapted the public proof of concept, added a rogue administrator account and copied the directory within 69 seconds. On 2026-12-16 and 12-17, Lupovis saw more operators create administrator accounts on its decoy sensors.
+- **Impact:** Control of the vCenter single sign-on directory. In the documented case the attacker took more than 1,500 directory entries and the private key that signs SAML login tokens, which could be used to forge logins for any vCenter user. Hive Pro saw no forgery. Rogue accounts and stolen keys keep working after the patch.
+- **Fix or mitigation:** Upgrade to vCenter 9.1.2, 9.0.2.0300 or 8.0 U3m. Hive Pro says Broadcom lists no workaround. Block public access to vCenter. If it was exposed before patching, remove unknown single sign-on administrators, rotate the token-signing (STS) certificate and key, and reset vCenter and ESXi credentials.
+- **Sources:** [SecurityWeek](https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/) · [The Hacker News](https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html) · [The Register](https://www.theregister.com/security/2026/12/15/critical-vmware-vcenter-auth-bypass-bug-exploited-to-hijack-sso-directory-and-steal-secrets/5316858) · [Hive Pro](https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903) · [Lupovis](https://www.lupovis.io/blog/vcenter-cve-2026-123903-exploitation-before-kev)
 
 ## NemesIIS (CVE-2026-142748) in ASP.NET on IIS: A critical ASP.NET flaw lets anyone run code on IIS servers with one crafted request, and it is being mass-exploited within a day of the patch.
 

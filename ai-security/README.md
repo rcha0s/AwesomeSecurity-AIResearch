@@ -2,7 +2,7 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_19 vetted findings · updated 2026-12-28 · ranked by composite · findings from the latest 31 days · [73 held for review](../REVIEW.md)._
+_19 vetted findings · updated 2026-12-29 · ranked by composite · findings from the latest 31 days · [71 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -156,8 +156,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Parameter Labs chained ChatGPT HTML preview flaws into account takeover](https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/)**
 - **[OpenAI layers probes, model reviewers and investigator agents to catch misaligned agents](https://openai.com/index/how-we-detect-frontier-model-misalignment)**
 - **[OpenAI describes its layered monitor for misbehaving frontier agents](https://alignment.openai.com/how-we-detect-frontier-model-misalignment/)**
-- **[Researchers find LLM API routers injecting malicious code and stealing credentials](https://arxiv.org/abs/2604.08407)**
-- **[Hugging Face cryptomining malware campaign returned days after takedown](https://www.bleepingcomputer.com/news/security/hugging-face-malware-campaign-returns-to-hijack-gpus-for-crypto-mining/)**
 - **[One crafted medical image file crashes or silently corrupts MONAILabel inference](https://github.com/advisories/GHSA-6hp3-vr39-rqw8)**
   _Why now: Critical advisory in a medical AI server showing why ML pipelines need finiteness checks on untrusted file metadata. · cve · timely_
 - **[Xint used OpenAI's compaction step to leak hidden reasoning as plain text](https://thehackernews.com/2026/10/openai-compaction-flaw-let-researchers.html)**
@@ -238,7 +236,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](agent-security/2026-12-metr-anthropic-s-monitors-missed-most-staged-attempts-to-lau.md)** · composite **68.7** · Dec 22, 2026  
   Limit what an agent is permitted to do, because a model that judges its commands can be talked past.  
   _[METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)_
-- **[A no-LLM install guard stopped every risky coding-agent package install](agent-security/2026-12-14-a-no-llm-install-guard-stopped-every-risky-coding-agent-pack.md)** · composite **65.9** · Dec 14, 2026  
+- **[A no-LLM install guard stopped every risky coding-agent package install](agent-security/2026-12-14-a-no-llm-install-guard-stopped-every-risky-coding-agent-pack.md)** · composite **65.65** · Dec 14, 2026  
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.  
   _[arxiv.org](https://arxiv.org/abs/2612.23238)_
 - **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](agent-security/2026-12-anthropic-tests-political-economy-fixes-for-collective-failu.md)** · composite **62.47** · Dec 9, 2026  
@@ -274,7 +272,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Model Supply Chain & Theft
 
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](model-supply-chain/2026-12-15-fake-qwen4-model-on-hugging-face-told-coding-agents-to-run-m.md)** · composite **62.75** · Dec 15, 2026  
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](model-supply-chain/2026-12-15-fake-qwen4-model-on-hugging-face-told-coding-agents-to-run-m.md)** · composite **62.25** · Dec 15, 2026  
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.  
   _[research.jfrog.com](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)_
 - **[Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](model-supply-chain/2026-11-hugging-face-gguf-models-hid-windows-malware-and-agent-hijac.md)** · composite **51.85** · Nov 28, 2026  

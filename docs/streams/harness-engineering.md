@@ -2,20 +2,20 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-12-28 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-12-29 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 16 vetted findings, 19 worth a look.
+33 live claims, 18 vetted findings, 21 worth a look.
 
 - [Standing resources](#resources): 2 resources
-- [Cost efficiency](#cost-efficiency): 11 claims, 10 findings
+- [Cost efficiency](#cost-efficiency): 11 claims, 11 findings
 - [Work efficiency](#work-efficiency): 6 claims, 4 findings
 - [Speed and latency](#speed-latency): 0 claims, 1 finding
 - [Reliability and recovery](#reliability): 0 claims, 1 finding
-- [Context and memory](#context-memory): 5 claims, 2 findings
-- [Tools and interfaces](#tools-interfaces): 3 claims, 4 findings
-- [Orchestration and multi-agent](#orchestration): 0 claims, 1 finding
+- [Context and memory](#context-memory): 5 claims, 3 findings
+- [Tools and interfaces](#tools-interfaces): 3 claims, 5 findings
+- [Orchestration and multi-agent](#orchestration): 0 claims, 2 findings
 - [Evaluating harnesses](#harness-evals): 2 claims, 6 findings
 - [Harness design](#harness-design): 6 claims, 6 findings
 
@@ -247,11 +247,14 @@ Evidence, newest first:
   Replace or supplement token-threshold compaction with a model-invoked compaction tool plus an explicit rubric for when to fire and when to hold off.
   Try: Add a model-invoked compact tool with a fire/suppress rubric. Expose a compact\_context tool that summarizes the trajectory so far and replaces it. In the system prompt, add the rubric: call it when a sub-task has just resolved or the solution is converging; do not call it mid-derivation or while stuck. Keep the token-threshold compaction as a hard fallback. A/B test against fixed-interval compaction on held-out tasks for accuracy and per-task cost.
 
-**Worth a look** (5)
+**Worth a look** (6)
 
 - **[ytimesy finds coding agents pass edit tasks with only a bash tool](https://ytimesy.com/blog/bash-only)** · 2026-12-26 · @hkpatel via Hacker News
   Before you give a harness read, write and edit tools, test whether bash alone passes your tasks for fewer tokens.
   Try: Trial a bash-only tool list. Rerun your own editing tasks with read, write and edit removed and the bash tool described as also reading and changing files. Compare pass rate and input tokens before and after.
+- **[unrefuse plugin reruns refused coding-agent turns on another model](https://github.com/day50-dev/unrefuse)** · 2026-12-22 · day50-dev/unrefuse
+  Its refusal detection order is worth copying, but keep the confirmation step on, because every switch shares your context with another provider.
+  Try: Handle refusals as their own stop reason in your harness. Log provider refusal signals (\`refusal\`, \`content\_filter\`, SAFETY) apart from errors, so you can count how often normal work is refused. If you add a fallback, ask before each switch, allow only providers approved for that repository's data, and show the cost of resending the context. Do not turn on automatic switching for private code.
 - **[Google releases SpannerCG, an open-source code graph it says cuts coding-agent tokens](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner)** · 2026-12-19 · @preethamrangu via Hacker News
   Exposing a repo as a queryable graph over MCP is a plausible way to cut agent exploration tokens. Treat Google's 50% as a vendor upper bound and measure it on your own repos.
   Try: A/B a code-graph MCP tool against grep and file reads on your own repo. Pick 10 representative tasks in your largest repo. Run each with and without a code-graph MCP tool (SpannerCG or a local SCIP-based equivalent), and record input tokens, tool calls and task success. Adopt it only if success holds and tokens drop on your repos. SpannerCG needs a Spanner instance, so check that cost and data-residency fit first.
@@ -474,6 +477,12 @@ Few-shot prompting accuracy is highly sensitive to example ordering, whitespace,
 Evidence, newest first:
 - supports: [Calibrate Before Use](https://arxiv.org/abs/2102.09690) (2021-02)
 
+**New research** (1)
+
+- **[Hugging Face traces failed agent runs to hidden harness token limits](https://huggingface.co/blog/harness-adapters-for-all)** · 2026-12-07 · Hugging Face Blog
+  Before you blame the model, check that your harness's token cap and compaction threshold match the model's real context window.
+  Try: Audit token caps and compaction in your harness. For each model you run, write down its real context window, then check the harness's per-call output cap and the token count at which it compacts. Log why every run ended. Runs that stop at the same exact token count, or compact over and over, point to a harness setting and not to the model. In Pi, set \`maxTokens\` in \`models.json\` for any model outside its catalog.
+
 **Worth a look** (2)
 
 - **[GitHub's Qubot analytics agent learns between requests with two automated loops](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/)** · 2026-12-22 · GitHub Security Lab
@@ -532,7 +541,7 @@ For structured model OUTPUT, constrained decoding gives the lowest token usage a
 Evidence, newest first:
 - supports: [Token-Oriented Object Notation vs JSON: A Benchmark of Plain and Constrained Decoding Generation](https://arxiv.org/abs/2603.03306) (2026-02-08)
 
-**New research** (3)
+**New research** (4)
 
 - **[NVIDIA turns public agent skills into tested training tasks for agents](https://arxiv.org/abs/2612.31936)** · 2026-12-19 · arXiv
   Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.
@@ -540,6 +549,9 @@ Evidence, newest first:
 - **[OpenAI explains how ChatGPT builds a custom interface for each answer](https://openai.com/index/how-we-built-intelligent-ui)** · 2026-12-18 · OpenAI Blog
   To let a model generate interfaces, give it familiar syntax and good defaults, sandbox what it writes, and try to leak data out of it.
   Try: Sandbox model-written interface code and allow few actions. If your product renders model-written HTML or JavaScript, run it in a sandboxed iframe or separate runtime with no page privileges and no network access, and pass results back through a short allowlist of actions. Test it by asking the model to read page data and send it to an outside address.
+- **[OpenAI's mcpfs demo mounts MCP servers as a read-only filesystem](https://github.com/openai/mcpfs)** · 2026-12-01 · openai/mcpfs
+  mcpfs lets anything with a shell, such as a coding agent, find and call MCP tools as files, but OpenAI says to use it only with servers you trust.
+  Try: Try mcpfs on one trusted MCP server. On a Linux host with FUSE, build with \`cargo build --workspace --locked --release\` and run \`./examples/fuse-single/run.sh\`. Then mount one MCP server you already use. Compare tokens per task and success rate against loading the same server's tool definitions into the prompt. The README gives no measurements, so this test decides whether it is worth keeping.
 - **[GRSE credits multi-agent skills by contrasting repeated runs, not presence](https://arxiv.org/abs/2610.27227)** · 2026-10-19 · Hugging Face Daily Papers
   If your harness edits skills automatically, assign credit by comparing repeated runs (group-relative), not by co-occurrence with success, or harmful skills will survive.
   Try: Group-relative credit check before promoting or retiring a skill. For each candidate skill edit, run the same task batch N times with and without the skill (same seeds and library otherwise). Use the outcome difference as the skill's credit, and require a consistent sign before committing. Include deliberately harmful skills as canaries to confirm the credit signal flags them.
@@ -557,8 +569,11 @@ Evidence, newest first:
 
 _How work is split across agents and turns - subagents, planners, multi-agent coordination, long-running and background agents._
 
-**Worth a look** (1)
+**Worth a look** (2)
 
+- **[Hugging Face's pi-swarm splits a coding task across a verified agent team](https://github.com/huggingface/pi-swarm)** · 2026-12-10 · huggingface/pi-swarm
+  pi-swarm is a working multi-agent harness you can run and copy from: isolated worktrees, a shared board and a verifier that signs off before the run ends.
+  Try: Run pi-swarm on one task and compare it with a single agent. Install it with \`pi install git:github.com/huggingface/pi-swarm\`, then run \`/swarm \<goal\>\` in a test repository and approve the plan. Use \`/swarm status\` to read tokens and cost. Run the same task with one agent and compare cost and test results. Run it inside a container or virtual machine, since the folder limits are not a sandbox.
 - **[Claude Code's Ultracode subagents worked 12+ hours from a one-line prompt](https://simonwillison.net/2026/Oct/16/sqlite-sparql-rust/)** · 2026-10-16 · Simon Willison's Weblog
   Large subagent workflows can finish big, test-backed builds without supervision, so the bottleneck moves to human review; plan for verification artifacts such as conformance suites, differential fuzzing and documentation up front.
   Try: Define verification before launching a long subagent run. Before starting a multi-hour orchestrated run, name the oracle the output will be judged against, such as a standard conformance suite, differential fuzzing against a reference implementation, or a benchmark. Require per-component READMEs and a tutorial in the initial prompt, not as a follow-up, so the result can be evaluated without reading all the code.
