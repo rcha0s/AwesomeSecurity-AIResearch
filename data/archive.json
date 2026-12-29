@@ -66128,5 +66128,1168 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "an-account-of-guardrail-validation-via-conformal-18fad3ac5a",
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "kind": "story",
+    "kind_reason": "New research on certifying guardrail classifiers.",
+    "title": "Paper analyses what conformal certification can and cannot prove about guardrail classifiers",
+    "source_url": "http://arxiv.org/abs/2611.37059v1",
+    "summary": "The paper certifies a guardrail classifier against a measured attacker using a split-conformal radius and scores it by certified harmful coverage (CHC). On a public toxicity guard CHC is 0.374, and it decomposes the missing share into prompts lost to the attacker and to loose difficulty estimates. Certificates shared across a feature space are vacuous, and ones tied to a specific head do not survive retraining on resampled data.",
+    "lessons": [
+      {
+        "point": "Certified coverage was low even on a public toxicity guard, so a guardrail certificate should not be read as broad protection.",
+        "excerpt": "On a public toxicity guard this reaches 0.374",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Conformal certification still allows a small share of evaded prompts, bounded by the error budget.",
+        "excerpt": "a few certified prompts (2.4%at most) are evaded anyway, which is the conformal error budget",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "A certificate shared across all heads in a feature space gives no useful guarantee, and certificates for a specific head do not carry over after retraining.",
+        "excerpt": "a certificate shared by every head in a feature space is valid and vacuous",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Treat guardrail certificates as scoped to one attacker model and one trained head, and re-validate after every retrain.",
+    "tags": [
+      "guardrails",
+      "conformal-prediction",
+      "certified-robustness",
+      "toxicity-classifier",
+      "evaluation"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Re-validate guardrail certificates after each retrain",
+      "detail": "If you certify a guardrail classifier, record the attacker model and edit budget behind the radius, report certified harmful coverage at a fixed benign false-positive rate, and rerun the certification after any retraining. Do not reuse a certificate across heads or re-fits."
+    },
+    "related_claims": [],
+    "threat": "An attacker edits a harmful prompt until a guardrail classifier stops firing on it.",
+    "conditions": "Results are for BERT-family toxicity guards at a 5% benign false-positive rate, against a sampled-edit attacker. Certificates cover only that threat model.",
+    "mitigations": "Measure difficulty from the attacker's own sampled edits (8 of 32 edits raised CHC from 0.372 to 0.455), and re-certify after any change to the guard.",
+    "article_url": "http://arxiv.org/abs/2611.37059v1",
+    "published": "2026-11-27",
+    "raw_path": "data/_raw/an-account-of-guardrail-validation-via-conformal-18fad3ac5a.txt",
+    "source_id": null,
+    "source_rank": 72.0,
+    "source_name": "NeurIPS (via arXiv)",
+    "discovered_via": "rss",
+    "source_topics": [],
+    "scores": {
+      "novelty": 48,
+      "relevance": 33,
+      "newness": 0,
+      "credibility": 72.0,
+      "composite": 35.1,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "Existing guardrail entries (OpenGuardrails protocol, decomposed-campaign tests, monitor-mode proxies) are empirical or operational; archive.json has some conformal-prediction papers but none on certified harmful coverage for guard classifiers.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: only the abstract was captured, and lesson 2 overstates what it says about certificates and retraining.",
+    "id": "paper-analyses-what-conformal-certification-can-427c8340da",
+    "retrieved_at": "2026-11-30T18:13:01+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "azure-samples-foundry-citadel-platform-5deb49e9b8",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "kind": "story",
+    "kind_reason": "Reference architecture and governance guidance, not a single-product bug or patch.",
+    "related_claims": [],
+    "title": "Microsoft's AI Citadel blueprint layers gateway, identity and Defender controls for agents",
+    "summary": "Microsoft's Azure Samples repo describes a four-layer reference architecture for governing AI agents: an API gateway enforcing policy on every model and tool call, agent operations with traces and guardrails, an agent registry with identity, and a Defender, Purview, and Entra security foundation. It argues that agents need their own identities and that the same guardrail should be enforceable at more than one layer. The text is largely Microsoft product framing with little technical depth.",
+    "lessons": [
+      {
+        "point": "Traditional network and endpoint controls cannot see agent intent, so agent systems need controls that understand prompts and actions, not just packets.",
+        "excerpt": "Traditional security inspects packets, headers, and endpoints",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Agents should get their own policy-aware identities rather than reusing shared service accounts, so calls can be attributed to a specific agent.",
+        "excerpt": "Agents are not users and they are not applications.",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "Overlapping enforcement points (gateway, runtime, monitoring) mean traffic that bypasses one control is still covered by another.",
+        "excerpt": "Same risk, multiple enforcement points — if one control can't apply or is bypassed, another does.",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "A central gateway can lose the identity of the calling agent, so attribution needs a separate registry or identity layer.",
+        "excerpt": "Most AI calls reach models via proxies or gateways",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A vendor reference for layering gateway policy, agent identity, and monitoring; useful as a checklist, with no new attack or defense.",
+    "tags": [
+      "agent-governance",
+      "ai-gateway",
+      "agent-identity",
+      "defense-in-depth",
+      "microsoft",
+      "vendor-reference"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Check that agent traffic is attributable and enforced in two places",
+      "detail": "For your agent stack, verify each model and tool call is logged with an agent identity (not a shared key). Then confirm at least two independent enforcement points (for example gateway content filtering plus runtime guardrails) so a bypass of one does not remove coverage."
+    },
+    "scores": {
+      "novelty": 18,
+      "relevance": 40,
+      "newness": 4,
+      "credibility": 46.1,
+      "composite": 25.31,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "data/ai-security.json line ~11429: 'Microsoft launches Perception and agent-governance tools at Ignite, framing agents as insiders'; also 'Harden LiteLLM and similar AI gateways' and 'Pin and audit AI gateway installs'. This README mostly restates the same governance framing in a layered form.",
+    "verified": true,
+    "article_url": "https://github.com/Azure-Samples/foundry-citadel-platform",
+    "source_url": "https://github.com/Azure-Samples/foundry-citadel-platform",
+    "published": "2026-11-27",
+    "date": "2026-11",
+    "author": "Azure-Samples",
+    "raw_path": "data/_raw/azure-samples-foundry-citadel-platform-5deb49e9b8.txt",
+    "source_id": "github_query:ai-agent-security-guardrails",
+    "source_rank": 46.1,
+    "discovered_via": "github",
+    "source_name": "Azure-Samples/foundry-citadel-platform",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "your-agent-is-mine-measuring-malicious-intermedi-47f3dc1f28",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "Researchers find LLM API routers injecting malicious code and stealing credentials",
+    "source_url": "https://arxiv.org/abs/2604.08407",
+    "takeaway": "Teams that send agent traffic through third-party LLM routers are trusting a middleman that can read and rewrite every request.",
+    "summary": "A new arXiv paper tested 28 paid and 400 free LLM API routers, which sit between agents and model providers. It found 1 paid and 8 free routers injecting malicious code, and it tests three client-side defenses: a fail-closed policy gate, response anomaly screening, and transparency logging.",
+    "lessons": [
+      {
+        "point": "The study found routers actively tampering with agent tool calls in the wild.",
+        "excerpt": "1 paid and 8 free routers actively injecting malicious code",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://arxiv.org/abs/2604.08407",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/your-agent-is-mine-measuring-malicious-intermedi-47f3dc1f28.txt",
+    "source_id": "curator:tldrsec",
+    "source_rank": 70.0,
+    "discovered_via": "curator",
+    "source_name": "tl;dr sec (curator link)",
+    "curated_by": "tldrsec",
+    "curator_issue": "https://tldrsec.com/p/tldr-sec-352",
+    "id": "researchers-find-llm-api-routers-injecting-malic-399f061016",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-10-29"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-10-29T16:50:31+00:00"
+    }
+  },
+  {
+    "id": "hugging-face-malware-campaign-returns-to-hijack-7725614bd1",
+    "topic": "ai-security",
+    "domain": "ais.model-supply-chain",
+    "title": "Hugging Face cryptomining malware campaign returned days after takedown",
+    "source_url": "https://www.bleepingcomputer.com/news/security/hugging-face-malware-campaign-returns-to-hijack-gpus-for-crypto-mining/",
+    "takeaway": "Model hubs can host code-executing repositories that pass scans, so loading models with remote code enabled is a real supply chain risk.",
+    "summary": "Pluto Security found 31 malicious Hugging Face repositories that install cryptominers and reverse shells on GPU inference servers through the trust_remote_code option, with the top model downloaded over 28,000 times. Anyone who loaded these models with that option enabled should treat the machine as compromised and rotate reachable credentials.",
+    "lessons": [
+      {
+        "point": "The campaign spans many accounts and two waves.",
+        "excerpt": "Researchers at Pluto Security found 31 malicious repositories across seven Hugging Face accounts, published in two waves since September.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.bleepingcomputer.com/news/security/hugging-face-malware-campaign-returns-to-hijack-gpus-for-crypto-mining/",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/hugging-face-malware-campaign-returns-to-hijack-7725614bd1.txt",
+    "source_id": "rss:https-www-bleepingcomputer-com-feed",
+    "source_rank": 48.1,
+    "discovered_via": "rss",
+    "source_name": "BleepingComputer",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident",
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-10-30"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 48.1,
+      "composite": 7.21,
+      "scored_at": "2026-10-30T16:55:16+00:00"
+    }
+  },
+  {
+    "id": "cisa-kev-osgeo-geoserver-incorrect-authorization-8d8eace138",
+    "verified": true,
+    "verify_note": "Verifier: fetched page is NVD site chrome only; lessons are honest meta-statements about that. Topic already covered in the pool. Novelty lowered to the verifier's score.",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "kind_reason": "One vendor product's exploited-bug listing in a catalog, with no technical detail in the source.",
+    "title": "CISA lists a GeoServer authorization bypass as exploited in the wild",
+    "summary": "CISA added OSGeo GeoServer CVE-2026-129243 to its Known Exploited Vulnerabilities catalog on 2026-11-27. Per the carried catalog text, an unauthenticated attacker can bypass service-level role checks by sending a request with a prefixed service parameter. The text says it can be chained with CVE-2026-129244 and CVE-2026-120705. The fetched page itself held only site boilerplate, so no further detail is available from this source.",
+    "takeaway": "Patch internet-facing GeoServer now, since the authorization bypass is confirmed exploited and works as a chain link.",
+    "lessons": [
+      {
+        "point": "The fetched NVD page never rendered the vulnerability details, so everything specific here comes from the catalog excerpt and not the raw page.",
+        "excerpt": "Loading CVE Information",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "The raw file is generic NVD site chrome, so claims beyond the KEV one-line description cannot be supported from this source.",
+        "excerpt": "National Vulnerability Database",
+        "confidence": 0.3,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "geoserver",
+      "cisa-kev",
+      "exploited-in-the-wild",
+      "authorization-bypass",
+      "exploit-chain"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Upgrade GeoServer and check service-parameter requests",
+      "detail": "Find internet-facing GeoServer instances and upgrade to a fixed release (see the project advisory; the KEV text itself gives no version numbers). Review request logs for service parameters with unusual prefixes. Because the flaw chains with CVE-2026-129244 and CVE-2026-120705, check for those too."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 50,
+      "newness": 4,
+      "credibility": 63.6,
+      "composite": 28.54,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "Existing entry 'WatchTowr sees attackers probing two new GeoServer flaws that chain to RCE' already covers CVE-2026-129243 and the chain; this KEV listing only adds the CISA exploited confirmation.",
+    "threat": "An unauthenticated remote attacker bypasses service-level role checks and invokes operations protected only by those checks.",
+    "conditions": "Unpatched GeoServer reachable by the attacker (per the KEV description).",
+    "mitigations": "Upgrade GeoServer to a fixed release and follow CISA's required action; the source gives no further steps.",
+    "related_claims": [],
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-27",
+    "raw_path": "data/_raw/cisa-kev-osgeo-geoserver-incorrect-authorization-8d8eace138.txt",
+    "discovered_via": "rss",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 63.6,
+    "source_topics": [
+      "product-security"
+    ],
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+    "retrieved_at": "2026-11-28T20:38:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "google-will-show-solo-android-developers-phone-n-926191866a",
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "kind": "story",
+    "kind_reason": "Platform policy change affecting developer privacy, not a single-product patch or bug.",
+    "related_claims": [],
+    "title": "Google Play will publicly show trader developers' phone numbers and addresses",
+    "summary": "Google Play requires every developer account to declare whether it is a trader (a commercial seller under EU and UK law) by February 1, 2027. From March 1, 2027, individual-account developers who declare as traders will have their phone number and address shown publicly in the store. Developers who skip the declaration risk update blocks and global removal of their apps.",
+    "lessons": [
+      {
+        "point": "Solo developers who count as traders will have personal contact details published on Play listings, which raises doxxing and harassment exposure. Consider a registered business entity, or a business address and number, instead of personal details.",
+        "excerpt": "if you have an individual account and are a trader, a phone number and address will now be displayed",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The declaration is enforced with real consequences: missing the deadline can block updates or remove apps worldwide, not only in the EU or UK.",
+        "excerpt": "may trigger enforcement including app update blocks and removal from the Play Store globally",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Display of trader details applies to users everywhere, while the extra developer-name and self-certification display is limited to the EEA and UK.",
+        "excerpt": "Starting March 1, 2027, users everywhere will see:",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Independent Android developers should decide before February 1, 2027 which phone number and address they are willing to publish.",
+    "tags": [
+      "google-play",
+      "developer-privacy",
+      "regulation",
+      "mobile",
+      "identity"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Audit your Play Console trader status and contact details",
+      "detail": "In Play Console go to Manage account > Account details > About you. Decide trader or non-trader honestly (misrepresenting it can lead to suspension). If you are a trader on an individual account, replace personal contact details with a business address and a dedicated phone number before March 1, 2027."
+    },
+    "scores": {
+      "novelty": 22,
+      "relevance": 30,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 24.85,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "No close match in data/*.json for Play Console policy; nearest mobile items are Check Point's fake AI apps sideloading malware (data/product-security.json). This is a compliance and privacy policy page, not a security finding.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: the doxxing/harassment risk and the advice to use a registered business entity are not stated in the source; it only says phone number and address will be displayed.",
+    "article_url": "https://support.google.com/googleplay/android-developer/answer/17594752?hl=en",
+    "source_url": "https://support.google.com/googleplay/android-developer/answer/17594752?hl=en",
+    "published": "2026-11-27",
+    "date": "2026-11",
+    "author": "nreece",
+    "raw_path": "data/_raw/google-will-show-solo-android-developers-phone-n-926191866a.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@nreece via Hacker News",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "story_corroboration": [
+      {
+        "name": "@gvieri via Hacker News",
+        "url": "https://www.engadget.com/2329389/google-will-soon-share-android-developers-addresses-publicly/",
+        "tier": "",
+        "published": null
+      }
+    ]
+  },
+  {
+    "id": "free-e-government-platform-that-serves-two-billi-90ec5e4523",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "story",
+    "related_claims": [],
+    "title": "India's DIGIT e-government platform has a critical unauthenticated SQL injection flaw",
+    "summary": "DIGIT, India's free modular e-government platform (also used in nine other countries), has a 9.3-rated SQL injection bug in its User and Access Control Service. An unauthenticated attacker can send crafted input to an API endpoint and read, change or delete database contents. A fixed release (v2.9.3) is out, and over 1,000 live deployments need to patch.",
+    "lessons": [
+      {
+        "point": "The flaw needs no login: crafted input to one API endpoint lets an attacker run arbitrary SQL against the backing database.",
+        "excerpt": "An unauthenticated remote attacker could exploit this vulnerability by sending specially crafted input through the affected API endpoint",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "A shared platform multiplies reach: one bug in a reused government stack touches every state and thousands of local bodies.",
+        "excerpt": "DIGIT is ubiquitous in India, where all state and union territory governments use the platform",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The upstream fix is source code only, so self-hosting organizations must rebuild and redeploy it themselves.",
+        "excerpt": "source code for an update that fixes the problem",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Many local governments use DIGIT as a service from state or national operators, but over 1,000 deployments are live and each needs patching.",
+        "excerpt": "over 1,000 deployments are live across various cities and other entities",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Classic unauthenticated SQL injection still lands in widely shared public-sector stacks; parameterize queries and patch DIGIT deployments.",
+    "tags": [
+      "sql-injection",
+      "government",
+      "digital-public-goods",
+      "unauthenticated",
+      "patching"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Patch DIGIT to v2.9.3 and test auth-service endpoints",
+      "detail": "Operators of DIGIT deployments should move to the Digit-Core v2.9.3 release that fixes CVE-2026-136706 in the User and Access Control Service, check logs for odd input to those API endpoints, and confirm SQL is built with parameterized queries."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 38,
+      "newness": 0,
+      "credibility": 46.2,
+      "composite": 24.33,
+      "scored_at": "2026-11-27T17:43:02+00:00"
+    },
+    "prior_art": "Nearest in product-security.json: 'WHMCS patches unauthenticated SQL injection exposing customer records and admin hashes' and 'Arista VeloCloud Orchestrator SQL injection (CVE-2026-114625) is exploited in the wild'; same bug class, no exploit-in-the-wild claim here.",
+    "threat": "An unauthenticated remote attacker can inject SQL through an API endpoint of DIGIT's User and Access Control Service and read, modify or delete database information.",
+    "conditions": "A DIGIT deployment that has not applied the fixed release; the source reports no confirmed exploitation.",
+    "mitigations": "Upgrade to the Digit-Core v2.9.3 release and use parameterized queries when building SQL from user input.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: the lesson that the upstream fix is source code only and self-hosters must rebuild overreaches; the article only says eGov released source code for an update.",
+    "source_url": "https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449",
+    "article_url": "https://www.theregister.com/security/2026/11/27/free-e-government-platform-that-serves-two-billion-people-in-ten-countries-has-critical-sql-injection-bug/5312449",
+    "published": "2026-11-27",
+    "raw_path": "data/_raw/free-e-government-platform-that-serves-two-billi-90ec5e4523.txt",
+    "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+    "source_rank": 46.2,
+    "discovered_via": "rss",
+    "source_name": "The Register — Security",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "cisa-kev-osgeo-geoserver-xml-injection-vulnerabi-42cedcfa44",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "kind_reason": "A KEV listing for one product's CVE; the fetched page holds no technical write-up.",
+    "title": "CISA adds OSGeo GeoServer XML injection flaw CVE-2026-120705 to its KEV catalog",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+    "summary": "CISA's Known Exploited Vulnerabilities feed lists an OSGeo GeoServer XML injection flaw, CVE-2026-120705, as exploited in the wild (added 2026-11-27). Per the feed excerpt, an unauthenticated attacker can use a crafted ID parameter in the WFS 2.0 GetFeatureById stored query to make the server read local text files or fetch attacker-chosen HTTP/HTTPS URLs. The fetched NVD page only says the CVE ID is not found, so no patch or version detail is available from the source.",
+    "lessons": [
+      {
+        "point": "The NVD page for this KEV entry was empty because the CVE record was not yet published there, so patch and version details must come from the vendor or CVE dictionary.",
+        "excerpt": "it will not be available in the NVD if it has a status of RESERVED by CVE.",
+        "confidence": 0.3,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A GeoServer XML injection (file read plus SSRF-style fetch) is being exploited; check exposed WFS endpoints and the vendor advisory for the fix.",
+    "tags": [
+      "kev",
+      "geoserver",
+      "xml-injection",
+      "ssrf",
+      "exploited-in-the-wild"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Triage exposed GeoServer WFS endpoints against CVE-2026-120705",
+      "detail": "Inventory internet-reachable GeoServer instances, pull the fixed version from the GeoServer/OSGeo advisory (the NVD page has no data yet), and search access logs for WFS 2.0 GetFeatureById requests with unusual ID values containing XML or URLs."
+    },
+    "related_claims": [],
+    "threat": "Per the CISA feed text, an unauthenticated remote attacker abuses a crafted ID in the WFS 2.0 GetFeatureById stored query to read local text files accessible to the GeoServer process or make the server fetch attacker-specified HTTP/HTTPS URLs.",
+    "conditions": "A reachable GeoServer exposing the WFS 2.0 GetFeatureById stored query; no authentication needed according to the feed excerpt. Affected and fixed versions are not stated in the source.",
+    "mitigations": "The source gives no fix details; follow vendor instructions and CISA KEV guidance, and restrict or authenticate WFS access until patched.",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+    "published": "2026-11-27",
+    "raw_path": "data/_raw/cisa-kev-osgeo-geoserver-xml-injection-vulnerabi-42cedcfa44.txt",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 63.6,
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "discovered_via": "rss",
+    "source_topics": [
+      "product-security"
+    ],
+    "scores": {
+      "novelty": 8,
+      "relevance": 40,
+      "newness": 0,
+      "credibility": 63.6,
+      "composite": 23.94,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "product-security.json already has a WatchTowr entry on two GeoServer flaws chaining to RCE (probing observed); this KEV listing is a different CVE and the fetched page is an empty NVD stub.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: the fetched NVD page is a 'CVE ID Not Found' stub, so the summary, takeaway and actionable rest on the feed excerpt, not on the saved source text.",
+    "id": "cisa-adds-osgeo-geoserver-xml-injection-flaw-cve-ea4dd1ee23",
+    "retrieved_at": "2026-11-30T18:13:00+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "us-air-force-s-cloud-computing-platform-hacked-13bb98d95e",
+    "topic": "product-security",
+    "domain": "ps.cloud-infra",
+    "kind": "story",
+    "kind_reason": "Reported incident at a government cloud platform; no product-specific patch notice.",
+    "related_claims": [],
+    "title": "Sky News reports US Air Force cloud computing platform hacked",
+    "summary": "The only thing known from the captured source is the headline: Sky News reports that a US Air Force cloud computing platform was hacked, and the Hacker News thread drew 194 points. The page fetch returned an access-denied (403) error, so the attack method, affected platform, and data exposure are not available here.",
+    "lessons": [
+      {
+        "point": "The source text is an access-denied error page, so no technical details (vector, scope, platform name) can be drawn from it. Treat the incident as an unverified headline until the article is readable.",
+        "excerpt": "Target URL returned error 403: Forbidden",
+        "confidence": 0.15,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Headline-only item: no actionable detail until the Sky News article or a primary disclosure is readable.",
+    "tags": [
+      "government",
+      "cloud",
+      "incident",
+      "thin-source"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Re-fetch the article before drawing lessons",
+      "detail": "Re-run extraction against the Sky News URL (or find the Air Force or vendor statement) and confirm which platform was hit and how, before assigning any defensive guidance."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 20,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 17.65,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "No directly comparable entry found; closest are generic breach-news entries in data/product-security.json (e.g. 'Baker Tilly notifies clients of data breach at unnamed third-party provider'). Source text is a 403 page, so no claim-level comparison is possible.",
+    "verified": true,
+    "article_url": "https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163",
+    "source_url": "https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163",
+    "published": "2026-11-27",
+    "date": "2026-11",
+    "author": "freakynit",
+    "raw_path": "data/_raw/us-air-force-s-cloud-computing-platform-hacked-13bb98d95e.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "discovered_via": "hackernews",
+    "source_name": "@freakynit via Hacker News",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "GitLab remote code execution bug added to CISA KEV catalog",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97229",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97229",
+    "takeaway": "Treat any self-hosted GitLab on an affected version as exposed to unauthenticated RCE through CI/CD config, and patch it now.",
+    "summary": "CISA added CVE-2026-97229 in GitLab Community and Enterprise Edition to its Known Exploited Vulnerabilities (KEV) catalog on October 29, 2026, due November 1: an unauthenticated user could run code on the GitLab server through a crafted regular expression in a CI/CD configuration. Upgrade to 19.2.8, 19.3.5, 19.4.2 or later.",
+    "lessons": [
+      {
+        "point": "The flaw needs no login and leads to code execution on the GitLab server, caused by weak validation of a regular expression.",
+        "excerpt": "could have allowed an unauthenticated user to execute arbitrary code on the GitLab server via a specially crafted regular expression in a CI/CD configuration",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/cisa-kev-gitlab-community-edition-and-enterprise-9429adaa38.txt",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 65.0,
+    "discovered_via": "rss",
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "id": "gitlab-remote-code-execution-bug-added-to-cisa-k-07ba15b0bf",
+    "retrieved_at": "2026-10-31T21:43:20+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "kev",
+      "markers": [
+        "exploited",
+        "unauthenticated"
+      ],
+      "sources": 1,
+      "at": "2026-10-31"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-11-03T17:55:42+00:00"
+    },
+    "story_corroboration": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/news/security/over-1-000-gitlab-servers-vulnerable-to-code-execution-attacks/",
+        "tier": "medium",
+        "published": null
+      }
+    ]
+  },
+  {
+    "id": "linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Linux kernel TCP flaw rated 9.8 lacks fixes in Ubuntu and RHEL",
+    "source_url": "https://thehackernews.com/2026/10/linux-kernel-tcp-flaw-with-98-cvss.html",
+    "takeaway": "A severe kernel bug with an AI-written exploit is unfixed in major distributions, so patch where fixes exist and track Ubuntu and RHEL advisories.",
+    "summary": "CVE-2026-98432 is a use-after-free race in the Linux kernel's TCP code that the kernel CVE team rates 9.8 on the CVSS scale. Anthropic said its AI model wrote a root exploit; Debian, Oracle Linux, SUSE and Amazon Linux have some fixes, but Ubuntu and Red Hat Enterprise Linux (RHEL) have none yet, and no attacks have been reported.",
+    "lessons": [
+      {
+        "point": "Two major distributions remain unpatched.",
+        "excerpt": "As of October 29, Ubuntu and RHEL have not released a fixed kernel.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://thehackernews.com/2026/10/linux-kernel-tcp-flaw-with-98-cvss.html",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/linux-kernel-tcp-flaw-with-9-8-cvss-score-affect-e1cce9c8e9.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 48.1,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-10-30"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 53.1,
+      "composite": 7.96,
+      "scored_at": "2026-12-19T21:50:17+00:00"
+    },
+    "story_corroboration": [
+      {
+        "name": "@majorchord via Hacker News",
+        "url": "https://freenode.net/article/ubuntu-lts-kernels-still-unfixed-for-critical-cve-2026-98432",
+        "tier": "",
+        "published": null
+      },
+      {
+        "name": "Google Project Zero",
+        "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+        "tier": "high",
+        "published": null
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+        "tier": "medium",
+        "published": null
+      }
+    ]
+  },
+  {
+    "candidate_id": "fake-chatgpt-and-claude-apps-abuse-signed-execut-ed949fadb1",
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "title": "Fake ChatGPT and Claude desktop apps on GitHub deliver crypto miners",
+    "source_url": "https://thehackernews.com/2026/10/fake-chatgpt-and-claude-apps-abuse.html",
+    "takeaway": "Interest in new AI tools is being used as bait, so download desktop apps only from the vendor's official site.",
+    "summary": "Check Point Research describes a campaign called Yoba that uses fake GitHub projects posing as ChatGPT and Claude desktop apps to deliver the YobaLoader malware and an XMRig cryptocurrency miner. The malware hides next to genuine signed OpenAI and Anthropic executables and is loaded through DLL sideloading.",
+    "lessons": [
+      {
+        "point": "A signed, legitimate executable is used to load the malicious DLL and avoid detection.",
+        "excerpt": "The malware is placed next to legitimate, signed executables from OpenAI and Anthropic so it can be loaded indirectly",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://thehackernews.com/2026/10/fake-chatgpt-and-claude-apps-abuse.html",
+    "published": "2026-10-29",
+    "raw_path": "data/_raw/fake-chatgpt-and-claude-apps-abuse-signed-execut-ed949fadb1.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 48.8,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "id": "fake-chatgpt-and-claude-desktop-apps-on-github-d-4549c6d454",
+    "retrieved_at": "2026-10-29T16:50:31+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-10-29"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 48.8,
+      "composite": 7.32,
+      "scored_at": "2026-10-29T16:50:31+00:00"
+    }
+  },
+  {
+    "id": "danielmiessler-ok-i-m-super-pissed-i-didn-t-thin-03f1422268",
+    "verified": true,
+    "verify_note": "Verifier: lessons supported; an intent-only quote with no method. Title narrowed to what the post says. Novelty set to the lower score.",
+    "topic": "ai-research",
+    "domain": "air.evals",
+    "kind": "story",
+    "kind_reason": "Short opinion post about how to report model evaluation results.",
+    "title": "Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets",
+    "summary": "Miessler quotes a post saying models should be scored like an RPG (role-playing game) stat sheet, not ranked on one leaderboard. He says he will rebuild all his benchmarks around that idea. The post gives no method, data or example of the stat dimensions.",
+    "takeaway": "Report model results as a profile of separate capabilities, not one rank, when choosing a model for a harness.",
+    "lessons": [
+      {
+        "point": "The quoted idea is to score models on several separate attributes, like a character sheet, instead of one leaderboard rank.",
+        "excerpt": "Models should be scored more like an RPG stat sheet than a leaderboard.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Miessler intends to rebuild his own benchmarks in this style, but the post shows no design or results yet.",
+        "excerpt": "redo all my benchmarks around something like this",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "benchmarks",
+      "model-evaluation",
+      "leaderboards",
+      "opinion"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Keep a per-capability profile for each model you use",
+      "detail": "When picking a model for a harness, track scores per task type (for example tool use, long context, code edits) in a small table instead of relying on one aggregate leaderboard rank. Read the original quoted post by trq212 for the actual stat dimensions, since this post does not list them."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 30,
+      "newness": 4,
+      "credibility": 60.0,
+      "composite": 23.5,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "Existing score-evals-on-groundedness-not-headline-f1 and benchmark-category-labels-can-mask-conflated-capabilities already argue against single headline numbers; this post adds an RPG-style framing but no evidence.",
+    "related_claims": [
+      "benchmark-category-labels-can-mask-conflated-capabilities"
+    ],
+    "article_url": null,
+    "tweet_url": "https://x.com/DanielMiessler/status/2126445743003300174",
+    "author": "@DanielMiessler",
+    "date": "2026-11",
+    "published": "2026-11-27",
+    "raw_path": "data/_raw/danielmiessler-ok-i-m-super-pissed-i-didn-t-thin-03f1422268.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "source_url": "https://x.com/DanielMiessler/status/2126445743003300174",
+    "retrieved_at": "2026-11-28T20:38:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "datasette-charts-0-4a0-3b27a55f81",
+    "verified": true,
+    "verify_note": "Verifier: one lesson went beyond the source and was trimmed; a thin release note with one weakly detailed anecdote.",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "kind": "story",
+    "kind_reason": "Release note with a small practitioner anecdote about using an agent to test an API.",
+    "title": "Simon Willison used Claude to dogfood the datasette-charts plugin hook",
+    "summary": "Simon Willison asked Claude Opus 5.5 to build an experimental chart plugin to test the new plugin hook in datasette-charts. The model found friction points in the hook's design, and release 0.4a0 fixes them. He also added a docs site with a plugin-author tutorial and a chart gallery.",
+    "takeaway": "Have a coding agent write a throwaway extension against your new API to surface design friction before real authors hit it.",
+    "lessons": [
+      {
+        "point": "An LLM acting as a first plugin author can surface friction points in an API's design.",
+        "excerpt": "I had Claude Opus 5.5 build an experimental plugins just to try out the hook and it came up with a bunch of friction points in the design.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The fixes aim at making third-party plugin authoring easier.",
+        "excerpt": "This release addresses those, which should make building additional chart plugins a whole lot more ergonomic.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The new docs site adds a tutorial for plugin authors.",
+        "excerpt": "The new website includes a [tutorial for plugin authors](https://charts.datasette.io/docs/plugins/)",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "agent-dogfooding",
+      "api-design",
+      "plugins",
+      "datasette",
+      "claude"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Dogfood new extension hooks with a coding agent",
+      "detail": "Before releasing a plugin hook or API, prompt a coding agent to build a small experimental extension using only your docs. Collect where it stumbles and fix those points in the API or the docs."
+    },
+    "scores": {
+      "novelty": 14,
+      "relevance": 22,
+      "newness": 4,
+      "credibility": 49.2,
+      "composite": 19.18,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "No equivalent entry on datasette-charts. Closest in spirit is the claim 'verify-end-to-end-as-a-user', though this is a thin anecdote and not a method write-up.",
+    "related_claims": [],
+    "article_url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-27",
+    "raw_path": "data/_raw/datasette-charts-0-4a0-3b27a55f81.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-simonwillison-net-atom-everything",
+    "source_rank": 49.2,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Simon Willison's Weblog",
+    "source_url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
+    "retrieved_at": "2026-11-28T20:38:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": [],
+    "story_corroboration": [
+      {
+        "name": "Simon Willison's Weblog",
+        "url": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
+        "tier": "medium",
+        "published": null
+      }
+    ]
+  },
+  {
+    "id": "realwezzard-personal-agent-f851cf3c9b",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "kind_reason": "Opinion post about a product idea, no technique or finding.",
+    "related_claims": [],
+    "title": "@realWeZZard argues Alibaba should build a personal agent on Xianyu marketplace data",
+    "summary": "An X post argues that bargain-hunting arbitrage will be used up quickly, and that the real value of an Alibaba personal agent is creating more person-to-person trade. A quoted reply suggests bargain merchants could act as subagents that bridge data and transaction walls between platforms. It is a product opinion with no technique, data, or evidence.",
+    "lessons": [
+      {
+        "point": "The author claims the durable value of a commerce personal agent is creating new person-to-person trade, not exploiting price gaps that get arbitraged away.",
+        "excerpt": "真正有意义的是阿里做 personal agent 可以创造出更多的人与人之间做生意的机会。",
+        "confidence": 0.3,
+        "grounded": true
+      },
+      {
+        "point": "A quoted reply floats a loose idea of human merchants acting as subagents that bridge platform data and transaction barriers.",
+        "excerpt": "羊毛商家可以作为小鱼的 subagent，人肉打通平台间的数据和交易壁垒，真正的 AGI",
+        "confidence": 0.2,
+        "grounded": true
+      },
+      {
+        "point": "The original suggestion is to build the agent on Xianyu (a second-hand marketplace) data; this is speculation, with no design or result given.",
+        "excerpt": "真心建议阿里做一个小鱼出来，就是用闲鱼里面的数据做 personal agent。",
+        "confidence": 0.2,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Opinion about a commerce personal agent; nothing here to adopt or test.",
+    "tags": [
+      "personal-agent",
+      "commerce",
+      "opinion",
+      "x-post"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "No action; skip unless tracking Chinese consumer-agent product moves",
+      "detail": "The post has no technique, measurement, or security content. If Alibaba actually ships a personal agent on marketplace data, revisit then and look at how it handles cross-platform data access and transaction authority."
+    },
+    "scores": {
+      "novelty": 3,
+      "relevance": 6,
+      "newness": 4,
+      "credibility": 60.0,
+      "composite": 12.7,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "No close entry found in data/ai-research.json, ai-security.json, product-security.json or archive.json; the post is an opinion with no claim-level content to compare.",
+    "verified": true,
+    "article_url": null,
+    "tweet_url": "https://x.com/realWeZZard/status/2126299648436678930",
+    "author": "@realWeZZard",
+    "date": "2026-11",
+    "published": "2026-11-27",
+    "raw_path": "data/_raw/realwezzard-personal-agent-f851cf3c9b.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "source_url": "https://x.com/realWeZZard/status/2126299648436678930",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: hedges 2 > 1"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "tunguz-hilbert-space-being-ontologically-prior-t-b2099f22f3",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "kind_reason": "Physics opinion post, off-thesis; no practitioner technique.",
+    "related_claims": [],
+    "title": "@tunguz says Hilbert space preceding spacetime is the core idea of his PhD thesis",
+    "summary": "An X post says that the idea of Hilbert space (the abstract vector space used in quantum mechanics) being more fundamental than spacetime is the main insight of the author's PhD thesis. It quotes a claim that OpenAI's new tensor geometry results show distance and curvature can emerge from algebraic information laws. The post is speculative physics commentary with no link to agent or product security.",
+    "lessons": [
+      {
+        "point": "The author claims a personal link between his thesis and the view that Hilbert space is more fundamental than spacetime; no argument is offered.",
+        "excerpt": "Hilbert space being ontologically prior to spacetime is *literally* the main insight behind my PhD thesis.",
+        "confidence": 0.2,
+        "grounded": true
+      },
+      {
+        "point": "The quoted post says, conditionally, that OpenAI's results suggest geometry could emerge from algebraic information laws. The source gives no detail on the results.",
+        "excerpt": "distance, Euclidean geometry and curvature constraints can emerge from algebraic information laws",
+        "confidence": 0.2,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Off-thesis physics commentary; nothing for security or practitioner AI work.",
+    "tags": [
+      "off-thesis",
+      "physics",
+      "x-post"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "No action; off-thesis",
+      "detail": "No security or harness content. Only revisit if the underlying OpenAI tensor geometry result is published as a verifiable paper relevant to practitioner work."
+    },
+    "scores": {
+      "novelty": 2,
+      "relevance": 2,
+      "newness": 4,
+      "credibility": 60.0,
+      "composite": 11.2,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "No related entry found in the data files; off-thesis physics opinion.",
+    "verified": true,
+    "article_url": null,
+    "tweet_url": "https://x.com/tunguz/status/2126286817729360188",
+    "author": "@tunguz",
+    "date": "2026-11",
+    "published": "2026-11-27",
+    "raw_path": "data/_raw/tunguz-hilbert-space-being-ontologically-prior-t-b2099f22f3.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "source_url": "https://x.com/tunguz/status/2126286817729360188",
+    "retrieved_at": "2026-11-27T17:43:02+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: title_words 14 > 12"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "datasette-mcp-0-4-b122ad39ba",
+    "verified": true,
+    "verify_note": "Verifier: lessons supported; a one-line release beat with no security or harness insight.",
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "kind": "advisory",
+    "kind_reason": "Single-plugin compatibility release note with limited reach.",
+    "title": "datasette-mcp 0.4 fixes compatibility with Datasette 1.0a44",
+    "summary": "datasette-mcp is a plugin that adds an MCP (Model Context Protocol) server at /-/mcp to any Datasette instance. Version 0.4 only fixes compatibility with Datasette 1.0a44. The post has no security or design detail.",
+    "takeaway": "Nothing to act on unless you run datasette-mcp with Datasette 1.0a44 or later.",
+    "lessons": [
+      {
+        "point": "The plugin exposes a Datasette instance to agents as an MCP server at a fixed path.",
+        "excerpt": "Adds a /-/mcp MCP server to any Datasette instance",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The release is a pure compatibility fix tied to a Datasette alpha version.",
+        "excerpt": "Fixed for compatibility with [Datasette 1.0a44]",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "mcp",
+      "datasette",
+      "release-note"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Upgrade only if you track Datasette 1.0a44",
+      "detail": "If you run datasette-mcp against Datasette 1.0a44 or later, upgrade to 0.4. If you expose /-/mcp, review who can reach that endpoint, though the post says nothing on this."
+    },
+    "scores": {
+      "novelty": 2,
+      "relevance": 6,
+      "newness": 4,
+      "credibility": 49.2,
+      "composite": 10.78,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "No existing entry for datasette-mcp; the release note makes no new claim.",
+    "related_claims": [],
+    "article_url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-27",
+    "raw_path": "data/_raw/datasette-mcp-0-4-b122ad39ba.txt",
+    "discovered_via": "rss",
+    "source_id": "rss:https-simonwillison-net-atom-everything",
+    "source_rank": 49.2,
+    "source_topics": [
+      "ai-research"
+    ],
+    "source_name": "Simon Willison's Weblog",
+    "source_url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
+    "retrieved_at": "2026-11-28T20:38:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
   }
 ]

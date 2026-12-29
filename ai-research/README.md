@@ -2,7 +2,7 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_4 vetted findings · updated 2026-12-28 · ranked by composite · findings from the latest 31 days · [126 held for review](../REVIEW.md)._
+_6 vetted findings · updated 2026-12-29 · ranked by composite · findings from the latest 31 days · [125 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -103,8 +103,21 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
+| Agents & Harnesses | 3 |
 | Work Efficiency | 2 |
-| Agents & Harnesses | 2 |
+| Tooling & Serving | 1 |
+
+## Agents & Harnesses
+
+- **[NVIDIA turns public agent skills into tested training tasks for agents](agents/2026-12-nvidia-turns-public-agent-skills-into-tested-training-tasks.md)** · composite **59.64** · Dec 19, 2026  
+  Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.  
+  _[arXiv](https://arxiv.org/abs/2612.31936)_
+- **[Hugging Face traces failed agent runs to hidden harness token limits](agents/2026-12-hugging-face-traces-failed-agent-runs-to-hidden-harness-toke.md)** · composite **56.25** · Dec 7, 2026  
+  Before you blame the model, check that your harness's token cap and compaction threshold match the model's real context window.  
+  _[Hugging Face Blog](https://huggingface.co/blog/harness-adapters-for-all)_
+- **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](agents/undated-anthropic-reports-its-researchers-agent-spend-grew-about-100.md)** · composite **45.22** · Dec 21, 2026  
+  Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.  
+  _[Anthropic Research](https://www.anthropic.com/research/ai-changing-ai-research)_
 
 ## Work Efficiency
 
@@ -115,14 +128,11 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
   Hand over an outcome with a number, then have a second agent try to break the answer before you read it.  
   _[Addy Osmani on X](https://x.com/addyosmani/status/2136723307953262903)_
 
-## Agents & Harnesses
+## Tooling & Serving
 
-- **[NVIDIA turns public agent skills into tested training tasks for agents](agents/2026-12-nvidia-turns-public-agent-skills-into-tested-training-tasks.md)** · composite **59.64** · Dec 19, 2026  
-  Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.  
-  _[arXiv](https://arxiv.org/abs/2612.31936)_
-- **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](agents/undated-anthropic-reports-its-researchers-agent-spend-grew-about-100.md)** · composite **45.22** · Dec 21, 2026  
-  Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.  
-  _[Anthropic Research](https://www.anthropic.com/research/ai-changing-ai-research)_
+- **[OpenAI's mcpfs demo mounts MCP servers as a read-only filesystem](tooling/2026-12-openai-s-mcpfs-demo-mounts-mcp-servers-as-a-read-only-filesy.md)** · composite **51.75** · Dec 1, 2026  
+  mcpfs lets anything with a shell, such as a coding agent, find and call MCP tools as files, but OpenAI says to use it only with servers you trust.  
+  _[openai/mcpfs](https://github.com/openai/mcpfs)_
 
 ---
 

@@ -417,6 +417,87 @@
     },
     {
       "topic": "ai-research",
+      "kind": "story",
+      "domain": "air.agents",
+      "title": "Hugging Face traces failed agent runs to hidden harness token limits",
+      "summary": "Hugging Face trained small add-on weights (LoRA adapters) that teach one open model, Inkling 2 Mini, to work in six agent harnesses. During training and evaluation it found harness defaults that looked like model failures. A compaction setting made DeepSeek Harness compact 452 times across 19 trials, and a hidden output cap in Pi cut off 17 of 89 runs. The Pi adapter solved 70.8% of 89 Terminal-Bench 2.1 tasks in at least one of three tries, against 56.2% for the base model, under a one-hour limit.",
+      "takeaway": "Before you blame the model, check that your harness's token cap and compaction threshold match the model's real context window.",
+      "lessons": [
+        {
+          "point": "A compaction default sized for a much larger context window can eat the run. In DeepSeek Harness, agents spent 72% of attempt time compacting, and 41 of 86 attempts timed out until the extra headroom was set to zero.",
+          "excerpt": "a default 65k compaction headroom sized for a 1M context window collapsed the compaction threshold to 32k on a 131k window",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Pi gave models outside its catalog a hidden output cap. The fix was to write `maxTokens` into `models.json`.",
+          "excerpt": "models outside its catalog inherited a hidden 16,384-token per-call cap that cut 17 of 89 Terminal-Bench rollouts mid-reasoning (all 17 failed)",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The time limit decides what a harness benchmark measures. With four hours instead of one, the base model reached a similar pass rate, and the adapter's gain was in tokens and tool calls.",
+          "excerpt": "With a four-hour limit, the base model caught up to a similar pass rate, but the adapter still solved the same tasks using 38% fewer output tokens and 22% fewer tool calls.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "If you train an adapter, drop the tasks the model always or never solves. They carry no learning signal for this method (GRPO), which compares attempts at the same task.",
+          "excerpt": "filtering cut the average zero-advantage rate from 53.4% on unfiltered coding and 45.5% on unfiltered hard tasks down to 23.2%",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "harness-engineering",
+        "compaction",
+        "token-limits",
+        "coding-agents",
+        "harness-adapters",
+        "grpo",
+        "terminal-bench"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Audit token caps and compaction in your harness",
+        "detail": "For each model you run, write down its real context window, then check the harness's per-call output cap and the token count at which it compacts. Log why every run ended. Runs that stop at the same exact token count, or compact over and over, point to a harness setting and not to the model. In Pi, set `maxTokens` in `models.json` for any model outside its catalog."
+      },
+      "related_claims": [
+        "retest-harness-scaffolding-on-model-change",
+        "compact-first-reset-only-if-the-model-needs-it",
+        "harness-overhead-sets-agent-cost"
+      ],
+      "scores": {
+        "novelty": 65,
+        "relevance": 80,
+        "newness": 21,
+        "credibility": 50.0,
+        "composite": 56.25,
+        "scored_at": "2026-12-29T05:10:04+00:00"
+      },
+      "verified": true,
+      "prior_art": "Pool entry 'Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels' covers the adapter idea and its token savings. New here: named harness defaults (compaction headroom, hidden output cap) with measured failure counts, and the time-limit effect.",
+      "source_url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "article_url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "tweet_url": null,
+      "author": null,
+      "date": "2026-12",
+      "published": "2026-12-07",
+      "raw_path": "data/_raw/harness-adapters-for-all-now-b56146fb4f.txt",
+      "discovered_via": "manual",
+      "source_name": "Hugging Face Blog",
+      "id": "hugging-face-traces-failed-agent-runs-to-hidden-9ed0a80df4",
+      "retrieved_at": "2026-12-29T05:09:57+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
       "domain": "air.agents",
       "title": "A frontier model built a bespoke zlib fuzzing lab in a day",
       "source_url": "https://blog.trailofbits.com/2026/07/02/field-reports-from-patch-the-planet/",
@@ -825,6 +906,86 @@
       "previous_slugs": [
         "letting-the-agent-choose-when-to-compact-guided-by-a-fire-su"
       ]
+    },
+    {
+      "topic": "ai-research",
+      "kind": "story",
+      "author": "openai",
+      "domain": "air.tooling",
+      "title": "OpenAI's mcpfs demo mounts MCP servers as a read-only filesystem",
+      "summary": "OpenAI published mcpfs, a Linux tool that mounts one or more Model Context Protocol (MCP) servers as a read-only filesystem. Resources and skills become files, and each tool becomes a Bash script that takes named options or JSON. It runs as a local FUSE mount or is shared into a Linux virtual machine. OpenAI calls it a developer demo that is not production ready.",
+      "takeaway": "mcpfs lets anything with a shell, such as a coding agent, find and call MCP tools as files, but OpenAI says to use it only with servers you trust.",
+      "lessons": [
+        {
+          "point": "Each tool is a script that documents itself, so an agent can read one tool's schema when it needs it.",
+          "excerpt": "Open one as text to read its name, description, and schemas in comments above the executable logic.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Tool search runs on a local copy of the catalog, so it can work without a server request.",
+          "excerpt": "Search reads the catalog snapshot locally, so it can run without making an MCP request.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "In the virtual machine setup, any process that can run the mounted tools can act with the backend's MCP credentials, so limit who can reach the mount.",
+          "excerpt": "A process that can execute the mounted tools can act with the backend's MCP credentials.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Calls start to be cancelled after five seconds without a response, and a cancelled call may still have taken effect. Check remote state before you retry a write.",
+          "excerpt": "A timed-out tool may already have changed remote state.",
+          "confidence": 0.85,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "mcp",
+        "tool-design",
+        "filesystem",
+        "harness-engineering",
+        "openai",
+        "fuse",
+        "skills"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Try mcpfs on one trusted MCP server",
+        "detail": "On a Linux host with FUSE, build with `cargo build --workspace --locked --release` and run `./examples/fuse-single/run.sh`. Then mount one MCP server you already use. Compare tokens per task and success rate against loading the same server's tool definitions into the prompt. The README gives no measurements, so this test decides whether it is worth keeping."
+      },
+      "related_claims": [
+        "tool-count-degrades-agent-performance",
+        "concise-tool-responses-and-subagent-summaries"
+      ],
+      "scores": {
+        "novelty": 62,
+        "relevance": 68,
+        "newness": 21,
+        "credibility": 50.0,
+        "composite": 51.75,
+        "scored_at": "2026-12-29T05:10:04+00:00"
+      },
+      "verified": true,
+      "prior_art": "No pool entry covers MCP exposed as a filesystem. The nearest are the claims that too many visible tools degrade agents and that tool responses should be concise.",
+      "source_url": "https://github.com/openai/mcpfs",
+      "article_url": "https://github.com/openai/mcpfs",
+      "tweet_url": null,
+      "date": "2026-12",
+      "published": "2026-12-01",
+      "raw_path": "data/_raw/github-openai-mcpfs-mcp-filesystem-tools-0042c596a2.txt",
+      "discovered_via": "manual",
+      "source_name": "openai/mcpfs",
+      "id": "openai-s-mcpfs-demo-mounts-mcp-servers-as-a-read-8de69dcff7",
+      "retrieved_at": "2026-12-29T05:09:57+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "migrating-our-messages-api-to-rust-f6d6d4f77d",
@@ -2130,6 +2291,76 @@
     },
     {
       "topic": "ai-research",
+      "kind": "story",
+      "author": "day50-dev",
+      "domain": "air.agents",
+      "title": "unrefuse plugin reruns refused coding-agent turns on another model",
+      "summary": "unrefuse is a plugin for Pi, OpenCode and Claude Code that detects a model refusal and offers to rerun the turn on a different model. It reads the provider's own safety stop first, then uses a free pattern check that a cheap model confirms. The rerun sends your request to another company. The README reports no accuracy figures, and warns that using it for things every provider bans can get accounts flagged.",
+      "takeaway": "Its refusal detection order is worth copying, but keep the confirmation step on, because every switch shares your context with another provider.",
+      "lessons": [
+        {
+          "point": "Trust the provider's structured stop signal first. Use a pattern match plus a cheap model only for refusals written as plain text.",
+          "excerpt": "Otherwise a free regex flags replies that look like refusals, and a cheap model reads only the reply to confirm.",
+          "confidence": 0.8,
+          "grounded": true
+        },
+        {
+          "point": "A mid-session model switch loses the prompt cache, so the whole context is paid for again once.",
+          "excerpt": "Switching costs one uncached resend of your context, and the estimate is shown before you choose.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "A fallback model is also a data-sharing decision.",
+          "excerpt": "your request goes to another company",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "refusals",
+        "model-fallback",
+        "coding-agents",
+        "harness-engineering",
+        "prompt-caching",
+        "data-exposure"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Handle refusals as their own stop reason in your harness",
+        "detail": "Log provider refusal signals (`refusal`, `content_filter`, SAFETY) apart from errors, so you can count how often normal work is refused. If you add a fallback, ask before each switch, allow only providers approved for that repository's data, and show the cost of resending the context. Do not turn on automatic switching for private code."
+      },
+      "related_claims": [],
+      "scores": {
+        "novelty": 50,
+        "relevance": 60,
+        "newness": 21,
+        "credibility": 50.0,
+        "composite": 45.75,
+        "scored_at": "2026-12-29T05:10:04+00:00"
+      },
+      "verified": true,
+      "prior_art": "The nearest is a Hacker News thread entry about Claude refusing AI-related work, which advises failing over to another model. New here: a concrete detection order and a working plugin.",
+      "source_url": "https://github.com/day50-dev/unrefuse",
+      "article_url": "https://github.com/day50-dev/unrefuse",
+      "tweet_url": null,
+      "date": "2026-12",
+      "published": "2026-12-22",
+      "raw_path": "data/_raw/github-day50-dev-unrefuse-pi-claude-code-and-ope-3edbe0068a.txt",
+      "discovered_via": "manual",
+      "source_name": "day50-dev/unrefuse",
+      "id": "unrefuse-plugin-reruns-refused-coding-agent-turn-8175030545",
+      "retrieved_at": "2026-12-29T05:09:58+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
       "domain": "air.evals",
       "title": "Ai2: LLM novelty judges flip verdicts when prompt wording changes slightly",
       "summary": "Ai2 built a benchmark from ICLR 2026 peer reviews to test six LLM judges, from GPT-5.1 to Claude Opus 4.6, on whether research ideas are novel. Rewording one prompt dropped GPT-5.4 from 93.5% to 40.9% accuracy on pairs of human and AI-generated ideas, and prompt changes moved judges far more on AI-generated ideas than on human-written ones. A three-vote Claude Opus 4.6 prompt scored 0.854 macro-F1 for $2.59, beating two purpose-built novelty checkers that cost $30.66 and $82.05, and extra reasoning plus live search did not help.",
@@ -2697,6 +2928,80 @@
     },
     {
       "topic": "ai-research",
+      "kind": "story",
+      "author": "huggingface",
+      "domain": "air.agents",
+      "title": "Hugging Face's pi-swarm splits a coding task across a verified agent team",
+      "summary": "pi-swarm is an open-source extension for the Pi coding agent. It splits a task between a coordinator, workers and a verifier that hand off work on a shared local board. In a git repository, each member works in its own worktree, and the verifier tests in a separate checkout. The README gives no benchmark numbers.",
+      "takeaway": "pi-swarm is a working multi-agent harness you can run and copy from: isolated worktrees, a shared board and a verifier that signs off before the run ends.",
+      "lessons": [
+        {
+          "point": "Members sleep until another member names them on the board, so waiting costs no tokens.",
+          "excerpt": "A member waiting for a mention makes no model calls.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "The verifier tests the team branch in its own checkout, away from the workers' files.",
+          "excerpt": "the verifier tests in a detached checkout of its own, which follows the team branch's latest commit",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Folder limits here are not a security control. A script that an agent runs through Bash can still write anywhere.",
+          "excerpt": "Keeping members to their own folder is a guardrail, not a sandbox.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "multi-agent",
+        "orchestration",
+        "git-worktree",
+        "verifier",
+        "pi",
+        "coding-agents",
+        "local-models"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Run pi-swarm on one task and compare it with a single agent",
+        "detail": "Install it with `pi install git:github.com/huggingface/pi-swarm`, then run `/swarm <goal>` in a test repository and approve the plan. Use `/swarm status` to read tokens and cost. Run the same task with one agent and compare cost and test results. Run it inside a container or virtual machine, since the folder limits are not a sandbox."
+      },
+      "related_claims": [
+        "multi-agent-multiplies-token-spend",
+        "separate-grader-from-generator"
+      ],
+      "scores": {
+        "novelty": 40,
+        "relevance": 66,
+        "newness": 21,
+        "credibility": 50.0,
+        "composite": 44.55,
+        "scored_at": "2026-12-29T05:10:04+00:00"
+      },
+      "verified": true,
+      "prior_art": "Philipp Schmid's swarm explainer in the pool describes the same board, worktree and verifier pattern. New here: a working open-source implementation to run and copy.",
+      "source_url": "https://github.com/huggingface/pi-swarm",
+      "article_url": "https://github.com/huggingface/pi-swarm",
+      "tweet_url": null,
+      "date": "2026-12",
+      "published": "2026-12-10",
+      "raw_path": "data/_raw/github-huggingface-pi-swarm-pi-extension-for-run-78c49934e2.txt",
+      "discovered_via": "manual",
+      "source_name": "huggingface/pi-swarm",
+      "id": "hugging-face-s-pi-swarm-splits-a-coding-task-acr-4770dd6ef2",
+      "retrieved_at": "2026-12-29T05:09:58+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
       "domain": "air.agents",
       "cluster": "B",
       "related_claims": [
@@ -2778,6 +3083,91 @@
       "needs_review": true,
       "grounding_score": 1.0,
       "domain_label": "Agent Verification & Stewardship"
+    },
+    {
+      "topic": "ai-research",
+      "kind": "story",
+      "domain": "air.cost-efficiency",
+      "title": "GPT-6.3 Astra's persistent mode costs 3x max effort for mixed gains",
+      "summary": "OpenAI released GPT-6.3 Astra on December 11 with a persistent mode that works on one task for up to 24 hours. Latent Space's roundup relays that Artificial Analysis scored persistent mode at 63, below max effort, at 3x the cost of max. OpenAI reports gains on hard problems: 78.5% on unsolved math research problems against 67.3% at max. The figures come from vendor and social posts, not from tests by Latent Space.",
+      "takeaway": "Keep max or lower effort as the default for GPT-6.3 Astra, and pay for persistent mode only on hard tasks with a checkable result.",
+      "lessons": [
+        {
+          "point": "Artificial Analysis found that persistent mode did not beat max effort on its index, though it cost three times as much.",
+          "excerpt": "Scores 63, between xhigh and max, at 3x the cost of max.",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "OpenAI's own numbers show persistent mode helping on unsolved math research problems.",
+          "excerpt": "78.5% in persistent mode with 24h per problem, vs 67.3% at max effort.",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "Requests over 272K input tokens cost more for the whole request, not only for the tokens past the line.",
+          "excerpt": "Above 272K input tokens the whole request is billed at $16/$60, i.e. 2x input and 1.5x output",
+          "confidence": 0.7,
+          "grounded": true
+        },
+        {
+          "point": "A system-card plot, as described in one post, shows persistence has a cost in control: the model gets worse at stopping when it should.",
+          "excerpt": "more persistence helps work around blockers but makes the model worse at stopping when it should",
+          "confidence": 0.6,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "cost-per-task",
+        "reasoning-effort",
+        "model-routing",
+        "persistent-mode",
+        "openai",
+        "long-running-agents"
+      ],
+      "actionable": {
+        "type": "harness",
+        "title": "Route persistent mode by task type and cap input at 272K tokens",
+        "detail": "Run your own task set at high, xhigh and max effort and record cost per solved task. Send only tasks with a real pass or fail check to persistent mode, and always set a deadline. Trim or compact context so a request stays under 272K input tokens, where the price of the whole request rises."
+      },
+      "related_claims": [
+        "cheaper-models-for-simple-subagent-jobs"
+      ],
+      "corroborating_sources": [
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "published": "2026-12-11"
+        }
+      ],
+      "scores": {
+        "novelty": 48,
+        "relevance": 55,
+        "newness": 21,
+        "credibility": 55.0,
+        "composite": 44.4,
+        "scored_at": "2026-12-29T05:10:04+00:00"
+      },
+      "verified": true,
+      "prior_art": "The pools hold only two videos that mention GPT-6.3, neither with cost figures. The Opus 5.6 release entry makes the same kind of effort-against-cost point for another vendor's model.",
+      "source_url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+      "article_url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+      "tweet_url": null,
+      "author": null,
+      "date": "2026-12",
+      "published": "2026-12-11",
+      "raw_path": "data/_raw/gpt-6-3-astra-openai-s-11th-birthday-gift-is-sma-5de4c51049.txt",
+      "discovered_via": "manual",
+      "source_name": "Latent Space",
+      "id": "gpt-6-3-astra-s-persistent-mode-costs-3x-max-eff-7aff6ee859",
+      "retrieved_at": "2026-12-29T05:09:57+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "how-to-evaluate-new-models-four-best-practices-f-e54b0330e4",
@@ -3994,6 +4384,78 @@
       "source_name": "Hugging Face Daily Papers",
       "id": "paper-splits-cost-aware-llm-routing-into-three-t-2101559c2c",
       "retrieved_at": "2026-12-08T17:44:46+00:00",
+      "needs_review": true,
+      "readability": {
+        "score": 100,
+        "passed": true,
+        "issues": []
+      },
+      "grounding_score": 1.0
+    },
+    {
+      "topic": "ai-research",
+      "kind": "story",
+      "author": "huggingface",
+      "domain": "air.agents",
+      "title": "Hugging Face publishes a recipe for training small-model agent swarms",
+      "summary": "SmolSwarm is an open-source recipe that records a small model working as a team, keeps the good collaborative runs, and fine-tunes the same model on them. Hugging Face says four trained agents on a 9B model match 16 untrained ones at a fraction of the inference cost. The README does not show the scores behind that claim, and its worked example covers only two math benchmarks.",
+      "takeaway": "Training a small model to collaborate may beat adding more agents, but test the claim on your own tasks before relying on it.",
+      "lessons": [
+        {
+          "point": "Hugging Face reports that training for collaboration replaced a fourfold increase in agents.",
+          "excerpt": "4 agents trained to collaborate match 16 untrained ones at a fraction of the inference cost",
+          "confidence": 0.6,
+          "grounded": true
+        },
+        {
+          "point": "The recipe tests the base and the trained model three ways: as a team, as independent agents and as agents run one after another.",
+          "excerpt": "compare the base and trained checkpoints as teams, independent agents and serial agents",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "Live runs publish your data by default, including reference answers, so do not use private tasks.",
+          "excerpt": "Live runs incur charges and publish datasets (including reference answers), redacted trace and evaluation exports, model checkpoints and Trackio metrics by default.",
+          "confidence": 0.9,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "multi-agent",
+        "swarms",
+        "fine-tuning",
+        "small-models",
+        "evaluation",
+        "hugging-face"
+      ],
+      "actionable": {
+        "type": "tool",
+        "title": "Preview the SmolSwarm pipeline, then borrow its evaluation design",
+        "detail": "On Linux, run `uv sync --locked` and `make dry-run` to preview all three stages with no credentials or cost. Even if you never train, copy the comparison: each model as a team, as independent agents and as serial agents on held-out tasks. Use only inputs you can share, because live runs publish them by default."
+      },
+      "related_claims": [
+        "multi-agent-multiplies-token-spend"
+      ],
+      "scores": {
+        "novelty": 45,
+        "relevance": 48,
+        "newness": 21,
+        "credibility": 50.0,
+        "composite": 40.65,
+        "scored_at": "2026-12-29T05:10:04+00:00"
+      },
+      "verified": true,
+      "prior_art": "Hugging Face's swarm training post in the pool trains a 0.6B model with reinforcement learning on a toy sorting task. New here: a reusable supervised recipe on a 9B model with held-out math benchmarks.",
+      "source_url": "https://github.com/huggingface/smol-swarm",
+      "article_url": "https://github.com/huggingface/smol-swarm",
+      "tweet_url": null,
+      "date": "2026-12",
+      "published": "2026-12-14",
+      "raw_path": "data/_raw/github-huggingface-smol-swarm-recipes-to-train-a-8d3049b04a.txt",
+      "discovered_via": "manual",
+      "source_name": "huggingface/smol-swarm",
+      "id": "hugging-face-publishes-a-recipe-for-training-sma-5ec337c40b",
+      "retrieved_at": "2026-12-29T05:09:58+00:00",
       "needs_review": true,
       "readability": {
         "score": 100,
@@ -10550,80 +11012,6 @@
       "grounding_score": 1.0
     },
     {
-      "id": "danielmiessler-ok-i-m-super-pissed-i-didn-t-thin-03f1422268",
-      "verified": true,
-      "verify_note": "Verifier: lessons supported; an intent-only quote with no method. Title narrowed to what the post says. Novelty set to the lower score.",
-      "topic": "ai-research",
-      "domain": "air.evals",
-      "kind": "story",
-      "kind_reason": "Short opinion post about how to report model evaluation results.",
-      "title": "Daniel Miessler plans to redo his benchmarks as RPG-style stat sheets",
-      "summary": "Miessler quotes a post saying models should be scored like an RPG (role-playing game) stat sheet, not ranked on one leaderboard. He says he will rebuild all his benchmarks around that idea. The post gives no method, data or example of the stat dimensions.",
-      "takeaway": "Report model results as a profile of separate capabilities, not one rank, when choosing a model for a harness.",
-      "lessons": [
-        {
-          "point": "The quoted idea is to score models on several separate attributes, like a character sheet, instead of one leaderboard rank.",
-          "excerpt": "Models should be scored more like an RPG stat sheet than a leaderboard.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "Miessler intends to rebuild his own benchmarks in this style, but the post shows no design or results yet.",
-          "excerpt": "redo all my benchmarks around something like this",
-          "confidence": 0.7,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "benchmarks",
-        "model-evaluation",
-        "leaderboards",
-        "opinion"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Keep a per-capability profile for each model you use",
-        "detail": "When picking a model for a harness, track scores per task type (for example tool use, long context, code edits) in a small table instead of relying on one aggregate leaderboard rank. Read the original quoted post by trq212 for the actual stat dimensions, since this post does not list them."
-      },
-      "scores": {
-        "novelty": 15,
-        "relevance": 30,
-        "newness": 4,
-        "credibility": 60.0,
-        "composite": 23.5,
-        "scored_at": "2026-12-27T00:27:13+00:00"
-      },
-      "prior_art": "Existing score-evals-on-groundedness-not-headline-f1 and benchmark-category-labels-can-mask-conflated-capabilities already argue against single headline numbers; this post adds an RPG-style framing but no evidence.",
-      "related_claims": [
-        "benchmark-category-labels-can-mask-conflated-capabilities"
-      ],
-      "article_url": null,
-      "tweet_url": "https://x.com/DanielMiessler/status/2126445743003300174",
-      "author": "@DanielMiessler",
-      "date": "2026-11",
-      "published": "2026-11-27",
-      "raw_path": "data/_raw/danielmiessler-ok-i-m-super-pissed-i-didn-t-thin-03f1422268.txt",
-      "discovered_via": "x-list",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "source_topics": [
-        "ai-security",
-        "product-security",
-        "ai-research"
-      ],
-      "source_name": "X list",
-      "source_url": "https://x.com/DanielMiessler/status/2126445743003300174",
-      "retrieved_at": "2026-11-28T20:38:04+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
-    },
-    {
       "topic": "ai-research",
       "domain": "air.agents",
       "kind": "story",
@@ -13258,91 +13646,6 @@
       "grounding_score": 1.0
     },
     {
-      "id": "datasette-charts-0-4a0-3b27a55f81",
-      "verified": true,
-      "verify_note": "Verifier: one lesson went beyond the source and was trimmed; a thin release note with one weakly detailed anecdote.",
-      "topic": "ai-research",
-      "domain": "air.tooling",
-      "kind": "story",
-      "kind_reason": "Release note with a small practitioner anecdote about using an agent to test an API.",
-      "title": "Simon Willison used Claude to dogfood the datasette-charts plugin hook",
-      "summary": "Simon Willison asked Claude Opus 5.5 to build an experimental chart plugin to test the new plugin hook in datasette-charts. The model found friction points in the hook's design, and release 0.4a0 fixes them. He also added a docs site with a plugin-author tutorial and a chart gallery.",
-      "takeaway": "Have a coding agent write a throwaway extension against your new API to surface design friction before real authors hit it.",
-      "lessons": [
-        {
-          "point": "An LLM acting as a first plugin author can surface friction points in an API's design.",
-          "excerpt": "I had Claude Opus 5.5 build an experimental plugins just to try out the hook and it came up with a bunch of friction points in the design.",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The fixes aim at making third-party plugin authoring easier.",
-          "excerpt": "This release addresses those, which should make building additional chart plugins a whole lot more ergonomic.",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "The new docs site adds a tutorial for plugin authors.",
-          "excerpt": "The new website includes a [tutorial for plugin authors](https://charts.datasette.io/docs/plugins/)",
-          "confidence": 0.4,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "agent-dogfooding",
-        "api-design",
-        "plugins",
-        "datasette",
-        "claude"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Dogfood new extension hooks with a coding agent",
-        "detail": "Before releasing a plugin hook or API, prompt a coding agent to build a small experimental extension using only your docs. Collect where it stumbles and fix those points in the API or the docs."
-      },
-      "scores": {
-        "novelty": 14,
-        "relevance": 22,
-        "newness": 4,
-        "credibility": 49.2,
-        "composite": 19.18,
-        "scored_at": "2026-12-27T00:27:13+00:00"
-      },
-      "prior_art": "No equivalent entry on datasette-charts. Closest in spirit is the claim 'verify-end-to-end-as-a-user', though this is a thin anecdote and not a method write-up.",
-      "related_claims": [],
-      "article_url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-27",
-      "raw_path": "data/_raw/datasette-charts-0-4a0-3b27a55f81.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-simonwillison-net-atom-everything",
-      "source_rank": 49.2,
-      "source_topics": [
-        "ai-research"
-      ],
-      "source_name": "Simon Willison's Weblog",
-      "source_url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
-      "retrieved_at": "2026-11-28T20:38:04+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": [],
-      "story_corroboration": [
-        {
-          "name": "Simon Willison's Weblog",
-          "url": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
-          "tier": "medium",
-          "published": null
-        }
-      ]
-    },
-    {
       "id": "my-new-favorite-skill-is-effortless-4eb24f1027",
       "topic": "ai-research",
       "domain": "air.agents",
@@ -15548,79 +15851,6 @@
       "grounding_score": 1.0
     },
     {
-      "id": "realwezzard-personal-agent-f851cf3c9b",
-      "topic": "ai-research",
-      "domain": "air.agents",
-      "kind": "story",
-      "kind_reason": "Opinion post about a product idea, no technique or finding.",
-      "related_claims": [],
-      "title": "@realWeZZard argues Alibaba should build a personal agent on Xianyu marketplace data",
-      "summary": "An X post argues that bargain-hunting arbitrage will be used up quickly, and that the real value of an Alibaba personal agent is creating more person-to-person trade. A quoted reply suggests bargain merchants could act as subagents that bridge data and transaction walls between platforms. It is a product opinion with no technique, data, or evidence.",
-      "lessons": [
-        {
-          "point": "The author claims the durable value of a commerce personal agent is creating new person-to-person trade, not exploiting price gaps that get arbitraged away.",
-          "excerpt": "真正有意义的是阿里做 personal agent 可以创造出更多的人与人之间做生意的机会。",
-          "confidence": 0.3,
-          "grounded": true
-        },
-        {
-          "point": "A quoted reply floats a loose idea of human merchants acting as subagents that bridge platform data and transaction barriers.",
-          "excerpt": "羊毛商家可以作为小鱼的 subagent，人肉打通平台间的数据和交易壁垒，真正的 AGI",
-          "confidence": 0.2,
-          "grounded": true
-        },
-        {
-          "point": "The original suggestion is to build the agent on Xianyu (a second-hand marketplace) data; this is speculation, with no design or result given.",
-          "excerpt": "真心建议阿里做一个小鱼出来，就是用闲鱼里面的数据做 personal agent。",
-          "confidence": 0.2,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Opinion about a commerce personal agent; nothing here to adopt or test.",
-      "tags": [
-        "personal-agent",
-        "commerce",
-        "opinion",
-        "x-post"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "No action; skip unless tracking Chinese consumer-agent product moves",
-        "detail": "The post has no technique, measurement, or security content. If Alibaba actually ships a personal agent on marketplace data, revisit then and look at how it handles cross-platform data access and transaction authority."
-      },
-      "scores": {
-        "novelty": 3,
-        "relevance": 6,
-        "newness": 4,
-        "credibility": 60.0,
-        "composite": 12.7,
-        "scored_at": "2026-12-27T00:27:13+00:00"
-      },
-      "prior_art": "No close entry found in data/ai-research.json, ai-security.json, product-security.json or archive.json; the post is an opinion with no claim-level content to compare.",
-      "verified": true,
-      "article_url": null,
-      "tweet_url": "https://x.com/realWeZZard/status/2126299648436678930",
-      "author": "@realWeZZard",
-      "date": "2026-11",
-      "published": "2026-11-27",
-      "raw_path": "data/_raw/realwezzard-personal-agent-f851cf3c9b.txt",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "discovered_via": "x-list",
-      "source_name": "X list",
-      "source_url": "https://x.com/realWeZZard/status/2126299648436678930",
-      "retrieved_at": "2026-11-27T17:43:02+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: hedges 2 > 1"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "walter-isaacson-on-curiosity-and-creativity-in-t-10821ab965",
       "topic": "ai-research",
       "domain": "air.models",
@@ -15799,72 +16029,6 @@
       "grounding_score": 1.0
     },
     {
-      "id": "tunguz-hilbert-space-being-ontologically-prior-t-b2099f22f3",
-      "topic": "ai-research",
-      "domain": "air.ml-research",
-      "kind": "story",
-      "kind_reason": "Physics opinion post, off-thesis; no practitioner technique.",
-      "related_claims": [],
-      "title": "@tunguz says Hilbert space preceding spacetime is the core idea of his PhD thesis",
-      "summary": "An X post says that the idea of Hilbert space (the abstract vector space used in quantum mechanics) being more fundamental than spacetime is the main insight of the author's PhD thesis. It quotes a claim that OpenAI's new tensor geometry results show distance and curvature can emerge from algebraic information laws. The post is speculative physics commentary with no link to agent or product security.",
-      "lessons": [
-        {
-          "point": "The author claims a personal link between his thesis and the view that Hilbert space is more fundamental than spacetime; no argument is offered.",
-          "excerpt": "Hilbert space being ontologically prior to spacetime is *literally* the main insight behind my PhD thesis.",
-          "confidence": 0.2,
-          "grounded": true
-        },
-        {
-          "point": "The quoted post says, conditionally, that OpenAI's results suggest geometry could emerge from algebraic information laws. The source gives no detail on the results.",
-          "excerpt": "distance, Euclidean geometry and curvature constraints can emerge from algebraic information laws",
-          "confidence": 0.2,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Off-thesis physics commentary; nothing for security or practitioner AI work.",
-      "tags": [
-        "off-thesis",
-        "physics",
-        "x-post"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "No action; off-thesis",
-        "detail": "No security or harness content. Only revisit if the underlying OpenAI tensor geometry result is published as a verifiable paper relevant to practitioner work."
-      },
-      "scores": {
-        "novelty": 2,
-        "relevance": 2,
-        "newness": 4,
-        "credibility": 60.0,
-        "composite": 11.2,
-        "scored_at": "2026-12-27T00:27:13+00:00"
-      },
-      "prior_art": "No related entry found in the data files; off-thesis physics opinion.",
-      "verified": true,
-      "article_url": null,
-      "tweet_url": "https://x.com/tunguz/status/2126286817729360188",
-      "author": "@tunguz",
-      "date": "2026-11",
-      "published": "2026-11-27",
-      "raw_path": "data/_raw/tunguz-hilbert-space-being-ontologically-prior-t-b2099f22f3.txt",
-      "source_id": "x:list",
-      "source_rank": 60.0,
-      "discovered_via": "x-list",
-      "source_name": "X list",
-      "source_url": "https://x.com/tunguz/status/2126286817729360188",
-      "retrieved_at": "2026-11-27T17:43:02+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: title_words 14 > 12"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
       "topic": "ai-research",
       "domain": "air.evals",
       "kind": "story",
@@ -15914,75 +16078,6 @@
         "composite": 10.8,
         "scored_at": "2026-12-09T17:48:37+00:00"
       }
-    },
-    {
-      "id": "datasette-mcp-0-4-b122ad39ba",
-      "verified": true,
-      "verify_note": "Verifier: lessons supported; a one-line release beat with no security or harness insight.",
-      "topic": "ai-research",
-      "domain": "air.tooling",
-      "kind": "advisory",
-      "kind_reason": "Single-plugin compatibility release note with limited reach.",
-      "title": "datasette-mcp 0.4 fixes compatibility with Datasette 1.0a44",
-      "summary": "datasette-mcp is a plugin that adds an MCP (Model Context Protocol) server at /-/mcp to any Datasette instance. Version 0.4 only fixes compatibility with Datasette 1.0a44. The post has no security or design detail.",
-      "takeaway": "Nothing to act on unless you run datasette-mcp with Datasette 1.0a44 or later.",
-      "lessons": [
-        {
-          "point": "The plugin exposes a Datasette instance to agents as an MCP server at a fixed path.",
-          "excerpt": "Adds a /-/mcp MCP server to any Datasette instance",
-          "confidence": 0.8,
-          "grounded": true
-        },
-        {
-          "point": "The release is a pure compatibility fix tied to a Datasette alpha version.",
-          "excerpt": "Fixed for compatibility with [Datasette 1.0a44]",
-          "confidence": 0.7,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "mcp",
-        "datasette",
-        "release-note"
-      ],
-      "actionable": {
-        "type": "other",
-        "title": "Upgrade only if you track Datasette 1.0a44",
-        "detail": "If you run datasette-mcp against Datasette 1.0a44 or later, upgrade to 0.4. If you expose /-/mcp, review who can reach that endpoint, though the post says nothing on this."
-      },
-      "scores": {
-        "novelty": 2,
-        "relevance": 6,
-        "newness": 4,
-        "credibility": 49.2,
-        "composite": 10.78,
-        "scored_at": "2026-12-27T00:27:13+00:00"
-      },
-      "prior_art": "No existing entry for datasette-mcp; the release note makes no new claim.",
-      "related_claims": [],
-      "article_url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
-      "tweet_url": null,
-      "author": null,
-      "date": "2026-11",
-      "published": "2026-11-27",
-      "raw_path": "data/_raw/datasette-mcp-0-4-b122ad39ba.txt",
-      "discovered_via": "rss",
-      "source_id": "rss:https-simonwillison-net-atom-everything",
-      "source_rank": 49.2,
-      "source_topics": [
-        "ai-research"
-      ],
-      "source_name": "Simon Willison's Weblog",
-      "source_url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
-      "retrieved_at": "2026-11-28T20:38:04+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "corroborating_sources": []
     },
     {
       "topic": "ai-research",
