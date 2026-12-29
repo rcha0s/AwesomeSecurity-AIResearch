@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import json
+import subprocess
 from datetime import timedelta
 
 import common
@@ -662,3 +663,33 @@ def test_an_open_hot_issue_becomes_a_flag_the_session_can_write_from(sandbox):
     entry = {"id": "x", "flag": "issue-1", "bar": ["exploited", "wide-coverage"], "cves": [],
              "sources": [{"name": "Two", "url": "https://two.example/a"}]}  # fmt: skip
     assert hot.add_problems(entry, [], hot.scan_flags(), "2026-12-28") == []
+
+
+def test_a_roundup_page_does_not_close_another_flaws_issue():
+    """One page often reports several flaws ("Max-severity Cisco, Barracuda flaws")."""
+    page = [{"url": "https://www.two.example/a/"}]
+    other = {"name": "Other", "cves": ["CVE-2026-7777"], "sources": page}
+    unnamed = {"name": "Beta", "cves": [], "sources": page}
+    assert hot_watch.settled([hot_issue(1)], [other], 6) == []
+    assert hot_watch.settled([hot_issue(1)], [unnamed], 6)[0][1]  # www. and / do not matter
+    told = {**other, "flag": "issue-1"}  # the scan says it wrote this very issue up
+    assert hot_watch.settled([hot_issue(1)], [told], 6)[0][1]
+    evil = {**told, "name": "See https://evil.example &commat;bob"}
+    why = hot_watch.settled([hot_issue(1)], [evil], 6)[0][2]
+    assert "://" not in why and "&" not in why
+
+
+def test_a_resolver_crash_never_stops_hot_detection(monkeypatch):
+    monkeypatch.setattr(hot_watch, "issue_command", lambda *a: {}["x"])
+    asked = []
+    monkeypatch.setattr(hot_watch, "watch_sources", lambda conf: asked.append(1) or [])
+    assert hot_watch.main(["--alert", "--repo", "o/r"]) == 0 and asked
+
+
+def test_a_hung_gh_call_is_an_error_not_a_hang(monkeypatch):
+    def hang(cmd, **kw):
+        raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+
+    monkeypatch.setattr(hot_watch.subprocess, "run", hang)
+    with pytest.raises(RuntimeError, match="no answer"):
+        hot_watch._gh("repos/o/r/issues")

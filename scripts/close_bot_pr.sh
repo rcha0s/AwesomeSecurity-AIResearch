@@ -14,8 +14,9 @@ branch="$1"
 why="$2"
 repo="$(repo_slug)"
 
+# The branch is matched here too: rebuilt scan PRs are the bot's own as well.
 numbers="$(gh api "repos/$repo/pulls?state=open&head=${repo%%/*}:$branch" \
-  --jq '.[] | select(.user.login == "github-actions[bot]") | .number')"
+  --jq ".[] | select(.user.login == \"github-actions[bot]\" and .head.ref == \"$branch\") | .number")"
 if [[ -z "$numbers" ]]; then
   echo "close_bot_pr: no open bot PR for $branch"
   exit 0

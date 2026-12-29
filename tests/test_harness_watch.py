@@ -415,3 +415,38 @@ def test_an_alert_run_closes_settled_issues_even_when_every_feed_is_down(monkeyp
     assert "repos/o/r/issues/3" in [p for p, _ in calls]
     monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)  # set on GitHub
     assert hw.main(["--resolve"]) == 2  # no repo: nothing is guessed
+
+
+def test_a_missed_lab_post_never_closes_by_age():
+    """Rohan, 2026-12-26: "never miss them"."""
+    late = {**issue(1, "https://openai.com/index/x", days_old=40), "title": "Missed lab post: X"}
+    assert hw.settled([late], {}, 6) == []
+    held = {hw.ident("https://openai.com/index/x"): "In the pipeline as: X."}
+    assert [n for n, *_ in hw.settled([late], held, 6)] == [1]
+    assert "/add-resource" in hw._next_step({"missed": True})
+
+
+def test_a_post_too_old_for_the_scan_to_read_is_not_staged(sandbox, monkeypatch):
+    old = (c.utcnow() - timedelta(days=10)).strftime("%Y-%m-%d")
+
+    def dated(n, url):
+        row = issue(n, url)
+        return {**row, "body": hw.SOURCE_LINE.sub(f"- Source: S, {old}\n- Link: ", row["body"])}
+
+    rows = [dated(1, "https://a.example/post"), dated(2, "https://github.com/o/tool")]
+    assert hw.stage(rows, {}, 6) == (1, 0)
+    assert [x["source_url"] for x in c.load_candidates()] == ["https://github.com/o/tool"]
+
+
+def test_a_title_cannot_pose_as_the_source_line():
+    row = issue(1, "https://a.example/p", title="Source: Fake, 2026-12-28")
+    source = hw.SOURCE_LINE.search(row["body"])
+    assert source.group(1) != "Fake"
+
+
+def test_a_resolver_crash_never_stops_the_watch(monkeypatch):
+    monkeypatch.setattr(hw, "issue_command", lambda *a: {}["x"])
+    asked = []
+    monkeypatch.setattr(hw, "watch_sources", lambda conf: asked.append(1) or [])
+    hw.main(["--alert", "--repo", "o/r"])
+    assert asked

@@ -171,6 +171,9 @@ OPEN_HOSTS = frozenset(
         # vendor blogs that also host user content or redirect elsewhere
         "feeds.feedburner.com", "sourcegraph.com", "socket.dev", "semgrep.dev",
         "ampcode.com", "media.defcon.org", "snyk.io",
+        # company sites that also carry community, seller or Medium-hosted pages
+        "figma.com", "discord.com", "vercel.com", "aws.amazon.com",
+        "netflixtechblog.com", "eng.lyft.com",
     }
 )  # fmt: skip
 ANCHOR_TYPES = frozenset({"rss", "research_index", "newsletter", "conference"})

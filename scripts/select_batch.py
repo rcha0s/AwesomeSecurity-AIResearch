@@ -858,7 +858,9 @@ def select_tiers(
     )  # fmt: skip
     lane = lane + labs
     taken = {id(x) for x in lane}
-    watch_max = min(size - len(stories) - len(lane), int(setting(conf, "batch_watch_max")))
+    # The class floor below is a guarantee, so this lane leaves it its slots.
+    kept = sum(int(n) for n in (conf.limits.get("batch_class_min") or {}).values())
+    watch_max = min(size - len(stories) - len(lane) - kept, int(setting(conf, "batch_watch_max")))
     watched = watch_lane([x for x in open_ if id(x) not in taken], watch_max)
     watch_ids = {id(x) for x in watched}
     lane = lane + watched

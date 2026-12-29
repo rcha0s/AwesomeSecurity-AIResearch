@@ -533,7 +533,7 @@ limits:
     - frontier risk
     - dangerous capabilities
     - evals
-  batch_watch_max: 5      # open harness-radar issues' links (harness_watch.py --stage), oldest
+  batch_watch_max: 3      # open harness-radar issues' links (harness_watch.py --stage), oldest
                           # first, tagged `batch_priority: watch`, right after the lab lane
   watch_issue_days: 6     # a harness-radar or hot-incident issue no scan settled closes after
                           # this many days, saying so

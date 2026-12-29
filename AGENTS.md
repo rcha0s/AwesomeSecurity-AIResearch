@@ -691,7 +691,9 @@ The two watches opened issues and nothing read or closed them: 38 were open, the
 - **The scan reads them.** `run_scan.sh pre` calls `harness_watch.py --stage` after the
   ingestors: each open `harness-radar` issue's link becomes a candidate tagged `watch_issue`
   (or tags the copy an ingestor already staged), and `select_batch.watch_lane` gives the
-  oldest `batch_watch_max` their own slots after the lab lane. After the batch cut it calls
+  oldest `batch_watch_max` (3) their own slots after the lab lane, never the slots
+  `batch_class_min` guarantees. A dated post older than the scan window is not staged (the scan
+  could not read it); a repo or Space is, for 14 days. After the batch cut it calls
   `hot_watch.py --stage`, which adds each open `hot-incident` issue nobody has written up to
   `data/_scan_hot.json` as flag `issue-<n>`, so the session's hot step (6b) can write it. A
   backfill skips both, and a GitHub failure never fails the scan.
@@ -699,7 +701,9 @@ The two watches opened issues and nothing read or closed them: 38 were open, the
   closes what is settled, with the reason as a comment: *completed* when the pools, archive or
   story ledger hold the link (the comment says when it is held in REVIEW.md), or when
   `data/hot_incidents.json` covers the incident (a shared CVE, source page or name); *not
-  planned* after `limits.watch_issue_days` (6) when no scan kept it. At most 30 closes a run.
+  planned* after `limits.watch_issue_days` (6) when no scan kept it. A "Missed lab post" never
+  closes by age, only when the pipeline holds it. A shared source page settles a hot issue only
+  when the two sides do not name different CVEs. At most 30 closes a run.
   `--resolve --dry-run --repo owner/name` lists what would close.
 - **Only the Actions bot's issues.** The repo is public, so `hot_watch.bot_issues` checks the
   author as well as the label: a person's issue is never read, staged or closed by this.

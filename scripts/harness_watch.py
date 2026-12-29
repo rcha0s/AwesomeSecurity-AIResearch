@@ -59,6 +59,7 @@ import aggregate as agg
 import common as c
 import hot_incidents as hot
 import hot_watch as hw
+import ingest_curator_links as icl
 import ingest_sitemap as ism
 import requests
 import select_batch as sb
@@ -96,19 +97,7 @@ def watch_sources(conf: c.Config) -> list[dict]:
     return [by_id[i] for i in wanted if i in by_id]
 
 
-HIDDEN_RE = re.compile("[\x7f-\x9f\ud800-\udfff​-‏‪-‮⁠-⁩﻿]")
-
-
-def inert(text: object) -> str:
-    """`hot_watch.plain`, plus what Opus found it leaves: an HTML entity such as `&commat;x`
-    renders as a live @mention (verified through GitHub's markdown API), a bare URL or `www.`
-    becomes a link, `GH-1` a cross-reference, and bidi, zero-width and C1 characters spoof the
-    text; a lone surrogate (JSON allows one) would crash the print. `&` goes (an entity needs it) and the link and reference forms are broken up.
-    """
-    # Hidden characters go first: `plain` itself writes a zero-width space after every `@`.
-    out = hw.plain(HIDDEN_RE.sub("", str(text or ""))).replace("&", "")
-    out = re.sub(r"(?i)www\.", "www .", out.replace("://", ": //"))
-    return re.sub(r"(?i)\b(GH|PR)-(\d)", r"\1 \2", out)
+inert = hw.inert
 
 
 def link_ok(url: str) -> bool:
@@ -487,6 +476,12 @@ def held_urls() -> set[str]:
 
 
 def _next_step(item: dict) -> str:
+    if item.get("missed"):  # never closed by age: `settled`
+        return (
+            "The next daily scan reads it while its page is inside the scan window (7 days)."
+            " After that, add it with /add-resource. This issue closes itself only when the"
+            " pipeline holds the post."
+        )
     out = (
         "The next daily scan reads and judges it. This issue closes itself with the outcome:"
         " in the pipeline, or not kept."
@@ -588,8 +583,10 @@ def alert(
 
 # --- closing what was opened ------------------------------------------------------
 LINK_LINE = re.compile(r"^- Link: <?(https://[^\s<>]+)>?$", re.M)  # the first alerts had no <>
-SOURCE_LINE = re.compile(r"^- Source: (.*?)(?:, (\d{4}-\d{2}-\d{2}))?$", re.M)
-TITLE_PREFIX = re.compile(r"^(?:Harness|Missed lab post): ")
+SOURCE_LINE = re.compile(r"^- Source: (.*?)(?:, (\d{4}-\d{2}-\d{2}))?\n- Link: ", re.M)
+MISSED = "Missed lab post: "
+TITLE_PREFIX = re.compile(rf"^(?:Harness: |{MISSED})")
+UNDATED_HOSTS = ("github.com", "huggingface.co")  # a repo or Space page carries no post date
 STAGE_AGE_DAYS = 14  # a new repo or Space is alerted up to 10 days after it was created
 FALLBACK_LABEL = "air.agents"  # the router label of a link no keyword class matched
 
@@ -624,6 +621,8 @@ def settled(rows: list[dict], held: dict[str, str], days: int) -> list[tuple[int
         url = issue_link(row)
         if url and ident(url) in held:
             out.append((row["n"], True, held[ident(url)]))
+        elif row["title"].startswith(MISSED):
+            continue  # an Anthropic or OpenAI post stays open until the pipeline holds it
         elif hw.issue_age_days(row) >= days:
             out.append((row["n"], False, f"No daily scan kept this in {days} days, so it is closed. Reopening does not re-queue it; add it with /add-resource."))  # fmt: skip
     return out
@@ -679,7 +678,12 @@ def stage(rows: list[dict], held: dict[str, str], days: int) -> tuple[int, int]:
     if tagged:
         c.save_candidates(candidates)
     new = [issue_candidate(r, rules) for key, r in open_.items() if key not in tagged]
-    return len(c.add_candidates(new, max_age=STAGE_AGE_DAYS)), len(tagged)
+    # A page older than the scan window is refused by fetch_raw.py, so staging it would
+    # only take a slot from a readable one every day.
+    pages = [x for x in new if icl.host_in(x["source_url"], UNDATED_HOSTS)]
+    posts = [x for x in new if x not in pages]
+    added = c.add_candidates(pages, max_age=STAGE_AGE_DAYS) + c.add_candidates(posts)
+    return len(added), len(tagged)
 
 
 def issue_command(args: argparse.Namespace, repo: str, conf: c.Config) -> int:
@@ -714,7 +718,7 @@ def main(argv: list[str] | None = None) -> int:
         # First, and on its own: a dead feed below must not leave settled issues open.
         try:
             issue_command(args, repo, conf)
-        except (RuntimeError, ValueError) as exc:
+        except Exception as exc:  # noqa: BLE001 - it must never stop the detection below
             print(f"::warning::harness watch: could not close settled issues: {str(exc)[:120]}")
     sources = watch_sources(conf)
     if not sources:

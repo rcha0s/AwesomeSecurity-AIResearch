@@ -482,6 +482,19 @@ def test_open_issue_links_get_their_own_slots_oldest_first(table):
     assert not any(x.get("batch_priority") == "watch" for x in off)
 
 
+def test_the_watch_lane_leaves_the_guaranteed_class_slots(table):
+    watch = [
+        _cand(
+            id=f"w{n}", title=f"Quiet note {n}", source_url=f"https://w.example/{n}", watch_issue=n
+        )
+        for n in range(4)
+    ]
+    post = _cand(id="x1", title="A post", source_url="https://p.example/1", discovered_via="x-list", source_id="x:list", source_rank=1)  # fmt: skip
+    settings = conf(3, 0, batch_watch_max=3, batch_class_min={"x": 1})
+    batch, _ = select_batch.select([*watch, post], settings, table)
+    assert "x1" in {x["id"] for x in batch} and len(batch) == 3
+
+
 def test_a_watch_link_dropped_only_as_a_catch_all_is_let_back_in():
     drop = [
         {"id": "a", "watch_issue": 1, "prefilter": {"reason": "catch-all:no-marker"}},

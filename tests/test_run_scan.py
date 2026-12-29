@@ -641,4 +641,4 @@ def test_a_bot_pr_with_nothing_left_is_closed(scan_repo, tmp_path, numbers, patc
     assert res.returncode == 0, res.stderr
     log = gh_calls(env)
     assert log.count("-X PATCH repos/o/r/pulls/157 -f state=closed") == patched
-    assert 'select(.user.login == "github-actions[bot]")' in log
+    assert '.user.login == "github-actions[bot]" and .head.ref == "chore/render-refresh"' in log

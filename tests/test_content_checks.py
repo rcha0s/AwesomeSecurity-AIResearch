@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import copy
+import json
+from pathlib import Path
 
 import content_checks as cc
 import generate_html as gh
@@ -585,3 +587,14 @@ def test_a_harness_row_citing_only_reddit_is_refused_and_learn_is_not_mutated():
     assert any(cc.REDDIT_SHOWN in p for p in cc.reddit_shown_problems(payload))
     assert learn == [{"id": "l", "url": "https://example.com/a"}] and len(payload["learn"]) == 1
     assert cc.reddit_shown_problems({"findings": [], "editorial": [], "harness": "junk"}) == []
+
+
+def test_a_registered_site_that_outsiders_publish_on_is_never_claim_evidence():
+    """#186 registered company blogs whose exact host also serves community files, app
+    listings or Medium pages. Their feeds are read; the host never vouches for a claim."""
+    rows = json.loads((Path(__file__).resolve().parents[1] / "data" / "sources.json").read_text())
+    hosts = cc.registered_hosts(rows)
+    open_sites = {"figma.com", "discord.com", "vercel.com", "aws.amazon.com", "netflixtechblog.com", "eng.lyft.com"}  # fmt: skip
+    assert not hosts & open_sites
+    assert {cc._host(r.get("url")) for r in rows} >= open_sites  # still registered, still read
+    assert "stripe.com" in hosts

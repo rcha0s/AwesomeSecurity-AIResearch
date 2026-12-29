@@ -63,6 +63,8 @@ LABEL = "hot-incident"
 WATCH_DAYS = 3  # how far back a copy may be published to count
 KEY_RE = re.compile(r"<!-- hot-key: ([a-z0-9-]{1,40}) -->")
 TITLE_MAX = 160
+HIDDEN_RE = re.compile("[\x7f-\x9f\ud800-\udfff​-‏‪-‮⁠-⁩﻿]")
+GH_TIMEOUT = 60  # seconds
 BOT = "github-actions[bot]"  # the only author whose issues this code reads as its own
 DEFAULT_ISSUE_DAYS = 6  # an unsettled issue is closed after this many days of daily scans
 RESOLVE_MAX = 30  # closes a run: a bad match must not sweep the whole list
@@ -174,6 +176,18 @@ def plain(text: object) -> str:
     return out[:TITLE_MAX]
 
 
+def inert(text: object) -> str:
+    """`plain`, plus what Opus found it leaves: an HTML entity such as `&commat;x`
+    renders as a live @mention (verified through GitHub's markdown API), a bare URL or `www.`
+    becomes a link, `GH-1` a cross-reference, and bidi, zero-width and C1 characters spoof the
+    text; a lone surrogate (JSON allows one) would crash the print. `&` goes (an entity needs it) and the link and reference forms are broken up.
+    """
+    # Hidden characters go first: `plain` itself writes a zero-width space after every `@`.
+    out = plain(HIDDEN_RE.sub("", str(text or ""))).replace("&", "")
+    out = re.sub(r"(?i)www\.", "www .", out.replace("://", ": //"))
+    return re.sub(r"(?i)\b(GH|PR)-(\d)", r"\1 \2", out)
+
+
 def issue_body(item: dict) -> str:
     lines = [
         f"A new incident clears the hot bar: {hot.reasons_text(item['reasons'])}.",
@@ -196,13 +210,17 @@ def issue_body(item: dict) -> str:
 
 def _gh(*args: str, body: dict | None = None) -> str:
     cmd = ["gh", "api", *args]
-    res = subprocess.run(
-        cmd,
-        input=json.dumps(body) if body is not None else None,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    try:
+        res = subprocess.run(
+            cmd,
+            input=json.dumps(body) if body is not None else None,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=GH_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired as exc:  # a scan's `pre` runs this: never hang it
+        raise RuntimeError(f"gh api {args[0]} gave no answer in {GH_TIMEOUT} s") from exc
     if res.returncode != 0:
         # gh puts the API's error body (e.g. "already_exists") on stdout, not stderr.
         detail = f"{res.stderr.strip()} {res.stdout.strip()}"[:400]
@@ -314,13 +332,20 @@ def parse_issue(row: dict) -> dict:
 
 
 def written_up(item: dict, incidents: list[dict]) -> dict | None:
-    """The curated incident that covers this issue: a shared CVE, a shared source page, or
-    the incident's name in a copy's headline; None when no scan has written it up."""
+    """The curated incident that covers this issue: a shared CVE, the incident's name in a
+    copy's headline, the scan's own record that it wrote this issue up, or a shared source
+    page. A page often reports several flaws, so when both sides name CVEs and share none,
+    a shared page proves nothing. None when no scan has written it up."""
     ids = {x.lower() for x in item["cves"]}
-    pages = {c.normalize_url(x["url"]) for x in item["copies"]}
+    pages = {hot._canon(x["url"]) for x in item["copies"]}
     for inc in incidents:
-        cited = {c.normalize_url(str(s.get("url") or "")) for s in inc.get("sources") or []}
-        if hot.covered([x["title"] for x in item["copies"]], ids, [inc]) or pages & cited:
+        cited = {hot._canon(s.get("url")) for s in inc.get("sources") or []}
+        told_apart = ids and inc.get("cves")
+        if (
+            hot.covered([x["title"] for x in item["copies"]], ids, [inc])
+            or (item.get("flag") and inc.get("flag") == item["flag"])
+            or (pages & cited and not told_apart)
+        ):
             return inc
     return None
 
@@ -329,9 +354,9 @@ def settled(rows: list[dict], incidents: list[dict], days: int) -> list[tuple[in
     """(number, done, why) for every open issue that is finished, one way or the other."""
     out = []
     for row in rows:
-        inc = written_up(parse_issue(row), incidents)
+        inc = written_up({**parse_issue(row), "flag": f"issue-{row['n']}"}, incidents)
         if inc is not None:
-            name = plain(inc.get("name") or inc.get("id"))
+            name = inert(inc.get("name") or inc.get("id"))
             out.append((row["n"], True, f"Written up on the site under Hot incidents: {name}."))
         elif issue_age_days(row) >= days:
             out.append((row["n"], False, f"No scan wrote this up in {days} days, so it is closed as aged out. Its coverage is still in the news pools."))  # fmt: skip
@@ -348,7 +373,7 @@ def stage(rows: list[dict], incidents: list[dict], days: int) -> int:
     named = " ".join(str(f.get("title") or "") for f in flags).upper()
     added = 0
     for row in rows:
-        item = parse_issue(row)
+        item = {**parse_issue(row), "flag": f"issue-{row['n']}"}
         urls = [x["url"] for x in item["copies"]]
         if not urls or not item["reasons"] or issue_age_days(row) >= days:
             continue
@@ -357,7 +382,7 @@ def stage(rows: list[dict], incidents: list[dict], days: int) -> int:
         if any(cve in named for cve in item["cves"]):
             continue
         flag = {
-            "id": f"issue-{row['n']}",
+            "id": item["flag"],
             "title": item["copies"][0]["title"],
             "url": urls[0],
             "reasons": item["reasons"],
@@ -402,7 +427,7 @@ def main(argv: list[str] | None = None) -> int:
         # First, and on its own: a dead feed below must not leave settled issues open.
         try:
             issue_command(args, repo, conf)
-        except (RuntimeError, ValueError) as exc:
+        except Exception as exc:  # noqa: BLE001 - it must never stop the detection below
             print(f"::warning::hot watch: could not close settled issues: {str(exc)[:120]}")
     sources = watch_sources(conf)
     if not sources:
