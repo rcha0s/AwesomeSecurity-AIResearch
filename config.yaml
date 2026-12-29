@@ -533,6 +533,10 @@ limits:
     - frontier risk
     - dangerous capabilities
     - evals
+  batch_watch_max: 3      # open harness-radar issues' links (harness_watch.py --stage), oldest
+                          # first, tagged `batch_priority: watch`, right after the lab lane
+  watch_issue_days: 6     # a harness-radar or hot-incident issue no scan settled closes after
+                          # this many days, saying so
   batch_eff_max: 6        # efficiency lane (select_batch.eff_lane), right after the lab lane:
                           # recent candidates whose title / excerpt name a batch_eff_terms
                           # phrase (token spend, prompt caching, subagents, parallel agents,

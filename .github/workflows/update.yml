@@ -55,9 +55,9 @@ jobs:
         run: |
           python scripts/generate_site.py
           python scripts/generate_claims.py
+          python scripts/trends.py
           python scripts/generate_html.py
           python scripts/generate_og.py
-          python scripts/trends.py
           python scripts/generate_newsletter.py
           python scripts/generate_review.py
           python scripts/generate_stream.py
@@ -92,13 +92,17 @@ jobs:
 
           # Scope the drift check to what gets staged: drift elsewhere would
           # pass this check and then fail `git commit` with nothing staged.
+          git fetch origin main
           if [[ -z "$(git status --porcelain -- "${paths[@]}")" ]]; then
             echo "No render drift; nothing to PR."
+            # An older run, or one from another branch, says nothing about main today.
+            [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || exit 0
+            bash scripts/close_bot_pr.sh chore/render-refresh \
+              "Nothing left to refresh: main already carries this render. Closed by update.yml; the next real drift opens a new PR."
             exit 0
           fi
 
           branch="chore/render-refresh"
-          git fetch origin main
           # Render ran against this checkout. If main moved since, the output
           # is stale: skip (the push-to-main trigger re-runs on the new head).
           if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then

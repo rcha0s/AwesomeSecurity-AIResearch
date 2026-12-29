@@ -261,6 +261,8 @@ Run everything from the repo root. X/Twitter is not batch-ingested (#57); ad-hoc
    is skipped, not a reason to drop the flag while three others read. A story whose verdict is
    `update` or `same` still gets its summary: `finding_id` is optional, so no pool entry is
    needed (2026-11-20 to 2026-12-01 every flag went unwritten for want of these two things).
+   A flag named `issue-<n>` is an open hot-incident issue from the hourly watch: treat it the
+   same way and keep `issue-<n>` as the summary's `flag`, which is how the issue gets closed.
    Then write one summary to a scratch file under
    `data/_batches/` and add it with `python scripts/hot_incidents.py add <file>`, which refuses
    anything off the bar or off the schema. Fields (see the module docstring): `id` (short kebab

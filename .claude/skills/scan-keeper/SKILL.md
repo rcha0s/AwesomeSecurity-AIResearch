@@ -76,8 +76,9 @@ merge`, `gh pr close`, `gh api -X PUT/PATCH/DELETE` or a push to main yourself.
 
 ## Leave alone
 
-Only scan PRs. Issues other than the watchdog's are not yours: `hot-incident` issues are
-information, `enhancement` issues are design calls. The watchdog's `Daily scan failing`
+Only scan PRs. Issues other than the watchdog's are not yours: `hot-incident` and
+`harness-radar` issues are staged by the next scan and closed by their own watch (AGENTS.md
+"Every watch issue gets an outcome"), `enhancement` issues are design calls. The watchdog's `Daily scan failing`
 issues are closed by `scripts/scan_recovered.sh` when the next scan opens its PR; do not
 close them here. PRs #157, #160, #186 and any non-scan PR are not touched.
 

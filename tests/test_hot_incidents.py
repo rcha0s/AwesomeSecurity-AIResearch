@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import copy
 import json
+import subprocess
+from datetime import timedelta
 
 import common
 import generate_html
@@ -614,3 +616,80 @@ def test_add_refuses_a_new_id_for_an_incident_already_on_top(sandbox, tmp_path):
 
 def test_the_committed_file_has_one_entry_per_incident():
     assert hot.shared_cve_problems(COMMITTED) == []
+
+
+# --- every hot-incident issue gets an outcome (Rohan, 2026-12-28) -------------------
+def hot_issue(n, cves=("CVE-2026-1111",), days_old=1, slug="a", reasons=("exploited", "wide-coverage")):  # fmt: skip
+    item = {
+        "keys": ["url-0123456789abcdef"],
+        "reasons": list(reasons),
+        "cves": list(cves),
+        "copies": [
+            {"title": f"Flaw {slug}: under attack", "url": f"https://{h}.example/{slug}"}
+            for h in ("one", "two", "three")
+        ],
+    }
+    created = (common.utcnow() - timedelta(days=days_old)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"n": n, "title": "Hot incident: x", "created": created, "body": hot_watch.issue_body(item)}  # fmt: skip
+
+
+def test_a_hot_issue_closes_when_written_up_or_aged_out():
+    done = {"name": "Alpha", "cves": ["CVE-2026-1111"], "sources": []}
+    by_page = {"name": "Beta", "cves": [], "sources": [{"url": "https://two.example/b"}]}
+    rows = [
+        hot_issue(1),
+        hot_issue(2, cves=(), slug="b"),
+        hot_issue(3, cves=("CVE-2026-9",), slug="c"),
+        hot_issue(4, cves=("CVE-2026-8",), slug="d", days_old=8),
+    ]
+    got = {n: ok for n, ok, _ in hot_watch.settled(rows, [done, by_page], 6)}
+    assert got == {1: True, 2: True, 4: False}
+
+
+def test_an_open_hot_issue_becomes_a_flag_the_session_can_write_from(sandbox):
+    path = common.DATA_DIR / select_batch.HOT_FLAGS_NAME
+    flagged = {"id": "own", "title": "CVE-2026-2222 is everywhere", "url": "https://one.example/z"}
+    common.save_json(path, [flagged])
+    rows = [
+        hot_issue(1),
+        hot_issue(2, cves=("CVE-2026-2222",), slug="b"),  # the batch flagged it already
+        hot_issue(3, cves=("CVE-2026-3333",), slug="c", days_old=9),  # aged out
+        hot_issue(4, cves=("CVE-2026-1111",), slug="a"),  # the same pages as #1
+    ]
+    assert hot_watch.stage(rows, [], 6) == 1
+    flag = hot.scan_flags()[-1]
+    assert flag["id"] == "issue-1" and flag["reasons"] == ["exploited", "wide-coverage"]
+    assert [r["id"] for r in flag["read"]] == [f"hot-issue-1-{i}" for i in (1, 2, 3)]
+    entry = {"id": "x", "flag": "issue-1", "bar": ["exploited", "wide-coverage"], "cves": [],
+             "sources": [{"name": "Two", "url": "https://two.example/a"}]}  # fmt: skip
+    assert hot.add_problems(entry, [], hot.scan_flags(), "2026-12-28") == []
+
+
+def test_a_roundup_page_does_not_close_another_flaws_issue():
+    """One page often reports several flaws ("Max-severity Cisco, Barracuda flaws")."""
+    page = [{"url": "https://www.two.example/a/"}]
+    other = {"name": "Other", "cves": ["CVE-2026-7777"], "sources": page}
+    unnamed = {"name": "Beta", "cves": [], "sources": page}
+    assert hot_watch.settled([hot_issue(1)], [other], 6) == []
+    assert hot_watch.settled([hot_issue(1)], [unnamed], 6)[0][1]  # www. and / do not matter
+    told = {**other, "flag": "issue-1"}  # the scan says it wrote this very issue up
+    assert hot_watch.settled([hot_issue(1)], [told], 6)[0][1]
+    evil = {**told, "name": "See https://evil.example &commat;bob"}
+    why = hot_watch.settled([hot_issue(1)], [evil], 6)[0][2]
+    assert "://" not in why and "&" not in why
+
+
+def test_a_resolver_crash_never_stops_hot_detection(monkeypatch):
+    monkeypatch.setattr(hot_watch, "issue_command", lambda *a: {}["x"])
+    asked = []
+    monkeypatch.setattr(hot_watch, "watch_sources", lambda conf: asked.append(1) or [])
+    assert hot_watch.main(["--alert", "--repo", "o/r"]) == 0 and asked
+
+
+def test_a_hung_gh_call_is_an_error_not_a_hang(monkeypatch):
+    def hang(cmd, **kw):
+        raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+
+    monkeypatch.setattr(hot_watch.subprocess, "run", hang)
+    with pytest.raises(RuntimeError, match="no answer"):
+        hot_watch._gh("repos/o/r/issues")
