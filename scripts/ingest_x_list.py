@@ -28,6 +28,13 @@ with the post as `tweet_url`; a post with no article stages its own text as
 or $X_LIST_SEEN); the scan-time run merges that store with a fresh read, because a
 background tab loads only 5 to 10 posts per read. An optional launchd job runs it.
 
+It also reads the X roster (data/x_roster.json): researchers and labs whose posts are worth
+a look, whether or not they are on the list. Every collect run reads a few of them by search
+into the same store, and asks X who posted pages this site published. An account that shared
+`x_roster.promote_min_findings` such pages joins the roster at the next scan, by code. Likes
+decide nothing: ranked by likes, X returns growth accounts (measured 2026-12-28). Nothing is
+ever written to X: the roster is a file here, and Rohan's own list stays his.
+
 Skips (exit 0, one "skipped" line) under CI/GITHUB_ACTIONS, when SCAN_RUNNER is
 not `local`, and when Interceptor or its test profile is unavailable.
 
@@ -53,7 +60,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote, urljoin, urlparse
 
 import aggregate as agg
 import common as c
@@ -89,6 +96,20 @@ DEFAULTS = {
     "source_rank": 60.0,
     "max_candidates": 40,
 }
+ROSTER_DEFAULTS = {
+    "group": "x-search",  # never the list's group: `open` reuses a group's tab
+    "max_handles": 60,
+    "handles_per_search": 8,
+    "roster_searches": 2,
+    "finding_searches": 2,
+    "finding_days": 14,
+    "min_faves": 5,
+    "promote_min_findings": 2,
+    "evidence_days": 60,
+    "max_adds_per_run": 3,
+    "quiet_days": 90,
+    "news_hosts": [],
+}
 AGE_RE = re.compile(r"^(\d+)([smhd])$")
 DATE_RE = re.compile(r"^[A-Z][a-z]{2} \d{1,2}(, \d{4})?$")
 HANDLE_RE = re.compile(r"^@(\w{1,15})$")
@@ -104,6 +125,10 @@ FEED_END = (
 LIST_URL_RE = re.compile(r"^https://x\.com/i/lists/\d+$")
 OPEN_FLAGS = {"--text-only", "--full", "--json"}  # plus `--timeout <int>`; never --activate
 MIN_VERSION = (0, 16)
+SEARCH_URL_RE = re.compile(
+    r"^https://x\.com/search\?q=[A-Za-z0-9%._~-]+&src=typed_query&f=(live|top)$"
+)
+ROSTER_HANDLE_RE = re.compile(r"[A-Za-z0-9_]{1,15}")
 SEEN_KEEP_HOURS = 48
 SEEN_ENV = "X_LIST_SEEN"
 OWN_HOSTS = ("x.com", "twitter.com", "twimg.com", "x.ai")
@@ -142,8 +167,8 @@ def check_runner(env: dict | None = None) -> None:
 # --- Interceptor (read-only wrapper) ---------------------------------------
 def check_open_args(args: list[str]) -> None:
     """`open` takes only the list URL and read flags; --activate (foreground) is refused."""
-    if not args or not LIST_URL_RE.match(args[0]):
-        raise ValueError("open is limited to an https://x.com/i/lists/<id> URL")
+    if not args or not (LIST_URL_RE.match(args[0]) or SEARCH_URL_RE.fullmatch(args[0])):
+        raise ValueError("open is limited to an https://x.com/i/lists/<id> or search URL")
     rest = args[1:]
     i = 0
     while i < len(rest):
@@ -583,6 +608,163 @@ def read_list_posts(
     return list(seen.values())
 
 
+# --- The roster: who to read besides the list --------------------------------
+def roster_settings() -> dict:
+    """config.yaml `x_roster`, over ROSTER_DEFAULTS."""
+    return {**ROSTER_DEFAULTS, **((c.load_yaml(c.CONFIG_FILE) or {}).get("x_roster") or {})}
+
+
+def roster_path() -> Path:
+    return c.DATA_DIR / "x_roster.json"
+
+
+def load_roster(conf: dict) -> list[dict]:
+    """The roster's valid rows, capped: a handle goes into a search URL, so anything
+    that is not a plain handle is ignored."""
+    data = c.load_json(roster_path(), default={}) or {}
+    rows = data.get("accounts") if isinstance(data, dict) else None
+    good = [
+        r
+        for r in rows or []
+        if isinstance(r, dict) and ROSTER_HANDLE_RE.fullmatch(str(r.get("handle") or ""))
+    ]
+    return good[: int(conf["max_handles"])]
+
+
+def authors_path() -> Path:
+    """Who shared what: beside the seen store, so the 3-hourly job and the scan share it."""
+    return seen_path().with_name("_x_authors.json")
+
+
+def load_authors() -> dict:
+    data = c.load_json(authors_path(), default={}) or {}
+    data = data if isinstance(data, dict) else {}
+    return {k: v if isinstance(v := data.get(k), dict) else {} for k in ("asked", "shares")}
+
+
+def search_posts(query: str, tab_kind: str, cfg: dict, sleep: Callable[[float], None]) -> list:
+    """The first screen of one X search, read like the list: own tab, closed after."""
+    url = f"https://x.com/search?q={quote(query, safe='')}&src=typed_query&f={tab_kind}"
+    args = [url, "--text-only", "--json", "--timeout", str(int(cfg["open_timeout_ms"]))]
+    tab, _ = parse_open(interceptor("open", args, cfg))
+    try:
+        sleep(float(cfg["scroll_wait_s"]) + 1)
+        return read_articles(cfg, tab)
+    finally:
+        try:
+            interceptor("tab", ["close"], cfg, tab)
+        except Skip:
+            pass
+
+
+def read_roster(cfg: dict, conf: dict, now: datetime, sleep: Callable = time.sleep) -> list[Post]:
+    """New posts by the next few groups of roster accounts. The hour picks the groups, so
+    every account is read several times inside the 24h window and no cursor can be lost."""
+    handles = [r["handle"] for r in load_roster(conf)]
+    size = int(conf["handles_per_search"])
+    groups = [handles[i : i + size] for i in range(0, len(handles), size)]
+    per_run = min(int(conf["roster_searches"]), len(groups))
+    start = int(now.timestamp() // 10800) * per_run
+    since = (now - timedelta(hours=float(cfg["lookback_hours"]))).date().isoformat()
+    out: list[Post] = []
+    for n in range(per_run):
+        group = groups[(start + n) % len(groups)]
+        who = " OR ".join(f"from:{h}" for h in group)
+        query = f"({who}) min_faves:{int(conf['min_faves'])} since:{since} -filter:replies"
+        names = {h.lower() for h in group}  # an ad or a stray post is by someone else
+        out += [p for p in search_posts(query, "live", cfg, sleep) if p.handle.lower() in names]
+    return out
+
+
+def published_pages(conf: dict, now: datetime) -> list[str]:
+    """Keys of the pages behind recent vetted findings, newest first (never a held row).
+    Not a news outlet's page: thousands share those, and that says nothing about them."""
+    site = c.load_config()
+    news = tuple(conf["news_hosts"])
+    since = (now - timedelta(days=int(conf["finding_days"]))).date().isoformat()
+    rows = [
+        e
+        for topic in c.TOPICS
+        for e in c.load_pool(topic).get("entries", [])
+        if c.is_curated(e, site) and str(e.get("published") or "") >= since
+    ]
+    rows.sort(key=lambda e: str(e.get("published")), reverse=True)
+    links = [str(e.get("article_url") or e.get("source_url") or "") for e in rows]
+    return list(
+        dict.fromkeys(icl.url_key(u) for u in links if external(u) and not icl.host_in(u, news))
+    )
+
+
+def find_sharers(
+    cfg: dict, conf: dict, now: datetime, resolve: Callable, sleep: Callable = time.sleep
+) -> int:
+    """Ask X who posted the pages this site published, least recently asked first, and
+    record each author whose own post really links the page (an ad or a quote does not)."""
+    book = load_authors()
+    pages = sorted(published_pages(conf, now), key=lambda k: str(book["asked"].get(k) or ""))
+    found = 0
+    for key in pages[: int(conf["finding_searches"])]:
+        query = f'url:"{key}" min_faves:{int(conf["min_faves"])}'
+        posts = search_posts(query, "top", cfg, sleep)
+        book["asked"][key] = now.isoformat()
+        for p in posts:
+            links = [resolve(u) if urlparse(u).hostname == "t.co" else u for u in p.links]
+            if not p.status_id or key not in {icl.url_key(u) for u in links if u}:
+                continue
+            row = book["shares"].setdefault(p.handle.lower(), {"handle": p.handle, "pages": {}})
+            row["pages"].setdefault(key, snowflake_time(p.status_id).date().isoformat())
+            found += 1
+        c.save_json(authors_path(), book)
+    return found
+
+
+def update_roster(conf: dict, now: datetime) -> list[str]:
+    """Add accounts that shared enough published pages, most first; drop an account code
+    added that has shared none for `quiet_days`. Accounts added by hand stay."""
+    today = now.date().isoformat()
+    since = (now - timedelta(days=int(conf["evidence_days"]))).date().isoformat()
+    quiet = (now - timedelta(days=int(conf["quiet_days"]))).date().isoformat()
+    shares = load_authors()["shares"]
+    rows, notes = [], []
+    for row in load_roster(conf):
+        pages = (shares.get(row["handle"].lower()) or {}).get("pages") or {}
+        last = max([str(row.get("last_share") or ""), *map(str, pages.values())])
+        if row.get("by") == "code" and max(last, str(row.get("added") or "")) < quiet:
+            notes.append(f"dropped @{row['handle']}: shared nothing we published in {conf['quiet_days']} days")  # fmt: skip
+            continue
+        rows.append({**row, "last_share": last} if last else row)
+    have = {r["handle"].lower() for r in rows}
+    ready = []
+    for key, person in shares.items():
+        pages = sorted(k for k, day in (person.get("pages") or {}).items() if str(day) >= since)
+        handle = str(person.get("handle") or "")
+        if key in have or not ROSTER_HANDLE_RE.fullmatch(handle):
+            continue
+        if len(pages) >= int(conf["promote_min_findings"]):
+            ready.append((-len(pages), handle, pages, max(person["pages"].values())))
+    room = min(int(conf["max_adds_per_run"]), int(conf["max_handles"]) - len(rows))
+    for count, handle, pages, last in sorted(ready)[: max(room, 0)]:
+        rows.append({"handle": handle, "by": "code", "added": today, "last_share": last, "why": f"shared {-count} pages this site published", "pages": pages[:5]})  # fmt: skip
+        notes.append(f"added @{handle}: shared {-count} pages this site published")
+    if notes:
+        c.save_json(roster_path(), {"accounts": rows})
+    return notes
+
+
+def collect_roster(cfg: dict, now: datetime) -> list[Post]:
+    """The roster half of a collect run. Its failure never costs the list's posts."""
+    conf = roster_settings()
+    cfg = {**cfg, "group": conf["group"], "deadline": time.monotonic() + READ_BUDGET_S}
+    posts: list[Post] = []
+    try:
+        posts = read_roster(cfg, conf, now)
+        shares = find_sharers(cfg, conf, now, resolve_tco)
+        print(f"X roster: {len(posts)} post(s) read; {shares} share(s) of published pages found")
+    except Skip as why:
+        print(f"X roster: read cut short ({why})")
+    return posts
+
+
 def seen_path() -> Path:
     return Path(os.environ.get(SEEN_ENV) or c.DATA_DIR / "_x_list_seen.json")
 
@@ -657,6 +839,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"X list: skipped ({why})")
         return 0
     if args.collect:
+        fresh = merge_posts(fresh, collect_roster(cfg, now))
         print(f"X list: collected {len(fresh)} post(s); {len(upsert_seen(fresh, now))} held")
         return 0
     posts = merge_posts(fresh, load_seen())
@@ -666,6 +849,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         return 0
     upsert_seen(fresh, now)
+    for note in update_roster(roster_settings(), now):
+        print(f"X roster: {note}")
     added = c.add_candidates(result["candidates"], max_age=2)
     print(f"Staged {len(added)} new candidate(s) in {c.CANDIDATES_FILE.name}.")
     return 0
