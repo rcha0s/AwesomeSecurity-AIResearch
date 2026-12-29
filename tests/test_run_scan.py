@@ -614,6 +614,21 @@ def test_every_renderer_list_recomputes_trends_before_the_page_that_draws_them()
         )
 
 
+def test_the_scan_draws_the_share_image_and_the_refresh_job_does_not(monkeypatch, sandbox, capsys):
+    """Only a PR nobody merged carried it, so the public card said October 23 for two months."""
+    import generate_og as og
+
+    flow = (REPO / ".github/workflows/update.yml").read_text()
+    scan = re.search(r"^RENDERERS=\(([^)]*)\)", (REPO / "scripts/run_scan.sh").read_text(), re.M)
+    assert "generate_og" in scan.group(1).split() and "generate_og" not in flow
+    assert "':!TRENDS.md' ':!data/trends.json'" in flow  # a day passing is not drift
+    monkeypatch.setattr(og, "MONO", ())
+    with pytest.raises(OSError):
+        og.font((("/no/such/font.ttf", 0),), 12)
+    monkeypatch.setattr(og, "font", lambda *a: (_ for _ in ()).throw(OSError("no usable font")))
+    assert og.main() == 0 and "not redrawn" in capsys.readouterr().out  # never fails a scan
+
+
 def test_pre_stages_open_watch_issues_around_the_batch_cut(scan_repo):
     work, origin, env = scan_repo
     for name in ("harness_watch", "hot_watch", "select_batch", "fetch_raw"):

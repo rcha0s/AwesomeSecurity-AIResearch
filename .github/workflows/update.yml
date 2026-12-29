@@ -57,18 +57,17 @@ jobs:
           python scripts/generate_claims.py
           python scripts/trends.py
           python scripts/generate_html.py
-          python scripts/generate_og.py
           python scripts/generate_newsletter.py
           python scripts/generate_review.py
           python scripts/generate_stream.py
 
-      # docs/og.png is drawn with the runner's fonts, so it can differ from the
-      # committed card even with identical inputs. It is a pure function of the
-      # data, so it only counts as drift when something else changed.
-      - name: Discard og.png-only drift
+      # docs/og.png is drawn by the daily scan (run_scan.sh), not here. A trend also ages with
+      # the calendar, so the first run after midnight UTC always differs from what the last
+      # scan drew: on its own that is not drift, the next scan redraws it (#157).
+      - name: Discard trends-only drift
         run: |
-          if [[ -z "$(git status --porcelain -- . ':!docs/og.png')" ]]; then
-            git checkout -- docs/og.png
+          if [[ -z "$(git status --porcelain -- . ':!TRENDS.md' ':!data/trends.json')" ]]; then
+            git checkout -- TRENDS.md data/trends.json
           fi
 
       # main is branch-protected (PRs required), so the bot cannot push

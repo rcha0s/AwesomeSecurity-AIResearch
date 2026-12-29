@@ -93,13 +93,12 @@ fi
 INGESTORS=(ingest_curator_links ingest_reddit aggregate ingest_sitemap ingest_github ingest_ghsa ingest_hn ingest_conferences ingest_json_feeds ingest_youtube)
 # The X list lane reads a logged-in browser: local runner only, never the cloud.
 [[ "$RUNNER" == local ]] && INGESTORS+=(ingest_x_list)
-# No generate_og: it needs the Ubuntu fonts in /usr/share/fonts (absent on the
-# Mac and not promised in the cloud VM). update.yml's render job on main owns
-# docs/og.png.
+# generate_og draws the share image here, so it is as fresh as the page. It used to be
+# update.yml's, whose refresh PR nobody merged: the card said October 23 until December 28.
 # trends goes before generate_html, which draws data/trends.json: after it, every published
 # page carried the previous day's trends and update.yml opened a refresh PR daily (#157).
 RENDERERS=(rerank generate_site generate_claims trends generate_html
-  generate_newsletter generate_review generate_stream)
+  generate_newsletter generate_review generate_stream generate_og)
 # What a scan commits. data/ is staged with `-u` (tracked files only), so a
 # file the model invents under data/ never ships; rendered paths take new
 # files because the renderers create pages. Directories, not globs: a glob
