@@ -2813,10 +2813,18 @@
           "published": "2026-12-26",
           "note": "The README says binding to 127.0.0.1 is not a trust boundary and adds Host-header and Origin checks plus a token against DNS rebinding and cross-origin requests.",
           "source_name": "GitHub (Cy-S3c)"
+        },
+        {
+          "stance": "supports",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+          "title": "Attackers exploit unpatched CVSS 10.0 flaw in ByteDance UI-TARS MCP servers",
+          "published": "2026-12-29",
+          "note": "DNS rebinding reaches a localhost-only MCP server from a page inside the network or a malicious extension",
+          "source_name": "The Hacker News"
         }
       ],
       "first_seen": "2026-10-25",
-      "last_reviewed": "2026-12-26",
+      "last_reviewed": "2026-12-29",
       "added_on": "2026-10-25",
       "changed_on": "2026-10-25",
       "guidance": "Require authentication on local agent servers, reject requests without a JSON Content-Type, check the Origin header, and allowlist any input that reaches a shell or package manager.",
@@ -4044,10 +4052,18 @@
           "published": "2026-12-22",
           "note": "Vercel removed the skills and warned that unscanned skills can still be unsafe.",
           "source_name": "BleepingComputer"
+        },
+        {
+          "stance": "supports",
+          "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+          "title": "Hacker News recap tracks W3C and ScyllaDB breaches and malicious agent skills",
+          "published": "2026-12-28",
+          "note": "Vercel says malicious skills that received security audits were often not flagged",
+          "source_name": "The Hacker News"
         }
       ],
       "first_seen": "2026-12-23",
-      "last_reviewed": "2026-12-23",
+      "last_reviewed": "2026-12-29",
       "added_on": "2026-12-23",
       "changed_on": "2026-12-23",
       "title": "Install counts and audit badges do not show a skill is safe",

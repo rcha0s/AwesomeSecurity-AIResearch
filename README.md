@@ -12,9 +12,9 @@
 
 _Your focus areas, last 7 days: most areas matched first, then newest._
 
-1. **[StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=leaderboardcoup-fake-skills-on-skills-sh-drop-a-13b24d1b39#week)** · _AI Security · Dec 22, 2026 · 3 sources_
-2. **[MASIF extends information-flow control to multi-agent LLM systems against prompt infection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=masif-extends-information-flow-control-to-multi-e819013bf5#week)** · _AI Security · Dec 22, 2026 · 2 sources_
-3. **[OpenAI releases GPT-6.2 Cyber, a binary-analysis model limited to Daybreak Red customers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-releases-gpt-6-2-cyber-a-binary-analysis-e34a2e4fcd#week)** · _AI Security · Dec 22, 2026 · 2 sources_
+1. **[Attackers exploit unpatched CVSS 10.0 flaw in ByteDance UI-TARS MCP servers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-exploit-unpatched-cvss-10-0-flaw-in-by-ead11723b8#week)** · _AI Security · Dec 29, 2026_
+2. **[StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=leaderboardcoup-fake-skills-on-skills-sh-drop-a-13b24d1b39#week)** · _AI Security · Dec 22, 2026 · 3 sources_
+3. **[MASIF extends information-flow control to multi-agent LLM systems against prompt infection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=masif-extends-information-flow-control-to-multi-e819013bf5#week)** · _AI Security · Dec 22, 2026 · 2 sources_
 
 ## What to learn
 

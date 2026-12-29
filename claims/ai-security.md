@@ -442,7 +442,7 @@ A coding agent's local HTTP server is reachable from any webpage the user visits
 
 **Conditions —** Local servers started by agents or IDE tooling; shown on OpenCode (GHSA-632h-h47v-g4x4). Does not cover servers bound to non-loopback interfaces, which need ordinary network access control.
 
-<details><summary>Evidence (5)</summary>
+<details><summary>Evidence (6)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
@@ -451,6 +451,7 @@ A coding agent's local HTTP server is reachable from any webpage the user visits
 | supports | [Todoist MCP HTTP server lets websites edit Todoist data via DNS rebinding](https://github.com/advisories/GHSA-833v-v58w-294h) | Nov 19, 2026 |
 | supports | [CircleCI MCP server lets any webpage invoke its tools via DNS rebinding](https://github.com/advisories/GHSA-jwj7-74jh-p5c4) | Dec 9, 2026 |
 | supports | [Cy-S3c/BurpMCP-Ultra](https://github.com/Cy-S3c/BurpMCP-Ultra) | Dec 26, 2026 |
+| supports | [Attackers exploit unpatched CVSS 10.0 flaw in ByteDance UI-TARS MCP servers](https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html) | Dec 29, 2026 |
 
 </details>
 
@@ -636,12 +637,13 @@ On the skills[.]sh agent-skill directory, install counts came from an unauthenti
 
 **Conditions —** Shown on one directory (skills[.]sh) in one campaign, per vendor write-ups; does not show that every skill registry has a spoofable counter or that all audits miss malicious skills.
 
-<details><summary>Evidence (2)</summary>
+<details><summary>Evidence (3)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [Fake AI agent skills topped skills[.]sh and dropped a Windows infostealer](https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer) | Dec 22, 2026 |
 | supports | [Vercel removes 9,100 malicious AI skills stealing Windows credentials](https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/) | Dec 22, 2026 |
+| supports | [Hacker News recap tracks W3C and ScyllaDB breaches and malicious agent skills](https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html) | Dec 28, 2026 |
 
 </details>
 

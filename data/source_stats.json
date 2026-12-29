@@ -24,7 +24,7 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 50,
+    "ingested": 51,
     "curated": 6
   },
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
@@ -32,7 +32,7 @@
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 86,
+    "ingested": 88,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -40,7 +40,7 @@
     "curated": 0
   },
   "newsletter:https-www-latent-space-feed": {
-    "ingested": 16,
+    "ingested": 17,
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
@@ -108,15 +108,15 @@
     "curated": 0
   },
   "rss:https-embracethered-com-blog-index-xml": {
-    "curated": 2,
-    "ingested": 4
+    "ingested": 5,
+    "curated": 2
   },
   "rss:https-eugeneyan-com-rss": {
     "ingested": 1,
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 47,
+    "ingested": 49,
     "curated": 2
   },
   "rss:https-genai-owasp-org-feed": {
@@ -124,7 +124,7 @@
     "ingested": 2
   },
   "rss:https-github-blog-tag-github-security-lab-feed": {
-    "ingested": 6,
+    "ingested": 7,
     "curated": 0
   },
   "rss:https-googleprojectzero-blogspot-com-feeds-posts": {
@@ -228,7 +228,7 @@
     "curated": 2
   },
   "rss:https-www-darkreading-com-rss-xml": {
-    "ingested": 5,
+    "ingested": 6,
     "curated": 0
   },
   "rss:https-www-dbreunig-com-feed-xml": {
@@ -280,7 +280,7 @@
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
-    "ingested": 14,
+    "ingested": 15,
     "curated": 1
   },
   "rss:https-www-theregister-com-security-headlines-ato": {
@@ -304,7 +304,7 @@
     "curated": 0
   },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
-    "ingested": 12,
+    "ingested": 14,
     "curated": 0
   },
   "youtube:ucbuw0vvet-kb7lpj-xsnq9q": {
