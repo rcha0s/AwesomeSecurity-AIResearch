@@ -658,3 +658,337 @@ def test_collect_mode_has_the_same_local_only_refusals(sandbox, monkeypatch, cap
     monkeypatch.setattr(xl, "read_list_posts", lambda cfg, since: pytest.fail("read"))
     assert xl.main(["--collect"]) == 0
     assert "skipped" in capsys.readouterr().out
+
+
+# --- The roster (Rohan, 2026-12-28) --------------------------------------------------
+DAY = datetime(2026, 12, 28, 12, tzinfo=UTC)
+CONF = {**xl.ROSTER_DEFAULTS}
+CFG = {**xl.DEFAULTS, "group": "x-search", "scroll_wait_s": 0}
+
+
+def sid(day: datetime) -> str:
+    return str((int(day.timestamp() * 1000) - xl.TWITTER_EPOCH_MS) << 22)
+
+
+def roster(*handles, **over):
+    rows = [{"handle": h, "by": "seed", "added": "2026-12-01", **over} for h in handles]
+    common.save_json(xl.roster_path(), {"accounts": rows})
+
+
+@pytest.fixture
+def store(sandbox, monkeypatch, tmp_path):
+    monkeypatch.setenv(xl.SEEN_ENV, str(tmp_path / "clone" / "_x_list_seen.json"))
+    return tmp_path / "clone"
+
+
+def test_search_urls_are_the_only_other_page_the_lane_opens():
+    ok = "https://x.com/search?q=from%3Asimonw&src=typed_query&f=live"
+    xl.check_open_args([ok, "--text-only", "--json", "--timeout", "9"])
+    for bad in (
+        "https://x.com/compose/post",
+        "https://x.com/search?q=a&src=typed_query&f=live#x",
+        "https://x.com/search?q=a b&src=typed_query&f=live",
+        "https://x.com/search?q=a&src=typed_query&f=live\n",
+        "https://x.com.evil.example/search?q=a&src=typed_query&f=live",
+    ):
+        with pytest.raises(ValueError):
+            xl.check_open_args([bad, "--json"])
+
+
+def test_only_plain_handles_leave_the_roster_file(sandbox):
+    roster("simonw", "a OR from:evil", "x" * 16, "ok_1", "é", "tail\n")
+    assert [r["handle"] for r in xl.load_roster(CONF)] == ["simonw", "ok_1"]
+    common.save_json(xl.roster_path(), ["not", "a", "roster"])
+    assert xl.load_roster(CONF) == []
+
+
+def test_every_roster_account_is_read_within_a_day(sandbox, monkeypatch):
+    handles = [f"user{i}" for i in range(int(CONF["max_handles"]))]
+    roster(*handles)
+    asked: list[str] = []
+    monkeypatch.setattr(xl, "search_posts", lambda q, *a: asked.append(q) or [])
+    for run in range(8):  # the 3-hourly job, one day
+        xl.read_roster(CFG, CONF, DAY + timedelta(hours=3 * run))
+    assert all(any(f"from:{h} " in q or f"from:{h})" in q for q in asked) for h in handles)
+    assert len(asked) == 8 * CONF["roster_searches"]
+
+
+def test_a_roster_read_keeps_only_the_accounts_it_asked_for(sandbox, monkeypatch):
+    roster("simonw")
+    posts = [xl.Post("SimonW", "1h", "x", "1"), xl.Post("SomeAd", "1h", "buy", "2")]
+    monkeypatch.setattr(xl, "search_posts", lambda *a: posts)
+    assert [p.handle for p in xl.read_roster(CFG, CONF, DAY)] == ["SimonW"]
+
+
+def test_only_vetted_recent_findings_are_asked_about(sandbox):
+    pool = common.load_pool("ai-security")
+    good = {"needs_review": False, "scores": {"novelty": 90, "relevance": 90, "newness": 90}}
+    pool["entries"] = [
+        make_entry(id="a", source_url="https://a.example/new", article_url="https://a.example/new", published="2026-12-27", **good),
+        make_entry(id="b", source_url="https://a.example/held", article_url="https://a.example/held", published="2026-12-27", needs_review=True),
+        make_entry(id="c", source_url="https://a.example/old", article_url="https://a.example/old", published="2026-11-01", **good),
+        make_entry(id="d", source_url="https://x.com/a/status/1", article_url="https://x.com/a/status/1", published="2026-12-27", **good),
+        make_entry(id="e", source_url="https://news.example/s", article_url="https://news.example/s", published="2026-12-27", **good),
+    ]  # fmt: skip
+    common.save_pool("ai-security", pool)
+    conf = {**CONF, "news_hosts": ["news.example"]}
+    assert xl.published_pages(conf, DAY) == [xl.icl.url_key("https://a.example/new")]
+
+
+def test_a_sharer_counts_only_when_their_own_post_links_the_page(store, monkeypatch):
+    key = xl.icl.url_key("https://a.example/new")
+    monkeypatch.setattr(xl, "published_pages", lambda conf, now: [key])
+    posts = [
+        xl.Post("Finder", "1h", "x", sid(DAY), ["https://t.co/good"]),
+        xl.Post("Advert", "1h", "x", sid(DAY), ["https://t.co/ad"]),
+        xl.Post("NoLink", "1h", "x", sid(DAY)),
+    ]
+    monkeypatch.setattr(xl, "search_posts", lambda *a: posts)
+    hops = {"https://t.co/good": "https://www.a.example/new?utm_source=x", "https://t.co/ad": None}
+    for _ in range(2):  # the same page twice is one page
+        xl.find_sharers(CFG, CONF, DAY, hops.get)
+    book = xl.load_authors()
+    assert book["shares"] == {"finder": {"handle": "Finder", "pages": {key: "2026-12-28"}}}
+    assert book["asked"][key]
+
+
+def test_pages_take_turns(store, monkeypatch):
+    monkeypatch.setattr(xl, "published_pages", lambda conf, now: ["p1", "p2", "p3"])
+    asked: list[str] = []
+    monkeypatch.setattr(xl, "search_posts", lambda q, *a: asked.append(q.split('"')[1]) or [])
+    xl.find_sharers(CFG, CONF, DAY, str)
+    xl.find_sharers(CFG, CONF, DAY + timedelta(hours=3), str)
+    assert asked == ["p1", "p2", "p3", "p1"]
+
+
+def shared(**people):
+    book = {k.lower(): {"handle": k, "pages": pages} for k, pages in people.items()}
+    common.save_json(xl.authors_path(), {"asked": {}, "shares": book})
+
+
+def test_an_account_joins_after_sharing_enough_pages_we_published(store):
+    roster("simonw")
+    recent = {"p1": "2026-12-20", "p2": "2026-12-22"}
+    shared(Good=recent, simonw=recent, Once={"p1": "2026-12-20"}, Stale={"p1": "2026-09-01", "p2": "2026-12-20"})  # fmt: skip
+    assert xl.update_roster(CONF, DAY) == ["added @Good: shared 2 pages this site published"]
+    rows = {r["handle"]: r for r in xl.load_roster(CONF)}
+    assert set(rows) == {"simonw", "Good"} and rows["Good"]["by"] == "code"
+    assert "last_share" not in rows["simonw"]  # other rows stay as they were
+    assert xl.update_roster(CONF, DAY) == []  # asking twice adds nothing
+
+
+def test_joining_is_capped_and_best_first(store):
+    roster("simonw")
+    days = {f"p{i}": "2026-12-20" for i in range(5)}
+    shared(**{f"u{n}": dict(list(days.items())[: n + 2]) for n in range(4)})
+    xl.update_roster({**CONF, "max_adds_per_run": 2}, DAY)
+    assert [r["handle"] for r in xl.load_roster(CONF)] == ["simonw", "u3", "u2"]
+    xl.update_roster({**CONF, "max_handles": 3}, DAY)
+    assert len(xl.load_roster(CONF)) == 3
+
+
+def test_only_accounts_code_added_leave_and_only_when_quiet(store):
+    common.save_json(xl.roster_path(), {"accounts": [
+        {"handle": "hand", "by": "seed", "added": "2026-01-01"},
+        {"handle": "quiet", "by": "code", "added": "2026-08-01", "last_share": "2026-08-20"},
+        {"handle": "busy", "by": "code", "added": "2026-08-01"},
+    ]})  # fmt: skip
+    shared(busy={"p": "2026-12-01"})
+    assert [n.split(":")[0] for n in xl.update_roster(CONF, DAY)] == ["dropped @quiet"]
+    assert [r["handle"] for r in xl.load_roster(CONF)] == ["hand", "busy"]
+
+
+def test_a_failed_search_never_costs_the_lists_posts(store, monkeypatch, capsys):
+    _local(monkeypatch)
+    roster("simonw")
+    monkeypatch.setattr(xl, "check_version", lambda: None)
+    monkeypatch.setattr(
+        xl, "read_list_posts", lambda *a: [xl.Post("dev", "1h", "x", sid(common.utcnow()))]
+    )
+
+    def broken(*a):
+        raise xl.Skip("the browser went away")
+
+    monkeypatch.setattr(xl, "search_posts", broken)
+    assert xl.main(["--collect"]) == 0
+    out = capsys.readouterr().out
+    assert "a search failed (the browser went away)" in out and "collected 1 post(s); 1 held" in out
+    assert not common.load_json(xl.roster_path())["accounts"][0].get("last_share")  # a scan's job
+
+
+def test_a_search_uses_its_own_tab_group_and_always_closes_it(monkeypatch):
+    calls = []
+
+    def fake(verb, args, cfg, tab=None):
+        calls.append((verb, cfg["group"], tab, xl.build_command(verb, args, cfg, tab)))
+        if verb == "query":
+            raise xl.Skip("gone")
+        return json.dumps({"data": {"tabId": 7, "text": ""}})
+
+    monkeypatch.setattr(xl, "interceptor", fake)
+    with pytest.raises(xl.Skip):
+        xl.search_posts('url:"a.example/x" min_faves:5', "top", CFG, lambda s: None)
+    assert [v for v, *_ in calls] == ["open", "query", "tab"]
+    assert {g for _, g, *_ in calls} == {"x-search"} != {xl.DEFAULTS["group"]}
+
+
+def test_the_committed_roster_is_clean_and_the_session_cannot_write_it():
+    root = Path(__file__).resolve().parents[1]
+    rows = json.loads((root / "data" / "x_roster.json").read_text())["accounts"]
+    handles = [r["handle"].lower() for r in rows]
+    assert rows and len(handles) == len(set(handles))
+    assert all(xl.ROSTER_HANDLE_RE.fullmatch(r["handle"]) for r in rows)
+    lock = (root / "scripts" / "scan_containment.sh").read_text()
+    assert lock.count('"Edit(data/x_roster.json)"') == 2
+    assert "data/_x_authors.json" in (root / ".gitignore").read_text().split()
+
+
+def test_the_config_lists_news_outlets_but_no_place_research_is_published():
+    conf = common.load_yaml(Path(__file__).resolve().parents[1] / "config.yaml")["x_roster"]
+    assert set(conf) <= set(xl.ROSTER_DEFAULTS)
+    assert "thehackernews.com" in conf["news_hosts"]
+    assert not {"github.com", "openai.com", "anthropic.com", "arxiv.org"} & set(conf["news_hosts"])
+
+
+@pytest.mark.parametrize(
+    "bad", ["", '{"asked": {"p"', "[1]", '{"asked": 3, "shares": {"a": 7, "b": {"handle": 5}}}']
+)
+def test_a_broken_share_record_costs_nothing(store, monkeypatch, bad):
+    """Review of #358: half a file made every later run raise before the list's posts were kept."""
+    _local(monkeypatch)
+    roster("simonw")
+    xl.authors_path().parent.mkdir(parents=True, exist_ok=True)
+    xl.authors_path().write_text(bad)
+    monkeypatch.setattr(xl, "check_version", lambda: None)
+    post = xl.Post("dev", "1h", "New MCP server prompt injection exploit", sid(common.utcnow()))
+    monkeypatch.setattr(xl, "read_list_posts", lambda *a: [post])
+    monkeypatch.setattr(xl, "search_posts", lambda *a: [])
+    monkeypatch.setattr(xl, "published_pages", lambda conf, now: ["p1"])
+    assert xl.main(["--collect"]) == 0
+    assert [p.handle for p in xl.load_seen()] == ["dev"]
+    assert xl.load_authors()["asked"]["p1"] and not xl.load_authors()["shares"]
+    xl.authors_path().write_text(bad)
+    assert xl.main([]) == 0
+    assert [x["author"] for x in common.load_candidates()] == ["@dev"]
+
+
+def test_a_scan_stages_its_posts_even_when_the_roster_file_is_broken(store, monkeypatch, capsys):
+    _local(monkeypatch)
+    xl.roster_path().write_text('{"accounts": [')
+    monkeypatch.setattr(xl, "check_version", lambda: None)
+    post = xl.Post("dev", "1h", "New MCP server prompt injection exploit", sid(common.utcnow()))
+    monkeypatch.setattr(xl, "read_list_posts", lambda *a: [post])
+    assert xl.main([]) == 0
+    assert len(common.load_candidates()) == 1
+    assert "X roster: WARNING not updated" in capsys.readouterr().out
+    assert xl.roster_path().read_text() == '{"accounts": ['  # never overwritten
+
+
+def test_a_backfill_leaves_the_roster_alone(store, monkeypatch):
+    roster("simonw")
+    shared(Good={"p1": "2026-12-20", "p2": "2026-12-22"})
+    monkeypatch.setattr(common, "backfill_window", lambda: ("a", "b"))
+    xl.refresh_roster(DAY)
+    assert len(xl.load_roster(CONF)) == 1
+    monkeypatch.setattr(common, "backfill_window", lambda: None)
+    xl.refresh_roster(DAY)
+    assert len(xl.load_roster(CONF)) == 2
+
+
+def test_an_account_code_added_earns_no_extra_trust(sandbox):
+    """Two posts with five likes each are enough to join, so joining must buy nothing: no
+    list exemption, no weight in the arguments, never an independent outlet."""
+    import newsworthy as nw
+
+    common.save_json(xl.roster_path(), {"accounts": [{"handle": "Puppet", "by": "code"}, {"handle": "simonw", "by": "seed"}, {"handle": "odd"}]})  # fmt: skip
+    cfg = {**xl.DEFAULTS, "vouched": xl.vouched()}
+    assert cfg["vouched"] == {"simonw"}  # an unlabelled row counts as unproven
+    link = "https://evil.example/rce"
+
+    def staged(handle, from_roster):
+        post = xl.Post(handle, "1h", "Critical RCE exploited", sid(DAY), [link], roster=from_roster)
+        return xl.candidate(post, link, rules(), cfg)
+
+    puppet = staged("Puppet", True)
+    assert (puppet["discovered_via"], puppet["source_id"]) == ("x-roster", "x-roster:posts")
+    assert puppet["source_rank"] == xl.UNPROVEN_RANK < 55
+    assert nw.publisher(puppet) in nw.NON_INDEPENDENT
+    assert staged("Dropped", True)["discovered_via"] == "x-roster"  # left the file since
+    for trusted in (staged("simonw", True), staged("Puppet", False)):  # seeded; on the list too
+        assert trusted["discovered_via"] == "x-list" and trusted["source_rank"] == 60
+        assert nw.publisher(trusted) == "evil.example"
+
+
+def test_a_post_seen_on_the_list_is_the_lists_whoever_read_it_first():
+    a, b = xl.Post("x", "1h", "t", "1", roster=True), xl.Post("x", "1h", "t", "1")
+    assert [p.roster for p in xl.merge_posts([a], [b])] == [False]
+    assert [p.roster for p in xl.merge_posts([b], [a])] == [False]
+    assert [p.roster for p in xl.merge_posts([a])] == [True]
+
+
+def test_the_store_survives_a_field_this_version_does_not_know(store):
+    row = {"handle": "a", "age": "1h", "text": "t", "status_id": sid(DAY), "links": [], "later": 1}
+    common.save_json(xl.seen_path(), [row])
+    assert xl.load_seen()[0].handle == "a"
+
+
+def test_an_account_removed_by_hand_stays_removed(store):
+    keep = {"handle": "@typo", "note": "kept as written"}
+    common.save_json(xl.roster_path(), {"accounts": [keep], "removed": ["@Spammer"]})
+    pages = {"p1": "2026-12-20", "p2": "2026-12-22"}
+    shared(spammer=pages, Good=pages)
+    assert xl.update_roster(CONF, DAY) == ["added @Good: shared 2 pages this site published"]
+    data = common.load_json(xl.roster_path())
+    assert data["accounts"][0] == keep and data["removed"] == ["@Spammer"]
+
+
+def test_one_failed_search_costs_only_itself(store, monkeypatch):
+    roster(*[f"u{i}" for i in range(16)])
+    calls = []
+
+    def flaky(q, *a):
+        calls.append(q)
+        if len(calls) % 2:
+            raise xl.Skip("timed out")
+        return [xl.Post("u0", "1h", "x", "1"), xl.Post("u8", "1h", "x", "2")]
+
+    monkeypatch.setattr(xl, "search_posts", flaky)
+    got = xl.read_roster(CFG, CONF, DAY)
+    assert len(got) == 1 and got[0].roster
+    monkeypatch.setattr(xl, "published_pages", lambda conf, now: ["p1", "p2", "p3"])
+    calls.clear()
+    xl.find_sharers(CFG, CONF, DAY, str)
+    xl.find_sharers(CFG, CONF, DAY + timedelta(hours=3), str)
+    assert ['"p3"' in q for q in calls] == [False, False, True, False]  # p1 failed, p3 still asked
+
+
+def test_a_blind_roster_read_is_said_out_loud(sandbox, monkeypatch, capsys):
+    roster("simonw")
+    monkeypatch.setattr(xl, "search_posts", lambda *a: [])
+    xl.read_roster(CFG, CONF, DAY)
+    assert "X roster: WARNING 1 search(es) read no post" in capsys.readouterr().out
+
+
+def test_a_page_address_cannot_change_the_search():
+    news = ("news.example",)
+    assert xl.askable("https://a.example/x", news)
+    for bad in ('https://a.example/x" OR from:evil', "https://a.example/a b", "https://[bad", "https://news.example/x"):  # fmt: skip
+        assert not xl.askable(bad, news)
+
+
+def test_an_unreadable_roster_file_trusts_nobody(sandbox):
+    xl.roster_path().write_text('{"accounts": [')
+    assert xl.vouched() == frozenset()
+
+
+def test_a_removed_account_is_not_read_even_when_a_merge_kept_its_row(sandbox):
+    rows = [{"handle": "Spammer", "by": "code"}, {"handle": "simonw", "by": "seed"}]
+    common.save_json(xl.roster_path(), {"accounts": rows, "removed": ["spammer"]})
+    assert [r["handle"] for r in xl.load_roster(CONF)] == ["simonw"]
+
+
+def test_a_page_not_asked_for_want_of_time_goes_first_next_run(store, monkeypatch):
+    monkeypatch.setattr(xl, "published_pages", lambda conf, now: ["p1"])
+    monkeypatch.setattr(xl, "search_posts", lambda *a: [])
+    xl.find_sharers({**CFG, "deadline": 0}, CONF, DAY, str)
+    assert not xl.load_authors()["asked"]

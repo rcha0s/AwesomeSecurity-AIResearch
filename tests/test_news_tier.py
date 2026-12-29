@@ -145,6 +145,18 @@ def test_a_story_gets_one_brief_and_its_copies_are_its_coverage(sandbox):
     assert len(parked) == 2 and all(x["batch_same_story_as"] == brief["id"] for x in parked)
 
 
+def test_a_roster_copy_never_costs_an_outlet_its_brief_or_adds_a_source(sandbox):
+    """Review of #358: the X copy (rank 50) led the group, and the outlet's was parked."""
+    outlet = news("o1", "Critical RCE in WidgetCorp gateway exploited", "outlet", 49.0)
+    copy = {**outlet, "id": "r1", "source_url": "https://evil.example/x", "article_url": "https://evil.example/x",
+            "discovered_via": "x-roster", "source_id": "x-roster:posts", "source_rank": 50}  # fmt: skip
+    batch, news_tier, _ = tiers([*flood(), outlet, copy], batch_news_min_rank=30)
+    brief = next(x for x in news_tier if x["id"] == "no1")
+    assert "evil.example" not in json.dumps(brief["batch_news"])
+    assert "r1" not in {x["id"] for x in news_tier}
+    assert not any(x["id"] == "r1" and x.get("batch_priority") for x in batch)
+
+
 def test_a_story_the_ledger_holds_never_takes_a_news_slot(sandbox):
     held = [{"title": "GitLabber critical RCE patched", "published": "2026-07-13"}]
     held += [{"title": "PhpCore critical RCE patched", "published": "2026-07-13"}]

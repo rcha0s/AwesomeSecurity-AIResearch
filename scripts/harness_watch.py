@@ -59,7 +59,6 @@ import aggregate as agg
 import common as c
 import hot_incidents as hot
 import hot_watch as hw
-import ingest_curator_links as icl
 import ingest_sitemap as ism
 import requests
 import select_batch as sb
@@ -586,7 +585,8 @@ LINK_LINE = re.compile(r"^- Link: <?(https://[^\s<>]+)>?$", re.M)  # the first a
 SOURCE_LINE = re.compile(r"^- Source: (.*?)(?:, (\d{4}-\d{2}-\d{2}))?\n- Link: ", re.M)
 MISSED = "Missed lab post: "
 TITLE_PREFIX = re.compile(rf"^(?:Harness: |{MISSED})")
-UNDATED_HOSTS = ("github.com", "huggingface.co")  # a repo or Space page carries no post date
+# A repo or Space page carries no post date; the same hosts' blogs do.
+UNDATED_RE = re.compile(r"https://(github\.com|huggingface\.co/spaces)/")
 STAGE_AGE_DAYS = 14  # a new repo or Space is alerted up to 10 days after it was created
 FALLBACK_LABEL = "air.agents"  # the router label of a link no keyword class matched
 
@@ -680,7 +680,7 @@ def stage(rows: list[dict], held: dict[str, str], days: int) -> tuple[int, int]:
     new = [issue_candidate(r, rules) for key, r in open_.items() if key not in tagged]
     # A page older than the scan window is refused by fetch_raw.py, so staging it would
     # only take a slot from a readable one every day.
-    pages = [x for x in new if icl.host_in(x["source_url"], UNDATED_HOSTS)]
+    pages = [x for x in new if UNDATED_RE.match(x["source_url"])]
     posts = [x for x in new if x not in pages]
     added = c.add_candidates(pages, max_age=STAGE_AGE_DAYS) + c.add_candidates(posts)
     return len(added), len(tagged)

@@ -292,3 +292,12 @@ def test_rebuild_refuses_an_invalid_claim_ledger(tmp_path, monkeypatch):
         assert "claim ledger" in str(e)
     else:
         raise AssertionError("an invalid merged ledger must be refused")
+
+
+def test_two_scans_that_add_the_same_x_account_leave_it_once():
+
+    base = {"accounts": [{"handle": "simonw", "by": "seed"}]}
+    ours = {"accounts": [*base["accounts"], {"handle": "New", "by": "code", "added": "2026-12-28"}]}
+    theirs = {"accounts": [*base["accounts"], {"handle": "New", "by": "code", "added": "2026-12-29"}, {"handle": "Two", "by": "code"}]}  # fmt: skip
+    merged = rb.merge3(base, ours, theirs)
+    assert sorted(r["handle"] for r in merged["accounts"]) == ["New", "Two", "simonw"]

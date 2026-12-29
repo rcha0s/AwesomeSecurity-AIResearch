@@ -698,6 +698,24 @@ x_list:                   # ingest_x_list.py: Rohan's X list, local runner only 
   source_rank: 60         # a list post is a pointer, below the 70 of a curated link
   max_candidates: 40      # most posts staged per run
 
+x_roster:                 # data/x_roster.json: researchers and labs read by search, by the 3-hourly X job
+  max_handles: 60
+  handles_per_search: 8
+  roster_searches: 2      # groups read per run; every account is read a few times a day
+  finding_searches: 2     # published pages per run to ask X "who posted this?"
+  finding_days: 14        # only pages published this recently
+  min_faves: 5            # noise floor for both searches; never a ranking
+  promote_min_findings: 2 # different published pages an account must have shared to join
+  evidence_days: 60       # ... within this many days
+  max_adds_per_run: 3
+  quiet_days: 90          # an account code added leaves after sharing nothing for this long
+  # A shared news article says nothing about who shared it. Listed here, not read from the
+  # registry's `track: news`, which also covers OpenAI, Anthropic and github.com.
+  news_hosts: [thehackernews.com, bleepingcomputer.com, securityweek.com, darkreading.com,
+    theregister.com, arstechnica.com, wired.com, helpnetsecurity.com, therecord.media,
+    techcrunch.com, cyberscoop.com, theverge.com, reuters.com, bloomberg.com, cnn.com,
+    nytimes.com, wsj.com, infosecurity-magazine.com, cybersecuritynews.com, venturebeat.com]
+
 budget:
   monthly_cap_usd: 600        # Rohan 2026-10-23: don't worry about budget for now
                               # (was 100, Rohan 2026-10-19); null = every run skips LLM work

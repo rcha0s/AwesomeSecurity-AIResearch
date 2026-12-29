@@ -53,3 +53,4 @@ data/_readability_outcomes.md
 .env.*
 !.env.example
 data/_x_list_seen.json
+data/_x_authors.json

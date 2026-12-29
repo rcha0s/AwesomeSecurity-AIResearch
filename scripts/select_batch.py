@@ -159,6 +159,7 @@ OWN_CLASS = (
     "curator",
     "reddit",
     "x",
+    "x-roster",  # not "x": the slot batch_class_min keeps is for Rohan's own list
 )
 
 
@@ -864,7 +865,9 @@ def select_tiers(
     watched = watch_lane([x for x in open_ if id(x) not in taken], watch_max)
     watch_ids = {id(x) for x in watched}
     lane = lane + watched
-    eff_max = min(size - len(stories) - len(lane), max(0, int(setting(conf, "batch_eff_max"))))
+    eff_max = min(
+        size - len(stories) - len(lane) - kept, max(0, int(setting(conf, "batch_eff_max")))
+    )
     taken = {id(x) for x in lane}
     effs = eff_lane(
         [x for x in open_ if id(x) not in taken], conf, eff_max,

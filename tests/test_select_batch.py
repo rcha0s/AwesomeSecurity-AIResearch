@@ -490,7 +490,7 @@ def test_the_watch_lane_leaves_the_guaranteed_class_slots(table):
         for n in range(4)
     ]
     post = _cand(id="x1", title="A post", source_url="https://p.example/1", discovered_via="x-list", source_id="x:list", source_rank=1)  # fmt: skip
-    settings = conf(3, 0, batch_watch_max=3, batch_class_min={"x": 1})
+    settings = conf(3, 0, batch_watch_max=3, batch_class_min={"x": 1}, batch_eff_max=3, batch_eff_terms=["quiet"])  # fmt: skip
     batch, _ = select_batch.select([*watch, post], settings, table)
     assert "x1" in {x["id"] for x in batch} and len(batch) == 3
 

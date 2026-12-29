@@ -433,7 +433,7 @@ def test_a_post_too_old_for_the_scan_to_read_is_not_staged(sandbox, monkeypatch)
         row = issue(n, url)
         return {**row, "body": hw.SOURCE_LINE.sub(f"- Source: S, {old}\n- Link: ", row["body"])}
 
-    rows = [dated(1, "https://a.example/post"), dated(2, "https://github.com/o/tool")]
+    rows = [dated(1, "https://a.example/post"), dated(2, "https://github.com/o/tool"), dated(3, "https://github.blog/x"), dated(4, "https://huggingface.co/blog/x")]  # fmt: skip
     assert hw.stage(rows, {}, 6) == (1, 0)
     assert [x["source_url"] for x in c.load_candidates()] == ["https://github.com/o/tool"]
 
