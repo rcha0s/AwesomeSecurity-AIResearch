@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import json
+from datetime import timedelta
 
 import common
 import generate_html
@@ -614,3 +615,50 @@ def test_add_refuses_a_new_id_for_an_incident_already_on_top(sandbox, tmp_path):
 
 def test_the_committed_file_has_one_entry_per_incident():
     assert hot.shared_cve_problems(COMMITTED) == []
+
+
+# --- every hot-incident issue gets an outcome (Rohan, 2026-12-28) -------------------
+def hot_issue(n, cves=("CVE-2026-1111",), days_old=1, slug="a", reasons=("exploited", "wide-coverage")):  # fmt: skip
+    item = {
+        "keys": ["url-0123456789abcdef"],
+        "reasons": list(reasons),
+        "cves": list(cves),
+        "copies": [
+            {"title": f"Flaw {slug}: under attack", "url": f"https://{h}.example/{slug}"}
+            for h in ("one", "two", "three")
+        ],
+    }
+    created = (common.utcnow() - timedelta(days=days_old)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"n": n, "title": "Hot incident: x", "created": created, "body": hot_watch.issue_body(item)}  # fmt: skip
+
+
+def test_a_hot_issue_closes_when_written_up_or_aged_out():
+    done = {"name": "Alpha", "cves": ["CVE-2026-1111"], "sources": []}
+    by_page = {"name": "Beta", "cves": [], "sources": [{"url": "https://two.example/b"}]}
+    rows = [
+        hot_issue(1),
+        hot_issue(2, cves=(), slug="b"),
+        hot_issue(3, cves=("CVE-2026-9",), slug="c"),
+        hot_issue(4, cves=("CVE-2026-8",), slug="d", days_old=8),
+    ]
+    got = {n: ok for n, ok, _ in hot_watch.settled(rows, [done, by_page], 6)}
+    assert got == {1: True, 2: True, 4: False}
+
+
+def test_an_open_hot_issue_becomes_a_flag_the_session_can_write_from(sandbox):
+    path = common.DATA_DIR / select_batch.HOT_FLAGS_NAME
+    flagged = {"id": "own", "title": "CVE-2026-2222 is everywhere", "url": "https://one.example/z"}
+    common.save_json(path, [flagged])
+    rows = [
+        hot_issue(1),
+        hot_issue(2, cves=("CVE-2026-2222",), slug="b"),  # the batch flagged it already
+        hot_issue(3, cves=("CVE-2026-3333",), slug="c", days_old=9),  # aged out
+        hot_issue(4, cves=("CVE-2026-1111",), slug="a"),  # the same pages as #1
+    ]
+    assert hot_watch.stage(rows, [], 6) == 1
+    flag = hot.scan_flags()[-1]
+    assert flag["id"] == "issue-1" and flag["reasons"] == ["exploited", "wide-coverage"]
+    assert [r["id"] for r in flag["read"]] == [f"hot-issue-1-{i}" for i in (1, 2, 3)]
+    entry = {"id": "x", "flag": "issue-1", "bar": ["exploited", "wide-coverage"], "cves": [],
+             "sources": [{"name": "Two", "url": "https://two.example/a"}]}  # fmt: skip
+    assert hot.add_problems(entry, [], hot.scan_flags(), "2026-12-28") == []

@@ -592,3 +592,52 @@ def test_post_does_not_count_archived_entries_rerank_restored(scan_repo):
     assert res.returncode == 0, res.stderr + (work / "data/_scan.log").read_text()
     rows = [(r["kind"], r["stories"]) for r in ledger_rows(origin)]
     assert rows == [("reserve", 0), ("done", 1)]
+
+
+def test_every_renderer_list_recomputes_trends_before_the_page_that_draws_them():
+    """The page carried the previous day's trends, so update.yml opened a refresh PR after
+    every scan and #157 sat open for two months."""
+    import rebuild_pr
+
+    scan = re.search(r"^RENDERERS=\(([^)]*)\)", (REPO / "scripts/run_scan.sh").read_text(), re.M)
+    flow = (REPO / ".github/workflows/update.yml").read_text()
+    for names in (
+        scan.group(1).split(),
+        list(rebuild_pr.RENDERERS),
+        re.findall(r"python scripts/(\w+)\.py", flow),
+    ):
+        assert (
+            names.index("trends")
+            < names.index("generate_html")
+            < names.index("generate_newsletter")
+        )
+
+
+def test_pre_stages_open_watch_issues_around_the_batch_cut(scan_repo):
+    work, origin, env = scan_repo
+    for name in ("harness_watch", "hot_watch", "select_batch", "fetch_raw"):
+        (work / "scripts" / f"{name}.py").write_text(
+            f"import sys\nprint('CALL {name}', *sys.argv[1:])\nsys.exit({int(name == 'hot_watch')})\n"
+        )
+    open_budget(work, monthly_cap_usd="10.0", usd_per_story="0.25")
+    res = run_scan(work, env, "pre", SCAN_RUN_ID="C1")
+    assert res.returncode == 0, res.stderr  # a watch that fails never fails the scan
+    calls = [ln.split()[1:] for ln in res.stdout.splitlines() if ln.startswith("CALL ")]
+    assert [c[0] for c in calls] == ["harness_watch", "select_batch", "hot_watch", "fetch_raw"]
+    assert calls[0][1:3] == ["--stage", "--repo"]
+
+
+@pytest.mark.parametrize("numbers, patched", [("", 0), ("157", 1)])
+def test_a_bot_pr_with_nothing_left_is_closed(scan_repo, tmp_path, numbers, patched):
+    work, _, env = scan_repo
+    (tmp_path / "bin" / "gh").write_text(
+        '#!/bin/sh\necho "$*" >> "$GH_LOG"\ncase "$*" in *"pulls?state=open"*) echo "$NUMS";; esac\n'
+    )
+    res = subprocess.run(
+        ["/bin/bash", "scripts/close_bot_pr.sh", "chore/render-refresh", "why"],
+        cwd=work, env={**env, "NUMS": numbers, "GITHUB_REPOSITORY": "o/r"}, capture_output=True, text=True,
+    )  # fmt: skip
+    assert res.returncode == 0, res.stderr
+    log = gh_calls(env)
+    assert log.count("-X PATCH repos/o/r/pulls/157 -f state=closed") == patched
+    assert 'select(.user.login == "github-actions[bot]")' in log

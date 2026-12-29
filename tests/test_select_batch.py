@@ -465,3 +465,27 @@ def test_settled_count_reads_the_code_owned_record():
         {"action": "rejected", "candidate_id": "d", "reason": "r"},
     ]
     assert story_ledger.settled_count(story_ledger.outcomes_record(outs)) == 2
+
+
+# --- open watch issues (harness_watch.py --stage) -----------------------------------
+def test_open_issue_links_get_their_own_slots_oldest_first(table):
+    crowd = cands(12, source_rank=95)
+    weak = [
+        _cand(id=f"w{n}", title=f"Quiet harness note {n}", source_url=f"https://w.example/{n}",
+              source_rank=1, watch_issue=n)
+        for n in (30, 10, 20)
+    ]  # fmt: skip
+    batch, _ = select_batch.select(crowd + weak, conf(4, 0, batch_watch_max=2), table)
+    lane = [x for x in batch if x.get("batch_priority") == "watch"]
+    assert [x["id"] for x in lane] == ["w10", "w20"] and len(batch) == 4
+    off, _ = select_batch.select(crowd + weak, conf(4, 0), table)
+    assert not any(x.get("batch_priority") == "watch" for x in off)
+
+
+def test_a_watch_link_dropped_only_as_a_catch_all_is_let_back_in():
+    drop = [
+        {"id": "a", "watch_issue": 1, "prefilter": {"reason": "catch-all:no-marker"}},
+        {"id": "b", "watch_issue": 2, "prefilter": {"reason": "denylist"}},
+        {"id": "c", "prefilter": {"reason": "catch-all:no-marker"}},
+    ]
+    assert [x["id"] for x in select_batch.watch_rescue(drop)] == ["a"]

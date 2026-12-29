@@ -683,6 +683,35 @@ likes are cheap to get and the daily cap is shared. Caps: `harness_watch_max` a 
 list (a new medium-tier feed sinks below the rank floor otherwise), or an org login.
 Tests fake `gh` from what it prints (raw `@json` lines, not quoted ones: 2026-12-08 hotfix).
 
+### Every watch issue gets an outcome (Rohan, 2026-12-28)
+
+The two watches opened issues and nothing read or closed them: 38 were open, the oldest from
+2026-11-20, and 23 of those were already on the site. Now code settles each one:
+
+- **The scan reads them.** `run_scan.sh pre` calls `harness_watch.py --stage` after the
+  ingestors: each open `harness-radar` issue's link becomes a candidate tagged `watch_issue`
+  (or tags the copy an ingestor already staged), and `select_batch.watch_lane` gives the
+  oldest `batch_watch_max` their own slots after the lab lane. After the batch cut it calls
+  `hot_watch.py --stage`, which adds each open `hot-incident` issue nobody has written up to
+  `data/_scan_hot.json` as flag `issue-<n>`, so the session's hot step (6b) can write it. A
+  backfill skips both, and a GitHub failure never fails the scan.
+- **The watches close them.** Every `--alert` run (harness every 3 hours, hot hourly) first
+  closes what is settled, with the reason as a comment: *completed* when the pools, archive or
+  story ledger hold the link (the comment says when it is held in REVIEW.md), or when
+  `data/hot_incidents.json` covers the incident (a shared CVE, source page or name); *not
+  planned* after `limits.watch_issue_days` (6) when no scan kept it. At most 30 closes a run.
+  `--resolve --dry-run --repo owner/name` lists what would close.
+- **Only the Actions bot's issues.** The repo is public, so `hot_watch.bot_issues` checks the
+  author as well as the label: a person's issue is never read, staged or closed by this.
+- **Bot PRs close themselves too** (`scripts/close_bot_pr.sh`). `update.yml` closes the
+  render-refresh PR when main has no drift left, and `source-scout.yml` opens its PR only when
+  a publisher is proposed and closes it when none is. #157 stayed open for two months because
+  `trends.py` ran after `generate_html.py`, so every scan published the previous day's trends
+  and the refresh came back daily: **run `trends` before `generate_html`** in every renderer
+  list (a test holds the three lists to it).
+- Not covered: nothing accepts a scout proposal on its own. Registering a source also makes its
+  host acceptable as claim evidence, so that stays a reviewed `add_source.py` PR.
+
 ## Daily automation (unattended scan -> PR)
 
 One entrypoint, two runners (the Mac's is the one in use; the cloud routine is paused). Both run the `/daily-scan` skill

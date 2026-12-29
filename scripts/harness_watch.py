@@ -18,8 +18,14 @@ module's own fetchers only, never read from a feed.
 With --alert, each new post opens one GitHub issue labelled `harness-radar` (at most
 `harness_watch_max` a run and `harness_watch_daily_max` in 24 hours), so Rohan is notified within hours. One issue per post: its body
 carries a key built from the post's URL, and a URL already in any harness-radar issue (open
-or closed) never opens a second. The next daily scan ingests and analyzes the post (not a
-Space: scans read none); nothing is written to the pools or the site here.
+or closed) never opens a second. Nothing is written to the pools or the site here.
+
+Every issue gets an outcome (Rohan, 2026-12-28: "why are these just being dumped in there and
+nothing happening about it?"). The scan's `pre` runs --stage: each open issue's link joins the
+candidates tagged `watch_issue`, and select_batch.py gives those their own slots
+(`batch_watch_max`), so the session judges them. This job then closes an issue when the
+pipeline holds its link, or as "not planned" after `watch_issue_days` when no scan kept it.
+Only issues the Actions bot opened are read or closed (`hot_watch.bot_issues`).
 
 It also checks that no Anthropic or OpenAI research post was missed (Rohan, 2026-12-26:
 "never miss them"): `lab_candidates` reads those labs' own listings and any research post
@@ -33,7 +39,9 @@ failure shows in Actions.
 
 Usage:
     python scripts/harness_watch.py            # print what is new
-    python scripts/harness_watch.py --alert    # ...and open an issue for each
+    python scripts/harness_watch.py --alert    # ...and open an issue for each; close the settled
+    python scripts/harness_watch.py --resolve [--dry-run]  # only close (or list) the settled
+    python scripts/harness_watch.py --stage    # stage the open issues' links for this scan
 """
 
 from __future__ import annotations
@@ -479,14 +487,13 @@ def held_urls() -> set[str]:
 
 
 def _next_step(item: dict) -> str:
-    if item.get("missed"):
-        return "Add it with /add-resource; scans stop looking for it a week after it was published."
+    out = (
+        "The next daily scan reads and judges it. This issue closes itself with the outcome:"
+        " in the pipeline, or not kept."
+    )
     if item.get("space"):
-        return (
-            "Scans do not read Spaces. If it is worth keeping, add it with /add-resource, or as a"
-            " standing resource (data/resources.json)."
-        )
-    return "The next daily scan ingests it. To read it first, open the link."
+        out += " A Space worth keeping for good belongs in data/resources.json."
+    return out
 
 
 def issue_body(item: dict) -> str:
@@ -579,12 +586,134 @@ def alert(
     return opened
 
 
+# --- closing what was opened ------------------------------------------------------
+LINK_LINE = re.compile(r"^- Link: <?(https://[^\s<>]+)>?$", re.M)  # the first alerts had no <>
+SOURCE_LINE = re.compile(r"^- Source: (.*?)(?:, (\d{4}-\d{2}-\d{2}))?$", re.M)
+TITLE_PREFIX = re.compile(r"^(?:Harness|Missed lab post): ")
+STAGE_AGE_DAYS = 14  # a new repo or Space is alerted up to 10 days after it was created
+FALLBACK_LABEL = "air.agents"  # the router label of a link no keyword class matched
+
+
+def held_where() -> dict[str, str]:
+    """ident(url) -> what the pipeline did with it, for every link `held_urls` knows."""
+    out = {ident(u): "A daily scan read it and filed it under a story it already covers." for u in held_urls()}  # fmt: skip
+    rows = [(e, False) for e in c.load_json(c.ARCHIVE_FILE, default=[]) or []]
+    rows += [(e, True) for e in c.all_pool_entries()]
+    for entry, live in rows:
+        if not isinstance(entry, dict):
+            continue
+        held = " It is held in REVIEW.md, below the bar for the front page." if live and entry.get("needs_review") else ""  # fmt: skip
+        for key in ("source_url", "article_url"):
+            if entry.get(key):
+                out[ident(str(entry[key]))] = f"In the pipeline as: {inert(entry.get('title'))}.{held}"  # fmt: skip
+    return out
+
+
+def issue_link(row: dict) -> str:
+    """The link in an issue this module wrote, or "" when there is none it would accept."""
+    found = LINK_LINE.search(row["body"])
+    return found.group(1) if found and link_ok(found.group(1)) else ""
+
+
+def settled(rows: list[dict], held: dict[str, str], days: int) -> list[tuple[int, bool, str]]:
+    """(number, done, why) for every open issue that is finished, one way or the other."""
+    out = []
+    for row in rows:
+        url = issue_link(row)
+        if url and ident(url) in held:
+            out.append((row["n"], True, held[ident(url)]))
+        elif hw.issue_age_days(row) >= days:
+            out.append((row["n"], False, f"No daily scan kept this in {days} days, so it is closed. Reopening does not re-queue it; add it with /add-resource."))  # fmt: skip
+    return out
+
+
+def issue_candidate(row: dict, rules: dict) -> dict:
+    """An open issue's link in the shape every ingestor stages."""
+    url = issue_link(row)
+    title = TITLE_PREFIX.sub("", row["title"])
+    source = SOURCE_LINE.search(row["body"])
+    published = source.group(2) if source else None
+    label = agg.classify_domain(title, rules, []) or FALLBACK_LABEL
+    return {
+        "id": c.make_id(title, c.normalize_url(url)),
+        "discovered_via": "harness-watch",
+        "title": title,
+        "source_name": source.group(1) if source else "Harness watch",
+        "source_type": "Harness watch",
+        "source_url": url,
+        "article_url": url,
+        "tweet_url": None,
+        "author": None,
+        "published": published,
+        "date": published[:7] if published else None,
+        "excerpt": title,
+        "raw_path": None,
+        **agg.guess_fields(title, label, rules, topic="ai-research"),
+        "source_id": None,
+        "source_rank": None,
+        "source_topics": [],
+        "retrieved_at": c.utcnow_iso(),
+        "watch_issue": row["n"],
+    }
+
+
+def stage(rows: list[dict], held: dict[str, str], days: int) -> tuple[int, int]:
+    """(links staged, already-staged candidates tagged). An open issue whose link an ingestor
+    staged this run tags that candidate instead of adding a copy, so it takes a watch slot
+    rather than sinking below the cut again. Run by `run_scan.sh pre` after the ingestors."""
+    rules = c.load_yaml(c.SOURCES_FILE)["classification"]
+    open_ = {
+        ident(issue_link(r)): r
+        for r in rows
+        if issue_link(r) and ident(issue_link(r)) not in held and hw.issue_age_days(r) < days
+    }
+    candidates = c.load_candidates()
+    tagged: set[str] = set()
+    for cand in candidates:
+        key = ident(str(cand.get("article_url") or cand.get("source_url") or ""))
+        if key in open_ and key not in tagged:
+            cand["watch_issue"] = open_[key]["n"]
+            tagged.add(key)
+    if tagged:
+        c.save_candidates(candidates)
+    new = [issue_candidate(r, rules) for key, r in open_.items() if key not in tagged]
+    return len(c.add_candidates(new, max_age=STAGE_AGE_DAYS)), len(tagged)
+
+
+def issue_command(args: argparse.Namespace, repo: str, conf: c.Config) -> int:
+    """--stage or --resolve: the two commands that read the open issues."""
+    rows = hw.bot_issues(repo, LABEL)
+    held = held_where()
+    if args.stage:
+        added, tagged = stage(rows, held, hw.issue_days(conf))
+        print(f"harness watch: {len(rows)} open issue(s); {added} link(s) staged, {tagged} already staged")  # fmt: skip
+        return 0
+    closed = hw.close_issues(repo, settled(rows, held, hw.issue_days(conf)), args.dry_run)
+    print(f"harness watch: closed {closed} of {len(rows)} open issue(s)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--alert", action="store_true", help="open a GitHub issue for each")
+    ap.add_argument("--resolve", action="store_true", help="only close the settled issues")
+    ap.add_argument("--stage", action="store_true", help="stage the open issues' links")
+    ap.add_argument("--dry-run", action="store_true", help="with --resolve: list, close nothing")
     ap.add_argument("--repo", default="", help="owner/name (default: GITHUB_REPOSITORY)")
     args = ap.parse_args(argv)
     conf = c.load_config()
+    repo = args.repo or os.environ.get("GITHUB_REPOSITORY", "")
+    if (args.alert or args.resolve or args.stage) and not hw.REPO_RE.fullmatch(repo):
+        print("harness watch: --repo owner/name (or GITHUB_REPOSITORY) is needed")
+        return 2
+    if args.resolve or args.stage:
+        return issue_command(args, repo, conf)
+    if args.alert:
+        # First, and on its own: a dead feed below must not leave settled issues open.
+        try:
+            issue_command(args, repo, conf)
+        except (RuntimeError, ValueError) as exc:
+            print(f"::warning::harness watch: could not close settled issues: {str(exc)[:120]}")
     sources = watch_sources(conf)
     if not sources:
         if conf.limits.get("harness_watch_sources"):
@@ -640,10 +769,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"HARNESS: {item['title']} [{item['source']}, {item['published']}]")
     print(f"harness watch: {len(items)} new post(s) from {len(sources)} sources")
     if args.alert and items:
-        repo = args.repo or os.environ.get("GITHUB_REPOSITORY", "")
-        if not re.match(r"^[\w.-]+/[\w.-]+$", repo):
-            print("harness watch: --alert needs --repo owner/name or GITHUB_REPOSITORY")
-            return 2
         labs = conf.limits.get("priority_labs") or {}
         missed_max = int(labs.get("miss_max_issues", DEFAULT_MISSED_MAX))
         space_max = int(conf.limits.get("harness_watch_space_max", DEFAULT_SPACE_MAX))

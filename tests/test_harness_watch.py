@@ -16,6 +16,7 @@ import harness_watch as hw
 import pytest
 import sources_registry as sr
 import yaml
+from conftest import make_entry
 from test_news_tier import conf
 
 TERMS = ["harness engineering", "claude code"]
@@ -315,3 +316,98 @@ def test_the_workflow_can_only_read_the_repo_and_write_issues():
     text = path.read_text()
     assert "secrets.GITHUB_TOKEN" in text and text.count("secrets.") == 1
     assert "persist-credentials: false" in text
+
+
+# --- every issue gets an outcome (Rohan, 2026-12-28) --------------------------------
+def issue(n, url="https://a.example/post", days_old=1, by=hw.hw.BOT, prefix="Harness: ", **over):
+    item = {"key": "0" * 16, "title": "Agent loops", "url": url, "source": "Example",
+            "published": "2026-12-20", "missed": False, "space": False, **over}  # fmt: skip
+    created = (c.utcnow() - timedelta(days=days_old)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"n": n, "title": f"{prefix}{item['title']}", "created": created, "by": by, "body": hw.issue_body(item)}  # fmt: skip
+
+
+def gh_with(monkeypatch, rows, fail=()):
+    calls = []
+
+    def fake(path, *args, body=None):
+        calls.append((path, body))
+        if "issues?state=open" in path:
+            return "\n".join(json.dumps(r) for r in rows)
+        if path in fail:
+            raise RuntimeError("refused")
+        return "{}"
+
+    monkeypatch.setattr(hw.hw, "_gh", fake)
+    return calls
+
+
+def test_only_issues_the_bot_opened_are_ever_read(monkeypatch):
+    gh_with(monkeypatch, [issue(7), issue(3), issue(5, by="stranger"), issue(6, by="rcha0s")])
+    assert [r["n"] for r in hw.hw.bot_issues("o/r", hw.LABEL)] == [3, 7]
+
+
+def test_an_issue_is_settled_by_the_pipeline_or_by_age_and_otherwise_stays_open():
+    held = {hw.ident("https://a.example/held"): "In the pipeline as: X."}
+    rows = [
+        issue(1, "https://www.a.example/held/?utm=1"),
+        issue(2, "https://a.example/new", days_old=2),
+        issue(3, "https://a.example/old", days_old=7),
+        {**issue(4), "created": "not a date"},
+        {**issue(5, "https://a.example/held"), "body": "- Link: https://a.example/held"},
+    ]
+    got = {n: done for n, done, _ in hw.settled(rows, held, 6)}
+    assert got == {1: True, 3: False, 5: True}
+
+
+def test_where_a_held_link_ended_up_is_said_plainly(sandbox, monkeypatch):
+    pool = c.load_pool("ai-research")
+    pool["entries"] = [make_entry(source_url="https://a.example/p", article_url="https://a.example/p", title="Hi @bob", needs_review=True)]  # fmt: skip
+    c.save_pool("ai-research", pool)
+    monkeypatch.setattr(hw, "held_urls", lambda: {"https://a.example/p", "https://a.example/story"})
+    where = hw.held_where()
+    assert "REVIEW.md" in where["https://a.example/p"]
+    assert "@bob" not in where["https://a.example/p"]  # a public comment never mentions anyone
+    assert "a story it already covers" in where["https://a.example/story"]
+
+
+def test_closing_says_why_and_one_refusal_does_not_stop_the_rest(monkeypatch, capsys):
+    calls = gh_with(monkeypatch, [], fail=("repos/o/r/issues/1",))
+    assert hw.hw.close_issues("o/r", [(1, True, "a"), (2, False, "b")]) == 1
+    assert "::warning::" in capsys.readouterr().out
+    assert ("repos/o/r/issues/2", {"state": "closed", "state_reason": "not_planned"}) in calls
+    assert ("repos/o/r/issues/2/comments", {"body": "b"}) in calls
+    assert not any(p == "repos/o/r/issues/1/comments" for p, _ in calls)
+    calls.clear()
+    assert hw.hw.close_issues("o/r", [(2, False, "b")], dry_run=True) == 0 and calls == []
+    many = [(n, True, "x") for n in range(1, 200)]
+    assert hw.hw.close_issues("o/r", many) <= hw.hw.RESOLVE_MAX
+
+
+def test_stage_adds_an_open_issues_link_and_tags_one_already_staged(sandbox):
+    c.save_candidates([{**cand("Agent loops, from the feed", "https://a.example/feed"), "id": "f"}])
+    rows = [
+        issue(11, "https://a.example/feed", title="From the feed"),
+        issue(12, "https://github.com/o/tool", title="A brand new tool"),
+        issue(13, "https://a.example/held", title="Held already"),
+        issue(14, "https://a.example/expired", title="Too old to stage", days_old=9),
+        {**issue(15), "body": "- Link: <https://good.example@evil.example/x>"},
+    ]
+    held = {hw.ident("https://a.example/held"): "x"}
+    assert hw.stage(rows, held, 6) == (1, 1)
+    staged = {x["source_url"]: x for x in c.load_candidates()}
+    assert set(staged) == {"https://a.example/feed", "https://github.com/o/tool"}
+    assert staged["https://a.example/feed"]["watch_issue"] == 11
+    new = staged["https://github.com/o/tool"]
+    assert new["watch_issue"] == 12 and new["title"] == "A brand new tool"
+    assert new["guess_topic"] and new["guess_domain"] and new["published"] == "2026-12-20"
+    assert hw.stage(rows, held, 6) == (0, 2)  # asking twice adds nothing
+
+
+def test_an_alert_run_closes_settled_issues_even_when_every_feed_is_down(monkeypatch):
+    calls = gh_with(monkeypatch, [issue(3, days_old=30)])
+    monkeypatch.setattr(hw, "held_where", dict)
+    monkeypatch.setattr(hw, "watch_sources", lambda conf: [{"id": "x"}])
+    monkeypatch.setattr(hw.hw, "fetch", lambda sources, days: ([], 0))
+    assert hw.main(["--alert", "--repo", "o/r"]) == 1
+    assert "repos/o/r/issues/3" in [p for p, _ in calls]
+    assert hw.main(["--resolve"]) == 2  # no repo: nothing is guessed
