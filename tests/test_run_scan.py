@@ -442,7 +442,8 @@ day = datetime.date.today().isoformat()
 cands = [{"id": f"c{i:02d}", "title": f"Neutral finding {i} about topic{i}",
           "source_url": f"https://ex{i}.example/p", "article_url": f"https://ex{i}.example/p",
           "published": day, "source_rank": float(i * 3)} for i in range(20)]
-json.dump(cands, open("data/candidates.json", "w"))
+if __name__ == "__main__":  # like the real one: hot_watch.py imports this module
+    json.dump(cands, open("data/candidates.json", "w"))
 """
 
 
