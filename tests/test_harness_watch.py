@@ -410,4 +410,5 @@ def test_an_alert_run_closes_settled_issues_even_when_every_feed_is_down(monkeyp
     monkeypatch.setattr(hw.hw, "fetch", lambda sources, days: ([], 0))
     assert hw.main(["--alert", "--repo", "o/r"]) == 1
     assert "repos/o/r/issues/3" in [p for p, _ in calls]
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)  # set on GitHub
     assert hw.main(["--resolve"]) == 2  # no repo: nothing is guessed
