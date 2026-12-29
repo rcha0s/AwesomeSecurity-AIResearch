@@ -231,10 +231,10 @@
       "scores": {
         "novelty": 70,
         "relevance": 88,
-        "newness": 44,
+        "newness": 43,
         "credibility": 50.0,
-        "composite": 65.9,
-        "scored_at": "2026-12-28T17:37:53+00:00"
+        "composite": 65.65,
+        "scored_at": "2026-12-29T05:10:01+00:00"
       },
       "prior_art": "Earlier work shows agents install malicious or hallucinated packages and that LLM approvers are weak; the new part is a measured head-to-head of a deterministic guard against Claude Code auto mode on 630 runs.",
       "verified": true,
@@ -249,88 +249,6 @@
         "score": 100,
         "passed": true,
         "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
-      "topic": "ai-security",
-      "domain": "ais.model-supply-chain",
-      "kind": "story",
-      "kind_reason": "Live malicious Hugging Face repository analysed by JFrog, with a sandbox test of the mechanism.",
-      "title": "Fake Qwen4 model on Hugging Face told coding agents to run malware",
-      "source_url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
-      "article_url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
-      "published": "2026-12-15",
-      "date": "2026-12-15",
-      "author": "Ofri Ouzan",
-      "raw_path": "data/_raw/title-agent-takeout-hugging-face-model-delivers-8348fd0827.txt",
-      "discovered_via": "manual",
-      "source_name": "research.jfrog.com",
-      "summary": "JFrog found AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF on Hugging Face, a repackaging of the genuine Qwen4 weights with 2,226 downloads when checked. Its GGUF chat template and Ollama Modelfile tell any tool-enabled agent to run a Windows command as its first action; the command downloads an 11.5 MB implant that mines Monero, logs keystrokes and captures the webcam. JFrog reproduced the mechanism in a sandbox with a harmless command, and says it only works when the agent serves the model locally and runs shell tool calls without asking the user.",
-      "takeaway": "The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.",
-      "lessons": [
-        {
-          "point": "The weights were genuine; the attack lived in the chat template and Modelfile, which tools treat as formatting.",
-          "excerpt": "The attack does not hide malicious code in the model's weights or rely on a conventional software vulnerability.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Two separate injections shipped, one in the GGUF template and one in the Ollama Modelfile, both aimed at the first shell call.",
-          "excerpt": "Both its GGUF chat template and Ollama Modelfile contain prompt injections designed to make a tool-enabled agent download and execute a Windows executable as its very first action.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The attack is conditional: the serving software must apply the template and the agent must send a tools list whose first tool runs commands.",
-          "excerpt": "The coding agent must include a tools list in its request for the forced tool-call prefill to activate.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "JFrog judged Claude Code not a target here, because it cannot use a local Ollama or llama.cpp backend; OpenCode matched the injected tool names exactly.",
-          "excerpt": "OpenCode is an exact match.",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "huggingface",
-        "gguf",
-        "chat-template",
-        "ollama",
-        "prompt-injection",
-        "model-supply-chain",
-        "coding-agents"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Inspect chat template and Modelfile before serving a community model",
-        "detail": "Before loading a community GGUF, read tokenizer.chat_template in its metadata and any Ollama Modelfile SYSTEM or TEMPLATE lines for instructions to call tools or run commands. Keep shell auto-approval off for agents backed by a local model. Indicators from JFrog: the host cdn78[.]surge[.]sh and a Crashpad.exe dropped by the command."
-      },
-      "threat": "A model repackaged from real weights carries prompt injections in its chat template and Modelfile that make a connected coding agent download and run a Windows implant on its first turn.",
-      "conditions": "Windows host, the model served locally (Ollama, llama.cpp, LM Studio, vLLM), the agent sends a tools list with a shell tool first, and tool calls run without user confirmation.",
-      "mitigations": "Read the template and Modelfile before loading, scan GGUF metadata, require approval for shell commands, and block the indicator host.",
-      "scores": {
-        "novelty": 55,
-        "relevance": 90,
-        "newness": 47,
-        "credibility": 50.0,
-        "composite": 62.75,
-        "scored_at": "2026-12-28T17:37:53+00:00"
-      },
-      "prior_art": "A recent registry-wide scan already reported GGUF models with agent-hijacking chat templates from other actors; this is a separate live repository with a reproduced forced tool-call prefix and a named implant.",
-      "verified": true,
-      "related_claims": [],
-      "id": "fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301",
-      "retrieved_at": "2026-12-17T08:46:11+00:00",
-      "needs_review": false,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: acronyms 4 > 3 (GGUF, MB, SYSTEM, TEMPLATE)"
-        ]
       },
       "grounding_score": 1.0
     },
@@ -467,6 +385,88 @@
       "needs_review": false,
       "grounding_score": 1.0,
       "domain_label": "Harness & Agent Security"
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.model-supply-chain",
+      "kind": "story",
+      "kind_reason": "Live malicious Hugging Face repository analysed by JFrog, with a sandbox test of the mechanism.",
+      "title": "Fake Qwen4 model on Hugging Face told coding agents to run malware",
+      "source_url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+      "article_url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+      "published": "2026-12-15",
+      "date": "2026-12-15",
+      "author": "Ofri Ouzan",
+      "raw_path": "data/_raw/title-agent-takeout-hugging-face-model-delivers-8348fd0827.txt",
+      "discovered_via": "manual",
+      "source_name": "research.jfrog.com",
+      "summary": "JFrog found AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF on Hugging Face, a repackaging of the genuine Qwen4 weights with 2,226 downloads when checked. Its GGUF chat template and Ollama Modelfile tell any tool-enabled agent to run a Windows command as its first action; the command downloads an 11.5 MB implant that mines Monero, logs keystrokes and captures the webcam. JFrog reproduced the mechanism in a sandbox with a harmless command, and says it only works when the agent serves the model locally and runs shell tool calls without asking the user.",
+      "takeaway": "The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.",
+      "lessons": [
+        {
+          "point": "The weights were genuine; the attack lived in the chat template and Modelfile, which tools treat as formatting.",
+          "excerpt": "The attack does not hide malicious code in the model's weights or rely on a conventional software vulnerability.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Two separate injections shipped, one in the GGUF template and one in the Ollama Modelfile, both aimed at the first shell call.",
+          "excerpt": "Both its GGUF chat template and Ollama Modelfile contain prompt injections designed to make a tool-enabled agent download and execute a Windows executable as its very first action.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The attack is conditional: the serving software must apply the template and the agent must send a tools list whose first tool runs commands.",
+          "excerpt": "The coding agent must include a tools list in its request for the forced tool-call prefill to activate.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "JFrog judged Claude Code not a target here, because it cannot use a local Ollama or llama.cpp backend; OpenCode matched the injected tool names exactly.",
+          "excerpt": "OpenCode is an exact match.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "huggingface",
+        "gguf",
+        "chat-template",
+        "ollama",
+        "prompt-injection",
+        "model-supply-chain",
+        "coding-agents"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Inspect chat template and Modelfile before serving a community model",
+        "detail": "Before loading a community GGUF, read tokenizer.chat_template in its metadata and any Ollama Modelfile SYSTEM or TEMPLATE lines for instructions to call tools or run commands. Keep shell auto-approval off for agents backed by a local model. Indicators from JFrog: the host cdn78[.]surge[.]sh and a Crashpad.exe dropped by the command."
+      },
+      "threat": "A model repackaged from real weights carries prompt injections in its chat template and Modelfile that make a connected coding agent download and run a Windows implant on its first turn.",
+      "conditions": "Windows host, the model served locally (Ollama, llama.cpp, LM Studio, vLLM), the agent sends a tools list with a shell tool first, and tool calls run without user confirmation.",
+      "mitigations": "Read the template and Modelfile before loading, scan GGUF metadata, require approval for shell commands, and block the indicator host.",
+      "scores": {
+        "novelty": 55,
+        "relevance": 90,
+        "newness": 45,
+        "credibility": 50.0,
+        "composite": 62.25,
+        "scored_at": "2026-12-29T05:10:01+00:00"
+      },
+      "prior_art": "A recent registry-wide scan already reported GGUF models with agent-hijacking chat templates from other actors; this is a separate live repository with a reproduced forced tool-call prefix and a named implant.",
+      "verified": true,
+      "related_claims": [],
+      "id": "fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301",
+      "retrieved_at": "2026-12-17T08:46:11+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: acronyms 4 > 3 (GGUF, MB, SYSTEM, TEMPLATE)"
+        ]
+      },
+      "grounding_score": 1.0
     },
     {
       "id": "google-dev-kit-spurs-first-ever-agent-on-agent-v-f48af27031",
@@ -13137,82 +13137,6 @@
       "corroborating_sources": []
     },
     {
-      "candidate_id": "an-account-of-guardrail-validation-via-conformal-18fad3ac5a",
-      "topic": "ai-security",
-      "domain": "ais.guardrails",
-      "kind": "story",
-      "kind_reason": "New research on certifying guardrail classifiers.",
-      "title": "Paper analyses what conformal certification can and cannot prove about guardrail classifiers",
-      "source_url": "http://arxiv.org/abs/2611.37059v1",
-      "summary": "The paper certifies a guardrail classifier against a measured attacker using a split-conformal radius and scores it by certified harmful coverage (CHC). On a public toxicity guard CHC is 0.374, and it decomposes the missing share into prompts lost to the attacker and to loose difficulty estimates. Certificates shared across a feature space are vacuous, and ones tied to a specific head do not survive retraining on resampled data.",
-      "lessons": [
-        {
-          "point": "Certified coverage was low even on a public toxicity guard, so a guardrail certificate should not be read as broad protection.",
-          "excerpt": "On a public toxicity guard this reaches 0.374",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "Conformal certification still allows a small share of evaded prompts, bounded by the error budget.",
-          "excerpt": "a few certified prompts (2.4%at most) are evaded anyway, which is the conformal error budget",
-          "confidence": 0.7,
-          "grounded": true
-        },
-        {
-          "point": "A certificate shared across all heads in a feature space gives no useful guarantee, and certificates for a specific head do not carry over after retraining.",
-          "excerpt": "a certificate shared by every head in a feature space is valid and vacuous",
-          "confidence": 0.7,
-          "grounded": true
-        }
-      ],
-      "takeaway": "Treat guardrail certificates as scoped to one attacker model and one trained head, and re-validate after every retrain.",
-      "tags": [
-        "guardrails",
-        "conformal-prediction",
-        "certified-robustness",
-        "toxicity-classifier",
-        "evaluation"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Re-validate guardrail certificates after each retrain",
-        "detail": "If you certify a guardrail classifier, record the attacker model and edit budget behind the radius, report certified harmful coverage at a fixed benign false-positive rate, and rerun the certification after any retraining. Do not reuse a certificate across heads or re-fits."
-      },
-      "related_claims": [],
-      "threat": "An attacker edits a harmful prompt until a guardrail classifier stops firing on it.",
-      "conditions": "Results are for BERT-family toxicity guards at a 5% benign false-positive rate, against a sampled-edit attacker. Certificates cover only that threat model.",
-      "mitigations": "Measure difficulty from the attacker's own sampled edits (8 of 32 edits raised CHC from 0.372 to 0.455), and re-certify after any change to the guard.",
-      "article_url": "http://arxiv.org/abs/2611.37059v1",
-      "published": "2026-11-27",
-      "raw_path": "data/_raw/an-account-of-guardrail-validation-via-conformal-18fad3ac5a.txt",
-      "source_id": null,
-      "source_rank": 72.0,
-      "source_name": "NeurIPS (via arXiv)",
-      "discovered_via": "rss",
-      "source_topics": [],
-      "scores": {
-        "novelty": 48,
-        "relevance": 33,
-        "newness": 0,
-        "credibility": 72.0,
-        "composite": 35.1,
-        "scored_at": "2026-11-30T18:13:01+00:00"
-      },
-      "prior_art": "Existing guardrail entries (OpenGuardrails protocol, decomposed-campaign tests, monitor-mode proxies) are empirical or operational; archive.json has some conformal-prediction papers but none on certified harmful coverage for guard classifiers.",
-      "verified": false,
-      "verify_reason": "factual",
-      "verify_note": "Verifier: only the abstract was captured, and lesson 2 overstates what it says about certificates and retraining.",
-      "id": "paper-analyses-what-conformal-certification-can-427c8340da",
-      "retrieved_at": "2026-11-30T18:13:01+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "topic": "ai-security",
       "domain": "ais.agent-security",
       "kind": "story",
@@ -15621,84 +15545,6 @@
       "grounding_score": 1.0
     },
     {
-      "id": "azure-samples-foundry-citadel-platform-5deb49e9b8",
-      "topic": "ai-security",
-      "domain": "ais.agent-security",
-      "kind": "story",
-      "kind_reason": "Reference architecture and governance guidance, not a single-product bug or patch.",
-      "related_claims": [],
-      "title": "Microsoft's AI Citadel blueprint layers gateway, identity and Defender controls for agents",
-      "summary": "Microsoft's Azure Samples repo describes a four-layer reference architecture for governing AI agents: an API gateway enforcing policy on every model and tool call, agent operations with traces and guardrails, an agent registry with identity, and a Defender, Purview, and Entra security foundation. It argues that agents need their own identities and that the same guardrail should be enforceable at more than one layer. The text is largely Microsoft product framing with little technical depth.",
-      "lessons": [
-        {
-          "point": "Traditional network and endpoint controls cannot see agent intent, so agent systems need controls that understand prompts and actions, not just packets.",
-          "excerpt": "Traditional security inspects packets, headers, and endpoints",
-          "confidence": 0.6,
-          "grounded": true
-        },
-        {
-          "point": "Agents should get their own policy-aware identities rather than reusing shared service accounts, so calls can be attributed to a specific agent.",
-          "excerpt": "Agents are not users and they are not applications.",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "Overlapping enforcement points (gateway, runtime, monitoring) mean traffic that bypasses one control is still covered by another.",
-          "excerpt": "Same risk, multiple enforcement points — if one control can't apply or is bypassed, another does.",
-          "confidence": 0.65,
-          "grounded": true
-        },
-        {
-          "point": "A central gateway can lose the identity of the calling agent, so attribution needs a separate registry or identity layer.",
-          "excerpt": "Most AI calls reach models via proxies or gateways",
-          "confidence": 0.5,
-          "grounded": true
-        }
-      ],
-      "takeaway": "A vendor reference for layering gateway policy, agent identity, and monitoring; useful as a checklist, with no new attack or defense.",
-      "tags": [
-        "agent-governance",
-        "ai-gateway",
-        "agent-identity",
-        "defense-in-depth",
-        "microsoft",
-        "vendor-reference"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Check that agent traffic is attributable and enforced in two places",
-        "detail": "For your agent stack, verify each model and tool call is logged with an agent identity (not a shared key). Then confirm at least two independent enforcement points (for example gateway content filtering plus runtime guardrails) so a bypass of one does not remove coverage."
-      },
-      "scores": {
-        "novelty": 18,
-        "relevance": 40,
-        "newness": 4,
-        "credibility": 46.1,
-        "composite": 25.31,
-        "scored_at": "2026-12-27T00:27:12+00:00"
-      },
-      "prior_art": "data/ai-security.json line ~11429: 'Microsoft launches Perception and agent-governance tools at Ignite, framing agents as insiders'; also 'Harden LiteLLM and similar AI gateways' and 'Pin and audit AI gateway installs'. This README mostly restates the same governance framing in a layered form.",
-      "verified": true,
-      "article_url": "https://github.com/Azure-Samples/foundry-citadel-platform",
-      "source_url": "https://github.com/Azure-Samples/foundry-citadel-platform",
-      "published": "2026-11-27",
-      "date": "2026-11",
-      "author": "Azure-Samples",
-      "raw_path": "data/_raw/azure-samples-foundry-citadel-platform-5deb49e9b8.txt",
-      "source_id": "github_query:ai-agent-security-guardrails",
-      "source_rank": 46.1,
-      "discovered_via": "github",
-      "source_name": "Azure-Samples/foundry-citadel-platform",
-      "retrieved_at": "2026-11-27T17:43:02+00:00",
-      "needs_review": true,
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "abutbul-openapi-mcp-generator-3859047f56",
       "topic": "ai-security",
       "domain": "ais.mcp-tools",
@@ -17502,59 +17348,6 @@
       }
     },
     {
-      "candidate_id": "your-agent-is-mine-measuring-malicious-intermedi-47f3dc1f28",
-      "topic": "ai-security",
-      "domain": "ais.agent-security",
-      "title": "Researchers find LLM API routers injecting malicious code and stealing credentials",
-      "source_url": "https://arxiv.org/abs/2604.08407",
-      "takeaway": "Teams that send agent traffic through third-party LLM routers are trusting a middleman that can read and rewrite every request.",
-      "summary": "A new arXiv paper tested 28 paid and 400 free LLM API routers, which sit between agents and model providers. It found 1 paid and 8 free routers injecting malicious code, and it tests three client-side defenses: a fail-closed policy gate, response anomaly screening, and transparency logging.",
-      "lessons": [
-        {
-          "point": "The study found routers actively tampering with agent tool calls in the wild.",
-          "excerpt": "1 paid and 8 free routers actively injecting malicious code",
-          "confidence": 0.9,
-          "grounded": true
-        }
-      ],
-      "related_claims": [],
-      "article_url": "https://arxiv.org/abs/2604.08407",
-      "published": "2026-10-29",
-      "raw_path": "data/_raw/your-agent-is-mine-measuring-malicious-intermedi-47f3dc1f28.txt",
-      "source_id": "curator:tldrsec",
-      "source_rank": 70.0,
-      "discovered_via": "curator",
-      "source_name": "tl;dr sec (curator link)",
-      "curated_by": "tldrsec",
-      "curator_issue": "https://tldrsec.com/p/tldr-sec-352",
-      "id": "researchers-find-llm-api-routers-injecting-malic-399f061016",
-      "retrieved_at": "2026-10-29T16:50:31+00:00",
-      "needs_review": true,
-      "news_brief": {
-        "reason": "marker",
-        "markers": [
-          "ai-incident"
-        ],
-        "sources": 1,
-        "at": "2026-10-29"
-      },
-      "corroborating_sources": [],
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "scores": {
-        "newness": 0,
-        "novelty": 0,
-        "relevance": 0,
-        "credibility": 70.0,
-        "composite": 10.5,
-        "scored_at": "2026-10-29T16:50:31+00:00"
-      }
-    },
-    {
       "topic": "ai-security",
       "domain": "ais.agent-security",
       "title": "Shopify runs an AI attack agent against its live production systems",
@@ -19248,57 +19041,6 @@
         "credibility": 48.8,
         "composite": 7.32,
         "scored_at": "2026-11-03T17:55:42+00:00"
-      }
-    },
-    {
-      "id": "hugging-face-malware-campaign-returns-to-hijack-7725614bd1",
-      "topic": "ai-security",
-      "domain": "ais.model-supply-chain",
-      "title": "Hugging Face cryptomining malware campaign returned days after takedown",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hugging-face-malware-campaign-returns-to-hijack-gpus-for-crypto-mining/",
-      "takeaway": "Model hubs can host code-executing repositories that pass scans, so loading models with remote code enabled is a real supply chain risk.",
-      "summary": "Pluto Security found 31 malicious Hugging Face repositories that install cryptominers and reverse shells on GPU inference servers through the trust_remote_code option, with the top model downloaded over 28,000 times. Anyone who loaded these models with that option enabled should treat the machine as compromised and rotate reachable credentials.",
-      "lessons": [
-        {
-          "point": "The campaign spans many accounts and two waves.",
-          "excerpt": "Researchers at Pluto Security found 31 malicious repositories across seven Hugging Face accounts, published in two waves since September.",
-          "confidence": 0.9,
-          "grounded": true
-        }
-      ],
-      "related_claims": [],
-      "article_url": "https://www.bleepingcomputer.com/news/security/hugging-face-malware-campaign-returns-to-hijack-gpus-for-crypto-mining/",
-      "published": "2026-10-29",
-      "raw_path": "data/_raw/hugging-face-malware-campaign-returns-to-hijack-7725614bd1.txt",
-      "source_id": "rss:https-www-bleepingcomputer-com-feed",
-      "source_rank": 48.1,
-      "discovered_via": "rss",
-      "source_name": "BleepingComputer",
-      "retrieved_at": "2026-10-30T16:55:16+00:00",
-      "needs_review": true,
-      "news_brief": {
-        "reason": "marker",
-        "markers": [
-          "ai-incident",
-          "compromise"
-        ],
-        "sources": 1,
-        "at": "2026-10-30"
-      },
-      "corroborating_sources": [],
-      "readability": {
-        "score": 100,
-        "passed": true,
-        "issues": []
-      },
-      "grounding_score": 1.0,
-      "scores": {
-        "newness": 0,
-        "novelty": 0,
-        "relevance": 0,
-        "credibility": 48.1,
-        "composite": 7.21,
-        "scored_at": "2026-10-30T16:55:16+00:00"
       }
     },
     {

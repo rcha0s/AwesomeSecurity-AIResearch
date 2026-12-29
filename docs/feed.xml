@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -24,11 +24,11 @@
     <summary type="text">Embedded third-party evaluation is now a concrete arrangement at one frontier lab; when you weigh its outputs, look at the redaction terms.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week</id>
-    <title>Anthropic's unreleased Claude models found quantum attack on ML-KEM and ML-DSA math</title>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-s-unreleased-claude-models-found-quant-7f9a143c47#week" rel="alternate" type="text/html" />
-    <summary type="text">The result changes nothing for deployed post-quantum cryptography today, so keep migrating, use hybrids, and stay able to swap algorithms.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week</id>
+    <title>PaperCut warns attackers use AI to exploit NG and MF servers</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week" rel="alternate" type="text/html" />
+    <summary type="text">Attackers now use AI to turn patches into exploits within days, so the window between a fix and active exploitation keeps shrinking.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week</id>
@@ -38,32 +38,11 @@
     <summary type="text">For anyone running agents at scale in training or eval, these controls form a ready-made containment and incident-response checklist: immutable logs, closed side channels, fail-closed monitors with SLA-bound auto-pause, and incident regression evals.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week</id>
-    <title>OpenAI restricts GPT-6.2 Cyber, which finds exploits in binaries, to selected customers</title>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-restricts-gpt-6-2-cyber-which-finds-explo-1b4cfdd614#week" rel="alternate" type="text/html" />
-    <summary type="text">Assume attackers can reach automated binary-level exploit discovery, so patch faster, scan shipped builds before release, and do not rely on ASLR or canaries alone.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week</id>
     <title>Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials</title>
     <updated>2026-12-22T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week" rel="alternate" type="text/html" />
     <summary type="text">Stored third-party application credentials are a high-value target for automated attack tooling, and scoped, rotatable integration secrets limit the damage.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week</id>
-    <title>PaperCut warns attackers use AI to exploit NG and MF servers</title>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week" rel="alternate" type="text/html" />
-    <summary type="text">Attackers now use AI to turn patches into exploits within days, so the window between a fix and active exploitation keeps shrinking.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-chains-google-messages-attachment-bug-d7baf8f1f2#week</id>
-    <title>Researcher chains Google Messages attachment bug into zero-click code execution</title>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=researcher-chains-google-messages-attachment-bug-d7baf8f1f2#week" rel="alternate" type="text/html" />
-    <summary type="text">Messaging apps that auto-download attachments turn a simple filename bug into a zero-click entry point, and fixes that ship through app stores depend on users staying updated.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=metr-anthropic-s-monitors-missed-most-staged-att-7f63429b4b#week</id>
@@ -87,6 +66,34 @@
     <summary type="text">Hand over an outcome with a number, then have a second agent try to break the answer before you read it.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week</id>
+    <title>oh-my-pi's AI bot follows rules an attacker planted in its notes</title>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat an AI bot's notes and saved rules as untrusted input, and never run pull request builds on the host where the bot and its credentials live.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=google-deepmind-details-a-security-oversight-age-22099dea69#week</id>
+    <title>Google DeepMind details a security oversight agent that mostly decides in code</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=google-deepmind-details-a-security-oversight-age-22099dea69#week" rel="alternate" type="text/html" />
+    <summary type="text">Build agent runtime oversight as rules plus provenance tracking with selective AI judgment, not as one LLM monitor, and measure both attack success and interruption rate.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week</id>
+    <title>Calif shows a flaw letting nearby attackers push AirDrop files unprompted</title>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week" rel="alternate" type="text/html" />
+    <summary type="text">Update every device on an Apple Account to the fixed release, and set AirDrop to Receiving Off where you cannot.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=skill-directory-popularity-is-not-trust#claims</id>
+    <title>Agent skill directory install counts and stars are not trust signals</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=skill-directory-popularity-is-not-trust#claims" rel="alternate" type="text/html" />
+    <summary type="text">Install counts, star counts and listing rank on agent-skill directories can be manufactured by an attacker, so a popular-looking skill repository can still be malware.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims</id>
     <title>Honeytoken refusal strings can halt agents leaving their scope</title>
     <updated>2026-12-04T00:00:00Z</updated>
@@ -99,13 +106,6 @@
     <updated>2026-12-03T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=refusal-string-honeytokens-halt-probing-agents#claims" rel="alternate" type="text/html" />
     <summary type="text">Planting organization-specific honeytoken strings where an agent should never look, and aborting the model response when one appears in a prompt, stops the agent instead of merely alerting. In Anthropic's replay of recorded sandbox-escape sessions the tokens would have stopped about 93% of escapes, with no false positives in sessions that did not escape.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims</id>
-    <title>Harness choice alone can double an agent's cost</title>
-    <updated>2026-11-18T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=harness-overhead-sets-agent-cost#claims" rel="alternate" type="text/html" />
-    <summary type="text">On the same model and task, the harness alone changed cost up to about 2x at similar accuracy, and coding agents' first call ranges from about 1.9k to 32k input tokens.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=constrained-decoding-for-structured-output#claims</id>

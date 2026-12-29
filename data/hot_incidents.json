@@ -42,6 +42,51 @@
       "flag": "cisa-kev-barracuda-email-security-gateway-os-com-352ae9ce4b"
     },
     {
+      "id": "vcenter-cve-2026-123903",
+      "name": "VMware vCenter CVE-2026-123903",
+      "headline": "Critical VMware vCenter login bypass is exploited to plant administrators and steal single sign-on signing keys",
+      "cves": [
+        "CVE-2026-123903"
+      ],
+      "disclosed": "2026-11-24",
+      "updated": "2026-12-17",
+      "severity": "Critical. CVSS 9.8, as reported by SecurityWeek, The Hacker News and The Register. No login is needed.",
+      "status": "Exploited in the wild. CISA added it to the KEV catalog on 2026-12-15 with a federal deadline of 2026-12-18. A public proof of concept appeared when the flaw was disclosed. Lupovis logged the first attempts on its sensors on 2026-11-27, and Hive Pro reported on 2026-12-10 a break-in that began on 2026-11-29. Status as of 2026-12-17.",
+      "bar": [
+        "exploited",
+        "wide-coverage"
+      ],
+      "affected": "VMware vCenter Server before 9.1.2, 9.0.2.0300 and 8.0 U3m. Hive Pro says to treat the end-of-support versions 7.0, 6.7 and 6.5 as vulnerable. This is a different flaw from CVE-2026-123890, an earlier bug in the same directory service that was also exploited.",
+      "root_cause": "Improper authentication in the VMware Directory Service (vmdir), the directory behind vCenter single sign-on. When a login attempt fails, the server rejects it but does not clear the claimed identity from the connection. Later requests on that connection are treated as coming from an administrator.",
+      "conditions": "Network access to the directory service on an unpatched vCenter Server. No credentials or user action are needed. The break-in Hive Pro documented was against an internet-facing appliance in Japan.",
+      "exploitation": "The attacker claims to be the single sign-on administrator, lets the login fail, and keeps using the same connection with administrator rights. In the case Hive Pro reported, what it calls an AI-assisted attacker adapted the public proof of concept, added a rogue administrator account and copied the directory within 69 seconds. On 2026-12-16 and 12-17, Lupovis saw more operators create administrator accounts on its decoy sensors.",
+      "impact": "Control of the vCenter single sign-on directory. In the documented case the attacker took more than 1,500 directory entries and the private key that signs SAML login tokens, which could be used to forge logins for any vCenter user. Hive Pro saw no forgery. Rogue accounts and stolen keys keep working after the patch.",
+      "fix": "Upgrade to vCenter 9.1.2, 9.0.2.0300 or 8.0 U3m. Hive Pro says Broadcom lists no workaround. Block public access to vCenter. If it was exposed before patching, remove unknown single sign-on administrators, rotate the token-signing (STS) certificate and key, and reset vCenter and ESXi credentials.",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/15/critical-vmware-vcenter-auth-bypass-bug-exploited-to-hijack-sso-directory-and-steal-secrets/5316858"
+        },
+        {
+          "name": "Hive Pro",
+          "url": "https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903"
+        },
+        {
+          "name": "Lupovis",
+          "url": "https://www.lupovis.io/blog/vcenter-cve-2026-123903-exploitation-before-kev"
+        }
+      ],
+      "finding_id": "cisa-adds-a-broadcom-vcenter-authentication-bypa-d98219b3f1"
+    },
+    {
       "id": "fortiweb-auth-bypass",
       "name": "FortiWeb auth bypass",
       "headline": "Attackers are using a critical FortiWeb login bypass to plant admin accounts that survive patching",
