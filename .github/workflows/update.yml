@@ -57,19 +57,11 @@ jobs:
           python scripts/generate_claims.py
           python scripts/trends.py
           python scripts/generate_html.py
-          python scripts/generate_og.py
           python scripts/generate_newsletter.py
           python scripts/generate_review.py
           python scripts/generate_stream.py
 
-      # docs/og.png is drawn with the runner's fonts, so it can differ from the
-      # committed card even with identical inputs. It is a pure function of the
-      # data, so it only counts as drift when something else changed.
-      - name: Discard og.png-only drift
-        run: |
-          if [[ -z "$(git status --porcelain -- . ':!docs/og.png')" ]]; then
-            git checkout -- docs/og.png
-          fi
+      # docs/og.png is not drawn here: the daily scan draws it (run_scan.sh).
 
       # main is branch-protected (PRs required), so the bot cannot push
       # directly. Stage the render drift onto a dedicated branch and open /

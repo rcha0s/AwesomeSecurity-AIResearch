@@ -4,8 +4,8 @@ generate_og.py - Render the social/hero card the README and link unfurls use.
 
 Draws docs/og.png (1200x630) from live data so it refreshes on every run: the
 masthead, the week's tallies, and the lead headlines, in the same editorial
-house style as the site. No screenshot tooling required (pure Pillow), so it
-works in CI.
+house style as the site. No screenshot tooling required (pure Pillow). The daily scan draws
+it on the Mac; a machine with none of the fonts keeps the card it has.
 
 Usage:
     python scripts/generate_og.py
@@ -35,18 +35,29 @@ TRACK = {
     "ai-research": (75, 63, 122),
 }
 
-FONTS = "/usr/share/fonts/truetype"
-SERIF_B = f"{FONTS}/crosextra/Caladea-Bold.ttf"
-SERIF_I = f"{FONTS}/crosextra/Caladea-Italic.ttf"
-MONO = f"{FONTS}/dejavu/DejaVuSansMono.ttf"
-MONO_B = f"{FONTS}/dejavu/DejaVuSansMono-Bold.ttf"
+# Each face as (file, index in the file): the Mac's first, then Ubuntu's.
+MAC = "/System/Library/Fonts"
+UBUNTU = "/usr/share/fonts/truetype"
+MONO = ((f"{MAC}/Menlo.ttc", 0), (f"{UBUNTU}/dejavu/DejaVuSansMono.ttf", 0))
+MONO_B = ((f"{MAC}/Menlo.ttc", 1), (f"{UBUNTU}/dejavu/DejaVuSansMono-Bold.ttf", 0))
+SERIF_B = (
+    (f"{MAC}/Supplemental/Georgia Bold.ttf", 0),
+    (f"{UBUNTU}/crosextra/Caladea-Bold.ttf", 0),
+)
+SERIF_I = (
+    (f"{MAC}/Supplemental/Georgia Italic.ttf", 0),
+    (f"{UBUNTU}/crosextra/Caladea-Italic.ttf", 0),
+)
 
 
-def font(path: str, size: int) -> ImageFont.FreeTypeFont:
-    try:
-        return ImageFont.truetype(path, size * S)
-    except OSError:
-        return ImageFont.truetype(MONO, size * S)
+def font(faces: tuple, size: int) -> ImageFont.FreeTypeFont:
+    """The first of `faces` this machine has, else a monospace one; OSError with neither."""
+    for path, index in (*faces, *MONO):
+        try:
+            return ImageFont.truetype(path, size * S, index=index)
+        except OSError:
+            continue
+    raise OSError("no usable font")
 
 
 def tw(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont) -> float:
@@ -54,7 +65,8 @@ def tw(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont) -> float
 
 
 def fit(draw, text: str, f, max_w: int) -> str:
-    """Truncate text with an ellipsis so it fits max_w (device px)."""
+    """Truncate text with an ellipsis so it fits max_w (device px), on one line."""
+    text = " ".join(str(text or "").split())
     if tw(draw, text, f) <= max_w:
         return text
     while text and tw(draw, text + "...", f) > max_w:
@@ -174,7 +186,11 @@ def main() -> int:
     payload = build_payload(ledger, conf, now)
     docs = c.ROOT / "docs"
     docs.mkdir(parents=True, exist_ok=True)
-    img = build_image(payload)
+    try:
+        img = build_image(payload)
+    except OSError as exc:  # no fonts here: the committed card stays, the scan goes on
+        print(f"og: WARNING docs/og.png not redrawn ({exc})")
+        return 0
     img.save(docs / "og.png")
     print(f"og: docs/og.png ({img.width}x{img.height})")
     return 0

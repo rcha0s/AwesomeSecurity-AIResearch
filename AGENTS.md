@@ -751,7 +751,12 @@ The two watches opened issues and nothing read or closed them: 38 were open, the
   a publisher is proposed and closes it when none is. #157 stayed open for two months because
   `trends.py` ran after `generate_html.py`, so every scan published the previous day's trends
   and the refresh came back daily: **run `trends` before `generate_html`** in every renderer
-  list (a test holds the three lists to it).
+  list (a test holds the three lists to it). The share image `docs/og.png` is drawn by the scan
+  (after the renderers, advisory: it can never fail a paid run), not by `update.yml`: with #157
+  unmerged the public card said October 23 until December 28. A rebuilt scan PR carries main's
+  card until the next scan. The refresh PR still opens when something is merged after midnight
+  UTC (the date stamps differ) or a merge changes what a page draws; the run after the next scan
+  finds no drift and closes it.
 - Not covered: nothing accepts a scout proposal on its own. Registering a source also makes its
   host acceptable as claim evidence, so that stays a reviewed `add_source.py` PR.
 

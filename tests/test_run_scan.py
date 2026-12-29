@@ -614,6 +614,24 @@ def test_every_renderer_list_recomputes_trends_before_the_page_that_draws_them()
         )
 
 
+def test_the_scan_draws_the_share_image_and_the_refresh_job_does_not(monkeypatch, sandbox, capsys):
+    """Only a PR nobody merged carried it, so the public card said October 23 for two months."""
+    import generate_og as og
+
+    flow = (REPO / ".github/workflows/update.yml").read_text()
+    scan = (REPO / "scripts/run_scan.sh").read_text()
+    renderers = re.search(r"^RENDERERS=\(([^)]*)\)", scan, re.M)
+    assert "generate_og" not in flow and "generate_og" not in renderers.group(1)
+    assert re.search(r'"\$PY" scripts/generate_og\.py >>"\$LOG" 2>&1 \|\|', scan)  # advisory
+    canvas = og.ImageDraw.Draw(og.Image.new("RGB", (10, 10)))
+    assert "\n" not in og.fit(canvas, "Two\nlines", og.ImageFont.load_default(), 9999)
+    monkeypatch.setattr(og, "MONO", ())
+    with pytest.raises(OSError):
+        og.font((("/no/such/font.ttf", 0),), 12)
+    monkeypatch.setattr(og, "font", lambda *a: (_ for _ in ()).throw(OSError("no usable font")))
+    assert og.main() == 0 and "not redrawn" in capsys.readouterr().out  # never fails a scan
+
+
 def test_pre_stages_open_watch_issues_around_the_batch_cut(scan_repo):
     work, origin, env = scan_repo
     for name in ("harness_watch", "hot_watch", "select_batch", "fetch_raw"):

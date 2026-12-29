@@ -93,9 +93,7 @@ fi
 INGESTORS=(ingest_curator_links ingest_reddit aggregate ingest_sitemap ingest_github ingest_ghsa ingest_hn ingest_conferences ingest_json_feeds ingest_youtube)
 # The X list lane reads a logged-in browser: local runner only, never the cloud.
 [[ "$RUNNER" == local ]] && INGESTORS+=(ingest_x_list)
-# No generate_og: it needs the Ubuntu fonts in /usr/share/fonts (absent on the
-# Mac and not promised in the cloud VM). update.yml's render job on main owns
-# docs/og.png.
+# generate_og (the share image) runs after these, as advisory: see phase_post.
 # trends goes before generate_html, which draws data/trends.json: after it, every published
 # page carried the previous day's trends and update.yml opened a refresh PR daily (#157).
 RENDERERS=(rerank generate_site generate_claims trends generate_html
@@ -388,6 +386,10 @@ phase_post() {
     scan_recovered # a finished no-change scan is also the end of the outage
     return 0
   fi
+  # The share image, after the no-change check so it can never open a PR by itself. It was
+  # update.yml's, whose refresh PR nobody merged: the card said October 23 until December 28.
+  # Advisory: a font, Pillow or title problem must not cost a paid run its PR.
+  "$PY" scripts/generate_og.py >>"$LOG" 2>&1 || log "share image WARN: not redrawn"
   # A second vendor's shadow read on what this run would publish. Mac only
   # (the cloud can't sign in to agy); advisory, so it never fails the scan.
   # Removed first: the session could have written this file, and only this
