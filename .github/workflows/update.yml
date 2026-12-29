@@ -61,14 +61,7 @@ jobs:
           python scripts/generate_review.py
           python scripts/generate_stream.py
 
-      # docs/og.png is drawn by the daily scan (run_scan.sh), not here. A trend also ages with
-      # the calendar, so the first run after midnight UTC always differs from what the last
-      # scan drew: on its own that is not drift, the next scan redraws it (#157).
-      - name: Discard trends-only drift
-        run: |
-          if [[ -z "$(git status --porcelain -- . ':!TRENDS.md' ':!data/trends.json')" ]]; then
-            git checkout -- TRENDS.md data/trends.json
-          fi
+      # docs/og.png is not drawn here: the daily scan draws it (run_scan.sh).
 
       # main is branch-protected (PRs required), so the bot cannot push
       # directly. Stage the render drift onto a dedicated branch and open /

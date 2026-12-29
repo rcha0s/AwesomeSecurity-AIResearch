@@ -619,9 +619,12 @@ def test_the_scan_draws_the_share_image_and_the_refresh_job_does_not(monkeypatch
     import generate_og as og
 
     flow = (REPO / ".github/workflows/update.yml").read_text()
-    scan = re.search(r"^RENDERERS=\(([^)]*)\)", (REPO / "scripts/run_scan.sh").read_text(), re.M)
-    assert "generate_og" in scan.group(1).split() and "generate_og" not in flow
-    assert "':!TRENDS.md' ':!data/trends.json'" in flow  # a day passing is not drift
+    scan = (REPO / "scripts/run_scan.sh").read_text()
+    renderers = re.search(r"^RENDERERS=\(([^)]*)\)", scan, re.M)
+    assert "generate_og" not in flow and "generate_og" not in renderers.group(1)
+    assert re.search(r'"\$PY" scripts/generate_og\.py >>"\$LOG" 2>&1 \|\|', scan)  # advisory
+    canvas = og.ImageDraw.Draw(og.Image.new("RGB", (10, 10)))
+    assert "\n" not in og.fit(canvas, "Two\nlines", og.ImageFont.load_default(), 9999)
     monkeypatch.setattr(og, "MONO", ())
     with pytest.raises(OSError):
         og.font((("/no/such/font.ttf", 0),), 12)

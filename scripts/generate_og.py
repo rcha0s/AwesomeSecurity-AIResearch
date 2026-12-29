@@ -65,7 +65,8 @@ def tw(draw: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont) -> float
 
 
 def fit(draw, text: str, f, max_w: int) -> str:
-    """Truncate text with an ellipsis so it fits max_w (device px)."""
+    """Truncate text with an ellipsis so it fits max_w (device px), on one line."""
+    text = " ".join(str(text or "").split())
     if tw(draw, text, f) <= max_w:
         return text
     while text and tw(draw, text + "...", f) > max_w:
