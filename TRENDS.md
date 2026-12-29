@@ -1426,12 +1426,6 @@ _First seen 2026-11-13 · latest 2026-12-10._
 - [GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/) (2026-12-10) · _latest_
 - [X user @_rybaz mocks OpenAI for pitching cyber tools after sandbox-escape claims](https://x.com/_rybaz/status/2121292650594631741) (2026-11-13)
 
-### ▪️ steady vercel  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
-_First seen 2026-10-08 · latest 2026-12-22._
-
-- [Vercel removes 9,100 malicious skills.sh agent skills that delivered a Windows infostealer](https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/) (2026-12-22) · _latest_
-- [Vercel's $1M Firecracker sandbox-escape challenge drew 1,285 reports in two weeks](https://www.securityweek.com/1-million-sandbox-challenge-uncovers-linux-kernel-flaws) (2026-10-08)
-
 ### ▪️ steady vlm  ·  2 findings (1 recent vs 0.2 expected) · 2 sources
 _First seen 2026-10-21 · latest 2026-12-21._
 
