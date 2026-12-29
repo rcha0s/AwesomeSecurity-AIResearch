@@ -18,7 +18,7 @@ Researchers ran AI code reviewers on 540 C/C++ functions and scored whether each
 
 **Topic:** Product Security  ·  **Domain:** AI in the SDLC  
 **Source:** [arXiv](https://arxiv.org/abs/2612.31867)  ·  **Retrieved:** 2026-12-27  
-**Scores:** Newness 21 · Novelty 76 · Relevance 88 · Credibility 51 · **Composite 62** _(each 0-100)_  
+**Scores:** Newness 20 · Novelty 76 · Relevance 88 · Credibility 51 · **Composite 62** _(each 0-100)_  
 **Tags:** `ai-code-review`, `vulnerability-detection`, `prompting`, `evals`, `sast`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: The pool holds work on AI review accuracy; this separates how loud a reviewer is from whether it names the real flaw.
 
