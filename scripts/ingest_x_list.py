@@ -508,7 +508,7 @@ def candidate(post: Post, article: str | None, rules: dict, cfg: dict) -> dict:
     page = tweet_url(post)
     url = article or page
     cand_id = c.make_id(title, c.normalize_url(url))
-    unproven = post.roster and post.handle.lower() in cfg.get("code_added", ())
+    unproven = post.roster and post.handle.lower() not in cfg.get("vouched", ())
     blob = f"{title} {post.text}"
     return {
         "id": cand_id,
@@ -526,7 +526,7 @@ def candidate(post: Post, article: str | None, rules: dict, cfg: dict) -> dict:
         "excerpt": c.clean_summary(post.text, 320),
         "raw_path": None if article else c.write_raw(cand_id, post.text),
         **agg.guess_fields(blob, icl.label_for(blob, rules, tx.get()), rules),
-        "source_id": "x:roster" if unproven else SOURCE_ID,
+        "source_id": "x-roster:posts" if unproven else SOURCE_ID,
         "source_rank": min(float(cfg["source_rank"]), UNPROVEN_RANK if unproven else 100.0),
         "source_topics": ["ai-security", "product-security", "ai-research"],
         "retrieved_at": c.utcnow_iso(),
@@ -644,24 +644,28 @@ def load_roster(conf: dict) -> list[dict]:
     """The accounts to read, capped and each once: a handle goes into a search URL, so
     anything that is not a plain handle is ignored."""
     good: dict[str, dict] = {}
-    for row in roster_file()["accounts"]:
-        if isinstance(row, dict) and valid_handle(row.get("handle")):
+    data = roster_file()
+    gone = {str(h).lower().lstrip("@") for h in data["removed"]}
+    for row in data["accounts"]:
+        if not isinstance(row, dict) or not valid_handle(row.get("handle")):
+            continue
+        if row["handle"].lower() not in gone:
             good.setdefault(row["handle"].lower(), row)
     return list(good.values())[: int(conf["max_handles"])]
 
 
-def code_added() -> frozenset[str]:
-    """Accounts code added, not a person. Anyone can earn a place by posting two links, so
-    their posts get no more trust than an unknown site (`candidate`)."""
+def vouched() -> frozenset[str]:
+    """Roster accounts a person chose. Anyone can earn a place from code by posting two
+    links, so every other roster post gets no more trust than an unknown site (`candidate`),
+    and so does one whose account has left the file, or a file nobody can read."""
     try:
         rows = roster_file()["accounts"]
     except (OSError, ValueError):
         rows = []
-    people = {"seed", "hand"}
     return frozenset(
         str(r.get("handle")).lower()
         for r in rows
-        if isinstance(r, dict) and r.get("by") not in people
+        if isinstance(r, dict) and r.get("by") in ("seed", "hand")
     )
 
 
@@ -782,6 +786,9 @@ def find_sharers(
     pages = sorted(published_pages(conf, now), key=lambda k: str(book["asked"].get(k) or ""))
     found = 0
     for key in pages[: int(conf["finding_searches"])]:
+        if time.monotonic() >= float(cfg.get("deadline", math.inf)):
+            print("X roster: out of time before every page was asked about")
+            break  # not marked as asked, so these go first next run
         book["asked"][key] = now.isoformat()  # before asking: a page that fails waits its turn
         query = f'url:"{key}" min_faves:{int(conf["min_faves"])}'
         try:
@@ -812,7 +819,7 @@ def update_roster(conf: dict, now: datetime) -> list[str]:
     for row in data["accounts"]:
         if isinstance(row, dict) and row.get("by") == "code":
             pages = (shares.get(str(row.get("handle")).lower()) or {}).get("pages") or {}
-            if max([str(row.get("last_share")), str(row.get("added")), *map(str, pages.values())]) < quiet:  # fmt: skip
+            if max([str(row.get("last_share") or ""), str(row.get("added") or ""), *map(str, pages.values())]) < quiet:  # fmt: skip
                 notes.append(f"dropped @{row.get('handle')}: shared nothing we published in {conf['quiet_days']} days")  # fmt: skip
                 continue
         rows.append(row)
@@ -943,7 +950,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     posts = merge_posts(fresh, load_seen())
     rules = c.load_yaml(c.SOURCES_FILE)["classification"]
-    cfg = {**cfg, "code_added": code_added()}
+    cfg = {**cfg, "vouched": vouched()}
     result = select(posts, cfg, rules, resolve_tco, args.dry_run)
     report(result)
     if args.dry_run:

@@ -592,8 +592,9 @@ share one):
   list's and pass the same filters, batch cut, grounding and curation bar. **Joining buys no
   trust**, because two posts with five likes are enough to join: a post by an account code
   added is staged as `x-roster` at the neutral rank 50, never counts as an independent outlet
-  (`newsworthy.NON_INDEPENDENT`), gets no news brief for a marker, and has no weight in "What
-  practitioners are arguing". A seeded or hand-added account, or one also seen on the list,
+  and joins no story group (`newsworthy.analyze`), gets no news brief for a marker, and has no
+  weight in "What practitioners are arguing". Only `seed` and `hand` rows are trusted, so an
+  account that left the file, or a file nobody can read, earns none either. A seeded or hand-added account, or one also seen on the list,
   counts like a list post.
 - **Grows it.** Two published pages a run, least recently asked first: "who posted this?"
   (`url:"..."`). An author counts only when their own post's link resolves to that page. An

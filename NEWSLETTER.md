@@ -1,8 +1,8 @@
-# 📰 Security & AI Research — Daily Snapshot (2026-12-28)
+# 📰 Security & AI Research — Daily Snapshot (2026-12-29)
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
-33 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
+35 vetted findings in window · [← home](README.md) · [full trends](TRENDS.md)
 
 ---
 
@@ -14,12 +14,12 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 - **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)** · _METR_ · composite 68.7
   Limit what an agent is permitted to do, because a model that judges its commands can be talked past.
-- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 65.9
+- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 65.65
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 62.75
-  The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.
 - **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://www.anthropic.com/research/multi-agent-governance)** · _Anthropic Research_ · composite 62.47
   Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 62.25
+  The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.
 - **[Charset tricks let payloads slip past LLM skill and knowledge scanners](http://arxiv.org/abs/2612.10582v1)** · _USENIX Security (via arXiv)_ · composite 61.05
   Make scanners normalize content to the same encoding the downstream consumer uses, or they will approve content they never actually read.
 - **[GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)** · _@gwehrli via Hacker News_ · composite 59.1
@@ -116,6 +116,10 @@ _Practitioner AI: improving your harness, understanding, and architecture for us
   Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.
 - **[Osmani: give Claude Code a target and make it prove the result](https://x.com/addyosmani/status/2136723307953262903)** · _Addy Osmani on X_ · composite 56.7
   Hand over an outcome with a number, then have a second agent try to break the answer before you read it.
+- **[Hugging Face traces failed agent runs to hidden harness token limits](https://huggingface.co/blog/harness-adapters-for-all)** · _Hugging Face Blog_ · composite 56.25
+  Before you blame the model, check that your harness's token cap and compaction threshold match the model's real context window.
+- **[OpenAI's mcpfs demo mounts MCP servers as a read-only filesystem](https://github.com/openai/mcpfs)** · _openai/mcpfs_ · composite 51.75
+  mcpfs lets anything with a shell, such as a coding agent, find and call MCP tools as files, but OpenAI says to use it only with servers you trust.
 - **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://www.anthropic.com/research/ai-changing-ai-research)** · _Anthropic Research_ · composite 45.22
   Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.
 
@@ -132,9 +136,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **coding-agents** (🔺 rising) — 39 findings from 20 sources since 2026-07-21.
+- **coding-agents** (🔺 rising) — 42 findings from 23 sources since 2026-07-21.
 - **claude-code** (🔺 rising) — 27 findings from 18 sources since 2026-06.
-- **video** (🔺 rising) — 9 findings from 2 sources since 2026-10-28.
+- **multi-agent** (🔺 rising) — 29 findings from 18 sources since 2026-08-07.
 
 [→ Full AI Research database](ai-research/README.md)
 
@@ -142,4 +146,4 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 _Every finding links its original source. Curated by the AwesomeSecurity-AIResearch analyzer; low-confidence or unverified items are held for review and not shown here._
 
-<sub>Generated by scripts/generate_newsletter.py on 2026-12-28.</sub>
+<sub>Generated by scripts/generate_newsletter.py on 2026-12-29.</sub>

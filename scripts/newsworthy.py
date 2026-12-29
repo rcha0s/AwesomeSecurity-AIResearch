@@ -335,7 +335,12 @@ def analyze(
         hits = tuple(
             j
             for j, other in enumerate(profs)
-            if j != i and keys[j] != keys[i] and same_story(prof, other)
+            # A roster copy joins no story: it must not add a source, lead an outlet's
+            # copy out of its brief, or be linked as that story's coverage.
+            if j != i
+            and keys[j] != keys[i]
+            and X_ROSTER not in (keys[i], keys[j])
+            and same_story(prof, other)
         )
         copies = (i, *hits)
         out.append(

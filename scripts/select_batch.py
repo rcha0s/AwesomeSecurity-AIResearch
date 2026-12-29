@@ -158,6 +158,7 @@ OWN_CLASS = (
     "curator",
     "reddit",
     "x",
+    "x-roster",  # not "x": the slot batch_class_min keeps is for Rohan's own list
 )
 
 

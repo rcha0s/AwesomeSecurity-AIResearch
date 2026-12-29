@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "domain": "obryant.dev",
+    "source_id": null,
+    "reason": "Personal blog, mostly off-topic posts (reviewed from #160)",
+    "retired_at": "2026-12-28"
+  }
+]

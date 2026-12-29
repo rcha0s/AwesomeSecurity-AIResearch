@@ -901,8 +901,8 @@ def test_an_account_code_added_earns_no_extra_trust(sandbox):
     import newsworthy as nw
 
     common.save_json(xl.roster_path(), {"accounts": [{"handle": "Puppet", "by": "code"}, {"handle": "simonw", "by": "seed"}, {"handle": "odd"}]})  # fmt: skip
-    cfg = {**xl.DEFAULTS, "code_added": xl.code_added()}
-    assert cfg["code_added"] == {"puppet", "odd"}  # unlabelled counts as unproven
+    cfg = {**xl.DEFAULTS, "vouched": xl.vouched()}
+    assert cfg["vouched"] == {"simonw"}  # an unlabelled row counts as unproven
     link = "https://evil.example/rce"
 
     def staged(handle, from_roster):
@@ -910,9 +910,10 @@ def test_an_account_code_added_earns_no_extra_trust(sandbox):
         return xl.candidate(post, link, rules(), cfg)
 
     puppet = staged("Puppet", True)
-    assert (puppet["discovered_via"], puppet["source_id"]) == ("x-roster", "x:roster")
+    assert (puppet["discovered_via"], puppet["source_id"]) == ("x-roster", "x-roster:posts")
     assert puppet["source_rank"] == xl.UNPROVEN_RANK < 55
     assert nw.publisher(puppet) in nw.NON_INDEPENDENT
+    assert staged("Dropped", True)["discovered_via"] == "x-roster"  # left the file since
     for trusted in (staged("simonw", True), staged("Puppet", False)):  # seeded; on the list too
         assert trusted["discovered_via"] == "x-list" and trusted["source_rank"] == 60
         assert nw.publisher(trusted) == "evil.example"
@@ -973,3 +974,21 @@ def test_a_page_address_cannot_change_the_search():
     assert xl.askable("https://a.example/x", news)
     for bad in ('https://a.example/x" OR from:evil', "https://a.example/a b", "https://[bad", "https://news.example/x"):  # fmt: skip
         assert not xl.askable(bad, news)
+
+
+def test_an_unreadable_roster_file_trusts_nobody(sandbox):
+    xl.roster_path().write_text('{"accounts": [')
+    assert xl.vouched() == frozenset()
+
+
+def test_a_removed_account_is_not_read_even_when_a_merge_kept_its_row(sandbox):
+    rows = [{"handle": "Spammer", "by": "code"}, {"handle": "simonw", "by": "seed"}]
+    common.save_json(xl.roster_path(), {"accounts": rows, "removed": ["spammer"]})
+    assert [r["handle"] for r in xl.load_roster(CONF)] == ["simonw"]
+
+
+def test_a_page_not_asked_for_want_of_time_goes_first_next_run(store, monkeypatch):
+    monkeypatch.setattr(xl, "published_pages", lambda conf, now: ["p1"])
+    monkeypatch.setattr(xl, "search_posts", lambda *a: [])
+    xl.find_sharers({**CFG, "deadline": 0}, CONF, DAY, str)
+    assert not xl.load_authors()["asked"]
