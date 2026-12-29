@@ -52,7 +52,8 @@ import dedupe_stories as ds
 # 2026-10-23 review: two attacker repos found by two github_query searches faked
 # "2 sources + RCE" and took a lane slot.
 GITHUB, HN = "github", "hn"
-NON_INDEPENDENT = frozenset({GITHUB, HN})
+X_ROSTER = "x-roster"  # links posted by an X account code added: anyone can earn a place
+NON_INDEPENDENT = frozenset({GITHUB, HN, X_ROSTER})
 # Second-level labels under which a registrable domain takes three labels.
 _SECOND_LEVEL = frozenset({"co", "com", "org", "net", "gov", "ac", "edu"})
 MATCH_DAYS = 7
@@ -294,6 +295,8 @@ def publisher(cand: dict) -> str:
     sid = str(cand.get("source_id") or "")
     if cand.get("discovered_via") == "hackernews" or sid.startswith("hackernews"):
         return HN
+    if cand.get("discovered_via") == X_ROSTER:
+        return X_ROSTER
     url = cand.get("source_url") or cand.get("article_url") or ""
     domain = registrable_domain(url)
     github_ingest = sid.split(":", 1)[0] in ("github_query", "github_user")

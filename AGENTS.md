@@ -589,8 +589,12 @@ share one):
 
 - **Reads it.** Two searches a run, eight accounts each (`from:a OR from:b`), so every account
   is read several times inside the 24h window. The posts go into the same store as the
-  list's and pass the same filters, batch cut, grounding and curation bar: a roster account
-  gets read, never trusted.
+  list's and pass the same filters, batch cut, grounding and curation bar. **Joining buys no
+  trust**, because two posts with five likes are enough to join: a post by an account code
+  added is staged as `x-roster` at the neutral rank 50, never counts as an independent outlet
+  (`newsworthy.NON_INDEPENDENT`), gets no news brief for a marker, and has no weight in "What
+  practitioners are arguing". A seeded or hand-added account, or one also seen on the list,
+  counts like a list post.
 - **Grows it.** Two published pages a run, least recently asked first: "who posted this?"
   (`url:"..."`). An author counts only when their own post's link resolves to that page. An
   account that shared `promote_min_findings` (2) different pages this site published within
@@ -604,8 +608,11 @@ sharers for five of them, among them the authors (METR, JFrog, SafeDep's founder
 Anthropic's Samuel Marks). Also measured: 86 posts staged from the X list so far, none shown.
 Most are chatter that scored low; the roster is meant to change what comes in, so check that
 number again after a month. Evidence lives in the gitignored `data/_x_authors.json` beside the
-seen store. The scan session cannot Edit the roster (`scan_containment.sh`). To add or remove
-an account by hand, edit the file in a PR (`by: "hand"`). Limits: a page nobody posts by its
+seen store. The scan session cannot Edit the roster (`scan_containment.sh`). To add
+an account by hand, edit the file in a PR (`by: "hand"`); to remove one for good, also put its
+handle in the file's `removed` list, or its old shares bring it back. A failed search, a broken
+share record or a broken roster file is logged and never costs the list's posts; a backfill
+skips the roster update. Limits: a page nobody posts by its
 URL (most arXiv papers) finds nobody, and X shows one screen per search.
 
 ### Conference ingestion

@@ -56,7 +56,7 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields, replace
 from datetime import UTC, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -129,10 +129,17 @@ SEARCH_URL_RE = re.compile(
     r"^https://x\.com/search\?q=[A-Za-z0-9%._~-]+&src=typed_query&f=(live|top)$"
 )
 ROSTER_HANDLE_RE = re.compile(r"[A-Za-z0-9_]{1,15}")
+UNPROVEN_RANK = 50.0  # an account code added: neutral, below the story lane's floor
 SEEN_KEEP_HOURS = 48
 SEEN_ENV = "X_LIST_SEEN"
 OWN_HOSTS = ("x.com", "twitter.com", "twimg.com", "x.ai")
 ECHO_RE = re.compile(r"^\[[0-9a-f]+\] → \S+\n?")
+
+
+def pause(seconds: float) -> None:
+    """time.sleep, looked up when called, so a test can replace it (as a default argument
+    the real one was bound at import, and one test slept for 53 s)."""
+    time.sleep(seconds)
 
 
 class Skip(Exception):
@@ -146,6 +153,7 @@ class Post:
     text: str
     status_id: str | None = None
     links: list[str] = field(default_factory=list)
+    roster: bool = False  # read by a roster search, and not seen on the list itself
 
 
 def settings() -> dict:
@@ -500,10 +508,11 @@ def candidate(post: Post, article: str | None, rules: dict, cfg: dict) -> dict:
     page = tweet_url(post)
     url = article or page
     cand_id = c.make_id(title, c.normalize_url(url))
+    unproven = post.roster and post.handle.lower() in cfg.get("code_added", ())
     blob = f"{title} {post.text}"
     return {
         "id": cand_id,
-        "discovered_via": "x-list",
+        "discovered_via": "x-roster" if unproven else "x-list",
         "title": title,
         "source_name": SOURCE_NAME,
         "source_type": "X list post",
@@ -517,8 +526,8 @@ def candidate(post: Post, article: str | None, rules: dict, cfg: dict) -> dict:
         "excerpt": c.clean_summary(post.text, 320),
         "raw_path": None if article else c.write_raw(cand_id, post.text),
         **agg.guess_fields(blob, icl.label_for(blob, rules, tx.get()), rules),
-        "source_id": SOURCE_ID,
-        "source_rank": float(cfg["source_rank"]),
+        "source_id": "x:roster" if unproven else SOURCE_ID,
+        "source_rank": min(float(cfg["source_rank"]), UNPROVEN_RANK if unproven else 100.0),
         "source_topics": ["ai-security", "product-security", "ai-research"],
         "retrieved_at": c.utcnow_iso(),
     }
@@ -568,7 +577,7 @@ def read_text(cfg: dict, tab: str) -> str:
 
 
 def read_list_posts(
-    cfg: dict, since: datetime, sleep: Callable[[float], None] = time.sleep
+    cfg: dict, since: datetime, sleep: Callable[[float], None] = pause
 ) -> list[Post]:
     """THE reader boundary: posts of the list, newest window first, as Post
     objects with a status id. Everything after it (date and thesis filters,
@@ -618,17 +627,42 @@ def roster_path() -> Path:
     return c.DATA_DIR / "x_roster.json"
 
 
-def load_roster(conf: dict) -> list[dict]:
-    """The roster's valid rows, capped: a handle goes into a search URL, so anything
-    that is not a plain handle is ignored."""
+def valid_handle(value: object) -> bool:
+    return isinstance(value, str) and bool(ROSTER_HANDLE_RE.fullmatch(value))
+
+
+def roster_file() -> dict:
+    """data/x_roster.json as it is: {"accounts": [...], "removed": [handles]}. Raises on
+    broken JSON, so a file nobody can read is never overwritten."""
     data = c.load_json(roster_path(), default={}) or {}
-    rows = data.get("accounts") if isinstance(data, dict) else None
-    good = [
-        r
-        for r in rows or []
-        if isinstance(r, dict) and ROSTER_HANDLE_RE.fullmatch(str(r.get("handle") or ""))
-    ]
-    return good[: int(conf["max_handles"])]
+    data = data if isinstance(data, dict) else {}
+    lists = {k: v if isinstance(v := data.get(k), list) else [] for k in ("accounts", "removed")}
+    return {**data, **lists}
+
+
+def load_roster(conf: dict) -> list[dict]:
+    """The accounts to read, capped and each once: a handle goes into a search URL, so
+    anything that is not a plain handle is ignored."""
+    good: dict[str, dict] = {}
+    for row in roster_file()["accounts"]:
+        if isinstance(row, dict) and valid_handle(row.get("handle")):
+            good.setdefault(row["handle"].lower(), row)
+    return list(good.values())[: int(conf["max_handles"])]
+
+
+def code_added() -> frozenset[str]:
+    """Accounts code added, not a person. Anyone can earn a place by posting two links, so
+    their posts get no more trust than an unknown site (`candidate`)."""
+    try:
+        rows = roster_file()["accounts"]
+    except (OSError, ValueError):
+        rows = []
+    people = {"seed", "hand"}
+    return frozenset(
+        str(r.get("handle")).lower()
+        for r in rows
+        if isinstance(r, dict) and r.get("by") not in people
+    )
 
 
 def authors_path() -> Path:
@@ -637,19 +671,48 @@ def authors_path() -> Path:
 
 
 def load_authors() -> dict:
-    data = c.load_json(authors_path(), default={}) or {}
+    """{"asked": {page: when}, "shares": {handle: {"handle", "pages": {page: day}}}}. It is
+    a cache: whatever cannot be read is dropped, never raised."""
+    try:
+        data = c.load_json(authors_path(), default={}) or {}
+    except (OSError, ValueError):
+        print("X roster: WARNING the share record was unreadable; starting it again")
+        data = {}
     data = data if isinstance(data, dict) else {}
-    return {k: v if isinstance(v := data.get(k), dict) else {} for k in ("asked", "shares")}
+    asked, shares = data.get("asked"), data.get("shares")
+    good = {
+        k: r
+        for k, r in (shares.items() if isinstance(shares, dict) else ())
+        if isinstance(r, dict)
+        and valid_handle(r.get("handle"))
+        and isinstance(r.get("pages"), dict)
+    }
+    return {"asked": asked if isinstance(asked, dict) else {}, "shares": good}
 
 
-def search_posts(query: str, tab_kind: str, cfg: dict, sleep: Callable[[float], None]) -> list:
+def save_authors(book: dict) -> None:
+    """In one step, so the scan never reads half a file."""
+    path = authors_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_suffix(f".{os.getpid()}.tmp")
+    c.save_json(part, book)
+    os.replace(part, path)
+
+
+def search_posts(
+    query: str, tab_kind: str, cfg: dict, sleep: Callable[[float], None], retry: bool = False
+) -> list[Post]:
     """The first screen of one X search, read like the list: own tab, closed after."""
     url = f"https://x.com/search?q={quote(query, safe='')}&src=typed_query&f={tab_kind}"
     args = [url, "--text-only", "--json", "--timeout", str(int(cfg["open_timeout_ms"]))]
     tab, _ = parse_open(interceptor("open", args, cfg))
     try:
         sleep(float(cfg["scroll_wait_s"]) + 1)
-        return read_articles(cfg, tab)
+        posts = read_articles(cfg, tab)
+        if not posts and retry:  # a slow render and an empty result look the same
+            sleep(float(cfg["scroll_wait_s"]) + 2)
+            posts = read_articles(cfg, tab)
+        return posts
     finally:
         try:
             interceptor("tab", ["close"], cfg, tab)
@@ -657,7 +720,7 @@ def search_posts(query: str, tab_kind: str, cfg: dict, sleep: Callable[[float], 
             pass
 
 
-def read_roster(cfg: dict, conf: dict, now: datetime, sleep: Callable = time.sleep) -> list[Post]:
+def read_roster(cfg: dict, conf: dict, now: datetime, sleep: Callable = pause) -> list[Post]:
     """New posts by the next few groups of roster accounts. The hour picks the groups, so
     every account is read several times inside the 24h window and no cursor can be lost."""
     handles = [r["handle"] for r in load_roster(conf)]
@@ -667,13 +730,30 @@ def read_roster(cfg: dict, conf: dict, now: datetime, sleep: Callable = time.sle
     start = int(now.timestamp() // 10800) * per_run
     since = (now - timedelta(hours=float(cfg["lookback_hours"]))).date().isoformat()
     out: list[Post] = []
+    read = 0
     for n in range(per_run):
         group = groups[(start + n) % len(groups)]
         who = " OR ".join(f"from:{h}" for h in group)
         query = f"({who}) min_faves:{int(conf['min_faves'])} since:{since} -filter:replies"
         names = {h.lower() for h in group}  # an ad or a stray post is by someone else
-        out += [p for p in search_posts(query, "live", cfg, sleep) if p.handle.lower() in names]
+        try:
+            posts = search_posts(query, "live", cfg, sleep, True)
+        except Skip as why:  # one group's failure never costs another's posts
+            print(f"X roster: a search failed ({why})")
+            continue
+        read += len(posts)
+        out += [replace(p, roster=True) for p in posts if p.handle.lower() in names]
+    if per_run and not read:
+        print(f"X roster: WARNING {per_run} search(es) read no post; X may have changed its page")
     return out
+
+
+def askable(url: str, news: tuple[str, ...]) -> bool:
+    """A page worth asking about, whose key cannot break out of the quoted search term."""
+    try:
+        return external(url) and not icl.host_in(url, news) and not re.search(r'["\s\\]', url)
+    except ValueError:  # a URL no parser accepts
+        return False
 
 
 def published_pages(conf: dict, now: datetime) -> list[str]:
@@ -690,13 +770,11 @@ def published_pages(conf: dict, now: datetime) -> list[str]:
     ]
     rows.sort(key=lambda e: str(e.get("published")), reverse=True)
     links = [str(e.get("article_url") or e.get("source_url") or "") for e in rows]
-    return list(
-        dict.fromkeys(icl.url_key(u) for u in links if external(u) and not icl.host_in(u, news))
-    )
+    return list(dict.fromkeys(icl.url_key(u) for u in links if askable(u, news)))
 
 
 def find_sharers(
-    cfg: dict, conf: dict, now: datetime, resolve: Callable, sleep: Callable = time.sleep
+    cfg: dict, conf: dict, now: datetime, resolve: Callable, sleep: Callable = pause
 ) -> int:
     """Ask X who posted the pages this site published, least recently asked first, and
     record each author whose own post really links the page (an ad or a quote does not)."""
@@ -704,9 +782,13 @@ def find_sharers(
     pages = sorted(published_pages(conf, now), key=lambda k: str(book["asked"].get(k) or ""))
     found = 0
     for key in pages[: int(conf["finding_searches"])]:
+        book["asked"][key] = now.isoformat()  # before asking: a page that fails waits its turn
         query = f'url:"{key}" min_faves:{int(conf["min_faves"])}'
-        posts = search_posts(query, "top", cfg, sleep)
-        book["asked"][key] = now.isoformat()
+        try:
+            posts = search_posts(query, "top", cfg, sleep)
+        except Skip as why:
+            print(f"X roster: a search failed ({why})")
+            posts = []
         for p in posts:
             links = [resolve(u) if urlparse(u).hostname == "t.co" else u for u in p.links]
             if not p.status_id or key not in {icl.url_key(u) for u in links if u}:
@@ -714,41 +796,53 @@ def find_sharers(
             row = book["shares"].setdefault(p.handle.lower(), {"handle": p.handle, "pages": {}})
             row["pages"].setdefault(key, snowflake_time(p.status_id).date().isoformat())
             found += 1
-        c.save_json(authors_path(), book)
+        save_authors(book)
     return found
 
 
 def update_roster(conf: dict, now: datetime) -> list[str]:
     """Add accounts that shared enough published pages, most first; drop an account code
-    added that has shared none for `quiet_days`. Accounts added by hand stay."""
+    added that has shared none for `quiet_days`. Every other row is left as it is, one in
+    `removed` never comes back, and nothing is written when nobody joins or leaves."""
     today = now.date().isoformat()
     since = (now - timedelta(days=int(conf["evidence_days"]))).date().isoformat()
     quiet = (now - timedelta(days=int(conf["quiet_days"]))).date().isoformat()
-    shares = load_authors()["shares"]
+    data, shares = roster_file(), load_authors()["shares"]
     rows, notes = [], []
-    for row in load_roster(conf):
-        pages = (shares.get(row["handle"].lower()) or {}).get("pages") or {}
-        last = max([str(row.get("last_share") or ""), *map(str, pages.values())])
-        if row.get("by") == "code" and max(last, str(row.get("added") or "")) < quiet:
-            notes.append(f"dropped @{row['handle']}: shared nothing we published in {conf['quiet_days']} days")  # fmt: skip
-            continue
-        rows.append({**row, "last_share": last} if last else row)
-    have = {r["handle"].lower() for r in rows}
+    for row in data["accounts"]:
+        if isinstance(row, dict) and row.get("by") == "code":
+            pages = (shares.get(str(row.get("handle")).lower()) or {}).get("pages") or {}
+            if max([str(row.get("last_share")), str(row.get("added")), *map(str, pages.values())]) < quiet:  # fmt: skip
+                notes.append(f"dropped @{row.get('handle')}: shared nothing we published in {conf['quiet_days']} days")  # fmt: skip
+                continue
+        rows.append(row)
+    have = {str(r.get("handle")).lower() for r in rows if isinstance(r, dict)}
+    have |= {str(h).lower().lstrip("@") for h in data["removed"]}
     ready = []
-    for key, person in shares.items():
-        pages = sorted(k for k, day in (person.get("pages") or {}).items() if str(day) >= since)
-        handle = str(person.get("handle") or "")
-        if key in have or not ROSTER_HANDLE_RE.fullmatch(handle):
-            continue
-        if len(pages) >= int(conf["promote_min_findings"]):
-            ready.append((-len(pages), handle, pages, max(person["pages"].values())))
+    for person in shares.values():
+        pages = sorted(k for k, day in person["pages"].items() if str(day) >= since)
+        if person["handle"].lower() not in have and len(pages) >= int(conf["promote_min_findings"]):
+            last = max(map(str, person["pages"].values()))
+            ready.append((-len(pages), person["handle"], pages, last))
     room = min(int(conf["max_adds_per_run"]), int(conf["max_handles"]) - len(rows))
     for count, handle, pages, last in sorted(ready)[: max(room, 0)]:
         rows.append({"handle": handle, "by": "code", "added": today, "last_share": last, "why": f"shared {-count} pages this site published", "pages": pages[:5]})  # fmt: skip
         notes.append(f"added @{handle}: shared {-count} pages this site published")
     if notes:
-        c.save_json(roster_path(), {"accounts": rows})
+        c.save_json(roster_path(), {**data, "accounts": rows})
     return notes
+
+
+def refresh_roster(now: datetime) -> None:
+    """A scan's roster step, after its posts are staged: nothing here can cost them. A
+    backfill skips it (its PRs sit open beside the daily ones)."""
+    if c.backfill_window():
+        return
+    try:
+        for note in update_roster(roster_settings(), now):
+            print(f"X roster: {note}")
+    except Exception as exc:  # noqa: BLE001 - optional step
+        print(f"X roster: WARNING not updated ({type(exc).__name__}: {exc})")
 
 
 def collect_roster(cfg: dict, now: datetime) -> list[Post]:
@@ -760,8 +854,8 @@ def collect_roster(cfg: dict, now: datetime) -> list[Post]:
         posts = read_roster(cfg, conf, now)
         shares = find_sharers(cfg, conf, now, resolve_tco)
         print(f"X roster: {len(posts)} post(s) read; {shares} share(s) of published pages found")
-    except Skip as why:
-        print(f"X roster: read cut short ({why})")
+    except Exception as exc:  # noqa: BLE001 - optional half of the run
+        print(f"X roster: WARNING cut short ({type(exc).__name__}: {exc})")
     return posts
 
 
@@ -771,16 +865,21 @@ def seen_path() -> Path:
 
 def load_seen() -> list[Post]:
     rows = c.load_json(seen_path(), default=[]) or []
-    return [Post(**r) for r in rows if isinstance(r, dict) and r.get("status_id")]
+    known = {f.name for f in fields(Post)}  # a newer or older run may have written the store
+    rows = [r for r in rows if isinstance(r, dict) and r.get("status_id")]
+    return [Post(**{k: v for k, v in r.items() if k in known}) for r in rows]
 
 
 def merge_posts(*groups: list[Post]) -> list[Post]:
-    """Union of post lists by status id; the first group to hold an id wins."""
+    """Union of post lists by status id; the first group to hold an id wins. A post seen on
+    the list anywhere counts as the list's."""
     out: dict[str, Post] = {}
     for group in groups:
         for p in group:
             if p.status_id:
-                out.setdefault(p.status_id, p)
+                had = out.setdefault(p.status_id, p)
+                if had.roster and not p.roster:
+                    out[p.status_id] = replace(had, roster=False)
     return list(out.values())
 
 
@@ -844,15 +943,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     posts = merge_posts(fresh, load_seen())
     rules = c.load_yaml(c.SOURCES_FILE)["classification"]
+    cfg = {**cfg, "code_added": code_added()}
     result = select(posts, cfg, rules, resolve_tco, args.dry_run)
     report(result)
     if args.dry_run:
         return 0
     upsert_seen(fresh, now)
-    for note in update_roster(roster_settings(), now):
-        print(f"X roster: {note}")
     added = c.add_candidates(result["candidates"], max_age=2)
     print(f"Staged {len(added)} new candidate(s) in {c.CANDIDATES_FILE.name}.")
+    refresh_roster(now)
     return 0
 
 

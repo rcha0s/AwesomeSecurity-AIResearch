@@ -42,7 +42,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MISSING = object()
-KEYS = ("id", "run_id", "url", "source_url")
+KEYS = ("id", "run_id", "url", "source_url", "handle")
 ADDITIVE = {"data/source_stats.json"}
 HOT_FILE = "data/hot_incidents.json"
 POOLS = ("data/ai-security.json", "data/product-security.json", "data/ai-research.json")
