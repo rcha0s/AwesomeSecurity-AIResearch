@@ -46,7 +46,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # No drift → nothing to PR.
+          # A PR is worth opening only when it proposes a publisher. The file also lists
+          # every site the scout skipped, which changes daily and kept #160 open for months.
+          if [[ "$(jq '.proposed | length' data/source_proposals.json)" == "0" ]]; then
+            echo "No publisher to propose; nothing to PR."
+            bash scripts/close_bot_pr.sh chore/source-proposals \
+              "No publisher is proposed any more. Closed by source-scout.yml; the next proposal opens a new PR."
+            exit 0
+          fi
           if [[ -z "$(git status --porcelain data/source_proposals.json)" ]]; then
             echo "No new proposals; nothing to PR."
             exit 0
@@ -70,4 +77,4 @@ jobs:
 
           scripts/ensure_pr.sh "$branch" \
             "chore: source proposals ($(date -u +%Y-%m-%d))" \
-            "Automated source-scout run. Review data/source_proposals.json; merge to accept, close + \`scripts/remove_source.py <id> --blocklist\` if a proposal is wrong."
+            "Automated source-scout run. Each row under \`proposed\` is a publisher to vet. Nothing reads this file, so merging it adds no source: accept one with \`scripts/add_source.py blog <feed>\` in a reviewed PR, or refuse it for good with \`data/source_blocklist.json\`. This PR closes itself once nothing is proposed."

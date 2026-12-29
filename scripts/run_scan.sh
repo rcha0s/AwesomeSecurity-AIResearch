@@ -96,7 +96,9 @@ INGESTORS=(ingest_curator_links ingest_reddit aggregate ingest_sitemap ingest_gi
 # No generate_og: it needs the Ubuntu fonts in /usr/share/fonts (absent on the
 # Mac and not promised in the cloud VM). update.yml's render job on main owns
 # docs/og.png.
-RENDERERS=(rerank generate_site generate_claims generate_html trends
+# trends goes before generate_html, which draws data/trends.json: after it, every published
+# page carried the previous day's trends and update.yml opened a refresh PR daily (#157).
+RENDERERS=(rerank generate_site generate_claims trends generate_html
   generate_newsletter generate_review generate_stream)
 # What a scan commits. data/ is staged with `-u` (tracked files only), so a
 # file the model invents under data/ never ships; rendered paths take new
@@ -277,6 +279,16 @@ check_and_reserve() {
   return 1
 }
 
+# Hand this scan the issues the watches opened (--stage), so each one is judged and then
+# closed instead of piling up (Rohan, 2026-12-28). Never in a backfill: they are today's
+# news. Advisory: a GitHub hiccup must not fail the scan; the next one asks again.
+watch_issues() {
+  [[ -z "$BACKFILL" ]] || return 0
+  local repo
+  repo="$(repo_slug)" || { log "$1 WARN: no repo name"; return 0; }
+  "$PY" "scripts/$1.py" --stage --repo "$repo" 2>&1 | tee -a "$LOG" || log "$1 WARN: open issues not staged"
+}
+
 staged_count() {
   "$PY" -c 'import sys;sys.path.insert(0,"scripts");import common;print(len(common.load_candidates()))'
 }
@@ -308,6 +320,7 @@ phase_pre() {
     log "every ingestor failed"
     return 1
   fi
+  watch_issues harness_watch # the open radar issues' links join the candidates
   staged_count >"$STAGED_FILE"
   # Freeze the practitioner signal the session may cite (arguments.py) before it starts:
   # data/_scan* is Edit-denied to the session, the files it is built from are not.
@@ -316,6 +329,7 @@ phase_pre() {
   # Before the URL snapshot and the shortlist: fetch_raw.py may fetch, and the
   # judge may match, only batch members.
   "$PY" scripts/select_batch.py --config "$WORK/config.yaml" | tee -a "$LOG"
+  watch_issues hot_watch # open hot-incident issues the batch did not flag itself
   "$PY" scripts/fetch_raw.py --snapshot | tee -a "$LOG"
   # Story shortlist for the judge (story_ledger.py). Advisory: without it every
   # candidate is judged new, which costs more but loses nothing.

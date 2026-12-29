@@ -424,11 +424,12 @@ def test_a_real_hub_row_is_read_by_its_card_title(monkeypatch):
     ]
 
 
-def test_a_space_alert_does_not_promise_a_scan_will_read_it(monkeypatch):
+def test_a_space_alert_says_what_happens_to_it_next(monkeypatch):
     serve_spaces(monkeypatch, [space_row()])
     got, _ = hw.space_candidates(space_conf())
     body = hw.issue_body(hw.detect(got, space_conf(), set())[0])
-    assert "Scans do not read Spaces" in body and "daily scan ingests" not in body
+    # True since 2026-12-28: the scan stages every open issue's link, a Space's included.
+    assert "next daily scan reads and judges it" in body and "data/resources.json" in body
 
 
 def test_a_space_reaches_the_alert_after_lab_and_feed_items(monkeypatch, capsys):

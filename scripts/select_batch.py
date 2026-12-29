@@ -141,6 +141,7 @@ DEFAULTS = {
     "batch_lab_per_source": 2,
     "batch_eff_max": 0,  # off unless config.yaml names a lane size (and terms)
     "batch_eff_per_source": 1,
+    "batch_watch_max": 0,  # off unless config.yaml names a lane size (open watch issues)
     "batch_std_max": 0,  # off unless config.yaml names a lane size (and hosts / sources)
     "batch_std_per_source": 2,
     "batch_hot_max": 3,  # hot fast path (hot_incidents.py): slots on top of batch_story_max
@@ -528,6 +529,25 @@ def eff_lane(
     return deal(eligible, limit, per_source, used=used, fill=False)
 
 
+def watch_lane(ranked: list[dict], limit: int) -> list[dict]:
+    """Up to `limit` candidates an open `harness-radar` issue points at (`watch_issue`, set
+    by `harness_watch.py --stage`), oldest issue first: each was announced as "the next scan
+    reads it", so it is judged rather than left to lose the deal every day."""
+    waiting = [x for x in ranked if isinstance(x.get("watch_issue"), int)]
+    return sorted(waiting, key=lambda x: x["watch_issue"])[: max(0, limit)]
+
+
+def watch_rescue(dropped: list[dict]) -> list[dict]:
+    """Open-issue candidates the prefilter dropped only as a catch-all without a marker: the
+    watch already matched them on harness terms. Excluded-term, deny-list and duplicate
+    drops stand."""
+    return [
+        x for x in dropped
+        if isinstance(x.get("watch_issue"), int)
+        and (x.get("prefilter") or {}).get("reason") == "catch-all:no-marker"
+    ]  # fmt: skip
+
+
 def priority_lane(ranked: list[dict], limit: int, per_source: int, conf: c.Config) -> list[dict]:
     """Up to `limit` must-not-miss candidates, dealt in turn between KEV and
     GHSA, at most `per_source` from either. Within GHSA: critical advisories in
@@ -801,6 +821,8 @@ def select_tiers(
     buckets = pf.bucket(candidates, table)
     rescued = lab_rescue(buckets.dropped, conf)
     rescued_ids = {id(x) for x in rescued}
+    rescued += [x for x in watch_rescue(buckets.dropped) if id(x) not in rescued_ids]
+    rescued_ids = {id(x) for x in rescued}
     dropped = [x for x in buckets.dropped if id(x) not in rescued_ids]
     pool = buckets.routed + buckets.filtered + rescued
     sigs = story_signals(pool, conf, reference, known)
@@ -836,7 +858,16 @@ def select_tiers(
         Counter(source_key(x) for x in stories + lane), held,
     )  # fmt: skip
     lane = lane + labs
-    eff_max = min(size - len(stories) - len(lane), max(0, int(setting(conf, "batch_eff_max"))))
+    taken = {id(x) for x in lane}
+    # The class floor below is a guarantee, so this lane leaves it its slots.
+    kept = sum(int(n) for n in (conf.limits.get("batch_class_min") or {}).values())
+    watch_max = min(size - len(stories) - len(lane) - kept, int(setting(conf, "batch_watch_max")))
+    watched = watch_lane([x for x in open_ if id(x) not in taken], watch_max)
+    watch_ids = {id(x) for x in watched}
+    lane = lane + watched
+    eff_max = min(
+        size - len(stories) - len(lane) - kept, max(0, int(setting(conf, "batch_eff_max")))
+    )
     taken = {id(x) for x in lane}
     effs = eff_lane(
         [x for x in open_ if id(x) not in taken], conf, eff_max,
@@ -867,7 +898,10 @@ def select_tiers(
     rest += [x for x in ranked if id(x) in siblings or id(x) in repeat - heads]
     batch = (
         stories
-        + [{**x, "batch_priority": lane_tag(x, eff_ids, std_ids, conf)} for x in lane]
+        + [
+            {**x, "batch_priority": "watch" if id(x) in watch_ids else lane_tag(x, eff_ids, std_ids, conf)}
+            for x in lane
+        ]  # fmt: skip
         + floor
         + dealt
     )
