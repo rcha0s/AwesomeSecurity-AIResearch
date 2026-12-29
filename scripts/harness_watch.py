@@ -597,12 +597,14 @@ FALLBACK_LABEL = "air.agents"  # the router label of a link no keyword class mat
 def held_where() -> dict[str, str]:
     """ident(url) -> what the pipeline did with it, for every link `held_urls` knows."""
     out = {ident(u): "A daily scan read it and filed it under a story it already covers." for u in held_urls()}  # fmt: skip
+    conf, sources = c.load_config(), c.load_sources_by_id()
     rows = [(e, False) for e in c.load_json(c.ARCHIVE_FILE, default=[]) or []]
     rows += [(e, True) for e in c.all_pool_entries()]
     for entry, live in rows:
         if not isinstance(entry, dict):
             continue
-        held = " It is held in REVIEW.md, below the bar for the front page." if live and entry.get("needs_review") else ""  # fmt: skip
+        hidden = live and not c.is_shown(entry, conf, sources) and not c.is_editorial(entry)
+        held = " It is held in REVIEW.md, below the bar for the main lists." if hidden else ""
         for key in ("source_url", "article_url"):
             if entry.get(key):
                 out[ident(str(entry[key]))] = f"In the pipeline as: {inert(entry.get('title'))}.{held}"  # fmt: skip

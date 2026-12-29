@@ -368,6 +368,9 @@ def test_where_a_held_link_ended_up_is_said_plainly(sandbox, monkeypatch):
     assert "REVIEW.md" in where["https://a.example/p"]
     assert "@bob" not in where["https://a.example/p"]  # a public comment never mentions anyone
     assert "a story it already covers" in where["https://a.example/story"]
+    # A lab post waits in needs_review and is shown in the news lane all the same.
+    monkeypatch.setattr(c, "is_shown", lambda *a: True)
+    assert "REVIEW.md" not in hw.held_where()["https://a.example/p"]
 
 
 def test_closing_says_why_and_one_refusal_does_not_stop_the_rest(monkeypatch, capsys):
