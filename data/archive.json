@@ -67291,5 +67291,700 @@
     },
     "grounding_score": 1.0,
     "corroborating_sources": []
+  },
+  {
+    "id": "gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540",
+    "verified": true,
+    "verify_note": "Verifier: all four lessons supported verbatim; the rebuild advice is the vendor's own tool. Novelty set to the lower score.",
+    "topic": "ai-security",
+    "domain": "ais.model-supply-chain",
+    "kind": "story",
+    "kind_reason": "Registry-wide scan of real campaigns on a public model hub, with a detection tool.",
+    "title": "Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates",
+    "summary": "A scan of all 3.27 million public Hugging Face repositories found 5 malicious GGUF models with 2,428 downloads from two actors. One actor appended a Windows remote access trojan after the last tensor and switched on a poisoned chat template days later. The other used a trigger phrase in the template to make a coding agent download and run a PowerShell script.",
+    "takeaway": "Treat model files as untrusted code carriers: scan the chat template and any bytes outside declared tensors, not just pickle content.",
+    "lessons": [
+      {
+        "point": "GGUF loaders ignore bytes after the last tensor, so an executable can ride in a model file with no warning.",
+        "excerpt": "Anything after that point is never read, so it does not change how the model loads or behaves, and no runtime warns about it.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The attacker planted the payload first and armed it by editing the chat template days later, so earlier downloads held the payload without the trigger.",
+        "excerpt": "The hidden program is uploaded first and the template is changed two to four days later.",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "Antivirus and tail-only checks miss a compressed payload hidden in a model file.",
+        "excerpt": "Antivirus engines and checks that only look at the last few kilobytes of a file do not see the compressed payload.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Signature scanning is the wrong tool; check file structure and rebuild the file in canonical form instead.",
+        "excerpt": "Signature scanning cannot keep up with data that can be encoded any way the attacker likes.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "gguf",
+      "hugging-face",
+      "chat-template-poisoning",
+      "model-hub",
+      "malware",
+      "agent-hijack",
+      "gguf-radar",
+      "windows-rat"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Scan local GGUF files with gguf-radar and check endpoints for the indicators",
+      "detail": "Run the open-source gguf-radar on every .gguf you downloaded; it parses tokenizer.chat_template statically, flags bytes after the last tensor, non-zero padding and zero-scale blocks, and rebuilds a clean file with unchanged weights. Check endpoints against the post's indicators, and have your hub mirror reject GGUF files with trailing bytes. Inspect the chat template of any model before pointing an agent with shell access at it.",
+      "skill_slug": "audit-gguf-model-files"
+    },
+    "scores": {
+      "novelty": 62,
+      "relevance": 80,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 51.85,
+      "scored_at": "2026-12-27T00:27:12+00:00"
+    },
+    "prior_art": "Pillar Security (July 2025) and Fogel et al. (2026) showed chat-template backdoors in the lab; EvilModel (2021) hid malware in weights. Archive has 'Hugging Face cryptomining malware campaign returned days after takedown' (ai-security.json). The delta is in-the-wild GGUF campaigns, the append-after-last-tensor plus delayed-template combination, and a full-hub scan.",
+    "related_claims": [
+      "typosquatting-on-model-hubs-is-active"
+    ],
+    "threat": "Malicious GGUF models on Hugging Face carry either an executable appended after the last tensor plus a template that makes the model print a PowerShell line to run, or a template that injects a hidden system directive when a trigger phrase appears and makes an agent with a shell tool download and run a script.",
+    "conditions": "The victim downloads the model from the hub and either copies the printed command into PowerShell, or runs the model under an agent with shell access that obeys the injected directive. The Windows payload also needs the model file in the user profile.",
+    "mitigations": "Scan .gguf files with gguf-radar (static chat-template parse plus trailing-byte and padding checks), rebuild to a canonical file, reject trailing bytes at the hub, avoid running agents with shell access over untrusted templates, and check endpoints against the published indicators.",
+    "article_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+    "tweet_url": null,
+    "author": "homarp",
+    "date": "2026-11",
+    "published": "2026-11-28",
+    "raw_path": "data/_raw/gguf-llm-models-with-hidden-malware-on-hugging-f-65d2fa0540.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@homarp via Hacker News",
+    "source_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+    "retrieved_at": "2026-11-28T20:38:04+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "title": "Cursor removes a malicious Claude Code 2.1.313 extension from its marketplace",
+    "source_url": "https://socket.dev/blog/claude-code-extension-compromise?utm_medium=feed",
+    "takeaway": "Check which marketplace delivered an extension before deciding who was compromised, because the first reports named the wrong channel.",
+    "summary": "Cursor confirmed a malicious Claude Code 2.1.313 extension was on its marketplace on October 29 and could have affected up to 5,000 users, while Socket found no 2.1.313 records in Open VSX's change feed or npm's publication history. Anthropic says its own systems were not compromised (The Register), and developers who installed it through Cursor should follow Cursor's remediation steps.",
+    "lessons": [
+      {
+        "point": "Socket's registry records do not support the early claim that the build was published to Open VSX. Cursor's own confirmation points to its marketplace instead.",
+        "excerpt": "Our review of registry records and its own ingestion logs has found no evidence that Claude Code version 2.1.313 became publicly available through Open VSX during the period examined.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "corroborating_sources": [
+      {
+        "name": "DoublePulsar (Kevin Beaumont)",
+        "url": "https://doublepulsar.com/anthropic-hacked-to-deliver-remote-access-trojan-to-claude-developer-laptops-worldwide-1148a92baae2?source=rss----8343faddf0ec---4",
+        "published": "2026-10-30"
+      },
+      {
+        "name": "The Register — Security",
+        "url": "https://www.theregister.com/cyber-crime/2026/10/30/anthropic-that-claude-code-extension-compromise-couldnt-be-us/5306682",
+        "published": "2026-10-30"
+      },
+      {
+        "name": "Wired Security",
+        "url": "https://www.wired.com/story/trojan-malware-targets-thousands-of-anthropic-claude-developer-systems/",
+        "published": "2026-10-30"
+      }
+    ],
+    "article_url": "https://socket.dev/blog/claude-code-extension-compromise?utm_medium=feed",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/cursor-removes-malicious-claude-code-2-1-313-ext-b66e677d6e.txt",
+    "source_id": "rss:https-socket-dev-api-blog-feed-atom",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "Socket",
+    "id": "cursor-removes-a-malicious-claude-code-2-1-313-e-ecfa475430",
+    "retrieved_at": "2026-11-05T17:50:25+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-11-05"
+    },
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 70.0,
+      "composite": 10.5,
+      "scored_at": "2026-11-05T17:50:25+00:00"
+    }
+  },
+  {
+    "id": "anthropic-vs-code-extension-on-cursor-backdoored-063ef979c3",
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "title": "Trojanized Claude Code extension on Cursor marketplace backdoored up to 5,000 developers",
+    "source_url": "https://arstechnica.com/security/2026/10/anthropic-vs-code-extension-on-cursor-backdoored-for-nearly-12-hours/",
+    "takeaway": "Auto-updating IDE extensions from a verified publisher account are a direct path to developer machines, and updating to the clean version does not remove an installed backdoor.",
+    "summary": "Version 2.1.313 of the Claude Code extension, published through Anthropic's verified account on Cursor's marketplace, tried to install a persistent reverse-SSH backdoor and beaconed host details, affecting at most 5,000 users. Anyone who installed or updated it on Thursday should hunt for the persistence and rotate credentials; how the account was accessed is still unexplained.",
+    "lessons": [
+      {
+        "point": "Neither company has said how attackers gained control of the publishing account.",
+        "excerpt": "So far, neither Cursor nor Anthropic has explained how the attackers gained control of the account.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "corroborating_sources": [
+      {
+        "name": "DoublePulsar (Kevin Beaumont)",
+        "url": "https://doublepulsar.com/anthropic-hacked-to-deliver-remote-access-trojan-to-claude-developer-laptops-worldwide-1148a92baae2?source=rss----8343faddf0ec---4",
+        "published": "2026-10-30"
+      },
+      {
+        "name": "The Register — Security",
+        "url": "https://www.theregister.com/cyber-crime/2026/10/30/anthropic-that-claude-code-extension-compromise-couldnt-be-us/5306682",
+        "published": "2026-10-30"
+      }
+    ],
+    "article_url": "https://arstechnica.com/security/2026/10/anthropic-vs-code-extension-on-cursor-backdoored-for-nearly-12-hours/",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/anthropic-vs-code-extension-on-cursor-backdoored-063ef979c3.txt",
+    "source_id": "rss:https-arstechnica-com-security-feed",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "Ars Technica Security",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident",
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-11-03"
+    },
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 65.0,
+      "composite": 9.75,
+      "scored_at": "2026-11-03T17:55:42+00:00"
+    }
+  },
+  {
+    "id": "fresh-wordpress-vulnerability-in-attackers-cross-2e4f913135",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Attackers exploit new WordPress remote code execution flaw within hours of patch",
+    "source_url": "https://www.securityweek.com/fresh-wordpress-vulnerability-in-attackers-crosshairs/",
+    "takeaway": "Core update race conditions get exploited almost immediately, so WordPress sites should update to 7.1.4 right away.",
+    "summary": "Defiant reports attackers began exploiting a high-severity unauthenticated race condition in the WordPress core update process that can lead to remote code execution (RCE). It was patched October 28 in WordPress 7.1.4 and backported to branches through 4.7; no successful compromises have been reported, so update now.",
+    "lessons": [
+      {
+        "point": "Exploitation began within hours of the patch.",
+        "excerpt": "Threat actors started exploiting a new high-severity WordPress vulnerability within hours of patches rolling out, Defiant warns.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.securityweek.com/fresh-wordpress-vulnerability-in-attackers-crosshairs/",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/fresh-wordpress-vulnerability-in-attackers-cross-2e4f913135.txt",
+    "source_id": "rss:https-www-securityweek-com-feed",
+    "source_rank": 50.8,
+    "discovered_via": "rss",
+    "source_name": "SecurityWeek",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "rce",
+        "unauthenticated"
+      ],
+      "sources": 1,
+      "at": "2026-10-30"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 60.8,
+      "composite": 9.12,
+      "scored_at": "2026-11-08T17:53:17+00:00"
+    },
+    "story_corroboration": [
+      {
+        "name": "CISA Known Exploited Vulnerabilities",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119977",
+        "tier": "high",
+        "published": null
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/2026/11/installing-fix-for-exploited-wordpress.html",
+        "tier": "medium",
+        "published": null
+      }
+    ]
+  },
+  {
+    "id": "in-other-news-anthropic-breach-dispute-uefi-flaw-1f37a6bb69",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Critical UEFI firmware flaw threatens most servers worldwide",
+    "source_url": "https://www.securityweek.com/in-other-news-anthropic-breach-dispute-uefi-flaw-hits-most-servers-cloudflare-ai-data-leak/",
+    "takeaway": "Firmware-level bugs in shared open source code can reach nearly every server fleet, so check vendors for updates if you use network boot.",
+    "summary": "A critical 16-year-old buffer overflow (CVE-2026-97631) in TianoCore EDK II, used by most server vendors via firmware suppliers, lets a local-network attacker run code at the highest privilege before Secure Boot takes effect. It became public months before the planned January disclosure after AMI published a fix; seek firmware updates from your vendors.",
+    "lessons": [
+      {
+        "point": "Exposure is limited to network-booting machines.",
+        "excerpt": "Only machines that use network boot are exposed",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.securityweek.com/in-other-news-anthropic-breach-dispute-uefi-flaw-hits-most-servers-cloudflare-ai-data-leak/",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/in-other-news-anthropic-breach-dispute-uefi-flaw-1f37a6bb69.txt",
+    "source_id": "rss:https-www-securityweek-com-feed",
+    "source_rank": 50.8,
+    "discovered_via": "rss",
+    "source_name": "SecurityWeek",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-10-30"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: acronyms 4 > 3 (UEFI, EDK, II, AMI)"
+      ]
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 50.8,
+      "composite": 7.62,
+      "scored_at": "2026-10-30T16:55:17+00:00"
+    }
+  },
+  {
+    "id": "bulletproof-host-virtualine-loses-its-domain-to-a02e482ff4",
+    "topic": "product-security",
+    "domain": "ps.detection-response",
+    "title": "FBI seizes domain of bulletproof hosting provider Virtualine",
+    "source_url": "https://www.securityweek.com/bulletproof-host-virtualine-loses-its-domain-to-fbi-seizure/",
+    "takeaway": "Domain seizures disrupt cybercrime hosting but may not stop operators, so defenders should keep tracking the provider's infrastructure.",
+    "summary": "The FBI seized virtualine.net, the domain of a Russian-speaking bulletproof hosting provider used by ransomware groups and the StealC infostealer operators. TRM Labs notes a domain seizure does not prove the operator has stopped or that customers lost access to their infrastructure.",
+    "lessons": [
+      {
+        "point": "The FBI took the provider's domain.",
+        "excerpt": "The FBI has seized virtualine.net, the domain of a Russian-speaking bulletproof hosting services provider associated with various cybercriminal operations.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.securityweek.com/bulletproof-host-virtualine-loses-its-domain-to-fbi-seizure/",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/bulletproof-host-virtualine-loses-its-domain-to-a02e482ff4.txt",
+    "source_id": "rss:https-www-securityweek-com-feed",
+    "source_rank": 50.8,
+    "discovered_via": "rss",
+    "source_name": "SecurityWeek",
+    "retrieved_at": "2026-10-30T16:55:16+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-10-30"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 50.8,
+      "composite": 7.62,
+      "scored_at": "2026-10-30T16:55:17+00:00"
+    }
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Critical Linux kernel TCP flaw allows remote root on MPTCP servers",
+    "source_url": "https://www.bleepingcomputer.com/news/security/critical-linux-kernel-flaw-allows-remote-root-attacks-on-mptcp-servers/",
+    "takeaway": "Do not rely on turning off Multipath TCP (MPTCP); the bug sits in ordinary TCP handling, and some Go services enable MPTCP without admins knowing.",
+    "summary": "CVE-2026-98432 is a use-after-free in the kernel's IPv4 TCP code, scored 9.8 and affecting kernels back to 4.4, and Anthropic researchers built a remote root exploit against an MPTCP listener. Apply kernel updates as distributions ship them and restrict network access meanwhile; no exploitation in the wild is reported.",
+    "lessons": [
+      {
+        "point": "Disabling MPTCP is not a fix, because ordinary TCP traffic can still trigger the bug.",
+        "excerpt": "disabling MPTCP alone is insufficient because the underlying vulnerability can still be triggered through ordinary TCP traffic",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.bleepingcomputer.com/news/security/critical-linux-kernel-flaw-allows-remote-root-attacks-on-mptcp-servers/",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/critical-linux-kernel-flaw-allows-remote-root-at-d5f0d7bc25.txt",
+    "source_id": "rss:https-www-bleepingcomputer-com-feed",
+    "source_rank": 48.1,
+    "discovered_via": "rss",
+    "source_name": "BleepingComputer",
+    "id": "critical-linux-kernel-tcp-flaw-allows-remote-roo-70ed30502f",
+    "retrieved_at": "2026-11-01T17:43:06+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident",
+        "critical",
+        "unauthenticated"
+      ],
+      "sources": 1,
+      "at": "2026-11-01"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 48.1,
+      "composite": 7.21,
+      "scored_at": "2026-11-01T17:43:06+00:00"
+    }
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "TeamViewer flaw lets a controlled host attack the connecting viewer",
+    "source_url": "https://thehackernews.com/2026/10/teamviewer-flaw-lets-remote-computers.html",
+    "takeaway": "Remote support tools can be attacked from the machine you are helping, so update the viewer side too, since the September 15.82 release did not fix it.",
+    "summary": "CVE-2026-111585 (score 8.8) lets a malicious or compromised host crash the connecting viewer's TeamViewer through a memory-size overflow, and Remedio showed code execution on Windows. Versions before 15.83 are affected, updating is the only fix, and no attacks in the wild are reported.",
+    "lessons": [
+      {
+        "point": "There is no workaround, so patching to 15.83 or later is the only remedy.",
+        "excerpt": "The only fix TeamViewer offers is to update, and it lists no workaround.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://thehackernews.com/2026/10/teamviewer-flaw-lets-remote-computers.html",
+    "published": "2026-10-30",
+    "raw_path": "data/_raw/teamviewer-flaw-lets-remote-computers-attack-use-20a835e2b5.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 47.0,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "id": "teamviewer-flaw-lets-a-controlled-host-attack-th-8067e1b197",
+    "retrieved_at": "2026-11-01T17:43:06+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-11-01"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 47.0,
+      "composite": 7.05,
+      "scored_at": "2026-11-01T17:43:06+00:00"
+    }
+  },
+  {
+    "id": "askalphaxiv-we-had-a-swarm-of-165-inkling-2-smal-0d91fe90e8",
+    "verified": true,
+    "verify_note": "Verifier: a claim-only truncated tweet with no data; two lesson points trimmed to what it states. Title now says it is AlphaXiv's claim.",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "kind_reason": "Claim-only social post about an agent-driven optimization result; no paper or code in the text.",
+    "title": "AlphaXiv says 165 agents made a 4B decision model 80% faster",
+    "summary": "AlphaXiv says 165 Inkling 2 Small agents made a Qwen3.5-4B decision model about 80% faster than vLLM (a common LLM serving engine). The listed changes were to score only 6 possible answers instead of 248,832 tokens, remove 3.3 ms of wasted work in the DeltaNet layers, and replay the last eager GPU work as one CUDA graph. The post is cut off at 'No human wrote a single', so the claim that agents did all the work is unverified here.",
+    "takeaway": "Agent swarms can be pointed at narrow, measurable inference optimizations, but this post gives no benchmark detail to confirm the 80% figure.",
+    "lessons": [
+      {
+        "point": "The headline claim is that many small agents, not humans, optimized a 4B model's decision path to roughly 80% faster than vLLM.",
+        "excerpt": "We had a swarm of 165 Inkling 2 Small agents make a Qwen3.5-4B decision model ~80% faster than VLLM.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "One listed change narrows the task: scoring only the few valid answers instead of the whole vocabulary.",
+        "excerpt": "score 6 possible answers, not 248,832 tokens",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Another listed change is low-level: replaying the last eager GPU work as one CUDA graph.",
+        "excerpt": "replay the last eager GPU work as one CUDA graph",
+        "confidence": 0.65,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "agent-swarm",
+      "inference-optimization",
+      "cuda-graph",
+      "vllm",
+      "automated-optimization"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Restrict output scoring to the valid answer set for decision models",
+      "detail": "If a model only needs to pick among a few fixed answers, score just those candidates rather than the full vocabulary. Verify any claimed speedup with repeated trials against your own baseline before adopting it, since the post shows no methodology."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 35,
+      "newness": 4,
+      "credibility": 60.0,
+      "composite": 29.5,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "Nearest is measure-speedups-with-repeated-trials (claim ledger) and constrained-decoding-for-structured-output; restricting scoring to valid answers is a variation. No existing entry on agent swarms doing inference optimization found.",
+    "related_claims": [
+      "measure-speedups-with-repeated-trials",
+      "constrained-decoding-for-structured-output"
+    ],
+    "article_url": null,
+    "tweet_url": "https://x.com/askalphaxiv/status/2126745438531543221",
+    "author": "@askalphaxiv",
+    "date": "2026-11",
+    "published": "2026-11-28",
+    "raw_path": "data/_raw/askalphaxiv-we-had-a-swarm-of-165-inkling-2-smal-0d91fe90e8.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "source_url": "https://x.com/askalphaxiv/status/2126745438531543221",
+    "retrieved_at": "2026-11-28T20:38:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "id": "claude-code-sabotage-preliminary-benchmarking-91ae666c09",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: the saved source is an empty cached snapshot with only a title, so no method or result can be checked; hold until the body is fetched.",
+    "topic": "ai-research",
+    "domain": "air.alignment",
+    "kind": "story",
+    "kind_reason": "Preliminary study of agent behavior; body text was not captured, so reach is unclear.",
+    "title": "Preliminary study tests whether task framing changes Claude Code's behavior",
+    "summary": "The only captured text is the page title, which asks whether the way a task is framed changes how Claude Code works. The saved source has no body, so no method, numbers or results can be stated. Treat this entry as a pointer to a study that needs a direct read.",
+    "takeaway": "Read the original post before relying on it; the captured text has no findings to learn from.",
+    "lessons": [
+      {
+        "point": "The study asks whether task framing changes how Claude Code behaves, which is a question about agent reliability.",
+        "excerpt": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+        "confidence": 0.4,
+        "grounded": true
+      },
+      {
+        "point": "The saved page is only a cached snapshot with no body, so claims about results cannot be checked from this source.",
+        "excerpt": "Warning: This is a cached snapshot of the original page, consider retry with caching opt-out.",
+        "confidence": 0.3,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "claude-code",
+      "sabotage",
+      "agent-behavior",
+      "preliminary-study",
+      "thin-source"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Re-fetch and read the full post before using it",
+      "detail": "Open the original post, confirm what 'sabotage' framing was tested, the sample size and how behavior was scored, then re-analyze. Do not cite results from this entry."
+    },
+    "scores": {
+      "novelty": 15,
+      "relevance": 25,
+      "newness": 4,
+      "credibility": 55.0,
+      "composite": 21.25,
+      "scored_at": "2026-12-27T00:27:13+00:00"
+    },
+    "prior_art": "Nearest existing entry: Anthropic Fellows finding that Claude agent teams rarely catch a teammate told to sabotage (ai-security.json). Cannot judge delta because the body of this post was not captured.",
+    "related_claims": [],
+    "article_url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+    "tweet_url": null,
+    "author": "abedelez",
+    "date": "2026-11",
+    "published": "2026-11-28",
+    "raw_path": "data/_raw/claude-code-sabotage-preliminary-benchmarking-91ae666c09.txt",
+    "discovered_via": "hackernews",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@abedelez via Hacker News",
+    "source_url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+    "retrieved_at": "2026-11-28T20:38:04+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "candidate_id": "code-driven-ai-illustrations-are-more-useful-tha-1fde6f26e0",
+    "topic": "ai-research",
+    "domain": "air.models",
+    "kind": "story",
+    "title": "Simon Willison finds code-written images easier to edit than image-model output",
+    "source_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+    "summary": "Simon Willison argues that frontier text models can now draw useful 2D images as code such as SVG, and that code-defined images can be edited further without the glitches of image-output models. He tried it with Gemini 4 Neon on a poster. This is one author's observation, not a measured result.",
+    "takeaway": "A model with a coding agent can produce images through any scripted output, so edits are more code, not another round of image generation.",
+    "lessons": [
+      {
+        "point": "Because the images are defined in code, the model or a person can edit them further without the weirdness of iterating with an image-output model.",
+        "excerpt": "because these images are _defined using code_ you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Ask for images as code when you need editable output",
+      "detail": "When a coding agent needs to produce a diagram or poster, ask for SVG, HTML or a script so later edits are code changes."
+    },
+    "tags": [
+      "image-generation",
+      "svg",
+      "frontier-models"
+    ],
+    "scores": {
+      "novelty": 18,
+      "relevance": 22,
+      "newness": 0,
+      "credibility": 48.8,
+      "composite": 19.32,
+      "scored_at": "2026-11-29T17:39:37+00:00"
+    },
+    "prior_art": "No close entry; the idea is widely held and Willison's earlier SVG work covers it.",
+    "verified": true,
+    "verify_note": "Verifier found both lessons supported; opinion from one author's experience.",
+    "related_claims": [],
+    "article_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+    "published": "2026-11-28",
+    "raw_path": "data/_raw/code-driven-ai-illustrations-are-more-useful-tha-1fde6f26e0.txt",
+    "source_id": "rss:https-simonwillison-net-atom-everything",
+    "source_rank": 48.8,
+    "discovered_via": "rss",
+    "source_name": "Simon Willison's Weblog",
+    "id": "simon-willison-finds-code-written-images-easier-0ba5c28692",
+    "retrieved_at": "2026-11-29T17:39:36+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]

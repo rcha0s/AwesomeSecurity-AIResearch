@@ -1,4 +1,4 @@
-# 📰 Security & AI Research — Daily Snapshot (2026-12-29)
+# 📰 Security & AI Research — Daily Snapshot (2026-12-30)
 
 > A daily-refreshed digest of the most teachable, **vetted** security and AI research from the last 31 days, curated and source-cited. Three tracks: AI Security, Product Security, AI Research.
 
@@ -12,17 +12,17 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
 
 **🔬 Latest research**
 
-- **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)** · _METR_ · composite 68.45
+- **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)** · _METR_ · composite 68.2
   Limit what an agent is permitted to do, because a model that judges its commands can be talked past.
-- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 65.4
+- **[A no-LLM install guard stopped every risky coding-agent package install](https://arxiv.org/abs/2612.23238)** · _arxiv.org_ · composite 64.65
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.
-- **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://www.anthropic.com/research/multi-agent-governance)** · _Anthropic Research_ · composite 62.22
+- **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://www.anthropic.com/research/multi-agent-governance)** · _Anthropic Research_ · composite 61.97
   Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 62.0
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 61.5
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.
-- **[Charset tricks let payloads slip past LLM skill and knowledge scanners](http://arxiv.org/abs/2612.10582v1)** · _USENIX Security (via arXiv)_ · composite 60.8
+- **[Charset tricks let payloads slip past LLM skill and knowledge scanners](http://arxiv.org/abs/2612.10582v1)** · _USENIX Security (via arXiv)_ · composite 60.55
   Make scanners normalize content to the same encoding the downstream consumer uses, or they will approve content they never actually read.
-- **[GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)** · _@gwehrli via Hacker News_ · composite 58.85
+- **[GitLab 19.2+ serves hidden agent instructions on every work item page](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)** · _@gwehrli via Hacker News_ · composite 58.6
   Treat pages from your own forge as untrusted input to coding agents, and watch for vendor-added hidden instructions.
 
 **📈 Trending & In the News**
@@ -47,9 +47,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **mcp** (🔺 rising) — 59 findings from 28 sources since 2026-02.
+- **mcp** (🔺 rising) — 61 findings from 30 sources since 2026-02.
+- **supply-chain** (🔺 rising) — 26 findings from 20 sources since 2026-06-23.
 - **coding-agents** (🔺 rising) — 37 findings from 24 sources since 2026-08-06.
-- **supply-chain** (🔺 rising) — 25 findings from 20 sources since 2026-06-23.
 
 [→ Full AI Security database](ai-security/README.md)
 
@@ -61,17 +61,17 @@ _Securing products: application security, supply chain, cloud & infra, identity,
 
 **🔬 Latest research**
 
-- **[Study finds no detectable gain from expert personas in AI code review](https://arxiv.org/abs/2612.31867)** · _arXiv_ · composite 61.79
+- **[Study finds no detectable gain from expert personas in AI code review](https://arxiv.org/abs/2612.31867)** · _arXiv_ · composite 61.54
   Score an AI reviewer on whether it names the real flaw, because prompts that raise more alerts raise false alarms too.
-- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://portswigger.net/research/racing-past-https-first)** · _PortSwigger Research_ · composite 61.1
+- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](https://portswigger.net/research/racing-past-https-first)** · _PortSwigger Research_ · composite 60.85
   Browser downgrade protections can be raced; defenders should not treat HTTPS-First as a hard guarantee against HTTP-only origins.
-- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise)** · _StepSecurity_ · composite 59.95
+- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](https://www.stepsecurity.io/blog/bex-co-bex-compromise)** · _StepSecurity_ · composite 59.7
   Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.
-- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](https://github.com/qybaihe/bla)** · _tl;dr sec (curator link)_ · composite 57.5
+- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](https://github.com/qybaihe/bla)** · _tl;dr sec (curator link)_ · composite 57.25
   Hardening against AI reverse-engineering agents raises effort a few times over at best; keep real secrets off the client.
-- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://www.anthropic.com/research/finding-logic-bugs)** · _Anthropic Research_ · composite 57.17
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](https://www.anthropic.com/research/finding-logic-bugs)** · _Anthropic Research_ · composite 56.92
   Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.
-- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)** · _Microsoft Security Blog_ · composite 55.01
+- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)** · _Microsoft Security Blog_ · composite 54.76
   Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.
 
 **📈 Trending & In the News**
@@ -96,9 +96,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **exploited-in-the-wild** (🔺 rising) — 68 findings from 7 sources since 2026-09-23.
-- **rce** (🔺 rising) — 43 findings from 22 sources since 2026-06-29.
-- **ios** (🔺 rising) — 17 findings from 9 sources since 2026-09-29.
+- **exploited-in-the-wild** (🔺 rising) — 74 findings from 7 sources since 2026-09-23.
+- **rce** (🔺 rising) — 45 findings from 22 sources since 2026-06-29.
+- **ios** (🔺 rising) — 18 findings from 9 sources since 2026-09-29.
 
 [→ Full Product Security database](product-security/README.md)
 
@@ -110,18 +110,18 @@ _Practitioner AI: improving your harness, understanding, and architecture for us
 
 **🔬 Latest research**
 
-- **[Claude Code's creator runs agents in the cloud and lets them self-check](https://x.com/bcherny/status/2135821781680509089)** · _Boris Cherny on X_ · composite 59.6
+- **[Claude Code's creator runs agents in the cloud and lets them self-check](https://x.com/bcherny/status/2135821781680509089)** · _Boris Cherny on X_ · composite 59.35
   Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.
-- **[NVIDIA turns public agent skills into tested training tasks for agents](https://arxiv.org/abs/2612.31936)** · _arXiv_ · composite 59.39
+- **[NVIDIA turns public agent skills into tested training tasks for agents](https://arxiv.org/abs/2612.31936)** · _arXiv_ · composite 59.14
   Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.
-- **[Osmani: give Claude Code a target and make it prove the result](https://x.com/addyosmani/status/2136723307953262903)** · _Addy Osmani on X_ · composite 56.45
+- **[Osmani: give Claude Code a target and make it prove the result](https://x.com/addyosmani/status/2136723307953262903)** · _Addy Osmani on X_ · composite 56.2
   Hand over an outcome with a number, then have a second agent try to break the answer before you read it.
-- **[Hugging Face traces failed agent runs to hidden harness token limits](https://huggingface.co/blog/harness-adapters-for-all)** · _Hugging Face Blog_ · composite 56.0
+- **[Hugging Face traces failed agent runs to hidden harness token limits](https://huggingface.co/blog/harness-adapters-for-all)** · _Hugging Face Blog_ · composite 55.75
   Before you blame the model, check that your harness's token cap and compaction threshold match the model's real context window.
-- **[OpenAI's mcpfs demo mounts MCP servers as a read-only filesystem](https://github.com/openai/mcpfs)** · _openai/mcpfs_ · composite 51.5
+- **[Drew Breunig finds Claude Code compaction writes lookup maps, not detailed summaries](https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html)** · _source_ · composite 51.62
+  Keep your traces, retest long-session behavior when the model or harness changes, and invest in making the repo reflect what you want rather than in model-specific quirks.
+- **[OpenAI's mcpfs demo mounts MCP servers as a read-only filesystem](https://github.com/openai/mcpfs)** · _openai/mcpfs_ · composite 51.25
   mcpfs lets anything with a shell, such as a coding agent, find and call MCP tools as files, but OpenAI says to use it only with servers you trust.
-- **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://www.anthropic.com/research/ai-changing-ai-research)** · _Anthropic Research_ · composite 45.22
-  Agent-heavy teams move the bottleneck to human direction and release authority, so design harnesses around supervision, not just code generation.
 
 **📈 Trending & In the News**
 
@@ -136,9 +136,9 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 **📈 Emerging trends**
 
-- **coding-agents** (🔺 rising) — 43 findings from 23 sources since 2026-07-21.
-- **video** (🔺 rising) — 11 findings from 2 sources since 2026-10-28.
-- **claude-code** (🔺 rising) — 27 findings from 18 sources since 2026-06.
+- **coding-agents** (🔺 rising) — 45 findings from 24 sources since 2026-07-21.
+- **video** (🔺 rising) — 12 findings from 2 sources since 2026-10-28.
+- **claude-code** (🔺 rising) — 28 findings from 18 sources since 2026-06.
 
 [→ Full AI Research database](ai-research/README.md)
 
@@ -146,4 +146,4 @@ _Not new ideas, but what the field is watching right now — held back by the no
 
 _Every finding links its original source. Curated by the AwesomeSecurity-AIResearch analyzer; low-confidence or unverified items are held for review and not shown here._
 
-<sub>Generated by scripts/generate_newsletter.py on 2026-12-29.</sub>
+<sub>Generated by scripts/generate_newsletter.py on 2026-12-30.</sub>

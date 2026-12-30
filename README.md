@@ -4,13 +4,13 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--29-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-34-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--30-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-34-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
 ## Your focus
 
-_Your focus areas, last 7 days: most areas matched first, then newest._
+_Only 1 in the last 7 days, so the latest earlier ones fill in._
 
 1. **[Attackers exploit unpatched CVSS 10.0 flaw in ByteDance UI-TARS MCP servers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-exploit-unpatched-cvss-10-0-flaw-in-by-ead11723b8#week)** · _AI Security · Dec 29, 2026_
 2. **[StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=leaderboardcoup-fake-skills-on-skills-sh-drop-a-13b24d1b39#week)** · _AI Security · Dec 22, 2026 · 3 sources_
@@ -20,25 +20,23 @@ _Your focus areas, last 7 days: most areas matched first, then newest._
 
 _From the last 14 days: each has proof (the work itself or a measured comparison) and serves one of your goals; more independent sources rank first._
 
-1. **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week)** · _AI Research · Dec 21, 2026_
-2. **[Study finds no detectable gain from expert personas in AI code review](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=study-finds-no-detectable-gain-from-expert-perso-3fd546728d#week)** · _Product Security · Dec 19, 2026_
-3. **[NVIDIA turns public agent skills into tested training tasks for agents](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=nvidia-turns-public-agent-skills-into-tested-tra-9625c2dc3b#week)** · _AI Research · Dec 19, 2026_
+1. **[Drew Breunig finds Claude Code compaction writes lookup maps, not detailed summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=drew-breunig-finds-claude-code-compaction-writes-31423dc3b7#week)** · _AI Research · Dec 29, 2026_
+2. **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week)** · _AI Research · Dec 21, 2026_
+3. **[Study finds no detectable gain from expert personas in AI code review](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=study-finds-no-detectable-gain-from-expert-perso-3fd546728d#week)** · _Product Security · Dec 19, 2026_
 
 ## Biggest this week
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week)** · _Product Security · Dec 22, 2026 · 4 sources_
-2. **[Anthropic embeds METR with employee-like access but controls what is redactable](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=an-update-on-independent-evaluators-d4058e7ed4#week)** · _AI Research · Dec 22, 2026 · 3 sources_
-3. **[PaperCut warns attackers use AI to exploit NG and MF servers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week)** · _Product Security · Dec 24, 2026 · 2 sources_
+1. **[PaperCut warns attackers use AI to exploit NG and MF servers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week)** · _Product Security · Dec 24, 2026 · 2 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[OpenAI draft safety cases for RL training allow no chain-of-thought in graders](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week)** · _AI Security · Dec 22, 2026 · 2 sources_
-2. **[Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week)** · _Product Security · Dec 22, 2026 · 2 sources_
-3. **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=metr-anthropic-s-monitors-missed-most-staged-att-7f63429b4b#week)** · _AI Security · Dec 22, 2026_
+1. **[Claude Code's creator runs agents in the cloud and lets them self-check](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f#week)** · _AI Research · Dec 23, 2026_
+2. **[Osmani: give Claude Code a target and make it prove the result](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week)** · _AI Research · Dec 25, 2026_
+3. **[oh-my-pi's AI bot follows rules an attacker planted in its notes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week)** · _AI Security · Dec 28, 2026_
 
 ## Claim changes
 
@@ -76,4 +74,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-29 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-30 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>

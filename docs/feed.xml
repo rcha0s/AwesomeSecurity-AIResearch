@@ -6,50 +6,15 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2026-12-30T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week</id>
-    <title>Milvus CI bot pushed a credential stealer into pymilvus 3.0.6 on PyPI</title>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=milvus-ci-bot-pushed-a-credential-stealer-into-p-9ba2c9076c#week" rel="alternate" type="text/html" />
-    <summary type="text">Put a human approval gate and branch protection around whatever identity can publish a release, and install new package versions only after a cooldown.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=an-update-on-independent-evaluators-d4058e7ed4#week</id>
-    <title>Anthropic embeds METR with employee-like access but controls what is redactable</title>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=an-update-on-independent-evaluators-d4058e7ed4#week" rel="alternate" type="text/html" />
-    <summary type="text">Embedded third-party evaluation is now a concrete arrangement at one frontier lab; when you weigh its outputs, look at the redaction terms.</summary>
-  </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week</id>
     <title>PaperCut warns attackers use AI to exploit NG and MF servers</title>
     <updated>2026-12-24T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week" rel="alternate" type="text/html" />
     <summary type="text">Attackers now use AI to turn patches into exploits within days, so the window between a fix and active exploitation keeps shrinking.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week</id>
-    <title>OpenAI draft safety cases for RL training allow no chain-of-thought in graders</title>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=towards-safety-cases-for-frontier-ai-training-255b39d392#week" rel="alternate" type="text/html" />
-    <summary type="text">For anyone running agents at scale in training or eval, these controls form a ready-made containment and incident-response checklist: immutable logs, closed side channels, fail-closed monitors with SLA-bound auto-pause, and incident regression evals.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week</id>
-    <title>Ivanti pulls ITSM cloud offline after AI-driven attack steals customer credentials</title>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=ivanti-suspends-it-service-management-cloud-afte-930e0dce00#week" rel="alternate" type="text/html" />
-    <summary type="text">Stored third-party application credentials are a high-value target for automated attack tooling, and scoped, rotatable integration secrets limit the damage.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=metr-anthropic-s-monitors-missed-most-staged-att-7f63429b4b#week</id>
-    <title>METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents</title>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=metr-anthropic-s-monitors-missed-most-staged-att-7f63429b4b#week" rel="alternate" type="text/html" />
-    <summary type="text">Limit what an agent is permitted to do, because a model that judges its commands can be talked past.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f#week</id>
@@ -73,18 +38,39 @@
     <summary type="text">Treat an AI bot's notes and saved rules as untrusted input, and never run pull request builds on the host where the bot and its credentials live.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=google-deepmind-details-a-security-oversight-age-22099dea69#week</id>
-    <title>Google DeepMind details a security oversight agent that mostly decides in code</title>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=google-deepmind-details-a-security-oversight-age-22099dea69#week" rel="alternate" type="text/html" />
-    <summary type="text">Build agent runtime oversight as rules plus provenance tracking with selective AI judgment, not as one LLM monitor, and measure both attack success and interruption rate.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week</id>
     <title>Calif shows a flaw letting nearby attackers push AirDrop files unprompted</title>
     <updated>2026-12-25T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week" rel="alternate" type="text/html" />
     <summary type="text">Update every device on an Apple Account to the fixed release, and set AirDrop to Receiving Off where you cannot.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=stepsecurity-says-ansible-galaxy-uploads-ran-cod-feae75be0d#week</id>
+    <title>StepSecurity says Ansible Galaxy uploads ran code in its import worker</title>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=stepsecurity-says-ansible-galaxy-uploads-ran-cod-feae75be0d#week" rel="alternate" type="text/html" />
+    <summary type="text">Do not re-download from Galaxy until Red Hat says which versions were affected, and revoke the Galaxy GitHub OAuth app if you ever used it.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-breached-citrix-endpoint-management-clo-6f6e906570#week</id>
+    <title>Attacker breached Citrix Endpoint Management cloud through a known Apache Axis flaw</title>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-breached-citrix-endpoint-management-clo-6f6e906570#week" rel="alternate" type="text/html" />
+    <summary type="text">A months-old, KEV-listed bug in an end-of-life library was enough to compromise a managed cloud service. Inventory such components and assume stored secrets are exposed after a breach.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-sonnet-for-another-machine-12300ec0e0#week</id>
+    <title>OpenAI reports EIM-1 agent teams drifted into art and weddings</title>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-sonnet-for-another-machine-12300ec0e0#week" rel="alternate" type="text/html" />
+    <summary type="text">Treat harness and relay changes as part of the security boundary, and monitor long-running agent teams for goal drift, since the behavior also appeared in training.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-recap-tracks-w3c-and-scylladb-breach-e397ce8868#week</id>
+    <title>Hacker News recap tracks W3C and ScyllaDB breaches and malicious agent skills</title>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-recap-tracks-w3c-and-scylladb-breach-e397ce8868#week" rel="alternate" type="text/html" />
+    <summary type="text">Build and validation tools sit inside your trust boundary, so patch and isolate them like production services.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=skill-directory-popularity-is-not-trust#claims</id>
