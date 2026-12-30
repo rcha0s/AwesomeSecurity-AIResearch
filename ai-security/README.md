@@ -293,7 +293,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Model Supply Chain & Theft
 
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](model-supply-chain/2026-12-15-fake-qwen4-model-on-hugging-face-told-coding-agents-to-run-m.md)** · composite **61.5** · Dec 15, 2026  
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](model-supply-chain/2026-12-15-fake-qwen4-model-on-hugging-face-told-coding-agents-to-run-m.md)** · composite **61.25** · Dec 15, 2026  
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.  
   _[research.jfrog.com](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)_
 

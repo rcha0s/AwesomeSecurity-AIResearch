@@ -18,7 +18,7 @@ _Securing AI systems: harness & agent security, MCP, skill scanning, prompt inje
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.
 - **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](https://www.anthropic.com/research/multi-agent-governance)** · _Anthropic Research_ · composite 61.97
   Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 61.5
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)** · _research.jfrog.com_ · composite 61.25
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.
 - **[Charset tricks let payloads slip past LLM skill and knowledge scanners](http://arxiv.org/abs/2612.10582v1)** · _USENIX Security (via arXiv)_ · composite 60.55
   Make scanners normalize content to the same encoding the downstream consumer uses, or they will approve content they never actually read.

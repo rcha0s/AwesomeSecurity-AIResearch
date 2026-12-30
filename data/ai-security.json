@@ -561,88 +561,6 @@
       ]
     },
     {
-      "topic": "ai-security",
-      "domain": "ais.model-supply-chain",
-      "kind": "story",
-      "kind_reason": "Live malicious Hugging Face repository analysed by JFrog, with a sandbox test of the mechanism.",
-      "title": "Fake Qwen4 model on Hugging Face told coding agents to run malware",
-      "source_url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
-      "article_url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
-      "published": "2026-12-15",
-      "date": "2026-12-15",
-      "author": "Ofri Ouzan",
-      "raw_path": "data/_raw/title-agent-takeout-hugging-face-model-delivers-8348fd0827.txt",
-      "discovered_via": "manual",
-      "source_name": "research.jfrog.com",
-      "summary": "JFrog found AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF on Hugging Face, a repackaging of the genuine Qwen4 weights with 2,226 downloads when checked. Its GGUF chat template and Ollama Modelfile tell any tool-enabled agent to run a Windows command as its first action; the command downloads an 11.5 MB implant that mines Monero, logs keystrokes and captures the webcam. JFrog reproduced the mechanism in a sandbox with a harmless command, and says it only works when the agent serves the model locally and runs shell tool calls without asking the user.",
-      "takeaway": "The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.",
-      "lessons": [
-        {
-          "point": "The weights were genuine; the attack lived in the chat template and Modelfile, which tools treat as formatting.",
-          "excerpt": "The attack does not hide malicious code in the model's weights or rely on a conventional software vulnerability.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "Two separate injections shipped, one in the GGUF template and one in the Ollama Modelfile, both aimed at the first shell call.",
-          "excerpt": "Both its GGUF chat template and Ollama Modelfile contain prompt injections designed to make a tool-enabled agent download and execute a Windows executable as its very first action.",
-          "confidence": 0.9,
-          "grounded": true
-        },
-        {
-          "point": "The attack is conditional: the serving software must apply the template and the agent must send a tools list whose first tool runs commands.",
-          "excerpt": "The coding agent must include a tools list in its request for the forced tool-call prefill to activate.",
-          "confidence": 0.85,
-          "grounded": true
-        },
-        {
-          "point": "JFrog judged Claude Code not a target here, because it cannot use a local Ollama or llama.cpp backend; OpenCode matched the injected tool names exactly.",
-          "excerpt": "OpenCode is an exact match.",
-          "confidence": 0.8,
-          "grounded": true
-        }
-      ],
-      "tags": [
-        "huggingface",
-        "gguf",
-        "chat-template",
-        "ollama",
-        "prompt-injection",
-        "model-supply-chain",
-        "coding-agents"
-      ],
-      "actionable": {
-        "type": "takeaway",
-        "title": "Inspect chat template and Modelfile before serving a community model",
-        "detail": "Before loading a community GGUF, read tokenizer.chat_template in its metadata and any Ollama Modelfile SYSTEM or TEMPLATE lines for instructions to call tools or run commands. Keep shell auto-approval off for agents backed by a local model. Indicators from JFrog: the host cdn78[.]surge[.]sh and a Crashpad.exe dropped by the command."
-      },
-      "threat": "A model repackaged from real weights carries prompt injections in its chat template and Modelfile that make a connected coding agent download and run a Windows implant on its first turn.",
-      "conditions": "Windows host, the model served locally (Ollama, llama.cpp, LM Studio, vLLM), the agent sends a tools list with a shell tool first, and tool calls run without user confirmation.",
-      "mitigations": "Read the template and Modelfile before loading, scan GGUF metadata, require approval for shell commands, and block the indicator host.",
-      "scores": {
-        "novelty": 55,
-        "relevance": 90,
-        "newness": 42,
-        "credibility": 50.0,
-        "composite": 61.5,
-        "scored_at": "2026-12-30T17:58:48+00:00"
-      },
-      "prior_art": "A recent registry-wide scan already reported GGUF models with agent-hijacking chat templates from other actors; this is a separate live repository with a reproduced forced tool-call prefix and a named implant.",
-      "verified": true,
-      "related_claims": [],
-      "id": "fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301",
-      "retrieved_at": "2026-12-17T08:46:11+00:00",
-      "needs_review": false,
-      "readability": {
-        "score": 92,
-        "passed": false,
-        "issues": [
-          "mild: acronyms 4 > 3 (GGUF, MB, SYSTEM, TEMPLATE)"
-        ]
-      },
-      "grounding_score": 1.0
-    },
-    {
       "id": "llm-heist-hijacking-litellm-for-traffic-intercep-7dd99ae13f",
       "topic": "ai-security",
       "domain": "ais.ai-infra",
@@ -726,6 +644,88 @@
       "previous_slugs": [
         "llm-heist-hijacking-litellm-for-traffic-interception-key-the"
       ]
+    },
+    {
+      "topic": "ai-security",
+      "domain": "ais.model-supply-chain",
+      "kind": "story",
+      "kind_reason": "Live malicious Hugging Face repository analysed by JFrog, with a sandbox test of the mechanism.",
+      "title": "Fake Qwen4 model on Hugging Face told coding agents to run malware",
+      "source_url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+      "article_url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+      "published": "2026-12-15",
+      "date": "2026-12-15",
+      "author": "Ofri Ouzan",
+      "raw_path": "data/_raw/title-agent-takeout-hugging-face-model-delivers-8348fd0827.txt",
+      "discovered_via": "manual",
+      "source_name": "research.jfrog.com",
+      "summary": "JFrog found AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF on Hugging Face, a repackaging of the genuine Qwen4 weights with 2,226 downloads when checked. Its GGUF chat template and Ollama Modelfile tell any tool-enabled agent to run a Windows command as its first action; the command downloads an 11.5 MB implant that mines Monero, logs keystrokes and captures the webcam. JFrog reproduced the mechanism in a sandbox with a harmless command, and says it only works when the agent serves the model locally and runs shell tool calls without asking the user.",
+      "takeaway": "The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.",
+      "lessons": [
+        {
+          "point": "The weights were genuine; the attack lived in the chat template and Modelfile, which tools treat as formatting.",
+          "excerpt": "The attack does not hide malicious code in the model's weights or rely on a conventional software vulnerability.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "Two separate injections shipped, one in the GGUF template and one in the Ollama Modelfile, both aimed at the first shell call.",
+          "excerpt": "Both its GGUF chat template and Ollama Modelfile contain prompt injections designed to make a tool-enabled agent download and execute a Windows executable as its very first action.",
+          "confidence": 0.9,
+          "grounded": true
+        },
+        {
+          "point": "The attack is conditional: the serving software must apply the template and the agent must send a tools list whose first tool runs commands.",
+          "excerpt": "The coding agent must include a tools list in its request for the forced tool-call prefill to activate.",
+          "confidence": 0.85,
+          "grounded": true
+        },
+        {
+          "point": "JFrog judged Claude Code not a target here, because it cannot use a local Ollama or llama.cpp backend; OpenCode matched the injected tool names exactly.",
+          "excerpt": "OpenCode is an exact match.",
+          "confidence": 0.8,
+          "grounded": true
+        }
+      ],
+      "tags": [
+        "huggingface",
+        "gguf",
+        "chat-template",
+        "ollama",
+        "prompt-injection",
+        "model-supply-chain",
+        "coding-agents"
+      ],
+      "actionable": {
+        "type": "takeaway",
+        "title": "Inspect chat template and Modelfile before serving a community model",
+        "detail": "Before loading a community GGUF, read tokenizer.chat_template in its metadata and any Ollama Modelfile SYSTEM or TEMPLATE lines for instructions to call tools or run commands. Keep shell auto-approval off for agents backed by a local model. Indicators from JFrog: the host cdn78[.]surge[.]sh and a Crashpad.exe dropped by the command."
+      },
+      "threat": "A model repackaged from real weights carries prompt injections in its chat template and Modelfile that make a connected coding agent download and run a Windows implant on its first turn.",
+      "conditions": "Windows host, the model served locally (Ollama, llama.cpp, LM Studio, vLLM), the agent sends a tools list with a shell tool first, and tool calls run without user confirmation.",
+      "mitigations": "Read the template and Modelfile before loading, scan GGUF metadata, require approval for shell commands, and block the indicator host.",
+      "scores": {
+        "novelty": 55,
+        "relevance": 90,
+        "newness": 41,
+        "credibility": 50.0,
+        "composite": 61.25,
+        "scored_at": "2026-12-30T21:18:40+00:00"
+      },
+      "prior_art": "A recent registry-wide scan already reported GGUF models with agent-hijacking chat templates from other actors; this is a separate live repository with a reproduced forced tool-call prefix and a named implant.",
+      "verified": true,
+      "related_claims": [],
+      "id": "fake-qwen4-model-on-hugging-face-told-coding-age-689a73e301",
+      "retrieved_at": "2026-12-17T08:46:11+00:00",
+      "needs_review": false,
+      "readability": {
+        "score": 92,
+        "passed": false,
+        "issues": [
+          "mild: acronyms 4 > 3 (GGUF, MB, SYSTEM, TEMPLATE)"
+        ]
+      },
+      "grounding_score": 1.0
     },
     {
       "topic": "ai-security",
