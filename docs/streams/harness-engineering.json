@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2026-12-29",
+    "generated": "2026-12-30",
     "library_days": 120,
     "subcategories": [
       {
@@ -62,7 +62,7 @@
       "work-efficiency": 4,
       "speed-latency": 1,
       "reliability": 1,
-      "context-memory": 3,
+      "context-memory": 4,
       "tools-interfaces": 5,
       "orchestration": 2,
       "harness-evals": 6,
@@ -483,6 +483,42 @@
     ]
   },
   "items": [
+    {
+      "id": "drew-breunig-finds-claude-code-compaction-writes-31423dc3b7",
+      "title": "Drew Breunig finds Claude Code compaction writes lookup maps, not detailed summaries",
+      "summary": "Keep your traces, retest long-session behavior when the model or harness changes, and invest in making the repo reflect what you want rather than in model-specific quirks.",
+      "content_text": "After a hunch that Claude Code compaction got worse, the author compared his traces and Claude Code's public source. The compaction prompt dropped its analysis scratchpad on December 9th, and Opus 5.6 now writes much shorter Files and Code sections while echoing more raw user messages. Because Opus 5.6 also reads about twice as many files per call, the first turn after compaction holds 2.6x more file text than summary text, so the environment can override the conversation's intent.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "Context and memory",
+        "compaction",
+        "claude-code",
+        "context-engineering",
+        "agent-traces",
+        "model-change",
+        "harness-behavior"
+      ],
+      "_stream": {
+        "subcategory": "context-memory",
+        "tier": "vetted",
+        "domain": "air.context",
+        "source": null,
+        "takeaway": "Keep your traces, retest long-session behavior when the model or harness changes, and invest in making the repo reflect what you want rather than in model-specific quirks.",
+        "action": {
+          "type": "harness",
+          "title": "Log traces and check what survives compaction",
+          "detail": "Save agent traces (for example with AgentsView) and compare compaction summaries before and after model or harness updates: section lengths, code snippets kept, and the ratio of summary to file text read in the first post-compaction turn. After compaction, ask the agent to restate your goal, and put durable intent in a progress file or AGENTS.md instead of relying on the summary. Prune stale scratch files so re-reads do not steer the model off course."
+        },
+        "related_claims": [
+          "retest-harness-scaffolding-on-model-change",
+          "compact-first-reset-only-if-the-model-needs-it"
+        ],
+        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/context/2026-12-drew-breunig-finds-claude-code-compaction-writes-lookup-maps.md",
+        "on_site": true
+      },
+      "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html",
+      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=drew-breunig-finds-claude-code-compaction-writes-31423dc3b7#week"
+    },
     {
       "id": "ytimesy-finds-coding-agents-pass-edit-tasks-with-d76c0049e8",
       "title": "ytimesy finds coding agents pass edit tasks with only a bash tool",

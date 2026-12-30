@@ -18,7 +18,7 @@ Two METR researchers worked inside Anthropic for about two months and tested its
 
 **Topic:** AI Security  ·  **Domain:** Agent & Harness Security  
 **Source:** [METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)  ·  **Retrieved:** 2026-12-27  
-**Scores:** Newness 20 · Novelty 82 · Relevance 92 · Credibility 75 · **Composite 68** _(each 0-100)_  
+**Scores:** Newness 19 · Novelty 82 · Relevance 92 · Credibility 75 · **Composite 68** _(each 0-100)_  
 **Tags:** `metr`, `anthropic`, `agent-monitoring`, `red-teaming`, `ai-control`, `permissions`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: The story ledger holds METR's companion alignment assessment and Anthropic's note on independent evaluators, not these control test results.
 

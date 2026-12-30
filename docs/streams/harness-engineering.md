@@ -2,18 +2,18 @@
 
 _How to build agent and coding harnesses that cost less, run faster, fail less and get more correct work done: measured results from papers, lab and practitioner engineering blogs, with the standing claims they support._
 
-_Generated 2026-12-29 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
+_Generated 2026-12-30 from the claim ledger, the pools and the archive of [Awesome Security & AI Research](https://rcha0s.github.io/AwesomeSecurity-AIResearch/) by the rules in `data/streams.yaml`. Generated - do not hand-edit._
 
 This page is meant to be fetched by an agent harness, like [efficiency.md](https://rcha0s.github.io/AwesomeSecurity-AIResearch/efficiency.md), which covers the first two sub-categories. Each claim is a standing answer: **Do this** is the change to make, **Conditions** is where it does not hold, and the evidence is newest first. Findings are research from the last 120 days, newest first; **Worth a look** findings had their quotes checked against the source and passed, but sat below the Briefing's score bar. The same data as JSON Feed 1.1: [harness-engineering.json](https://rcha0s.github.io/AwesomeSecurity-AIResearch/streams/harness-engineering.json) (filter items by `_stream.subcategory`).
 
-33 live claims, 18 vetted findings, 21 worth a look.
+33 live claims, 19 vetted findings, 21 worth a look.
 
 - [Standing resources](#resources): 2 resources
 - [Cost efficiency](#cost-efficiency): 11 claims, 11 findings
 - [Work efficiency](#work-efficiency): 6 claims, 4 findings
 - [Speed and latency](#speed-latency): 0 claims, 1 finding
 - [Reliability and recovery](#reliability): 0 claims, 1 finding
-- [Context and memory](#context-memory): 5 claims, 3 findings
+- [Context and memory](#context-memory): 5 claims, 4 findings
 - [Tools and interfaces](#tools-interfaces): 3 claims, 5 findings
 - [Orchestration and multi-agent](#orchestration): 0 claims, 2 findings
 - [Evaluating harnesses](#harness-evals): 2 claims, 6 findings
@@ -477,8 +477,11 @@ Few-shot prompting accuracy is highly sensitive to example ordering, whitespace,
 Evidence, newest first:
 - supports: [Calibrate Before Use](https://arxiv.org/abs/2102.09690) (2021-02)
 
-**New research** (1)
+**New research** (2)
 
+- **[Drew Breunig finds Claude Code compaction writes lookup maps, not detailed summaries](https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html)** · 2026-12-29
+  Keep your traces, retest long-session behavior when the model or harness changes, and invest in making the repo reflect what you want rather than in model-specific quirks.
+  Try: Log traces and check what survives compaction. Save agent traces (for example with AgentsView) and compare compaction summaries before and after model or harness updates: section lengths, code snippets kept, and the ratio of summary to file text read in the first post-compaction turn. After compaction, ask the agent to restate your goal, and put durable intent in a progress file or AGENTS.md instead of relying on the summary. Prune stale scratch files so re-reads do not steer the model off course.
 - **[Hugging Face traces failed agent runs to hidden harness token limits](https://huggingface.co/blog/harness-adapters-for-all)** · 2026-12-07 · Hugging Face Blog
   Before you blame the model, check that your harness's token cap and compaction threshold match the model's real context window.
   Try: Audit token caps and compaction in your harness. For each model you run, write down its real context window, then check the harness's per-call output cap and the token count at which it compacts. Log why every run ended. Runs that stop at the same exact token count, or compact over and over, point to a harness setting and not to the model. In Pi, set \`maxTokens\` in \`models.json\` for any model outside its catalog.

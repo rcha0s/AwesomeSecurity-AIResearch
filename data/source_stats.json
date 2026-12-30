@@ -32,7 +32,7 @@
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
-    "ingested": 88,
+    "ingested": 92,
     "curated": 0
   },
   "newsletter:https-newsletter-pragmaticengineer-com-feed": {
@@ -70,6 +70,10 @@
   "rss:https-arstechnica-com-security-feed": {
     "ingested": 3,
     "curated": 1
+  },
+  "rss:https-aws-amazon-com-blogs-machine-learning-feed": {
+    "ingested": 1,
+    "curated": 0
   },
   "rss:https-blog-google-technology-ai-rss": {
     "ingested": 2,
@@ -116,7 +120,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 49,
+    "ingested": 51,
     "curated": 2
   },
   "rss:https-genai-owasp-org-feed": {
@@ -124,7 +128,7 @@
     "ingested": 2
   },
   "rss:https-github-blog-tag-github-security-lab-feed": {
-    "ingested": 7,
+    "ingested": 8,
     "curated": 0
   },
   "rss:https-googleprojectzero-blogspot-com-feeds-posts": {
@@ -172,7 +176,7 @@
     "curated": 0
   },
   "rss:https-safedep-io-rss-xml": {
-    "ingested": 17,
+    "ingested": 18,
     "curated": 2
   },
   "rss:https-securitylabs-datadoghq-com-rss-feed-xml": {
@@ -216,7 +220,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 32,
+    "ingested": 33,
     "curated": 2
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -232,8 +236,8 @@
     "curated": 0
   },
   "rss:https-www-dbreunig-com-feed-xml": {
-    "ingested": 1,
-    "curated": 0
+    "ingested": 2,
+    "curated": 1
   },
   "rss:https-www-debevoisedatablog-com-feed": {
     "ingested": 2,
@@ -248,7 +252,7 @@
     "curated": 0
   },
   "rss:https-www-insurancejournal-com-rss-news-national": {
-    "ingested": 2,
+    "ingested": 3,
     "curated": 0
   },
   "rss:https-www-interconnects-ai-feed": {
@@ -276,7 +280,7 @@
     "curated": 0
   },
   "rss:https-www-securityweek-com-feed": {
-    "ingested": 28,
+    "ingested": 30,
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
@@ -304,7 +308,7 @@
     "curated": 0
   },
   "youtube:ucbrp3c757lwg9m-u7tyekxa": {
-    "ingested": 14,
+    "ingested": 15,
     "curated": 0
   },
   "youtube:ucbuw0vvet-kb7lpj-xsnq9q": {

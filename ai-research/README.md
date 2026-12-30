@@ -2,7 +2,7 @@
 
 > Practitioner AI: improving your harness, understanding, and architecture for using LLMs/agents on real tasks. Not model internals or ML-research.
 
-_6 vetted findings · updated 2026-12-29 · ranked by composite · findings from the latest 31 days · [131 held for review](../REVIEW.md)._
+_7 vetted findings · updated 2026-12-30 · ranked by composite · findings from the latest 31 days · [132 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -106,14 +106,15 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 | --- | --- |
 | Agents & Harnesses | 3 |
 | Work Efficiency | 2 |
+| Retrieval, Prompting & Context | 1 |
 | Tooling & Serving | 1 |
 
 ## Agents & Harnesses
 
-- **[NVIDIA turns public agent skills into tested training tasks for agents](agents/2026-12-nvidia-turns-public-agent-skills-into-tested-training-tasks.md)** · composite **59.39** · Dec 19, 2026  
+- **[NVIDIA turns public agent skills into tested training tasks for agents](agents/2026-12-nvidia-turns-public-agent-skills-into-tested-training-tasks.md)** · composite **59.14** · Dec 19, 2026  
   Your own skills can become a test set: keep a task only when the reference passes and a do-nothing agent fails.  
   _[arXiv](https://arxiv.org/abs/2612.31936)_
-- **[Hugging Face traces failed agent runs to hidden harness token limits](agents/2026-12-hugging-face-traces-failed-agent-runs-to-hidden-harness-toke.md)** · composite **56.0** · Dec 7, 2026  
+- **[Hugging Face traces failed agent runs to hidden harness token limits](agents/2026-12-hugging-face-traces-failed-agent-runs-to-hidden-harness-toke.md)** · composite **55.75** · Dec 7, 2026  
   Before you blame the model, check that your harness's token cap and compaction threshold match the model's real context window.  
   _[Hugging Face Blog](https://huggingface.co/blog/harness-adapters-for-all)_
 - **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](agents/undated-anthropic-reports-its-researchers-agent-spend-grew-about-100.md)** · composite **45.22** · Dec 21, 2026  
@@ -122,16 +123,22 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Work Efficiency
 
-- **[Claude Code's creator runs agents in the cloud and lets them self-check](work-efficiency/2026-12-claude-code-s-creator-runs-agents-in-the-cloud-and-lets-them.md)** · composite **59.6** · Dec 23, 2026  
+- **[Claude Code's creator runs agents in the cloud and lets them self-check](work-efficiency/2026-12-claude-code-s-creator-runs-agents-in-the-cloud-and-lets-them.md)** · composite **59.35** · Dec 23, 2026  
   Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.  
   _[Boris Cherny on X](https://x.com/bcherny/status/2135821781680509089)_
-- **[Osmani: give Claude Code a target and make it prove the result](work-efficiency/2026-12-osmani-give-claude-code-a-target-and-make-it-prove-the-resul.md)** · composite **56.45** · Dec 25, 2026  
+- **[Osmani: give Claude Code a target and make it prove the result](work-efficiency/2026-12-osmani-give-claude-code-a-target-and-make-it-prove-the-resul.md)** · composite **56.2** · Dec 25, 2026  
   Hand over an outcome with a number, then have a second agent try to break the answer before you read it.  
   _[Addy Osmani on X](https://x.com/addyosmani/status/2136723307953262903)_
 
+## Retrieval, Prompting & Context
+
+- **[Drew Breunig finds Claude Code compaction writes lookup maps, not detailed summaries](context/2026-12-drew-breunig-finds-claude-code-compaction-writes-lookup-maps.md)** · composite **51.62** · Dec 29, 2026  
+  Keep your traces, retest long-session behavior when the model or harness changes, and invest in making the repo reflect what you want rather than in model-specific quirks.  
+  _[source](https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html)_
+
 ## Tooling & Serving
 
-- **[OpenAI's mcpfs demo mounts MCP servers as a read-only filesystem](tooling/2026-12-openai-s-mcpfs-demo-mounts-mcp-servers-as-a-read-only-filesy.md)** · composite **51.5** · Dec 1, 2026  
+- **[OpenAI's mcpfs demo mounts MCP servers as a read-only filesystem](tooling/2026-12-openai-s-mcpfs-demo-mounts-mcp-servers-as-a-read-only-filesy.md)** · composite **51.25** · Dec 1, 2026  
   mcpfs lets anything with a shell, such as a coding agent, find and call MCP tools as files, but OpenAI says to use it only with servers you trust.  
   _[openai/mcpfs](https://github.com/openai/mcpfs)_
 

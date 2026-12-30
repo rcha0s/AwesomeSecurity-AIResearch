@@ -26,7 +26,7 @@ The Ansible community confirmed a Galaxy incident, and Galaxy has been offline s
 
 **Topic:** Product Security  ·  **Domain:** Software Supply Chain  
 **Source:** [StepSecurity](https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure)  ·  **Retrieved:** 2026-12-29  
-**Scores:** Newness 20 · Novelty 38 · Relevance 80 · Credibility 47 · **Composite 47** _(each 0-100)_  
+**Scores:** Newness 19 · Novelty 38 · Relevance 80 · Credibility 47 · **Composite 47** _(each 0-100)_  
 **Tags:** `ansible-galaxy`, `registry-compromise`, `code-execution-on-upload`, `oauth-tokens`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Registry and build-worker code-execution incidents and the pattern of exfiltrating through the platform's own logs; the delta is the ansible-doc import vector.
 
