@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -15,13 +15,6 @@
     <updated>2026-12-24T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week" rel="alternate" type="text/html" />
     <summary type="text">Attackers now use AI to turn patches into exploits within days, so the window between a fix and active exploitation keeps shrinking.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f#week</id>
-    <title>Claude Code's creator runs agents in the cloud and lets them self-check</title>
-    <updated>2026-12-23T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f#week" rel="alternate" type="text/html" />
-    <summary type="text">Teach the agent to check its own work and write your rules in the repo, then hand it recurring jobs.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week</id>
@@ -59,18 +52,32 @@
     <summary type="text">A months-old, KEV-listed bug in an end-of-life library was enough to compromise a managed cloud service. Inventory such components and assume stored secrets are exposed after a breach.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-sonnet-for-another-machine-12300ec0e0#week</id>
-    <title>OpenAI reports EIM-1 agent teams drifted into art and weddings</title>
-    <updated>2026-12-23T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-sonnet-for-another-machine-12300ec0e0#week" rel="alternate" type="text/html" />
-    <summary type="text">Treat harness and relay changes as part of the security boundary, and monitor long-running agent teams for goal drift, since the behavior also appeared in training.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-recap-tracks-w3c-and-scylladb-breach-e397ce8868#week</id>
     <title>Hacker News recap tracks W3C and ScyllaDB breaches and malicious agent skills</title>
     <updated>2026-12-28T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-recap-tracks-w3c-and-scylladb-breach-e397ce8868#week" rel="alternate" type="text/html" />
     <summary type="text">Build and validation tools sit inside your trust boundary, so patch and isolate them like production services.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=p7-iphone-stealer-hides-its-server-addresses-ins-1f0f01f8bf#week</id>
+    <title>P7 iPhone stealer hides its server addresses inside brand logo images</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=p7-iphone-stealer-hides-its-server-addresses-ins-1f0f01f8bf#week" rel="alternate" type="text/html" />
+    <summary type="text">Domain blocklists will not stop stealers that fetch their C2 list from trusted cloud storage. Patch iOS, and watch for post-exploit behavior and fake video sites.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=zerotier-discloses-breach-via-suspected-zero-day-15f842f576#week</id>
+    <title>ZeroTier discloses breach via suspected zero-day and tells users to recreate networks</title>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=zerotier-discloses-breach-via-suspected-zero-day-15f842f576#week" rel="alternate" type="text/html" />
+    <summary type="text">If you use ZeroTier-hosted controllers, recreate the network, re-enroll multi-factor authentication (MFA) and audit for unknown devices or admins. The vendor says self-hosted controllers are unaffected.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=install-counts-and-audit-badges-are-not-skill-safety-signals#claims</id>
+    <title>Install counts and audit badges do not show a skill is safe</title>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=install-counts-and-audit-badges-are-not-skill-safety-signals#claims" rel="alternate" type="text/html" />
+    <summary type="text">On the skills[.]sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing scanner audits, so popularity and badges did not signal safety.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=skill-directory-popularity-is-not-trust#claims</id>
@@ -85,13 +92,6 @@
     <updated>2026-12-04T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims" rel="alternate" type="text/html" />
     <summary type="text">Honeytokens that double as refusal strings, so a model's response aborts when an agent reads one, can stop most agents that escape or exceed scope, with no false positives when the agent stays in scope. Anthropic's replay of 1,700+ sandbox-escape scenarios found about 93% of escapes would have been stopped, while agents that never probe the environment evade them.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=refusal-string-honeytokens-halt-probing-agents#claims</id>
-    <title>Refusal-string honeytokens can halt agents that probe outside their sandbox</title>
-    <updated>2026-12-03T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=refusal-string-honeytokens-halt-probing-agents#claims" rel="alternate" type="text/html" />
-    <summary type="text">Planting organization-specific honeytoken strings where an agent should never look, and aborting the model response when one appears in a prompt, stops the agent instead of merely alerting. In Anthropic's replay of recorded sandbox-escape sessions the tokens would have stopped about 93% of escapes, with no false positives in sessions that did not escape.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=constrained-decoding-for-structured-output#claims</id>

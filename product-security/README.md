@@ -2,13 +2,17 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-12-30 · ranked by composite · findings from the latest 31 days · [90 held for review](../REVIEW.md)._
+_10 vetted findings · updated 2026-12-31 · ranked by composite · findings from the latest 31 days · [96 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[ZeroTier discloses breach via suspected zero-day and tells users to recreate networks](https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html)**
+- **[SecurityWeek weekly roundup of breaches, backdoors and AI-lab security news](https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/)**
+- **[P7 iPhone stealer hides its server addresses inside brand logo images](https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html)**
 - **[Ubiquiti patches 10 UniFi OS flaws, including two CVSS 9.6 bugs](https://thehackernews.com/2026/12/ubiquiti-patches-critical.html)**
+- **[CISA says attackers are exploiting a PaperCut NG/MF weak authentication flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-94182)**
 - **[CISA says attackers are exploiting a VMware vCenter command injection flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-149566)**
 - **[CISA says attackers exploit a PaperCut MF file path flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-160618)**
 - **[CISA says attackers exploit a PaperCut NG/MF access control flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-160616)**
@@ -20,11 +24,13 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Attacker breached Citrix Endpoint Management cloud through a known Apache Axis flaw](https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/)**
 - **[Attackers exploited HaloPSA's Halo2Shell zero-day a day after public proof-of-concept](https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/)**
 - **[iOS 27 Connectivity Assist lets iPhones bypass Microsoft Defender Web Protection blocks](https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/)**
+- **[CISA says attackers are exploiting a GLPI file exposure flaw](https://nvd.nist.gov/vuln/detail/CVE-2020-15175)**
 - **[CTM360 proposes eight edge rules to counter agentic attack frameworks](https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html)**
 - **[Livewire patches critical unauthenticated code execution flaw in versions 4.3.2 to 4.4.13](https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html)**
 - **[Global banks shift tech spending to cyber defense as AI aids attackers](https://www.insurancejournal.com/news/international/2026/12/29/897224.htm)**
 - **[Apache ActiveMQ Classic flaw allows unauthenticated code execution via WebSocket connector](https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html)**
 - **[Hacker News recap tracks W3C and ScyllaDB breaches and malicious agent skills](https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html)**
+- **[CISA says attackers are exploiting a SonicWall SMA1000 authentication bypass](https://nvd.nist.gov/vuln/detail/CVE-2026-152654)**
 - **[Attackers hijack EZTV torrent site downloads to spread Windows malware](https://securityaffairs.com/206695/hacking/eztv-hacked-hundreds-of-tv-downloads-swapped-for-windows-malware.html)**
 - **[Researchers got remote code execution on Starlink terminals before SpaceX patched](https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495)**
 - **[Cacti flaw lets unauthenticated attackers create admin accounts on some nginx setups](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html)**
@@ -114,10 +120,10 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Germany's BSI uses the Keenadu backdoor to warn infected Android tablet owners](https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html)**
 - **[GitLab patches critical ExifTool flaw that can run code from crafted images](https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html)**
 - **[Pendlock Rust backdoor runs only on computers its operators approve](https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html)**
-- **[Fortinet FortiAnalyzer and FortiManager authentication flaw is exploited, CISA warns](https://nvd.nist.gov/vuln/detail/CVE-2026-147577)**
-  _Why now: Fresh (Dec 10) unauthenticated command-execution flaw in Fortinet management planes, exploited in the wild with a 3-day CISA deadline; a narrow set of affected versions to check now. · newsworthy · cve · active-exploitation · timely_
 - **[CISA adds exploited PingIDM script-execution flaw CVE-2026-80325 to its KEV catalog](https://nvd.nist.gov/vuln/detail/CVE-2026-80325)**
   _Why now: Exploited identity-server flaw where upgrading to the fixed release also needs a configuration update, so a plain version bump may leave you exposed. · newsworthy · cve · active-exploitation · timely_
+- **[Fortinet FortiAnalyzer and FortiManager authentication flaw is exploited, CISA warns](https://nvd.nist.gov/vuln/detail/CVE-2026-147577)**
+  _Why now: Fresh (Dec 10) unauthenticated command-execution flaw in Fortinet management planes, exploited in the wild with a 3-day CISA deadline; a narrow set of affected versions to check now. · newsworthy · cve · active-exploitation · timely_
 - **[Acronis Backup plugins for cPanel and Plesk have an exploited authorization flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-87887)**
   _Why now: Second exploited Acronis Backup plugin flaw in weeks, covered by BleepingComputer, SecurityWeek and The Hacker News; fixed builds and a 1.9.4 to 1.9.3 downgrade path are given. · newsworthy · cve · active-exploitation · widely-reported · timely_
 - **[ANY.RUN says loaders overtook infostealers and device-code phishing rose](https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html)**
@@ -441,7 +447,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[Canonical LXD and MicroCloud accepted forged client certificate chains](https://thehackernews.com/2026/11/critical-lxd-and-microcloud-flaw-cvss.html)**
 - **[Ivanti Connect Secure chain to root is exploited, CISA adds two CVEs](https://nvd.nist.gov/vuln/detail/CVE-2026-111357)**
   _Why now: Exploited-in-the-wild Ivanti Connect Secure root escalation with a three-day CISA deadline; the lesson is to patch and then hunt, since a device rooted before patching stays compromised. · cve · active-exploitation · newsworthy · timely_
-- **[Shared ChatGPT link ran attacker code in victims' sessions, OpenAI fixed](https://thehackernews.com/2026/10/a-shared-chatgpt-link-could-run.html)**
 - **[Trojanized Claude Code extension on Cursor Marketplace plants persistent SSH backdoor](https://phorion.io/blog/offical-claude-code-vsx-compromise/)**
   _Why now: A trojanized official AI coding-assistant extension, covered by six outlets, with concrete hunting steps (key fingerprint, persistence paths, an EDR rule) and the lesson that uninstalling does not remediate. · widely-reported · newsworthy · timely · high-relevance_
 - **[Attackers exploit a Cisco ASA and FTD VPN bug to crash firewalls](https://nvd.nist.gov/vuln/detail/CVE-2026-76418)**
@@ -572,10 +577,10 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Application Security
 
-- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](appsec/2026-12-portswigger-finds-chrome-157-race-that-bypasses-https-first.md)** · composite **60.85** · Dec 8, 2026  
+- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](appsec/2026-12-portswigger-finds-chrome-157-race-that-bypasses-https-first.md)** · composite **60.6** · Dec 8, 2026  
   Browser downgrade protections can be raced; defenders should not treat HTTPS-First as a hard guarantee against HTTP-only origins.  
   _[PortSwigger Research](https://portswigger.net/research/racing-past-https-first)_
-- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](appsec/2026-12-bla-open-source-tool-hardens-shipped-code-against-ai-reverse.md)** · composite **57.25** · Dec 10, 2026  
+- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](appsec/2026-12-bla-open-source-tool-hardens-shipped-code-against-ai-reverse.md)** · composite **57.0** · Dec 10, 2026  
   Hardening against AI reverse-engineering agents raises effort a few times over at best; keep real secrets off the client.  
   _[tl;dr sec (curator link)](https://github.com/qybaihe/bla)_
 - **[Chainguard shows AI models chain low-severity findings into high-severity attack paths](appsec/undated-chainguard-shows-ai-models-chain-low-severity-findings-into.md)** · composite **46.93** · Nov 30, 2026  
@@ -584,16 +589,16 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## AI in the SDLC
 
-- **[Study finds no detectable gain from expert personas in AI code review](ai-code/2026-12-study-finds-no-detectable-gain-from-expert-personas-in-ai-co.md)** · composite **61.54** · Dec 19, 2026  
+- **[Study finds no detectable gain from expert personas in AI code review](ai-code/2026-12-study-finds-no-detectable-gain-from-expert-personas-in-ai-co.md)** · composite **61.29** · Dec 19, 2026  
   Score an AI reviewer on whether it names the real flaw, because prompts that raise more alerts raise false alarms too.  
   _[arXiv](https://arxiv.org/abs/2612.31867)_
-- **[PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits](ai-code/2026-12-patchlessbench-tests-whether-coding-agents-can-spot-silent-h.md)** · composite **51.32** · Dec 8, 2026  
+- **[PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits](ai-code/2026-12-patchlessbench-tests-whether-coding-agents-can-spot-silent-h.md)** · composite **51.07** · Dec 8, 2026  
   Treat the window between a public fix commit and its advisory as exposed, and do not assume current coding agents close it.  
   _[Hugging Face Daily Papers](https://arxiv.org/abs/2612.13924)_
 
 ## Detection, Response & Threat Intel
 
-- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](detection-response/2026-12-microsoft-details-clickfix-campaign-that-turns-opencode-agen.md)** · composite **54.76** · Dec 8, 2026 · 🔗 +3 sources  
+- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](detection-response/2026-12-microsoft-details-clickfix-campaign-that-turns-opencode-agen.md)** · composite **54.51** · Dec 8, 2026 · 🔗 +3 sources  
   Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.  
   _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_
 - **[CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](detection-response/undated-crowdstrike-links-three-apereo-cas-intrusions-to-one-llm-gui.md)** · composite **51.0** · Dec 7, 2026 · 🔗 +1 sources  
@@ -602,13 +607,13 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Software Supply Chain
 
-- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](supply-chain/2026-12-attacker-pushed-to-bex-co-bex-main-and-dumped-ci-secrets-int.md)** · composite **59.7** · Dec 15, 2026 · 🔗 +2 sources  
+- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](supply-chain/2026-12-attacker-pushed-to-bex-co-bex-main-and-dumped-ci-secrets-int.md)** · composite **59.45** · Dec 15, 2026 · 🔗 +2 sources  
   Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.  
   _[StepSecurity](https://www.stepsecurity.io/blog/bex-co-bex-compromise)_
 
 ## Vulnerability Research & Red Teaming
 
-- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **56.92** · Dec 2, 2026  
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **56.67** · Dec 2, 2026  
   Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.  
   _[Anthropic Research](https://www.anthropic.com/research/finding-logic-bugs)_
 
