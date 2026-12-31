@@ -19,7 +19,7 @@ Addy Osmani of the Claude Code team lists 12 ways to hand Claude bigger jobs. Th
 
 **Topic:** AI Research  ·  **Domain:** Work Efficiency  
 **Source:** [Addy Osmani on X](https://x.com/addyosmani/status/2136723307953262903)  ·  **Retrieved:** 2026-12-27  
-**Scores:** Newness 19 · Novelty 60 · Relevance 84 · Credibility 55 · **Composite 56** _(each 0-100)_  
+**Scores:** Newness 18 · Novelty 60 · Relevance 84 · Credibility 55 · **Composite 56** _(each 0-100)_  
 **Tags:** `claude-code`, `coding-agents`, `verification`, `subagents`, `software-factory`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: The pool holds Osmani's note on a verify skill for end-to-end tests; this adds outcome targets, a disproving subagent and stop-hook limits.
 

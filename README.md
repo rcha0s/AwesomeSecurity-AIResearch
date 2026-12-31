@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--30-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-34-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2026--12--31-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-35-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -20,9 +20,9 @@ _Only 1 in the last 7 days, so the latest earlier ones fill in._
 
 _From the last 14 days: each has proof (the work itself or a measured comparison) and serves one of your goals; more independent sources rank first._
 
-1. **[Drew Breunig finds Claude Code compaction writes lookup maps, not detailed summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=drew-breunig-finds-claude-code-compaction-writes-31423dc3b7#week)** · _AI Research · Dec 29, 2026_
-2. **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week)** · _AI Research · Dec 21, 2026_
-3. **[Study finds no detectable gain from expert personas in AI code review](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=study-finds-no-detectable-gain-from-expert-perso-3fd546728d#week)** · _Product Security · Dec 19, 2026_
+1. **[MnemBound benchmark shows multi-tenant agent memory fabricates events across tenant boundaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=mnembound-benchmark-shows-multi-tenant-agent-mem-dda52046c7#week)** · _AI Security · Dec 29, 2026_
+2. **[Drew Breunig finds Claude Code compaction writes lookup maps, not detailed summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=drew-breunig-finds-claude-code-compaction-writes-31423dc3b7#week)** · _AI Research · Dec 29, 2026_
+3. **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week)** · _AI Research · Dec 21, 2026_
 
 ## Biggest this week
 
@@ -34,20 +34,20 @@ _Most covered in the last 7 days; single-outlet patch notices are left out._
 
 _The last 7 days, most covered first._
 
-1. **[Claude Code's creator runs agents in the cloud and lets them self-check](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=claude-code-s-creator-runs-agents-in-the-cloud-a-8401dd007f#week)** · _AI Research · Dec 23, 2026_
-2. **[Osmani: give Claude Code a target and make it prove the result](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week)** · _AI Research · Dec 25, 2026_
-3. **[oh-my-pi's AI bot follows rules an attacker planted in its notes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week)** · _AI Security · Dec 28, 2026_
+1. **[Osmani: give Claude Code a target and make it prove the result](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week)** · _AI Research · Dec 25, 2026_
+2. **[oh-my-pi's AI bot follows rules an attacker planted in its notes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week)** · _AI Security · Dec 28, 2026_
+3. **[Calif shows a flaw letting nearby attackers push AirDrop files unprompted](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week)** · _Product Security · Dec 25, 2026_
 
 ## Claim changes
 
-_No claim changed in the last 7 days; the last change was Dec 21, 2026._
+_No claim changed in the last 7 days; the last change was Dec 23, 2026._
 
-1. **Added:** [Agent skill directory install counts and stars are not trust signals](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=skill-directory-popularity-is-not-trust#claims) · _current · Dec 21, 2026 · 1 source_  
+1. **Added:** [Install counts and audit badges do not show a skill is safe](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=install-counts-and-audit-badges-are-not-skill-safety-signals#claims) · _current · Dec 23, 2026 · 3 sources_  
+   On the skills\[.\]sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing…
+2. **Added:** [Agent skill directory install counts and stars are not trust signals](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=skill-directory-popularity-is-not-trust#claims) · _current · Dec 21, 2026 · 1 source_  
    Install counts, star counts and listing rank on agent-skill directories can be manufactured by an attacker, so a popular-looking skill repository can still be malware.
-2. **Added:** [Honeytoken refusal strings can halt agents leaving their scope](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims) · _current · Dec 4, 2026 · 1 source_  
+3. **Added:** [Honeytoken refusal strings can halt agents leaving their scope](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims) · _current · Dec 4, 2026 · 1 source_  
    Honeytokens that double as refusal strings, so a model's response aborts when an agent reads one, can stop most agents that escape or exceed scope, with no false positives when the agent stays in…
-3. **Added:** [Refusal-string honeytokens can halt agents that probe outside their sandbox](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=refusal-string-honeytokens-halt-probing-agents#claims) · _current · Dec 3, 2026 · 1 source_  
-   Planting organization-specific honeytoken strings where an agent should never look, and aborting the model response when one appears in a prompt, stops the agent instead of merely alerting. In…
 4. **Last reversal:** [Constrained decoding wins for structured output, not TOON](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=constrained-decoding-for-structured-output#claims) · _current · Jul 28, 2026 · 1 source_  
    Replaces ~~Assumed TOON's input savings would carry to generation~~: Benchmarked head-to-head, plain JSON generation had the best one-shot and final accuracy while constrained decoding used the fewest tokens; TOON was outperformed by constrained decoding even on…
 
@@ -74,4 +74,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-30 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2026-12-31 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>

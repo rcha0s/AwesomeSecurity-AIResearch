@@ -67986,5 +67986,280 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "Chainalysis discloses breach by attackers using offensive agentic techniques",
+    "source_url": "https://www.bleepingcomputer.com/news/security/chainalysis-discloses-data-breach-from-offensive-agentic-techniques/",
+    "takeaway": "Another company says AI-driven intrusion tooling got attackers into internal systems, but with no technical details, defenders can only assume faster, more automated attacks.",
+    "summary": "Blockchain analytics firm Chainalysis says an attacker using AI agent techniques reached its internal systems and accessed customer names, emails, user IDs and role labels, with no evidence that credentials or investigation data were exposed. Customers should enable two-factor authentication and watch for impersonation and unexpected password resets.",
+    "lessons": [
+      {
+        "point": "The company gave no details on the vulnerabilities, tools or time the attackers had, so the real scope is still unknown.",
+        "excerpt": "Chainalysis has not shared technical details about the intrusion",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.bleepingcomputer.com/news/security/chainalysis-discloses-data-breach-from-offensive-agentic-techniques/",
+    "published": "2026-10-31",
+    "raw_path": "data/_raw/chainalysis-discloses-data-breach-from-offensive-c5bc0cecda.txt",
+    "source_id": "rss:https-www-bleepingcomputer-com-feed",
+    "source_rank": 48.1,
+    "discovered_via": "rss",
+    "source_name": "BleepingComputer",
+    "id": "chainalysis-discloses-breach-by-attackers-using-85c9c02a0a",
+    "retrieved_at": "2026-11-01T17:43:06+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-11-01"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 53.1,
+      "composite": 7.96,
+      "scored_at": "2026-11-08T17:53:17+00:00"
+    },
+    "story_corroboration": [
+      {
+        "name": "Ars Technica Security",
+        "url": "https://arstechnica.com/security/2026/11/chainalysis-says-hackers-stole-credentials-and-tokens-for-all-of-its-customers/",
+        "tier": "medium",
+        "published": null
+      }
+    ]
+  },
+  {
+    "id": "how-we-took-over-chatgpt-accounts-20af71d586",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "title": "Parameter Labs chained ChatGPT HTML preview flaws into account takeover",
+    "source_url": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/",
+    "takeaway": "Sandboxed iframes for AI-generated apps are only as strong as every message handler and CSP allowlist around them, and one weak link exposes signed-in users' data.",
+    "summary": "Parameter Labs chained a postMessage innerHTML sink in the MathLive keyboard, an unsandboxed injected iframe and a YouTube oEmbed CSP bypass to run JavaScript in ChatGPT. A crafted share URL could exfiltrate a visiting user's private data; OpenAI fixed it and paid a $5,000 bounty.",
+    "lessons": [
+      {
+        "point": "The end result was a shareable link that attacked any signed-in visitor.",
+        "excerpt": "The end result: you could create a ChatGPT share URL which, when visited by another signed-in user, could exfiltrate their private data or take actions on their behalf.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/",
+    "published": "2026-10-31",
+    "raw_path": "data/_raw/how-we-took-over-chatgpt-accounts-20af71d586.txt",
+    "source_id": "rss:https-simonwillison-net-atom-everything",
+    "source_rank": 51.2,
+    "discovered_via": "rss",
+    "source_name": "Simon Willison's Weblog",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-11-03"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 51.2,
+      "composite": 7.68,
+      "scored_at": "2026-11-03T17:55:42+00:00"
+    }
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Shared ChatGPT link ran attacker code in victims' sessions, OpenAI fixed",
+    "source_url": "https://thehackernews.com/2026/10/a-shared-chatgpt-link-could-run.html",
+    "takeaway": "A frame-message listener that never checked its sender let a sandboxed preview push HTML into the trusted page, so any in-page library that accepts cross-frame messages needs sender checks.",
+    "summary": "Researchers at Parameter showed that a malicious ChatGPT share link could run attacker code in a victim's signed-in session and read private chats. OpenAI fixed it by October 26, and no real-world use was reported.",
+    "lessons": [
+      {
+        "point": "The root cause was a message listener in the MathLive library that trusted any sender, which let sandboxed content reach the main page.",
+        "excerpt": "Parameter found that this listener accepted a keyboard message from any sender",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "corroborating_sources": [
+      {
+        "name": "Simon Willison's Weblog",
+        "url": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/",
+        "published": "2026-10-31"
+      }
+    ],
+    "article_url": "https://thehackernews.com/2026/10/a-shared-chatgpt-link-could-run.html",
+    "published": "2026-10-31",
+    "raw_path": "data/_raw/a-shared-chatgpt-link-could-run-attacker-code-in-1098b495a2.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 47.0,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "id": "shared-chatgpt-link-ran-attacker-code-in-victims-b0f9f1fe57",
+    "retrieved_at": "2026-11-01T17:43:06+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-11-01"
+    },
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 52.0,
+      "composite": 7.8,
+      "scored_at": "2026-11-01T17:43:06+00:00"
+    }
+  },
+  {
+    "candidate_id": "0xmovez-f-ck-google-just-released-a-1-hour-cours-349dba57f1",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "title": "0xMovez promotes a Google Gemini 4 Neon agent-building course",
+    "source_url": "https://x.com/0xMovez/status/2127050304856195145",
+    "summary": "An X post says Google released a one-hour course on building AI agents with Gemini 4 Neon, plus a GEMINI.md file of design patterns. The poster claims most people use the model at a fraction of its power and that the right harness fixes this. The post is promotional and shows no course content.",
+    "takeaway": "Promotional post with no technical detail; the course itself is the source to check.",
+    "lessons": [
+      {
+        "point": "The poster says setting up the right harness gets far more out of the model; this is a promotional claim with no evidence.",
+        "excerpt": "get 100% out of it by setting up the right harness.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Check the course before adopting its patterns",
+      "detail": "If you use Gemini 4 Neon, read the course and its GEMINI.md patterns directly; the post gives no way to judge them."
+    },
+    "tags": [
+      "gemini",
+      "agent-harness",
+      "promotion"
+    ],
+    "scores": {
+      "novelty": 8,
+      "relevance": 25,
+      "newness": 0,
+      "credibility": 60.0,
+      "composite": 18.9,
+      "scored_at": "2026-11-29T17:39:37+00:00"
+    },
+    "prior_art": "Gemini 4 Neon launch-week coverage and harness posts already in the pool.",
+    "verified": true,
+    "verify_note": "Verifier found the lesson supported as a report of the post; promotional, no technical detail.",
+    "related_claims": [],
+    "article_url": null,
+    "published": "2026-11-29",
+    "raw_path": "data/_raw/0xmovez-f-ck-google-just-released-a-1-hour-cours-349dba57f1.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "id": "0xmovez-promotes-a-google-gemini-4-neon-agent-bu-0c7b03c3eb",
+    "retrieved_at": "2026-11-29T17:39:36+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "askalphaxiv-new-problem-solving-capabilities-can-fdce16d4c2",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "title": "alphaXiv shares a paper on multi-agent LLM collective intelligence",
+    "source_url": "https://x.com/askalphaxiv/status/2127068842128207954",
+    "summary": "An alphaXiv post introduces a paper on Recursive Collective Intelligence. It claims new problem-solving capabilities can emerge when multi-agent LLM systems share information, beyond what adding compute achieves. The saved text is a two-line teaser with no method or results.",
+    "takeaway": "Treat this as a pointer to a paper, not evidence: the post gives no method or results.",
+    "lessons": [
+      {
+        "point": "The post claims new problem-solving capabilities can emerge when multi-agent LLM systems collaborate, beyond what more compute achieves.",
+        "excerpt": "New problem-solving capabilities can emerge when Multi-agent LLM systems collaborate, surpassing what simply adding more compute can achieve.",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Read the paper before acting on the claim",
+      "detail": "Find the Recursive Collective Intelligence paper and check its method and results; the post alone gives none."
+    },
+    "tags": [
+      "multi-agent",
+      "paper-pointer"
+    ],
+    "scores": {
+      "novelty": 10,
+      "relevance": 20,
+      "newness": 0,
+      "credibility": 60.0,
+      "composite": 18.0,
+      "scored_at": "2026-11-29T17:39:37+00:00"
+    },
+    "prior_art": "None found for Recursive Collective Intelligence in the pool.",
+    "verified": true,
+    "verify_note": "Verifier found the lesson supported as a report of the post; the source is a teaser with no evidence.",
+    "related_claims": [],
+    "article_url": null,
+    "published": "2026-11-29",
+    "raw_path": "data/_raw/askalphaxiv-new-problem-solving-capabilities-can-fdce16d4c2.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "id": "alphaxiv-shares-a-paper-on-multi-agent-llm-colle-fe99ca6481",
+    "retrieved_at": "2026-11-29T17:39:36+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
   }
 ]
