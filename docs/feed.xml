@@ -6,15 +6,22 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week</id>
-    <title>PaperCut warns attackers use AI to exploit NG and MF servers</title>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week" rel="alternate" type="text/html" />
-    <summary type="text">Attackers now use AI to turn patches into exploits within days, so the window between a fix and active exploitation keeps shrinking.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=projectdiscovery-s-leaked-ci-token-shipped-signe-88fe42228f#week</id>
+    <title>ProjectDiscovery's leaked CI token shipped signed stealer templates and secret-printing actions</title>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=projectdiscovery-s-leaked-ci-token-shipped-signe-88fe42228f#week" rel="alternate" type="text/html" />
+    <summary type="text">If a CI job can sign or release on push, one leaked token turns into signed malware; limit what any single token can reach.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=zapier-attacker-used-an-employee-account-to-quer-1f8fb0f577#week</id>
+    <title>Zapier attacker used an employee account to query customer records and configs</title>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=zapier-attacker-used-an-employee-account-to-quer-1f8fb0f577#week" rel="alternate" type="text/html" />
+    <summary type="text">Keep secrets in the platform's credential store, not in workflow steps, and restrict what internal analytics tools can read.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week</id>
@@ -45,6 +52,13 @@
     <summary type="text">Do not re-download from Galaxy until Red Hat says which versions were affected, and revoke the Galaxy GitHub OAuth app if you ever used it.</summary>
   </entry>
   <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=breachlock-vendor-post-argues-ai-pentests-should-6d8179c3c4#week</id>
+    <title>BreachLock vendor post argues AI pentests should prove exploits, not count findings</title>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=breachlock-vendor-post-argues-ai-pentests-should-6d8179c3c4#week" rel="alternate" type="text/html" />
+    <summary type="text">Useful as a vendor checklist, but the source is marketing and adds no new evidence.</summary>
+  </entry>
+  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attacker-breached-citrix-endpoint-management-clo-6f6e906570#week</id>
     <title>Attacker breached Citrix Endpoint Management cloud through a known Apache Axis flaw</title>
     <updated>2026-12-29T00:00:00Z</updated>
@@ -57,20 +71,6 @@
     <updated>2026-12-28T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-recap-tracks-w3c-and-scylladb-breach-e397ce8868#week" rel="alternate" type="text/html" />
     <summary type="text">Build and validation tools sit inside your trust boundary, so patch and isolate them like production services.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=p7-iphone-stealer-hides-its-server-addresses-ins-1f0f01f8bf#week</id>
-    <title>P7 iPhone stealer hides its server addresses inside brand logo images</title>
-    <updated>2026-12-30T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=p7-iphone-stealer-hides-its-server-addresses-ins-1f0f01f8bf#week" rel="alternate" type="text/html" />
-    <summary type="text">Domain blocklists will not stop stealers that fetch their C2 list from trusted cloud storage. Patch iOS, and watch for post-exploit behavior and fake video sites.</summary>
-  </entry>
-  <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=zerotier-discloses-breach-via-suspected-zero-day-15f842f576#week</id>
-    <title>ZeroTier discloses breach via suspected zero-day and tells users to recreate networks</title>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=zerotier-discloses-breach-via-suspected-zero-day-15f842f576#week" rel="alternate" type="text/html" />
-    <summary type="text">If you use ZeroTier-hosted controllers, recreate the network, re-enroll multi-factor authentication (MFA) and audit for unknown devices or admins. The vendor says self-hosted controllers are unaffected.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=install-counts-and-audit-badges-are-not-skill-safety-signals#claims</id>

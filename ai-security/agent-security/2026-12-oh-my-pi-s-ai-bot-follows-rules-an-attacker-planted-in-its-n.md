@@ -25,7 +25,7 @@ SafeDep documents an attacker who pushed to oh-my-pi's main branch with a stolen
 
 **Topic:** AI Security  ·  **Domain:** Agent & Harness Security  
 **Source:** [SafeDep](https://safedep.io/blog/oh-my-pi-roboomp-memory)  ·  **Retrieved:** 2026-12-28  
-**Scores:** Newness 18 · Novelty 62 · Relevance 85 · Credibility 46 · **Composite 56** _(each 0-100)_  
+**Scores:** Newness 17 · Novelty 62 · Relevance 85 · Credibility 46 · **Composite 55** _(each 0-100)_  
 **Tags:** `agent-memory`, `prompt-injection`, `ci-cd`, `github`, `coding-agents`, `incident`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Memory poisoning of agents is covered in the ledger (agent-memory-is-a-persistent-attack-surface); this is a documented in-the-wild case on a real AI maintainer bot, with a build-time write path rather than a chat-time one.
 

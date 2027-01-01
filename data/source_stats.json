@@ -24,7 +24,7 @@
     "curated": 1
   },
   "hf_papers:https-huggingface-co-api-daily-papers": {
-    "ingested": 53,
+    "ingested": 55,
     "curated": 7
   },
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
@@ -40,7 +40,7 @@
     "curated": 0
   },
   "newsletter:https-www-latent-space-feed": {
-    "ingested": 17,
+    "ingested": 18,
     "curated": 0
   },
   "research_index:https-www-aisi-gov-uk-blog": {
@@ -72,7 +72,7 @@
     "curated": 1
   },
   "rss:https-aws-amazon-com-blogs-machine-learning-feed": {
-    "ingested": 1,
+    "ingested": 2,
     "curated": 0
   },
   "rss:https-blog-google-technology-ai-rss": {
@@ -112,7 +112,7 @@
     "curated": 0
   },
   "rss:https-embracethered-com-blog-index-xml": {
-    "ingested": 5,
+    "ingested": 6,
     "curated": 2
   },
   "rss:https-eugeneyan-com-rss": {
@@ -120,7 +120,7 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 53,
+    "ingested": 55,
     "curated": 2
   },
   "rss:https-genai-owasp-org-feed": {
@@ -140,12 +140,16 @@
     "curated": 0
   },
   "rss:https-huggingface-co-blog-feed-xml": {
-    "ingested": 16,
+    "ingested": 17,
     "curated": 1
   },
   "rss:https-labs-watchtowr-com-rss": {
     "curated": 4,
     "ingested": 7
+  },
+  "rss:https-lucumr-pocoo-org-feed-atom": {
+    "ingested": 1,
+    "curated": 0
   },
   "rss:https-machinelearning-apple-com-rss-xml": {
     "ingested": 7,
@@ -176,8 +180,8 @@
     "curated": 0
   },
   "rss:https-safedep-io-rss-xml": {
-    "ingested": 18,
-    "curated": 2
+    "ingested": 20,
+    "curated": 3
   },
   "rss:https-securitylabs-datadoghq-com-rss-feed-xml": {
     "ingested": 8,
@@ -188,7 +192,7 @@
     "curated": 0
   },
   "rss:https-simonwillison-net-atom-everything": {
-    "ingested": 36,
+    "ingested": 37,
     "curated": 6
   },
   "rss:https-snyk-io-blog-feed": {
@@ -212,7 +216,7 @@
     "curated": 4
   },
   "rss:https-vercel-com-atom": {
-    "ingested": 2,
+    "ingested": 3,
     "curated": 0
   },
   "rss:https-www-aihero-dev-rss-xml": {
@@ -224,7 +228,7 @@
     "curated": 0
   },
   "rss:https-www-bleepingcomputer-com-feed": {
-    "ingested": 33,
+    "ingested": 34,
     "curated": 2
   },
   "rss:https-www-carriermanagement-com-feed": {
@@ -300,7 +304,7 @@
     "curated": 3
   },
   "rss:https-www-wired-com-feed-category-security-lates": {
-    "ingested": 7,
+    "ingested": 8,
     "curated": 3
   },
   "rss:https-www-wiz-io-feed-rss-xml": {

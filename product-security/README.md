@@ -2,14 +2,23 @@
 
 > Securing products: application security, supply chain, cloud & infra, identity, mobile, plus red teaming and threat modeling (AI-assisted or not).
 
-_10 vetted findings · updated 2026-12-31 · ranked by composite · findings from the latest 31 days · [96 held for review](../REVIEW.md)._
+_10 vetted findings · updated 2027-01-01 · ranked by composite · findings from the latest 31 days · [93 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
 _Not new ideas - what the field is watching now: the editorial pass and the news gate. News is kept for good; findings are not._
 
+- **[ProjectDiscovery's leaked CI token shipped signed stealer templates and secret-printing actions](https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates)**
+  _Why now: A live incident reported by three outlets on 1 January 2027: a leaked CI token led to signed credential-stealing templates and secret-printing GitHub Actions, with concrete version windows and mitigations. Held only because verifier-scored… · newsworthy · widely-reported · active-exploitation · timely · high-relevance_
+- **[Attackers exploit Mitel MiCollab command injection that needs no login](https://nvd.nist.gov/vuln/detail/CVE-2026-146888)**
+  _Why now: Unauthenticated remote code execution in Mitel MiCollab exploited in December 2026 as part of a multi-flaw wave; the exposure test is whether the conferencing component is internet-reachable. · cve · active-exploitation · timely_
+- **[Zapier attacker used an employee account to query customer records and configs](https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html)**
+- **[BreachLock vendor post argues AI pentests should prove exploits, not count findings](https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html)**
+- **[SafeDep says agentic pentests miss malicious packages that steal credentials](https://safedep.io/blog/agentic-pentesting-supply-chain-gap)**
 - **[ZeroTier discloses breach via suspected zero-day and tells users to recreate networks](https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html)**
+- **[Zoho customer contact data exposed after attackers compromised two employee accounts](https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/)**
 - **[SecurityWeek weekly roundup of breaches, backdoors and AI-lab security news](https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/)**
+- **[Vim terminal editor flaw lets crafted text files run commands](https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/)**
 - **[P7 iPhone stealer hides its server addresses inside brand logo images](https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html)**
 - **[Ubiquiti patches 10 UniFi OS flaws, including two CVSS 9.6 bugs](https://thehackernews.com/2026/12/ubiquiti-patches-critical.html)**
 - **[CISA says attackers are exploiting a PaperCut NG/MF weak authentication flaw](https://nvd.nist.gov/vuln/detail/CVE-2026-94182)**
@@ -568,52 +577,52 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 | Domain | Findings |
 | --- | --- |
-| Application Security | 3 |
 | AI in the SDLC | 2 |
+| Application Security | 2 |
+| Software Supply Chain | 2 |
 | Detection, Response & Threat Intel | 2 |
-| Software Supply Chain | 1 |
 | Vulnerability Research & Red Teaming | 1 |
 | Mobile & Device Security | 1 |
 
-## Application Security
-
-- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](appsec/2026-12-portswigger-finds-chrome-157-race-that-bypasses-https-first.md)** · composite **60.6** · Dec 8, 2026  
-  Browser downgrade protections can be raced; defenders should not treat HTTPS-First as a hard guarantee against HTTP-only origins.  
-  _[PortSwigger Research](https://portswigger.net/research/racing-past-https-first)_
-- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](appsec/2026-12-bla-open-source-tool-hardens-shipped-code-against-ai-reverse.md)** · composite **57.0** · Dec 10, 2026  
-  Hardening against AI reverse-engineering agents raises effort a few times over at best; keep real secrets off the client.  
-  _[tl;dr sec (curator link)](https://github.com/qybaihe/bla)_
-- **[Chainguard shows AI models chain low-severity findings into high-severity attack paths](appsec/undated-chainguard-shows-ai-models-chain-low-severity-findings-into.md)** · composite **46.93** · Nov 30, 2026  
-  Shorten SLAs for low and medium findings and run an LLM chain-finding pass over your backlog before an attacker does.  
-  _[Chainguard Unchained](https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore)_
-
 ## AI in the SDLC
 
-- **[Study finds no detectable gain from expert personas in AI code review](ai-code/2026-12-study-finds-no-detectable-gain-from-expert-personas-in-ai-co.md)** · composite **61.29** · Dec 19, 2026  
+- **[Study finds no detectable gain from expert personas in AI code review](ai-code/2026-12-study-finds-no-detectable-gain-from-expert-personas-in-ai-co.md)** · composite **61.04** · Dec 19, 2026  
   Score an AI reviewer on whether it names the real flaw, because prompts that raise more alerts raise false alarms too.  
   _[arXiv](https://arxiv.org/abs/2612.31867)_
-- **[PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits](ai-code/2026-12-patchlessbench-tests-whether-coding-agents-can-spot-silent-h.md)** · composite **51.07** · Dec 8, 2026  
+- **[PatchlessBench tests whether coding agents can spot silent high-severity fixes in commits](ai-code/2026-12-patchlessbench-tests-whether-coding-agents-can-spot-silent-h.md)** · composite **50.82** · Dec 8, 2026  
   Treat the window between a public fix commit and its advisory as exposed, and do not assume current coding agents close it.  
   _[Hugging Face Daily Papers](https://arxiv.org/abs/2612.13924)_
 
+## Application Security
+
+- **[PortSwigger finds Chrome 157 race that bypasses HTTPS-First upgrades and warning](appsec/2026-12-portswigger-finds-chrome-157-race-that-bypasses-https-first.md)** · composite **60.35** · Dec 8, 2026  
+  Browser downgrade protections can be raced; defenders should not treat HTTPS-First as a hard guarantee against HTTP-only origins.  
+  _[PortSwigger Research](https://portswigger.net/research/racing-past-https-first)_
+- **[BLA open-source tool hardens shipped code against AI reverse-engineering agents](appsec/2026-12-bla-open-source-tool-hardens-shipped-code-against-ai-reverse.md)** · composite **56.75** · Dec 10, 2026  
+  Hardening against AI reverse-engineering agents raises effort a few times over at best; keep real secrets off the client.  
+  _[tl;dr sec (curator link)](https://github.com/qybaihe/bla)_
+
+## Software Supply Chain
+
+- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](supply-chain/2026-12-attacker-pushed-to-bex-co-bex-main-and-dumped-ci-secrets-int.md)** · composite **59.2** · Dec 15, 2026 · 🔗 +2 sources  
+  Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.  
+  _[StepSecurity](https://www.stepsecurity.io/blog/bex-co-bex-compromise)_
+- **[A PyPI wallet-stealer operator rewrote fake MCP servers using scanner data](supply-chain/2026-12-a-pypi-wallet-stealer-operator-rewrote-fake-mcp-servers-usin.md)** · composite **52.4** · Dec 31, 2026  
+  Assume malware authors watch what your scanners send back; detonate with a clock advanced past delays, and make decoys look like real files.  
+  _[SafeDep](https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves)_
+
 ## Detection, Response & Threat Intel
 
-- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](detection-response/2026-12-microsoft-details-clickfix-campaign-that-turns-opencode-agen.md)** · composite **54.51** · Dec 8, 2026 · 🔗 +3 sources  
+- **[Microsoft details ClickFix campaign that turns OpenCode agent into data stealer](detection-response/2026-12-microsoft-details-clickfix-campaign-that-turns-opencode-agen.md)** · composite **54.26** · Dec 8, 2026 · 🔗 +3 sources  
   Treat any coding agent that appears outside your approved install path as potential attacker tooling, and hunt for it like other remote-execution software.  
   _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_
 - **[CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](detection-response/undated-crowdstrike-links-three-apereo-cas-intrusions-to-one-llm-gui.md)** · composite **51.0** · Dec 7, 2026 · 🔗 +1 sources  
   Treat internet-facing SSO servers as top-tier targets and rely on behavior detection, since an agent writing bespoke tooling per host defeats signature and IOC matching.  
   _[Hacking Incidents (AI-used attacks ledger)](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/)_
 
-## Software Supply Chain
-
-- **[Attacker pushed to bex-co/bex main and dumped CI secrets into public logs](supply-chain/2026-12-attacker-pushed-to-bex-co-bex-main-and-dumped-ci-secrets-int.md)** · composite **59.45** · Dec 15, 2026 · 🔗 +2 sources  
-  Treat public CI logs as an egress channel: the log filter, the workflow scripts and the push path all need the same review as the secrets themselves.  
-  _[StepSecurity](https://www.stepsecurity.io/blog/bex-co-bex-compromise)_
-
 ## Vulnerability Research & Red Teaming
 
-- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **56.67** · Dec 2, 2026  
+- **[Anthropic finds plain agentic code review beats fuzzing at logic bugs](offensive/2026-12-anthropic-finds-plain-agentic-code-review-beats-fuzzing-at-l.md)** · composite **56.42** · Dec 2, 2026  
   Before buying specialized tooling, point a coding agent at your own code and ask it to hunt logic bugs.  
   _[Anthropic Research](https://www.anthropic.com/research/finding-logic-bugs)_
 

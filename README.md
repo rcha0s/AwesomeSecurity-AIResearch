@@ -4,17 +4,17 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2026--12--31-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-35-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2027--01--01-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-35-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
 ## Your focus
 
-_Only 1 in the last 7 days, so the latest earlier ones fill in._
+_Your focus areas, last 7 days: most areas matched first, then newest._
 
-1. **[Attackers exploit unpatched CVSS 10.0 flaw in ByteDance UI-TARS MCP servers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=attackers-exploit-unpatched-cvss-10-0-flaw-in-by-ead11723b8#week)** · _AI Security · Dec 29, 2026_
-2. **[StepSecurity decodes LeaderboardCoup fake skills.sh agent skills that drop a Windows infostealer](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=leaderboardcoup-fake-skills-on-skills-sh-drop-a-13b24d1b39#week)** · _AI Security · Dec 22, 2026 · 3 sources_
-3. **[MASIF extends information-flow control to multi-agent LLM systems against prompt infection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=masif-extends-information-flow-control-to-multi-e819013bf5#week)** · _AI Security · Dec 22, 2026 · 2 sources_
+1. **[A PyPI wallet-stealer operator rewrote fake MCP servers using scanner data](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=a-pypi-wallet-stealer-operator-rewrote-fake-mcp-8edde942e2#week)** · _Product Security · Dec 31, 2026_
+2. **[Hugging Face ships Agentic Resource Discovery 1.0 and the Banyan open-data index](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hugging-face-ships-agentic-resource-discovery-1-d7eb3a4a2f#week)** · _AI Research · Dec 30, 2026_
+3. **[Commure CTO says AI agents write 70% of its insurance appeals](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=commure-cto-says-ai-agents-write-70-of-its-insur-da39492049#week)** · _AI Research · Dec 30, 2026_
 
 ## What to learn
 
@@ -22,21 +22,21 @@ _From the last 14 days: each has proof (the work itself or a measured comparison
 
 1. **[MnemBound benchmark shows multi-tenant agent memory fabricates events across tenant boundaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=mnembound-benchmark-shows-multi-tenant-agent-mem-dda52046c7#week)** · _AI Security · Dec 29, 2026_
 2. **[Drew Breunig finds Claude Code compaction writes lookup maps, not detailed summaries](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=drew-breunig-finds-claude-code-compaction-writes-31423dc3b7#week)** · _AI Research · Dec 29, 2026_
-3. **[Anthropic reports its researchers' agent spend grew about 100 times in 2026](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=anthropic-reports-its-researchers-agent-spend-gr-d51a83e2ab#week)** · _AI Research · Dec 21, 2026_
+3. **[MASIF extends information-flow control to multi-agent LLM systems against prompt infection](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=masif-extends-information-flow-control-to-multi-e819013bf5#week)** · _AI Security · Dec 22, 2026 · 2 sources_
 
 ## Biggest this week
 
 _Most covered in the last 7 days; single-outlet patch notices are left out._
 
-1. **[PaperCut warns attackers use AI to exploit NG and MF servers](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=papercut-warns-attackers-use-ai-to-exploit-ng-an-68730d88f3#week)** · _Product Security · Dec 24, 2026 · 2 sources_
+1. **[ProjectDiscovery's leaked CI token shipped signed stealer templates and secret-printing actions](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=projectdiscovery-s-leaked-ci-token-shipped-signe-88fe42228f#week)** · _Product Security · Jan 1, 2027 · 3 sources_
 
 ## This week's top stories
 
 _The last 7 days, most covered first._
 
-1. **[Osmani: give Claude Code a target and make it prove the result](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week)** · _AI Research · Dec 25, 2026_
-2. **[oh-my-pi's AI bot follows rules an attacker planted in its notes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week)** · _AI Security · Dec 28, 2026_
-3. **[Calif shows a flaw letting nearby attackers push AirDrop files unprompted](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week)** · _Product Security · Dec 25, 2026_
+1. **[Zapier attacker used an employee account to query customer records and configs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=zapier-attacker-used-an-employee-account-to-quer-1f8fb0f577#week)** · _Product Security · Jan 1, 2027_
+2. **[Osmani: give Claude Code a target and make it prove the result](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week)** · _AI Research · Dec 25, 2026_
+3. **[oh-my-pi's AI bot follows rules an attacker planted in its notes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week)** · _AI Security · Dec 28, 2026_
 
 ## Claim changes
 
@@ -74,4 +74,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2026-12-31 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2027-01-01 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
