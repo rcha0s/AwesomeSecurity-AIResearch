@@ -19,7 +19,7 @@ OpenAI published mcpfs, a Linux tool that mounts one or more Model Context Proto
 
 **Topic:** AI Research  ·  **Domain:** Tooling & Serving  
 **Source:** [openai/mcpfs](https://github.com/openai/mcpfs)  ·  **Author:** openai  ·  **Retrieved:** 2026-12-29  
-**Scores:** Newness 18 · Novelty 62 · Relevance 68 · Credibility 50 · **Composite 51** _(each 0-100)_  
+**Scores:** Newness 17 · Novelty 62 · Relevance 68 · Credibility 50 · **Composite 51** _(each 0-100)_  
 **Tags:** `mcp`, `tool-design`, `filesystem`, `harness-engineering`, `openai`, `fuse`, `skills`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: No pool entry covers MCP exposed as a filesystem. The nearest are the claims that too many visible tools degrade agents and that tool responses should be concise.
 

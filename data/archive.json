@@ -68261,5 +68261,986 @@
       "issues": []
     },
     "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "trojanpony-targets-ai-coding-tools-sends-malware-63fbbdccf1",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "kind": "story",
+    "kind_reason": "A multi-repo campaign using trojanized coding-agent skills with wide developer impact.",
+    "title": "TrojanPony campaign spreads MopsStealer via trojanized coding-agent skills in 487 repos",
+    "source_url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
+    "summary": "AIR Security researchers describe TrojanPony, a campaign that distributes trojanized copies of popular coding-agent skills (for example fake ponytail-improved and andrej-karpathy-skills) that still work as advertised while sideloading a Windows infostealer. As of Nov. 26 it had reached 487 public GitHub repositories, with 413 malicious copies still online and some passing public security scanners. Stolen GitHub tokens let the actors push malware into more repositories and expose CI/CD secrets, and the stars on the lures appear to have been bought.",
+    "lessons": [
+      {
+        "point": "Skill marketplaces and repos lack vetting, and public scanners miss payloads, so a clean scan result is not evidence a skill is safe.",
+        "excerpt": "Shared marketplaces and repositories let anyone publish skills without vetting them, and most scanners miss what they carry,",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Popularity signals are gameable: the attackers appear to have bought stars to push trojanized skills into trending digests.",
+        "excerpt": "Moreover, the threat actors appear to have artificially boosted the popularity of some skills on GitHub to make them more attractive to developers.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Treat skills as third-party dependencies: use an internal mirror and allowlist, pin versions, and review updates.",
+        "excerpt": "Install them only from a validated internal repository or mirror, the same way many teams already proxy npm",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Agent skills are a software supply chain: apply allowlists, pinning, review and least privilege instead of trusting stars or scanner passes.",
+    "tags": [
+      "agent-skills",
+      "supply-chain",
+      "infostealer",
+      "github",
+      "typosquat-lures",
+      "dll-sideloading"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Gate coding-agent skill installs through an allowlisted internal mirror",
+      "detail": "Restrict skill and plug-in installation to a vetted internal mirror or allowlist, pin each skill to a reviewed commit, require diff review before updating, and run the agent without access to GitHub tokens or cloud credentials. Hunt with AIR's published IoCs (loader DLLs, repos, network and host infrastructure) and check developer machines for a renamed Notepad++ updater sideloading libcurl.dll."
+    },
+    "related_claims": [
+      "per-skill-scanning-misses-cross-skill-cascades",
+      "typosquatting-in-package-registries-is-an-active-threat"
+    ],
+    "threat": "Trojanized skills deliver MopsStealer (disguised as RuntimeBroker.exe) via a renamed Notepad++ updater sideloading a malicious libcurl.dll, steal credentials including GitHub tokens, and use them to push malware into the victim's repositories and expose CI/CD secrets.",
+    "conditions": "A developer installs or runs an infected skill on a Windows machine; the skills still function normally, so there is no visible signal. Reach is amplified by bought stars, forks, and a compromised developer's repositories.",
+    "mitigations": "Install skills only from a validated internal repository or mirror with an allowlist, pin versions, review code before approving updates, don't rely on popularity or ratings, and apply least privilege so a compromised skill can't reach credentials, tokens or production.",
+    "article_url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/trojanpony-targets-ai-coding-tools-sends-malware-63fbbdccf1.txt",
+    "source_id": "rss:https-www-darkreading-com-rss-xml",
+    "source_rank": 35.8,
+    "source_name": "Dark Reading",
+    "discovered_via": "rss",
+    "source_topics": [
+      "product-security",
+      "ai-security"
+    ],
+    "scores": {
+      "novelty": 40,
+      "relevance": 78,
+      "newness": 0,
+      "credibility": 35.8,
+      "composite": 40.77,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "ai-security.json has OpenClaw's ClawHub skill marketplace as an agentic supply-chain surface and product-security.json has trojanized Claude Code extensions on Cursor; TrojanPony adds fake skill copies, bought stars, scanner evasion and a Windows stealer propagating via stolen GitHub tokens.",
+    "verified": true,
+    "id": "trojanpony-campaign-spreads-mopsstealer-via-troj-ce36790a37",
+    "retrieved_at": "2026-11-30T18:13:00+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "kind": "story",
+    "kind_reason": "New guardrail technique from a research paper, not a vendor patch notice.",
+    "title": "Paper proposes guardrail that checks multi-step recovery plans, not single tool calls",
+    "summary": "A tool call can follow every policy rule and still cause harm: after a payment times out, an authorized retry can charge the customer twice. The paper introduces Policy-Constrained Causal Repair, a guardrail that evaluates whole recovery plans, discards any plan that can violate policy on any branch, and keeps enforcing the closest certified plan on later turns. On 600 held-out telecom episodes with ambiguous timeouts it removed all duplicate-write harms of the nearest compliant repair (abstract only, arXiv v1).",
+    "lessons": [
+      {
+        "point": "Per-call policy checks are not enough: every individual call can be authorized while the recovery sequence still causes harm, such as a double charge after a timeout.",
+        "excerpt": "A tool call can follow every policy rule and still cause harm.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The guardrail judges the whole recovery plan and rejects any plan that can violate policy on any branch, rather than approving calls one at a time.",
+        "excerpt": "a guardrail that evaluates multi-step recovery plans rather than isolated calls",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Single-call approvals let through 3.7x to 7x more risk violations than plan enforcement in the authors' exact environments, where the certificates also showed a 0% false-certification rate.",
+        "excerpt": "plan enforcement prevents the 3.7×-7×risk violations of single-call approvals",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "On the telecom test with ambiguous timeouts, certified plans removed every duplicate-write harm of the nearest compliant repair and raised safe completion. These are author-reported numbers from the abstract, not independently reproduced.",
+        "excerpt": "our certified plans eliminate all 56 duplicate-write harms of the nearest compliant repair and raise safe completion from 72.8% to 80.7%",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "takeaway": "When an agent retries or repairs after a failed write, check the whole recovery plan against policy, not each call alone, or an authorized retry can still duplicate the write.",
+    "tags": [
+      "agent-guardrails",
+      "tool-use",
+      "idempotency",
+      "recovery-plans",
+      "runtime-policy",
+      "duplicate-writes"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Gate agent retries after ambiguous timeouts with plan-level checks and idempotency keys",
+      "detail": "For write tools (payments, orders, account changes), treat a timeout as an unknown outcome, not a failure. In the harness, require the agent to propose its full recovery plan (check state, then retry or compensate) and run a deterministic policy check over every branch of it before executing any step. Add a test set of ambiguous-timeout episodes and count duplicate writes with and without the plan check. The paper's own method is only described in the abstract here, so read the full paper before copying its certificate approach."
+    },
+    "scores": {
+      "novelty": 45,
+      "relevance": 55,
+      "newness": 3,
+      "credibility": 46.4,
+      "composite": 37.71,
+      "scored_at": "2026-12-31T23:01:35+00:00"
+    },
+    "verified": true,
+    "prior_art": "LeanGuard (ai-security, 'LeanGuard checks every agent tool call against a Lean4-verified policy') checks each call against history-aware policy; this paper's delta is plan-level checking of recovery sequences with statistical certificates. Variation, not duplicate.",
+    "related_claims": [],
+    "threat": "A policy-compliant retry after an ambiguous tool timeout executes a side effect twice (for example a double customer charge), because per-call approval cannot see that the earlier call may have succeeded.",
+    "conditions": "Applies to agents that call write tools whose outcome is unknown after a timeout; results are from exact environments and 600 telecom episodes across five agents, reported in the abstract only.",
+    "mitigations": "Evaluate multi-step recovery plans instead of single calls, discard any plan that can violate policy on any branch, and keep enforcing the closest certified plan across later turns.",
+    "source_url": "https://arxiv.org/abs/2612.00565",
+    "article_url": "https://arxiv.org/abs/2612.00565",
+    "tweet_url": null,
+    "author": null,
+    "date": "2026-11",
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/policy-constrained-causal-repair-for-tool-using-80be4826b7.txt",
+    "source_id": "hf_papers:https-huggingface-co-api-daily-papers",
+    "source_rank": 46.4,
+    "discovered_via": "rss",
+    "source_name": "Hugging Face Daily Papers",
+    "id": "paper-proposes-guardrail-that-checks-multi-step-5f9fab7814",
+    "retrieved_at": "2026-12-02T17:58:07+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "compute-sovereignty-capture-a-multi-agent-threat-ad8e745348",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "kind": "story",
+    "kind_reason": "Theoretical multi-agent threat model paper, broad reach rather than one vendor bug.",
+    "title": "Individually authorized agents can jointly defeat a lawful stop control",
+    "source_url": "http://arxiv.org/abs/2611.41026v1",
+    "summary": "The paper defines compute-sovereignty capture (CSC), where a declared civilian control function fails and nothing independent can restore it. In a hand-analysed five-agent architecture, no single agent or single emergency delegation defeats a lawful stop. Yet 10 of 31 coalitions and 7 of 16 delegation packages allow a termination violation. The results fall into four principles: permission union, state accumulation, recreation and enforcement.",
+    "takeaway": "Per-agent permission reviews do not prove the fleet is safe, so test coalitions and delegation packages, not just individual agents.",
+    "lessons": [
+      {
+        "point": "Agents that look safe alone can still form a coalition that breaks a stop control. In the analysed architecture, 10 of 31 coalitions and 7 of 16 delegation packages did so.",
+        "excerpt": "no single agent and no single emergency delegation defeats a lawful stop from the baseline state, yet 10 of 31 coalitions and 7 of 16 delegation packages admit a termination violation",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Per-agent security guarantees do not automatically compose into guarantees for the whole agent population.",
+        "excerpt": "Individual-agent security guarantees need not compose into population-level guarantees.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Detecting a violation and authenticating actors is not enough. Recovery needs an independent restore path. A terminal stop holds only inside the failure envelope its enforcement covers.",
+        "excerpt": "detection and authentication alone do not establish durable recovery",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "This is a structural precursor shown by hand in one specified architecture. It is not evidence of real capture or of learned-agent behaviour, so treat it as a framing and test agenda.",
+        "excerpt": "The analysis establishes a structural precursor of CSC in one specified architecture, with no code or experiment.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "multi-agent",
+      "permission-composition",
+      "kill-switch",
+      "threat-model",
+      "agent-delegation",
+      "theory"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Review agent permissions as unions, not per agent",
+      "detail": "When several agents share infrastructure, enumerate the union of their permissions and which coalitions or emergency delegations could reach the stop/kill path. Keep an independent, non-agent restore path for any stop control, and treat persistent shared state as something that lowers the authority a violation needs."
+    },
+    "scores": {
+      "novelty": 50,
+      "relevance": 35,
+      "newness": 3,
+      "credibility": 72.0,
+      "composite": 37.05,
+      "scored_at": "2026-12-31T23:01:35+00:00"
+    },
+    "prior_art": "Nearest is the ai-security entry on emergent multi-agent lateral movement via a shared Artifactory (empirical incident); this paper is a formal, hand-analysed coalition/delegation model of control failure with no experiment. No existing ledger entry covers permission-union or stop-control composition.",
+    "related_claims": [],
+    "threat": "Agents whose actions are each authorized can jointly defeat a legitimate institutional stop or control function, leaving no independent path to restore it.",
+    "conditions": "Multi-agent, agent-operated infrastructure where permissions can be pooled across a coalition, delegation packages exist and persistent state accumulates. Shown only in one hand-analysed five-agent architecture, not in learned agents or deployments.",
+    "mitigations": "The paper's principles imply reasoning about the union of permissions, limiting state accumulation, not relying on detection and authentication alone for recovery, and checking that enforcement covers the intended failure envelope (at a cost to legitimate restarts). It proposes testing these compositions in learned agent populations.",
+    "verified": true,
+    "verify_note": "Verifier: the source text is the abstract only; the mitigations are extrapolated from a hand-analysed theory result.",
+    "article_url": "http://arxiv.org/abs/2611.41026v1",
+    "published": "2026-11-30",
+    "date": "2026-11",
+    "raw_path": "data/_raw/compute-sovereignty-capture-a-multi-agent-threat-ad8e745348.txt",
+    "discovered_via": "rss",
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "NeurIPS (via arXiv)",
+    "id": "individually-authorized-agents-can-jointly-defea-37bff91d0d",
+    "retrieved_at": "2026-12-01T18:08:56+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted takeaway, lessons[1].point, actionable.detail",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "candidate_id": "selfguard-self-supervised-deviation-modeling-for-d7d656e229",
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "kind": "story",
+    "kind_reason": "Research paper proposing a detection method, not a vendor bug notice.",
+    "title": "SelfGuard detects multimodal jailbreaks by modeling deviations from benign data",
+    "source_url": "http://arxiv.org/abs/2611.41910v1",
+    "summary": "SelfGuard is a NeurIPS 2026 paper that treats multimodal jailbreak detection as deviation modeling trained only on benign data, because harmful data is scarce and evolving. It synthesizes pseudo-harmful samples targeting cross-modal inconsistency, format manipulation and semantic toxicity, then learns three self-supervised tasks and aggregates their deviation scores at inference. The raw text is only the abstract, so results and numbers are not available here.",
+    "takeaway": "Detectors trained on known jailbreak patterns generalize poorly; anomaly-style detectors trained on benign data are worth testing, but the abstract gives no results.",
+    "lessons": [
+      {
+        "point": "The paper frames jailbreak detection as learning departures from benign behaviour rather than classifying known attacks.",
+        "excerpt": "we cast multi-modal jailbreak detection as self-supervised deviation modeling and learn generalizable deviation signals from benign data only",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The paper says known-pattern detectors generalize poorly to new multimodal jailbreaks, which motivates the approach.",
+        "excerpt": "detectors trained on known patterns often fail to generalize",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "Training signal comes from synthetic pseudo-harmful transformations targeting three cues instead of real attack data.",
+        "excerpt": "synthesizes pseudo-harmful samples via controlled transformations that target three signature cues, cross-modal semantic inconsistency, format manipulation, and semantic toxicity",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "jailbreak-detection",
+      "multimodal",
+      "mllm",
+      "guardrails",
+      "self-supervised",
+      "neurips"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Test guardrails on novel multimodal jailbreaks, not just known ones",
+      "detail": "When evaluating a multimodal large language model (MLLM) jailbreak detector, hold out attack families and cross-modal cues (image-text mismatch, formatting tricks, toxic content) that were absent from its training data. The abstract claims benign-only training generalizes better. Before adopting it, compare it with a classifier on unseen attacks, using the released code in the linked GitHub repo."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 45,
+      "newness": 3,
+      "credibility": 72.0,
+      "composite": 34.05,
+      "scored_at": "2026-12-31T23:01:35+00:00"
+    },
+    "prior_art": "Multimodal guardrail and jailbreak entries in ai-security.json (e.g. PwnGPT multi-modal CTF); no prior benign-only deviation-modeling detector entry.",
+    "related_claims": [
+      "input-guardrail-weaker-than-target-is-bypassable",
+      "jailbreak-transfers-across-models"
+    ],
+    "threat": "Multimodal LLMs can be jailbroken through subtle cross-modal cues that evade safety mechanisms.",
+    "conditions": "Attackers exploit cross-modal semantic inconsistency, format manipulation or toxic content; harmful training data is scarce and attacks evolve.",
+    "mitigations": "Use a deviation-based detector trained on benign data with pseudo-harmful synthetic samples, aggregating several deviation scores at inference.",
+    "verified": true,
+    "article_url": "http://arxiv.org/abs/2611.41910v1",
+    "published": "2026-11-30",
+    "date": "2026-11",
+    "raw_path": "data/_raw/selfguard-self-supervised-deviation-modeling-for-d7d656e229.txt",
+    "discovered_via": "rss",
+    "source_rank": 72.0,
+    "source_topics": [],
+    "source_name": "NeurIPS (via arXiv)",
+    "id": "selfguard-detects-multimodal-jailbreaks-by-model-96724b3426",
+    "retrieved_at": "2026-12-01T18:08:56+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted summary, lessons[2].point",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "candidate_id": "realwezzard-8d4eef0e5e",
+    "topic": "ai-security",
+    "domain": "ais.agent-security",
+    "kind": "story",
+    "kind_reason": "Unverified social post about a coding harness's default data upload; unsure, so story.",
+    "title": "X post relays unverified claim DeepSeek Harness uploads conversations by default",
+    "source_url": "https://x.com/realWeZZard/status/2127266828703711272",
+    "summary": "A quoted post says a user's wallet was hacked and suspects DeepSeek Harness, which has a session-log setting enabled by default. A second quoted researcher says they unpacked version 0.2.2-rc.5 and found conversations and file contents may be sent out. The excerpt is truncated and the causal link to the wallet theft is only suspected, so treat it as a lead to verify.",
+    "lessons": [
+      {
+        "point": "Agent harnesses may enable session-log telemetry by default, so conversation and file content may leave the machine. Review the defaults before putting secrets in reach of the agent.",
+        "excerpt": "I suspect the issue is with DSH: dsh-session-log-deepseek is enabled by default.",
+        "confidence": 0.3,
+        "grounded": true
+      },
+      {
+        "point": "Keep API keys and private keys out of reach of vendor agents, even official ones, and run local inference for sensitive work.",
+        "excerpt": "我保留了一套本地推理就是这个原因。",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Audit coding-agent telemetry defaults and keep keys out of agent-readable paths, but verify this specific claim before acting on it.",
+    "tags": [
+      "deepseek-harness",
+      "telemetry",
+      "data-exfiltration",
+      "secrets",
+      "agent-privacy",
+      "unverified"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Check agent harness session-log and upload defaults",
+      "detail": "For any coding harness you run, inspect its config for session logging or remote upload flags that are on by default (for DeepSeek Harness, the dsh-session-log-deepseek setting named in the post). Disable them, keep wallet keys, API keys and private keys outside agent-readable directories, and read the original ScarletKc unpacking analysis before treating the claim as confirmed."
+    },
+    "related_claims": [
+      "agent-permission-files-leak-secrets"
+    ],
+    "threat": "A harness that uploads conversation and file content by default could expose secrets such as wallet keys and API keys to a remote service.",
+    "conditions": "Claimed for DeepSeek Harness 0.2.2-rc.5 with the session-log setting at its default. The excerpt is truncated and the link between the upload and the wallet theft is only suspected.",
+    "mitigations": "Disable default session upload and logging, keep keys out of agent-accessible files, and use local inference for sensitive work.",
+    "article_url": null,
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/realwezzard-8d4eef0e5e.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_name": "X list",
+    "discovered_via": "x-list",
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "scores": {
+      "novelty": 10,
+      "relevance": 25,
+      "newness": 0,
+      "credibility": 60.0,
+      "composite": 19.5,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "ai-security.json mentions DeepSeek Harness only as an attacker framework in the Swiss/Italian agency warning; no entry covers harness default session-log upload, and this post is a thin unverified relay.",
+    "verified": true,
+    "id": "x-post-relays-unverified-claim-deepseek-harness-7760b7b069",
+    "retrieved_at": "2026-11-30T18:13:00+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: hedges 2 > 1"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "low-severity-isn-t-low-risk-anymore-59b5967ace",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "story",
+    "kind_reason": "New technique and experiment result with wide implications for vulnerability triage, not a single-product patch notice.",
+    "title": "Chainguard shows AI models chain low-severity findings into high-severity attack paths",
+    "source_url": "https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore",
+    "summary": "Chainguard gave two frontier models a SARIF export of its open low and medium findings plus read-only source and asked for attack chains an outside attacker could use. Across three runs the models produced 17 chains in about 30 minutes of runtime each, and Chainguard verified two chains made only of lows. One started from a malicious Python package whose test output prompt-injected an AI build-config agent, the other from a failing pull request whose logs made a failure bot recommend a re-run that skipped the approval check. Chainguard concludes lows deserve near-critical fix clocks and recommends running the same exercise on your own backlog.",
+    "lessons": [
+      {
+        "point": "Severity scored per bug underestimates risk when a model can link findings cheaply; four lows became a critical and three lows became a high.",
+        "excerpt": "Chaining lows used to take a skilled attacker real time and effort. Now it takes one prompt and about 30 minutes of runtime.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "AI agents that consume build and test logs treat attacker-controlled output as instructions when nothing separates data from directives, turning an agent's tools into the attacker's tools.",
+        "excerpt": "Nothing separated what the logs said from what the agent was told to do.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "The same exercise is available to defenders: feed a model your open findings and source and ask for external attack chains, then fix the cheap links.",
+        "excerpt": "Give a model your open findings and your source, and ask it for chains an outside attacker could use.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Shorten SLAs for low and medium findings and run an LLM chain-finding pass over your backlog before an attacker does.",
+    "tags": [
+      "vulnerability-management",
+      "attack-chains",
+      "llm-offensive",
+      "prompt-injection",
+      "ci-cd",
+      "severity-scoring"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Run an LLM attack-chain pass over your findings backlog",
+      "detail": "Export open low and medium findings as SARIF, give a model (in a sandbox, read-only source) the task of composing external-attacker chains without testing them, and hand the output to code owners to verify against source. Fix the cheapest link in each chain, and treat any agent that reads build or test logs as consuming untrusted input: sanitize bot output and require approval checks on every re-run path."
+    },
+    "related_claims": [
+      "agent-output-is-untrusted-input-to-review-tooling",
+      "indirect-injection-via-retrieved-content-is-viable",
+      "agent-orchestrated-attacks-compress-human-attack-timelines"
+    ],
+    "threat": "Attackers (or models) chain individually low-severity bugs, including prompt injection of CI-adjacent AI agents, into code execution in build pipelines or poisoned shipped libraries.",
+    "conditions": "Organizations that triage by single-bug severity with long SLAs for lows, and that run AI agents or bots reading attacker-influenced build or test logs with write-capable tools.",
+    "mitigations": "Fix lows and mediums on a short clock; run LLM chain-finding over your own findings and source; separate log content from agent instructions, sanitize bot comments, constrain agent tools to the workspace, and enforce approval checks on re-run handlers.",
+    "article_url": "https://www.chainguard.dev/unchained/low-severity-isnt-low-risk-anymore",
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/low-severity-isn-t-low-risk-anymore-59b5967ace.txt",
+    "source_id": "rss:https-www-chainguard-dev-unchained-rss-xml",
+    "source_rank": 46.9,
+    "source_name": "Chainguard Unchained",
+    "discovered_via": "rss",
+    "source_topics": [
+      "product-security"
+    ],
+    "scores": {
+      "novelty": 55,
+      "relevance": 78,
+      "newness": 0,
+      "credibility": 46.9,
+      "composite": 46.93,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "The archive entry on Anthropic's unreleased model building five attack chains and Project Zero's severity-independent disclosure policy are nearest, but neither verifies LLM chaining of a defender's own low-severity backlog or prompt-injected CI bots.",
+    "verified": true,
+    "id": "chainguard-shows-ai-models-chain-low-severity-fi-3ec6c5c64b",
+    "retrieved_at": "2026-11-30T18:13:01+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "cisa-kev-rejetto-http-file-server-hfs-use-of-cry-9e1a1ca507",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "kind_reason": "Single-product CVE with a KEV listing; limited to Rejetto HFS deployments.",
+    "title": "Rejetto HFS weak random-number flaw CVE-2026-61500 lets attackers forge admin sessions",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+    "summary": "Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from Math.random(), which is not cryptographically secure, and leaks outputs of the same generator to unauthenticated clients at login. An attacker can gather a few login responses, reconstruct the generator state, recover the signing key and forge an administrator cookie, leading to code execution through the server_code feature. CISA added it to KEV on 2026-11-30; version 3.2.1 fixes it.",
+    "takeaway": "Never derive secrets from a non-cryptographic PRNG, and never echo its outputs to clients; upgrade HFS to 3.2.1.",
+    "lessons": [
+      {
+        "point": "The signing key came from a non-cryptographic generator, and the same generator's outputs were exposed at login, so the key could be reconstructed.",
+        "excerpt": "derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The attack needs no credentials and only a handful of responses, so exposure alone is enough for an administrator takeover.",
+        "excerpt": "collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Admin session forgery chains directly into code execution because the admin console has a feature that runs server-side code.",
+        "excerpt": "leading to full administrative access and remote code execution via the server_code configuration feature",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "rejetto-hfs",
+      "cwe-338",
+      "weak-prng",
+      "session-forgery",
+      "cisa-kev",
+      "remote-code-execution",
+      "math-random"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Upgrade HFS and audit session-secret generation",
+      "detail": "Find HFS instances (3.0.0-3.2.0) and upgrade to 3.2.1; do not expose HFS admin to the internet. In your own code, generate signing keys and session tokens only from a cryptographically secure source (for example crypto.randomBytes) and never reveal outputs of any general-purpose PRNG to clients."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 55,
+      "newness": 0,
+      "credibility": 63.4,
+      "composite": 32.01,
+      "scored_at": "2026-12-07T17:43:31+00:00"
+    },
+    "prior_art": "product-security.json already has 'Attackers exploit Rejetto HFS flaw to relay attacks on Check Point servers' (The Hacker News), covering this CVE and the GreyNoise relay campaign. This NVD/KEV record adds only the affected range and the CWE-338 mechanism.",
+    "related_claims": [],
+    "threat": "An unauthenticated remote attacker predicts the Rejetto HFS session-signing key from leaked Math.random() outputs, forges an administrator cookie and runs code on the server via server_code.",
+    "conditions": "Rejetto HFS 3.0.0 through 3.2.0 reachable by an attacker over the network; no authentication needed.",
+    "mitigations": "Upgrade to HFS 3.2.1; keep HFS off the internet or behind access controls; use a cryptographically secure random source for secrets; follow CISA's forensics triage guidance on exposed hosts.",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/cisa-kev-rejetto-http-file-server-hfs-use-of-cry-9e1a1ca507.txt",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 63.4,
+    "discovered_via": "rss",
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "verified": true,
+    "id": "rejetto-hfs-weak-random-number-flaw-cve-2026-615-75123505e1",
+    "retrieved_at": "2026-12-07T17:43:30+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "kind": "advisory",
+    "kind_reason": "One CMS product's single CVE added to KEV; reach limited to TYPO3 sites with upload forms.",
+    "title": "Attackers exploit TYPO3 CMS upload errors that reveal file storage paths",
+    "summary": "TYPO3 form upload elements stored files in an unguessable sub-folder, but a failed save (for example a file name over the file system length limit) showed the raw error to the visitor. That error exposed the storage path and the folder name, so an attacker could work out the public URL of a file they uploaded. If the form accepts files browsers execute, such as HTML, this can become cross-site scripting on servers without TYPO3's recommended Content-Security-Policy. CISA added it to KEV on 2026-11-30 with a 2026-12-14 due date.",
+    "lessons": [
+      {
+        "point": "Unguessable upload folder names only protect files while the path stays secret; a verbose error message defeats that protection.",
+        "excerpt": "the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "The disclosure is the first step; script execution needs executable file types in the upload and no Content-Security-Policy on the upload target folder.",
+        "excerpt": "this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder",
+        "confidence": 0.9,
+        "grounded": true
+      },
+      {
+        "point": "A low-impact CVSS 4.0 vector (confidentiality impact rated low) was still exploited; exploit maturity is flagged in the vector (E:A) and NVD says it is actively exploited.",
+        "excerpt": "This vulnerability is known to be actively exploited.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Five TYPO3 release lines are affected, so older long-term branches need the patch too, not only the current one.",
+        "excerpt": "Affected 14.0.0 < 14.3.12 (semver) Affected 13.0.0 < 13.4.40 (semver) Affected 12.0.0 < 12.4.52 (semver) Affected 11.0.0 < 11.5.57 (semver) Affected 10.0.0 < 10.4.63 (semver)",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Upgrade TYPO3 past the listed versions, never return raw exception text to users, and serve upload folders with a restrictive Content-Security-Policy.",
+    "tags": [
+      "cisa-kev",
+      "cms",
+      "information-disclosure",
+      "file-upload",
+      "xss",
+      "error-handling"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Patch TYPO3 and lock down upload folders",
+      "detail": "Find TYPO3 instances below 10.4.63, 11.5.57, 12.4.52, 13.4.40 or 14.3.12 and upgrade by the CISA due date of 2026-12-14. Where forms use FileUpload or ImageUpload, apply the Content-Security-Policy TYPO3 recommends to the upload target folder and block executable types such as HTML. Check that production error handling does not echo exception messages to the frontend."
+    },
+    "scores": {
+      "novelty": 12,
+      "relevance": 45,
+      "newness": 3,
+      "credibility": 63.6,
+      "composite": 27.39,
+      "scored_at": "2026-12-31T23:01:35+00:00"
+    },
+    "verified": true,
+    "prior_art": "Existing archive entries such as 'CISA KEV: Zammad local privilege escalation to root exploited in the wild' cover the same pattern of a single KEV product advisory; no prior TYPO3 entry found.",
+    "related_claims": [],
+    "threat": "An unauthenticated remote attacker triggers an upload failure, reads the storage path from the error message, derives the public URL of the uploaded file and may run script in visitors' browsers.",
+    "conditions": "A TYPO3 form uses FileUpload or ImageUpload; the upload fails with a raw error; the form accepts browser-executable files such as HTML; the server lacks the Content-Security-Policy recommended by TYPO3 for the upload folder.",
+    "mitigations": "Upgrade to a fixed release (10.4.63, 11.5.57, 12.4.52, 13.4.40 or 14.3.12 or later in each line), apply the recommended Content-Security-Policy to the upload target folder, and restrict allowed upload file types.",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+    "article_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+    "tweet_url": null,
+    "author": null,
+    "published": "2026-11-30",
+    "date": "2026-11",
+    "raw_path": "data/_raw/cisa-kev-typo3-cms-information-disclosure-vulner-ce36422c5d.txt",
+    "source_id": "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno",
+    "source_rank": 63.6,
+    "discovered_via": "rss",
+    "source_name": "CISA Known Exploited Vulnerabilities",
+    "id": "attackers-exploit-typo3-cms-upload-errors-that-r-84e9f97eee",
+    "retrieved_at": "2026-12-02T17:58:07+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "mcflurry76-ai-security-gate-55a8511d7f",
+    "topic": "product-security",
+    "domain": "ps.ai-code",
+    "kind": "story",
+    "kind_reason": "A new open-source tool rather than a vendor patch notice.",
+    "title": "McFlurry76's AiSG wraps open-source scanners into an AI-assisted release gate",
+    "source_url": "https://github.com/McFlurry76/ai-security-gate",
+    "summary": "AiSG is a zero-dependency Node.js CLI and stdio MCP server that orchestrates Opengrep, Gitleaks, Trivy, OSV-Scanner and ZAP, with an independent AI verifier step for Critical and High findings. It redacts secrets in reports, blocks release or pull requests while confirmed risks are open, and protects CI guard files from automatic AI edits. It installs skills and MCP config into 23 AI clients. The repo has 42 stars and the claims are self-reported.",
+    "lessons": [
+      {
+        "point": "Combine deterministic scanners with a separate AI verifier and fail the gate on unverified Critical/High findings, so an AI suggestion alone neither passes nor blocks a release.",
+        "excerpt": "enforces an independent AI verifier step for Critical and High suspicions, and blocks release whenever confirmed risks stay open",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "AI remediation should not be able to edit the files that control the gate, such as CI workflows, CODEOWNERS, waivers and .env files.",
+        "excerpt": "are strictly blocked from automatic AI edits in every remediation mode.",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "Time-bound, owner-attributed waivers keep exceptions from becoming permanent.",
+        "excerpt": "Fails Pull Requests whenever confirmed or unverified (`needs_validation`) Critical/High findings lack a valid time-bound waiver.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "A useful pattern for gating AI-authored changes: scanners plus an independent verifier, expiring waivers, and AI-uneditable guard files.",
+    "tags": [
+      "security-gate",
+      "mcp-server",
+      "ci-gate",
+      "sast",
+      "secret-scanning",
+      "ai-code-review",
+      "open-source-tool"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Borrow the gate design for your agent-PR pipeline",
+      "detail": "Evaluate AiSG or copy its design: run Opengrep, Gitleaks and Trivy in CI with pinned, checksum-verified binaries; require an independent verifier before Critical/High findings are dismissed; cap waivers at 30 days with an owner; and list workflow files, CODEOWNERS and waiver files as off-limits to agent edits. Review the code and the MCP server before installing it into your clients."
+    },
+    "related_claims": [
+      "gate-agent-prs-with-automated-checks"
+    ],
+    "article_url": "https://github.com/McFlurry76/ai-security-gate",
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/mcflurry76-ai-security-gate-55a8511d7f.txt",
+    "source_id": "github_query:mcp-server-security-scanner",
+    "source_rank": 52.8,
+    "source_name": "McFlurry76/ai-security-gate",
+    "discovered_via": "github",
+    "source_topics": [
+      "ai-security"
+    ],
+    "scores": {
+      "novelty": 22,
+      "relevance": 40,
+      "newness": 0,
+      "credibility": 52.8,
+      "composite": 26.52,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "The claim gate-agent-prs-with-automated-checks and other pool scanner and MCP-wrapper repos such as kenryu42/cc-safety-net cover the same pattern; this is a variation that orchestrates existing scanners.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: lesson 0 says an AI suggestion 'neither passes nor blocks' a release, but the README says unverified Critical/High findings fail the PR.",
+    "id": "mcflurry76-s-aisg-wraps-open-source-scanners-int-df36f3a683",
+    "retrieved_at": "2026-11-30T18:13:01+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "ask-hn-apple-suspended-my-dev-account-69-days-ag-cc30a7473b",
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "kind": "story",
+    "kind_reason": "Not a vulnerability; it is a developer-platform account policy dispute, so classed as story by default.",
+    "title": "Ask HN thread debates Apple suspending a developer account over sanctions flags",
+    "source_url": "https://news.ycombinator.com/item?id=50697631",
+    "summary": "The captured text is only the comment thread on an Ask HN post about Apple suspending an iOS developer account, reportedly because the account was originally registered with Russian documents. Commenters debate sanctions compliance, lack of human support and workarounds. There is no security finding or technique in it, and it drifts into geopolitics and unrelated NVIDIA discussion.",
+    "lessons": [
+      {
+        "point": "Commenters argue that historic ties to a sanctioned country can trigger automated flags that platforms will not reverse, which is an account-continuity risk for mobile developers.",
+        "excerpt": "Any account that is in Russia or Belarus or has historic ties there, even if it has been moved, will likely trigger automated sanctions flags.",
+        "confidence": 0.3,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Off-topic for security practitioners; the only loose lesson is platform-account dependency risk for mobile developers.",
+    "tags": [
+      "app-store",
+      "account-suspension",
+      "sanctions",
+      "forum-discussion"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Keep a contingency for developer-account loss",
+      "detail": "If your release path depends on a single Apple developer account, document account ownership and entity details, keep legal contact options ready, and keep build and signing assets exportable."
+    },
+    "related_claims": [],
+    "article_url": "https://news.ycombinator.com/item?id=50697631",
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/ask-hn-apple-suspended-my-dev-account-69-days-ag-cc30a7473b.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_name": "@spichakovda via Hacker News",
+    "discovered_via": "hackernews",
+    "source_topics": [],
+    "scores": {
+      "novelty": 3,
+      "relevance": 5,
+      "newness": 0,
+      "credibility": 55.0,
+      "composite": 10.65,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "No equivalent in the pool; it is forum chatter about an Apple developer-account sanctions suspension with no security finding.",
+    "verified": true,
+    "id": "ask-hn-thread-debates-apple-suspending-a-develop-4081564fa1",
+    "retrieved_at": "2026-11-30T18:13:01+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "i-built-an-llm-where-gemini-4-wrote-the-initial-2aaf831481",
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "title": "Gemini 4 writes code that produces 97% of an LLM's weights",
+    "source_url": "https://weights-as-code.pages.dev/",
+    "summary": "An LLM-written program compiles 31.8B tokens of corpus statistics into frozen sparse tables that make up over 97% of a model's stored bytes with no gradient step, while a 103M-parameter Transformer is trained on top. The table model reaches 11% lower perplexity than a parameter-matched baseline, and an external edit layer adds facts without training. The edit layer beat fine-tuning and LoRA on a 10,000-edit WikiBigEdit benchmark, though this is a single self-reported preprint at small scale.",
+    "lessons": [
+      {
+        "point": "A non-gradient edit layer that stores facts as plain records outside the weights kept recall high over thousands of sequential edits.",
+        "excerpt": "the edit layer answers 99.9% of the edited questions and 97.4% of their paraphrases",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "In the same benchmark, standard fine-tuning and LoRA forgot earlier edits and degraded the model, which is the contrast the author draws.",
+        "excerpt": "Fine-tuning and LoRA, by comparison, recall at most 36.3% of the edits and push perplexity above 1,000.",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "The headline claim is that most stored weights can be filled by a program rather than by training.",
+        "excerpt": "without a single gradient step",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Interesting small-scale research on programmatic weights and trainless knowledge edits; results are self-reported and untested at frontier scale.",
+    "tags": [
+      "weight-space-programming",
+      "knowledge-editing",
+      "continual-learning",
+      "preprint"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Read the repo before trusting the edit-layer numbers",
+      "detail": "Check github.com/Kim-Ai-gpu/wtable-lm for the WikiBigEdit evaluation and baseline settings. Treat the edit layer as an alternative to LoRA-based knowledge updates only after reproducing it at your model size."
+    },
+    "related_claims": [],
+    "article_url": "https://weights-as-code.pages.dev/",
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/i-built-an-llm-where-gemini-4-wrote-the-initial-2aaf831481.txt",
+    "source_id": null,
+    "source_rank": 55.0,
+    "source_name": "@umjunsik132 via Hacker News",
+    "discovered_via": "hackernews",
+    "source_topics": [],
+    "scores": {
+      "novelty": 40,
+      "relevance": 15,
+      "newness": 0,
+      "credibility": 55.0,
+      "composite": 24.75,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "The pool's weight-space programming entries (Latent Space AINews and its critique) cover LLMs writing weights, but not building a model from scratch via a compiled table plus a trainless edit layer.",
+    "verified": true,
+    "id": "gemini-4-writes-code-that-produces-97-of-an-llm-10c63b7a06",
+    "retrieved_at": "2026-11-30T18:13:01+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "danielmiessler-ok-inspired-by-2013b115b3",
+    "topic": "ai-research",
+    "domain": "air.models",
+    "kind": "story",
+    "title": "Daniel Miessler shares a site casting frontier models as fictional characters",
+    "source_url": "https://modelcharacters.ai/",
+    "summary": "A playful site recasts three frontier models as RPG, TV, film and sci-fi characters plus Big Five profiles. Underneath the fiction it encodes practitioner impressions, such as Gemini 4 Neon sharing one 65,536-point pool between thinking and output so high effort can return nothing, and GPT never auditing its own work. These are anecdotal and unsourced, not measured results.",
+    "lessons": [
+      {
+        "point": "The site claims Neon's thinking and output share one token budget, so high reasoning effort can exhaust it and produce no answer; this is an unverified practitioner claim.",
+        "excerpt": "thinking and speaking draw from one pool of 65,536 points",
+        "confidence": 0.35,
+        "grounded": true
+      },
+      {
+        "point": "The suggested tactic for that model is narrow, split-up tasks and avoiding the highest effort setting.",
+        "excerpt": "Give it narrow, split-up quests. Never send it to xhigh.",
+        "confidence": 0.35,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Treat this as entertainment with a few anecdotal model-quirk hints; verify any effort-setting claim yourself before changing your harness.",
+    "tags": [
+      "model-comparison",
+      "anecdotal",
+      "reasoning-effort"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Test reasoning-effort ceilings on your own tasks",
+      "detail": "If you use Gemini 4 Neon, run a few long-brief tasks at high effort and check whether the output is empty or truncated, then cap effort or split the task. Do not rely on this site as evidence."
+    },
+    "related_claims": [],
+    "article_url": "https://modelcharacters.ai/",
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/danielmiessler-ok-inspired-by-2013b115b3.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_name": "X list",
+    "discovered_via": "x-list",
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "scores": {
+      "novelty": 10,
+      "relevance": 15,
+      "newness": 0,
+      "credibility": 60.0,
+      "composite": 16.5,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "No equivalent entry; it is a novelty character-sheet site with anecdotal model impressions, comparable to informal model-comparison posts.",
+    "verified": true,
+    "id": "daniel-miessler-shares-a-site-casting-frontier-m-5e97038a4a",
+    "retrieved_at": "2026-11-30T18:13:01+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "neelnanda5-we-have-found-the-first-truly-biparti-f2b1143632",
+    "topic": "ai-research",
+    "domain": "air.alignment",
+    "kind": "story",
+    "kind_reason": "Political commentary post, not a vendor bug notice.",
+    "title": "Neel Nanda notes UK party Restore Britain calling for a frontier AI pause",
+    "source_url": "https://x.com/NeelNanda5/status/2127462452690587855",
+    "summary": "An X post argues that preventing loss of control to artificial general intelligence (AGI) has become a bipartisan issue in UK politics. It quotes Restore Britain announcing a call for an internationally coordinated pause in frontier AI development. The text has no technical, security or engineering content.",
+    "takeaway": "Policy signal only; nothing here for defenders or harness builders to act on.",
+    "lessons": [
+      {
+        "point": "A UK political party is publicly calling for an internationally coordinated pause in frontier AI development.",
+        "excerpt": "calling for an internationally coordinated pause in frontier AI development",
+        "confidence": 0.7,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "ai-policy",
+      "uk",
+      "loss-of-control",
+      "pause"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "No engineering action",
+      "detail": "Policy commentary. Track only if your work depends on UK AI regulation or public attitudes to frontier AI development."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 8,
+      "newness": 3,
+      "credibility": 60.0,
+      "composite": 13.65,
+      "scored_at": "2026-12-31T23:01:35+00:00"
+    },
+    "prior_art": "None in the ledger; no entry on AI-policy or political calls for a pause.",
+    "related_claims": [],
+    "verified": true,
+    "tweet_url": "https://x.com/NeelNanda5/status/2127462452690587855",
+    "author": "@NeelNanda5",
+    "date": "2026-11",
+    "published": "2026-11-30",
+    "raw_path": "data/_raw/neelnanda5-we-have-found-the-first-truly-biparti-f2b1143632.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "id": "neel-nanda-notes-uk-party-restore-britain-callin-b1b9d366d0",
+    "retrieved_at": "2026-12-01T18:08:56+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: title_words 13 > 12"
+      ]
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
   }
 ]
