@@ -18,7 +18,7 @@ Skill2Env reads a public agent skill, builds a sandboxed task from it, and write
 
 **Topic:** AI Research  ·  **Domain:** Agents & Harnesses  
 **Source:** [arXiv](https://arxiv.org/abs/2612.31936)  ·  **Retrieved:** 2026-12-27  
-**Scores:** Newness 17 · Novelty 76 · Relevance 80 · Credibility 51 · **Composite 59** _(each 0-100)_  
+**Scores:** Newness 16 · Novelty 76 · Relevance 80 · Credibility 51 · **Composite 58** _(each 0-100)_  
 **Tags:** `skill2env`, `agent-skills`, `reinforcement-learning`, `evals`, `nvidia`, `harbor`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: The pool holds work on writing and evolving agent skills; this turns existing skills into tasks with a pass-and-fail check at both ends.
 

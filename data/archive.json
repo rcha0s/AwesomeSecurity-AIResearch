@@ -69242,5 +69242,1285 @@
     },
     "grounding_score": 1.0,
     "corroborating_sources": []
+  },
+  {
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "kind": "story",
+    "kind_reason": "Vendor benchmark of a runtime-check architecture, not a single product bug or patch.",
+    "title": "NVIDIA says Groq 3 LPX cuts agent-security decision-model latency",
+    "summary": "NVIDIA proposes an \"agent watchdog\" that runs a decision model on every user prompt, third-party LLM call and response, and tool call an agent makes. A decision model returns one choice plus probabilities in a single decode step, so the cost is mostly prefill. NVIDIA reports its Groq 3 LPX hardware serves these models 11x to 26x faster than unnamed security providers' GPU setups (about 55 ms vs about 600 ms median for Gemma 4 31B), which is vendor-run data with no named baseline provider.",
+    "lessons": [
+      {
+        "point": "A decision model emits one choice and its probabilities instead of a token stream, which makes it a cheap fit for allow/deny checks on tool calls.",
+        "excerpt": "Decision models are a new model paradigm that processes input tokens in order to generate a single decision rather than a series of output tokens.",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Per-decision latency caps how many checks a session can afford. At about 600 ms, a 31B-class checker forces fewer checkpoints, a smaller model, or a slower agent.",
+        "excerpt": "At about ~600 ms per decision, applying a decision model as intelligent as Gemma 4 31B to an agent watchdog workflow would necessitate significantly slowing down agentic sessions",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Low-confidence verdicts can be escalated: the probability output lets a watchdog pass the context to a larger model instead of acting on a weak decision.",
+        "excerpt": "In cases where the output probability is below a confidence threshold",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Headline speedups are vendor-measured against an unnamed provider's baseline, and the text's \"up to 20x\" heading sits beside a 26x P95 figure.",
+        "excerpt": "26x lower P95 latency than a provider",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If you build per-tool-call checks, budget for P95 latency at your real prompt length and treat vendor speedups as unverified until you run your own baseline.",
+    "tags": [
+      "agent-watchdog",
+      "decision-models",
+      "runtime-guardrails",
+      "inference-latency",
+      "vendor-benchmark"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Measure guardrail latency per decision before adding check points",
+      "detail": "For any runtime check on agent tool calls or LLM traffic, record median and P95 latency at your real prompt length (the source cites 300 tokens typical for an encoder checker, 2,000 to 8,000 for a 31B model). Multiply by the number of checks per session (the source says tens to hundreds). Pick the model size and number of checkpoints from that budget, and reproduce any vendor speedup on your own baseline."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 40,
+      "newness": 17,
+      "credibility": 55.0,
+      "composite": 32.0,
+      "scored_at": "2027-01-01T17:42:50+00:00"
+    },
+    "verified": true,
+    "prior_art": "Decision-model entries in data/ai-research.json (Flide serving Jev-style decision models faster; alphaXiv 4B decision model) cover the model type; no existing entry covers hardware latency for an agent watchdog.",
+    "related_claims": [
+      "input-guardrail-weaker-than-target-is-bypassable"
+    ],
+    "threat": "Agents send prompts, third-party LLM calls and tool calls that can carry sensitive data out or unwanted instructions and tool calls in.",
+    "conditions": "A checker must sit on every agent exchange; a slow checker pushes operators toward fewer checks or smaller models.",
+    "mitigations": "Run a fast decision model on each exchange and escalate low-probability verdicts to a larger model, inside a secure agent runtime such as OpenShell.",
+    "source_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+    "article_url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+    "tweet_url": null,
+    "author": null,
+    "published": "2026-12-01",
+    "date": "2026-12",
+    "raw_path": "data/_raw/reduce-decision-model-latency-for-agent-security-56133e0438.txt",
+    "source_id": "rss:https-developer-nvidia-com-blog-category-cyberse",
+    "source_rank": 55.0,
+    "discovered_via": "rss",
+    "source_name": "NVIDIA Technical Blog - Cybersecurity",
+    "id": "nvidia-says-groq-3-lpx-cuts-agent-security-decis-63602db6ed",
+    "retrieved_at": "2026-12-02T17:58:07+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "dmeiser-nextdns-mcp-06bd629168",
+    "topic": "ai-security",
+    "domain": "ais.mcp-tools",
+    "kind": "story",
+    "kind_reason": "A small open-source MCP server README, not a vendor patch notice.",
+    "title": "NextDNS MCP README adds tool search and a denylist for protected profiles",
+    "source_url": "https://github.com/dmeiser/nextdns-mcp",
+    "summary": "A FastMCP server generates one MCP tool per operation in a bundled NextDNS OpenAPI document. By default tools/list shows only a search_tools plus call_tool pair, and write scope is limited by three independent environment knobs including a protected-profile denylist. The optional HTTP transport still has no built-in authentication and Host/Origin validation is off by default, which the README states openly.",
+    "takeaway": "This is a re-surfaced, previously covered generic API wrapper, and its only new parts are tool search by default and layered write scoping.",
+    "lessons": [
+      {
+        "point": "Hiding the tool catalog behind a search tool changes only what is listed, not what is callable, so access control still has to be enforced server-side.",
+        "excerpt": "By default the server discloses those tools progressively: `tools/list` returns only",
+        "confidence": 0.7,
+        "grounded": false
+      },
+      {
+        "point": "Layered write controls limit what a steered agent can change: a global read-only setting, a per-profile writable list, and a protected denylist that wins even under ALL.",
+        "excerpt": "`NEXTDNS_PROTECTED_PROFILES` denies writes to the profiles it lists even",
+        "confidence": 0.65,
+        "grounded": true
+      },
+      {
+        "point": "The HTTP transport is unauthenticated, so loopback binding and Host/Origin validation are the only barriers.",
+        "excerpt": "the HTTP endpoint has **no built-in authentication**",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Unknown top-level arguments are silently dropped and reported back rather than rejected, which an agent harness should expect.",
+        "excerpt": "top-level arguments are not an error at all: they are dropped and named back in",
+        "confidence": 0.4,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "mcp-server",
+      "fastmcp",
+      "tool-search",
+      "progressive-disclosure",
+      "least-privilege",
+      "dns-rebinding",
+      "nextdns"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Limit MCP writes on the server, and use stdio or put HTTP mode behind auth",
+      "detail": "If you run this or any OpenAPI-generated MCP server, set NEXTDNS_READ_ONLY=true, or list only sandbox profiles in NEXTDNS_WRITABLE_PROFILES. Add critical profiles to NEXTDNS_PROTECTED_PROFILES. Prefer stdio. For HTTP mode, enable FASTMCP_HTTP_HOST_ORIGIN_PROTECTION with an explicit allowed-hosts list, behind an authenticating proxy."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 28,
+      "newness": 17,
+      "credibility": 64.7,
+      "composite": 25.36,
+      "scored_at": "2027-01-01T17:42:50+00:00"
+    },
+    "prior_art": "Same repo already archived (dmeiser-nextdns-mcp-06bd629168, 2026-10) on unauthenticated HTTP mode and DNS rebinding; the pool also has DebugMCP, Jupyter MCP and Todoist MCP DNS-rebinding entries, and Ratel/Anthropic tool-search entries cover progressive disclosure.",
+    "related_claims": [
+      "localhost-agent-servers-are-reachable-from-any-webpage"
+    ],
+    "threat": "A web page in the user's browser could reach the unauthenticated loopback HTTP MCP endpoint via DNS rebinding and call tools that use the user's NextDNS API key.",
+    "conditions": "MCP_TRANSPORT=http with FASTMCP_HTTP_HOST_ORIGIN_PROTECTION left at its default (off); the default stdio transport is not exposed. A non-loopback bind widens reach to anyone who can reach the port.",
+    "mitigations": "Use stdio, or enable Host/Origin protection with an explicit allowed-hosts list, front the server with an authenticating TLS proxy, and use read-only mode, writable-profile allowlists and the protected-profile denylist.",
+    "verified": true,
+    "article_url": "https://github.com/dmeiser/nextdns-mcp",
+    "author": "dmeiser",
+    "date": "2026-12",
+    "published": "2026-12-01",
+    "raw_path": "data/_raw/dmeiser-nextdns-mcp-06bd629168.txt",
+    "discovered_via": "github",
+    "source_id": "github_query:mcp-protocol-or-mcp-specification",
+    "source_rank": 64.7,
+    "source_topics": [
+      "ai-security"
+    ],
+    "source_name": "dmeiser/nextdns-mcp",
+    "id": "nextdns-mcp-readme-adds-tool-search-and-a-denyli-ffd7f15db8",
+    "retrieved_at": "2026-12-01T18:08:56+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted lessons[0].point, lessons[2].point, lessons[3].point",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 0.75,
+    "corroborating_sources": []
+  },
+  {
+    "id": "hundreds-of-mundane-ai-apps-are-hiding-sexually-961ab50ee4",
+    "topic": "ai-security",
+    "domain": "ais.guardrails",
+    "title": "WIRED finds about 400 ordinary-looking AI apps hiding abusive image features",
+    "source_url": "https://www.wired.com/story/hundreds-of-mundane-ai-apps-are-hiding-abusive-deepfake-features/",
+    "takeaway": "Apps that pass as ordinary AI tools can hide generation features that bypass the safety controls store reviewers and users assume are in place.",
+    "summary": "WIRED reports about 400 apps and websites tied to Chinese-language developers that look like regular AI tools but hide features for creating violent AI-generated images and video. Only the article's opening summary paragraph was available (the rest is paywalled), so scale and platform response are not covered here.",
+    "lessons": [
+      {
+        "point": "The investigation counts roughly 400 apps and sites with concealed generation features.",
+        "excerpt": "WIRED uncovered some 400 apps and websites linked to Chinese-language developers",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.wired.com/story/hundreds-of-mundane-ai-apps-are-hiding-abusive-deepfake-features/",
+    "published": "2026-11-02",
+    "raw_path": "data/_raw/hundreds-of-mundane-ai-apps-are-hiding-sexually-961ab50ee4.txt",
+    "source_id": "rss:https-www-wired-com-feed-category-security-lates",
+    "source_rank": 53.6,
+    "discovered_via": "rss",
+    "source_name": "Wired Security",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident"
+      ],
+      "sources": 1,
+      "at": "2026-11-03"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 53.6,
+      "composite": 8.04,
+      "scored_at": "2026-11-03T17:55:42+00:00"
+    }
+  },
+  {
+    "id": "critical-langflow-flaws-could-let-unauthenticate-9b7072685b",
+    "topic": "ai-security",
+    "domain": "ais.ai-infra",
+    "title": "Langflow through 1.12.8 has critical unauthenticated code-execution and auth-bypass flaws",
+    "source_url": "https://thehackernews.com/2026/11/critical-langflow-flaws-could-let.html",
+    "takeaway": "Teams running Langflow agent builders should treat exposed instances as high risk, since one flaw is reachable through MCP tool enumeration and a public Metasploit module already exists for the auth bypass.",
+    "summary": "IBM disclosed two critical (CVSS 9.8) Langflow flaws allowing authentication bypass and code execution without an account, affecting 1.0.0 through 1.12.8, with no workaround. Upgrade to 1.13.0, which turns automatic login off by default.",
+    "lessons": [
+      {
+        "point": "The only fix is a specific upgrade, and the latest 1.12 release is still affected.",
+        "excerpt": "Every release from 1.0.0 through 1.12.8 has the flaws, and the only fix is version 1.13.0.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://thehackernews.com/2026/11/critical-langflow-flaws-could-let.html",
+    "published": "2026-11-02",
+    "raw_path": "data/_raw/critical-langflow-flaws-could-let-unauthenticate-9b7072685b.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 46.7,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "ai-incident",
+        "critical",
+        "unauthenticated"
+      ],
+      "sources": 1,
+      "at": "2026-11-03"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 46.7,
+      "composite": 7.0,
+      "scored_at": "2026-11-03T17:55:42+00:00"
+    }
+  },
+  {
+    "candidate_id": "fake-meta-ads-manager-apps-passed-app-store-revi-4814d4ecb1",
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "kind": "story",
+    "kind_reason": "Campaign-level finding about App Store review and paid ads, reaching many apps and brands.",
+    "title": "Fake Meta Ads Manager apps pass App Review then switch on remotely",
+    "source_url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+    "summary": "A researcher reports 19 iOS apps released November 18-30, 2026 that pass App Review as harmless business tools, then a remote switch turns them into a fake Meta Ads Manager that loads the real Facebook login in an in-app browser. Because the app owns the browser it can read session cookies such as c_user and xs, bypassing two-factor authentication. Two apps also bought Apple's top Search Ad slot above Meta's real app, and the author says Apple closed a July 2025 report as out of scope. The post is truncated near the end, so indicators and Apple's response are not fully visible.",
+    "takeaway": "Review-time checks cannot catch server-flipped behaviour, so detect post-approval behaviour and use the system sign-in sheet rather than an owned in-app browser for OAuth.",
+    "lessons": [
+      {
+        "point": "A remote switch lets an app show a harmless decoy during review, then malicious behaviour afterwards, with no update.",
+        "excerpt": "Each app carries a harmless decoy for review and a hidden part that a switch on the attacker's side turns on after approval.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Rules checked at submission cannot enforce a ban on hidden features. Live behaviour monitoring is needed.",
+        "excerpt": "A rule checked at submission can't catch a feature that's turned on afterwards.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Loading the real login in an app-controlled web view exposes session cookies and sidesteps 2FA.",
+        "excerpt": "An app that owns its browser can read every cookie in it, including Facebook's `c_user` (the account ID) and `xs` (the session secret).",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "Removal of individual apps does not close the review gap because the template reappears under new developer accounts.",
+        "excerpt": "Enforcing it means watching what live apps actually do after approval.",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "ios",
+      "app-store",
+      "app-review-bypass",
+      "session-hijacking",
+      "cookie-theft",
+      "malvertising",
+      "meta",
+      "2fa-bypass"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Treat store listing and paid-ad placement as untrusted for brand apps",
+      "detail": "Brand and security teams should monitor App Store searches for their product names for lookalike apps and paid ads. Users and admins should download only from the publisher's own link and check the developer name. App developers using OAuth should use ASWebAuthenticationSession rather than an app-owned WKWebView so the host app cannot read cookies. For analysis, check binaries for cookie-name strings (c_user, xs, datr), WKWebsiteDataStore and WKUserScript without AuthenticationServices or a Facebook SDK."
+    },
+    "scores": {
+      "novelty": 40,
+      "relevance": 65,
+      "newness": 17,
+      "credibility": 55.0,
+      "composite": 44.0,
+      "scored_at": "2027-01-01T17:42:51+00:00"
+    },
+    "prior_art": "Microsoft Store app backdoor entry (trusted store as delivery channel) and iOS entries in product-security.json; no prior entry on remote-switch App Review evasion or Apple Search Ads abuse.",
+    "related_claims": [
+      "mobile-webviews-are-a-persistent-cross-context-attack-surface"
+    ],
+    "threat": "Apps approved as harmless tools are remotely switched into a fake Meta Ads Manager that harvests Facebook session cookies from an in-app browser, enabling account takeover that bypasses 2FA, and are promoted via Apple's top paid search slot.",
+    "conditions": "App Review sees only the decoy while the attacker's server controls the switch; victims search App Store for 'ads manager' and tap the paid Ad result; the app loads facebook.com in its own WebKit view rather than the system sign-in sheet.",
+    "mitigations": "Apple should monitor post-approval runtime behaviour and vet ad placements against brand names; developers and users should rely on ASWebAuthenticationSession and the official publisher; victims should change passwords and log out all sessions, since the device list shows a normal login.",
+    "verified": false,
+    "verify_note": "Verifier: cookie theft and a server-controlled switch are inferred from static strings in three apps, not shown; the 19-app count and Apple's response are the author's own unverified claims.",
+    "verify_reason": "factual",
+    "article_url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+    "author": "itshusseinsaleh",
+    "published": "2026-12-01",
+    "date": "2026-12",
+    "raw_path": "data/_raw/fake-meta-ads-manager-apps-passed-app-store-revi-4814d4ecb1.txt",
+    "discovered_via": "hackernews",
+    "source_rank": 55.0,
+    "source_topics": [],
+    "source_name": "@itshusseinsaleh via Hacker News",
+    "id": "fake-meta-ads-manager-apps-pass-app-review-then-d21c58de32",
+    "retrieved_at": "2026-12-01T18:08:56+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted takeaway, lessons[2].point, actionable.detail",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.supply-chain",
+    "kind": "story",
+    "kind_reason": "Product launch backed by a multi-incident install-time attack timeline, not one product's bug.",
+    "title": "Snyk previews a registry proxy that blocks malicious packages at install",
+    "summary": "Snyk announces Evo Dependency Firewall, a registry proxy that checks each package request against Snyk threat intelligence and policy, with cool-down periods for new releases. Open preview starts December 7 for npm, PyPI, Go and NuGet. Snyk argues code scanning is the wrong control for malicious packages because they run at install, and lists eleven install-time attacks since August 2025, several with valid build provenance.",
+    "lessons": [
+      {
+        "point": "A malicious package is the attack itself, unlike a vulnerable package that an attacker may or may not be able to exploit.",
+        "excerpt": "A vulnerable package contains a flaw that an attacker may be able to exploit",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Valid provenance did not stop these releases. Snyk lists several incidents (keyv, tensorlake, bee-js and others) whose malicious releases carried valid provenance.",
+        "excerpt": "The malicious releases carried valid build provenance, and the code could execute the moment an unsuspecting developer installed a dependency.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Coding agents install packages on their own, some never recorded in the dependency manifest, so manifest-based review misses them.",
+        "excerpt": "An agent might install a package to analyze data, manipulate files, or test an implementation",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The window between publish and takedown is short but exploitable. One incident was removed within 41 minutes, yet dependency bots opened upgrade PRs within six minutes. A cool-down on new releases targets exactly this gap.",
+        "excerpt": "Both releases were removed within 41 minutes of publication, but automated dependency bots opened upgrade PRs within six minutes.",
+        "confidence": 0.75,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Enforce package policy at the registry, with a cooldown on new releases, for developer machines, CI and agent sandboxes alike.",
+    "tags": [
+      "registry-proxy",
+      "dependency-cooldown",
+      "malicious-packages",
+      "install-time-execution",
+      "provenance",
+      "coding-agents"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Route agent and CI installs through a policy proxy with a cooldown",
+      "detail": "Point npm, PyPI, Go and NuGet clients in developer, CI and agent-sandbox environments at a registry proxy (Snyk's, or your existing Artifactory or Nexus with equivalent rules). Block known-malicious packages and quarantine releases newer than your chosen cool-down window. Log blocked requests, and do not rely on provenance or post-PR scans as the control."
+    },
+    "scores": {
+      "novelty": 20,
+      "relevance": 55,
+      "newness": 17,
+      "credibility": 47.2,
+      "composite": 33.83,
+      "scored_at": "2027-01-01T17:42:51+00:00"
+    },
+    "verified": true,
+    "prior_art": "Nearest: 'Snyk builds Evo agent controls and a dependency firewall into NVIDIA OpenShell' (data/ai-security.json) and the one-week dependency cooldown entry (data/archive.json); this adds an incident timeline but no new technique.",
+    "related_claims": [
+      "package-installers-run-arbitrary-code-by-default",
+      "import-time-payloads-defeat-install-time-controls"
+    ],
+    "threat": "Malicious npm and PyPI releases run preinstall, postinstall or startup-hook code that steals cloud, CI/CD and AI-agent credentials, and some spread as worms.",
+    "conditions": "Installs happen on developer, CI or agent machines with no registry-level policy, and attacker releases carry valid provenance so provenance checks pass.",
+    "mitigations": "Block known-malicious packages at the registry proxy, quarantine newly published releases for a cool-down period, and centralize dependency policy instead of leaving it to developers or agents.",
+    "source_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+    "article_url": "https://snyk.io/blog/evo-dependency-firewall-open-preview/",
+    "tweet_url": null,
+    "author": null,
+    "published": "2026-12-01",
+    "date": "2026-12",
+    "raw_path": "data/_raw/stop-malicious-dependencies-before-they-execute-afd4cea43f.txt",
+    "source_id": "rss:https-snyk-io-blog-feed",
+    "source_rank": 47.2,
+    "discovered_via": "rss",
+    "source_name": "Snyk Blog",
+    "id": "snyk-previews-a-registry-proxy-that-blocks-malic-3c27b2b617",
+    "retrieved_at": "2026-12-02T17:58:07+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: hedges 2 > 1"
+      ]
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "id": "backporting-security-fixes-at-scale-with-codex-61b7394775",
+    "topic": "product-security",
+    "domain": "ps.ai-code",
+    "title": "Trail of Bits uses Codex to backport security fixes to stable Linux",
+    "source_url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+    "takeaway": "AI agents can make the neglected work of backporting CVE fixes to stable branches practical, provided humans still review and test every patch.",
+    "summary": "Trail of Bits says a Codex workflow cut backport effort to about 30 minutes to three hours of human attention per fix, and by October 29 helped land fixes for 149 CVEs in stable Linux kernel releases plus some Fedora and Ubuntu packages. Maintainers of open source projects and distributions can apply to the firm's Patch the Planet effort for help.",
+    "lessons": [
+      {
+        "point": "The human effort per backport is small but still required; agents prepare the patches and engineers review them.",
+        "excerpt": "Excluding project-specific initial setup, preparing and reviewing a straightforward backport takes about 30 minutes of human attention",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+    "published": "2026-11-02",
+    "raw_path": "data/_raw/backporting-security-fixes-at-scale-with-codex-61b7394775.txt",
+    "source_id": "rss:https-blog-trailofbits-com-feed",
+    "source_rank": 69.3,
+    "discovered_via": "rss",
+    "source_name": "Trail of Bits",
+    "retrieved_at": "2026-11-03T17:55:41+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-11-03"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 69.3,
+      "composite": 10.39,
+      "scored_at": "2026-11-03T17:55:42+00:00"
+    }
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "title": "Google disrupts 1.3 million-device Android botnet, blames TV box maker Videostrong",
+    "source_url": "https://thehackernews.com/2026/11/google-disrupts-13-million-device.html",
+    "takeaway": "Firmware-level backdoors survive resets, so affected boxes may need replacing rather than cleaning.",
+    "summary": "Google led a takedown of a botnet of more than 1.3 million Android devices, mostly TV boxes, and says Videostrong built the x.cpe backdoor into the firmware and sold access to criminals. Owners cannot remove it themselves, and Synthient advises discarding affected boxes.",
+    "lessons": [
+      {
+        "point": "The backdoor sits in firmware, so removing it does not last.",
+        "excerpt": "Because x.cpe is part of the firmware, removing it does not stick. It reinstalls itself when the box restarts.",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "corroborating_sources": [
+      {
+        "name": "The Register — Security",
+        "url": "https://www.theregister.com/cyber-crime/2026/11/02/cops-bust-botnet-of-13m-infected-android-tv-boxes/5307045",
+        "published": "2026-11-02"
+      }
+    ],
+    "article_url": "https://thehackernews.com/2026/11/google-disrupts-13-million-device.html",
+    "published": "2026-11-02",
+    "raw_path": "data/_raw/google-disrupts-1-3-million-device-android-botne-5247fcfaf0.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 46.7,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "id": "google-disrupts-1-3-million-device-android-botne-ab11c60368",
+    "retrieved_at": "2026-11-05T17:50:25+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "compromise"
+      ],
+      "sources": 1,
+      "at": "2026-11-05"
+    },
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 51.7,
+      "composite": 7.75,
+      "scored_at": "2026-11-05T17:50:25+00:00"
+    },
+    "story_corroboration": []
+  },
+  {
+    "candidate_id": "max-severity-bug-in-widely-used-ot-programming-t-33a4862c6b",
+    "topic": "product-security",
+    "domain": "ps.appsec",
+    "title": "Criminals exploit maximum-severity Node-RED flaw to deploy a Linux bot",
+    "source_url": "https://www.theregister.com/security/2026/11/02/max-severity-bug-in-widely-used-ot-programming-tool-exploited-to-deliver-linux-malware/5307086",
+    "takeaway": "Node-RED instances reachable from outside, including in industrial networks, are being mass-scanned and compromised without any login.",
+    "summary": "VulnCheck caught an attacker exploiting CVE-2026-58115 (CVSS 10) in Node-RED on October 30, deploying a flow that downloads and runs a Linux bot. Check whether Node-RED is reachable from outside, apply updates, and add detections.",
+    "lessons": [
+      {
+        "point": "Two built-in nodes make the unauthenticated flaw trivial to turn into command execution.",
+        "excerpt": "Wire one to the other and the flow executes a command as soon as it is deployed, with no further interaction,",
+        "confidence": 0.9,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://www.theregister.com/security/2026/11/02/max-severity-bug-in-widely-used-ot-programming-tool-exploited-to-deliver-linux-malware/5307086",
+    "published": "2026-11-02",
+    "raw_path": "data/_raw/max-severity-bug-in-widely-used-ot-programming-t-33a4862c6b.txt",
+    "source_id": "rss:https-www-theregister-com-security-headlines-ato",
+    "source_rank": 48.8,
+    "discovered_via": "rss",
+    "source_name": "The Register — Security",
+    "id": "criminals-exploit-maximum-severity-node-red-flaw-5f3edfc9ca",
+    "retrieved_at": "2026-11-08T17:53:16+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-11-08"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 48.8,
+      "composite": 7.32,
+      "scored_at": "2026-11-08T17:53:17+00:00"
+    }
+  },
+  {
+    "topic": "product-security",
+    "domain": "ps.mobile",
+    "title": "uCreator Android spyware clones WeChat accounts and targets mobile wallet users",
+    "source_url": "https://thehackernews.com/2026/11/weekly-recap-critical-cves-linux-ddos.html",
+    "takeaway": "Spyware that instruments real apps instead of drawing fake login screens is harder for overlay-based defenses to spot.",
+    "summary": "The Hacker News weekly recap reports uCreator, commercial Android spyware aimed at users of mobile wallets and messaging apps in China and Southeast Asia, including WeChat, GCash and WhatsApp. Victims sideload repackaged copies of real apps, and the malware runs them inside on-device virtualization to commit fraud.",
+    "lessons": [
+      {
+        "point": "uCreator is sold commercially and aimed at ordinary users, not only high-value targets.",
+        "excerpt": "A commercial Android spyware offering called uCreator is designed to target ordinary users of mobile wallets and messaging applications across China and Southeast Asia",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "related_claims": [],
+    "article_url": "https://thehackernews.com/2026/11/weekly-recap-critical-cves-linux-ddos.html",
+    "published": "2026-11-02",
+    "raw_path": "data/_raw/weekly-recap-critical-cves-linux-ddos-botnet-dev-c8953a3973.txt",
+    "source_id": "rss:https-feeds-feedburner-com-thehackersnews",
+    "source_rank": 46.7,
+    "discovered_via": "rss",
+    "source_name": "The Hacker News",
+    "id": "ucreator-android-spyware-clones-wechat-accounts-a221e9a86e",
+    "retrieved_at": "2026-11-05T17:48:33+00:00",
+    "needs_review": true,
+    "news_brief": {
+      "reason": "marker",
+      "markers": [
+        "critical"
+      ],
+      "sources": 1,
+      "at": "2026-11-05"
+    },
+    "corroborating_sources": [],
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "scores": {
+      "newness": 0,
+      "novelty": 0,
+      "relevance": 0,
+      "credibility": 46.7,
+      "composite": 7.0,
+      "scored_at": "2026-11-05T17:48:33+00:00"
+    }
+  },
+  {
+    "topic": "ai-research",
+    "kind": "story",
+    "author": "openai",
+    "domain": "air.tooling",
+    "title": "OpenAI's mcpfs demo mounts MCP servers as a read-only filesystem",
+    "summary": "OpenAI published mcpfs, a Linux tool that mounts one or more Model Context Protocol (MCP) servers as a read-only filesystem. Resources and skills become files, and each tool becomes a Bash script that takes named options or JSON. It runs as a local FUSE mount or is shared into a Linux virtual machine. OpenAI calls it a developer demo that is not production ready.",
+    "takeaway": "mcpfs lets anything with a shell, such as a coding agent, find and call MCP tools as files, but OpenAI says to use it only with servers you trust.",
+    "lessons": [
+      {
+        "point": "Each tool is a script that documents itself, so an agent can read one tool's schema when it needs it.",
+        "excerpt": "Open one as text to read its name, description, and schemas in comments above the executable logic.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Tool search runs on a local copy of the catalog, so it can work without a server request.",
+        "excerpt": "Search reads the catalog snapshot locally, so it can run without making an MCP request.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "In the virtual machine setup, any process that can run the mounted tools can act with the backend's MCP credentials, so limit who can reach the mount.",
+        "excerpt": "A process that can execute the mounted tools can act with the backend's MCP credentials.",
+        "confidence": 0.85,
+        "grounded": true
+      },
+      {
+        "point": "Calls start to be cancelled after five seconds without a response, and a cancelled call may still have taken effect. Check remote state before you retry a write.",
+        "excerpt": "A timed-out tool may already have changed remote state.",
+        "confidence": 0.85,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "mcp",
+      "tool-design",
+      "filesystem",
+      "harness-engineering",
+      "openai",
+      "fuse",
+      "skills"
+    ],
+    "actionable": {
+      "type": "tool",
+      "title": "Try mcpfs on one trusted MCP server",
+      "detail": "On a Linux host with FUSE, build with `cargo build --workspace --locked --release` and run `./examples/fuse-single/run.sh`. Then mount one MCP server you already use. Compare tokens per task and success rate against loading the same server's tool definitions into the prompt. The README gives no measurements, so this test decides whether it is worth keeping."
+    },
+    "related_claims": [
+      "tool-count-degrades-agent-performance",
+      "concise-tool-responses-and-subagent-summaries"
+    ],
+    "scores": {
+      "novelty": 62,
+      "relevance": 68,
+      "newness": 17,
+      "credibility": 50.0,
+      "composite": 50.75,
+      "scored_at": "2027-01-01T17:42:51+00:00"
+    },
+    "verified": true,
+    "prior_art": "No pool entry covers MCP exposed as a filesystem. The nearest are the claims that too many visible tools degrade agents and that tool responses should be concise.",
+    "source_url": "https://github.com/openai/mcpfs",
+    "article_url": "https://github.com/openai/mcpfs",
+    "tweet_url": null,
+    "date": "2026-12",
+    "published": "2026-12-01",
+    "raw_path": "data/_raw/github-openai-mcpfs-mcp-filesystem-tools-0042c596a2.txt",
+    "discovered_via": "manual",
+    "source_name": "openai/mcpfs",
+    "id": "openai-s-mcpfs-demo-mounts-mcp-servers-as-a-read-8de69dcff7",
+    "retrieved_at": "2026-12-29T05:09:57+00:00",
+    "needs_review": false,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "what-are-agent-swarms-8ce3a94859",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "title": "Philipp Schmid explains agent swarms and when to use them",
+    "source_url": "https://www.philschmid.de/what-are-agent-swarms",
+    "summary": "Schmid describes agent swarms as peer agents working in parallel, each in an isolated context and sandbox, coordinating through a shared append-only message board and checked by an independent verifier. He says swarms suit tasks too big for one context window, but they trade tokens for speed: 4 agents finish about twice as fast as 1 at about twice the tokens. He frames current swarms as mostly harness engineering that future models may absorb natively.",
+    "lessons": [
+      {
+        "point": "A separate verifier that checks outputs against the goal and posts fix requests back to the owning worker is a core swarm component, not an optional extra.",
+        "excerpt": "A separate verifier checks outputs against the goal, verifies sources or runs tests",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Swarm speedups are paid for in tokens, so a small single-file task is cheaper and cleaner with one agent.",
+        "excerpt": "4 agents finish roughly twice as fast as 1, but cost about 2x the total tokens",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "A shared board lets idle workers cost nothing until pinged, which keeps coordination overhead bounded.",
+        "excerpt": "Idle agents sleep on the board for 0 tokens and wake only when mentioned.",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "Use a swarm only when work exceeds one context window or is parallelizable, and always pair workers with an independent verifier.",
+    "tags": [
+      "multi-agent",
+      "swarm",
+      "harness-engineering",
+      "verifier",
+      "token-cost"
+    ],
+    "actionable": {
+      "type": "harness",
+      "title": "Prototype a board-plus-verifier multi-agent loop",
+      "detail": "Give each worker its own worktree or sandbox and three tools (board_read, board_post, board_park) over an append-only log. Add a verifier pinned to a different model that runs tests and posts fix requests. Measure total tokens against a single-agent baseline before adopting."
+    },
+    "related_claims": [
+      "multi-agent-multiplies-token-spend",
+      "separate-grader-from-generator",
+      "cheaper-models-for-simple-subagent-jobs"
+    ],
+    "article_url": "https://www.philschmid.de/what-are-agent-swarms",
+    "published": "2026-12-01",
+    "raw_path": "data/_raw/what-are-agent-swarms-8ce3a94859.txt",
+    "source_id": "rss:https-www-philschmid-de-rss",
+    "source_rank": 50.8,
+    "source_name": "Philipp Schmid",
+    "discovered_via": "rss",
+    "source_topics": [
+      "ai-research"
+    ],
+    "scores": {
+      "novelty": 25,
+      "relevance": 70,
+      "newness": 0,
+      "credibility": 50.8,
+      "composite": 36.12,
+      "scored_at": "2026-11-30T18:13:01+00:00"
+    },
+    "prior_art": "Existing pool entry on Hugging Face's multi-agent swarm training series and the multi-agent-multiplies-token-spend and separate-grader-from-generator claims cover the cost and verifier points.",
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: lesson 0 and the takeaway say a verifier is core and 'always' needed, but the source says some swarms drop the verifier.",
+    "id": "philipp-schmid-explains-agent-swarms-and-when-to-ba473cbc20",
+    "retrieved_at": "2026-11-30T18:13:01+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4",
+    "topic": "ai-research",
+    "domain": "air.alignment",
+    "kind": "story",
+    "kind_reason": "Policy and technical primer from a government institute, not a product notice.",
+    "title": "UK AI Security Institute primer says AI research automation could outpace oversight",
+    "source_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+    "summary": "The UK AI Security Institute describes AI R&D automation, where AI agents write code, fix research infrastructure and run experiments, and the feedback loop it could create. It lists bottlenecks that could slow progress (hard-to-verify tasks, diminishing insights, human labour, sequential experiments, compute) and risks (less time per model generation, more AI activity to monitor, weaker monitorability). It argues that evidence sits inside companies and calls for shared reporting on capability trends, AI's research contribution, oversight and monitoring coverage.",
+    "takeaway": "As agents do more of the building, oversight must itself be reliable and meaningful, and company-reported AI-contribution figures are not comparable.",
+    "lessons": [
+      {
+        "point": "Heavy delegation to AI makes it harder to validate that a model is safe before it is used to build its successor.",
+        "excerpt": "This would make it harder to validate that a system is safe and behaves as intended before it is relied on to build its successor.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "Company-reported figures on AI's research share use differing definitions, so they show growing use, not actual contribution.",
+        "excerpt": "Companies define and report these figures in their own ways, so they demonstrate growing use, rather than how much research AI is contributing.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Human sign-off only counts as oversight if reviewers can understand and intervene.",
+        "excerpt": "Human review only helps if reviewers can genuinely understand what is happening and step in.",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "AISI reports that properties that make models monitorable are weakening with capability, which undermines AI-on-AI oversight.",
+        "excerpt": "Our recent research suggests some of the properties that make AI systems monitorable are weakening as models become more capable.",
+        "confidence": 0.55,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "ai-rd-automation",
+      "recursive-self-improvement",
+      "oversight",
+      "monitorability",
+      "ai-safety-institute",
+      "policy",
+      "transparency"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Track agent activity coverage and monitor reliability when delegating work to agents",
+      "detail": "If agents produce more code and experiments than people can review, record what share of agent activity is monitored, how reliably the monitor catches problems, and how incidents are handled. The primer's reporting questions suggest these measures. Do not count human sign-off as oversight unless reviewers can follow what the agent did."
+    },
+    "scores": {
+      "novelty": 25,
+      "relevance": 35,
+      "newness": 17,
+      "credibility": 71.9,
+      "composite": 33.03,
+      "scored_at": "2027-01-01T17:42:51+00:00"
+    },
+    "prior_art": "METR AI R&D capability entry (ai-r-d-relevant-model-capabilities-are-improving) and OpenAI standards entry in ai-research.json; this is a framing primer with few new measurements.",
+    "related_claims": [
+      "monitor-agent-evals-not-just-deployment",
+      "agent-orchestrated-attacks-compress-human-attack-timelines"
+    ],
+    "verified": false,
+    "verify_note": "Verifier: one lesson states a conditional, speculative scenario as fact, and another overstates an uncited one-line aside about monitorability.",
+    "verify_reason": "factual",
+    "article_url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+    "published": "2026-12-01",
+    "date": "2026-12",
+    "raw_path": "data/_raw/technical-primer-how-ai-is-being-used-to-build-a-de2f0df2e4.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-aisi-gov-uk-blog",
+    "source_rank": 71.9,
+    "source_topics": [
+      "ai-security",
+      "ai-research"
+    ],
+    "source_name": "UK AI Security Institute Blog",
+    "id": "uk-ai-security-institute-primer-says-ai-research-4d77fbe745",
+    "retrieved_at": "2026-12-01T18:08:56+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted takeaway, lessons[1].point, lessons[3].point",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "kind": "story",
+    "kind_reason": "New open-source training API and a third-party cost comparison, not a single-product bug notice.",
+    "title": "Modal releases Spindle, an open-source training API compatible with Tinker",
+    "summary": "Modal announced Spindle, an open-source training API that is compatible with Tinker and can be fully customized. In a case study of three tasks, askalphaxiv reports consistent cost wins and competitive throughput against Tinker, and quotes about 83% lower cost for some workloads. The saved text is a truncated social post, so the method behind the numbers is not visible.",
+    "lessons": [
+      {
+        "point": "The headline cost claim is scoped: about 83% cheaper than Tinker, and only for some workloads, not across the board.",
+        "excerpt": "~83% cheaper than Tinker for some workloads",
+        "confidence": 0.8,
+        "grounded": true
+      },
+      {
+        "point": "The comparison covered three task types (running evals, training a decision model, a multi-run RL experiment), and the result on throughput is 'competitive', not better.",
+        "excerpt": "found consistent wins on cost and competitive throughput across running evals, training a decision model, and a multi-run RL experiment.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Spindle is pitched as an open, configurable drop-in for Tinker's API, so switching cost may be low if compatibility holds.",
+        "excerpt": "open-source and configurable",
+        "confidence": 0.5,
+        "grounded": true
+      },
+      {
+        "point": "The size and setup of the case study are cut off in the saved text, so the numbers cannot be checked from this source alone.",
+        "excerpt": "We did a case study between Tinker and Spindle across three tasks: benchmarking small models, training a 4B decision model, and",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If you fine-tune or run RL on Tinker, price a Spindle run on your own workload before trusting the 83% figure.",
+    "tags": [
+      "fine-tuning",
+      "training-infrastructure",
+      "open-source",
+      "cost",
+      "vendor-claim"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Benchmark Spindle against your current Tinker job",
+      "detail": "Pick one real training or eval job you already run on Tinker, run it on Spindle, and compare cost per run and wall-clock throughput. Check the askalphaxiv case study for its workload sizes before comparing your result to the quoted ~83%."
+    },
+    "scores": {
+      "novelty": 30,
+      "relevance": 30,
+      "newness": 17,
+      "credibility": 65.0,
+      "composite": 32.0,
+      "scored_at": "2027-01-01T17:42:51+00:00"
+    },
+    "verified": true,
+    "prior_art": "No existing entry covers a training-API release; nearest are fine-tuning recipe entries such as 'NVIDIA releases Nemotron 3.5 Parse datasets, fine-tuning recipe and decoder' (ai-research.json), which are model-side, not infrastructure.",
+    "related_claims": [],
+    "source_url": "https://x.com/modal/status/2127822312099688800",
+    "article_url": null,
+    "tweet_url": "https://x.com/modal/status/2127822312099688800",
+    "author": "@modal",
+    "published": "2026-12-01",
+    "date": "2026-12",
+    "raw_path": "data/_raw/modal-spindle-is-our-open-source-tinker-compatib-0ecee3f017.txt",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "discovered_via": "x-list",
+    "source_name": "X list",
+    "corroborating_sources": [
+      {
+        "name": "@AryaTschand",
+        "url": "https://x.com/AryaTschand/status/2127821319668646298",
+        "published": "2026-12-01"
+      }
+    ],
+    "id": "modal-releases-spindle-an-open-source-training-a-1654ed31a1",
+    "retrieved_at": "2026-12-02T17:58:07+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "realwezzard-antigravity-agent-harness-agy-0845a84a8e",
+    "topic": "ai-research",
+    "domain": "air.agents",
+    "kind": "story",
+    "kind_reason": "Terms-of-service change relayed in a short post, not a product bug notice.",
+    "title": "Antigravity terms now allow calling its agy harness from other harnesses",
+    "source_url": "https://x.com/realWeZZard/status/2127608699980239127",
+    "summary": "A short X post relays that Antigravity's updated Terms of Service now permit developers to call the AGY harness from other agent harnesses, after feedback that the earlier terms were confusing. The poster adds a joke that they had already been using agy in headless mode to score music written by another model. The post gives no technical detail on how the nesting works.",
+    "takeaway": "If you build a harness, check the vendor terms before wrapping another vendor's CLI as a sub-agent or scorer.",
+    "lessons": [
+      {
+        "point": "Antigravity's terms now explicitly allow running the agy command inside other agent harnesses.",
+        "excerpt": "现在 Antigravity 的用户协议允许大家在其他 Agent Harness 里面呼叫 agy 命令了。",
+        "confidence": 0.7,
+        "grounded": true
+      },
+      {
+        "point": "The quoted vendor message frames the change as a clarification of acceptable use following user confusion.",
+        "excerpt": "allowing developers to call the AGY harness from other harnesses",
+        "confidence": 0.6,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "antigravity",
+      "agent-harness",
+      "terms-of-service",
+      "headless-mode",
+      "interop"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Check vendor terms before nesting a CLI agent inside your harness",
+      "detail": "Before wrapping a vendor's command-line interface (CLI) agent, such as agy in headless mode, as a sub-agent or scorer inside your own harness, read the current terms of service for acceptable-use limits. Vendors have been revising their terms. The post says Antigravity's terms now allow this."
+    },
+    "scores": {
+      "novelty": 8,
+      "relevance": 20,
+      "newness": 17,
+      "credibility": 60.0,
+      "composite": 21.65,
+      "scored_at": "2027-01-01T17:42:51+00:00"
+    },
+    "prior_art": "No close entry. ai-research.json mentions Antigravity CLI only as an eval harness in a Carbon model item; no entry on harness-in-harness terms.",
+    "related_claims": [],
+    "verified": true,
+    "tweet_url": "https://x.com/realWeZZard/status/2127608699980239127",
+    "author": "@realWeZZard",
+    "date": "2026-12",
+    "published": "2026-12-01",
+    "raw_path": "data/_raw/realwezzard-antigravity-agent-harness-agy-0845a84a8e.txt",
+    "discovered_via": "x-list",
+    "source_id": "x:list",
+    "source_rank": 60.0,
+    "source_topics": [
+      "ai-security",
+      "product-security",
+      "ai-research"
+    ],
+    "source_name": "X list",
+    "id": "antigravity-terms-now-allow-calling-its-agy-harn-1fcf77f48d",
+    "retrieved_at": "2026-12-01T18:08:56+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted takeaway, summary, lessons[1].point, actionable.title",
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.tooling",
+    "kind": "story",
+    "kind_reason": "Vendor policy move plus user reaction; saved text has no transcript, only description and comments.",
+    "title": "Google updates its terms after users tie account bans to T3 Code",
+    "summary": "A Theo (t3.gg) video says Google is not banning people because of T3 Code, a third-party coding harness, but that many users believe it is, so Google updated its terms of service. The saved text has no transcript: only the description and viewer comments. The comments are unverified user reports, including one of an account disabled for having Claude call Antigravity and still not restored after the rule change.",
+    "lessons": [
+      {
+        "point": "The video's stated claim is that the bans are not caused by T3 Code, yet users widely think they are, and Google changed its terms in response.",
+        "excerpt": "Google is not banning people because of T3 code, but a lot of people think they are",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "One commenter reports that calling Antigravity from another agent is no longer a violation, but their already disabled account was not restored. This is a single unverified user report.",
+        "excerpt": "my gemini account is disabled for having claude call agy which is not a violation anymore but my account still doesn't work.",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "takeaway": "If your agent harness drives a vendor's coding tool or subscription through a third-party client, read the current terms and keep a fallback model account.",
+    "tags": [
+      "terms-of-service",
+      "account-bans",
+      "third-party-harness",
+      "vendor-lock-in",
+      "coding-agents",
+      "antigravity"
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Check vendor terms before routing a third-party harness through a coding-agent login",
+      "detail": "Before wiring a harness such as T3 Code to Antigravity or another vendor's subscription, read the vendor's current terms of service for third-party and agent-to-agent use. Use a separate account from your primary Google identity for experiments, and keep a second model provider configured as a fallback. The exact terms change is not in the saved text (no transcript was captured), so read Google's updated terms directly."
+    },
+    "scores": {
+      "novelty": 10,
+      "relevance": 20,
+      "newness": 17,
+      "credibility": 52.5,
+      "composite": 21.12,
+      "scored_at": "2027-01-01T17:42:51+00:00"
+    },
+    "verified": false,
+    "verify_reason": "factual",
+    "verify_note": "Verifier: two lessons overstated what one viewer comment shows; both were removed. Source is a video description and comments only.",
+    "prior_art": "No existing entry covers Google's terms change for Antigravity or T3 Code bans; the nearest is a Gemini 4 Carbon release entry that only mentions Antigravity CLI as an eval harness. The saved text has no transcript, so the delta cannot be assessed beyond a short description, and the item is a creator commentary video.",
+    "related_claims": [],
+    "source_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+    "article_url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+    "tweet_url": null,
+    "author": "Theo - t3․gg",
+    "date": "2026-12",
+    "published": "2026-12-01",
+    "raw_path": "data/_raw/so-about-antigravity-022917f6dc.txt",
+    "source_id": "youtube:ucbrp3c757lwg9m-u7tyekxa",
+    "source_rank": 52.5,
+    "discovered_via": "youtube",
+    "source_name": "Theo - t3.gg",
+    "id": "google-updates-its-terms-after-users-tie-account-510e6b2ebd",
+    "retrieved_at": "2026-12-02T17:58:07+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0
+  },
+  {
+    "candidate_id": "societal-impacts-65bba0a960",
+    "topic": "ai-research",
+    "domain": "air.models",
+    "kind": "story",
+    "kind_reason": "Team index page listing posts; no single finding.",
+    "title": "Anthropic's Societal Impacts research page lists posts on how AI affects people",
+    "source_url": "https://www.anthropic.com/research/team/societal-impacts",
+    "summary": "This is an index page for Anthropic's Societal Impacts team, which says it studies how AI affects people individually and collectively. It lists post titles and one-line blurbs, including a study of agent autonomy across millions of Claude Code and API interactions. It contains no methods, results or security findings itself.",
+    "takeaway": "This is only an index, so follow the individual posts, such as the agent autonomy study, instead.",
+    "lessons": [
+      {
+        "point": "The page describes the team's remit as measuring and studying AI's effect on people, not as a technical security or agent-engineering topic.",
+        "excerpt": "The Societal Impacts team studies how AI affects people, both individually and collectively.",
+        "confidence": 0.6,
+        "grounded": true
+      },
+      {
+        "point": "One listed post analyzes agent autonomy at scale. It is the only item of interest to agent builders, and it must be read separately.",
+        "excerpt": "We analyzed millions of human-agent interactions across both Claude Code and our public API",
+        "confidence": 0.5,
+        "grounded": true
+      }
+    ],
+    "tags": [
+      "anthropic",
+      "index-page",
+      "societal-impacts",
+      "agent-autonomy"
+    ],
+    "actionable": {
+      "type": "other",
+      "title": "Read the linked agent autonomy post instead of this index",
+      "detail": "Skip this index. If you build agent harnesses, evaluate the 'Measuring AI agent autonomy in practice' post as a separate candidate."
+    },
+    "scores": {
+      "novelty": 3,
+      "relevance": 10,
+      "newness": 17,
+      "credibility": 68.8,
+      "composite": 18.47,
+      "scored_at": "2027-01-01T17:42:51+00:00"
+    },
+    "prior_art": "The Anthropic Research index pages and individual posts such as the agent autonomy study are already in the pool; this page adds no new claim.",
+    "related_claims": [],
+    "verified": true,
+    "article_url": "https://www.anthropic.com/research/team/societal-impacts",
+    "date": "2026-12",
+    "published": "2026-12-01",
+    "raw_path": "data/_raw/societal-impacts-65bba0a960.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 68.8,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic Research",
+    "id": "anthropic-s-societal-impacts-research-page-lists-3511a5e5e3",
+    "retrieved_at": "2026-12-01T18:08:56+00:00",
+    "needs_review": true,
+    "readability": {
+      "score": 100,
+      "passed": true,
+      "issues": []
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
+  },
+  {
+    "topic": "ai-research",
+    "domain": "air.ml-research",
+    "kind": "story",
+    "kind_reason": "Team index page of Anthropic economics research, not a single incident or advisory.",
+    "title": "Anthropic's Economics team page lists its research on AI's effects on work",
+    "summary": "This is the index page of Anthropic's Economics team. It lists 28 posts on how AI affects individuals, firms and economies, including the Economic Index reports. The newest entries describe interviews at 58 companies using Claude, with few layoffs and reduced hiring. They also cover an analysis of 207,000 science sessions. The page has teaser text only and is not a new finding.",
+    "takeaway": "Useful as a pointer to Anthropic's labor-market and usage research; it adds nothing for a security or harness builder by itself.",
+    "tags": [
+      "economics",
+      "labor-market",
+      "anthropic-economic-index",
+      "usage-data"
+    ],
+    "lessons": [
+      {
+        "point": "A Nov 2026 Anthropic study of 58 companies reports few layoffs but reduced hiring, with the biggest AI value coming from reorganizing roles.",
+        "excerpt": "They described few layoffs but reduced hiring, and said the most valuable uses of AI often involved reorganizing roles and workplaces around it.",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "Anthropic analyzed 207,000 research sessions to see how Claude is used in science.",
+        "excerpt": "We analyzed 207,000 research sessions to learn how Claude is used in science",
+        "confidence": 0.75,
+        "grounded": true
+      },
+      {
+        "point": "The team says its mission is tracking AI use across the economy, through the Economic Index and funded external research.",
+        "excerpt": "The Anthropic Economic Index tracks how AI tools are being used around the world and across every sector of the economy.",
+        "confidence": 0.8,
+        "grounded": true
+      }
+    ],
+    "actionable": {
+      "type": "takeaway",
+      "title": "Skim the linked reports only if workforce impact matters to you",
+      "detail": "Follow the Working with AI and How researchers use Claude links for the actual findings. This index page has only one-sentence teasers."
+    },
+    "scores": {
+      "novelty": 5,
+      "relevance": 10,
+      "newness": 0,
+      "credibility": 67.7,
+      "composite": 14.65,
+      "scored_at": "2026-12-03T19:05:18+00:00"
+    },
+    "prior_art": "Existing pool entry on how researchers use Claude (same Economic Index classifier method) and earlier Economic Index reports.",
+    "related_claims": [],
+    "article_url": "https://www.anthropic.com/research/team/economics",
+    "published": "2026-12-01",
+    "raw_path": "data/_raw/economics-e48b2e1434.txt",
+    "discovered_via": "sitemap",
+    "source_id": "research_index:https-www-anthropic-com-research",
+    "source_rank": 67.7,
+    "source_topics": [
+      "ai-research",
+      "ai-security"
+    ],
+    "source_name": "Anthropic Research",
+    "source_url": "https://www.anthropic.com/research/team/economics",
+    "verified": true,
+    "id": "anthropic-s-economics-team-page-lists-its-resear-f02102455d",
+    "retrieved_at": "2026-12-03T19:05:17+00:00",
+    "needs_review": true,
+    "readability_rewrite": "reverted lessons[0].point",
+    "readability": {
+      "score": 92,
+      "passed": false,
+      "issues": [
+        "mild: summary_sentences 5 > 4"
+      ]
+    },
+    "grounding_score": 1.0,
+    "corroborating_sources": []
   }
 ]

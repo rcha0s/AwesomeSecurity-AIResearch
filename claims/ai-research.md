@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_36 current · 3 contested · 2 superseded · 1 refuted · updated 2027-01-01_
+_36 current · 3 contested · 2 superseded · 1 refuted · updated 2027-01-02_
 
 [← Claim index](README.md) · [AI Research findings feed](../ai-research/README.md) · [Home](../README.md)
 
@@ -84,6 +84,31 @@ _Tags: `rag`, `hybrid-search`, `bm25`_
 | --- | --- | --- |
 | supports | [Hybrid Search Explained](https://weaviate.io/blog/hybrid-search-explained) | Jan 27, 2025 |
 | supports | [From BM25 to Corrective RAG: Benchmarking Retrieval Strategies for Text-and-Table Documents](https://arxiv.org/abs/2604.01733) | Apr 2026 |
+
+</details>
+
+<a id="claim-system-prompts-should-be-versioned-like-code"></a>
+
+### System prompts are load-bearing config — version them like code
+
+`system-prompts-should-be-versioned-like-code` · confidence **0.70** · model-agnostic · Retrieval, Prompting & Context · standing since Jan 2023
+
+Production system prompts are load-bearing configuration and should be version-controlled, code-reviewed, and evaluated on regression suites.
+
+**Basis —** A practitioner argument treating production prompts as a security-relevant, version-controlled artifact rather than throwaway text.
+
+**Do this —** Store prompts in the same repo as the code that calls them. Run eval on every prompt change and every model change.
+
+**Conditions —** A practice recommendation backed by vendor guidance and first-party practice, not a controlled study.
+
+_Tags: `prompting`, `deployment`, `regression`_
+
+<details><summary>Evidence (2)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Claude docs: Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) | Jul 2024 |
+| supports | [Claude Code team: incident PRs become eval cases, and the system prompt was cut 80% as models changed](https://simonwillison.net/2026/Jul/21/cat-and-thariq/) | Jul 21, 2026 |
 
 </details>
 
@@ -260,31 +285,6 @@ _Tags: `long-context`, `rag`, `lost-in-the-middle`_
 | --- | --- | --- |
 | supports | [Lost in the Middle](https://arxiv.org/abs/2307.03172) | Jul 2023 |
 | supports | [Context Length Alone Hurts LLM Performance Despite Perfect Retrieval](https://arxiv.org/abs/2510.05381) | Oct 2025 |
-
-</details>
-
-<a id="claim-system-prompts-should-be-versioned-like-code"></a>
-
-### System prompts are load-bearing config — version them like code
-
-`system-prompts-should-be-versioned-like-code` · confidence **0.70** · model-agnostic · Retrieval, Prompting & Context · standing since Jan 2023
-
-Production system prompts are load-bearing configuration and should be version-controlled, code-reviewed, and evaluated on regression suites.
-
-**Basis —** A practitioner argument treating production prompts as a security-relevant, version-controlled artifact rather than throwaway text.
-
-**Do this —** Store prompts in the same repo as the code that calls them. Run eval on every prompt change and every model change.
-
-**Conditions —** A practice recommendation backed by vendor guidance and first-party practice, not a controlled study.
-
-_Tags: `prompting`, `deployment`, `regression`_
-
-<details><summary>Evidence (2)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Claude docs: Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) | Jul 2024 |
-| supports | [Claude Code team: incident PRs become eval cases, and the system prompt was cut 80% as models changed](https://simonwillison.net/2026/Jul/21/cat-and-thariq/) | Jul 21, 2026 |
 
 </details>
 
@@ -666,6 +666,28 @@ _Tags: `capabilities`, `elicitation`, `safety`_
 
 </details>
 
+<a id="claim-quantization-preserves-most-benchmark-scores"></a>
+
+### 8/4-bit quantization preserves most benchmark accuracy
+
+`quantization-preserves-most-benchmark-scores` · confidence **0.80** · Tooling & Serving · standing since Jun 2023
+
+8-bit and 4-bit quantization of open-weights models preserves most benchmark accuracy (within 1–3 points) while cutting memory footprint proportionally.
+
+**Basis —** Measured directly in the SpQR quantization paper, comparing quantized vs. full-precision benchmark scores.
+
+**Do this —** Default to quantized weights for local inference of models ≥7B on consumer hardware.
+
+_Tags: `quantization`, `deployment`, `inference`_
+
+<details><summary>Evidence (1)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [SpQR](https://arxiv.org/abs/2306.03078) | Jun 2023 |
+
+</details>
+
 <a id="claim-agent-safety-evals-can-misread-production-behavior"></a>
 
 ### Agent safety eval scores can misjudge how agents behave in production
@@ -864,28 +886,6 @@ _Tags: `evals`, `swe-bench`, `benchmarks`_
 | --- | --- | --- |
 | supports | [SWE-bench](https://arxiv.org/abs/2310.06770) | Oct 2023 |
 | supports | [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) | Jul 10, 2025 |
-
-</details>
-
-<a id="claim-quantization-preserves-most-benchmark-scores"></a>
-
-### 8/4-bit quantization preserves most benchmark accuracy
-
-`quantization-preserves-most-benchmark-scores` · confidence **0.80** · Tooling & Serving · standing since Jun 2023
-
-8-bit and 4-bit quantization of open-weights models preserves most benchmark accuracy (within 1–3 points) while cutting memory footprint proportionally.
-
-**Basis —** Measured directly in the SpQR quantization paper, comparing quantized vs. full-precision benchmark scores.
-
-**Do this —** Default to quantized weights for local inference of models ≥7B on consumer hardware.
-
-_Tags: `quantization`, `deployment`, `inference`_
-
-<details><summary>Evidence (1)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [SpQR](https://arxiv.org/abs/2306.03078) | Jun 2023 |
 
 </details>
 

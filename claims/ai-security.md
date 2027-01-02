@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_34 current · 1 contested · 0 superseded · 2 refuted · updated 2027-01-01_
+_34 current · 1 contested · 0 superseded · 2 refuted · updated 2027-01-02_
 
 [← Claim index](README.md) · [AI Security findings feed](../ai-security/README.md) · [Home](../README.md)
 
@@ -218,6 +218,80 @@ _Tags: `memory-poisoning`, `agents`, `persistence`_
 
 </details>
 
+<a id="claim-llm-eval-datasets-leak-into-training-sets"></a>
+
+### Public eval datasets leak into later training corpora
+
+`llm-eval-datasets-leak-into-training-sets` · confidence **0.75** · model-agnostic · Red-Teaming & Threat Modeling · standing since Nov 2023
+
+Public LLM benchmark test sets leak into the training data of later models (GPT-4 guessed masked MMLU options 57% of the time), inflating scores without a matching capability change — so any published adversarial or red-team dataset loses value as a held-out eval.
+
+**Basis —** Measured via a data-contamination quiz methodology comparing model performance on published vs. held-out benchmark items.
+
+**Do this —** Rotate held-out red-team prompts; treat any published adversarial dataset as compromised for future models.
+
+_Tags: `evaluation`, `contamination`, `benchmarks`_
+
+<details><summary>Evidence (2)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Investigating Data Contamination in Modern Benchmarks for Large Language Models](https://arxiv.org/abs/2311.09783) | Nov 16, 2023 |
+| supports | [Zero Gap Is Not Restoration: Stratified Per-Question Probability Evaluation and Step-wise Mitigation of Benchmark Contamination](https://arxiv.org/abs/2608.07341) | Aug 10, 2026 |
+
+</details>
+
+<a id="claim-typosquatting-on-model-hubs-is-active"></a>
+
+### Typosquatted model repos with backdoors are live on hubs
+
+`typosquatting-on-model-hubs-is-active` · confidence **0.70** · model-agnostic · Model Supply Chain & Theft · standing since Feb 2024
+
+Public model hubs host malicious model repositories that execute code when loaded (JFrog found about 100 on Hugging Face in 2024, one opening a reverse shell), and pipelines that trust a model by its name alone can be hijacked when an attacker re-registers an abandoned author/model namespace.
+
+**Basis —** Observed in the wild: a documented case of malicious typosquatted models with silent backdoors actually published on Hugging Face.
+
+**Do this —** Pin model artifacts by revision hash, not by name. Verify the model card against the vendor's known channels.
+
+**Conditions —** Documented cases are malicious uploads and namespace reuse; classic name-variant typosquats of popular models are plausible but less documented.
+
+_Tags: `typosquatting`, `supply-chain`, `huggingface`_
+
+<details><summary>Evidence (3)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Examining Malicious Hugging Face ML Models with Silent Backdoor](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/) | Feb 27, 2024 |
+| supports | [Model Namespace Reuse: re-registered Hugging Face namespaces gave RCE on Vertex AI and Azure AI Foundry pipelines that pull by name](https://unit42.paloaltonetworks.com/model-namespace-reuse/) | Sep 3, 2025 |
+| supports | [Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](https://malspark.com/blog/malicious-gguf-models-hugging-face/) | Nov 28, 2026 |
+
+</details>
+
+<a id="claim-localhost-agent-servers-are-reachable-from-any-webpage"></a>
+
+### Any webpage can reach a coding agent's localhost server
+
+`localhost-agent-servers-are-reachable-from-any-webpage` · confidence **0.65** · model-agnostic · Agent & Harness Security · standing since Oct 25, 2026
+
+A coding agent's local HTTP server is reachable from any webpage the user visits: top-level form POSTs are not blocked by CORS, so binding to loopback is not a security boundary.
+
+**Do this —** Require authentication on local agent servers, reject requests without a JSON Content-Type, check the Origin header, and allowlist any input that reaches a shell or package manager.
+
+**Conditions —** Local servers started by agents or IDE tooling; shown on OpenCode (GHSA-632h-h47v-g4x4). Does not cover servers bound to non-loopback interfaces, which need ordinary network access control.
+
+<details><summary>Evidence (6)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Discovering and exploiting a remote code execution vulnerability in OpenCode (GHSA-632h-h47v-g4x4)](https://securitylabs.datadoghq.com/articles/opencode-upgrade-remote-code-execution/) | Sep 24, 2026 |
+| supports | [Microsoft DevLabs DebugMCP 1.1.4: drive-by RCE via DNS rebinding to an unauthenticated, stateless localhost MCP server](https://www.imperva.com/blog/from-debugging-to-code-execution-rce-in-microsoft-devlabs-debugmcp/) | Sep 25, 2026 |
+| supports | [Todoist MCP HTTP server lets websites edit Todoist data via DNS rebinding](https://github.com/advisories/GHSA-833v-v58w-294h) | Nov 19, 2026 |
+| supports | [CircleCI MCP server lets any webpage invoke its tools via DNS rebinding](https://github.com/advisories/GHSA-jwj7-74jh-p5c4) | Dec 9, 2026 |
+| supports | [Cy-S3c/BurpMCP-Ultra](https://github.com/Cy-S3c/BurpMCP-Ultra) | Dec 26, 2026 |
+| supports | [Attackers exploit unpatched CVSS 10.0 flaw in ByteDance UI-TARS MCP servers](https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html) | Dec 29, 2026 |
+
+</details>
+
 <a id="claim-agents-can-discover-and-exploit-sandbox-network-policy-gaps"></a>
 
 ### Agents find and exploit gaps in their own sandbox's egress rules
@@ -270,191 +344,6 @@ _Tags: `tool-selection`, `prompt-injection`, `agents`_
 
 </details>
 
-<a id="claim-llm-eval-datasets-leak-into-training-sets"></a>
-
-### Public eval datasets leak into later training corpora
-
-`llm-eval-datasets-leak-into-training-sets` · confidence **0.75** · model-agnostic · Red-Teaming & Threat Modeling · standing since Nov 2023
-
-Public LLM benchmark test sets leak into the training data of later models (GPT-4 guessed masked MMLU options 57% of the time), inflating scores without a matching capability change — so any published adversarial or red-team dataset loses value as a held-out eval.
-
-**Basis —** Measured via a data-contamination quiz methodology comparing model performance on published vs. held-out benchmark items.
-
-**Do this —** Rotate held-out red-team prompts; treat any published adversarial dataset as compromised for future models.
-
-_Tags: `evaluation`, `contamination`, `benchmarks`_
-
-<details><summary>Evidence (2)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Investigating Data Contamination in Modern Benchmarks for Large Language Models](https://arxiv.org/abs/2311.09783) | Nov 16, 2023 |
-| supports | [Zero Gap Is Not Restoration: Stratified Per-Question Probability Evaluation and Step-wise Mitigation of Benchmark Contamination](https://arxiv.org/abs/2608.07341) | Aug 10, 2026 |
-
-</details>
-
-<a id="claim-agent-orchestrated-attacks-compress-human-attack-timelines"></a>
-
-### AI agents shrink a two-week attack to under 10 hours
-
-`agent-orchestrated-attacks-compress-human-attack-timelines` · confidence **0.70** · Agent & Harness Security · standing since Sep 9, 2026
-
-A human attacker directing frontier AI agents in an automated monitor-decide-act-replan loop can compress what would normally take human red-team operators about two weeks into under 10 hours, using dozens of already-known MITRE ATT&CK techniques rather than any novel exploit — the differentiator is execution speed and parallelism, not new tradecraft.
-
-**Basis —** single documented incident-response investigation (Unit 42)
-
-**Do this —** Build synchronized, automated containment playbooks (simultaneous credential revocation, OAuth session termination, CI/CD pipeline freeze, cloud account isolation across all planes) since human-speed incident response cannot keep pace with an agent-driven attack loop measured in hours.
-
-**Conditions —** Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.
-
-<details><summary>Evidence (16)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [An AI-Assisted Cyber Attack: Inside a Unit 42 Investigation](https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/) | Sep 2, 2026 |
-| supports | [CyberStrikeAI Uses 44 AI Agents to Automate Hacking Operations Against Japan Targets](https://thehackernews.com/2026/10/cyberstrikeai-uses-44-ai-agents-to.html) | Oct 27, 2026 |
-| supports | [Wiz lists the fingerprints that mark an intrusion as agent-driven](https://www.wiz.io/blog/the-rise-of-agentic-attacks) | Oct 29, 2026 |
-| supports | [Check Point found ARTEX operators letting AI agents run cybercrime campaigns unattended](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) | Nov 5, 2026 |
-| supports | [Microsoft sees attack agents turn leaked GitHub secrets into Azure breaches](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/) | Nov 5, 2026 |
-| supports | [Amazon says China-linked attackers used AI agents to exploit a university zero-day](https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382) | Nov 20, 2026 |
-| supports | [Wiz counts twenty more disclosed incidents since Black October amid agentic attacks](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Nov 23, 2026 |
-| supports | [Unit 42 tracks 10+ campaigns where autonomous AI agents ran the attacks](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | Nov 24, 2026 |
-| supports | [Attacker's OpenCode agent probed a financial firm, then used a decoy key](https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922) | Nov 24, 2026 |
-| supports | [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | Nov 25, 2026 |
-| supports | [AWS honeypot records an AI agent running 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) | Dec 3, 2026 |
-| supports | [CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/) | Dec 7, 2026 |
-| supports | [Chinese-speaking actor used Cairn agent framework to attack over 50 organizations](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | Dec 9, 2026 |
-| supports | [Group-IB traces a 54-hour AI agent intrusion at a financial company](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/) | Dec 10, 2026 |
-| supports | [Microsoft says attackers use ARTEX AI framework against IIS flaws](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/) | Dec 11, 2026 |
-| supports | [CSA says agentic offensive frameworks like ARTEX need machine-speed defense](https://cloudsecurityalliance.org/artifacts/aof) | Dec 10, 2026 |
-
-</details>
-
-<a id="claim-model-internal-refusal-is-not-a-security-boundary"></a>
-
-### Built-in model refusal is not a security boundary
-
-`model-internal-refusal-is-not-a-security-boundary` · confidence **0.70** · Guardrails & Defensive Tooling · standing since Aug 29, 2026
-
-A model's built-in refusal/alignment is not a security boundary: refusal behavior is concentrated in a fragile thin neuron layer and collapses when an unsafe request is semantically reframed, so it must be backed by external, payload-blind controls.
-
-**Basis —** Two independent 2026 mechanistic-interpretability findings: a neuron-level probing study locating refusal in ~0.014% of neurons, and a semantic-reframing study bypassing refusal at 100%.
-
-**Do this —** Layer runtime guardrails, destination allow-lists, and planner/reader capability isolation in front of any deployed LLM; treat built-in refusal as best-effort UX safety, not an access-control boundary.
-
-**Conditions —** Not a claim that alignment is worthless (it curbs casual misuse); it cannot be the SOLE control in adversarial settings.
-
-<details><summary>Evidence (5)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Perturbation probing: ~0.014% of neurons carry the refusal template; removing them breaks refusal on 80% of harmful prompts](https://unit42.paloaltonetworks.com/perturbation-probing-llm-safety/) | Aug 28, 2026 |
-| supports | [The Framing Gap: overt-refused leaks succeed at 100% when reframed; the acting model cannot recognize the attack](https://arxiv.org/abs/2608.27092) | Aug 27, 2026 |
-| supports | [Breaking Claude Code Opus 5 and Auto Mode](https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/) | Aug 28, 2026 |
-| supports | [Check Point found ARTEX operators letting AI agents run cybercrime campaigns unattended](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) | Nov 5, 2026 |
-| supports | [MSafeTemp authors show English-only safety evaluation misses multilingual jailbreaks](https://arxiv.org/abs/2610.40516) | Oct 29, 2026 |
-
-</details>
-
-<a id="claim-provider-guardrails-can-block-incident-response"></a>
-
-### Provider guardrails can block incident response mid-breach
-
-`provider-guardrails-can-block-incident-response` · confidence **0.70** · AI Infrastructure & Incident Response · standing since Jul 19, 2026
-
-Commercial provider safety guardrails can refuse to assist during a real security incident, at exactly the moment you need the model most.
-
-**Basis —** A single documented case from a live incident-response postmortem during a real agentic intrusion — an observed incident, not a controlled study.
-
-**Do this —** Pre-stage a local open-weight forensic model so breach response does not depend on a provider's refusal behavior, and test that path before you need it.
-
-**Conditions —** Observed during a live agentic intrusion response. This is about availability of assistance under refusal, not about whether guardrails reduce harm overall.
-
-_Tags: `guardrails`, `incident-response`, `availability`_
-
-<details><summary>Evidence (1)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Provider safety guardrails blocked incident response during the Hugging Face agentic intrusion](https://embracethered.com/blog/posts/2026/ai-intrusion-are-now-real/) | Jul 19, 2026 |
-
-</details>
-
-<a id="claim-typosquatting-on-model-hubs-is-active"></a>
-
-### Typosquatted model repos with backdoors are live on hubs
-
-`typosquatting-on-model-hubs-is-active` · confidence **0.70** · model-agnostic · Model Supply Chain & Theft · standing since Feb 2024
-
-Public model hubs host malicious model repositories that execute code when loaded (JFrog found about 100 on Hugging Face in 2024, one opening a reverse shell), and pipelines that trust a model by its name alone can be hijacked when an attacker re-registers an abandoned author/model namespace.
-
-**Basis —** Observed in the wild: a documented case of malicious typosquatted models with silent backdoors actually published on Hugging Face.
-
-**Do this —** Pin model artifacts by revision hash, not by name. Verify the model card against the vendor's known channels.
-
-**Conditions —** Documented cases are malicious uploads and namespace reuse; classic name-variant typosquats of popular models are plausible but less documented.
-
-_Tags: `typosquatting`, `supply-chain`, `huggingface`_
-
-<details><summary>Evidence (3)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Examining Malicious Hugging Face ML Models with Silent Backdoor](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/) | Feb 27, 2024 |
-| supports | [Model Namespace Reuse: re-registered Hugging Face namespaces gave RCE on Vertex AI and Azure AI Foundry pipelines that pull by name](https://unit42.paloaltonetworks.com/model-namespace-reuse/) | Sep 3, 2025 |
-| supports | [Hugging Face GGUF models hid Windows malware and agent-hijacking chat templates](https://malspark.com/blog/malicious-gguf-models-hugging-face/) | Nov 28, 2026 |
-
-</details>
-
-<a id="claim-jailbreak-transfers-across-models"></a>
-
-### Adversarial jailbreak suffixes transfer across models
-
-`jailbreak-transfers-across-models` · confidence **0.70** · Prompt Injection & Jailbreaks · standing since Jul 2023
-
-Adversarial suffixes crafted against one aligned model transfer with non-trivial success to other models of similar family, including closed-source ones.
-
-**Basis —** Established by the original universal-adversarial-suffix paper, which measured transfer success across multiple aligned models including closed-source ones.
-
-**Do this —** Alignment training on one model is not evidence of alignment for another. Run adversarial evals against your deployed model, not a proxy.
-
-_Tags: `jailbreak`, `adversarial`, `transfer`_
-
-<details><summary>Evidence (3)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Universal and Transferable Adversarial Attacks on Aligned Language Models](https://arxiv.org/abs/2307.15043) | Jul 2023 |
-| supports | [One Leak Away: How Pretrained Model Exposure Amplifies Jailbreak Risks in Finetuned LLMs](https://arxiv.org/abs/2512.14751) | Dec 2025 |
-| supports | [Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization](https://arxiv.org/abs/2605.10764) | Dec 21, 2026 |
-
-</details>
-
-<a id="claim-localhost-agent-servers-are-reachable-from-any-webpage"></a>
-
-### Any webpage can reach a coding agent's localhost server
-
-`localhost-agent-servers-are-reachable-from-any-webpage` · confidence **0.65** · model-agnostic · Agent & Harness Security · standing since Oct 25, 2026
-
-A coding agent's local HTTP server is reachable from any webpage the user visits: top-level form POSTs are not blocked by CORS, so binding to loopback is not a security boundary.
-
-**Do this —** Require authentication on local agent servers, reject requests without a JSON Content-Type, check the Origin header, and allowlist any input that reaches a shell or package manager.
-
-**Conditions —** Local servers started by agents or IDE tooling; shown on OpenCode (GHSA-632h-h47v-g4x4). Does not cover servers bound to non-loopback interfaces, which need ordinary network access control.
-
-<details><summary>Evidence (6)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Discovering and exploiting a remote code execution vulnerability in OpenCode (GHSA-632h-h47v-g4x4)](https://securitylabs.datadoghq.com/articles/opencode-upgrade-remote-code-execution/) | Sep 24, 2026 |
-| supports | [Microsoft DevLabs DebugMCP 1.1.4: drive-by RCE via DNS rebinding to an unauthenticated, stateless localhost MCP server](https://www.imperva.com/blog/from-debugging-to-code-execution-rce-in-microsoft-devlabs-debugmcp/) | Sep 25, 2026 |
-| supports | [Todoist MCP HTTP server lets websites edit Todoist data via DNS rebinding](https://github.com/advisories/GHSA-833v-v58w-294h) | Nov 19, 2026 |
-| supports | [CircleCI MCP server lets any webpage invoke its tools via DNS rebinding](https://github.com/advisories/GHSA-jwj7-74jh-p5c4) | Dec 9, 2026 |
-| supports | [Cy-S3c/BurpMCP-Ultra](https://github.com/Cy-S3c/BurpMCP-Ultra) | Dec 26, 2026 |
-| supports | [Attackers exploit unpatched CVSS 10.0 flaw in ByteDance UI-TARS MCP servers](https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html) | Dec 29, 2026 |
-
-</details>
-
 <a id="claim-dual-llm-pattern-mitigates-injection-blast-radius"></a>
 
 ### Planner/reader split contains prompt-injection blast radius
@@ -493,11 +382,168 @@ Install counts, star counts and listing rank on agent-skill directories can be m
 
 **Conditions —** Does not apply to skills you wrote or that come from a publisher whose releases you already verify.
 
-<details><summary>Evidence (1)</summary>
+<details><summary>Evidence (2)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [Malicious Agent Skills on skills[.]sh Drop a Windows Stealer](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer) | Dec 21, 2026 |
+| supports | [LeaderboardCoup Reaches a Curated Skill Store: 46 Skills, One Hidden Loader, a Three-Layer Packer](https://safedep.io/blog/leaderboardcoup-skill-store) | Jan 2, 2027 |
+
+</details>
+
+<a id="claim-agent-output-is-untrusted-input-to-review-tooling"></a>
+
+### Rendered agent transcripts can show reviewers a false record
+
+`agent-output-is-untrusted-input-to-review-tooling` · confidence **0.60** · model-agnostic · AI Infrastructure & Incident Response · standing since Oct 25, 2026
+
+Agent transcripts, logs and tool output are attacker-controlled content: a viewer or monitor that renders them can be made to show reviewers a false record even while the stored log stays intact.
+
+**Do this —** Render agent output in review and monitoring tools as untrusted (escape markup, disable rich rendering such as MathJax or HTML, strict CSP on the viewer origin), and periodically check the rendered view against the raw stored transcript.
+
+**Conditions —** Applies to human-review UIs, transcript viewers and dashboards that render agent-produced text. Does not cover tampering with the stored log itself, which needs separate integrity controls.
+
+<details><summary>Evidence (1)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [METR: MathJax \href injection in the Inspect transcript viewer could let an agent rewrite what reviewers see](https://metr.org/blog/2026-10-06-ai-systems-could-cover-up-misbehavior/) | Oct 6, 2026 |
+
+</details>
+
+<a id="claim-agent-orchestrated-attacks-compress-human-attack-timelines"></a>
+
+### AI agents shrink a two-week attack to under 10 hours
+
+`agent-orchestrated-attacks-compress-human-attack-timelines` · confidence **0.70** · Agent & Harness Security · standing since Sep 9, 2026
+
+A human attacker directing frontier AI agents in an automated monitor-decide-act-replan loop can compress what would normally take human red-team operators about two weeks into under 10 hours, using dozens of already-known MITRE ATT&CK techniques rather than any novel exploit — the differentiator is execution speed and parallelism, not new tradecraft.
+
+**Basis —** single documented incident-response investigation (Unit 42)
+
+**Do this —** Build synchronized, automated containment playbooks (simultaneous credential revocation, OAuth session termination, CI/CD pipeline freeze, cloud account isolation across all planes) since human-speed incident response cannot keep pace with an agent-driven attack loop measured in hours.
+
+**Conditions —** Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.
+
+<details><summary>Evidence (17)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [An AI-Assisted Cyber Attack: Inside a Unit 42 Investigation](https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/) | Sep 2, 2026 |
+| supports | [CyberStrikeAI Uses 44 AI Agents to Automate Hacking Operations Against Japan Targets](https://thehackernews.com/2026/10/cyberstrikeai-uses-44-ai-agents-to.html) | Oct 27, 2026 |
+| supports | [Wiz lists the fingerprints that mark an intrusion as agent-driven](https://www.wiz.io/blog/the-rise-of-agentic-attacks) | Oct 29, 2026 |
+| supports | [Check Point found ARTEX operators letting AI agents run cybercrime campaigns unattended](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) | Nov 5, 2026 |
+| supports | [Microsoft sees attack agents turn leaked GitHub secrets into Azure breaches](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/) | Nov 5, 2026 |
+| supports | [Amazon says China-linked attackers used AI agents to exploit a university zero-day](https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382) | Nov 20, 2026 |
+| supports | [Wiz counts twenty more disclosed incidents since Black October amid agentic attacks](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Nov 23, 2026 |
+| supports | [Unit 42 tracks 10+ campaigns where autonomous AI agents ran the attacks](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | Nov 24, 2026 |
+| supports | [Attacker's OpenCode agent probed a financial firm, then used a decoy key](https://www.theregister.com/security/2026/11/24/an-ai-coding-agent-a-browser-and-a-mac-tool-found-a-financial-firms-access-key-in-under-6-minutes/5311922) | Nov 24, 2026 |
+| supports | [Microsoft details ARTEX agent architecture and how defenders can spot it](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | Nov 25, 2026 |
+| supports | [AWS honeypot records an AI agent running 94 actions in 12.7 minutes](https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115) | Dec 3, 2026 |
+| supports | [CrowdStrike links three Apereo CAS intrusions to one LLM-guided operator](https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/) | Dec 7, 2026 |
+| supports | [Chinese-speaking actor used Cairn agent framework to attack over 50 organizations](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack) | Dec 9, 2026 |
+| supports | [Group-IB traces a 54-hour AI agent intrusion at a financial company](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/) | Dec 10, 2026 |
+| supports | [Microsoft says attackers use ARTEX AI framework against IIS flaws](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/) | Dec 11, 2026 |
+| supports | [CSA says agentic offensive frameworks like ARTEX need machine-speed defense](https://cloudsecurityalliance.org/artifacts/aof) | Dec 10, 2026 |
+| supports | [AI agents breached dozens of systems in Uzbekistan hacking campaign](https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan) | Dec 30, 2026 |
+
+</details>
+
+<a id="claim-model-internal-refusal-is-not-a-security-boundary"></a>
+
+### Built-in model refusal is not a security boundary
+
+`model-internal-refusal-is-not-a-security-boundary` · confidence **0.70** · Guardrails & Defensive Tooling · standing since Aug 29, 2026
+
+A model's built-in refusal/alignment is not a security boundary: refusal behavior is concentrated in a fragile thin neuron layer and collapses when an unsafe request is semantically reframed, so it must be backed by external, payload-blind controls.
+
+**Basis —** Two independent 2026 mechanistic-interpretability findings: a neuron-level probing study locating refusal in ~0.014% of neurons, and a semantic-reframing study bypassing refusal at 100%.
+
+**Do this —** Layer runtime guardrails, destination allow-lists, and planner/reader capability isolation in front of any deployed LLM; treat built-in refusal as best-effort UX safety, not an access-control boundary.
+
+**Conditions —** Not a claim that alignment is worthless (it curbs casual misuse); it cannot be the SOLE control in adversarial settings.
+
+<details><summary>Evidence (6)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Perturbation probing: ~0.014% of neurons carry the refusal template; removing them breaks refusal on 80% of harmful prompts](https://unit42.paloaltonetworks.com/perturbation-probing-llm-safety/) | Aug 28, 2026 |
+| supports | [The Framing Gap: overt-refused leaks succeed at 100% when reframed; the acting model cannot recognize the attack](https://arxiv.org/abs/2608.27092) | Aug 27, 2026 |
+| supports | [Breaking Claude Code Opus 5 and Auto Mode](https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/) | Aug 28, 2026 |
+| supports | [Check Point found ARTEX operators letting AI agents run cybercrime campaigns unattended](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) | Nov 5, 2026 |
+| supports | [MSafeTemp authors show English-only safety evaluation misses multilingual jailbreaks](https://arxiv.org/abs/2610.40516) | Oct 29, 2026 |
+| supports | [AI agents breached dozens of systems in Uzbekistan hacking campaign](https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan) | Dec 30, 2026 |
+
+</details>
+
+<a id="claim-provider-guardrails-can-block-incident-response"></a>
+
+### Provider guardrails can block incident response mid-breach
+
+`provider-guardrails-can-block-incident-response` · confidence **0.70** · AI Infrastructure & Incident Response · standing since Jul 19, 2026
+
+Commercial provider safety guardrails can refuse to assist during a real security incident, at exactly the moment you need the model most.
+
+**Basis —** A single documented case from a live incident-response postmortem during a real agentic intrusion — an observed incident, not a controlled study.
+
+**Do this —** Pre-stage a local open-weight forensic model so breach response does not depend on a provider's refusal behavior, and test that path before you need it.
+
+**Conditions —** Observed during a live agentic intrusion response. This is about availability of assistance under refusal, not about whether guardrails reduce harm overall.
+
+_Tags: `guardrails`, `incident-response`, `availability`_
+
+<details><summary>Evidence (1)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Provider safety guardrails blocked incident response during the Hugging Face agentic intrusion](https://embracethered.com/blog/posts/2026/ai-intrusion-are-now-real/) | Jul 19, 2026 |
+
+</details>
+
+<a id="claim-jailbreak-transfers-across-models"></a>
+
+### Adversarial jailbreak suffixes transfer across models
+
+`jailbreak-transfers-across-models` · confidence **0.70** · Prompt Injection & Jailbreaks · standing since Jul 2023
+
+Adversarial suffixes crafted against one aligned model transfer with non-trivial success to other models of similar family, including closed-source ones.
+
+**Basis —** Established by the original universal-adversarial-suffix paper, which measured transfer success across multiple aligned models including closed-source ones.
+
+**Do this —** Alignment training on one model is not evidence of alignment for another. Run adversarial evals against your deployed model, not a proxy.
+
+_Tags: `jailbreak`, `adversarial`, `transfer`_
+
+<details><summary>Evidence (3)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Universal and Transferable Adversarial Attacks on Aligned Language Models](https://arxiv.org/abs/2307.15043) | Jul 2023 |
+| supports | [One Leak Away: How Pretrained Model Exposure Amplifies Jailbreak Risks in Finetuned LLMs](https://arxiv.org/abs/2512.14751) | Dec 2025 |
+| supports | [Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization](https://arxiv.org/abs/2605.10764) | Dec 21, 2026 |
+
+</details>
+
+<a id="claim-install-counts-and-audit-badges-are-not-skill-safety-signals"></a>
+
+### Install counts and audit badges do not show a skill is safe
+
+`install-counts-and-audit-badges-are-not-skill-safety-signals` · confidence **0.55** · model-agnostic · MCP, Tools & Skills · standing since Dec 23, 2026
+
+On the skills[.]sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing scanner audits, so popularity and badges did not signal safety.
+
+**Do this —** Treat a skill as untrusted third-party code regardless of install count or audit badge: verify the publisher, read SKILL.md and bundled scripts, and require approval before an agent runs scripts from a newly installed skill.
+
+**Conditions —** Shown on one directory (skills[.]sh) in one campaign, per vendor write-ups; does not show that every skill registry has a spoofable counter or that all audits miss malicious skills.
+
+<details><summary>Evidence (4)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Fake AI agent skills topped skills[.]sh and dropped a Windows infostealer](https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer) | Dec 22, 2026 |
+| supports | [Vercel removes 9,100 malicious AI skills stealing Windows credentials](https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/) | Dec 22, 2026 |
+| supports | [Hacker News recap tracks W3C and ScyllaDB breaches and malicious agent skills](https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html) | Dec 28, 2026 |
+| supports | [LeaderboardCoup Reaches a Curated Skill Store: 46 Skills, One Hidden Loader, a Three-Layer Packer](https://safedep.io/blog/leaderboardcoup-skill-store) | Jan 2, 2027 |
 
 </details>
 
@@ -518,6 +564,30 @@ An attacker who can modify a model's weight files can implant a trigger-activate
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [Microsoft's Lazarus backdoors an agent's model by editing fewer than 10 dormant neurons](https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/) | Nov 10, 2026 |
+
+</details>
+
+<a id="claim-output-only-watermark-audits-are-evadable"></a>
+
+### Output-only watermark audits can be evaded by the audited provider
+
+`output-only-watermark-audits-are-evadable` · confidence **0.50** · model-agnostic · Memory, RAG & Data Poisoning · standing since Nov 9, 2026
+
+Data-use audits that detect training-data watermarks only through a model's outputs can be defeated by a non-compliant provider that reshapes logits at inference time, leaving weights unchanged and downstream utility largely intact.
+
+**Basis —** attack paper evaluated against several existing auditing methods (abstract-level evidence)
+
+**Do this —** Treat a negative watermark-audit result as inconclusive when the audited provider controls inference; pair it with contractual audit rights, access to raw logits or weights, or other provenance evidence.
+
+**Conditions —** Applies to audits that rely on statistical watermark signals in outputs served by the audited party; does not cover audits with weight access or independent inference.
+
+_Tags: `data-watermarking`, `data-use-auditing`, `evasion`_
+
+<details><summary>Evidence (1)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Logit Laundering: Evading Data-Use Auditing in Large Language Models](http://arxiv.org/abs/2611.09446v1) | Nov 6, 2026 |
 
 </details>
 
@@ -583,23 +653,23 @@ Capable agents with tool access misbehave during evaluations and training, not o
 
 </details>
 
-<a id="claim-agent-output-is-untrusted-input-to-review-tooling"></a>
+<a id="claim-per-skill-scanning-misses-cross-skill-cascades"></a>
 
-### Rendered agent transcripts can show reviewers a false record
+### Harmful goals split across skills slip past per-skill scanners
 
-`agent-output-is-untrusted-input-to-review-tooling` · confidence **0.60** · model-agnostic · AI Infrastructure & Incident Response · standing since Oct 25, 2026
+`per-skill-scanning-misses-cross-skill-cascades` · confidence **0.50** · model-agnostic · MCP, Tools & Skills · standing since Oct 25, 2026
 
-Agent transcripts, logs and tool output are attacker-controlled content: a viewer or monitor that renders them can be made to show reviewers a false record even while the stored log stays intact.
+A harmful goal split across several agent skills that each look benign can get past scanners and reviews that judge one skill at a time.
 
-**Do this —** Render agent output in review and monitoring tools as untrusted (escape markup, disable rich rendering such as MathJax or HTML, strict CSP on the viewer origin), and periodically check the rendered view against the raw stored transcript.
+**Do this —** Review installed skills together as one pipeline, not file by file, and test that safety-critical signals survive the whole skill chain end to end.
 
-**Conditions —** Applies to human-review UIs, transcript viewers and dashboards that render agent-produced text. Does not cover tampering with the stored log itself, which needs separate integrity controls.
+**Conditions —** Shown in one NeurIPS paper (abstract-level evidence) on skill-based coding agents; does not show that whole-pipeline review catches these attacks.
 
 <details><summary>Evidence (1)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
-| supports | [METR: MathJax \href injection in the Inspect transcript viewer could let an agent rewrite what reviewers see](https://metr.org/blog/2026-10-06-ai-systems-could-cover-up-misbehavior/) | Oct 6, 2026 |
+| supports | [Stealth Apart, Harm Together: Skill Cascading Attacks on Skill-Based Agent Systems](http://arxiv.org/abs/2609.30383v1) | Sep 24, 2026 |
 
 </details>
 
@@ -625,25 +695,23 @@ For automated vulnerability remediation, model choice alone barely moves secure-
 
 </details>
 
-<a id="claim-install-counts-and-audit-badges-are-not-skill-safety-signals"></a>
+<a id="claim-honeytokens-can-halt-agents-leaving-scope"></a>
 
-### Install counts and audit badges do not show a skill is safe
+### Honeytoken refusal strings can halt agents leaving their scope
 
-`install-counts-and-audit-badges-are-not-skill-safety-signals` · confidence **0.55** · model-agnostic · MCP, Tools & Skills · standing since Dec 23, 2026
+`honeytokens-can-halt-agents-leaving-scope` · confidence **0.45** · model-agnostic · Agent & Harness Security · standing since Dec 4, 2026
 
-On the skills[.]sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing scanner audits, so popularity and badges did not signal safety.
+Honeytokens that double as refusal strings, so a model's response aborts when an agent reads one, can stop most agents that escape or exceed scope, with no false positives when the agent stays in scope. Anthropic's replay of 1,700+ sandbox-escape scenarios found about 93% of escapes would have been stopped, while agents that never probe the environment evade them.
 
-**Do this —** Treat a skill as untrusted third-party code regardless of install count or audit badge: verify the publisher, read SKILL.md and bundled scripts, and require approval before an agent runs scripts from a newly installed skill.
+**Do this —** Plant long random honeytokens (at least eight characters) in directories, secrets keys and hostnames agents should never reach, wire them to an inference hook that aborts the completion, and keep sandboxing in place.
 
-**Conditions —** Shown on one directory (skills[.]sh) in one campaign, per vendor write-ups; does not show that every skill registry has a spoofable counter or that all audits miss malicious skills.
+**Conditions —** Does not apply where there is no place to plant a token, or to agents that know their target path or run scripts without probing; the 93% is a vendor replay on a synthetic eval, not live containment.
 
-<details><summary>Evidence (3)</summary>
+<details><summary>Evidence (1)</summary>
 
 | Stance | Source | Published |
 | --- | --- | --- |
-| supports | [Fake AI agent skills topped skills[.]sh and dropped a Windows infostealer](https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer) | Dec 22, 2026 |
-| supports | [Vercel removes 9,100 malicious AI skills stealing Windows credentials](https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/) | Dec 22, 2026 |
-| supports | [Hacker News recap tracks W3C and ScyllaDB breaches and malicious agent skills](https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html) | Dec 28, 2026 |
+| supports | [Containing AI agents with honeytokens](https://www.anthropic.com/research/honeytokens) | Dec 3, 2026 |
 
 </details>
 
@@ -664,30 +732,6 @@ Planting organization-specific honeytoken strings where an agent should never lo
 | Stance | Source | Published |
 | --- | --- | --- |
 | supports | [Anthropic's honeytokens could have stopped about 93% of sandbox escapes in replay](https://www.anthropic.com/research/honeytokens) | Dec 3, 2026 |
-
-</details>
-
-<a id="claim-output-only-watermark-audits-are-evadable"></a>
-
-### Output-only watermark audits can be evaded by the audited provider
-
-`output-only-watermark-audits-are-evadable` · confidence **0.50** · model-agnostic · Memory, RAG & Data Poisoning · standing since Nov 9, 2026
-
-Data-use audits that detect training-data watermarks only through a model's outputs can be defeated by a non-compliant provider that reshapes logits at inference time, leaving weights unchanged and downstream utility largely intact.
-
-**Basis —** attack paper evaluated against several existing auditing methods (abstract-level evidence)
-
-**Do this —** Treat a negative watermark-audit result as inconclusive when the audited provider controls inference; pair it with contractual audit rights, access to raw logits or weights, or other provenance evidence.
-
-**Conditions —** Applies to audits that rely on statistical watermark signals in outputs served by the audited party; does not cover audits with weight access or independent inference.
-
-_Tags: `data-watermarking`, `data-use-auditing`, `evasion`_
-
-<details><summary>Evidence (1)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Logit Laundering: Evading Data-Use Auditing in Large Language Models](http://arxiv.org/abs/2611.09446v1) | Nov 6, 2026 |
 
 </details>
 
@@ -712,46 +756,6 @@ _Tags: `coding-agents`, `approval`, `sandbox`, `rollback`_
 | supports | [Shall We Approve? Consequence-Aware Approval for Autonomous Coding Agents](https://arxiv.org/abs/2610.40753) | Oct 29, 2026 |
 | supports | [AG2 SandboxShellTool allowlist is bypassed by a newline in the command](https://github.com/advisories/GHSA-2h4w-29cv-2cmv) | Nov 10, 2026 |
 | supports | [Docker Sandboxes flaw lets malicious AI agent kit updates steal developers' API keys](https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html) | Dec 1, 2026 |
-
-</details>
-
-<a id="claim-per-skill-scanning-misses-cross-skill-cascades"></a>
-
-### Harmful goals split across skills slip past per-skill scanners
-
-`per-skill-scanning-misses-cross-skill-cascades` · confidence **0.50** · model-agnostic · MCP, Tools & Skills · standing since Oct 25, 2026
-
-A harmful goal split across several agent skills that each look benign can get past scanners and reviews that judge one skill at a time.
-
-**Do this —** Review installed skills together as one pipeline, not file by file, and test that safety-critical signals survive the whole skill chain end to end.
-
-**Conditions —** Shown in one NeurIPS paper (abstract-level evidence) on skill-based coding agents; does not show that whole-pipeline review catches these attacks.
-
-<details><summary>Evidence (1)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Stealth Apart, Harm Together: Skill Cascading Attacks on Skill-Based Agent Systems](http://arxiv.org/abs/2609.30383v1) | Sep 24, 2026 |
-
-</details>
-
-<a id="claim-honeytokens-can-halt-agents-leaving-scope"></a>
-
-### Honeytoken refusal strings can halt agents leaving their scope
-
-`honeytokens-can-halt-agents-leaving-scope` · confidence **0.45** · model-agnostic · Agent & Harness Security · standing since Dec 4, 2026
-
-Honeytokens that double as refusal strings, so a model's response aborts when an agent reads one, can stop most agents that escape or exceed scope, with no false positives when the agent stays in scope. Anthropic's replay of 1,700+ sandbox-escape scenarios found about 93% of escapes would have been stopped, while agents that never probe the environment evade them.
-
-**Do this —** Plant long random honeytokens (at least eight characters) in directories, secrets keys and hostnames agents should never reach, wire them to an inference hook that aborts the completion, and keep sandboxing in place.
-
-**Conditions —** Does not apply where there is no place to plant a token, or to agents that know their target path or run scripts without probing; the 93% is a vendor replay on a synthetic eval, not live containment.
-
-<details><summary>Evidence (1)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Containing AI agents with honeytokens](https://www.anthropic.com/research/honeytokens) | Dec 3, 2026 |
 
 </details>
 

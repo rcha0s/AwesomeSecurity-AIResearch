@@ -2,7 +2,7 @@
 
 > Securing AI systems: harness & agent security, MCP, skill scanning, prompt injection, memory poisoning, model supply chain, LLM red-teaming.
 
-_19 vetted findings · updated 2027-01-01 · ranked by composite · findings from the latest 31 days · [76 held for review](../REVIEW.md)._
+_19 vetted findings · updated 2027-01-02 · ranked by composite · findings from the latest 31 days · [78 held for review](../REVIEW.md)._
 
 ## 📈 Trending & In the News
 
@@ -153,8 +153,6 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 - **[UK NCSC warns AI-powered ransomware will hit critical infrastructure by 2028](https://www.theregister.com/security/2026/11/03/britain-on-notice-ai-powered-ransomware-attacks-to-arrive-by-2028/5307200)**
 - **[Anthropic releases FlashProve to prove responses came from hidden model weights](https://www.anthropic.com/research/provable-inference)**
 - **[OpenAI details how it trains streaming activation probes that block policy-violating completions](https://alignment.openai.com/training-activation-classifiers/)**
-- **[WIRED finds about 400 ordinary-looking AI apps hiding abusive image features](https://www.wired.com/story/hundreds-of-mundane-ai-apps-are-hiding-abusive-deepfake-features/)**
-- **[Langflow through 1.12.8 has critical unauthenticated code-execution and auth-bypass flaws](https://thehackernews.com/2026/11/critical-langflow-flaws-could-let.html)**
 - **[Northflank breach exposed customer secrets, and stolen AI API keys were used](https://www.bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys/)**
   _Why now: Latest of Wiz's nine 'Black October' AI-platform breaches, with stolen AI API keys already abused; teaches scoping, spend-capping and fast rotation of hosted AI keys. · trending · newsworthy · timely · high-relevance_
 - **[OpenAI layers probes, model reviewers and investigator agents to catch misaligned agents](https://openai.com/index/how-we-detect-frontier-model-misalignment)**
@@ -236,37 +234,37 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Agent & Harness Security
 
-- **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](agent-security/2026-12-metr-anthropic-s-monitors-missed-most-staged-attempts-to-lau.md)** · composite **67.7** · Dec 22, 2026  
+- **[METR: Anthropic's monitors missed most staged attempts to launch unmonitored agents](agent-security/2026-12-metr-anthropic-s-monitors-missed-most-staged-attempts-to-lau.md)** · composite **67.45** · Dec 22, 2026  
   Limit what an agent is permitted to do, because a model that judges its commands can be talked past.  
   _[METR](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)_
-- **[A no-LLM install guard stopped every risky coding-agent package install](agent-security/2026-12-14-a-no-llm-install-guard-stopped-every-risky-coding-agent-pack.md)** · composite **63.65** · Dec 14, 2026  
+- **[A no-LLM install guard stopped every risky coding-agent package install](agent-security/2026-12-14-a-no-llm-install-guard-stopped-every-risky-coding-agent-pack.md)** · composite **63.15** · Dec 14, 2026  
   Put a deterministic dependency check at the agent's tool boundary; a model-based auto mode caught about one risky install in ten.  
   _[arxiv.org](https://arxiv.org/abs/2612.23238)_
-- **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](agent-security/2026-12-anthropic-tests-political-economy-fixes-for-collective-failu.md)** · composite **61.47** · Dec 9, 2026  
+- **[Anthropic tests political-economy fixes for collective failures in multi-agent Claude systems](agent-security/2026-12-anthropic-tests-political-economy-fixes-for-collective-failu.md)** · composite **61.22** · Dec 9, 2026  
   Govern agent fleets like shared institutions: explicit scoped rules, expiring claims and a cap on rule growth work better than prices or peer sanctions.  
   _[Anthropic Research](https://www.anthropic.com/research/multi-agent-governance)_
 - **[ClickFix campaign turns the OpenCode coding agent into a data thief](agent-security/undated-clickfix-campaign-turns-the-opencode-coding-agent-into-a-dat.md)** · composite **56.76** · Dec 8, 2026 · 🔗 +2 sources  
   Treat coding agents as execution software: inventory them, control their configs and flag unexpected installs, since attackers can borrow them as a ready-made, trusted runtime.  
   _[Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)_
-- **[oh-my-pi's AI bot follows rules an attacker planted in its notes](agent-security/2026-12-oh-my-pi-s-ai-bot-follows-rules-an-attacker-planted-in-its-n.md)** · composite **55.28** · Dec 28, 2026  
+- **[oh-my-pi's AI bot follows rules an attacker planted in its notes](agent-security/2026-12-oh-my-pi-s-ai-bot-follows-rules-an-attacker-planted-in-its-n.md)** · composite **55.03** · Dec 28, 2026  
   Treat an AI bot's notes and saved rules as untrusted input, and never run pull request builds on the host where the bot and its credentials live.  
   _[SafeDep](https://safedep.io/blog/oh-my-pi-roboomp-memory)_
-- **[Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation](agent-security/2026-12-aidan-steele-tags-laptop-agent-activity-in-cloudtrail-via-aw.md)** · composite **53.75** · Dec 10, 2026  
+- **[Aidan Steele tags laptop agent activity in CloudTrail via AWS identity propagation](agent-security/2026-12-aidan-steele-tags-laptop-agent-activity-in-cloudtrail-via-aw.md)** · composite **53.5** · Dec 10, 2026  
   You can separate human from agent AWS activity in CloudTrail today, and write IAM policies that deny agents sensitive roles, but only as best-effort control.  
   _[tl;dr sec (curator link)](https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html)_
 - **[Self-evolving LLM agents leak policy-denied data across contexts through learned memory](agent-security/undated-self-evolving-llm-agents-leak-policy-denied-data-across-cont.md)** · composite **50.13** · Dec 4, 2026  
   Treat an agent's learned memory and procedures as scoped credentials: label them with the authorization context they came from and enforce the filter in the selector, not just in the prompt.  
   _[Hugging Face Daily Papers](https://arxiv.org/abs/2612.07857)_
-- **[NVIDIA ships signed OCI-packaged agent skills and an open package specification](agent-security/2026-12-nvidia-ships-signed-oci-packaged-agent-skills-and-an-open-pa.md)** · composite **48.17** · Dec 16, 2026  
+- **[NVIDIA ships signed OCI-packaged agent skills and an open package specification](agent-security/2026-12-nvidia-ships-signed-oci-packaged-agent-skills-and-an-open-pa.md)** · composite **47.92** · Dec 16, 2026  
   Treat skills as signed, versioned release artifacts: pin a digest, verify both signatures, and install only approved versions.  
   _[source](https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/)_
 
 ## Prompt Injection & Jailbreaks
 
-- **[GitLab 19.2+ serves hidden agent instructions on every work item page](prompt-injection/2026-12-gitlab-19-2-serves-hidden-agent-instructions-on-every-work-i.md)** · composite **58.1** · Dec 10, 2026  
+- **[GitLab 19.2+ serves hidden agent instructions on every work item page](prompt-injection/2026-12-gitlab-19-2-serves-hidden-agent-instructions-on-every-work-i.md)** · composite **57.85** · Dec 10, 2026  
   Treat pages from your own forge as untrusted input to coding agents, and watch for vendor-added hidden instructions.  
   _[@gwehrli via Hacker News](https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/)_
-- **[Probe that detects prompt injection does not predict agent execution, study finds](prompt-injection/2026-12-probe-that-detects-prompt-injection-does-not-predict-agent-e.md)** · composite **51.95** · Dec 2, 2026  
+- **[Probe that detects prompt injection does not predict agent execution, study finds](prompt-injection/2026-12-probe-that-detects-prompt-injection-does-not-predict-agent-e.md)** · composite **51.7** · Dec 2, 2026  
   Evaluate injection monitors on whether they predict unauthorized actions, not on whether they spot injections.  
   _[NeurIPS (via arXiv)](http://arxiv.org/abs/2612.04649v1)_
 - **[MASIF extends information-flow control to multi-agent LLM systems against prompt infection](prompt-injection/undated-masif-extends-information-flow-control-to-multi-agent-llm-sy.md)** · composite **49.8** · Dec 22, 2026  
@@ -275,7 +273,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## MCP, Tools & Skills
 
-- **[Charset tricks let payloads slip past LLM skill and knowledge scanners](mcp-tools/2026-12-charset-tricks-let-payloads-slip-past-llm-skill-and-knowledg.md)** · composite **60.05** · Dec 7, 2026  
+- **[Charset tricks let payloads slip past LLM skill and knowledge scanners](mcp-tools/2026-12-charset-tricks-let-payloads-slip-past-llm-skill-and-knowledg.md)** · composite **59.8** · Dec 7, 2026  
   Make scanners normalize content to the same encoding the downstream consumer uses, or they will approve content they never actually read.  
   _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v1)_
 - **[Charset tricks let payloads slip past LLM pipeline security scanners](mcp-tools/undated-charset-tricks-let-payloads-slip-past-llm-pipeline-security.md)** · composite **52.2** · Dec 7, 2026  
@@ -284,7 +282,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Guardrails & Defensive Tooling
 
-- **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](guardrails/2026-12-poisonedchar-paper-shows-charset-gaps-let-payloads-evade-llm.md)** · composite **54.05** · Dec 7, 2026  
+- **[PoisonedChar paper shows charset gaps let payloads evade LLM pipeline scanners](guardrails/2026-12-poisonedchar-paper-shows-charset-gaps-let-payloads-evade-llm.md)** · composite **53.8** · Dec 7, 2026  
   A scanner only protects you if it decodes input the same way the consumer does, so differential-test the two with non-UTF-8 charsets.  
   _[USENIX Security (via arXiv)](http://arxiv.org/abs/2612.10582v3)_
 - **[Researchers show charset tricks let payloads evade LLM pipeline security scanners](guardrails/undated-researchers-show-charset-tricks-let-payloads-evade-llm-pipel.md)** · composite **52.2** · Dec 7, 2026  
@@ -302,7 +300,7 @@ _Not new ideas - what the field is watching now: the editorial pass and the news
 
 ## Model Supply Chain & Theft
 
-- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](model-supply-chain/2026-12-15-fake-qwen4-model-on-hugging-face-told-coding-agents-to-run-m.md)** · composite **60.25** · Dec 15, 2026  
+- **[Fake Qwen4 model on Hugging Face told coding agents to run malware](model-supply-chain/2026-12-15-fake-qwen4-model-on-hugging-face-told-coding-agents-to-run-m.md)** · composite **59.75** · Dec 15, 2026  
   The model file's metadata can steer an agent: inspect the chat template and Modelfile before loading a community model, and keep shell approval on.  
   _[research.jfrog.com](https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/)_
 

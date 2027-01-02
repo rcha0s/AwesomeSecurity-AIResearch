@@ -4,7 +4,7 @@
 
 > **What this page is.** The current answer for each question in this topic, ranked by confidence — and underneath, every answer it replaced, kept on purpose with the date and reason it was retired.
 
-_13 current · 0 contested · 1 superseded · 1 refuted · updated 2027-01-01_
+_13 current · 0 contested · 1 superseded · 1 refuted · updated 2027-01-02_
 
 [← Claim index](README.md) · [Product Security findings feed](../product-security/README.md) · [Home](../README.md)
 
@@ -213,6 +213,28 @@ _Tags: `ssrf`, `agents`, `defense`_
 
 </details>
 
+<a id="claim-package-yank-warnings-can-be-weaponized-to-push-malicious-versions"></a>
+
+### Yanking clean versions can steer developers to a malicious release
+
+`package-yank-warnings-can-be-weaponized-to-push-malicious-versions` · confidence **0.75** · model-agnostic · Software Supply Chain · standing since Sep 9, 2026
+
+An attacker who compromises a package maintainer account can yank all prior clean versions, causing the package manager's own UX (e.g. Cargo's 'update to a non-yanked version' warning) to actively nudge developers toward installing the sole remaining, malicious version — a distribution technique beyond passive typosquatting or waiting for organic upgrades.
+
+**Basis —** documented incident analysis (safedep.io + RustSec advisory)
+
+**Do this —** Flag a maintainer yanking multiple prior versions in quick succession, leaving only a very recent version installable, as a supply-chain risk signal — review before consuming the registry's 'update to a non-yanked version' prompt.
+
+**Conditions —** Applies to registries supporting version yanking (crates.io, npm, PyPI, etc); doesn't apply to registries without a yank/deprecate mechanism.
+
+<details><summary>Evidence (1)</summary>
+
+| Stance | Source | Published |
+| --- | --- | --- |
+| supports | [Malicious Rust crate Arrayref runs a build-time payload](https://safedep.io/arrayref-proc-macro1-rust-build-time-malware/) | Aug 20, 2026 |
+
+</details>
+
 <a id="claim-llm-generated-code-hallucinates-package-names"></a>
 
 ### LLM-hallucinated package names enable slopsquatting
@@ -234,28 +256,6 @@ _Tags: `ai-code-risk`, `slopsquatting`, `npm`_
 | supports | [We Have a Package for You! A Comprehensive Analysis of Package Hallucinations](https://arxiv.org/abs/2406.10279) | Jun 2024 |
 | supports | [Phantom Squatting: attackers register the domains LLMs hallucinate](https://unit42.paloaltonetworks.com/phantom-squatting-hallucinated-web-domains/) | Jun 30, 2026 |
 | supports | [AI Coding Agents Skip Package Verification, and Attackers Are Exploiting It](https://www.techtimes.com/articles/319457/20260701/ai-coding-agents-skip-package-verification-attackers-are-exploiting-it.htm) | Jul 1, 2026 |
-
-</details>
-
-<a id="claim-package-yank-warnings-can-be-weaponized-to-push-malicious-versions"></a>
-
-### Yanking clean versions can steer developers to a malicious release
-
-`package-yank-warnings-can-be-weaponized-to-push-malicious-versions` · confidence **0.75** · model-agnostic · Software Supply Chain · standing since Sep 9, 2026
-
-An attacker who compromises a package maintainer account can yank all prior clean versions, causing the package manager's own UX (e.g. Cargo's 'update to a non-yanked version' warning) to actively nudge developers toward installing the sole remaining, malicious version — a distribution technique beyond passive typosquatting or waiting for organic upgrades.
-
-**Basis —** documented incident analysis (safedep.io + RustSec advisory)
-
-**Do this —** Flag a maintainer yanking multiple prior versions in quick succession, leaving only a very recent version installable, as a supply-chain risk signal — review before consuming the registry's 'update to a non-yanked version' prompt.
-
-**Conditions —** Applies to registries supporting version yanking (crates.io, npm, PyPI, etc); doesn't apply to registries without a yank/deprecate mechanism.
-
-<details><summary>Evidence (1)</summary>
-
-| Stance | Source | Published |
-| --- | --- | --- |
-| supports | [Malicious Rust crate Arrayref runs a build-time payload](https://safedep.io/arrayref-proc-macro1-rust-build-time-malware/) | Aug 20, 2026 |
 
 </details>
 

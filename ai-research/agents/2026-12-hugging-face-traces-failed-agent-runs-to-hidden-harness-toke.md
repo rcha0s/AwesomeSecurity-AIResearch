@@ -19,7 +19,7 @@ Hugging Face trained small add-on weights (LoRA adapters) that teach one open mo
 
 **Topic:** AI Research  ·  **Domain:** Agents & Harnesses  
 **Source:** [Hugging Face Blog](https://huggingface.co/blog/harness-adapters-for-all)  ·  **Retrieved:** 2026-12-29  
-**Scores:** Newness 17 · Novelty 65 · Relevance 80 · Credibility 50 · **Composite 55** _(each 0-100)_  
+**Scores:** Newness 16 · Novelty 65 · Relevance 80 · Credibility 50 · **Composite 55** _(each 0-100)_  
 **Tags:** `harness-engineering`, `compaction`, `token-limits`, `coding-agents`, `harness-adapters`, `grpo`, `terminal-bench`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Pool entry 'Hugging Face trains one LoRA adapter for Qwen4-35B-A3B across three reasoning levels' covers the adapter idea and its token savings. New here: named harness defaults (compaction headroom, hidden output cap) with measured failure counts, and the time-limit effect.
 
