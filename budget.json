@@ -2022,6 +2022,14 @@
       "stories": 15,
       "cost_usd": 2.942203594999999,
       "news": 2
+    },
+    {
+      "run_id": "local-20270102T173006Z-42495",
+      "date": "2027-01-02",
+      "runner": "local",
+      "kind": "done",
+      "stories": 15,
+      "cost_usd": 0
     }
   ]
 }
