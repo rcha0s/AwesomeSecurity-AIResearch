@@ -18,7 +18,7 @@ After a hunch that Claude Code compaction got worse, the author compared his tra
 
 **Topic:** AI Research  ·  **Domain:** Retrieval, Prompting & Context  
 **Source:** [source](https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html)  ·  **Retrieved:** 2026-12-30  
-**Scores:** Newness 17 · Novelty 58 · Relevance 72 · Credibility 52 · **Composite 51** _(each 0-100)_  
+**Scores:** Newness 16 · Novelty 58 · Relevance 72 · Credibility 52 · **Composite 51** _(each 0-100)_  
 **Tags:** `compaction`, `claude-code`, `context-engineering`, `agent-traces`, `model-change`, `harness-behavior`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review)
 

@@ -6,7 +6,7 @@
   <author>
     <name>Awesome Security &amp; AI Research</name>
   </author>
-  <updated>2027-01-01T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/" rel="alternate" type="text/html" />
   <entry>
@@ -24,13 +24,6 @@
     <summary type="text">Keep secrets in the platform's credential store, not in workflow steps, and restrict what internal analytics tools can read.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week</id>
-    <title>Osmani: give Claude Code a target and make it prove the result</title>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week" rel="alternate" type="text/html" />
-    <summary type="text">Hand over an outcome with a number, then have a second agent try to break the answer before you read it.</summary>
-  </entry>
-  <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week</id>
     <title>oh-my-pi's AI bot follows rules an attacker planted in its notes</title>
     <updated>2026-12-28T00:00:00Z</updated>
@@ -38,11 +31,11 @@
     <summary type="text">Treat an AI bot's notes and saved rules as untrusted input, and never run pull request builds on the host where the bot and its credentials live.</summary>
   </entry>
   <entry>
-    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week</id>
-    <title>Calif shows a flaw letting nearby attackers push AirDrop files unprompted</title>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=calif-shows-a-flaw-letting-nearby-attackers-push-161e0a8409#week" rel="alternate" type="text/html" />
-    <summary type="text">Update every device on an Apple Account to the fixed release, and set AirDrop to Receiving Off where you cannot.</summary>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=almalinux-resets-tracker-passwords-after-suspect-8be97ab101#week</id>
+    <title>AlmaLinux resets tracker passwords after suspected MantisBT zero-day breach</title>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=almalinux-resets-tracker-passwords-after-suspect-8be97ab101#week" rel="alternate" type="text/html" />
+    <summary type="text">Self-hosted MantisBT administrators should limit exposure now and watch for the upstream fix.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=stepsecurity-says-ansible-galaxy-uploads-ran-cod-feae75be0d#week</id>
@@ -71,6 +64,13 @@
     <updated>2026-12-28T00:00:00Z</updated>
     <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=hacker-news-recap-tracks-w3c-and-scylladb-breach-e397ce8868#week" rel="alternate" type="text/html" />
     <summary type="text">Build and validation tools sit inside your trust boundary, so patch and isolate them like production services.</summary>
+  </entry>
+  <entry>
+    <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=p7-iphone-stealer-hides-its-server-addresses-ins-1f0f01f8bf#week</id>
+    <title>P7 iPhone stealer hides its server addresses inside brand logo images</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=p7-iphone-stealer-hides-its-server-addresses-ins-1f0f01f8bf#week" rel="alternate" type="text/html" />
+    <summary type="text">Domain blocklists will not stop stealers that fetch their C2 list from trusted cloud storage. Patch iOS, and watch for post-exploit behavior and fake video sites.</summary>
   </entry>
   <entry>
     <id>https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=install-counts-and-audit-badges-are-not-skill-safety-signals#claims</id>

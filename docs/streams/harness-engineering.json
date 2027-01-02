@@ -7,7 +7,7 @@
   "language": "en",
   "_stream": {
     "id": "harness-engineering",
-    "generated": "2027-01-01",
+    "generated": "2027-01-02",
     "library_days": 120,
     "subcategories": [
       {
@@ -987,11 +987,10 @@
           "tool-count-degrades-agent-performance",
           "concise-tool-responses-and-subagent-summaries"
         ],
-        "detail": "https://github.com/rcha0s/AwesomeSecurity-AIResearch/blob/main/ai-research/tooling/2026-12-openai-s-mcpfs-demo-mounts-mcp-servers-as-a-read-only-filesy.md",
-        "on_site": true
+        "detail": null,
+        "on_site": false
       },
-      "url": "https://github.com/openai/mcpfs",
-      "external_url": "https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=openai-s-mcpfs-demo-mounts-mcp-servers-as-a-read-8de69dcff7#week"
+      "url": "https://github.com/openai/mcpfs"
     },
     {
       "id": "ibm-s-cuga-agent-gains-on-vakra-by-changing-its-bff0b1301a",

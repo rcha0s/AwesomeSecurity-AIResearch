@@ -4,7 +4,7 @@
 
 > A weekly, source-cited briefing on AI security, product security and applied AI research, plus a claim ledger that calls out what the field now believes, what changed and what got overturned.
 
-![Updated](https://img.shields.io/badge/updated-2027--01--01-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-35-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
+![Updated](https://img.shields.io/badge/updated-2027--01--02-1f6feb) ![Vetted](https://img.shields.io/badge/vetted_findings-34-2da44e) ![Claims](https://img.shields.io/badge/standing_claims-87-6f42c1) ![License](https://img.shields.io/badge/content-CC--BY--4.0-8b949e)
 
 **The site is the product: [rcha0s.github.io/AwesomeSecurity-AIResearch/](https://rcha0s.github.io/AwesomeSecurity-AIResearch/)**. Open the Briefing for this week, Claims for the ledger, Topics to browse by domain. Click any title for the full writeup with its sources; every view and finding has a link you can share.
 
@@ -35,16 +35,16 @@ _Most covered in the last 7 days; single-outlet patch notices are left out._
 _The last 7 days, most covered first._
 
 1. **[Zapier attacker used an employee account to query customer records and configs](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=zapier-attacker-used-an-employee-account-to-quer-1f8fb0f577#week)** · _Product Security · Jan 1, 2027_
-2. **[Osmani: give Claude Code a target and make it prove the result](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=osmani-give-claude-code-a-target-and-make-it-pro-f41a72dd63#week)** · _AI Research · Dec 25, 2026_
-3. **[oh-my-pi's AI bot follows rules an attacker planted in its notes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week)** · _AI Security · Dec 28, 2026_
+2. **[oh-my-pi's AI bot follows rules an attacker planted in its notes](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=oh-my-pi-s-ai-bot-follows-rules-an-attacker-plan-b9341147f7#week)** · _AI Security · Dec 28, 2026_
+3. **[AlmaLinux resets tracker passwords after suspected MantisBT zero-day breach](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?finding=almalinux-resets-tracker-passwords-after-suspect-8be97ab101#week)** · _Product Security · Jan 2, 2027_
 
 ## Claim changes
 
 _No claim changed in the last 7 days; the last change was Dec 23, 2026._
 
-1. **Added:** [Install counts and audit badges do not show a skill is safe](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=install-counts-and-audit-badges-are-not-skill-safety-signals#claims) · _current · Dec 23, 2026 · 3 sources_  
+1. **Added:** [Install counts and audit badges do not show a skill is safe](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=install-counts-and-audit-badges-are-not-skill-safety-signals#claims) · _current · Dec 23, 2026 · 4 sources_  
    On the skills\[.\]sh agent-skill directory, install counts came from an unauthenticated report that could be inflated, and fake skills reached Hot and Trending lists while at least one showed passing…
-2. **Added:** [Agent skill directory install counts and stars are not trust signals](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=skill-directory-popularity-is-not-trust#claims) · _current · Dec 21, 2026 · 1 source_  
+2. **Added:** [Agent skill directory install counts and stars are not trust signals](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=skill-directory-popularity-is-not-trust#claims) · _current · Dec 21, 2026 · 2 sources_  
    Install counts, star counts and listing rank on agent-skill directories can be manufactured by an attacker, so a popular-looking skill repository can still be malware.
 3. **Added:** [Honeytoken refusal strings can halt agents leaving their scope](https://rcha0s.github.io/AwesomeSecurity-AIResearch/?claim=honeytokens-can-halt-agents-leaving-scope#claims) · _current · Dec 4, 2026 · 1 source_  
    Honeytokens that double as refusal strings, so a model's response aborts when an agent reads one, can stop most agents that escape or exceed scope, with no false positives when the agent stays in…
@@ -74,4 +74,4 @@ On GitHub: [AI Security](ai-security/README.md) · [Product Security](product-se
 
 Content is [CC BY 4.0](LICENSE), scripts MIT; linked research belongs to its authors.
 
-<sub>Last updated 2027-01-01 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>
+<sub>Last updated 2027-01-02 by <code>scripts/generate_site.py</code> from the pools in <code>data/</code>. Generated - do not hand-edit.</sub>

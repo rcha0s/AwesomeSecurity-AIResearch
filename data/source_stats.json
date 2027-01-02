@@ -28,7 +28,7 @@
     "curated": 7
   },
   "incident_ledger:https-hackingincidents-ai-incidents-json": {
-    "ingested": 4,
+    "ingested": 6,
     "curated": 1
   },
   "kev_json:https-www-cisa-gov-sites-default-files-feeds-kno": {
@@ -72,7 +72,7 @@
     "curated": 1
   },
   "rss:https-aws-amazon-com-blogs-machine-learning-feed": {
-    "ingested": 2,
+    "ingested": 3,
     "curated": 0
   },
   "rss:https-blog-google-technology-ai-rss": {
@@ -120,12 +120,16 @@
     "curated": 0
   },
   "rss:https-feeds-feedburner-com-thehackersnews": {
-    "ingested": 55,
+    "ingested": 56,
     "curated": 2
   },
   "rss:https-genai-owasp-org-feed": {
     "curated": 0,
     "ingested": 2
+  },
+  "rss:https-ghuntley-com-rss": {
+    "ingested": 1,
+    "curated": 0
   },
   "rss:https-github-blog-tag-github-security-lab-feed": {
     "ingested": 8,
@@ -180,7 +184,7 @@
     "curated": 0
   },
   "rss:https-safedep-io-rss-xml": {
-    "ingested": 20,
+    "ingested": 22,
     "curated": 3
   },
   "rss:https-securitylabs-datadoghq-com-rss-feed-xml": {
@@ -192,7 +196,7 @@
     "curated": 0
   },
   "rss:https-simonwillison-net-atom-everything": {
-    "ingested": 37,
+    "ingested": 39,
     "curated": 6
   },
   "rss:https-snyk-io-blog-feed": {
@@ -296,7 +300,7 @@
     "curated": 1
   },
   "rss:https-www-stepsecurity-io-blog-rss-xml": {
-    "ingested": 15,
+    "ingested": 17,
     "curated": 1
   },
   "rss:https-www-theregister-com-security-headlines-ato": {

@@ -25,7 +25,7 @@ On 1 January 2027 a pull request from a new account ran its own script in Projec
 
 **Topic:** Product Security  ·  **Domain:** Software Supply Chain  
 **Source:** [SafeDep](https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates)  ·  **Retrieved:** 2027-01-01  
-**Scores:** Newness 96 · Novelty 50 · Relevance 88 · Credibility 57 · **Composite 74** _(each 0-100)_  
+**Scores:** Newness 91 · Novelty 50 · Relevance 88 · Credibility 57 · **Composite 73** _(each 0-100)_  
 **Tags:** `supply-chain`, `github-actions`, `ci-cd`, `nuclei`, `token-leak`, `code-signing`, `pull-request-target`, `ai-agents`  
 **Also reported by:** [StepSecurity](https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing), [The Hacker News](https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html) _(+2 corroborating)_  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Nearest is the archive entry on the asyncapi npm compromise (a pull_request_target pwn request exposed a bot PAT, then trusted publishing shipped the poisoned packages), plus the Adoptium signing key leaked through CI logs. New here: an auto-signing workflow that signed unreviewed pushes, actions changed to print secrets, and a vendor claim that its own AI agents caused it.

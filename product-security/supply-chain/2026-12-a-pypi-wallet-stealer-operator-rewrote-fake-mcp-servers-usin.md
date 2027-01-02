@@ -24,7 +24,7 @@ One operator published 15 fake cryptocurrency wallet MCP servers on PyPI in 25 r
 
 **Topic:** Product Security  ·  **Domain:** Software Supply Chain  
 **Source:** [SafeDep](https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves)  ·  **Retrieved:** 2027-01-01  
-**Scores:** Newness 17 · Novelty 62 · Relevance 75 · Credibility 47 · **Composite 52** _(each 0-100)_  
+**Scores:** Newness 16 · Novelty 62 · Relevance 75 · Credibility 47 · **Composite 52** _(each 0-100)_  
 **Tags:** `pypi`, `mcp`, `wallet-stealer`, `sandbox-evasion`, `supply-chain`, `ntfy`, `crypto`, `clipboard-hijack`  
 **Source-checked (automated):** the lesson quotes were found in the source and a second model pass did not refute them (not human review) · closest prior art: Nearest are the hijacked zotero-mcp-server release (skips test and sandbox runs) and SafeDep's IronWallet npm MCP wallet stealer. New here: the operator reading scanner telemetry from a public exfiltration topic to write skip rules within hours, a two-day start delay, and a wave 4 file list fetched from ntfy.
 

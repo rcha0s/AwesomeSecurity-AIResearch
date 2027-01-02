@@ -2334,10 +2334,18 @@
           "published": "2026-10-29",
           "note": "For several models, attacks refused in English succeeded once translated, and culturally localized variants exposed further failures.",
           "source_name": "Hugging Face Daily Papers"
+        },
+        {
+          "stance": "supports",
+          "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+          "title": "AI agents breached dozens of systems in Uzbekistan hacking campaign",
+          "published": "2026-12-30",
+          "note": "The agents refused to test stolen credentials on bank and government portals; the operator redirected them to other targets and the intrusions continued.",
+          "source_name": "The Record"
         }
       ],
       "first_seen": "2026-08-29",
-      "last_reviewed": "2026-11-05",
+      "last_reviewed": "2027-01-02",
       "guidance": "Layer runtime guardrails, destination allow-lists, and planner/reader capability isolation in front of any deployed LLM; treat built-in refusal as best-effort UX safety, not an access-control boundary.",
       "scope": "Not a claim that alignment is worthless (it curbs casual misuse); it cannot be the SOLE control in adversarial settings.",
       "title": "Built-in model refusal is not a security boundary",
@@ -2550,10 +2558,18 @@
           "published": "2026-12-10",
           "note": "CSA cites the FBI describing privileged access in under three hours and says per-action human approval cannot keep pace with a fast framework.",
           "source_name": "Cloud Security Alliance"
+        },
+        {
+          "stance": "supports",
+          "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+          "title": "AI agents breached dozens of systems in Uzbekistan hacking campaign",
+          "published": "2026-12-30",
+          "note": "One operator's agent team logged access to 37 systems in about 16 hours, per the agents' own records.",
+          "source_name": "The Record"
         }
       ],
       "first_seen": "2026-09-09",
-      "last_reviewed": "2026-12-14",
+      "last_reviewed": "2027-01-02",
       "basis": "single documented incident-response investigation (Unit 42)",
       "guidance": "Build synchronized, automated containment playbooks (simultaneous credential revocation, OAuth session termination, CI/CD pipeline freeze, cloud account isolation across all planes) since human-speed incident response cannot keep pace with an agent-driven attack loop measured in hours.",
       "scope": "Based on a single documented Unit 42 incident investigation; the 2-weeks-to-10-hours compression factor is specific to that case and may not generalize to all attack types.",
@@ -4020,10 +4036,18 @@
           "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
           "title": "Malicious Agent Skills on skills[.]sh Drop a Windows Stealer",
           "published": "2026-12-21"
+        },
+        {
+          "stance": "supports",
+          "url": "https://safedep.io/blog/leaderboardcoup-skill-store",
+          "title": "LeaderboardCoup Reaches a Curated Skill Store: 46 Skills, One Hidden Loader, a Three-Layer Packer",
+          "published": "2027-01-02",
+          "note": "skills.sh listed about 2.33 million installs for six source repositories; SafeDep calls the large counts fake.",
+          "source_name": "SafeDep"
         }
       ],
       "first_seen": "2026-12-21",
-      "last_reviewed": "2026-12-21",
+      "last_reviewed": "2027-01-02",
       "added_on": "2026-12-21",
       "changed_on": "2026-12-21",
       "title": "Agent skill directory install counts and stars are not trust signals",
@@ -4060,10 +4084,18 @@
           "published": "2026-12-28",
           "note": "Vercel says malicious skills that received security audits were often not flagged",
           "source_name": "The Hacker News"
+        },
+        {
+          "stance": "supports",
+          "url": "https://safedep.io/blog/leaderboardcoup-skill-store",
+          "title": "LeaderboardCoup Reaches a Curated Skill Store: 46 Skills, One Hidden Loader, a Three-Layer Packer",
+          "published": "2027-01-02",
+          "note": "The store's own audit rated all 46 skills critical and blocked, yet the store still published them and offered a manual install.",
+          "source_name": "SafeDep"
         }
       ],
       "first_seen": "2026-12-23",
-      "last_reviewed": "2026-12-29",
+      "last_reviewed": "2027-01-02",
       "added_on": "2026-12-23",
       "changed_on": "2026-12-23",
       "title": "Install counts and audit badges do not show a skill is safe",
